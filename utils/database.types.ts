@@ -11,28 +11,25 @@ export interface Database {
     Tables: {
       profiles: {
         Row: {
-          id: string;
+          profile_id: string;
           updated_at: string | null;
-          username: string | null;
-          full_name: string | null;
+          first_name: string | null;
+          last_name: string | null;
           avatar_url: string | null;
-          website: string | null;
         };
         Insert: {
-          id: string;
+          profile_id: string;
           updated_at?: string | null;
-          username?: string | null;
-          full_name?: string | null;
+          first_name?: string | null;
+          last_name?: string | null;
           avatar_url?: string | null;
-          website?: string | null;
         };
         Update: {
-          id?: string;
+          profile_id?: string;
           updated_at?: string | null;
-          username?: string | null;
-          full_name?: string | null;
+          first_name?: string | null;
+          last_name?: string | null;
           avatar_url?: string | null;
-          website?: string | null;
         };
       };
     };

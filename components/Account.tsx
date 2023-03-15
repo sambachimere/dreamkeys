@@ -13,8 +13,8 @@ export default function Account({ session }: { session: Session }) {
   const supabase = useSupabaseClient<Database>();
   const user = useUser();
   const [loading, setLoading] = useState(true);
-  const [username, setUsername] = useState<Profiles["username"]>(null);
-  const [website, setWebsite] = useState<Profiles["website"]>(null);
+  const [firstname, setFirstname] = useState<Profiles["first_name"]>(null);
+  const [lastname, setLastname] = useState<Profiles["last_name"]>(null);
   const [avatar_url, setAvatarUrl] = useState<Profiles["avatar_url"]>(null);
 
   useEffect(() => {
@@ -28,8 +28,8 @@ export default function Account({ session }: { session: Session }) {
 
       let { data, error, status } = await supabase
         .from("profiles")
-        .select(`username, website, avatar_url`)
-        .eq("id", user.id)
+        .select(`first_name, last_name, avatar_url`)
+        .eq("profile_id", user.id)
         .single();
 
       if (error && status !== 406) {
@@ -37,8 +37,8 @@ export default function Account({ session }: { session: Session }) {
       }
 
       if (data) {
-        setUsername(data.username);
-        setWebsite(data.website);
+        setFirstname(data.first_name);
+        setLastname(data.last_name);
         setAvatarUrl(data.avatar_url);
       }
     } catch (error) {
@@ -50,12 +50,12 @@ export default function Account({ session }: { session: Session }) {
   }
 
   async function updateProfile({
-    username,
-    website,
+    firstname,
+    lastname,
     avatar_url,
   }: {
-    username: Profiles["username"];
-    website: Profiles["website"];
+    firstname: Profiles["first_name"];
+    lastname: Profiles["last_name"];
     avatar_url: Profiles["avatar_url"];
   }) {
     try {
@@ -63,9 +63,9 @@ export default function Account({ session }: { session: Session }) {
       if (!user) throw new Error("No user");
 
       const updates = {
-        id: user.id,
-        username,
-        website,
+        profile_id: user.id,
+        first_name: firstname,
+        last_name: lastname,
         avatar_url,
         updated_at: new Date().toISOString(),
       };
@@ -84,12 +84,12 @@ export default function Account({ session }: { session: Session }) {
   return (
     <div className="form-widget">
       <Avatar
-        uid={user.id}
+        uid={user?.id ?? ""}
         url={avatar_url}
         size={150}
         onUpload={(url) => {
           setAvatarUrl(url);
-          updateProfile({ username, website, avatar_url: url });
+          updateProfile({ firstname, lastname, avatar_url: url });
         }}
       />
       <div>
@@ -97,27 +97,27 @@ export default function Account({ session }: { session: Session }) {
         <input id="email" type="text" value={session.user.email} disabled />
       </div>
       <div>
-        <label htmlFor="username">Username</label>
+        <label htmlFor="username">Firstname</label>
         <input
-          id="username"
+          id="firstname"
           type="text"
-          value={username || ""}
-          onChange={(e) => setUsername(e.target.value)}
+          value={firstname || ""}
+          onChange={(e) => setFirstname(e.target.value)}
         />
       </div>
       <div>
-        <label htmlFor="website">Website</label>
+        <label htmlFor="website">Lastname</label>
         <input
-          id="website"
-          type="website"
-          value={website || ""}
-          onChange={(e) => setWebsite(e.target.value)}
+          id="lastname"
+          type="text"
+          value={lastname || ""}
+          onChange={(e) => setLastname(e.target.value)}
         />
       </div>
       <div>
         <button
           className="button primary block"
-          onClick={() => updateProfile({ username, website, avatar_url })}
+          onClick={() => updateProfile({ firstname, lastname, avatar_url })}
           disabled={loading}
         >
           {loading ? "Loading ..." : "Update"}
