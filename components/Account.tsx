@@ -1,44 +1,44 @@
 import { useState, useEffect } from "react";
-import {
-  useUser,
-  useSupabaseClient,
-  Session,
-} from "@supabase/auth-helpers-react";
+import { useUser, useSession } from "@supabase/auth-helpers-react";
 
 import Avatar from "./Avatar";
-import { Database } from "../utils/database.types";
+import { getCurrentProfile, getProfileByUserId, updateUserProfileByUserId } from "@/services/ProfileService";
+import { Database } from "@/types/database/schema";
+import { supabase } from "@/utils/supabase";
+
 type Profiles = Database["public"]["Tables"]["profiles"]["Row"];
 
-export default function Account({ session }: { session: Session }) {
-  const supabase = useSupabaseClient<Database>();
+export default function Account() {
+  const session = useSession();
+
   const user = useUser();
   const [loading, setLoading] = useState(true);
   const [firstname, setFirstname] = useState<Profiles["first_name"]>(null);
   const [lastname, setLastname] = useState<Profiles["last_name"]>(null);
   const [avatar_url, setAvatarUrl] = useState<Profiles["avatar_url"]>(null);
+  const [type, setType] = useState<Profiles["type"]>(null);
 
   useEffect(() => {
+    if (!session) {
+      return;
+    }
+
     getProfile();
-  }, [session]);
+
+    getCurrentProfile({ userId: user?.id });
+  }, [session?.user?.id]);
 
   async function getProfile() {
     try {
       setLoading(true);
       if (!user) throw new Error("No user");
 
-      let { data, error, status } = await supabase
-        .from("profiles")
-        .select(`first_name, last_name, avatar_url`)
-        .eq("profile_id", user.id)
-        .single();
-
-      if (error && status !== 406) {
-        throw error;
-      }
+      const data = await getProfileByUserId({ userId: user.id });
 
       if (data) {
         setFirstname(data.first_name);
         setLastname(data.last_name);
+        setType(data.type);
         setAvatarUrl(data.avatar_url);
       }
     } catch (error) {
@@ -53,25 +53,27 @@ export default function Account({ session }: { session: Session }) {
     firstname,
     lastname,
     avatar_url,
+    type,
   }: {
     firstname: Profiles["first_name"];
     lastname: Profiles["last_name"];
     avatar_url: Profiles["avatar_url"];
+    type: Profiles["type"];
   }) {
     try {
       setLoading(true);
       if (!user) throw new Error("No user");
 
-      const updates = {
-        profile_id: user.id,
-        first_name: firstname,
-        last_name: lastname,
-        avatar_url,
-        updated_at: new Date().toISOString(),
-      };
+      await updateUserProfileByUserId({
+        userId: user.id,
+        updateParams: {
+          first_name: firstname,
+          last_name: lastname,
+          type: type,
+          avatar_url: avatar_url,
+        },
+      });
 
-      let { error } = await supabase.from("profiles").upsert(updates);
-      if (error) throw error;
       alert("Profile updated!");
     } catch (error) {
       alert("Error updating the data!");
@@ -89,12 +91,12 @@ export default function Account({ session }: { session: Session }) {
         size={150}
         onUpload={(url) => {
           setAvatarUrl(url);
-          updateProfile({ firstname, lastname, avatar_url: url });
+          updateProfile({ firstname, lastname, type, avatar_url: url });
         }}
       />
       <div>
         <label htmlFor="email">Email</label>
-        <input id="email" type="text" value={session.user.email} disabled />
+        <input id="email" type="text" value={session?.user.email} disabled />
       </div>
       <div>
         <label htmlFor="username">Firstname</label>
@@ -115,19 +117,39 @@ export default function Account({ session }: { session: Session }) {
         />
       </div>
       <div>
+        <p>Type</p>
+        <div className="flex justify-start space-x-8">
+          <div className="flex space-x-2">
+            <label htmlFor="is_tenant_radio">Tenant</label>
+            <input
+              id="is_tenant_radio"
+              type="radio"
+              checked={type === "tenant"}
+              onChange={(e) => setType("tenant")}
+            />
+          </div>
+          <div className="flex space-x-2">
+            <label htmlFor="is_owner_radio">Owner</label>
+            <input
+              id="is_owner_radio"
+              type="radio"
+              checked={type === "owner"}
+              onChange={(e) => setType("owner")}
+            />
+          </div>
+        </div>
+      </div>
+      <div>
         <button
           className="button primary block"
-          onClick={() => updateProfile({ firstname, lastname, avatar_url })}
+          onClick={() => updateProfile({ firstname, lastname, avatar_url, type })}
           disabled={loading}
         >
           {loading ? "Loading ..." : "Update"}
         </button>
       </div>
       <div>
-        <button
-          className="button block"
-          onClick={() => supabase.auth.signOut()}
-        >
+        <button className="button block" onClick={() => supabase.auth.signOut()}>
           Sign Out
         </button>
       </div>
