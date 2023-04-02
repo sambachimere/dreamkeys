@@ -132,6 +132,7 @@ export interface Database {
           has_terrace: boolean | null
           owner_id: string
           price: number | null
+          property_documents_id: number | null
           property_id: number
           property_medias: Json[] | null
           property_meta: Json | null
@@ -150,6 +151,7 @@ export interface Database {
           has_terrace?: boolean | null
           owner_id: string
           price?: number | null
+          property_documents_id?: number | null
           property_id?: number
           property_medias?: Json[] | null
           property_meta?: Json | null
@@ -168,10 +170,88 @@ export interface Database {
           has_terrace?: boolean | null
           owner_id?: string
           price?: number | null
+          property_documents_id?: number | null
           property_id?: number
           property_medias?: Json[] | null
           property_meta?: Json | null
           surface?: number | null
+        }
+      }
+      properties_documents: {
+        Row: {
+          created_at: string | null
+          housing_insurance_path: string | null
+          housing_insurance_status: boolean | null
+          kbis_path: string | null
+          kbis_status: boolean | null
+          last_call_for_funds_path: string | null
+          last_call_for_funds_status: boolean | null
+          last_property_tax_path: string | null
+          last_property_tax_status: boolean | null
+          last_statement_of_charges_path: string | null
+          last_statement_of_charges_status: boolean | null
+          owner_identity_card_path: string | null
+          owner_identity_card_status: boolean | null
+          owner_rib_path: string | null
+          owner_rib_status: boolean | null
+          property_documents_id: number
+          property_id: number | null
+          "rules_of_co-ownership_path": string | null
+          "rules_of_co-ownership_status": boolean | null
+          sci_path: string | null
+          sci_status: boolean | null
+          title_deed_path: string | null
+          title_deed_status: boolean | null
+        }
+        Insert: {
+          created_at?: string | null
+          housing_insurance_path?: string | null
+          housing_insurance_status?: boolean | null
+          kbis_path?: string | null
+          kbis_status?: boolean | null
+          last_call_for_funds_path?: string | null
+          last_call_for_funds_status?: boolean | null
+          last_property_tax_path?: string | null
+          last_property_tax_status?: boolean | null
+          last_statement_of_charges_path?: string | null
+          last_statement_of_charges_status?: boolean | null
+          owner_identity_card_path?: string | null
+          owner_identity_card_status?: boolean | null
+          owner_rib_path?: string | null
+          owner_rib_status?: boolean | null
+          property_documents_id?: number
+          property_id?: number | null
+          "rules_of_co-ownership_path"?: string | null
+          "rules_of_co-ownership_status"?: boolean | null
+          sci_path?: string | null
+          sci_status?: boolean | null
+          title_deed_path?: string | null
+          title_deed_status?: boolean | null
+        }
+        Update: {
+          created_at?: string | null
+          housing_insurance_path?: string | null
+          housing_insurance_status?: boolean | null
+          kbis_path?: string | null
+          kbis_status?: boolean | null
+          last_call_for_funds_path?: string | null
+          last_call_for_funds_status?: boolean | null
+          last_property_tax_path?: string | null
+          last_property_tax_status?: boolean | null
+          last_statement_of_charges_path?: string | null
+          last_statement_of_charges_status?: boolean | null
+          owner_identity_card_path?: string | null
+          owner_identity_card_status?: boolean | null
+          owner_rib_path?: string | null
+          owner_rib_status?: boolean | null
+          property_documents_id?: number
+          property_id?: number | null
+          "rules_of_co-ownership_path"?: string | null
+          "rules_of_co-ownership_status"?: boolean | null
+          sci_path?: string | null
+          sci_status?: boolean | null
+          title_deed_path?: string | null
+          title_deed_status?: boolean | null
         }
       }
       tenant_files: {
