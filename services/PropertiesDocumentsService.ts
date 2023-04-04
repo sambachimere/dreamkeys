@@ -10,37 +10,23 @@ export async function getUserPropertyDocuments(params: { userId: string; propert
     return console.warn("Unable to retrieve user property documents: Missing params");
   }
 
-  let propertyDocuments;
+  console.log("params: ", params.userId);
 
-  Promise.all([
-    supabase
-      .from("properties")
-      .select("*")
-      .eq("owner_id", params.userId)
-      .eq("property_id", params.propertyId)
-      .then(({ data, error, status }) => {
-        console.log("service -- properties: ", data);
-        supabase
-          .from("properties_documents")
-          .select("*")
-          .eq("property_id", data[0].property_id)
-          .then(({ data, error, status }) => {
-            console.log("service -- properties documents: ", data);
+  const { data, error } = await supabase //
+    .from("properties_documents")
+    .select("*, properties(*)")
+    .match({
+      property_id: params.propertyId,
+      "properties.owner_id": params.userId,
+    });
 
-            propertyDocuments = data;
+  if (error) {
+    throw error;
+  }
 
-            if (error && status !== 406) {
-              throw error;
-            }
-          });
+  // console.log("service -- properties documents: ", data);
 
-        if (error && status !== 406) {
-          throw error;
-        }
-      }),
-  ]);
-
-  return propertyDocuments as PropertiesDocuments["Row"][];
+  return data as PropertiesDocuments["Row"][];
 }
 
 export async function createPropertyDocuments(params: {
@@ -65,7 +51,6 @@ export async function createPropertyDocuments(params: {
     ...property_documents,
   }));
 
-  //TODO: Make it work when row level security is enabled
   const { error, status } = await supabase //
     .from("properties_documents")
     .insert(propertyDocuments);
@@ -75,7 +60,6 @@ export async function createPropertyDocuments(params: {
   }
 }
 
-//TODO: Check if it works without rls; then make it work when rls is enabled
 export async function updatePropertyDocuments(params: {
   userId: string;
   propertyDocuments: PropertiesDocuments["Update"];
@@ -116,9 +100,6 @@ export async function deletePropertyDocuments(params: {
     return;
   }
 
-  // console.log("Property documents id: ", params.propertyDocumentsId);
-
-  //TODO: Make it work when row level security is enabled
   const { error, status } = await supabase //
     .from("properties_documents")
     .delete()
@@ -130,4 +111,22 @@ export async function deletePropertyDocuments(params: {
   }
 }
 
-export async function uploadPropertyDocumentMediaFiles(userId: string, file: File) {}
+// export async function uploadPropertyDocumentMediaFile(userId: string, folderName: string, file: File) {
+export async function uploadPropertyDocumentMediaFile(propertyId: string, folderName: string, file: File) {
+  // const filePath = `${userId}/${folderName}/${file.name}`;
+  const filePath = `${propertyId}/${folderName}/${file.name}`;
+
+  console.log("filePath: ", filePath);
+
+  const { error: uploadError } = await supabase.storage //
+    .from("property-documents")
+    .upload(filePath, file, { upsert: true });
+
+  if (uploadError) {
+    console.warn(uploadError);
+    throw uploadError;
+  }
+
+  return filePath;
+}
+// uploadPropertyDocumentMediaFile(38d256d4-5622-4dc6-ae9c-e9ee802458a0, kbis, file);
