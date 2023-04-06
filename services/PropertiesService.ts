@@ -33,7 +33,7 @@ export async function createProperties(params: { userId: string; properties: Pro
 
   const userProfile = await getProfileByUserId({ userId: params.userId });
 
-  if (userProfile.type !== UserTypes.OWNER) {
+  if (userProfile.type === UserTypes.TENANT) {
     return console.warn(`Cannot create properties for current user type: ${userProfile.type}`);
   }
 
