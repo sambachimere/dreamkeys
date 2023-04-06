@@ -64,6 +64,8 @@ export async function updatePropertyDocuments(params: {
   userId: string;
   propertyDocuments: PropertiesDocuments["Update"];
 }) {
+  console.log("updatePropertyDocuments: propertyDocuments", params.propertyDocuments);
+
   if (!params.userId) {
     return console.warn("Unable to retrieve user property documents: Missing params");
   }
@@ -111,9 +113,7 @@ export async function deletePropertyDocuments(params: {
   }
 }
 
-// export async function uploadPropertyDocumentMediaFile(userId: string, folderName: string, file: File) {
 export async function uploadPropertyDocumentMediaFile(propertyId: string, folderName: string, file: File) {
-  // const filePath = `${userId}/${folderName}/${file.name}`;
   const filePath = `${propertyId}/${folderName}/${file.name}`;
 
   console.log("filePath: ", filePath);
