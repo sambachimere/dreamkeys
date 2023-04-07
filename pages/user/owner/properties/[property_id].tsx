@@ -1,12 +1,14 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
+import { useSession } from "@supabase/auth-helpers-react";
+
 import {
   PropertiesDocuments,
   getUserPropertyDocuments,
   updatePropertyDocuments,
   uploadPropertyDocumentMediaFile,
 } from "@/services/PropertiesDocumentsService";
-import { useSession } from "@supabase/auth-helpers-react";
+import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
 
 type Props = {};
 
@@ -94,43 +96,18 @@ export default function PropertyDetails({}: Props) {
     }
   }
 
-  // TODO
-  async function handleUpdatePropertyDocument() {
-    if (!session.user.id) {
-      return console.warn("No active session");
-    }
-
-    try {
-      const uploadedFilePath = await uploadPropertyDocumentMediaFile(
-        // session.user.id,
-        propertyId,
-        "piece-identite",
-        tmpPropertyDocumentImageFile
-      );
-
-      const _property_document_media = {
-        image_filepath: uploadedFilePath || "",
-        description: "image description",
-      };
-
-      console.log("_property_document_media", _property_document_media);
-
-      return _property_document_media;
-    } catch (e) {
-      console.warn(e);
-    }
-  }
+  // TODO (?)
+  async function handleUpdatePropertyDocument() {}
 
   async function handleUpdatePropertyDocuments() {
     const _updatePropertyDocumentsForm = {};
     for (const propertyDocument in propertyDocumentsImageFiles) {
       try {
-        // const uploadedFilePath = await uploadPropertyDocumentMediaFile(
-        //   propertyId,
-        //   propertyDocument,
-        //   propertyDocumentsImageFiles[propertyDocument]
-        // );
-        const uploadedFilePath = "propertyId/folderName/fileName";
+        const uploadedFilePath = await uploadPropertyDocumentMediaFile(
+          propertyDocuments.property_documents_id.toString(),
+          propertyDocument,
+          propertyDocumentsImageFiles[propertyDocument]
+        );
 
         _updatePropertyDocumentsForm[propertyDocument] = uploadedFilePath;
       } catch (e) {
@@ -171,7 +148,7 @@ export default function PropertyDetails({}: Props) {
 
       <div className="flex flex-wrap justify-between py-10">
         <div className="space-y-5">
-          <h2 className="text-xl font-bold text-[#24b47e]">LOGEMENT</h2>
+          <h2 className="text-xl font-bold text-[#24b47e]">IDENTITÉ</h2>
           <PropertyDocumentComp
             isFileUploading={isFileUploading}
             downloadDocumentButtonLabel="Télécharger votre pièce d'identité"
@@ -183,7 +160,7 @@ export default function PropertyDetails({}: Props) {
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.owner_identity_card_path}
             propertyDocumentStatus={propertyDocuments?.owner_identity_card_status}
             propertyDocumentName="owner_identity_card_path"
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
           <PropertyDocumentComp
             isFileUploading={isFileUploading}
@@ -194,7 +171,7 @@ export default function PropertyDetails({}: Props) {
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.owner_rib_path}
             propertyDocumentStatus={propertyDocuments?.owner_rib_status}
             propertyDocumentName="owner_rib_path"
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
           <PropertyDocumentComp
             isFileUploading={isFileUploading}
@@ -205,7 +182,7 @@ export default function PropertyDetails({}: Props) {
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.sci_path}
             propertyDocumentStatus={propertyDocuments?.sci_status}
             propertyDocumentName="sci_path"
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
           <PropertyDocumentComp
             isFileUploading={isFileUploading}
@@ -216,11 +193,11 @@ export default function PropertyDetails({}: Props) {
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.kbis_path}
             propertyDocumentStatus={propertyDocuments?.kbis_status}
             propertyDocumentName="kbis_path"
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
         </div>
         <div className="space-y-5">
-          <h2 className="text-xl font-bold text-[#24b47e]">COPROPRIÉTÉ</h2>
+          <h2 className="text-xl font-bold text-[#24b47e]">LOGEMENT</h2>
           <PropertyDocumentComp
             isFileUploading={isFileUploading}
             downloadDocumentButtonLabel="Télécharger titre de propriété"
@@ -230,7 +207,7 @@ export default function PropertyDetails({}: Props) {
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.title_deed_path}
             propertyDocumentStatus={propertyDocuments?.title_deed_status}
             propertyDocumentName="title_deed_path"
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
           <PropertyDocumentComp
             isFileUploading={isFileUploading}
@@ -243,7 +220,7 @@ export default function PropertyDetails({}: Props) {
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.housing_insurance_path}
             propertyDocumentStatus={propertyDocuments?.housing_insurance_status}
             propertyDocumentName="housing_insurance_path"
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
           <PropertyDocumentComp
             isFileUploading={isFileUploading}
@@ -256,11 +233,11 @@ export default function PropertyDetails({}: Props) {
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.last_statement_of_charges_path}
             propertyDocumentStatus={propertyDocuments?.last_statement_of_charges_status}
             propertyDocumentName="last_statement_of_charges_path"
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
         </div>
         <div className="space-y-5">
-          <h2 className="text-xl font-bold text-[#24b47e]">IDENTITÉ</h2>
+          <h2 className="text-xl font-bold text-[#24b47e]">COPROPRIÉTÉ</h2>
           <PropertyDocumentComp
             isFileUploading={isFileUploading}
             downloadDocumentButtonLabel="Télécharger dernier appel de fonds"
@@ -272,20 +249,20 @@ export default function PropertyDetails({}: Props) {
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.last_call_for_funds_path}
             propertyDocumentStatus={propertyDocuments?.last_call_for_funds_status}
             propertyDocumentName="last_call_for_funds_path"
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
           <PropertyDocumentComp
             isFileUploading={isFileUploading}
             downloadDocumentButtonLabel="Télécharger règlement de copropriété"
             updateDocumentButtonLabel="Mettre à jour règlement de copropriété"
-            propertyDocumentImage={propertyDocuments?.["rules_of_co-ownership_status"]}
+            propertyDocumentImage={propertyDocuments?.["rules_of_co-ownership_path"]}
             handleLoadPropertyDocumentFile={(e) =>
               handleLoadPropertyDocumentFile(e, "rules_of_co-ownership_path")
             }
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.["rules_of_co-ownership_path"]}
             propertyDocumentStatus={propertyDocuments?.["rules_of_co-ownership_status"]}
             propertyDocumentName="rules_of_co-ownership_path"
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
         </div>
         <div className="space-y-5">
@@ -301,7 +278,7 @@ export default function PropertyDetails({}: Props) {
             propertyDocumentImage={propertyDocuments?.last_property_tax_path}
             propertyDocumentImageFilePath={propertyDocumentsImageFiles?.last_property_tax_path}
             propertyDocumentStatus={propertyDocuments?.last_property_tax_status}
-            handleUpdatePropertyDocument={() => handleUpdatePropertyDocument()}
+            handleUpdatePropertyDocument={handleUpdatePropertyDocuments}
           />
         </div>
       </div>
@@ -363,6 +340,11 @@ const PropertyDocumentComp = ({
       <div className="text-[#24b47e]">
         Image to display:
         <h3 className="text-[#24b47e]">{propertyDocumentImage}</h3>
+        <img
+          className="w-52"
+          src={`${SUPABASE_PUBLIC_STORAGE_URL}/property-documents/${propertyDocumentImage}`}
+          alt={propertyDocumentImage}
+        />
       </div>
     </div>
   );

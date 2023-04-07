@@ -113,8 +113,12 @@ export async function deletePropertyDocuments(params: {
   }
 }
 
-export async function uploadPropertyDocumentMediaFile(propertyId: string, folderName: string, file: File) {
-  const filePath = `${propertyId}/${folderName}/${file.name}`;
+export async function uploadPropertyDocumentMediaFile(
+  propertyDocumentsId: string,
+  folderName: string,
+  file: File
+) {
+  const filePath = `${propertyDocumentsId}/${folderName}/${file.name}`;
 
   console.log("filePath: ", filePath);
 
