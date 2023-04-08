@@ -14,19 +14,16 @@ export async function getUserPropertyDocuments(params: { userId: string; propert
 
   const { data, error } = await supabase //
     .from("properties_documents")
-    .select("*, properties(*)")
+    .select("*")
     .match({
       property_id: params.propertyId,
-      "properties.owner_id": params.userId,
     });
 
   if (error) {
     throw error;
   }
 
-  // console.log("service -- properties documents: ", data);
-
-  return data as PropertiesDocuments["Row"][];
+  return data;
 }
 
 export async function createPropertyDocuments(params: {

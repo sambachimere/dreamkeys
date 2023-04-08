@@ -305,14 +305,13 @@ const PropertiesPage: NextPage = () => {
         <h3>List of properties</h3>
 
         {properties.map((property) => (
-          <div className="border m-4">
+          <div key={property.property_id} className="border m-4">
             <Link
               href={{
                 pathname: `/user/owner/properties/${property.property_id}`,
-                query: { propertyId: property.property_id },
               }}
             >
-              <div key={property.property_id}>
+              <div>
                 <div className="grid grid-cols-4 gap-4">
                   <div className="grid grid-cols-2 gap-2">
                     <p className="justify-self-end">property_id :</p>

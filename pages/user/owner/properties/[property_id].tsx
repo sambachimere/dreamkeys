@@ -27,7 +27,7 @@ type PropertyDocumentsImageFiles = {
 
 export default function PropertyDetails({}: Props) {
   const router = useRouter();
-  const { propertyId } = router.query;
+  const { property_id } = router.query;
   const session = useSession();
   const [propertyDocuments, setPropertyDocuments] = useState<PropertiesDocuments["Row"]>(null);
   const [propertyDocumentsImageFiles, setPropertyDocumentsImageFiles] =
@@ -48,30 +48,21 @@ export default function PropertyDetails({}: Props) {
   }, [session]);
 
   useEffect(() => {
-    // console.log("[property_id.tsx] -- property documents: ", propertyDocuments);
-    // console.log("[property_id.tsx] -- property documents image files: ", propertyDocumentsImageFiles);
     console.log("[property_id.tsx] -- update property documents: ", updatePropertyDocumentsForm);
   }, [propertyDocuments, updatePropertyDocumentsForm, propertyDocumentsImageFiles]);
 
   async function retrievePropertyDocuments() {
-    // console.log("propertyId: ", propertyId);
     const _propertyDocuments = await getUserPropertyDocuments({
       userId: session.user.id,
-      propertyId: Number(propertyId),
+      propertyId: Number(property_id),
     });
-    // console.log("properties documents: ", _propertyDocuments[0]);
 
     if (!_propertyDocuments) {
       return console.warn("No property documents retrieved");
     }
 
     setPropertyDocuments(_propertyDocuments[0]);
-
-    const { properties, ...rest } = _propertyDocuments[0];
-    // console.log("rest: ", rest);
-    // console.log("properties: ", properties);
-
-    setUpdatePropertyDocumentsForm(rest);
+    setUpdatePropertyDocumentsForm(_propertyDocuments[0]);
   }
 
   async function handleLoadPropertyDocumentFile(
@@ -121,8 +112,6 @@ export default function PropertyDetails({}: Props) {
     });
 
     const propertyDocumentsToUpdate: PropertiesDocuments["Update"] = {
-      // Remove properties attribute to use it
-      // ...propertyDocuments,
       ...updatePropertyDocumentsForm,
       ..._updatePropertyDocumentsForm,
     };
@@ -140,7 +129,7 @@ export default function PropertyDetails({}: Props) {
   return (
     <div className="mx-5 space-y-5 mt-5">
       <div className="text-white font-bold">
-        <h1>{`Propriété ID: ${propertyId}`}</h1>
+        <h1>{`Propriété ID: ${property_id}`}</h1>
         <div key={propertyDocuments?.property_documents_id}>
           <h2>{`Documents de la propriété ID: ${propertyDocuments?.property_documents_id}`}</h2>
         </div>
@@ -315,7 +304,7 @@ const PropertyDocumentComp = ({
             }}
             type="file"
             id={propertyDocumentName}
-            accept="image/*"
+            accept="image/*, application/pdf"
             onChange={handleLoadPropertyDocumentFile}
             disabled={isFileUploading}
           />
