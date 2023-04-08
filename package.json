@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "gen:db:schema": "supabase gen types typescript --project-id ezlhcvvqaeitbwmocmyf > ./types/database/schema.ts"
+    "supabase:init": "supabase init",
+    "supabase:link": "supabase link --project-ref ezlhcvvqaeitbwmocmyf -p xj9B59AmRur6Y2",
+    "supabase:schema": "supabase gen types typescript --project-id ezlhcvvqaeitbwmocmyf > ./types/database/schema.ts"
   },
   "dependencies": {
     "@supabase/auth-helpers-nextjs": "^0.5.6",

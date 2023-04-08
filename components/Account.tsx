@@ -137,6 +137,24 @@ export default function Account() {
               onChange={(e) => setType("owner")}
             />
           </div>
+          <div className="flex space-x-2">
+            <label htmlFor="is_manager_radio">Manager</label>
+            <input
+              id="is_manager_radio"
+              type="radio"
+              checked={type === "manager"}
+              onChange={(e) => setType("manager")}
+            />
+          </div>
+          <div className="flex space-x-2">
+            <label htmlFor="is_root_radio">Root</label>
+            <input
+              id="is_root_radio"
+              type="radio"
+              checked={type === "root"}
+              onChange={(e) => setType("root")}
+            />
+          </div>
         </div>
       </div>
       <div>

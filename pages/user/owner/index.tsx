@@ -9,10 +9,11 @@ const OwnerPage: NextPage = () => {
   return (
     <AuthGuard>
       <div className="w-full h-full flex flex-col items-center">
-        <header className="flex flex-col justify-center m-4">
+        <header className="flex flex-col justify-center m-4 text-center">
           <h2>Owner home</h2>
           <div className="w-full flex justify-center space-x-4 mt-2">
             <Link href="owner/properties">Properties</Link>
+            <Link href="owner/interventions">Intervention</Link>
           </div>
         </header>
       </div>
