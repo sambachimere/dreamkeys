@@ -53,7 +53,7 @@ const TenantPage: NextPage = () => {
 
   return (
     <AuthGuard>
-      <div className="w-full h-full flex flex-col items-center">
+      <div className="w-full h-full flex flex-col items-center p-4">
         <header className="flex flex-col justify-center m-4">
           <h2>Owner home</h2>
         </header>

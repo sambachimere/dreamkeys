@@ -333,6 +333,16 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
 
   useEffect(() => {
     fetchInterventionFiles();
+
+    return () => {
+      console.log('revokedObjectURLs')
+      URL.revokeObjectURL(quotationFileURL);
+      URL.revokeObjectURL(interventionBillFileURL);
+
+      for (const filepath in interventionMediaURLMap) {
+        URL.revokeObjectURL(interventionMediaURLMap[filepath]);
+      }
+    };
   }, [intervention]);
 
   async function handleTmpQuotationFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
@@ -481,14 +491,14 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
   }
 
   async function fetchInterventionFiles() {
-    async function fetchFixedFiles() {
+    async function _fetchFixedFiles() {
       return await Promise.all([
         intervention.quotation_path && getInterventionFile(intervention.quotation_path),
         intervention.intervention_bill_path && getInterventionFile(intervention.intervention_bill_path),
       ]);
     }
 
-    async function fetchInterventionMediaFiles() {
+    async function _fetchInterventionMediaFiles() {
       const _interventionMediaURLs: { filepath: string; url: string }[] = await Promise.all(
         intervention.intervention_medias.map(async (media: MediaWithDescription) => {
           return {
@@ -505,8 +515,8 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
     }
 
     const [[_quotationFileURL, _interventionBillFileURL], _interventionMediaURLMap] = await Promise.all([
-      await fetchFixedFiles(),
-      await fetchInterventionMediaFiles(),
+      await _fetchFixedFiles(),
+      await _fetchInterventionMediaFiles(),
     ]);
 
     setQuotationFileURL(_quotationFileURL);

@@ -84,7 +84,7 @@ export default function Account() {
   }
 
   return (
-    <div className="form-widget">
+    <div className="form-widget p-4">
       <Avatar
         uid={user?.id ?? ""}
         url={avatar_url}
