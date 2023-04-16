@@ -1,4 +1,4 @@
-import { Header } from "@/components/Header";
+import { Header } from "@/components/UI/Header";
 import "@/styles/globals.css";
 import { supabase } from "@/utils/supabase";
 import { SessionContextProvider, Session } from "@supabase/auth-helpers-react";
