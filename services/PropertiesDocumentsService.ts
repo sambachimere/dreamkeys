@@ -1,4 +1,4 @@
-import { UserTypes } from "./../types/core/UserTypes";
+import { UserTypes } from "../types/database/UserTypes";
 import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
 import { getProfileByUserId } from "./ProfileService";

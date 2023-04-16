@@ -52,6 +52,62 @@ export interface Database {
           tenant_file_id?: number
         }
       }
+      guarantors: {
+        Row: {
+          additional_informations: string | null
+          contract_ref: string | null
+          created_at: string | null
+          date_of_birth: string | null
+          email: string | null
+          firstname: string | null
+          guarantor_id: string
+          guarantor_situation: string | null
+          lastname: string | null
+          nationality: string | null
+          phone_number: string | null
+          professional_situation: string | null
+          rcs_number: string | null
+          salary: number | null
+          tenant_id: string
+          type: string | null
+        }
+        Insert: {
+          additional_informations?: string | null
+          contract_ref?: string | null
+          created_at?: string | null
+          date_of_birth?: string | null
+          email?: string | null
+          firstname?: string | null
+          guarantor_id?: string
+          guarantor_situation?: string | null
+          lastname?: string | null
+          nationality?: string | null
+          phone_number?: string | null
+          professional_situation?: string | null
+          rcs_number?: string | null
+          salary?: number | null
+          tenant_id: string
+          type?: string | null
+        }
+        Update: {
+          additional_informations?: string | null
+          contract_ref?: string | null
+          created_at?: string | null
+          date_of_birth?: string | null
+          email?: string | null
+          firstname?: string | null
+          guarantor_id?: string
+          guarantor_situation?: string | null
+          lastname?: string | null
+          nationality?: string | null
+          phone_number?: string | null
+          professional_situation?: string | null
+          rcs_number?: string | null
+          salary?: number | null
+          tenant_id?: string
+          type?: string | null
+        }
+      }
       interventions: {
         Row: {
           cause: string
@@ -116,22 +172,43 @@ export interface Database {
       }
       payments: {
         Row: {
+          amount: number
           created_at: string | null
+          date: string
+          note: string | null
           payment_id: number
           property_id: number
+          receiver: string | null
+          sender: string
+          status: string
           tenant_file_id: number
+          type: string
         }
         Insert: {
+          amount: number
           created_at?: string | null
+          date: string
+          note?: string | null
           payment_id?: number
           property_id: number
+          receiver?: string | null
+          sender: string
+          status: string
           tenant_file_id: number
+          type: string
         }
         Update: {
+          amount?: number
           created_at?: string | null
+          date?: string
+          note?: string | null
           payment_id?: number
           property_id?: number
+          receiver?: string | null
+          sender?: string
+          status?: string
           tenant_file_id?: number
+          type?: string
         }
       }
       profiles: {
@@ -296,18 +373,107 @@ export interface Database {
       tenant_files: {
         Row: {
           created_at: string | null
+          prefered_move_in_timescope: string | null
+          previous_city: string | null
+          previous_lessor_email: string | null
+          previous_lessor_fullname: string | null
+          previous_lessor_phone_number: string | null
+          previous_lessor_type: string | null
+          rental_end_date: string | null
+          rental_start_date: string
           tenant_file_id: number
-          tenant_id: string
+          tenant_type: string | null
+          user_id: string
         }
         Insert: {
           created_at?: string | null
+          prefered_move_in_timescope?: string | null
+          previous_city?: string | null
+          previous_lessor_email?: string | null
+          previous_lessor_fullname?: string | null
+          previous_lessor_phone_number?: string | null
+          previous_lessor_type?: string | null
+          rental_end_date?: string | null
+          rental_start_date: string
           tenant_file_id?: number
-          tenant_id: string
+          tenant_type?: string | null
+          user_id: string
         }
         Update: {
           created_at?: string | null
+          prefered_move_in_timescope?: string | null
+          previous_city?: string | null
+          previous_lessor_email?: string | null
+          previous_lessor_fullname?: string | null
+          previous_lessor_phone_number?: string | null
+          previous_lessor_type?: string | null
+          rental_end_date?: string | null
+          rental_start_date?: string
+          tenant_file_id?: number
+          tenant_type?: string | null
+          user_id?: string
+        }
+      }
+      tenants: {
+        Row: {
+          additional_informations: string | null
+          created_at: string | null
+          date_of_birth: string | null
+          email: string | null
+          employer_name: string | null
+          firstname: string
+          job_start_date: string | null
+          job_title: string | null
+          lastname: string | null
+          nationality: string | null
+          phone_number: string | null
+          place_of_birth: string | null
+          professional_situation: string
+          salary: number | null
+          tenant_file_id: number
+          tenant_id: string
+          tenant_situation: string | null
+          tenant_type: string
+        }
+        Insert: {
+          additional_informations?: string | null
+          created_at?: string | null
+          date_of_birth?: string | null
+          email?: string | null
+          employer_name?: string | null
+          firstname: string
+          job_start_date?: string | null
+          job_title?: string | null
+          lastname?: string | null
+          nationality?: string | null
+          phone_number?: string | null
+          place_of_birth?: string | null
+          professional_situation: string
+          salary?: number | null
+          tenant_file_id: number
+          tenant_id?: string
+          tenant_situation?: string | null
+          tenant_type: string
+        }
+        Update: {
+          additional_informations?: string | null
+          created_at?: string | null
+          date_of_birth?: string | null
+          email?: string | null
+          employer_name?: string | null
+          firstname?: string
+          job_start_date?: string | null
+          job_title?: string | null
+          lastname?: string | null
+          nationality?: string | null
+          phone_number?: string | null
+          place_of_birth?: string | null
+          professional_situation?: string
+          salary?: number | null
           tenant_file_id?: number
           tenant_id?: string
+          tenant_situation?: string | null
+          tenant_type?: string
         }
       }
     }

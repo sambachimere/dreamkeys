@@ -1,4 +1,4 @@
-import Account from "@/components/Account";
+import Account from "@/components/User/Account";
 import { AuthGuard } from "@/layouts/AuthGuard";
 import type { NextPage } from "next";
 

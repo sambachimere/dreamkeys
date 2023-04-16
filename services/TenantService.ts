@@ -1,0 +1,86 @@
+import { Database } from "@/types/database/schema";
+import { supabase } from "@/utils/supabase";
+
+export type Tenant = Database["public"]["Tables"]["tenants"];
+
+export async function getTenantsByTenantFileId(params: { tenantFileId: string }) {
+  if (!params.tenantFileId) {
+    console.warn("Unable to retrieve tenant file: Missing params");
+    return;
+  }
+
+  const { data, error, status } = await supabase //
+    .from("tenants")
+    .select(`*`)
+    .eq("tenant_file_id", params.tenantFileId);
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  return data as Tenant["Row"][];
+}
+
+export async function createTenant(params: { tenantFileId: Tenant["Insert"]["tenant_file_id"]; tenant: Tenant["Insert"] }) {
+  if (!params.tenantFileId) {
+    console.warn("Unable to create tenant: Missing params");
+    return;
+  }
+
+  if (!params.tenant) {
+    console.warn("No tenant to create");
+    return;
+  }
+
+  const { data, error, status } = await supabase //
+    .from("tenants")
+    .insert({ ...params.tenant })
+    .select()
+    .single();
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  return data as Tenant["Row"];
+}
+
+export async function updateTenant(params: { tenantFileId: Tenant["Insert"]["tenant_file_id"]; tenant: Tenant["Update"] }) {
+  if (!params.tenantFileId) {
+    console.warn("Unable to update tenant: Missing params");
+    return;
+  }
+
+  if (!params.tenant) {
+    console.warn("No tenant to update");
+    return;
+  }
+
+  const { data, error, status } = await supabase //
+    .from("tenants")
+    .update({ ...params.tenant, tenant_file_id: Number(params.tenantFileId) })
+    .eq("tenant_id", params.tenant.tenant_id)
+    .select()
+    .single();
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  return data as Tenant["Row"];
+}
+
+export async function deleteTenantById(params: { tenantId: Tenant["Row"]["tenant_id"] }) {
+  if (!params.tenantId) {
+    return;
+  }
+
+  const { error, status } = await supabase //
+    .from("tenants")
+    .delete()
+    .eq("tenant_id", params.tenantId);
+
+  if (error && status !== 406) {
+    throw error;
+  }
+}
