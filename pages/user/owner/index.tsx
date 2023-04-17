@@ -14,6 +14,7 @@ const OwnerPage: NextPage = () => {
           <div className="w-full flex justify-center space-x-4 mt-2">
             <Link href="owner/properties">Properties</Link>
             <Link href="owner/interventions">Intervention</Link>
+            <Link href="owner/tenant-search">Recherche de locataires</Link>
           </div>
         </header>
       </div>

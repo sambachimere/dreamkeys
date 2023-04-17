@@ -5,6 +5,36 @@ import { getProfileByUserId } from "./ProfileService";
 
 export type Properties = Database["public"]["Tables"]["properties"];
 
+export async function getAllProperties() {
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select("*");
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as Properties["Row"][];
+}
+
+export async function getAvailablePropertiesByDistanceToCoordinates(params: {
+  coordinates: { latitude: number; longitude: number };
+  distance: number; // in km
+}) {
+  // if (!params.coordinates || !params.distance) {
+  //   return console.warn("Unable to retrieve properties: Missing params");
+  // }
+  // const { data, error, status } = await supabase //
+  //   .rpc("get_properties_by_distance_to_coordinates", {
+  //     coordinates: params.coordinates,
+  //     distance: params.distance,
+  //   });
+  // if (error && status !== 406) {
+  //   throw error;
+  // }
+  // return data as Properties["Row"][];
+}
+
 export async function getUserProperties(params: { userId: string }) {
   if (!params.userId) {
     return console.warn("Unable to retrieve user properties: Missing params");
@@ -71,10 +101,7 @@ export async function updateProperties(params: { userId: string; property: Prope
     owner_id: params.userId, // * to make sure correct owner_id is passed
   };
 
-  const { error, status } = await supabase
-    .from("properties")
-    .update(property)
-    .eq("property_id", property.property_id);
+  const { error, status } = await supabase.from("properties").update(property).eq("property_id", property.property_id);
 
   if (error && status !== 406) {
     throw error;
