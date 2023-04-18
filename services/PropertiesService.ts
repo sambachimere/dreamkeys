@@ -1,9 +1,22 @@
 import { UserTypes } from "../types/database/UserTypes";
 import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
-import { getProfileByUserId } from "./ProfileService";
+import { Profiles, getProfileByUserId } from "./ProfileService";
+import { Applications } from "./ApplicationService";
+import { TenantFiles } from "./TenantFilesService";
+import { Tenants } from "./TenantService";
 
 export type Properties = Database["public"]["Tables"]["properties"];
+export type PropertiesWithAllRelations = Properties["Row"] & {
+  applications: (Applications["Row"] & {
+    tenant_files?: TenantFiles["Row"] & {
+      profiles: Profiles["Row"];
+      tenants?: (Tenants["Row"] & {
+        guarantors?: Database["public"]["Tables"]["guarantors"]["Row"][];
+      })[];
+    };
+  })[];
+};
 
 export async function getAllProperties() {
   const { data, error, status } = await supabase //
@@ -50,6 +63,23 @@ export async function getUserProperties(params: { userId: string }) {
   }
 
   return data as Properties["Row"][];
+}
+
+export async function getUserPropertiesWithAllRelations(params: { userId: string }) {
+  if (!params.userId) {
+    return console.warn("Unable to retrieve user properties: Missing params");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select(`*, applications(*, tenant_files(*, profiles(*), tenants(*, guarantors(*))))`)
+    .eq("owner_id", params.userId);
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as PropertiesWithAllRelations[];
 }
 
 export async function createProperties(params: { userId: string; properties: Properties["Insert"][] }) {

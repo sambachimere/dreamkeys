@@ -33,22 +33,22 @@ export interface Database {
         Row: {
           application_id: number
           created_at: string | null
-          is_validated: boolean
           property_id: number
+          status: string | null
           tenant_file_id: number
         }
         Insert: {
           application_id?: number
           created_at?: string | null
-          is_validated?: boolean
           property_id: number
+          status?: string | null
           tenant_file_id: number
         }
         Update: {
           application_id?: number
           created_at?: string | null
-          is_validated?: boolean
           property_id?: number
+          status?: string | null
           tenant_file_id?: number
         }
       }
@@ -494,6 +494,17 @@ export interface Database {
         }
         Returns: Record<string, unknown>
       }
+      get_user_monthly_profit_by_property: {
+        Args: {
+          p_user_id: string
+          p_month: string
+          p_property_id: number
+        }
+        Returns: {
+          month: string
+          total_profit: number
+        }[]
+      }
       get_user_profile: {
         Args: {
           p_user_id: string
@@ -509,12 +520,27 @@ export interface Database {
           raw_user_meta_data: Json
         }[]
       }
+      get_user_properties_payments_by_month: {
+        Args: {
+          p_user_id: string
+          p_month: string
+        }
+        Returns: {
+          total_amount: number
+          date: string
+          payment_type: string
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
     }
     CompositeTypes: {
-      [_ in never]: never
+      user_property_payments_by_month: {
+        total_amount: number
+        date: string
+        payment_type: string
+      }
     }
   }
 }

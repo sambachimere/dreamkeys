@@ -1,17 +1,17 @@
-import { Applications, createApplication, getApplicationsByUserId } from "@/services/ApplicationService";
+import { Applications, createApplication, deleteApplication, getApplicationsByUserId } from "@/services/ApplicationService";
 import { Guarantor } from "@/services/GuarantorService";
 import { Profiles } from "@/services/ProfileService";
 import { Properties, getAllProperties } from "@/services/PropertiesService";
 import { getTenantFilesByUserId } from "@/services/TenantFilesService";
 import { TenantFiles } from "@/services/TenantFilesService";
-import { Tenant } from "@/services/TenantService";
+import { Tenants } from "@/services/TenantService";
 import { SUPABASE_PUBLIC_STORAGE_URL, supabase } from "@/utils/supabase";
 import { useSession } from "@supabase/auth-helpers-react";
 import type { NextPage } from "next";
 import { useEffect, useState } from "react";
 
-type CompleteTenantFile = TenantFiles["Row"] & {
-  tenants?: (Tenant["Row"] & {
+type TenantFileWithAllRelations = TenantFiles["Row"] & {
+  tenants?: (Tenants["Row"] & {
     guarantors?: Guarantor["Row"][];
   })[];
 };
@@ -19,7 +19,7 @@ type CompleteTenantFile = TenantFiles["Row"] & {
 const PropertiesSearchPage: NextPage = () => {
   const session = useSession();
   const [selectedTenantFile, setSelectedTenantFile] = useState<TenantFiles["Row"]>();
-  const [tenantFiles, setTenantFiles] = useState<CompleteTenantFile[]>([]);
+  const [tenantFiles, setTenantFiles] = useState<TenantFileWithAllRelations[]>([]);
   const [properties, setProperties] = useState<Properties["Row"][]>();
   const [applications, setApplications] = useState<Applications["Row"][]>([]);
 
@@ -29,10 +29,19 @@ const PropertiesSearchPage: NextPage = () => {
       return;
     }
 
+    _initialFetch();
+  }, [session?.user?.id]);
+
+  function _initialFetch() {
+    if (!session?.user?.id) {
+      console.log("No user id");
+      return;
+    }
+
     getTenantFiles();
     getProperties();
     getCurrentUserApplications();
-  }, [session?.user?.id]);
+  }
 
   async function getTenantFiles() {
     // const _tenantFiles = await getTenantFilesByUserId({ userId: session.user.id });
@@ -45,7 +54,7 @@ const PropertiesSearchPage: NextPage = () => {
       console.warn("error", error);
     }
 
-    setTenantFiles(data as CompleteTenantFile[]);
+    setTenantFiles(data as TenantFileWithAllRelations[]);
   }
 
   async function getProperties() {
@@ -54,7 +63,9 @@ const PropertiesSearchPage: NextPage = () => {
   }
 
   async function getCurrentUserApplications() {
-    const data = getApplicationsByUserId({ userId: session.user.id });
+    const data = await getApplicationsByUserId({ userId: session.user.id });
+
+    console.log("applications", data);
 
     setApplications(data as any);
   }
@@ -65,6 +76,13 @@ const PropertiesSearchPage: NextPage = () => {
     if (data) {
       alert("Votre demande a bien été envoyée !");
     }
+
+    _initialFetch();
+  }
+
+  async function deleteApplicationById(applicationId: Applications["Row"]["application_id"]) {
+    await deleteApplication({ applicationId });
+    _initialFetch();
   }
 
   return (
@@ -74,14 +92,16 @@ const PropertiesSearchPage: NextPage = () => {
       <hr className="my-4" />
 
       <p>Candidatures en cours</p>
-      <div className="flex flex-col p-4">
+      <div className="flex flex-col p-4 space-y-2">
         {applications?.map((application) => (
           <div key={`application-${application.application_id}`} className="border p-4">
             <p>application_id : {application.application_id}</p>
             <p>property_id : {application.property_id}</p>
             <p>tenant_file_id : {application.tenant_file_id}</p>
-            <p>is_validated : {String(application.is_validated)}</p>
+            <p>is_validated : {String(application.status)}</p>
             <p>created_at : {application.created_at}</p>
+
+            <button onClick={() => deleteApplicationById(application.application_id)}>Delete</button>
           </div>
         ))}
       </div>

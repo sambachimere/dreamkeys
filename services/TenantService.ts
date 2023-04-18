@@ -1,7 +1,7 @@
 import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
 
-export type Tenant = Database["public"]["Tables"]["tenants"];
+export type Tenants = Database["public"]["Tables"]["tenants"];
 
 export async function getTenantsByTenantFileId(params: { tenantFileId: string }) {
   if (!params.tenantFileId) {
@@ -18,10 +18,10 @@ export async function getTenantsByTenantFileId(params: { tenantFileId: string })
     console.warn(error);
   }
 
-  return data as Tenant["Row"][];
+  return data as Tenants["Row"][];
 }
 
-export async function createTenant(params: { tenantFileId: Tenant["Insert"]["tenant_file_id"]; tenant: Tenant["Insert"] }) {
+export async function createTenant(params: { tenantFileId: Tenants["Insert"]["tenant_file_id"]; tenant: Tenants["Insert"] }) {
   if (!params.tenantFileId) {
     console.warn("Unable to create tenant: Missing params");
     return;
@@ -42,10 +42,10 @@ export async function createTenant(params: { tenantFileId: Tenant["Insert"]["ten
     console.warn(error);
   }
 
-  return data as Tenant["Row"];
+  return data as Tenants["Row"];
 }
 
-export async function updateTenant(params: { tenantFileId: Tenant["Insert"]["tenant_file_id"]; tenant: Tenant["Update"] }) {
+export async function updateTenant(params: { tenantFileId: Tenants["Insert"]["tenant_file_id"]; tenant: Tenants["Update"] }) {
   if (!params.tenantFileId) {
     console.warn("Unable to update tenant: Missing params");
     return;
@@ -67,10 +67,10 @@ export async function updateTenant(params: { tenantFileId: Tenant["Insert"]["ten
     console.warn(error);
   }
 
-  return data as Tenant["Row"];
+  return data as Tenants["Row"];
 }
 
-export async function deleteTenantById(params: { tenantId: Tenant["Row"]["tenant_id"] }) {
+export async function deleteTenantById(params: { tenantId: Tenants["Row"]["tenant_id"] }) {
   if (!params.tenantId) {
     return;
   }
