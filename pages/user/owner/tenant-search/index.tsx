@@ -1,7 +1,4 @@
-import {
-  ApplicationWithAllRelations,
-  getApplicationsByOwnerId,
-} from "@/services/ApplicationService";
+import { ApplicationWithAllRelations, getApplicationsByOwnerId } from "@/services/ApplicationService";
 import { PropertiesWithAllRelations, getUserPropertiesWithAllRelations } from "@/services/PropertiesService";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
@@ -15,7 +12,6 @@ import { useEffect, useState } from "react";
 const TenantSearchPage: NextPage = () => {
   const session = useSession();
   const router = useRouter();
-  const [applications, setApplications] = useState<ApplicationWithAllRelations[]>([]);
   const [properties, setProperties] = useState<PropertiesWithAllRelations[]>([]);
 
   useEffect(() => {
@@ -24,14 +20,8 @@ const TenantSearchPage: NextPage = () => {
       return;
     }
 
-    getOwnersApplications();
     getOwnerApplicationsByProperty();
   }, [session?.user?.id]);
-
-  async function getOwnersApplications() {
-    const data = await getApplicationsByOwnerId({ ownerId: session.user.id });
-    setApplications(data);
-  }
 
   async function getOwnerApplicationsByProperty() {
     const data = await getUserPropertiesWithAllRelations({ userId: session.user.id });
