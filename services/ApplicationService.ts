@@ -18,6 +18,24 @@ export type ApplicationWithAllRelations = Applications["Row"] & {
   };
 };
 
+export async function getApplicationById(params: { applicationId: Applications["Row"]["application_id"] }) {
+  if (!params.applicationId) {
+    return console.warn("Unable to retrieve application: Missing params");
+  }
+
+  const { data, error } = await supabase //
+    .from("applications")
+    .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
+    .eq("application_id", params.applicationId)
+    .single();
+
+  if (error) {
+    console.warn("error", error);
+  }
+
+  return data as ApplicationWithAllRelations;
+}
+
 export async function getApplicationsByUserId(params: { userId: Profiles["Row"]["profile_id"] }) {
   if (!params.userId) {
     return console.warn("Unable to retrieve user applications: Missing params");
