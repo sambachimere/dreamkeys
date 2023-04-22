@@ -95,11 +95,7 @@ const InterventionPage: NextPage = () => {
   }
 
   async function createIntervention() {
-    if (
-      !createInterventionForm?.cause ||
-      !createInterventionForm?.intervention_type ||
-      !createInterventionForm?.property_id
-    ) {
+    if (!createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id) {
       console.log("incomplete form");
       return;
     }
@@ -169,9 +165,7 @@ const InterventionPage: NextPage = () => {
               key={`property-${property.property_id}`}
               className={
                 "flex flex-col p-4 border hover:border-teal-500 cursor-pointer " +
-                (createInterventionForm?.property_id === property.property_id
-                  ? "border-4 border-teal-500"
-                  : "")
+                (createInterventionForm?.property_id === property.property_id ? "border-4 border-teal-500" : "")
               }
               onClick={() => {
                 setCreateInterventionForm((curr) => ({ ...curr, property_id: property.property_id }));
@@ -200,9 +194,7 @@ const InterventionPage: NextPage = () => {
                 "p-4 border hover:border-teal-400 cursor-pointer " +
                 (createInterventionForm?.intervention_type === incidentType ? "border-4 border-teal-500" : "")
               }
-              onClick={() =>
-                setCreateInterventionForm((curr) => ({ ...curr, intervention_type: incidentType }))
-              }
+              onClick={() => setCreateInterventionForm((curr) => ({ ...curr, intervention_type: incidentType }))}
             >
               {incidentType}
             </div>
@@ -244,11 +236,7 @@ const InterventionPage: NextPage = () => {
           <div className="flex space-x-2">
             {tmpInterventionMedias.map((media, index) => (
               <div key={`tmpInterventionMedia-${index}`} className="flex flex-col">
-                <img
-                  className="aspect-square max-w-[5rem]"
-                  src={URL.createObjectURL(media.file)}
-                  alt={media.file.name}
-                />
+                <img className="aspect-square max-w-[5rem]" src={URL.createObjectURL(media.file)} alt={media.file.name} />
                 <p>{media.file.name}</p>
                 <input
                   type="text"
@@ -267,9 +255,7 @@ const InterventionPage: NextPage = () => {
         <button
           className="bg-teal-500 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded disabled:bg-gray-500"
           disabled={
-            !createInterventionForm?.cause ||
-            !createInterventionForm?.intervention_type ||
-            !createInterventionForm?.property_id
+            !createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id
           }
           onClick={createIntervention}
         >
@@ -335,7 +321,7 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
     fetchInterventionFiles();
 
     return () => {
-      console.log('revokedObjectURLs')
+      console.log("revokedObjectURLs");
       URL.revokeObjectURL(quotationFileURL);
       URL.revokeObjectURL(interventionBillFileURL);
 
@@ -547,17 +533,10 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
 
           <div className="border m-2 p-2 flex flex-col">
             <p>Upload quotation pdf</p>
-            <input
-              id="quotation_file"
-              type="file"
-              accept="application/pdf"
-              onChange={handleTmpQuotationFileUpload}
-            />
+            <input id="quotation_file" type="file" accept="application/pdf" onChange={handleTmpQuotationFileUpload} />
 
             <div className="max-w-[5rem]">
-              {tmpQuotationFile && (
-                <embed src={URL.createObjectURL(tmpQuotationFile)} type="application/pdf" />
-              )}
+              {tmpQuotationFile && <embed src={URL.createObjectURL(tmpQuotationFile)} type="application/pdf" />}
             </div>
 
             <button
@@ -588,9 +567,7 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
         <div>
           <p>intervention_bill_path : {intervention.intervention_bill_path ?? "null"}</p>
           <p>intervention_bill_status : {String(intervention.intervention_bill_status)}</p>
-          <p>
-            intervention_bill_owner_validation : {String(intervention.intervention_bill_owner_validation)}
-          </p>
+          <p>intervention_bill_owner_validation : {String(intervention.intervention_bill_owner_validation)}</p>
           <p>payment_status : {String(intervention.payment_status)}</p>
           <p>payment_id : {intervention.payment_id ?? "null"}</p>
 
@@ -604,9 +581,7 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
             />
 
             <div className="max-w-[5rem]">
-              {tmpInterventionBillFile && (
-                <embed src={URL.createObjectURL(tmpInterventionBillFile)} type="application/pdf" />
-              )}
+              {tmpInterventionBillFile && <embed src={URL.createObjectURL(tmpInterventionBillFile)} type="application/pdf" />}
             </div>
 
             <button
@@ -635,11 +610,7 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
         <div className="flex space-x-2">
           {intervention.intervention_medias.map((media: MediaWithDescription) => (
             <div>
-              <img
-                className="aspect-square max-w-[10rem]"
-                src={interventionMediaURLMap[media.filepath]}
-                alt={media.filepath}
-              />
+              <img className="aspect-square max-w-[10rem]" src={interventionMediaURLMap[media.filepath]} alt={media.filepath} />
               <p>{media.description}</p>
             </div>
           ))}

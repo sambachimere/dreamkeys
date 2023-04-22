@@ -494,6 +494,26 @@ export interface Database {
         }
         Returns: Record<string, unknown>
       }
+      get_user_annually_profit: {
+        Args: {
+          p_user_id: string
+          p_year: string
+        }
+        Returns: {
+          date: string
+          profit: number
+        }[]
+      }
+      get_user_monthly_profit: {
+        Args: {
+          p_user_id: string
+          p_month: string
+        }
+        Returns: {
+          date: string
+          profit: number
+        }[]
+      }
       get_user_monthly_profit_by_property: {
         Args: {
           p_user_id: string
@@ -501,8 +521,8 @@ export interface Database {
           p_property_id: number
         }
         Returns: {
-          month: string
-          total_profit: number
+          date: string
+          profit: number
         }[]
       }
       get_user_profile: {
