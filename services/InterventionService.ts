@@ -72,9 +72,7 @@ export async function updateInterventionById({
   return data as Intervention["Row"];
 }
 
-export async function deleteInterventionById(params: {
-  interventionId: Intervention["Row"]["intervention_id"];
-}) {
+export async function deleteInterventionById(params: { interventionId: Intervention["Row"]["intervention_id"] }) {
   if (!params.interventionId) {
     console.warn("Unable to delete intervention: Missing params");
     return;
