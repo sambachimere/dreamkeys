@@ -4,84 +4,68 @@ import type { NextPage } from "next";
 import Link from "next/link";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
-import { getOwnerMonthlyProfit, getOwnerAnnuallyProfit } from "@/services/PaymentsService";
+import {
+  getOwnerMonthlyProfitByDatetime,
+  GetOwnerMonthlyProfitByDatetime,
+  getOwnerAnnualProfitByDatetime,
+} from "@/services/PaymentsService";
+import { getUserCurrentApplicationCount } from "@/services/ApplicationService";
+import { getUserCurrentInterventionCount } from "@/services/InterventionService";
+import { Profiles } from "@/services/ProfileService";
+import { format, subMonths } from "date-fns";
 
 const OwnerPage: NextPage = () => {
   const session = useSession();
-  const [currentDate, setCurrentDate] = useState({ year: 0, month: 0 });
+  const [applicationCount, setApplicationCount] = useState(null);
+  const [interventionCount, setInterventionCount] = useState(null);
+  const [ownerMonthlyProfitByMonth, setOwnerMonthlyProfitByMonth] = useState<GetOwnerMonthlyProfitByDatetime>([]);
   const [currentYearProfit, setCurrentYearProfit] = useState(0);
-  const [lastSixMonthsProfits, setLastSixMonthsProfits] = useState([]);
   const [currentMonthlyProfit, setCurrentMonthlyProfit] = useState(0);
 
   useEffect(() => {
-    setCurrentDate({ year: new Date().getFullYear(), month: new Date().getMonth() + 1 });
+    if (!session?.user?.id) {
+      return;
+    }
+
+    fetchUserPropertyApplicationCount(session.user.id);
+    fetchUserPropertyInterventionCount(session.user.id);
+    fetchOwnerMonthlyProfit(session.user.id);
+    fetchOwnerAnnualProfit(session.user.id);
   }, [session]);
 
-  useEffect(() => {
-    async function fetchOwnerCurrentMonthlyProfit() {
-      const ownerCurrentMonthlyProfit = await retrieveOwnerCurrentMonthlyProfit(
-        currentDate.year,
-        currentDate.month,
-        session?.user?.id
-      );
-      setCurrentMonthlyProfit(ownerCurrentMonthlyProfit?.profit);
-    }
-    fetchOwnerCurrentMonthlyProfit();
-
-    let startYear = currentDate.month >= 6 ? currentDate.year : currentDate.year - 1;
-    let startMonth = currentDate.month >= 6 ? currentDate.month - 5 : 12 - (6 - (currentDate.month + 1));
-    retrieveOwnerLastSixMonthsProfits(startYear, startMonth, currentDate.year, currentDate.month, session?.user?.id);
-
-    retrieveOwnerCurrentYearProfit(currentDate.year, 1, session?.user?.id);
-  }, [currentDate]);
-
-  async function retrieveOwnerCurrentYearProfit(year, month, ownerId) {
-    let currentYearProfit = await getOwnerAnnuallyProfit({ year: year, month: month, ownerId: ownerId });
-    setCurrentYearProfit(currentYearProfit);
+  async function fetchUserPropertyApplicationCount(userId: Profiles["Row"]["profile_id"]) {
+    const applicationCount = await getUserCurrentApplicationCount({ userId });
+    setApplicationCount(applicationCount);
   }
 
-  async function retrieveOwnerLastSixMonthsProfits(startYear, startMonth, endYear, endMonth, ownerId) {
-    let _ownerLastSixMonthsProfits = [];
-    let yearLeft = endYear - startYear;
-    let _startMonth = startMonth;
-
-    for (let i = startYear; i <= endYear; i++) {
-      let _endMonth = yearLeft !== 0 ? 12 : endMonth;
-      for (let y = _startMonth; y <= _endMonth; y++) {
-        const _monthlyProfit = await retrieveOwnerCurrentMonthlyProfit(i, y, ownerId);
-
-        // console.log("Monthly profit:", _monthlyProfit);
-        if (_monthlyProfit?.profit !== undefined && _monthlyProfit?.date !== undefined) {
-          const options = { month: "long" };
-          const month = Intl.DateTimeFormat("fr-FR", options).format(new Date(_monthlyProfit.date));
-          const year = new Date(_monthlyProfit.date).getFullYear();
-          const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
-
-          _monthlyProfit.formattedDate = formattedDate;
-          _ownerLastSixMonthsProfits.push(_monthlyProfit);
-        }
-      }
-      yearLeft--;
-      _startMonth = 1;
-    }
-
-    // console.log("Profits by month:", _ownerLastSixMonthsProfits);
-
-    setLastSixMonthsProfits(_ownerLastSixMonthsProfits);
+  async function fetchUserPropertyInterventionCount(userId: Profiles["Row"]["profile_id"]) {
+    const interventionCount = await getUserCurrentInterventionCount({ userId });
+    setInterventionCount(interventionCount);
   }
 
-  async function retrieveOwnerCurrentMonthlyProfit(currentYear, currentMonth, ownerId) {
-    const monthlyProfit = await getOwnerMonthlyProfit({
-      year: currentYear,
-      month: currentMonth,
-      ownerId: ownerId,
-    });
+  async function fetchOwnerAnnualProfit(ownerId: Profiles["Row"]["profile_id"]) {
+    const startDate = new Date().toISOString();
+    const ownerAnnualProfit = await getOwnerAnnualProfitByDatetime({ startDate, endDate: startDate, ownerId });
 
-    if (!monthlyProfit) {
-      return console.warn("No monthly profit retrieved");
+    if (!ownerAnnualProfit) {
+      return;
     }
 
-    return monthlyProfit;
+    setCurrentYearProfit(ownerAnnualProfit[ownerAnnualProfit.length - 1].total_profit);
+  }
+
+  async function fetchOwnerMonthlyProfit(ownerId: Profiles["Row"]["profile_id"]) {
+    const startDate = subMonths(new Date(), 6).toISOString();
+    const endDate = new Date().toISOString();
+
+    const ownerMonthlyProfit = await getOwnerMonthlyProfitByDatetime({ startDate, endDate, ownerId });
+
+    if (!ownerMonthlyProfit) {
+      return;
+    }
+
+    setOwnerMonthlyProfitByMonth(ownerMonthlyProfit);
+    setCurrentMonthlyProfit(ownerMonthlyProfit[ownerMonthlyProfit.length - 1].total_profit);
   }
 
   return (
@@ -91,8 +75,14 @@ const OwnerPage: NextPage = () => {
           <h2>Owner home</h2>
           <div className="w-full flex justify-center space-x-4 mt-2">
             <Link href="owner/properties">Properties</Link>
-            <Link href="owner/interventions">Intervention</Link>
-            <Link href="owner/tenant-search">Recherche de locataires</Link>
+            <Link href="owner/interventions">
+              Intervention
+              <span className="m-2 px-2 py-1 rounded-lg bg-orange-400">{interventionCount}</span>
+            </Link>
+            <Link href="owner/tenant-search">
+              Recherche de locataires
+              <span className="m-2 px-2 py-1 rounded-lg bg-orange-400">{applicationCount}</span>
+            </Link>
             <Link href="owner/paiements">Soldes et paiements</Link>
           </div>
         </header>
@@ -117,7 +107,7 @@ const OwnerPage: NextPage = () => {
           <div className="flex justify-between space-x-5">
             <div className="border p-5 space-y-10 w-full">
               <div className="space-y-2">
-                <h3 className="text-xl">Bénéfices sur l'année {currentDate.year}</h3>
+                <h3 className="text-xl">Bénéfices sur l'année {format(new Date(), "yyyy")}</h3>
                 <p className="text-5xl text-[#24b47e]">{currentYearProfit}€</p>
               </div>
 
@@ -136,15 +126,15 @@ const OwnerPage: NextPage = () => {
             <div className="border p-5 w-full flex flex-col justify-between">
               <div className="space-y-2">
                 <h3 className="text-xl text-center text-[#24b47e]">
-                  Vos bénéfices sur les {lastSixMonthsProfits.length} derniers mois
+                  Vos bénéfices sur les {ownerMonthlyProfitByMonth.length} derniers mois
                 </h3>
               </div>
 
               <div className="flex justify-around space-x-4 text-center">
-                {lastSixMonthsProfits.map((profit, index) => (
-                  <div key={index} className="">
-                    <p>{profit?.formattedDate}</p>
-                    <p className="font-bold text-[#24b47e] text-xl">{profit?.profit}€</p>
+                {ownerMonthlyProfitByMonth.map((profit, index) => (
+                  <div key={`owner-${session?.user?.id}-${profit.month}`} className="">
+                    <p>{format(new Date(profit.month), "MMMM yyyy")}</p>
+                    <p className="font-bold text-[#24b47e] text-xl">{profit.total_profit}€</p>
                   </div>
                 ))}
               </div>

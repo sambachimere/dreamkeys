@@ -1,5 +1,5 @@
 import { Applications, createApplication, deleteApplication, getApplicationsByUserId } from "@/services/ApplicationService";
-import { Guarantor } from "@/services/GuarantorService";
+import { Guarantors } from "@/services/GuarantorService";
 import { Profiles } from "@/services/ProfileService";
 import { Properties, getAllProperties } from "@/services/PropertiesService";
 import { getTenantFilesByUserId } from "@/services/TenantFilesService";
@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 
 type TenantFileWithAllRelations = TenantFiles["Row"] & {
   tenants?: (Tenants["Row"] & {
-    guarantors?: Guarantor["Row"][];
+    guarantors?: Guarantors["Row"][];
   })[];
 };
 

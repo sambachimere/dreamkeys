@@ -494,6 +494,17 @@ export interface Database {
         }
         Returns: Record<string, unknown>
       }
+      get_user_annual_profit_by_datetime: {
+        Args: {
+          p_user_id: string
+          p_start_datetime: string
+          p_end_datetime: string
+        }
+        Returns: {
+          month: string
+          total_profit: number
+        }[]
+      }
       get_user_annually_profit: {
         Args: {
           p_user_id: string
@@ -504,6 +515,18 @@ export interface Database {
           profit: number
         }[]
       }
+      get_user_current_application_count: {
+        Args: {
+          p_user_id: string
+        }
+        Returns: number
+      }
+      get_user_current_intervention_count: {
+        Args: {
+          p_user_id: string
+        }
+        Returns: number
+      }
       get_user_monthly_profit: {
         Args: {
           p_user_id: string
@@ -512,6 +535,17 @@ export interface Database {
         Returns: {
           date: string
           profit: number
+        }[]
+      }
+      get_user_monthly_profit_by_datetime: {
+        Args: {
+          p_user_id: string
+          p_start_datetime: string
+          p_end_datetime: string
+        }
+        Returns: {
+          month: string
+          total_profit: number
         }[]
       }
       get_user_monthly_profit_by_property: {

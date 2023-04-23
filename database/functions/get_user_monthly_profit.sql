@@ -19,10 +19,10 @@ BEGIN
                     ELSE -payments.amount
                 END
             ) AS profit
-        FROM 
+        FROM
             payments
         WHERE
-            DATE_TRUNC('month', payments."date"::TIMESTAMP) = p_month
+            DATE_TRUNC('month', payments."date"::TIMESTAMP) = DATE_TRUNC('month', p_month::TIMESTAMP)
         GROUP BY
             DATE_TRUNC('month', payments."date"::TIMESTAMP)
     );

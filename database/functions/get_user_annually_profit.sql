@@ -19,14 +19,18 @@ BEGIN
                 ELSE -payments.amount
             END
         ) AS profit
-FROM
-    payments
-WHERE
-    DATE_TRUNC('year', payments."date"::TIMESTAMP) = p_year
-GROUP BY
-    DATE_TRUNC('month', payments."date"::TIMESTAMP)
-ORDER BY
-    DATE_TRUNC('month', payments."date"::TIMESTAMP)
+        FROM
+            payments
+        WHERE
+            DATE_TRUNC('year', payments."date"::TIMESTAMP) = DATE_TRUNC('year', p_year::TIMESTAMP)
+            AND (
+                payments.receiver = p_user_id
+                OR payments.sender = p_user_id
+            )
+        GROUP BY
+            DATE_TRUNC('month', payments."date"::TIMESTAMP)
+        ORDER BY
+            DATE_TRUNC('month', payments."date"::TIMESTAMP)
     );
 END;
 $get_user_annually_profit$ LANGUAGE plpgsql SECURITY DEFINER;

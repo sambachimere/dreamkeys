@@ -1,5 +1,6 @@
 import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
+import { Profiles } from "./ProfileService";
 
 export type Intervention = Database["public"]["Tables"]["interventions"];
 
@@ -158,4 +159,21 @@ export async function deleteInterventionFile(filepath: string) {
     console.warn(error);
     throw error;
   }
+}
+
+export async function getUserCurrentInterventionCount(params: { userId: Profiles["Row"]["profile_id"] }) {
+  if (!params.userId) {
+    console.warn("Unable to retrieve interventions: Missing params");
+    return;
+  }
+
+  const { data: interventionCount, error } = await supabase //
+    .rpc("get_user_current_intervention_count", { p_user_id: params.userId });
+
+  if (error) {
+    console.warn(error);
+    return -1;
+  }
+
+  return interventionCount;
 }

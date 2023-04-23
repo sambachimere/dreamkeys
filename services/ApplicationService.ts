@@ -4,7 +4,7 @@ import { supabase } from "@/utils/supabase";
 import { TenantFiles } from "./TenantFilesService";
 import { Properties } from "./PropertiesService";
 import { Tenants } from "./TenantService";
-import { Guarantor } from "./GuarantorService";
+import { Guarantors } from "./GuarantorService";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 
 export type Applications = Database["public"]["Tables"]["applications"];
@@ -13,7 +13,7 @@ export type ApplicationWithAllRelations = Applications["Row"] & {
   tenant_files: TenantFiles["Row"] & {
     profiles: Profiles["Row"];
     tenants?: (Tenants["Row"] & {
-      guarantors?: Guarantor["Row"][];
+      guarantors?: Guarantors["Row"][];
     })[];
   };
 };
@@ -144,4 +144,20 @@ export async function deleteApplication(params: { applicationId: Applications["R
   }
 
   return data;
+}
+
+export async function getUserCurrentApplicationCount(params: { userId: Profiles["Row"]["profile_id"] }) {
+  if (!params.userId) {
+    return console.warn("Unable to retrieve user application count: Missing params");
+  }
+
+  const { data: applicationCount, error } = await supabase //
+    .rpc("get_user_current_application_count", { p_user_id: params.userId });
+
+  if (error) {
+    console.warn(error);
+    return -1;
+  }
+
+  return applicationCount;
 }

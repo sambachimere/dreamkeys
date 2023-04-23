@@ -24,7 +24,7 @@ BEGIN
             ON profiles.profile_id = properties.owner_id
             AND profile_id = p_user_id
         WHERE
-            date_trunc('month', payments."date"::TIMESTAMP) = date_trunc('month', p_month)
+            date_trunc('month', payments."date"::TIMESTAMP) = date_trunc('month', p_month::TIMESTAMP)
         GROUP BY
               payments.property_id
             , payments."date"

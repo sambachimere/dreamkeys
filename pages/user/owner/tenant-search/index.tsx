@@ -1,4 +1,4 @@
-import { ApplicationWithAllRelations, getApplicationsByOwnerId } from "@/services/ApplicationService";
+import { ApplicationWithAllRelations, Applications, getApplicationsByOwnerId } from "@/services/ApplicationService";
 import { PropertiesWithAllRelations, getUserPropertiesWithAllRelations } from "@/services/PropertiesService";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
@@ -42,6 +42,30 @@ const TenantSearchPage: NextPage = () => {
     }
   }
 
+  function getTenantTotalSalary(application: ApplicationWithAllRelations) {
+    return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(
+      application.tenant_files.tenants.reduce((cumul, tenant) => cumul + tenant.salary, 0)
+    );
+  }
+
+  function getGuarantCount(application: ApplicationWithAllRelations) {
+    return application.tenant_files.tenants.reduce((cumul, tenant) => {
+      const _guarantCount = tenant.guarantors.length;
+
+      return cumul + _guarantCount;
+    }, 0);
+  }
+
+  function getGuarantorTotalSalary(application: ApplicationWithAllRelations) {
+    return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(
+      application.tenant_files.tenants.reduce((cumul, tenant) => {
+        const _guarantSalaryCumul = tenant.guarantors.reduce((guarantorCumul, guarantor) => guarantorCumul + guarantor.salary, 0);
+
+        return cumul + _guarantSalaryCumul;
+      }, 0)
+    );
+  }
+
   return (
     <div className="flex flex-col p-4">
       <p>TenantSearchPage</p>
@@ -68,12 +92,14 @@ const TenantSearchPage: NextPage = () => {
 
             <p>Candidatures</p>
             <div className="flex flex-col p-4">
-              <div className="border grid grid-cols-[1fr_2fr_3fr_3fr_2fr_2fr_1fr_3fr] justify-items-center">
+              <div className="border grid grid-cols-[1fr_2fr_3fr_3fr_1fr_2fr_1fr_2fr_1fr_3fr] justify-items-center">
                 <p className="w-full flex justify-center items-center text-center border">ID</p>
                 <p className="w-full flex justify-center items-center text-center border">Nom du dossier</p>
                 <p className="w-full flex justify-center items-center text-center border">Date de debut</p>
                 <p className="w-full flex justify-center items-center text-center border">Date de fin</p>
+                <p className="w-full flex justify-center items-center text-center border">Nombre de locataires</p>
                 <p className="w-full flex justify-center items-center text-center border">Revenu total des locataires</p>
+                <p className="w-full flex justify-center items-center text-center border">Nombre de garants</p>
                 <p className="w-full flex justify-center items-center text-center border">Revenu total des garants</p>
                 <p className="w-full flex justify-center items-center text-center border">Status</p>
                 <p className="w-full flex justify-center items-center text-center border">Status</p>
@@ -83,7 +109,7 @@ const TenantSearchPage: NextPage = () => {
                   property.applications.map((application) => (
                     <div
                       key={`application-${application.application_id}`}
-                      className="grid grid-cols-[1fr_2fr_3fr_3fr_2fr_2fr_1fr_3fr] gap-0 justify-items-center"
+                      className="grid grid-cols-[1fr_2fr_3fr_3fr_1fr_2fr_1fr_2fr_1fr_3fr] gap-0 justify-items-center"
                     >
                       <div className="w-full flex justify-center items-center p-3 border overflow-hidden">
                         {application.application_id}
@@ -98,19 +124,16 @@ const TenantSearchPage: NextPage = () => {
                         {format(new Date(application.tenant_files.rental_end_date), "yyyy-MM-dd")}
                       </div>
                       <div className="w-full flex justify-center items-center p-3 border overflow-hidden">
-                        {new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(
-                          application.tenant_files.tenants.reduce((cumul, tenant) => cumul + tenant.salary, 0)
-                        )}
+                        {application.tenant_files.tenants.length}
                       </div>
                       <div className="w-full flex justify-center items-center p-3 border overflow-hidden">
-                        {new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(
-                          application.tenant_files.tenants.reduce(
-                            (cumul, tenant) =>
-                              cumul +
-                              tenant.guarantors.reduce((guarantorCumul, guarantor) => guarantorCumul + guarantor.salary, 0),
-                            0
-                          )
-                        )}
+                        {getTenantTotalSalary(application as ApplicationWithAllRelations)}
+                      </div>
+                      <div className="w-full flex justify-center items-center p-3 border overflow-hidden">
+                        {getGuarantCount(application as ApplicationWithAllRelations)}
+                      </div>
+                      <div className="w-full flex justify-center items-center p-3 border overflow-hidden">
+                        {getGuarantorTotalSalary(application as ApplicationWithAllRelations)}
                       </div>
                       <div className="w-full flex justify-center items-center p-3 border overflow-hidden">
                         {getApplicationStatusLabel(application.status as ApplicationStatuses)}

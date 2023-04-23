@@ -2,9 +2,11 @@ import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
 
 import { round10 } from "@/utils/math";
+import { Profiles } from "./ProfileService";
 
 export type Payments = Database["public"]["Tables"]["payments"];
 
+export type GetOwnerMonthlyGainsByProperty = Awaited<ReturnType<typeof getOwnerMonthlyGainsByProperty>>;
 export async function getOwnerMonthlyGainsByProperty(params: { year; month; propertyId: number; ownerId }) {
   // console.log("[getOwnerMonthlyGainsByProperty] params: ", params);
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
@@ -32,6 +34,7 @@ export async function getOwnerMonthlyGainsByProperty(params: { year; month; prop
   return data as Payments["Row"][];
 }
 
+export type GetOwnerMonthlySpendingsByProperty = Awaited<ReturnType<typeof getOwnerMonthlySpendingsByProperty>>;
 export async function getOwnerMonthlySpendingsByProperty(params: { year; month; propertyId: number; ownerId }) {
   // console.log("[getOwnerMonthlyGainsByProperty] params: ", params);
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
@@ -59,6 +62,7 @@ export async function getOwnerMonthlySpendingsByProperty(params: { year; month; 
   return data as Payments["Row"][];
 }
 
+export type GetOwnerMonthlyProfitByProperty = Awaited<ReturnType<typeof getOwnerMonthlyProfitByProperty>>;
 export async function getOwnerMonthlyProfitByProperty(params: { year; month; propertyId: number; ownerId }) {
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
   const currentMonth = `${currentMonthStr}-01`;
@@ -83,17 +87,54 @@ export async function getOwnerMonthlyProfitByProperty(params: { year; month; pro
   return result;
 }
 
+export type GetOwnerMonthlyProfitByDatetime = Awaited<ReturnType<typeof getOwnerMonthlyProfitByDatetime>>;
+export async function getOwnerMonthlyProfitByDatetime(params: {
+  startDate: string;
+  endDate: string;
+  ownerId: Profiles["Row"]["profile_id"];
+}) {
+  const { data, error, status } = await supabase.rpc("get_user_monthly_profit_by_datetime", {
+    p_user_id: params.ownerId,
+    p_start_datetime: params.startDate,
+    p_end_datetime: params.endDate,
+  });
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  return data;
+}
+
+export type GetOwnerAnnualProfitByDatetime = Awaited<ReturnType<typeof getOwnerAnnualProfitByDatetime>>;
+export async function getOwnerAnnualProfitByDatetime(params: {
+  startDate: string;
+  endDate: string;
+  ownerId: Profiles["Row"]["profile_id"];
+}) {
+  const { data, error, status } = await supabase.rpc("get_user_annual_profit_by_datetime", {
+    p_user_id: params.ownerId,
+    p_start_datetime: params.startDate,
+    p_end_datetime: params.endDate,
+  });
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  return data;
+}
+
+
+export type GetOwnerMonthlyProfit = Awaited<ReturnType<typeof getOwnerMonthlyProfit>>;
 export async function getOwnerMonthlyProfit(params: { year; month; ownerId }) {
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
   const currentMonth = `${currentMonthStr}-01`;
-
-  // console.log("currentMonth: ", currentMonth);
 
   const { data, error, status } = await supabase.rpc("get_user_monthly_profit", {
     p_user_id: params.ownerId,
     p_month: currentMonth,
   });
-  // console.log("getOwnerMonthlyProfit data: ", data);
 
   if (error && status !== 406) {
     console.warn(error);
@@ -110,11 +151,10 @@ export async function getOwnerMonthlyProfit(params: { year; month; ownerId }) {
   return result;
 }
 
-export async function getOwnerAnnuallyProfit(params: { year; month; ownerId }) {
-  const currentYearStr = new Date(params.year, params.month).toISOString().slice(0, 7);
+export type GetOwnerAnnuallyProfit = Awaited<ReturnType<typeof getOwnerAnnuallyProfit>>;
+export async function getOwnerAnnuallyProfit(params: { year: number; ownerId }) {
+  const currentYearStr = new Date(params.year).toISOString().slice(0, 7);
   const currentYear = `${currentYearStr}-01`;
-
-  console.log("currentYear: ", currentYear);
 
   const { data, error, status } = await supabase.rpc("get_user_annually_profit", {
     p_user_id: params.ownerId,
@@ -125,6 +165,7 @@ export async function getOwnerAnnuallyProfit(params: { year; month; ownerId }) {
   if (error && status !== 406) {
     console.warn(error);
   }
+
   if (!data) {
     return null;
   }

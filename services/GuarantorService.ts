@@ -1,8 +1,8 @@
 import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
-import { Tenant } from "./TenantService";
+import { Tenants } from "./TenantService";
 
-export type Guarantor = Database["public"]["Tables"]["guarantors"];
+export type Guarantors = Database["public"]["Tables"]["guarantors"];
 
 export async function getGuarantorsByTenantFileId(params: { tenantFileId: string }) {
   if (!params.tenantFileId) {
@@ -17,7 +17,7 @@ export async function getGuarantorsByTenantFileId(params: { tenantFileId: string
 
   const guarantorsWithTenant = (data as any)?.[0]?.tenants?.flatMap?.((tenant) =>
     tenant.guarantors.flatMap((guarantor) => guarantor)
-  ) as (Guarantor["Row"] & { tenants: Tenant["Row"] })[];
+  ) as (Guarantors["Row"] & { tenants: Tenants["Row"] })[];
 
   if (error && status !== 406) {
     console.warn(error);
@@ -34,7 +34,7 @@ export async function getGuarantorsByTenantFileId(params: { tenantFileId: string
   });
 }
 
-export async function getGuarantorsByTenantIds(params: { tenantIds: Tenant["Row"]["tenant_id"][] }) {
+export async function getGuarantorsByTenantIds(params: { tenantIds: Tenants["Row"]["tenant_id"][] }) {
   if (!params.tenantIds) {
     console.warn("Unable to retrieve tenant's guarantors : Missing params");
     return;
@@ -52,7 +52,7 @@ export async function getGuarantorsByTenantIds(params: { tenantIds: Tenant["Row"
   return data;
 }
 
-export async function createGuarantor(params: { guarantor: Guarantor["Insert"] }) {
+export async function createGuarantor(params: { guarantor: Guarantors["Insert"] }) {
   if (!params.guarantor) {
     console.warn("No guarantor to create");
     return;
@@ -68,10 +68,10 @@ export async function createGuarantor(params: { guarantor: Guarantor["Insert"] }
     console.warn(error);
   }
 
-  return data as Guarantor["Row"];
+  return data as Guarantors["Row"];
 }
 
-export async function updateGuarantor(params: { guarantor: Guarantor["Update"] }) {
+export async function updateGuarantor(params: { guarantor: Guarantors["Update"] }) {
   if (!params.guarantor.guarantor_id) {
     console.warn("Unable to update guarantor: Missing params");
     return;
@@ -93,10 +93,10 @@ export async function updateGuarantor(params: { guarantor: Guarantor["Update"] }
     console.warn(error);
   }
 
-  return data as Guarantor["Row"];
+  return data as Guarantors["Row"];
 }
 
-export async function deleteGuarantorById(params: { guarantorId: Guarantor["Row"]["guarantor_id"] }) {
+export async function deleteGuarantorById(params: { guarantorId: Guarantors["Row"]["guarantor_id"] }) {
   if (!params.guarantorId) {
     console.warn("Unable to delete guarantor: Missing params");
     return;
