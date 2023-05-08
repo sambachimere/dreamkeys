@@ -10,7 +10,7 @@ export function Header({ children }: HeaderProps) {
       <div className="">
         <h3>User :</h3>
         <div className="space-x-4">
-          <Link href="/user">Account</Link>
+          {/* <Link href="/user">Account</Link> */}
           <Link href="/user/tenant">Locataire</Link>
           <Link href="/user/owner">Proprietaire</Link>
         </div>

@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useSession } from "@supabase/auth-helpers-react";
+import { format, subMonths } from "date-fns";
 import type { NextPage } from "next";
 import Link from "next/link";
+import { HomeModernIcon, ChevronRightIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
 import {
@@ -12,7 +14,7 @@ import {
 import { getUserCurrentApplicationCount } from "@/services/ApplicationService";
 import { getUserCurrentInterventionCount } from "@/services/InterventionService";
 import { Profiles } from "@/services/ProfileService";
-import { format, subMonths } from "date-fns";
+import { Compte, Incident, Logement, Parrainage, Virement } from "@/components/UI/LiensRapides";
 
 const OwnerPage: NextPage = () => {
   const session = useSession();
@@ -70,75 +72,139 @@ const OwnerPage: NextPage = () => {
 
   return (
     <AuthGuard>
-      <div className="w-full h-full flex flex-col items-center">
+      {/* <div className="w-full h-full flex flex-col items-center">
         <header className="flex flex-col justify-center m-4 text-center">
           <h2>Owner home</h2>
           <div className="w-full flex justify-center space-x-4 mt-2">
-            <Link href="owner/properties">Properties</Link>
-            <Link href="owner/interventions">
-              Intervention
-              <span className="m-2 px-2 py-1 rounded-lg bg-orange-400">{interventionCount}</span>
-            </Link>
             <Link href="owner/tenant-search">
               Recherche de locataires
               <span className="m-2 px-2 py-1 rounded-lg bg-orange-400">{applicationCount}</span>
             </Link>
-            <Link href="owner/paiements">Soldes et paiements</Link>
+            <Link href="owner/interventions">
+              Intervention
+              <span className="m-2 px-2 py-1 rounded-lg bg-orange-400">{interventionCount}</span>
+            </Link>
           </div>
         </header>
-      </div>
+      </div> */}
 
-      <div className="m-10 space-y-10">
-        <h1 className="text-5xl">Bonjour Joël !</h1>
+      <div className="m-5 space-y-10">
+        <h1 className="text-5xl font-semibold">Bonjour Joël !</h1>
 
-        <div className="space-y-5">
-          <div className="flex items-center space-x-4 text-3xl">
-            <div className="w-5 h-5 bg-white" />
-            <h1>Recherche de locataire</h1>
+        <div className="flex items-center space-x-6">
+          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-[343px]">
+            <p>Montant viré sur votre compte ce mois-ci</p>
+            <div className="text-greenDK flex items-center justify-between">
+              <HomeModernIcon className="h-9 w-9 shrink-0 text-greenDK" aria-hidden="true" />
+              <p className="text-4xl font-bold">{currentMonthlyProfit}€</p>
+              <Link href="owner/paiements" className="border border-greenDK px-4 py-2 rounded-full">
+                Détail
+              </Link>
+            </div>
+            <p className="text-grayDK">Pas d'intervention en Avril 2023</p>
+          </div>
+          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-[343px]">
+            <p>Total depuis le début de {format(new Date(), "yyyy")}</p>
+            <div className="text-greenDK flex items-center justify-between">
+              <HomeModernIcon className="h-9 w-9 shrink-0 text-greenDK" aria-hidden="true" />
+              <p className="text-4xl font-bold">{currentYearProfit}€</p>
+              <div className="w-4" />
+            </div>
+            <p className="text-grayDK">0 jour de vacance locative</p>
+          </div>
+          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-[343px]">
+            <p>Suivi des versements</p>
+            <div className="space-y-5">
+              <div className="flex items-center justify-between space-x-6">
+                <div className="w-full">
+                  <div className="w-full flex items-center justify-between">
+                    <p className="text-start text-grayDK">Janvier</p>
+                    <p className="text-start text-greenDK">100%</p>
+                  </div>
+                  <div className="w-full h-2 bg-greenDK rounded-full" />
+                </div>
+                <div className="w-full">
+                  <div className="w-full flex items-center justify-between">
+                    <p className="text-start text-grayDK">Février</p>
+                    <p className="text-start text-greenDK">100%</p>
+                  </div>
+                  <div className="w-full h-2 bg-greenDK rounded-full" />
+                </div>
+              </div>
+              <div className="flex items-center justify-between space-x-6">
+                <div className="w-full">
+                  <div className="w-full flex items-center justify-between">
+                    <p className="text-start text-grayDK">Mars</p>
+                    <p className="text-start text-greenDK">100%</p>
+                  </div>
+                  <div className="w-full h-2 bg-greenDK rounded-full" />
+                </div>
+                <div className="w-full">
+                  <div className="w-full flex items-center justify-between">
+                    <p className="text-start text-grayDK">Avril</p>
+                    <p className="text-start text-greenDK">100%</p>
+                  </div>
+                  <div className="w-full h-2 bg-greenDK rounded-full" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="space-y-5">
-          <div className="flex items-center space-x-4 text-3xl">
-            <div className="w-5 h-5 bg-white" />
-            <h1>Revenus</h1>
+        <div>
+          <h3 className="text-lg font-semibold mb-2">Notifications</h3>
+
+          <div className="flex items-center space-x-6">
+            <div className="p-5 border-l-[5px] border-greenDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
+              <div className="flex items-center space-x-3">
+                <p className="text-greenDK text-4xl">0</p>
+                <p>nouvelle notifications</p>
+              </div>
+              <div className="flex items-center space-x-2 text-greenDK">
+                <ChevronRightIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
+                <p>Anciennes notifications</p>
+              </div>
+            </div>
+            <div className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
+              <div className="flex items-center space-x-3">
+                <p className="text-orangeDK text-4xl">1</p>
+                <p>transfert en cours</p>
+              </div>
+              <div className="flex items-center space-x-2 text-orangeDK">
+                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <p>Compléter les informations</p>
+              </div>
+            </div>
           </div>
+        </div>
 
-          <div className="flex justify-between space-x-5">
-            <div className="border p-5 space-y-10 w-full">
-              <div className="space-y-2">
-                <h3 className="text-xl">Bénéfices sur l'année {format(new Date(), "yyyy")}</h3>
-                <p className="text-5xl text-[#24b47e]">{currentYearProfit}€</p>
+        <div>
+          <h3 className="text-lg font-semibold mb-2">Lot</h3>
+
+          <div>
+            <div className="flex flex-col items-center p-5 w-[280px] text-center rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
+              <div className="flex flex-col items-center text-grayDK">
+                <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
+                <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
+                <p>Revenez dans quelques instants</p>
               </div>
-
-              <div className="space-y-2">
-                <h3 className="text-xl">Bénéfices sur le mois en cours</h3>
-                <p className="text-5xl text-[#24b47e]">{currentMonthlyProfit}€</p>
-              </div>
-
               <div>
-                <Link className="text-xl text-[#24b47e] underline" href="owner/paiements">
-                  Voir le détails des revenus
-                </Link>
+                <p>66 Avenue des Champs-Élysées, 75008 Paris</p>
+                <p>87 m² - N/C - 1 300 € - #37011</p>
               </div>
             </div>
+          </div>
+        </div>
 
-            <div className="border p-5 w-full flex flex-col justify-between">
-              <div className="space-y-2">
-                <h3 className="text-xl text-center text-[#24b47e]">
-                  Vos bénéfices sur les {ownerMonthlyProfitByMonth.length} derniers mois
-                </h3>
-              </div>
+        <div>
+          <h3 className="text-lg font-semibold mb-2">Liens rapides</h3>
 
-              <div className="flex justify-around space-x-4 text-center">
-                {ownerMonthlyProfitByMonth.map((profit, index) => (
-                  <div key={`owner-${session?.user?.id}-${profit.month}`} className="">
-                    <p>{format(new Date(profit.month), "MMMM yyyy")}</p>
-                    <p className="font-bold text-[#24b47e] text-xl">{profit.total_profit}€</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <div className="flex space-x-3">
+            <Logement />
+            <Virement />
+            <Incident />
+            <Parrainage />
+            <Compte />
           </div>
         </div>
       </div>
