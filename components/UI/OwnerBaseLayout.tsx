@@ -187,10 +187,10 @@ export default function OwnerBaseLayout({ children }) {
                   <ul role="list" className="-mx-2 space-y-2">
                     {navigation.map((item) => (
                       <li key={item.name}>
-                        <a
+                        <Link
                           href={item.href}
                           className={classNames(
-                            item.current ? "bg-gray-50 text-greenDK" : "hover:text-greenDK hover:bg-gray-50",
+                            item.href === router.route ? "bg-gray-50 text-greenDK" : "hover:text-greenDK hover:bg-gray-50",
                             "group flex gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
                           )}
                         >
@@ -202,7 +202,7 @@ export default function OwnerBaseLayout({ children }) {
                             aria-hidden="true"
                           />
                           {item.name}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                     <li>
