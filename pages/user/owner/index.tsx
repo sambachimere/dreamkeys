@@ -72,22 +72,6 @@ const OwnerPage: NextPage = () => {
 
   return (
     <AuthGuard>
-      {/* <div className="w-full h-full flex flex-col items-center">
-        <header className="flex flex-col justify-center m-4 text-center">
-          <h2>Owner home</h2>
-          <div className="w-full flex justify-center space-x-4 mt-2">
-            <Link href="owner/tenant-search">
-              Recherche de locataires
-              <span className="m-2 px-2 py-1 rounded-lg bg-orange-400">{applicationCount}</span>
-            </Link>
-            <Link href="owner/interventions">
-              Intervention
-              <span className="m-2 px-2 py-1 rounded-lg bg-orange-400">{interventionCount}</span>
-            </Link>
-          </div>
-        </header>
-      </div> */}
-
       <div className="m-5 space-y-10">
         <h1 className="text-5xl font-semibold">Bonjour Joël !</h1>
 

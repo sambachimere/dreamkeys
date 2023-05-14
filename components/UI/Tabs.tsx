@@ -1,0 +1,31 @@
+import { useState } from "react";
+
+export function Tabs({ tabsData }) {
+  const [activeTabIndex, setActiveTabIndex] = useState(0);
+
+  return (
+    <div>
+      <div className="flex border-b">
+        {/* Loop through tab data and render button for each. */}
+        {tabsData.map((tab, idx) => {
+          return (
+            <button
+              key={idx}
+              className={`py-2 px-3 border-b transition-colors duration-300 ${
+                idx === activeTabIndex ? "border-teal-500" : "border-transparent hover:border-gray-200"
+              }`}
+              // Change the active tab on click.
+              onClick={() => setActiveTabIndex(idx)}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+      {/* Show active tab content. */}
+      <div className="py-4">
+        <p>{tabsData[activeTabIndex].content}</p>
+      </div>
+    </div>
+  );
+}

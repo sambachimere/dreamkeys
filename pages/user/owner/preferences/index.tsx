@@ -14,7 +14,15 @@ const PreferencesPage: NextPage = (props: Props) => {
 
         <div className="flex items-center space-x-4 text-3xl">
           <button className="">Annuler</button>
+<<<<<<< HEAD
+<<<<<<< HEAD
           <button className="bg-orangeDK">Enregistrer</button>
+=======
+          <button className="bg-orange">Enregistrer</button>
+>>>>>>> 3c21cf7 (wip)
+=======
+          <button className="bg-orangeDK">Enregistrer</button>
+>>>>>>> b985a0d (wip)
         </div>
       </div>
 
@@ -23,8 +31,18 @@ const PreferencesPage: NextPage = (props: Props) => {
 
         <div className="grid grid-cols-3 gap-5">
           <div className="border p-10 text-center flex flex-col items-center space-y-5">
+<<<<<<< HEAD
+<<<<<<< HEAD
             <div className="w-5 h-5 bg-orangeDK" />
             <h3 className="text-2xl text-orangeDK font-medium">Versements</h3>
+=======
+            <div className="w-5 h-5 bg-orange" />
+            <h3 className="text-2xl text-orange font-medium">Versements</h3>
+>>>>>>> 3c21cf7 (wip)
+=======
+            <div className="w-5 h-5 bg-orangeDK" />
+            <h3 className="text-2xl text-orangeDK font-medium">Versements</h3>
+>>>>>>> b985a0d (wip)
             <p>Je veux être alerté à chaque versement DreamKeys vers mon compte bancaire</p>
 
             <div className="text-3xl">
@@ -39,8 +57,18 @@ const PreferencesPage: NextPage = (props: Props) => {
             </div>
           </div>
           <div className="border p-10 text-center flex flex-col items-center space-y-5">
+<<<<<<< HEAD
+<<<<<<< HEAD
             <div className="w-5 h-5 bg-orangeDK" />
             <h3 className="text-2xl text-orangeDK font-medium">Retard de paiement</h3>
+=======
+            <div className="w-5 h-5 bg-orange" />
+            <h3 className="text-2xl text-orange font-medium">Retard de paiement</h3>
+>>>>>>> 3c21cf7 (wip)
+=======
+            <div className="w-5 h-5 bg-orangeDK" />
+            <h3 className="text-2xl text-orangeDK font-medium">Retard de paiement</h3>
+>>>>>>> b985a0d (wip)
             <p>Je veux être alerté à chaque retard de paiement de mes locataires</p>
 
             <div className="text-3xl">
@@ -65,8 +93,18 @@ const PreferencesPage: NextPage = (props: Props) => {
             </div>
           </div>
           <div className="border p-10 text-center flex flex-col items-center space-y-5">
+<<<<<<< HEAD
+<<<<<<< HEAD
             <div className="w-5 h-5 bg-orangeDK" />
             <h3 className="text-2xl text-orangeDK font-medium">Interventions</h3>
+=======
+            <div className="w-5 h-5 bg-orange" />
+            <h3 className="text-2xl text-orange font-medium">Interventions</h3>
+>>>>>>> 3c21cf7 (wip)
+=======
+            <div className="w-5 h-5 bg-orangeDK" />
+            <h3 className="text-2xl text-orangeDK font-medium">Interventions</h3>
+>>>>>>> b985a0d (wip)
             <p>Je veux être alerté dès qu'une intervention a lieu dans un de mes biens</p>
 
             <div className="text-3xl">
