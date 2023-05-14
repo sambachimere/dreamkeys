@@ -37,6 +37,7 @@ import {
   NotificationsSettings,
   Compte,
 } from "@/components/UI/LiensRapides";
+import { useRouter } from "next/router";
 
 const navigation = [
   { name: "Accueil", href: "/user/owner", icon: HomeIcon, current: true },
@@ -61,6 +62,7 @@ function classNames(...classes) {
 }
 
 export default function OwnerBaseLayout({ children }) {
+  const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
@@ -131,7 +133,7 @@ export default function OwnerBaseLayout({ children }) {
                                 <Link
                                   href={item.href}
                                   className={classNames(
-                                    item.current
+                                    item.href === router.route
                                       ? "bg-gray-50 text-indigo-600"
                                       : "text-gray-700 hover:text-indigo-600 hover:bg-gray-50",
                                     "group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold"
@@ -139,7 +141,7 @@ export default function OwnerBaseLayout({ children }) {
                                 >
                                   <item.icon
                                     className={classNames(
-                                      item.current ? "text-indigo-600" : "text-gray-400 group-hover:text-indigo-600",
+                                      item.href === router.route ? "text-indigo-600" : "text-gray-400 group-hover:text-indigo-600",
                                       "h-6 w-6 shrink-0"
                                     )}
                                     aria-hidden="true"
@@ -194,7 +196,7 @@ export default function OwnerBaseLayout({ children }) {
                         >
                           <item.icon
                             className={classNames(
-                              item.current ? "text-greenDK" : "text-gray-400 group-hover:text-greenDK",
+                              item.href === router.route ? "text-greenDK" : "text-gray-400 group-hover:text-greenDK",
                               "h-6 w-6 shrink-0"
                             )}
                             aria-hidden="true"

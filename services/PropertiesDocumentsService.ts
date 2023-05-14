@@ -1,6 +1,6 @@
 import { UserTypes } from "../types/database/UserTypes";
 import { Database } from "@/types/database/schema";
-import { supabase } from "@/utils/supabase";
+import { SUPABASE_PUBLIC_STORAGE_URL, supabase } from "@/utils/supabase";
 import { getProfileByUserId } from "./ProfileService";
 
 export type PropertiesDocuments = Database["public"]["Tables"]["properties_documents"];
@@ -26,10 +26,7 @@ export async function getUserPropertyDocuments(params: { userId: string; propert
   return data;
 }
 
-export async function createPropertyDocuments(params: {
-  userId: string;
-  propertyDocuments: PropertiesDocuments["Insert"][];
-}) {
+export async function createPropertyDocuments(params: { userId: string; propertyDocuments: PropertiesDocuments["Insert"][] }) {
   if (!params.userId) {
     return console.warn("Unable to create property documents: Missing params");
   }
@@ -57,10 +54,7 @@ export async function createPropertyDocuments(params: {
   }
 }
 
-export async function updatePropertyDocuments(params: {
-  userId: string;
-  propertyDocuments: PropertiesDocuments["Update"];
-}) {
+export async function updatePropertyDocuments(params: { userId: string; propertyDocuments: PropertiesDocuments["Update"] }) {
   console.log("updatePropertyDocuments: propertyDocuments", params.propertyDocuments);
 
   if (!params.userId) {
@@ -74,7 +68,7 @@ export async function updatePropertyDocuments(params: {
   const userProfile = await getProfileByUserId({ userId: params.userId });
 
   if (userProfile.type === UserTypes.TENANT) {
-    return console.warn(`Cannot create property documents for current user type: ${UserTypes.TENANT}`);
+    return console.warn(`Cannot update property documents for current user type: ${UserTypes.TENANT}`);
   }
 
   const propertyDocuments = {
@@ -110,11 +104,7 @@ export async function deletePropertyDocuments(params: {
   }
 }
 
-export async function uploadPropertyDocumentMediaFile(
-  propertyDocumentsId: string,
-  folderName: string,
-  file: File
-) {
+export async function uploadPropertyDocumentMediaFile(propertyDocumentsId: string, folderName: string, file: File) {
   const filePath = `${propertyDocumentsId}/${folderName}/${file.name}`;
 
   console.log("filePath: ", filePath);
@@ -130,4 +120,20 @@ export async function uploadPropertyDocumentMediaFile(
 
   return filePath;
 }
+
+export async function deletePropertyDocumentMediaFile(filePath: string) {
+  const { error: deleteError } = await supabase.storage //
+    .from("property-documents")
+    .remove([filePath]);
+
+  if (deleteError) {
+    console.warn(deleteError);
+    throw deleteError;
+  }
+}
+
 // uploadPropertyDocumentMediaFile(38d256d4-5622-4dc6-ae9c-e9ee802458a0, kbis, file);
+
+export function getPropertyDocumentImageSrc({ propertyDocumentImagePath }: { propertyDocumentImagePath: string }) {
+  return `${SUPABASE_PUBLIC_STORAGE_URL}/property-documents/${propertyDocumentImagePath}`;
+}

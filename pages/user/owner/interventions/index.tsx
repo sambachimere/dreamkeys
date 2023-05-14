@@ -89,7 +89,6 @@ const InterventionPage: NextPage = () => {
 
       setTmpInterventionMedias(tmpMedias);
     } catch (error) {
-      // alert("Error uploading avatar!");
       console.warn(error);
     }
   }
