@@ -242,6 +242,8 @@ export interface Database {
           address: string
           construction_year: number | null
           created_at: string | null
+          details: string | null
+          floor: string | null
           floor_count: number | null
           floor_nb: number | null
           geo_coords: Json | null
@@ -260,6 +262,8 @@ export interface Database {
           address: string
           construction_year?: number | null
           created_at?: string | null
+          details?: string | null
+          floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null
           geo_coords?: Json | null
@@ -278,6 +282,8 @@ export interface Database {
           address?: string
           construction_year?: number | null
           created_at?: string | null
+          details?: string | null
+          floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null
           geo_coords?: Json | null
@@ -296,6 +302,8 @@ export interface Database {
       properties_documents: {
         Row: {
           created_at: string | null
+          energy_diagnostic_path: string | null
+          energy_diagnostic_status: string | null
           housing_insurance_path: string | null
           housing_insurance_status: boolean | null
           kbis_path: string | null
@@ -312,8 +320,8 @@ export interface Database {
           owner_rib_status: boolean | null
           property_documents_id: number
           property_id: number
-          "rules_of_co-ownership_path": string | null
-          "rules_of_co-ownership_status": boolean | null
+          rules_of_co_ownership_path: string | null
+          rules_of_co_ownership_status: boolean | null
           sci_path: string | null
           sci_status: boolean | null
           title_deed_path: string | null
@@ -321,6 +329,8 @@ export interface Database {
         }
         Insert: {
           created_at?: string | null
+          energy_diagnostic_path?: string | null
+          energy_diagnostic_status?: string | null
           housing_insurance_path?: string | null
           housing_insurance_status?: boolean | null
           kbis_path?: string | null
@@ -337,8 +347,8 @@ export interface Database {
           owner_rib_status?: boolean | null
           property_documents_id?: number
           property_id?: number
-          "rules_of_co-ownership_path"?: string | null
-          "rules_of_co-ownership_status"?: boolean | null
+          rules_of_co_ownership_path?: string | null
+          rules_of_co_ownership_status?: boolean | null
           sci_path?: string | null
           sci_status?: boolean | null
           title_deed_path?: string | null
@@ -346,6 +356,8 @@ export interface Database {
         }
         Update: {
           created_at?: string | null
+          energy_diagnostic_path?: string | null
+          energy_diagnostic_status?: string | null
           housing_insurance_path?: string | null
           housing_insurance_status?: boolean | null
           kbis_path?: string | null
@@ -362,8 +374,8 @@ export interface Database {
           owner_rib_status?: boolean | null
           property_documents_id?: number
           property_id?: number
-          "rules_of_co-ownership_path"?: string | null
-          "rules_of_co-ownership_status"?: boolean | null
+          rules_of_co_ownership_path?: string | null
+          rules_of_co_ownership_status?: boolean | null
           sci_path?: string | null
           sci_status?: boolean | null
           title_deed_path?: string | null
@@ -527,6 +539,40 @@ export interface Database {
         }
         Returns: number
       }
+      get_user_gains: {
+        Args: {
+          p_user_id: string
+        }
+        Returns: {
+          date: string
+          amount: number
+          status: string
+          type: string
+          sender: string
+          note: string
+        }[]
+      }
+      get_user_monthly_gains: {
+        Args: {
+          p_user_id: string
+          p_month: string
+        }
+        Returns: {
+          date: string
+          gains: number
+        }[]
+      }
+      get_user_monthly_gains_by_property: {
+        Args: {
+          p_user_id: string
+          p_month: string
+          p_property_id: number
+        }
+        Returns: {
+          date: string
+          gains: number
+        }[]
+      }
       get_user_monthly_profit: {
         Args: {
           p_user_id: string
@@ -583,6 +629,19 @@ export interface Database {
           total_amount: number
           date: string
           payment_type: string
+        }[]
+      }
+      get_user_spendings: {
+        Args: {
+          p_user_id: string
+        }
+        Returns: {
+          date: string
+          amount: number
+          status: string
+          type: string
+          sender: string
+          note: string
         }[]
       }
     }

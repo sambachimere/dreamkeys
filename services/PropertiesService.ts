@@ -1,14 +1,17 @@
 import { UserTypes } from "../types/database/UserTypes";
 import { Database } from "@/types/database/schema";
-import { supabase } from "@/utils/supabase";
+import { SUPABASE_PUBLIC_STORAGE_URL, supabase } from "@/utils/supabase";
 import { Profiles, getProfileByUserId } from "./ProfileService";
 import { Applications } from "./ApplicationService";
 import { TenantFiles } from "./TenantFilesService";
 import { Tenants } from "./TenantService";
+import { PropertyMedia } from "@/types/database/PropertyMedia";
+import { PropertiesDocuments } from "./PropertiesDocumentsService";
 
 export type Properties = Database["public"]["Tables"]["properties"];
 export type PropertiesWithAllRelations = Properties["Row"] & {
-  applications: (Applications["Row"] & {
+  properties_documents?: PropertiesDocuments["Row"][];
+  applications?: (Applications["Row"] & {
     tenant_files?: TenantFiles["Row"] & {
       profiles: Profiles["Row"];
       tenants?: (Tenants["Row"] & {
@@ -72,7 +75,20 @@ export async function getUserPropertiesWithAllRelations(params: { userId: string
 
   const { data, error, status } = await supabase //
     .from("properties")
-    .select(`*, applications(*, tenant_files(*, profiles(*), tenants(*, guarantors(*))))`)
+    .select(
+      `
+        *
+        , properties_documents(*)
+        , applications(*,
+            tenant_files(*,
+              profiles(*),
+              tenants(*,
+                guarantors(*)
+              )
+            )
+          )
+      `
+    )
     .eq("owner_id", params.userId);
 
   if (error && status !== 406) {
@@ -80,6 +96,43 @@ export async function getUserPropertiesWithAllRelations(params: { userId: string
   }
 
   return data as PropertiesWithAllRelations[];
+}
+
+export async function getUserPropertiesByIdWithAllRelations(params: {
+  userId: Properties["Row"]["owner_id"];
+  propertyId: Properties["Row"]["property_id"];
+}) {
+  if (!params.userId) {
+    return console.warn("Unable to retrieve user properties: Missing params");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select(
+      `
+        *
+        , properties_documents(*)
+        , applications(*,
+            tenant_files(*,
+              profiles(*),
+              tenants(*,
+                guarantors(*)
+              )
+            )
+          )
+      `
+    )
+    .match({
+      owner_id: params.userId,
+      property_id: params.propertyId,
+    })
+    .single();
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as PropertiesWithAllRelations;
 }
 
 export async function createProperties(params: { userId: string; properties: Properties["Insert"][] }) {
@@ -168,4 +221,8 @@ export async function uploadPropertyMediaFiles(userId: string, file: File) {
   }
 
   return filePath;
+}
+
+export function getPropertyMediaSrc(propertyMedia: PropertyMedia) {
+  return `${SUPABASE_PUBLIC_STORAGE_URL}/properties/${propertyMedia.image_filepath}`;
 }
