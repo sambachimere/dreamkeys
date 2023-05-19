@@ -1,21 +1,14 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 import { useSession } from "@supabase/auth-helpers-react";
-
 import {
   PropertiesDocuments,
   deletePropertyDocumentMediaFile,
   getPropertyDocumentImageSrc,
-  getUserPropertyDocuments,
   updatePropertyDocuments,
   uploadPropertyDocumentMediaFile,
 } from "@/services/PropertiesDocumentsService";
-import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
-import {
-  PropertiesWithAllRelations,
-  deleteProperties,
-  getUserPropertiesByIdWithAllRelations,
-} from "@/services/PropertiesService";
+import { deleteProperties } from "@/services/PropertiesService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import Link from "next/link";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
@@ -23,7 +16,6 @@ import {
   DOCUMENT_FIELD_LABEL_MAP,
   DOCUMENT_STATUS_CRITICITY_MAP,
   DocumentStatus,
-  DocumentStatusMap,
   getPropertyDocumentsStatusMap,
 } from "@/utils/PropertiesDocumentsUtils";
 import { classNames } from "@/utils/classNames";
@@ -32,32 +24,13 @@ import {
   ClockIcon,
   ExclamationCircleIcon,
   ExclamationTriangleIcon,
-  PencilIcon,
   PencilSquareIcon,
   TrashIcon,
-  XCircleIcon,
 } from "@heroicons/react/24/outline";
 import { InfosStatus, getPropertyInfosStatus } from "@/utils/PropertiesUtils";
-import { set } from "date-fns";
 import { Modal } from "@/components/UI/Modal/Modal";
 import { UpdatePropertyForm } from "@/components/Properties/UpdatePropertyForm";
-import { ca } from "date-fns/locale";
 import { toast } from "react-hot-toast";
-
-type Props = {};
-
-type PropertyDocumentsImageFiles = {
-  housing_insurance_path: File;
-  kbis_path: File;
-  last_call_for_funds_path: File;
-  last_property_tax_path: File;
-  last_statement_of_charges_path: File;
-  owner_identity_card_path: File;
-  owner_rib_path: File;
-  rules_of_co_ownership_path: File;
-  sci_path: File;
-  title_deed_path: File;
-};
 
 type GroupedDocumentsStatus = {
   title: string;
@@ -69,7 +42,9 @@ type GroupedDocumentsStatus = {
   };
 };
 
-export default function PropertyDetails({}: Props) {
+type PropertyDetailsProps = {};
+
+export default function PropertyDetails({}: PropertyDetailsProps) {
   const session = useSession();
   const router = useRouter();
   const { property_id } = router.query;
@@ -175,8 +150,6 @@ export default function PropertyDetails({}: Props) {
 
     setPropertyInfosStatus(_infosStatus);
     setGroupedDocumentsStatus(_groupedDocumentsStatus);
-
-    console.log({ _documentsStatusMap });
   }, [selectedProperty]);
 
   async function initialLoad() {
@@ -297,7 +270,6 @@ export default function PropertyDetails({}: Props) {
 
         const isValid = confirm("(TODO create better modal) file to upload : " + _file.name);
 
-        console.log({ isValid });
         if (!isValid) {
           console.log("file upload canceled");
           return;
@@ -498,61 +470,3 @@ export default function PropertyDetails({}: Props) {
     </div>
   );
 }
-
-/*
-const PropertyDocumentComp = ({
-  isFileUploading,
-  downloadDocumentButtonLabel,
-  handleLoadPropertyDocumentFile,
-  updateDocumentButtonLabel,
-  propertyDocumentImageFilePath,
-  propertyDocumentStatus,
-  propertyDocumentName,
-  propertyDocumentImage,
-  handleUpdatePropertyDocument,
-}) => {
-  return (
-    <div>
-      <div>
-        <div className="font-bold border border-[#24b47e] text-white text-center p-2">
-          <label className="text-black" htmlFor={propertyDocumentName}>
-            {isFileUploading ? "Téléchargement en cours ..." : downloadDocumentButtonLabel}
-          </label>
-          <input
-            style={{
-              visibility: "hidden",
-              position: "absolute",
-            }}
-            type="file"
-            accept="image/*, application/pdf"
-            id={propertyDocumentName}
-            onChange={handleLoadPropertyDocumentFile}
-            disabled={isFileUploading}
-          />
-        </div>
-        <div className="">
-          {propertyDocumentImageFilePath && (
-            <p key={propertyDocumentImageFilePath?.name}>{propertyDocumentImageFilePath?.name}</p>
-          )}
-        </div>
-      </div>
-      <button onClick={handleUpdatePropertyDocument} className="text-black font-bold border primary block ">
-        {updateDocumentButtonLabel}
-      </button>
-      <div>
-        Statut:{" "}
-        {propertyDocumentStatus === null ? "En attente de validation" : propertyDocumentStatus === false ? "invalide" : "validé"}{" "}
-      </div>
-      <div className="text-[#24b47e]">
-        Image to display:
-        <h3 className="text-[#24b47e]">{propertyDocumentImage}</h3>
-        <img
-          className="w-52"
-          src={`${SUPABASE_PUBLIC_STORAGE_URL}/property-documents/${propertyDocumentImage}`}
-          alt={propertyDocumentImage}
-        />
-      </div>
-    </div>
-  );
-};
-*/
