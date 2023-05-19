@@ -223,6 +223,17 @@ export async function uploadPropertyMediaFiles(userId: string, file: File) {
   return filePath;
 }
 
+export async function deletePropertyMediaFiles(filePath: string[]) {
+  const { error: uploadError } = await supabase.storage //
+    .from("properties")
+    .remove([...filePath]);
+
+  if (uploadError) {
+    console.warn(uploadError);
+    throw uploadError;
+  }
+}
+
 export function getPropertyMediaSrc(propertyMedia: PropertyMedia) {
   return `${SUPABASE_PUBLIC_STORAGE_URL}/properties/${propertyMedia.image_filepath}`;
 }

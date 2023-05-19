@@ -6,6 +6,7 @@ import useAuthStore from "@/stores/AuthStore";
 import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
 import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
 import "@/styles/globals.css";
+import { Toaster } from "react-hot-toast";
 
 export default function App({
   Component,
@@ -27,6 +28,7 @@ export default function App({
           <Component {...pageProps} />
         </TenantBaseLayout>
       )}
+      <Toaster />
     </SessionContextProvider>
   );
 }

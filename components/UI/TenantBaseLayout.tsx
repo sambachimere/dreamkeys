@@ -140,9 +140,8 @@ export default function TenantBaseLayout({ children }) {
                             ))}
                           </ul>
                         </li>
-
                         <li className="mt-auto">
-                          <a
+                          <Link
                             href="/user/profile/edit"
                             className="group -mx-2 flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-greenDK"
                           >
@@ -151,7 +150,7 @@ export default function TenantBaseLayout({ children }) {
                               aria-hidden="true"
                             />
                             Mon compte
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </nav>
@@ -199,7 +198,9 @@ export default function TenantBaseLayout({ children }) {
                 <li className="mt-auto border-t border-gray-200 pt-4">
                   <Link
                     href="/user/profile/edit"
-                    className="group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK border-top"
+                    className={`${
+                      router.route === "/user/profile/edit" ? "bg-gray-50 text-greenDK" : ""
+                    } group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK border-top`}
                   >
                     <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK" aria-hidden="true" />
                     Mon compte

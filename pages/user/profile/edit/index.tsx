@@ -1,7 +1,5 @@
 import type { NextPage } from "next";
-import { SVGTenant } from "@/public/SVGIcons";
-import Link from "next/link";
-import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { useState } from "react";
@@ -15,9 +13,7 @@ const UserEditProfilePage: NextPage = () => {
         <h1 className="text-5xl font-semibold">Mon compte</h1>
 
         <div>
-          <div className="p-5 shadow-shadowDK rounded-[8px]">
-            <p className="text-greenDK text-xl">Changer mes informations</p>
-          </div>
+          <MyAccountForm />
           <div className="flex justify-end">
             <button onClick={() => {}} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
               Enregistrer les modifications
@@ -64,3 +60,105 @@ const UserEditProfilePage: NextPage = () => {
 };
 
 export default UserEditProfilePage;
+
+function MyAccountForm() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    tel: "",
+    newPassword: "",
+    confirmNewPassword: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(formData);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="shadow-shadowDK rounded-[8px]">
+      <div className="p-10 space-y-5">
+        <p className="text-greenDK text-xl leading-none">Changer mes informations</p>
+        <div className="flex item-center space-x-10">
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Prénom</label>
+            <input
+              type="text"
+              name="firstName"
+              value={formData.firstName}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Nom</label>
+            <input
+              type="text"
+              name="lastName"
+              value={formData.lastName}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+        </div>
+        <div className="flex item-center space-x-10">
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Adresse e-mail</label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Numéro de téléphone</label>
+            <input
+              type="tel"
+              name="tel"
+              value={formData.tel}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+        </div>
+      </div>
+      <hr />
+      <div className="p-10 space-y-5">
+        <p className="text-greenDK text-xl leading-none">Changer mon mot de passe</p>
+        <div className="flex item-center space-x-10">
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Nouveau mot de passe</label>
+            <input
+              type="password"
+              name="newPassword"
+              value={formData.newPassword}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Confirmation du nouveau mot de passe</label>
+            <input
+              type="password"
+              name="confirmNewPassword"
+              value={formData.confirmNewPassword}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+        </div>
+      </div>
+    </form>
+  );
+}

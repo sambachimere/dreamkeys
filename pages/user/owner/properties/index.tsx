@@ -1,3 +1,5 @@
+import { CreatePropertyForm } from "@/components/Properties/CreatePropertyForm";
+import { Modal } from "@/components/UI/Modal/Modal";
 import { AuthGuard } from "@/layouts/AuthGuard";
 import {
   createProperties,
@@ -54,6 +56,7 @@ const PropertiesPage: NextPage = () => {
   });
   const [updatePropertyForm, setUpdatePropertyForm] = useState<Properties["Update"] | null>(null);
   const [updatingFormId, setUpdatingFormId] = useState(null);
+  const [openCreatePropertyModal, setOpenCreatePropertyModal] = useState(false);
 
   // Loading states
   const [isTmpFileUploading, setIsTmpFileUploading] = useState(false);
@@ -79,10 +82,10 @@ const PropertiesPage: NextPage = () => {
     await deleteProperties({ propertyId }).then(() => retrieveUserProperties());
   }
 
-  function toggleUpdateProperty(property: Properties["Row"]) {
-    setUpdatingFormId(property?.property_id ?? null);
-    setUpdatePropertyForm({ ...(property ?? { ...INITIAL_CREATE_PROPERTY_FORM_VALUE }) });
-  }
+  // function toggleUpdateProperty(property: Properties["Row"]) {
+  //   setUpdatingFormId(property?.property_id ?? null);
+  //   setUpdatePropertyForm({ ...(property ?? { ...INITIAL_CREATE_PROPERTY_FORM_VALUE }) });
+  // }
 
   function handleCreateFormChange(key: keyof Properties["Insert"], value: any) {
     if (!(key in createPropertyForm)) {
@@ -92,7 +95,7 @@ const PropertiesPage: NextPage = () => {
     setCreatePropertyForm((prev) => ({ ...prev, [key]: value }));
   }
 
-  function handleUpdateFormChange(key: keyof Properties["Insert"], value: any) {
+  function handleUpdateFormChange(key: keyof Properties["Update"], value: any) {
     if (!(key in updatePropertyForm)) {
       return console.log(`Key ${key} does not exist in creation form`);
     }
@@ -100,23 +103,23 @@ const PropertiesPage: NextPage = () => {
     setUpdatePropertyForm((prev) => ({ ...prev, [key]: value }));
   }
 
-  async function handleLoadTmpPropertyImageFile(e: React.ChangeEvent<HTMLInputElement>) {
-    try {
-      setIsTmpFileUploading(true);
+  // async function handleLoadTmpPropertyImageFile(e: React.ChangeEvent<HTMLInputElement>) {
+  //   try {
+  //     setIsTmpFileUploading(true);
 
-      if (!e.target.files || e.target.files.length === 0) {
-        throw new Error("You must select an image to upload.");
-      }
+  //     if (!e.target.files || e.target.files.length === 0) {
+  //       throw new Error("You must select an image to upload.");
+  //     }
 
-      const file = e.target.files[0];
-      setTmpPropertyImageFiles((prev) => [...prev, file]);
-    } catch (error) {
-      // alert("Error uploading avatar!");
-      console.warn(error);
-    } finally {
-      setIsTmpFileUploading(false);
-    }
-  }
+  //     const file = e.target.files[0];
+  //     setTmpPropertyImageFiles((prev) => [...prev, file]);
+  //   } catch (error) {
+  //     // alert("Error uploading avatar!");
+  //     console.warn(error);
+  //   } finally {
+  //     setIsTmpFileUploading(false);
+  //   }
+  // }
 
   async function handleCreateFormSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -161,16 +164,16 @@ const PropertiesPage: NextPage = () => {
     });
   }
 
-  async function handleUpdateUserProperties() {
-    await updateProperties({
-      userId: session.user.id,
-      property: updatePropertyForm,
-    }).then(() => {
-      setUpdatingFormId(null);
-      setUpdatePropertyForm({ ...INITIAL_CREATE_PROPERTY_FORM_VALUE });
-      retrieveUserProperties();
-    });
-  }
+  // async function handleUpdateUserProperties() {
+  //   await updateProperties({
+  //     userId: session.user.id,
+  //     property: updatePropertyForm,
+  //   }).then(() => {
+  //     setUpdatingFormId(null);
+  //     setUpdatePropertyForm({ ...INITIAL_CREATE_PROPERTY_FORM_VALUE });
+  //     retrieveUserProperties();
+  //   });
+  // }
 
   return (
     <AuthGuard>
@@ -180,13 +183,23 @@ const PropertiesPage: NextPage = () => {
         </header>
 
         <div className="mb-6">
-          <button className="flex items-center gap-2 ">
+          <button className="flex items-center gap-2" onClick={() => setOpenCreatePropertyModal(true)}>
             <div className="w-fit p-1 bg-orange-500 rounded-full text-white">
               <PlusIcon className="w-6" />
             </div>
             <p>Confier un logement en location ou gestion a Dreamkeys</p>
           </button>
         </div>
+
+        <>
+          <Modal
+            showModal={openCreatePropertyModal}
+            setShowModal={setOpenCreatePropertyModal}
+            className="w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+          >
+            <CreatePropertyForm cancelCallback={() => setOpenCreatePropertyModal(false)} />
+          </Modal>
+        </>
 
         <div className="w-full grid grid-cols-2 gap-8 items-center">
           {/* Search filter */}
@@ -219,77 +232,6 @@ const PropertiesPage: NextPage = () => {
         </div>
 
         {/* LEGACY TO REMOVE */}
-        <div className="p-4">
-          <h3>Add a property</h3>
-
-          <form onSubmit={handleCreateFormSubmit}>
-            <div className="grid grid-cols-5 gap-2">
-              <div>
-                <label htmlFor="address_create_input">address</label>
-                <input
-                  type="text"
-                  id="address_create_input"
-                  value={createPropertyForm.address}
-                  onChange={(e) => handleCreateFormChange("address", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="construction_year_create_input">construction_year</label>
-                <input
-                  type="number"
-                  id="construction_year_create_input"
-                  value={createPropertyForm.construction_year}
-                  onChange={(e) => handleCreateFormChange("construction_year", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="floor_count_create_input">floor_count</label>
-                <input
-                  type="number"
-                  id="floor_count_create_input"
-                  value={createPropertyForm.floor_count}
-                  onChange={(e) => handleCreateFormChange("floor_count", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="floor_nb_create_input">floor_nb</label>
-                <input
-                  type="text"
-                  id="floor_nb_create_input"
-                  value={createPropertyForm.floor_nb}
-                  onChange={(e) => handleCreateFormChange("floor_nb", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="price_create_input">price</label>
-                <input
-                  type="number"
-                  id="price_create_input"
-                  value={createPropertyForm.price}
-                  onChange={(e) => handleCreateFormChange("price", e.target.value)}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="surface_create_input">surface</label>
-                <input
-                  type="number"
-                  id="surface_create_input"
-                  value={createPropertyForm.surface}
-                  onChange={(e) => handleCreateFormChange("surface", e.target.value)}
-                />
-              </div>
-            </div>
-
-            <button type="submit" className="bg-lime-600">
-              Create
-            </button>
-          </form>
-        </div>
         {/*
         <hr />
 
@@ -503,7 +445,7 @@ export function PropertyCard({ property }: { property: PropertiesWithAllRelation
 
     if (documents && medias) {
       return (
-        <div className="px-4 py-2 w-fit h-fit flex items-center justify-center gap-2 text-green-500 border border-green-500 rounded-full">
+        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-green-500 border border-green-500 rounded-full">
           <CheckCircleIcon className="h-6" />
           <p>Complet</p>
         </div>
@@ -512,7 +454,7 @@ export function PropertyCard({ property }: { property: PropertiesWithAllRelation
 
     if (!documents) {
       return (
-        <div className="px-4 py-2 w-fit h-fit flex items-center justify-center gap-2 text-red-500 border border-red-500 rounded-full">
+        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
           <ExclamationCircleIcon className="h-6" />
           <p>Incomplet</p>
         </div>
@@ -521,7 +463,7 @@ export function PropertyCard({ property }: { property: PropertiesWithAllRelation
 
     if (!medias) {
       return (
-        <div className="px-4 py-2 w-fit h-fit flex items-center justify-center gap-2 text-red-500 border border-red-500 rounded-full">
+        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
           <ClockIcon className="h-6" />
           <p>En attente</p>
         </div>
@@ -631,7 +573,7 @@ export function PropertyDocumentStatus({ property }: { property: PropertiesWithA
   const _DocumentStatusBadge = () => {
     if (documentStatusCounts[DocumentStatus.MISSING] > 0) {
       return (
-        <div className="px-4 py-2 w-fit h-fit flex items-center justify-center gap-2 text-red-500 border border-red-500 rounded-full">
+        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
           <ExclamationCircleIcon className="h-6" />
           <p>Incomplet</p>
         </div>
@@ -640,7 +582,7 @@ export function PropertyDocumentStatus({ property }: { property: PropertiesWithA
 
     if (documentStatusCounts[DocumentStatus.PENDING] > 0) {
       return (
-        <div className="px-4 py-2 w-fit h-fit flex items-center justify-center gap-2 text-yellow-500 border border-yellow-500 rounded-full">
+        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-yellow-500 border border-yellow-500 rounded-full">
           <ClockIcon className="h-6" />
           <p>En attente</p>
         </div>
@@ -649,7 +591,7 @@ export function PropertyDocumentStatus({ property }: { property: PropertiesWithA
 
     if (documentStatusCounts[DocumentStatus.REJECTED] > 0) {
       return (
-        <div className="px-4 py-2 w-fit h-fit flex items-center justify-center gap-2 text-red-500 border border-red-500 rounded-full">
+        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
           <XCircleIcon className="h-6" />
           <p>Rejeté</p>
         </div>
