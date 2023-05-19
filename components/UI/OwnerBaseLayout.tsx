@@ -18,6 +18,7 @@ import { ChevronDownIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid"
 import Link from "next/link";
 import Image from "next/image";
 
+import useAuthStore from "@/stores/AuthStore";
 import Logo from "@/public/logo.png";
 import {
   Logement,
@@ -62,6 +63,7 @@ function classNames(...classes) {
 }
 
 export default function OwnerBaseLayout({ children }) {
+  const { user, dashboard, signIn, signOut, switchDashboard } = useAuthStore();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,6 +75,11 @@ export default function OwnerBaseLayout({ children }) {
     } else {
       return document.execCommand("copy", true, text);
     }
+  }
+
+  function handleOnDashboardSwitchClick() {
+    switchDashboard("tenant");
+    router.push("/user/profile");
   }
 
   return (
@@ -121,9 +128,9 @@ export default function OwnerBaseLayout({ children }) {
                   </Transition.Child>
                   {/* Sidebar component, swap this element with another sidebar if you like */}
                   <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-6 pb-4">
-                    <div className="flex h-16 shrink-0 items-center">
+                    <Link href="/user/owner" className="flex h-16 shrink-0 items-center">
                       <Image src={Logo} alt="Logo DreamKeys" className="w-auto" />
-                    </div>
+                    </Link>
                     <nav className="flex flex-1 flex-col">
                       <ul role="list" className="flex flex-1 flex-col gap-y-7">
                         <li>
@@ -136,12 +143,14 @@ export default function OwnerBaseLayout({ children }) {
                                     item.href === router.route
                                       ? "bg-gray-50 text-indigo-600"
                                       : "text-gray-700 hover:text-indigo-600 hover:bg-gray-50",
-                                    "group flex gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold"
+                                    "group flex items-center gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold"
                                   )}
                                 >
                                   <item.icon
                                     className={classNames(
-                                      item.href === router.route ? "text-indigo-600" : "text-gray-400 group-hover:text-indigo-600",
+                                      item.href === router.route
+                                        ? "text-indigo-600"
+                                        : "text-gray-400 group-hover:text-indigo-600",
                                       "h-6 w-6 shrink-0"
                                     )}
                                     aria-hidden="true"
@@ -178,9 +187,9 @@ export default function OwnerBaseLayout({ children }) {
         <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
           {/* Sidebar component, swap this element with another sidebar if you like */}
           <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6 pb-4">
-            <div className="flex h-16 shrink-0 items-center">
+            <Link href="/user/owner" className="flex h-16 shrink-0 items-center">
               <Image src={Logo} alt="Logo DreamKeys" className="h-8 w-auto" />
-            </div>
+            </Link>
             <nav className="flex flex-1 flex-col">
               <ul role="list" className="flex flex-1 flex-col gap-y-7">
                 <li>
@@ -191,7 +200,7 @@ export default function OwnerBaseLayout({ children }) {
                           href={item.href}
                           className={classNames(
                             item.href === router.route ? "bg-gray-50 text-greenDK" : "hover:text-greenDK hover:bg-gray-50",
-                            "group flex gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
+                            "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
                           )}
                         >
                           <item.icon
@@ -210,7 +219,7 @@ export default function OwnerBaseLayout({ children }) {
                         onClick={() => setMenuOpen(!menuOpen)}
                         className={classNames(
                           "hover:text-greenDK hover:bg-gray-50",
-                          "group flex gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full"
+                          "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full"
                         )}
                       >
                         <Bars3Icon className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK" aria-hidden="true" />
@@ -223,7 +232,7 @@ export default function OwnerBaseLayout({ children }) {
                 <li className="mt-auto border-t border-gray-200 pt-4">
                   <Link
                     href="/user"
-                    className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK border-top"
+                    className="group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK border-top"
                   >
                     <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK" aria-hidden="true" />
                     Mes préférences
@@ -334,18 +343,6 @@ export default function OwnerBaseLayout({ children }) {
                       </div>
                     </div>
                   </Menu.Item>
-                  {/* {userNavigation.map((item) => (
-                    <Menu.Item key={item.name}>
-                      {({ active }) => (
-                        <a
-                          href={item.href}
-                          className={classNames(active ? "bg-gray-50" : "", "block px-3 py-1 text-sm leading-6 text-gray-900")}
-                        >
-                          {item.name}
-                        </a>
-                      )}
-                    </Menu.Item>
-                  ))} */}
                 </Menu.Items>
               </Transition>
             </Menu>
@@ -365,7 +362,10 @@ export default function OwnerBaseLayout({ children }) {
               </div>
             </div>
 
-            <button className="px-4 py-2 hover:text-greenDK transition">Mettre en vente un logement</button>
+            <button onClick={handleOnDashboardSwitchClick} className="py-2 hover:text-greenDK transition">
+              Mon dashboard locataire
+            </button>
+            <button className="py-2 hover:text-greenDK transition">Mettre en vente un logement</button>
             <button className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white transition">
               Ajouter un logement
             </button>

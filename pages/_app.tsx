@@ -2,8 +2,9 @@ import type { AppProps } from "next/app";
 import { supabase } from "@/utils/supabase";
 import { SessionContextProvider, Session } from "@supabase/auth-helpers-react";
 
-import { Header } from "@/components/UI/Header";
+import useAuthStore from "@/stores/AuthStore";
 import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
 import "@/styles/globals.css";
 
 export default function App({
@@ -12,12 +13,20 @@ export default function App({
 }: AppProps<{
   initialSession: Session;
 }>) {
+  const { dashboard } = useAuthStore();
+
   return (
     <SessionContextProvider supabaseClient={supabase} initialSession={pageProps.initialSession}>
-      {/* <Header /> */}
-      <OwnerBaseLayout>
-        <Component {...pageProps} />
-      </OwnerBaseLayout>
+      {dashboard === "owner" && (
+        <OwnerBaseLayout>
+          <Component {...pageProps} />
+        </OwnerBaseLayout>
+      )}
+      {dashboard === "tenant" && (
+        <TenantBaseLayout>
+          <Component {...pageProps} />
+        </TenantBaseLayout>
+      )}
     </SessionContextProvider>
   );
 }
