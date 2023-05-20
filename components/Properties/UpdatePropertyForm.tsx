@@ -93,7 +93,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
     setUpdatePropertyForm((prev) => ({ ...prev, [key]: value }));
   }
 
-  async function handleMediasUpload(e: React.ChangeEvent<HTMLInputElement>) {
+  function handleMediasUpload(e: React.ChangeEvent<HTMLInputElement>) {
     if (!e.target.files) {
       return;
     }
@@ -288,23 +288,6 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
                 />
               </div>
             </div>
-          </div>
-
-          <div className="flex justify-start items-center text-gray-500 hover:text-greenDK">
-            <label className="flex items-center gap-2 border p-2 rounded-full cursor-pointer" htmlFor="type_update_input">
-              <PlusIcon className="w-7" />
-              <span>Ajouter des medias</span>
-            </label>
-            <input
-              style={{
-                visibility: "hidden",
-                position: "absolute",
-              }}
-              type="file"
-              accept="image/*, application/pdf"
-              id="type_update_input"
-              onChange={(e) => handleMediasUpload(e)}
-            />
           </div>
         </div>
       </div>

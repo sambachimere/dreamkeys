@@ -72,9 +72,6 @@ export const usePropertiesStore = create<PropertiesStore>()(
     }),
     {
       name: "PropertiesStore",
-      serialize: {
-        options: true,
-      },
     }
   )
 );
