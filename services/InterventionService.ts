@@ -1,8 +1,35 @@
 import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
 import { Profiles } from "./ProfileService";
+import { Properties } from "./PropertiesService";
+import { TenantFiles } from "./TenantFilesService";
+import { Payments } from "./PaymentsService";
 
 export type Intervention = Database["public"]["Tables"]["interventions"];
+export type InterventionWithAllRelations = Intervention["Row"] & {
+  properties: Properties["Row"];
+  tenant_files?: TenantFiles["Row"][];
+  payments?: Payments["Row"][];
+};
+
+export async function getInterventionById(params: { interventionId: Intervention["Row"]["intervention_id"] }) {
+  if (!params.interventionId) {
+    console.warn("Unable to retrieve intervention: Missing params");
+    return;
+  }
+
+  const { data, error, status } = await supabase //
+    .from("interventions")
+    .select(`*, properties(*), tenant_files(*), payments(*)`)
+    .eq("intervention_id", params.interventionId)
+    .single();
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  return data as InterventionWithAllRelations;
+}
 
 export async function getInterventionsByUserId(params: { userId: string }) {
   if (!params.userId) {
@@ -12,14 +39,14 @@ export async function getInterventionsByUserId(params: { userId: string }) {
 
   const { data, error, status } = await supabase //
     .from("interventions")
-    .select(`*, properties(owner_id)`)
+    .select(`*, properties(*), tenant_files(*), payments(*)`)
     .eq("properties.owner_id", params.userId);
 
   if (error && status !== 406) {
     console.warn(error);
   }
 
-  return data as Intervention["Row"][];
+  return data as InterventionWithAllRelations[];
 }
 
 export async function createInterventionByPropertyId({

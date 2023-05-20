@@ -1,0 +1,10 @@
+{
+  "Welcome to React": "Welcome to React and react-i18next",
+  "water_damage": "Water damage",
+  "electricity_damage": "Electricity damage",
+  "plumbing_damage": "Plumbing damage",
+  "heating_damage": "Heating damage",
+  "maintenance": "Maintenance",
+  "cleaning": "Cleaning",
+  "other": "Other"
+}
