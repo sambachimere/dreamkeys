@@ -1,6 +1,6 @@
 // OWNER ICONS
 
-export const SVGLogement = () => {
+export const SVGLogement = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 27.823 40">
       <g transform="translate(-77.915 0)">
@@ -168,7 +168,7 @@ export const SVGLogement = () => {
   );
 };
 
-export const SVGNotification = () => {
+export const SVGNotification = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="21.071" height="24.5" viewBox="0 0 21.071 24.5">
       <path
@@ -183,7 +183,7 @@ export const SVGNotification = () => {
   );
 };
 
-export const SVGIncident = () => {
+export const SVGIncident = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 36.838 25">
       <path
@@ -195,7 +195,7 @@ export const SVGIncident = () => {
   );
 };
 
-export const SVGFiscalite = () => {
+export const SVGFiscalite = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 81.724 118.776">
       <g id="for-sale" transform="translate(-79.843 0)">
@@ -243,7 +243,7 @@ export const SVGFiscalite = () => {
   );
 };
 
-export const SVGVirement = () => {
+export const SVGVirement = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 22.759 35">
       <g transform="translate(-80.621)">
@@ -267,7 +267,7 @@ export const SVGVirement = () => {
   );
 };
 
-export const SVGPrelevement = () => {
+export const SVGPrelevement = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 22.759 35">
       <g transform="translate(-80.621)">
@@ -291,7 +291,7 @@ export const SVGPrelevement = () => {
   );
 };
 
-export const SVGParrainage = () => {
+export const SVGParrainage = ({ className }: { className?: string }) => {
   return (
     <svg version="1.1" id="Calque_1" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 50 40">
       <path
@@ -309,7 +309,7 @@ export const SVGParrainage = () => {
   );
 };
 
-export const SVGPartenaires = () => {
+export const SVGPartenaires = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 60 60">
       <path
@@ -363,7 +363,7 @@ export const SVGPartenaires = () => {
   );
 };
 
-export const SVGSupport = () => {
+export const SVGSupport = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
       <g id="_icone-aide" transform="translate(-555 123)">
@@ -391,7 +391,7 @@ export const SVGSupport = () => {
   );
 };
 
-export const SVGRessources = () => {
+export const SVGRessources = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 40 40">
       <path
@@ -436,7 +436,7 @@ export const SVGRessources = () => {
   );
 };
 
-export const SVGEstimateurDeLoyer = () => {
+export const SVGEstimateurDeLoyer = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 40 40">
       <g transform="translate(-77.483 0)">
@@ -473,7 +473,7 @@ export const SVGEstimateurDeLoyer = () => {
   );
 };
 
-export const SVGRegulariserCharges = () => {
+export const SVGRegulariserCharges = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 22.759 35">
       <g transform="translate(-80.621)">
@@ -497,7 +497,7 @@ export const SVGRegulariserCharges = () => {
   );
 };
 
-export const SVGRendementLocatif = () => {
+export const SVGRendementLocatif = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 81.724 118.776">
       <g id="for-sale" transform="translate(-79.843 0)">
@@ -545,7 +545,7 @@ export const SVGRendementLocatif = () => {
   );
 };
 
-export const SVGRIBEtOffre = () => {
+export const SVGRIBEtOffre = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 28 33.701">
       <g transform="translate(0 -0.006)">
@@ -579,7 +579,7 @@ export const SVGRIBEtOffre = () => {
   );
 };
 
-export const SVGCompte = () => {
+export const SVGCompte = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 28 33.701">
       <g transform="translate(0 -0.006)">
@@ -615,7 +615,7 @@ export const SVGCompte = () => {
 
 // TENANT ICONS
 
-export const SVGTenantHome = () => {
+export const SVGTenantHome = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="15%" height="100%" viewBox="0 0 40 40">
       <path
@@ -660,7 +660,7 @@ export const SVGTenantHome = () => {
   );
 };
 
-export const SVGTenantApplications = () => {
+export const SVGTenantApplications = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="15%" height="100%" viewBox="0 0 40 40">
       <g transform="translate(-77.483 0)">
@@ -697,7 +697,7 @@ export const SVGTenantApplications = () => {
   );
 };
 
-export const SVGTenantApplicants = () => {
+export const SVGTenantApplicants = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="15%" height="100%" viewBox="0 0 40 40">
       <g transform="translate(-329.171 -316.499)">
@@ -723,7 +723,7 @@ export const SVGTenantApplicants = () => {
   );
 };
 
-export const SVGTenantPartners = () => {
+export const SVGTenantPartners = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="15%" height="100%" viewBox="0 0 80.476 65">
       <path
@@ -735,7 +735,7 @@ export const SVGTenantPartners = () => {
   );
 };
 
-export const SVGTenant = () => {
+export const SVGTenant = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 40 40">
       <path
@@ -763,7 +763,7 @@ export const SVGTenant = () => {
   );
 };
 
-export const SVGFicheLocative = () => {
+export const SVGFicheLocative = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 52.301 79.999">
       <g transform="translate(-196.501 -366.001)">
@@ -824,7 +824,7 @@ export const SVGFicheLocative = () => {
   );
 };
 
-export const SVGDossierLocatif = () => {
+export const SVGDossierLocatif = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 78.85 82.002">
       <g transform="translate(-159.5 -358)">
@@ -841,7 +841,7 @@ export const SVGDossierLocatif = () => {
   );
 };
 
-export const SVGBail = () => {
+export const SVGBail = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 79.783 80">
       <g transform="translate(0 0.001)">
@@ -910,7 +910,7 @@ export const SVGBail = () => {
   );
 };
 
-export const SVGProprietaire = () => {
+export const SVGProprietaire = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 80.476 65">
       <path
@@ -922,7 +922,7 @@ export const SVGProprietaire = () => {
   );
 };
 
-export const SVGPasseport = () => {
+export const SVGPasseport = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 150 150">
       <g id="_passeport-list" transform="translate(-583 -333)">
@@ -1389,7 +1389,7 @@ export const SVGPasseport = () => {
   );
 };
 
-export const SVGQuittanceLoyer = () => {
+export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 150 150">
       <g id="_quittance-loyer-list" transform="translate(-651 -681)">
@@ -1528,7 +1528,7 @@ export const SVGQuittanceLoyer = () => {
     </svg>
   );
 };
-export const SVGAttestationEmploi = () => {
+export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 150 150">
       <g id="_attestation-emploi-list" transform="translate(-764 -681)">
@@ -1714,7 +1714,7 @@ export const SVGAttestationEmploi = () => {
     </svg>
   );
 };
-export const SVGBulletinPaie = () => {
+export const SVGBulletinPaie = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 150 150">
       <g id="_bulletin-paie-list" transform="translate(-708 -681)">
@@ -2080,7 +2080,7 @@ export const SVGBulletinPaie = () => {
     </svg>
   );
 };
-export const SVGAvisImpot = () => {
+export const SVGAvisImpot = ({ className }: { className?: string }) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 150 150">
       <g id="_avis-impot-list" transform="translate(-820 -681)">
