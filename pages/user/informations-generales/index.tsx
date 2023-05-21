@@ -16,11 +16,15 @@ import {
   CalendarThree,
   CalendarFour,
 } from "@/public/SVGIcons";
+import { ChevronRightIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 
 const UserInformationsGeneralesPage: NextPage = () => {
   const [flatTenantTypes, setFlatTenantTypes] = useState(flatTenantTypesData);
   const [moveInPeriods, setMoveInPeriods] = useState(moveInPeriodsData);
   const [leaseDurations, setLeaseDurations] = useState(leaseDurationsData);
+  const [landlordTypes, setLandlordTypes] = useState(landlordTypesData);
+  const [lastHousingAddress, setLastHousingAddress] = useState("");
+  const [lastLandlord, setLastLandlord] = useState(false);
 
   function handleOnSelectableCardClick(cardType, cardId) {
     switch (cardType) {
@@ -78,12 +82,39 @@ const UserInformationsGeneralesPage: NextPage = () => {
 
           return newState;
         });
+      case (cardType = "landlord"):
+        setLandlordTypes((prevState) => {
+          const newState = prevState.map((landlordType) => {
+            if (landlordType.id === cardId) {
+              return {
+                ...landlordType,
+                selected: !landlordType.selected,
+              };
+            } else {
+              return {
+                ...landlordType,
+                selected: false,
+              };
+            }
+          });
+
+          return newState;
+        });
     }
   }
 
+  const handleInputChange = (e) => {
+    setLastHousingAddress(e.target.value);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(lastHousingAddress);
+  };
+
   return (
     <AuthGuard>
-      <div className="m-5 space-y-10">
+      <div className="m-5 space-y-10 mb-36">
         <h1 className="text-5xl font-semibold">Informations générales</h1>
 
         <div className="space-y-5">
@@ -139,7 +170,59 @@ const UserInformationsGeneralesPage: NextPage = () => {
               </SelectableCard>
             ))}
           </div>
+          <hr />
+          <h3 className="text-xl">Quelle est la ville de votre précédent logement ?</h3>
+          <form onSubmit={handleSubmit} className="pb-5">
+            <input
+              type="text"
+              name="firstName"
+              value={lastHousingAddress}
+              onChange={handleInputChange}
+              className="rounded-full w-full border border-greenDK"
+            />
+          </form>
+          <hr />
+          <h3 className="text-xl">Qui était votre précédent bailleur ?</h3>
+          <p>
+            Les informations sur votre précédent bailleur (en charge de la gestion et du loyer du logement) seront utiles pour
+            appuyer votre candidature à la location d’un logement. Nous pourrons éventuellement entrer en contact avec ce bailleur
+            pour vérifier la solidité de votre profil.
+          </p>
+          <div
+            onClick={() => setLastLandlord(!lastLandlord)}
+            className="flex items-center space-x-1 text-orangeDK cursor-pointer"
+          >
+            {lastLandlord ? (
+              <ChevronDownIcon className="h-6 w-6" aria-hidden="true" />
+            ) : (
+              <ChevronRightIcon className="h-6 w-6" aria-hidden="true" />
+            )}
+            <p className="underline">Renseigner les coordonnées de mon bailleur</p>
+          </div>
+          {lastLandlord ? (
+            <>
+              <div className="grid grid-cols-4 gap-10 pb-5">
+                {landlordTypes.map((landlordType) => (
+                  <SelectableCard
+                    key={landlordType.id}
+                    handleOnCardClick={() => handleOnSelectableCardClick("landlord", landlordType.id)}
+                    name={landlordType.name}
+                    selected={landlordType.selected}
+                    SVGWidth={landlordType.SVGWidth}
+                  >
+                    {landlordType.selected ? landlordType.selectedSVG : landlordType.SVG}
+                  </SelectableCard>
+                ))}
+              </div>
+              <LandlordForm />
+            </>
+          ) : null}
         </div>
+      </div>
+      <div className="z-50 fixed bottom-0 lg:left-72 bg-white border-t w-full h-28 flex items-center pl-10">
+        <button onClick={() => {}} className="px-4 py-2 bg-greenDK text-white rounded-full">
+          Enregistrer mes informations
+        </button>
       </div>
     </AuthGuard>
   );
@@ -158,6 +241,80 @@ function SelectableCard({ handleOnCardClick, children, name, selected, SVGWidth 
       <div className={`${SVGWidth}`}>{children}</div>
       <p>{name}</p>
     </div>
+  );
+}
+
+function LandlordForm() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    tel: "",
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prevFormData) => ({
+      ...prevFormData,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(formData);
+  };
+
+  return (
+    <form onSubmit={handleSubmit} className="shadow-shadowDK rounded-[8px]">
+      <div className="p-10 space-y-5">
+        <p className="text-greenDK text-xl leading-none">Coordonnées du précédent bailleur</p>
+        <div className="flex item-center space-x-10">
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Prénom</label>
+            <input
+              type="text"
+              name="firstName"
+              value={formData.firstName}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Nom</label>
+            <input
+              type="text"
+              name="lastName"
+              value={formData.lastName}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+        </div>
+        <div className="flex item-center space-x-10">
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Adresse e-mail</label>
+            <input
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Numéro de téléphone</label>
+            <input
+              type="tel"
+              name="tel"
+              value={formData.tel}
+              onChange={handleChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+        </div>
+      </div>
+    </form>
   );
 }
 
@@ -227,7 +384,7 @@ const moveInPeriodsData = [
     selected: false,
     SVG: <HalfCircleArrowPlus color="#636373" />,
     selectedSVG: <HalfCircleArrowPlus color="#00b28e" />,
-    SVGWidth: "w-[50px]",
+    SVGWidth: "w-[110px]",
   },
 ];
 
@@ -263,5 +420,32 @@ const leaseDurationsData = [
     SVG: <CalendarFour color="#636373" />,
     selectedSVG: <CalendarFour color="#00b28e" />,
     SVGWidth: "w-[80px]",
+  },
+];
+
+const landlordTypesData = [
+  {
+    id: "landlordType1",
+    name: "Un proche",
+    selected: true,
+    SVG: <CalendarOne color="#636373" />,
+    selectedSVG: <CalendarOne color="#00b28e" />,
+    SVGWidth: "w-12",
+  },
+  {
+    id: "landlordType2",
+    name: "Une agence",
+    selected: false,
+    SVG: <CalendarTwo color="#636373" />,
+    selectedSVG: <CalendarTwo color="#00b28e" />,
+    SVGWidth: "w-12",
+  },
+  {
+    id: "landlordType3",
+    name: "Une propriétaire particulier",
+    selected: false,
+    SVG: <CalendarThree color="#636373" />,
+    selectedSVG: <CalendarThree color="#00b28e" />,
+    SVGWidth: "w-14",
   },
 ];
