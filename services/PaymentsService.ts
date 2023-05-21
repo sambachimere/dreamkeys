@@ -174,6 +174,16 @@ export async function getOwnerAnnuallyProfit(params: { year: number; ownerId }) 
   return result;
 }
 
+export type GetOwnerGain = {
+  date: string;
+  amount: number;
+  status: string;
+  type: string;
+  sender: string;
+  note: string;
+  formattedDate?: string;
+};
+
 export async function getOwnerGains(params: { ownerId }) {
   console.log("owner id: ", params.ownerId);
   const { data, error, status } = await supabase.rpc("get_user_gains", {
@@ -188,7 +198,7 @@ export async function getOwnerGains(params: { ownerId }) {
     return null;
   }
 
-  return data;
+  return data as GetOwnerGain[];
 }
 
 export async function getOwnerSpendings(params: { ownerId }) {

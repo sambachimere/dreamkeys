@@ -20,7 +20,7 @@ export function UserLevies({ session }: Props) {
   }, [session]);
 
   async function retrieveOwnerSpendings() {
-    const _spendings = await getOwnerSpendings({ ownerId: session.user.id });
+    const _spendings: any[] = await getOwnerSpendings({ ownerId: session.user.id });
 
     if (!_spendings) {
       return console.warn("No property retrieved");

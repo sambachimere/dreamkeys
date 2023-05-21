@@ -20,7 +20,7 @@ export function UserReceivedTransfers({ session }: Props) {
   }, [session]);
 
   async function retrieveOwnerGains() {
-    const _gains = await getOwnerGains({ ownerId: session.user.id });
+    const _gains: any[] = await getOwnerGains({ ownerId: session.user.id });
 
     if (!_gains) {
       return console.warn("No property retrieved");
