@@ -21,10 +21,10 @@ const UserTenantApplicantsPage: NextPage = () => {
           <p>Il vous reste à compléter les documents des personnes suivantes :</p>
           <ul className="text-orangeDK list-disc pl-10">
             <li>
-              <Link href="/user/applicants/490076/edit">Joël Tan</Link>
+              <Link href="/user/applicants/1">Joël Tan</Link>
             </li>
             <li>
-              <Link href="/user/applicants/490076/edit">Joël Tan</Link>
+              <Link href="/user/applicants/2">Joël Tan</Link>
             </li>
           </ul>
         </div>
