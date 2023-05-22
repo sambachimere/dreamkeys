@@ -141,84 +141,71 @@ export function UserSummaryFinances({ session }: Props) {
     for (let i = startYear; i <= endYear; i++) {
       let _endMonth = yearLeft !== 0 ? 12 : endMonth;
       for (let y = _startMonth; y <= _endMonth; y++) {
-        let _monthlyGainsByProperty: Array<{
-          amount: number;
-          created_at: string;
-          date: string;
-          note: string;
-          payment_id: number;
-          property_id: number;
-          receiver: string;
-          sender: string;
-          status: string;
-          tenant_file_id: number;
-          type: any;
-        }> = await retrieveOwnerMonthlyGainsByProperty(i, y, propertyId, ownerId);
+        let _monthlyGainsByProperty = await retrieveOwnerMonthlyGainsByProperty(i, y, propertyId, ownerId);
 
-        const sumMonthlyGains = _monthlyGainsByProperty.reduce((acc, cur) => acc + cur.amount, 0);
+        if (_monthlyGainsByProperty) {
+          const sumMonthlyGains = _monthlyGainsByProperty.reduce((acc, cur) => acc + cur.amount, 0);
 
-        _monthlyGainsByProperty = _monthlyGainsByProperty.map((monthlyGainsOfProperty) => {
-          let _monthlyGainsOfProperty = monthlyGainsOfProperty;
+          _monthlyGainsByProperty = _monthlyGainsByProperty.map((monthlyGainsOfProperty) => {
+            let _monthlyGainsOfProperty = monthlyGainsOfProperty;
 
-          switch (monthlyGainsOfProperty.type) {
-            case "Versement mensuel":
-              _monthlyGainsOfProperty.type = {
-                name: monthlyGainsOfProperty.type,
-                color: "bg-[#00b28e]/[.2]",
-                height: {
-                  height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
-                },
-              };
-              break;
-            case "Intervention":
-              _monthlyGainsOfProperty.type = {
-                name: _monthlyGainsOfProperty.type,
-                color: "bg-[#3D3D3D]",
-                textColor: "text-white",
-                height: {
-                  height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
-                },
-              };
-              break;
-            case "Etat des lieux":
-              let height = Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100);
-              _monthlyGainsOfProperty.type = {
-                name: _monthlyGainsOfProperty.type,
-                color: "bg-[#3D3D3D]/[.7]",
-                textColor: "text-white",
-                height: {
-                  height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
-                },
-              };
-              break;
-            case "Diagnostics":
-              _monthlyGainsOfProperty.type = {
-                name: _monthlyGainsOfProperty.type,
-                color: "bg-[#3D3D3D]/[.4]",
-                textColor: "text-white",
-                height: {
-                  height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
-                },
-              };
-              break;
-            case "Honoraires de gestion":
-              _monthlyGainsOfProperty.type = {
-                name: _monthlyGainsOfProperty.type,
-                color: "bg-[#3D3D3D]/[.1]",
-                height: {
-                  height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
-                },
-              };
-              break;
-          }
+            switch (monthlyGainsOfProperty.type) {
+              case "Versement mensuel":
+                _monthlyGainsOfProperty.type = {
+                  name: monthlyGainsOfProperty.type,
+                  color: "bg-[#00b28e]/[.2]",
+                  height: {
+                    height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
+                  },
+                };
+                break;
+              case "Intervention":
+                _monthlyGainsOfProperty.type = {
+                  name: _monthlyGainsOfProperty.type,
+                  color: "bg-[#3D3D3D]",
+                  textColor: "text-white",
+                  height: {
+                    height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
+                  },
+                };
+                break;
+              case "Etat des lieux":
+                let height = Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100);
+                _monthlyGainsOfProperty.type = {
+                  name: _monthlyGainsOfProperty.type,
+                  color: "bg-[#3D3D3D]/[.7]",
+                  textColor: "text-white",
+                  height: {
+                    height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
+                  },
+                };
+                break;
+              case "Diagnostics":
+                _monthlyGainsOfProperty.type = {
+                  name: _monthlyGainsOfProperty.type,
+                  color: "bg-[#3D3D3D]/[.4]",
+                  textColor: "text-white",
+                  height: {
+                    height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
+                  },
+                };
+                break;
+              case "Honoraires de gestion":
+                _monthlyGainsOfProperty.type = {
+                  name: _monthlyGainsOfProperty.type,
+                  color: "bg-[#3D3D3D]/[.1]",
+                  height: {
+                    height: `${Math.round((monthlyGainsOfProperty.amount / sumMonthlyGains) * 100)}%`,
+                  },
+                };
+                break;
+            }
 
-          return _monthlyGainsOfProperty;
-        });
+            return _monthlyGainsOfProperty;
+          });
 
-        if (_monthlyGainsByProperty.length > 0) {
           for (let z = 0; z < _monthlyGainsByProperty.length; z++) {
-            const options = { month: "long" };
-            const month = Intl.DateTimeFormat("fr-FR", options).format(new Date(_monthlyGainsByProperty[z].date));
+            const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlyGainsByProperty[z].date));
             const year = new Date(_monthlyGainsByProperty[z].date).getFullYear();
             const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
 
@@ -226,8 +213,9 @@ export function UserSummaryFinances({ session }: Props) {
 
             _typeOfGains.push(_monthlyGainsByProperty[z].type);
           }
-          _gainsByPropertyByPeriod.push(_monthlyGainsByProperty);
         }
+
+        _gainsByPropertyByPeriod.push(_monthlyGainsByProperty);
       }
       yearLeft--;
       _startMonth = 1;
@@ -264,10 +252,9 @@ export function UserSummaryFinances({ session }: Props) {
       let _endMonth = yearLeft !== 0 ? 12 : endMonth;
       for (let y = _startMonth; y <= _endMonth; y++) {
         const _monthlySpendingsByProperty = await retrieveOwnerMonthlySpendingsByProperty(i, y, propertyId, ownerId);
-        if (_monthlySpendingsByProperty.length > 0) {
+        if (_monthlySpendingsByProperty) {
           for (let z = 0; z < _monthlySpendingsByProperty.length; z++) {
-            const options = { month: "long" };
-            const month = Intl.DateTimeFormat("fr-FR", options).format(new Date(_monthlySpendingsByProperty[z].date));
+            const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlySpendingsByProperty[z].date));
             const year = new Date(_monthlySpendingsByProperty[z].date).getFullYear();
             const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
 
@@ -282,7 +269,8 @@ export function UserSummaryFinances({ session }: Props) {
       _startMonth = 1;
     }
 
-    let uniqueTypeOfSpendings = [...new Set(_typeOfSpendings)];
+    // let uniqueTypeOfSpendings = [...new Set(_typeOfSpendings)];
+    let uniqueTypeOfSpendings = Array.from(new Set(_typeOfSpendings));
 
     return { spendingsByPropertyByPeriod: _spendingsByPropertyByPeriod, typeOfSpendings: uniqueTypeOfSpendings };
   }
@@ -312,13 +300,14 @@ export function UserSummaryFinances({ session }: Props) {
       let _endMonth = yearLeft !== 0 ? 12 : endMonth;
       for (let y = _startMonth; y <= _endMonth; y++) {
         const _monthlyProfitByProperty = await retrieveOwnerMonthlyProfitByProperty(i, y, propertyId, ownerId);
-        const options = { month: "long" };
-        const month = Intl.DateTimeFormat("fr-FR", options).format(new Date(_monthlyProfitByProperty.date));
-        const year = new Date(_monthlyProfitByProperty.date).getFullYear();
-        // const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
+        if (_monthlyProfitByProperty) {
+          const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlyProfitByProperty.date));
+          const year = new Date(_monthlyProfitByProperty.date).getFullYear();
+          // const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
 
-        // _monthlyProfitByProperty.formattedDate = formattedDate;
-        _profitsByPropertyByPeriod.push(_monthlyProfitByProperty);
+          // _monthlyProfitByProperty.formattedDate = formattedDate;
+          _profitsByPropertyByPeriod.push(_monthlyProfitByProperty);
+        }
       }
       yearLeft--;
       _startMonth = 1;
@@ -337,18 +326,19 @@ export function UserSummaryFinances({ session }: Props) {
       let _endMonth = yearLeft !== 0 ? 12 : endMonth;
       for (let y = _startMonth; y <= _endMonth; y++) {
         const _monthlyProfit = await retrieveOwnerMonthlyProfit(i, y, ownerId);
-        const options = { month: "long" };
-        const month = Intl.DateTimeFormat("fr-FR", options).format(new Date(_monthlyProfit.date));
-        const year = new Date(_monthlyProfit.date).getFullYear();
-        const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
+        if (_monthlyProfit) {
+          const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlyProfit.date));
+          const year = new Date(_monthlyProfit.date).getFullYear();
+          const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
 
-        _monthlyProfit.formattedDate = formattedDate;
+          _monthlyProfit.formattedDate = formattedDate;
 
-        console.log("retrieveOwnerProfitsByPeriod: ", _monthlyProfit);
-        _profitsByPeriod.push(_monthlyProfit);
+          console.log("retrieveOwnerProfitsByPeriod: ", _monthlyProfit);
+          _profitsByPeriod.push(_monthlyProfit);
 
-        const chartMonth = month.charAt(0).toUpperCase() + month.substring(1);
-        _chartData.push({ name: chartMonth, uv: _monthlyProfit.profit, amt: _monthlyProfit.profit });
+          const chartMonth = month.charAt(0).toUpperCase() + month.substring(1);
+          _chartData.push({ name: chartMonth, uv: _monthlyProfit.profit, amt: _monthlyProfit.profit });
+        }
       }
       yearLeft--;
       _startMonth = 1;
@@ -504,7 +494,7 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
                         </div>
                       ))}
                       <div className="w-52 text-center m-2 text-grayDK">
-                        <p>{gainsByPropertyByMonth[0].formattedDate}</p>
+                        <p>{gainsByPropertyByMonth[0]?.formattedDate}</p>
                       </div>
                     </div>
                   ))}

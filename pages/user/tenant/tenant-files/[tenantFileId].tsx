@@ -1,12 +1,12 @@
 import {
-  Guarantor,
+  Guarantors,
   createGuarantor,
   deleteGuarantorById,
   getGuarantorsByTenantFileId,
   updateGuarantor,
 } from "@/services/GuarantorService";
 import { TenantFiles, getTenantFileById } from "@/services/TenantFilesService";
-import { Tenant, createTenant, deleteTenantById, getTenantsByTenantFileId, updateTenant } from "@/services/TenantService";
+import { Tenants, createTenant, deleteTenantById, getTenantsByTenantFileId, updateTenant } from "@/services/TenantService";
 import { GuarantorTypes } from "@/types/database/GuarantorTypes";
 import { ProfessionalSituations } from "@/types/database/ProfessionalSituations";
 import { TenantSituations } from "@/types/database/TenantSituations";
@@ -15,7 +15,7 @@ import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
-const INITIAL_TENANT_FORM: Tenant["Insert"] = {
+const INITIAL_TENANT_FORM: Tenants["Insert"] = {
   tenant_file_id: 0,
   tenant_type: "", //TenantTypes.PERSON,
   firstname: "",
@@ -55,10 +55,10 @@ const INITIAL_GUARANTOR_FORM: Guarantors["Insert"] = {
 const TenantFileDetails: NextPage = () => {
   const router = useRouter();
   const [tenantFile, setTenantFile] = useState<TenantFiles["Row"]>();
-  const [tenants, setTenants] = useState<Tenant["Row"][]>([]);
-  const [guarantors, setGuarantors] = useState<(Guarantors["Row"] & { tenants: Tenant["Row"] })[]>([]);
+  const [tenants, setTenants] = useState<Tenants["Row"][]>([]);
+  const [guarantors, setGuarantors] = useState<(Guarantors["Row"] & { tenants: Tenants["Row"] })[]>([]);
 
-  const [tenantForm, setTenantForm] = useState<Tenant["Insert"]>({ ...INITIAL_TENANT_FORM });
+  const [tenantForm, setTenantForm] = useState<Tenants["Insert"]>({ ...INITIAL_TENANT_FORM });
   const [guarantorForm, setGuarantorForm] = useState<Guarantors["Insert"]>({ ...INITIAL_GUARANTOR_FORM });
 
   useEffect(() => {
@@ -544,12 +544,12 @@ export default TenantFileDetails;
 
 type TenantCardProps = {
   children?: React.ReactNode;
-  tenant: Tenant["Row"];
+  tenant: Tenants["Row"];
   callback?: () => any;
 };
 
 export function TenantCard({ tenant, callback }: TenantCardProps) {
-  const [currentTenantForm, setCurrentTenantForm] = useState<Tenant["Row"]>({
+  const [currentTenantForm, setCurrentTenantForm] = useState<Tenants["Row"]>({
     ...tenant,
   });
 
@@ -611,8 +611,8 @@ export function TenantCard({ tenant, callback }: TenantCardProps) {
 
 type GuarantorCardProps = {
   children?: React.ReactNode;
-  guarantor: Guarantors["Row"] & { tenants: Tenant["Row"] };
-  tenants?: Tenant["Row"][];
+  guarantor: Guarantors["Row"] & { tenants: Tenants["Row"] };
+  tenants?: Tenants["Row"][];
   callback?: () => any;
 };
 
