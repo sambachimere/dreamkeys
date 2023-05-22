@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, ChevronUpIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
 import {
   getOwnerMonthlyGainsByProperty,
@@ -50,8 +50,8 @@ export function UserSummaryFinances({ session }: Props) {
         session.user.id
       );
       const { gainsByPropertyByPeriod, typeOfGains } = await retrieveOwnerGainsByPropertyByPeriod(
-        2022,
-        12,
+        2023,
+        1,
         2023,
         5,
         _properties[i].property_id,
@@ -213,9 +213,11 @@ export function UserSummaryFinances({ session }: Props) {
 
             _typeOfGains.push(_monthlyGainsByProperty[z].type);
           }
-        }
 
-        _gainsByPropertyByPeriod.push(_monthlyGainsByProperty);
+          if (_monthlyGainsByProperty.length > 0) {
+            _gainsByPropertyByPeriod.push(_monthlyGainsByProperty);
+          }
+        }
       }
       yearLeft--;
       _startMonth = 1;
@@ -300,12 +302,14 @@ export function UserSummaryFinances({ session }: Props) {
       let _endMonth = yearLeft !== 0 ? 12 : endMonth;
       for (let y = _startMonth; y <= _endMonth; y++) {
         const _monthlyProfitByProperty = await retrieveOwnerMonthlyProfitByProperty(i, y, propertyId, ownerId);
-        if (_monthlyProfitByProperty) {
-          const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlyProfitByProperty.date));
-          const year = new Date(_monthlyProfitByProperty.date).getFullYear();
-          // const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
 
-          // _monthlyProfitByProperty.formattedDate = formattedDate;
+        if (_monthlyProfitByProperty) {
+          if (!_monthlyProfitByProperty.total_profit) continue;
+          const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlyProfitByProperty?.date));
+          const year = new Date(_monthlyProfitByProperty.date).getFullYear();
+          const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
+
+          _monthlyProfitByProperty.formattedDate = formattedDate;
           _profitsByPropertyByPeriod.push(_monthlyProfitByProperty);
         }
       }
@@ -401,9 +405,80 @@ export function UserSummaryFinances({ session }: Props) {
   }
 
   return (
-    <div>
-      <div className="space-y-10">
+    <div className="space-y-10">
+      <div>
+        <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center space-x-5">
+            {/* Periode Filter */}
+            <div className="flex items-center space-x-2">
+              <label>Période</label>
+
+              {/* TODO implement filter & remake custom div based generic select component for better styling control */}
+              <select className="border rounded-full outline-none focus:outline-none cursor-pointer [&>*]:text-greenDK [&>*]:p-4">
+                <option value="all-user-properties">Personnalisé</option>
+                <option value="all-user-properties">x</option>
+                <option value="all-user-properties">y</option>
+                <option value="all-user-properties">z</option>
+              </select>
+            </div>
+
+            {/* Calendar Filter */}
+            <div className="flex items-center space-x-5">
+              <div className="flex items-center space-x-2">
+                <label>Du</label>
+                <input
+                  className="border rounded-full outline-none focus:outline-none cursor-pointer"
+                  type="date"
+                  id="start"
+                  name="trip-start"
+                  value="2018-02-22"
+                  min="2018-02-01"
+                  max="2018-12-31"
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <label>Au</label>
+                <input
+                  className="border rounded-full outline-none focus:outline-none cursor-pointer"
+                  type="date"
+                  id="start"
+                  name="trip-start"
+                  value="2019-02-22"
+                  min="2019-02-01"
+                  max="2019-12-31"
+                />
+              </div>
+            </div>
+          </div>
+
+          <button className="bg-greenDK px-4 py-2 rounded-full text-white">Télécharger le récapitulatif .csv</button>
+        </div>
         <ProfitChart data={chartData} />
+      </div>
+      <div>
+        <div className="w-full grid grid-cols-2 gap-8 items-center mb-5">
+          {/* Search filter */}
+          <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
+            <input className="w-full border-none outline-none focus:outline-none" type="text" placeholder="Rechercher..." />
+            <button className="p-2 h-full">
+              <MagnifyingGlassIcon className="w-6" />
+            </button>
+          </div>
+
+          {/* Filter */}
+          <div className="flex items-center">
+            <label>Filtrer</label>
+
+            {/* TODO implement filter & remake custom div based generic select component for better styling control */}
+            <select className="border-none outline-none focus:outline-none underline cursor-pointer text-greenDK [&>*]:text-greenDK [&>*]:p-2">
+              <option value="all-user-properties">Tous mes biens</option>
+              <option value="all-user-properties">Tous mes biens</option>
+              <option value="all-user-properties">Tous mes biens</option>
+              <option value="all-user-properties">Tous mes biens</option>
+            </select>
+          </div>
+        </div>
         {properties.map((property) => (
           <PropertySummaryFinances
             key={property.property_id}
