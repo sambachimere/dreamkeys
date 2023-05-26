@@ -1,7 +1,11 @@
 import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
+import { TenantFiles } from "./TenantFilesService";
 
 export type Tenants = Database["public"]["Tables"]["tenants"];
+export type TenantsWithAllRelations = Tenants["Row"] & {
+  tenant_files: TenantFiles["Row"][];
+};
 
 export async function getTenantsByTenantFileId(params: { tenantFileId: string }) {
   if (!params.tenantFileId) {
@@ -11,7 +15,7 @@ export async function getTenantsByTenantFileId(params: { tenantFileId: string })
 
   const { data, error, status } = await supabase //
     .from("tenants")
-    .select(`*`)
+    .select(`*, tenant_files(*)`)
     .eq("tenant_file_id", params.tenantFileId);
 
   if (error && status !== 406) {

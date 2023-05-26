@@ -2,14 +2,16 @@ import Link from "next/link";
 
 import { PencilIcon, TrashIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import { SVGAttestationEmploi, SVGAvisImpot, SVGBulletinPaie, SVGPasseport, SVGQuittanceLoyer } from "@/public/SVGIcons";
+import { Tenants } from "@/services/TenantService";
 
 type Props = {
+  href: string;
   name: string;
   type: string;
   job: string;
 };
 
-export function DossierLocatifCard({ name, type, job }: Props) {
+export function DossierLocatifCard({ href, name, type, job }: Props) {
   return (
     <div className="shadow-shadowDK rounded-[8px]">
       <div className="p-5 space-y-3">
@@ -55,7 +57,8 @@ export function DossierLocatifCard({ name, type, job }: Props) {
         <p className="text-orangeDK text-center">Fiche incomplète</p>
 
         <div className="text-center">
-          <Link href="/user/applicants/1" className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5">
+          {/* <Link href={"/user/applicants/1"} className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5"> */}
+          <Link href={href} className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5">
             Compléter la fiche
           </Link>
         </div>

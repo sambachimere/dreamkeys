@@ -177,7 +177,7 @@ export const SVGNotification = ({ className }: { className?: string }) => {
         transform="translate(-7.75 -3.75)"
         fill="#00b28e"
         stroke="#fff"
-        stroke-width="0.5"
+        strokeWidth="0.5"
       ></path>
     </svg>
   );
@@ -941,7 +941,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(54.75)"
             fill="#fff"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <path d="M0,0H50.682a5,5,0,0,1,5,5V73.75a5,5,0,0,1-5,5H0a0,0,0,0,1,0,0V0A0,0,0,0,1,0,0Z" stroke="none"></path>
             <path
@@ -955,7 +955,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(83.482 72.66) rotate(-90)"
             fill="#fff"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <path
               d="M7.612,0h0a7.612,7.612,0,0,1,7.612,7.612v4.567a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V7.612A7.612,7.612,0,0,1,7.612,0Z"
@@ -973,7 +973,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(103.782 75.705) rotate(-90)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_452"
@@ -982,7 +982,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(64.493 35.39)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_597"
@@ -991,7 +991,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(64.493 11.29)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_594"
@@ -1000,7 +1000,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(60.808 63.606)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_596"
@@ -1009,7 +1009,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(58.385 21.202)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_595"
@@ -1018,7 +1018,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(63.884 75.705) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_453"
@@ -1027,7 +1027,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(70.5 51.517) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_454"
@@ -1036,7 +1036,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(73.529 51.509) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_456"
@@ -1045,7 +1045,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(76.558 31.14)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_457"
@@ -1054,7 +1054,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(79.586 35.997)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_598"
@@ -1063,7 +1063,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(82.615 51.517) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_599"
@@ -1072,7 +1072,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(88.673 51.517) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_600"
@@ -1081,7 +1081,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(91.702 32.961)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_601"
@@ -1090,7 +1090,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(94.731 36.3)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_455"
@@ -1098,7 +1098,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(76.558 11.29)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_602"
@@ -1106,7 +1106,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(88.673 10.048)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_603"
@@ -1114,7 +1114,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(91.702 13.702)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_604"
@@ -1122,7 +1122,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(94.731 17.264)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_449"
@@ -1131,7 +1131,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(106.827 75.705) rotate(-90)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g
             id="Ellipse_87"
@@ -1139,7 +1139,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(71.687 70.833) rotate(-90)"
             fill="#fff"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <circle cx="6.09" cy="6.09" r="6.09" stroke="none"></circle>
             <circle cx="6.09" cy="6.09" r="5.59" fill="none"></circle>
@@ -1150,7 +1150,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(68.311 75.705) rotate(-90)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="21.314" height="27.403" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="20.314" height="26.403" fill="none"></rect>
@@ -1161,7 +1161,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(64.561 7.455) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="4.064" height="31.153" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="3.064" height="30.153" fill="none"></rect>
@@ -1172,7 +1172,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(57.811 7.455) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="4.064" height="4.153" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="3.064" height="3.153" fill="none"></rect>
@@ -1194,7 +1194,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(36.061 32.955) rotate(-90)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="22.814" height="15.403" rx="2" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="21.814" height="14.403" rx="1.5" fill="none"></rect>
@@ -1206,7 +1206,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(33.635 22.54)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_650"
@@ -1215,7 +1215,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(33.635 45.79)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_658"
@@ -1224,7 +1224,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(3.635 54.04)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_659"
@@ -1233,7 +1233,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(5.885 63.79)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_660"
@@ -1242,7 +1242,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(8.135 51.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_661"
@@ -1251,7 +1251,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(10.385 45.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_662"
@@ -1260,7 +1260,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(12.635 56.29)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_663"
@@ -1269,7 +1269,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(14.885 51.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_664"
@@ -1278,7 +1278,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(17.135 43.54)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_665"
@@ -1287,7 +1287,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(19.385 54.04)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_666"
@@ -1296,7 +1296,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(21.635 60.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_651"
@@ -1305,7 +1305,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(35.885 51.79)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_652"
@@ -1314,7 +1314,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(38.135 39.04)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_653"
@@ -1323,7 +1323,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(40.385 55.54)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_654"
@@ -1332,7 +1332,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(44.135 60.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_655"
@@ -1341,7 +1341,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(46.385 58.54)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_656"
@@ -1350,7 +1350,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(48.635 56.29)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_657"
@@ -1359,7 +1359,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(50.885 58.54)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g
             id="Rectangle_777"
@@ -1367,7 +1367,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(17.311 7.455) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="4.064" height="31.153" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="3.064" height="30.153" fill="none"></rect>
@@ -1378,7 +1378,7 @@ export const SVGPasseport = ({ className }: { className?: string }) => {
             transform="translate(3.811 7.455) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="4.064" height="4.153" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="3.064" height="3.153" fill="none"></rect>
@@ -1402,7 +1402,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
           fill="none"
         ></rect>
         <g id="Groupe_6963" data-name="Groupe 6963" transform="translate(687.023 700.875)">
-          <g id="Rectangle_676" data-name="Rectangle 676" fill="#fff" stroke="#bcbcbc" stroke-width="1">
+          <g id="Rectangle_676" data-name="Rectangle 676" fill="#fff" stroke="#bcbcbc" strokeWidth="1">
             <rect width="77.955" height="110.25" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="76.955" height="109.25" fill="none"></rect>
           </g>
@@ -1411,8 +1411,8 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
             data-name="Quittance de loyer"
             transform="translate(37.9 32.434)"
             fill="#bcbcbc"
-            font-size="4"
-            font-family="VarelaRound-Regular, Varela Round"
+            fontSize="4"
+            fontFamily="VarelaRound-Regular, Varela Round"
           >
             <tspan x="-22.292" y="0">
               QUITTANCE DE LOYER
@@ -1425,7 +1425,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
             transform="translate(6.807 39.966)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_551"
@@ -1434,7 +1434,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
             transform="translate(53.663 46.856)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_461"
@@ -1443,7 +1443,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
             transform="translate(6.807 43.411)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_534"
@@ -1452,7 +1452,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
             transform="translate(6.807 46.856)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_273"
@@ -1461,7 +1461,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
             transform="translate(6.807 53.747)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g
             id="Rectangle_721"
@@ -1469,7 +1469,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
             transform="translate(6.807 6.891)"
             fill="#fff"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="20.672" height="13.781" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="19.672" height="12.781" fill="none"></rect>
@@ -1482,7 +1482,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
               transform="translate(0 3.445)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
             <line
               id="Ligne_553"
@@ -1491,7 +1491,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
               transform="translate(0 6.891)"
               fill="none"
               stroke="#eaeaea"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
             <line
               id="Ligne_554"
@@ -1500,7 +1500,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
               transform="translate(0 10.336)"
               fill="none"
               stroke="#eaeaea"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
             <line
               id="Ligne_555"
@@ -1509,7 +1509,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
               transform="translate(0 13.781)"
               fill="none"
               stroke="#eaeaea"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
             <g
               id="Rectangle_727"
@@ -1517,7 +1517,7 @@ export const SVGQuittanceLoyer = ({ className }: { className?: string }) => {
               transform="translate(0 0)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             >
               <rect width="64.083" height="17.227" stroke="none"></rect>
               <rect x="0.5" y="0.5" width="63.083" height="16.227" fill="none"></rect>
@@ -1541,7 +1541,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
           fill="none"
         ></rect>
         <g id="Groupe_6942" data-name="Groupe 6942" transform="translate(800.023 700.875)">
-          <g id="Rectangle_676" data-name="Rectangle 676" fill="#fff" stroke="#bcbcbc" stroke-width="1">
+          <g id="Rectangle_676" data-name="Rectangle 676" fill="#fff" stroke="#bcbcbc" strokeWidth="1">
             <rect width="77.955" height="110.25" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="76.955" height="109.25" fill="none"></rect>
           </g>
@@ -1550,8 +1550,8 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             data-name="attestation d’emploi"
             transform="translate(37.5 12.5)"
             fill="#bcbcbc"
-            font-size="4"
-            font-family="VarelaRound-Regular, Varela Round"
+            fontSize="4"
+            fontFamily="VarelaRound-Regular, Varela Round"
           >
             <tspan x="-24.114" y="0">
               ATTESTATION D’EMPLOI
@@ -1564,7 +1564,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 19.5)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_432"
@@ -1573,7 +1573,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 26.25)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_434"
@@ -1582,7 +1582,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 33)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_431"
@@ -1591,7 +1591,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 22.5)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_433"
@@ -1600,7 +1600,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 30)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_435"
@@ -1609,7 +1609,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 36.75)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_436"
@@ -1618,7 +1618,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 43.5)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_438"
@@ -1627,7 +1627,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 57)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_439"
@@ -1636,7 +1636,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 71.25)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_440"
@@ -1645,7 +1645,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 74.25)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_441"
@@ -1654,7 +1654,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 78)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_437"
@@ -1663,10 +1663,10 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
             transform="translate(6.75 50.25)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g id="Groupe_6747" data-name="Groupe 6747" transform="translate(30 67.5)">
-            <g id="Ellipse_85" data-name="Ellipse 85" fill="none" stroke="#bcbcbc" stroke-width="1">
+            <g id="Ellipse_85" data-name="Ellipse 85" fill="none" stroke="#bcbcbc" strokeWidth="1">
               <ellipse cx="8.25" cy="8.625" rx="8.25" ry="8.625" stroke="none"></ellipse>
               <ellipse cx="8.25" cy="8.625" rx="7.75" ry="8.125" fill="none"></ellipse>
             </g>
@@ -1676,7 +1676,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
               transform="translate(1.352 1.751)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             >
               <circle cx="6.891" cy="6.891" r="6.891" stroke="none"></circle>
               <circle cx="6.891" cy="6.891" r="6.391" fill="none"></circle>
@@ -1688,7 +1688,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
               transform="translate(3.75 9)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
             <line
               id="Ligne_443"
@@ -1697,7 +1697,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
               transform="translate(5.25 6.75)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
             <line
               id="Ligne_444"
@@ -1706,7 +1706,7 @@ export const SVGAttestationEmploi = ({ className }: { className?: string }) => {
               transform="translate(5.25 11.25)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
           </g>
         </g>
@@ -1727,7 +1727,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
           fill="none"
         ></rect>
         <g id="Groupe_6943" data-name="Groupe 6943" transform="translate(744.023 700.875)">
-          <g id="Rectangle_676" data-name="Rectangle 676" fill="#fff" stroke="#bcbcbc" stroke-width="1">
+          <g id="Rectangle_676" data-name="Rectangle 676" fill="#fff" stroke="#bcbcbc" strokeWidth="1">
             <rect width="77.955" height="110.25" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="76.955" height="109.25" fill="none"></rect>
           </g>
@@ -1737,7 +1737,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 32.941)"
             fill="#fff"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="71.259" height="47.058" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="70.259" height="46.058" fill="none"></rect>
@@ -1748,7 +1748,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 26.218)"
             fill="#fff"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="71.259" height="3.361" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="70.259" height="2.361" fill="none"></rect>
@@ -1758,8 +1758,8 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             data-name="Bulletin de PAIE"
             transform="translate(54.218 9.395)"
             fill="#bcbcbc"
-            font-size="4"
-            font-family="VarelaRound-Regular, Varela Round"
+            fontSize="4"
+            fontFamily="VarelaRound-Regular, Varela Round"
           >
             <tspan x="-18.288" y="0">
               BULLETIN DE PAIE
@@ -1772,7 +1772,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 36.302)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_271"
@@ -1781,7 +1781,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(6.723 39.663)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_283"
@@ -1790,7 +1790,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(41.68 18.823)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_288"
@@ -1799,7 +1799,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 8.739)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_291"
@@ -1808,7 +1808,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 18.823)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_286"
@@ -1817,7 +1817,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(41.68 15.462)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_289"
@@ -1826,7 +1826,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 5.378)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_284"
@@ -1835,7 +1835,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(41.68 22.184)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_287"
@@ -1844,7 +1844,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 12.101)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_290"
@@ -1853,7 +1853,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 22.184)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_282"
@@ -1862,7 +1862,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(6.723 69.915)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_272"
@@ -1871,7 +1871,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(13.445 43.024)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_281"
@@ -1880,7 +1880,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(13.445 73.276)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_278"
@@ -1889,7 +1889,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(13.445 56.47)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_273"
@@ -1898,7 +1898,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(13.445 46.386)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_277"
@@ -1907,7 +1907,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(13.445 59.831)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_279"
@@ -1916,7 +1916,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(13.445 63.192)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_274"
@@ -1925,7 +1925,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(6.723 53.108)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_260"
@@ -1934,7 +1934,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(61.175 32.941)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_261"
@@ -1943,7 +1943,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(54.453 32.941)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_262"
@@ -1952,7 +1952,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(47.73 32.941)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_263"
@@ -1961,7 +1961,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(41.008 32.941)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_264"
@@ -1970,7 +1970,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(34.285 32.941)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g
             id="Rectangle_678"
@@ -1978,7 +1978,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 83.36)"
             fill="#fff"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="71.259" height="6.723" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="70.259" height="5.723" fill="none"></rect>
@@ -1990,7 +1990,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(54.453 83.36)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g
             id="Rectangle_680"
@@ -1998,7 +1998,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 93.444)"
             fill="#fff"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="71.259" height="13.445" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="70.259" height="12.445" fill="none"></rect>
@@ -2010,7 +2010,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 96.805)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_267"
@@ -2019,7 +2019,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(3.361 100.166)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_268"
@@ -2028,7 +2028,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(34.285 93.444)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_269"
@@ -2037,7 +2037,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(61.175 93.444)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_270"
@@ -2046,7 +2046,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(47.73 93.444)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_275"
@@ -2055,7 +2055,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(6.723 86.721)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_285"
@@ -2064,7 +2064,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(6.723 103.527)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_276"
@@ -2073,7 +2073,7 @@ export const SVGBulletinPaie = ({ className }: { className?: string }) => {
             transform="translate(57.814 86.721)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
         </g>
       </g>
@@ -2093,7 +2093,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
           fill="none"
         ></rect>
         <g id="Groupe_6951" data-name="Groupe 6951" transform="translate(856.086 700.965)">
-          <g id="Rectangle_676" data-name="Rectangle 676" transform="translate(0)" fill="#fff" stroke="#bcbcbc" stroke-width="1">
+          <g id="Rectangle_676" data-name="Rectangle 676" transform="translate(0)" fill="#fff" stroke="#bcbcbc" strokeWidth="1">
             <rect width="77.828" height="110.07" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="76.828" height="109.07" fill="none"></rect>
           </g>
@@ -2103,7 +2103,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(3.96 37.439)"
             fill="#fff"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="30.7" height="32.197" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="29.7" height="31.197" fill="none"></rect>
@@ -2114,7 +2114,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(38.403 37.439)"
             fill="#fff"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="35.193" height="32.197" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="34.193" height="31.197" fill="none"></rect>
@@ -2125,7 +2125,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(3.96 2.995)"
             fill="#fff"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="9.734" height="6.739" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="8.734" height="5.739" fill="none"></rect>
@@ -2135,8 +2135,8 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             data-name="Avis d’impôt"
             transform="translate(16.689 7.744)"
             fill="#bcbcbc"
-            font-size="4"
-            font-family="VarelaRound-Regular, Varela Round"
+            fontSize="4"
+            fontFamily="VarelaRound-Regular, Varela Round"
           >
             <tspan x="0" y="0">
               AVIS D’IMPÔT
@@ -2149,7 +2149,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(38.403 12.729)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_340"
@@ -2158,7 +2158,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(38.403 25.458)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g
             id="Rectangle_680"
@@ -2166,7 +2166,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(3.96 72.632)"
             fill="#fff"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="69.636" height="33.695" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="68.636" height="32.695" fill="none"></rect>
@@ -2178,7 +2178,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(-28.228 99.315)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></path>
           <line
             id="Ligne_307"
@@ -2187,7 +2187,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(3.96 25.458)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_311"
@@ -2196,7 +2196,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(38.403 16.473)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_339"
@@ -2205,7 +2205,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(38.403 29.202)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_308"
@@ -2214,7 +2214,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(3.96 29.202)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_310"
@@ -2223,7 +2223,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(38.403 20.217)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_309"
@@ -2232,7 +2232,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(3.96 32.197)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <rect
             id="Rectangle_694"
@@ -2289,7 +2289,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 76.375)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_326"
@@ -2298,7 +2298,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 65.144)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_328"
@@ -2307,7 +2307,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 62.149)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_330"
@@ -2316,7 +2316,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 41.183)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_331"
@@ -2325,7 +2325,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 44.927)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_332"
@@ -2334,7 +2334,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 51.666)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_334"
@@ -2343,7 +2343,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(41.398 41.183)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_336"
@@ -2352,7 +2352,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(66.857 41.183)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_335"
@@ -2361,7 +2361,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(63.862 47.922)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_337"
@@ -2370,7 +2370,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(41.398 47.922)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_333"
@@ -2379,7 +2379,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 55.41)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_315"
@@ -2388,7 +2388,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 80.119)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_318"
@@ -2397,7 +2397,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 86.858)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_314"
@@ -2406,7 +2406,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(21.181 76.375)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_316"
@@ -2415,7 +2415,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(21.181 80.119)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_317"
@@ -2424,7 +2424,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(21.181 83.114)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_320"
@@ -2433,7 +2433,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(21.181 89.853)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_321"
@@ -2442,7 +2442,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(21.181 93.597)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_322"
@@ -2451,7 +2451,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(21.181 97.341)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_323"
@@ -2460,7 +2460,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(6.955 103.331)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_319"
@@ -2469,7 +2469,7 @@ export const SVGAvisImpot = ({ className }: { className?: string }) => {
             transform="translate(21.181 86.858)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
         </g>
       </g>

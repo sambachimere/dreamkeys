@@ -1,7 +1,14 @@
+import { Tenants } from "@/services/TenantService";
 import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
+import { Guarantors } from "./GuarantorService";
 
 export type TenantFiles = Database["public"]["Tables"]["tenant_files"];
+export type TenantFilesWithAllRelations = TenantFiles["Row"] & {
+  tenants?: (Tenants["Row"] & {
+    guarantors?: Guarantors["Row"][];
+  })[];
+};
 
 export async function createUserTenantFile({ createParams }: { createParams: TenantFiles["Insert"] }) {
   if (!createParams.user_id) {
@@ -30,7 +37,7 @@ export async function getTenantFileById(params: { tenantFileId: TenantFiles["Row
 
   const { data, error, status } = await supabase //
     .from("tenant_files")
-    .select(`*`)
+    .select(`*, tenants(*, guarantors(*))`)
     .eq("tenant_file_id", params.tenantFileId)
     .order("tenant_file_id", { ascending: true })
     .single();
@@ -39,7 +46,7 @@ export async function getTenantFileById(params: { tenantFileId: TenantFiles["Row
     console.warn(error);
   }
 
-  return data as TenantFiles["Row"];
+  return data as TenantFilesWithAllRelations;
 }
 
 export async function getTenantFilesByUserId(params: { userId: string }) {
@@ -50,14 +57,14 @@ export async function getTenantFilesByUserId(params: { userId: string }) {
 
   const { data, error, status } = await supabase //
     .from("tenant_files")
-    .select(`*`)
+    .select(`*, tenants(*, guarantors(*))`)
     .order("tenant_file_id", { ascending: true });
 
   if (error && status !== 406) {
     console.warn(error);
   }
 
-  return data as TenantFiles["Row"][];
+  return data as TenantFilesWithAllRelations[];
 }
 
 export async function updateTenantFile(params: { tenantFile: TenantFiles["Update"] }) {
