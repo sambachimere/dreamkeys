@@ -1,0 +1,261 @@
+import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
+
+import { Toggler } from "@/components/UI/Toggler";
+import { useEffect, useState } from "react";
+
+type Props = {};
+
+export function Notifications({}: Props) {
+  const [housingInformationAlerts, setHousingInformationAlerts] = useState({ show: false, email: false, push: false });
+  const [tenantSearchAlerts, setTenantSearchAlerts] = useState({ show: false, email: false, sms: false, push: false });
+  const [balanceAndPaymentAlerts, setBalanceAndPaymentAlerts] = useState({ show: false, email: false, sms: false, push: false });
+  const [alertsAdministrativeDocuments, setAlertsAdministrativeDocuments] = useState({
+    show: false,
+    email: false,
+    sms: false,
+    push: false,
+  });
+  const [incidentAlerts, setIncidentAlerts] = useState({
+    show: false,
+    email: false,
+    sms: false,
+    push: false,
+  });
+  const [alertsBenefits, setAlertsBenefits] = useState({
+    show: false,
+    email: false,
+    sms: false,
+    push: false,
+  });
+  const [alertsPreferences, setAlertsPreferences] = useState({
+    show: false,
+    email: false,
+    sms: false,
+    push: false,
+  });
+  const [tel, setTel] = useState("");
+
+  useEffect(() => {
+    console.log(housingInformationAlerts);
+  }, [housingInformationAlerts]);
+
+  return (
+    <>
+      <div className="flex justify-start items-start space-x-5">
+        <div className="w-full">
+          <div className="pt-5">
+            <Notification
+              text="Alertes Informations logements"
+              subText="Email, Push"
+              alerts={housingInformationAlerts}
+              showAlerts={() =>
+                setHousingInformationAlerts({ ...housingInformationAlerts, show: !housingInformationAlerts.show })
+              }
+              emailEnabled={housingInformationAlerts.email}
+              smsEnabled={null}
+              pushEnabled={housingInformationAlerts.push}
+              setEmailEnabled={() =>
+                setHousingInformationAlerts({ ...housingInformationAlerts, email: !housingInformationAlerts.email })
+              }
+              setPushEnabled={() =>
+                setHousingInformationAlerts({ ...housingInformationAlerts, push: !housingInformationAlerts.push })
+              }
+            />
+          </div>
+          <hr />
+          <div className="pt-5">
+            <Notification
+              text="Alertes Recherche de locataires"
+              subText="Email, SMS, Push"
+              alerts={tenantSearchAlerts}
+              showAlerts={() => setTenantSearchAlerts({ ...tenantSearchAlerts, show: !tenantSearchAlerts.show })}
+              emailEnabled={tenantSearchAlerts.email}
+              smsEnabled={tenantSearchAlerts.sms}
+              pushEnabled={tenantSearchAlerts.push}
+              setEmailEnabled={() => setTenantSearchAlerts({ ...tenantSearchAlerts, email: !tenantSearchAlerts.email })}
+              setSMSEnabled={() => setTenantSearchAlerts({ ...tenantSearchAlerts, sms: !tenantSearchAlerts.push })}
+              setPushEnabled={() => setTenantSearchAlerts({ ...tenantSearchAlerts, push: !tenantSearchAlerts.push })}
+            />
+          </div>
+          <hr />
+          <div className="pt-5">
+            <Notification
+              text="Alertes Soldes et paiements"
+              subText="Email, SMS, Push"
+              alerts={balanceAndPaymentAlerts}
+              showAlerts={() => setBalanceAndPaymentAlerts({ ...balanceAndPaymentAlerts, show: !balanceAndPaymentAlerts.show })}
+              emailEnabled={balanceAndPaymentAlerts.email}
+              smsEnabled={balanceAndPaymentAlerts.sms}
+              pushEnabled={balanceAndPaymentAlerts.push}
+              setEmailEnabled={() =>
+                setBalanceAndPaymentAlerts({ ...balanceAndPaymentAlerts, email: !balanceAndPaymentAlerts.email })
+              }
+              setSMSEnabled={() => setBalanceAndPaymentAlerts({ ...balanceAndPaymentAlerts, sms: !balanceAndPaymentAlerts.push })}
+              setPushEnabled={() =>
+                setBalanceAndPaymentAlerts({ ...balanceAndPaymentAlerts, push: !balanceAndPaymentAlerts.push })
+              }
+            />
+          </div>
+          <hr />
+          <div className="pt-5">
+            <Notification
+              text="Alertes Documents administratifs"
+              subText="Email, Push"
+              alerts={alertsAdministrativeDocuments}
+              showAlerts={() =>
+                setAlertsAdministrativeDocuments({ ...alertsAdministrativeDocuments, show: !alertsAdministrativeDocuments.show })
+              }
+              emailEnabled={alertsAdministrativeDocuments.email}
+              smsEnabled={null}
+              pushEnabled={alertsAdministrativeDocuments.push}
+              setEmailEnabled={() =>
+                setAlertsAdministrativeDocuments({
+                  ...alertsAdministrativeDocuments,
+                  email: !alertsAdministrativeDocuments.email,
+                })
+              }
+              setPushEnabled={() =>
+                setAlertsAdministrativeDocuments({ ...alertsAdministrativeDocuments, push: !alertsAdministrativeDocuments.push })
+              }
+            />
+          </div>
+          <hr />
+          <div className="pt-5">
+            <Notification
+              text="Alertes Incidents"
+              subText="Email, SMS, Push"
+              alerts={incidentAlerts}
+              showAlerts={() => setIncidentAlerts({ ...incidentAlerts, show: !incidentAlerts.show })}
+              emailEnabled={incidentAlerts.email}
+              smsEnabled={incidentAlerts.sms}
+              pushEnabled={incidentAlerts.push}
+              setEmailEnabled={() => setIncidentAlerts({ ...incidentAlerts, email: !incidentAlerts.email })}
+              setSMSEnabled={() => setIncidentAlerts({ ...incidentAlerts, sms: !incidentAlerts.push })}
+              setPushEnabled={() => setIncidentAlerts({ ...incidentAlerts, push: !incidentAlerts.push })}
+            />
+          </div>
+          <hr />
+          <div className="pt-5">
+            <Notification
+              text="Alertes Avantages"
+              subText="Email, Push"
+              alerts={alertsBenefits}
+              showAlerts={() => setAlertsBenefits({ ...alertsBenefits, show: !alertsBenefits.show })}
+              emailEnabled={alertsBenefits.email}
+              smsEnabled={null}
+              pushEnabled={alertsBenefits.push}
+              setEmailEnabled={() => setAlertsBenefits({ ...alertsBenefits, email: !alertsBenefits.email })}
+              setPushEnabled={() => setAlertsBenefits({ ...alertsBenefits, push: !alertsBenefits.push })}
+            />
+          </div>
+          <hr />
+          <div className="pt-5">
+            <Notification
+              text="Alertes Préférences"
+              subText="Email, Push"
+              alerts={alertsPreferences}
+              showAlerts={() => setAlertsPreferences({ ...alertsPreferences, show: !alertsPreferences.show })}
+              emailEnabled={alertsPreferences.email}
+              smsEnabled={null}
+              pushEnabled={alertsPreferences.push}
+              setEmailEnabled={() => setAlertsPreferences({ ...alertsPreferences, email: !alertsPreferences.email })}
+              setPushEnabled={() => setAlertsPreferences({ ...alertsPreferences, push: !alertsPreferences.push })}
+            />
+          </div>
+        </div>
+        <form className="shadow-shadowDK rounded-[8px] w-3/4">
+          <div className="p-5 space-y-5">
+            <p className="text-greenDK text-xl">
+              Confirmez votre numéro de téléphone sur lequel vous <br /> souhaitez être contacté
+            </p>
+            <p>
+              Assurez-vous que votre numéro de téléphone est correct afin que votre gestionnaire puisse vous joindre facilement et
+              que vous receviez les SMS les plus urgents.
+            </p>
+            <div className="w-full space-y-2">
+              <label className="font-semibold">Votre numéro de téléphone</label>
+              <input
+                type="tel"
+                name="tel"
+                value={tel}
+                onChange={(e) => setTel(e.target.value)}
+                className="rounded-full w-full border border-grayDK"
+              />
+            </div>
+          </div>
+        </form>
+      </div>
+      <div className="flex justify-end">
+        <button onClick={() => {}} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+          Enregistrer les préférences
+        </button>
+      </div>
+    </>
+  );
+}
+
+type NotificationProps = {
+  text: string;
+  subText: string;
+  alerts: { show: boolean; email?: boolean; sms?: boolean; push?: boolean };
+  showAlerts: () => void;
+  emailEnabled?: boolean;
+  smsEnabled?: boolean;
+  pushEnabled?: boolean;
+  setEmailEnabled: () => void;
+  setSMSEnabled?: () => void;
+  setPushEnabled: () => void;
+};
+
+function Notification({
+  alerts,
+  text,
+  subText,
+  showAlerts,
+  emailEnabled,
+  smsEnabled,
+  pushEnabled,
+  setEmailEnabled,
+  setSMSEnabled,
+  setPushEnabled,
+}: NotificationProps) {
+  useEffect(() => {
+    console.log(alerts);
+  }, [alerts]);
+  return (
+    <div>
+      <div className="flex items-center justify-between px-5 pb-5 cursor-pointer" onClick={showAlerts}>
+        <div className="space-y-1">
+          <p className="text-black">{text}</p>
+          <p className="text-sm">{subText}</p>
+        </div>
+
+        {alerts.show ? (
+          <ChevronUpIcon className="h-8 w-8 cursor-pointer" aria-hidden="true" />
+        ) : (
+          <ChevronDownIcon className="h-8 w-8 cursor-pointer" aria-hidden="true" />
+        )}
+      </div>
+      {alerts.show ? (
+        <div className="bg-grayDK/10">
+          <div className="p-5 flex items-center justify-between">
+            <p>Par Email</p>
+            <Toggler enabled={emailEnabled} setEnabled={setEmailEnabled} />
+          </div>
+          <hr className="mx-5" />
+          {smsEnabled !== null && (
+            <div className="p-5 flex items-center justify-between">
+              <p>Par SMS</p>
+              <Toggler enabled={smsEnabled} setEnabled={setSMSEnabled} />
+            </div>
+          )}
+          <hr className="mx-5" />
+          <div className="p-5 flex items-center justify-between">
+            <p>Par Push</p>
+            <Toggler enabled={pushEnabled} setEnabled={setPushEnabled} />
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

@@ -39,12 +39,13 @@ import {
   Compte,
 } from "@/components/UI/LiensRapides";
 import { useRouter } from "next/router";
+import { supabase } from "@/utils/supabase";
 
 const navigation = [
   { name: "Accueil", href: "/user/owner", icon: HomeIcon, current: true },
   { name: "Logements", href: "/user/owner/properties", icon: HomeModernIcon, current: false },
   // { name: "Recherche de locataire", href: "/user/owner/properties", icon: HomeModernIcon, current: false },
-  { name: "Finances", href: "/user/owner/paiements", icon: BanknotesIcon, current: false },
+  { name: "Finances", href: "/user/owner/finances", icon: BanknotesIcon, current: false },
   // { name: "Intervention", href: "/user/owner/interventions", icon: CalendarIcon, current: false },
   // { name: "Documents", href: "#", icon: DocumentDuplicateIcon, current: false },
 ];
@@ -62,7 +63,7 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export default function OwnerBaseLayout({ children }) {
+export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick }) {
   const { user, dashboard, signIn, signOut, switchDashboard } = useAuthStore();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -79,7 +80,7 @@ export default function OwnerBaseLayout({ children }) {
 
   function handleOnDashboardSwitchClick() {
     switchDashboard("tenant");
-    router.push("/user/profile");
+    router.push("/user/tenant");
   }
 
   return (
@@ -128,7 +129,7 @@ export default function OwnerBaseLayout({ children }) {
                   </Transition.Child>
                   {/* Sidebar component, swap this element with another sidebar if you like */}
                   <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-6 pb-4">
-                    <Link href="/user/owner" className="flex h-16 shrink-0 items-center">
+                    <Link href="/" className="flex h-16 shrink-0 items-center">
                       <Image src={Logo} alt="Logo DreamKeys" className="w-auto" />
                     </Link>
                     <nav className="flex flex-1 flex-col">
@@ -164,7 +165,7 @@ export default function OwnerBaseLayout({ children }) {
 
                         <li className="mt-auto">
                           <a
-                            href="#"
+                            href="/user/owner/edit"
                             className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-greenDK"
                           >
                             <Cog6ToothIcon
@@ -187,7 +188,7 @@ export default function OwnerBaseLayout({ children }) {
         <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
           {/* Sidebar component, swap this element with another sidebar if you like */}
           <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6 pb-4">
-            <Link href="/user/owner" className="flex h-16 shrink-0 items-center">
+            <Link href="/" className="flex h-16 shrink-0 items-center">
               <Image src={Logo} alt="Logo DreamKeys" className="h-8 w-auto" />
             </Link>
             <nav className="flex flex-1 flex-col">
@@ -231,18 +232,18 @@ export default function OwnerBaseLayout({ children }) {
 
                 <li className="mt-auto border-t border-gray-200 pt-4">
                   <Link
-                    href="/user"
+                    href="/user/owner/edit"
                     className="group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK border-top"
                   >
                     <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK" aria-hidden="true" />
                     Mes préférences
                   </Link>
-                  <a
-                    href="#"
+                  <button
+                    onClick={() => supabase.auth.signOut()}
                     className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
                   >
                     Se déconnecter
-                  </a>
+                  </button>
                 </li>
               </ul>
             </nav>
@@ -355,17 +356,19 @@ export default function OwnerBaseLayout({ children }) {
                 {/* Separator */}
                 <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
 
-                <button type="button" className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500">
+                <Link href="/user/owner/notifications" className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500">
                   <span className="sr-only">Voir les notifications</span>
                   <BellIcon className="h-6 w-6" aria-hidden="true" />
-                </button>
+                </Link>
               </div>
             </div>
 
             <button onClick={handleOnDashboardSwitchClick} className="py-2 hover:text-greenDK transition">
               Mon dashboard locataire
             </button>
-            <button className="py-2 hover:text-greenDK transition">Mettre en vente un logement</button>
+            <button onClick={handleOnSellingAHomeClick} className="py-2 hover:text-greenDK transition">
+              Mettre en vente un logement
+            </button>
             <button className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white transition">
               Ajouter un logement
             </button>

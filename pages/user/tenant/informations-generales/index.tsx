@@ -16,7 +16,9 @@ import {
   CalendarThree,
   CalendarFour,
 } from "@/public/SVGIcons";
-import { ChevronRightIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
+import { ChevronRightIcon, ChevronDownIcon, PlusCircleIcon, MinusCircleIcon } from "@heroicons/react/24/outline";
+import { SelectableCard } from "@/components/UI/SelectableCard";
+import { PreviousLandlordForm } from "@/components/UI/PreviousLandlordForm";
 
 const UserInformationsGeneralesPage: NextPage = () => {
   const [flatTenantTypes, setFlatTenantTypes] = useState(flatTenantTypesData);
@@ -103,9 +105,57 @@ const UserInformationsGeneralesPage: NextPage = () => {
     }
   }
 
-  const handleInputChange = (e) => {
-    setLastHousingAddress(e.target.value);
-  };
+  function handleMathematicalOperation(number, operationType) {
+    switch (operationType) {
+      case (operationType = "plus"):
+        return Math.min(Math.max(parseInt(number), 2), 100) + 1;
+      case (operationType = "minus"):
+        return Math.min(Math.max(parseInt(number), 2), 100) - 1;
+    }
+  }
+  function handleFlatTenantsNumber(adult, mathematicalOperation) {
+    setFlatTenantTypes((prevState: any) => {
+      const newState = prevState.map((flatTenantType) => {
+        if (flatTenantType.name === "Famille" && adult === true) {
+          return {
+            ...flatTenantType,
+            numberOfAdults: handleMathematicalOperation(flatTenantType.numberOfAdults, mathematicalOperation),
+          };
+        } else if (flatTenantType.name === "Famille" && adult === false) {
+          return {
+            ...flatTenantType,
+            numberOfChildren: handleMathematicalOperation(flatTenantType.numberOfChildren, mathematicalOperation),
+          };
+        } else if (flatTenantType.name === "Colocation") {
+          return {
+            ...flatTenantType,
+            numberOfFlatmates: handleMathematicalOperation(flatTenantType.numberOfFlatmates, mathematicalOperation),
+          };
+        } else {
+          return flatTenantType;
+        }
+      });
+
+      return newState;
+    });
+  }
+
+  function handleChange(e, dataType) {
+    const { name, value, id } = e.target;
+
+    if (dataType === "flatTenantType") {
+    } else if (dataType === "moveInPeriod") {
+    } else if (dataType === "leaseDuration") {
+    } else if (dataType === "landlord") {
+    } else if (dataType === "lastHousingAddress") {
+      setLastHousingAddress(value);
+    } else if (dataType === "previousLandlord") {
+      setLandlordTypes((prevFormData) => ({
+        ...prevFormData,
+        [name]: value,
+      }));
+    }
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -121,15 +171,33 @@ const UserInformationsGeneralesPage: NextPage = () => {
           <h3 className="text-xl">Qui occupera le logement ?</h3>
           <div className="grid grid-cols-4 gap-10 pb-5">
             {flatTenantTypes.map((flatTenantType) => (
-              <SelectableCard
-                key={flatTenantType.id}
-                handleOnCardClick={() => handleOnSelectableCardClick("flatTenantType", flatTenantType.id)}
-                name={flatTenantType.name}
-                selected={flatTenantType.selected}
-                SVGWidth={flatTenantType.SVGWidth}
-              >
-                {flatTenantType.selected ? flatTenantType.selectedSVG : flatTenantType.SVG}
-              </SelectableCard>
+              <div className="">
+                <SelectableCard
+                  key={flatTenantType.id}
+                  handleOnCardClick={() => handleOnSelectableCardClick("flatTenantType", flatTenantType.id)}
+                  name={flatTenantType.name}
+                  selected={flatTenantType.selected}
+                  SVGWidth={flatTenantType.SVGWidth}
+                >
+                  {flatTenantType.selected ? flatTenantType.selectedSVG : flatTenantType.SVG}
+                </SelectableCard>
+                {flatTenantType.name === "Famille" && flatTenantType.selected && (
+                  <FamilyNumberOfTenants
+                    flatTenantType={flatTenantType}
+                    handleOnSubtractNumOfAdultsClick={() => handleFlatTenantsNumber(true, "minus")}
+                    handleOnAddNumOfAdultsClick={() => handleFlatTenantsNumber(true, "plus")}
+                    handleOnSubtractNumOfChildrenClick={() => handleFlatTenantsNumber(false, "minus")}
+                    handleOnAddNumOfChildrenClick={() => handleFlatTenantsNumber(false, "plus")}
+                  />
+                )}
+                {flatTenantType.name === "Colocation" && flatTenantType.selected && (
+                  <NumberOfFlatmates
+                    flatTenantType={flatTenantType}
+                    handleOnSubtractClick={() => handleFlatTenantsNumber(true, "minus")}
+                    handleOnAddClick={() => handleFlatTenantsNumber(true, "plus")}
+                  />
+                )}
+              </div>
             ))}
           </div>
           <hr />
@@ -151,6 +219,13 @@ const UserInformationsGeneralesPage: NextPage = () => {
               </SelectableCard>
             ))}
           </div>
+          {moveInPeriods[3].selected && (
+            <div className="pb-5">
+              <div className="border border-grayDK p-5 w-full">
+                <p>Si vous souhaitez emménager dans plus d’un mois, votre candidature ne sera pas traitée en priorité.</p>
+              </div>
+            </div>
+          )}
           <hr />
           <h3 className="text-xl">Combien de temps souhaitez-vous rester dans votre nouveau logement ?</h3>
           <p>
@@ -172,15 +247,15 @@ const UserInformationsGeneralesPage: NextPage = () => {
           </div>
           <hr />
           <h3 className="text-xl">Quelle est la ville de votre précédent logement ?</h3>
-          <form onSubmit={handleSubmit} className="pb-5">
+          <div className="pb-5">
             <input
               type="text"
               name="firstName"
               value={lastHousingAddress}
-              onChange={handleInputChange}
+              onChange={(e) => handleChange(e, "lastHousingAddress")}
               className="rounded-full w-full border border-greenDK"
             />
-          </form>
+          </div>
           <hr />
           <h3 className="text-xl">Qui était votre précédent bailleur ?</h3>
           <p>
@@ -214,13 +289,16 @@ const UserInformationsGeneralesPage: NextPage = () => {
                   </SelectableCard>
                 ))}
               </div>
-              <LandlordForm />
+              <PreviousLandlordForm
+                previousLandlordformData={landlordTypes}
+                handlePreviousLandlordFormChange={(e) => handleChange(e, "previousLandlordformData")}
+              />
             </>
           ) : null}
         </div>
       </div>
       <div className="z-50 fixed bottom-0 lg:left-72 bg-white border-t w-full h-28 flex items-center pl-10">
-        <button onClick={() => {}} className="px-4 py-2 bg-greenDK text-white rounded-full">
+        <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
           Enregistrer mes informations
         </button>
       </div>
@@ -230,91 +308,93 @@ const UserInformationsGeneralesPage: NextPage = () => {
 
 export default UserInformationsGeneralesPage;
 
-function SelectableCard({ handleOnCardClick, children, name, selected, SVGWidth }) {
+function FamilyNumberOfTenants({
+  flatTenantType,
+  handleOnSubtractNumOfAdultsClick,
+  handleOnAddNumOfAdultsClick,
+  handleOnSubtractNumOfChildrenClick,
+  handleOnAddNumOfChildrenClick,
+}) {
   return (
-    <div
-      onClick={handleOnCardClick}
-      className={`border ${
-        selected ? "border-greenDK text-greenDK" : "border-dashed border-grayDK "
-      }  rounded-[8px] flex flex-col items-center justify-center p-10 cursor-pointer h-48`}
-    >
-      <div className={`${SVGWidth}`}>{children}</div>
-      <p>{name}</p>
+    <div className="shadow-shadowDK rounded-[8px] text-center mt-5 p-10 space-y-5">
+      <div className="space-y-2">
+        <p className="text-lg">Nombre d'adultes</p>
+        <div className="flex items-center justify-center space-x-2">
+          <MinusCircleIcon
+            onClick={handleOnSubtractNumOfAdultsClick}
+            className="text-greenDK h-10 w-10 cursor-pointer"
+            aria-hidden="true"
+          />
+          <div className="w-[120px] relative flex items-center">
+            <input
+              className="w-full rounded-full border-grayDK px-5 font-bold"
+              min="0"
+              max="100"
+              type="number"
+              name="numberOfAdults"
+              value={flatTenantType.numberOfAdults}
+            />
+            <p className="absolute left-[40px]">adulte(s)</p>
+          </div>
+          <PlusCircleIcon
+            onClick={handleOnAddNumOfAdultsClick}
+            className="text-greenDK h-10 w-10 cursor-pointer"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
+      <div className="space-y-2">
+        <p className="text-lg">Nombre d'enfants</p>
+        <div className="flex items-center justify-center space-x-2">
+          <MinusCircleIcon
+            onClick={handleOnSubtractNumOfChildrenClick}
+            className="text-greenDK h-10 w-10 cursor-pointer"
+            aria-hidden="true"
+          />
+          <div className="w-[120px] relative flex items-center">
+            <input
+              className="w-full rounded-full border-grayDK px-5 font-bold"
+              min="0"
+              max="100"
+              type="number"
+              name="numberOfChildren"
+              value={flatTenantType.numberOfChildren}
+            />
+            <p className="absolute left-[40px]">enfant(s)</p>
+          </div>
+          <PlusCircleIcon
+            onClick={handleOnAddNumOfChildrenClick}
+            className="text-greenDK h-10 w-10 cursor-pointer"
+            aria-hidden="true"
+          />
+        </div>
+      </div>
     </div>
   );
 }
 
-function LandlordForm() {
-  const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    tel: "",
-  });
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prevFormData) => ({
-      ...prevFormData,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(formData);
-  };
-
+function NumberOfFlatmates({ flatTenantType, handleOnSubtractClick, handleOnAddClick }) {
   return (
-    <form onSubmit={handleSubmit} className="shadow-shadowDK rounded-[8px]">
-      <div className="p-10 space-y-5">
-        <p className="text-greenDK text-xl leading-none">Coordonnées du précédent bailleur</p>
-        <div className="flex item-center space-x-10">
-          <div className="w-full space-y-2">
-            <label className="font-semibold">Prénom</label>
+    <div className="shadow-shadowDK rounded-[8px] text-center mt-5 p-10 space-y-5">
+      <div className="space-y-2">
+        <p className="text-lg">Nombre de colocataires</p>
+        <div className="flex items-center justify-center space-x-2">
+          <MinusCircleIcon onClick={handleOnSubtractClick} className="text-greenDK h-10 w-10 cursor-pointer" aria-hidden="true" />
+          <div className="w-[120px] relative flex items-center">
             <input
-              type="text"
-              name="firstName"
-              value={formData.firstName}
-              onChange={handleChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border-grayDK px-5 font-bold"
+              min="0"
+              max="100"
+              type="number"
+              name="numberOfFlatmates"
+              value={flatTenantType.numberOfFlatmates}
             />
+            <p className="absolute left-[40px]">coloc.</p>
           </div>
-          <div className="w-full space-y-2">
-            <label className="font-semibold">Nom</label>
-            <input
-              type="text"
-              name="lastName"
-              value={formData.lastName}
-              onChange={handleChange}
-              className="rounded-full w-full border border-grayDK"
-            />
-          </div>
-        </div>
-        <div className="flex item-center space-x-10">
-          <div className="w-full space-y-2">
-            <label className="font-semibold">Adresse e-mail</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="rounded-full w-full border border-grayDK"
-            />
-          </div>
-          <div className="w-full space-y-2">
-            <label className="font-semibold">Numéro de téléphone</label>
-            <input
-              type="tel"
-              name="tel"
-              value={formData.tel}
-              onChange={handleChange}
-              className="rounded-full w-full border border-grayDK"
-            />
-          </div>
+          <PlusCircleIcon onClick={handleOnAddClick} className="text-greenDK h-10 w-10 cursor-pointer" aria-hidden="true" />
         </div>
       </div>
-    </form>
+    </div>
   );
 }
 
@@ -342,6 +422,8 @@ const flatTenantTypesData = [
     SVG: <SVGFamille color="#636373" />,
     selectedSVG: <SVGFamille color="#00b28e" />,
     SVGWidth: "w-16",
+    numberOfAdults: 2,
+    numberOfChildren: 3,
   },
   {
     id: "flatTenantType4",
@@ -350,6 +432,7 @@ const flatTenantTypesData = [
     SVG: <SVGColocation color="#636373" />,
     selectedSVG: <SVGColocation color="#00b28e" />,
     SVGWidth: "w-[93px]",
+    numberOfFlatmates: 2,
   },
 ];
 

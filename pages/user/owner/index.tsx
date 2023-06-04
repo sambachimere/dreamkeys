@@ -81,7 +81,7 @@ const OwnerPage: NextPage = () => {
             <div className="text-greenDK flex items-center justify-between">
               <HomeModernIcon className="h-9 w-9 shrink-0 text-greenDK" aria-hidden="true" />
               <p className="text-4xl font-bold">{currentMonthlyProfit}€</p>
-              <Link href="owner/paiements" className="border border-greenDK px-4 py-2 rounded-full">
+              <Link href="owner/finances" className="border border-greenDK px-4 py-2 rounded-full">
                 Détail
               </Link>
             </div>

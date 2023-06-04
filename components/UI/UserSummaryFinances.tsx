@@ -505,13 +505,15 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
             className="w-full border-r"
           >
             <div className="flex space-x-7 p-7">
-              <Image
-                src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`}
-                alt={property.property_medias[0].description}
-                width={100}
-                height={100}
-                className="w-1/3 h-52"
-              />
+              {property?.property_medias[0]?.image_filepath ? (
+                <Image
+                  src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`}
+                  alt={property.property_medias[0].description}
+                  width={100}
+                  height={100}
+                  className="w-1/3 h-52"
+                />
+              ) : null}
               <div className="space-y-1">
                 <p className="text-2xl text-greenDK">{property.address}</p>
                 <p className="text-2xl">{property.details}</p>

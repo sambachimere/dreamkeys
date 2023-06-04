@@ -5,9 +5,8 @@ import { AuthGuard } from "@/layouts/AuthGuard";
 import { TenantApplicationSteps } from "@/components/UI/TenantApplicationSteps";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
 import { DossierLocatifCard } from "@/components/UI/DossierLocatifCard";
-import { Fragment, useEffect } from "react";
+import { useEffect } from "react";
 import { useSession } from "@supabase/auth-helpers-react";
-import { getTenantFilesByUserId } from "@/services/TenantFilesService";
 import { useTenantFilesStore } from "@/stores/TenantFilesStore";
 
 const UserTenantApplicantsPage: NextPage = () => {
@@ -37,10 +36,10 @@ const UserTenantApplicantsPage: NextPage = () => {
           <p>Il vous reste à compléter les documents des personnes suivantes :</p>
           <ul className="text-orangeDK list-disc pl-10">
             <li>
-              <Link href="/user/applicants/1">Joël Tan</Link>
+              <Link href="/user/tenant/applicants/1">Joël Tan</Link>
             </li>
             <li>
-              <Link href="/user/applicants/2">Joël Tan</Link>
+              <Link href="/user/tenant/applicants/2">Joël Tan</Link>
             </li>
           </ul>
         </div>
@@ -61,7 +60,7 @@ const UserTenantApplicantsPage: NextPage = () => {
               </div>
             </div>
             <div>
-              <Link href="/user/informations-generales" className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+              <Link href="/user/tenant/informations-generales" className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
                 Modifier
               </Link>
             </div>
@@ -69,41 +68,23 @@ const UserTenantApplicantsPage: NextPage = () => {
         </div>
 
         <div className="space-y-5">
-          <h3 className="text-greenDK text-2xl">Dossier Locatif</h3>
+          <h3 className="text-greenDK text-2xl">Dossier locatif</h3>
 
-          {userTenantFiles?.[0]?.tenants?.map((tenant) => (
-            <div key={tenant.tenant_file_id + tenant.tenant_id} className="grid grid-cols-3 gap-10">
-              <Fragment>
-                <DossierLocatifCard
-                  name={`${tenant.firstname} ${tenant.lastname}`}
-                  type="Locataire"
-                  job={tenant.job_title}
-                  href={`/user/applicants/${tenant.tenant_id}`}
-                />
-                {tenant.guarantors?.map((guarantor) => (
-                  <Fragment key={tenant.tenant_file_id + tenant.tenant_id + guarantor.guarantor_id}>
-                    <DossierLocatifCard
-                      name={`${guarantor.firstname} ${guarantor.lastname}`}
-                      type="Garant"
-                      job={guarantor.type}
-                      href={`/user/guarantors/${guarantor.guarantor_id}`}
-                    />
-                  </Fragment>
-                ))}
-              </Fragment>
-              <Link
-                href="/user/applicants/new?guarantor=true"
-                className="rounded-[8px] border border-dashed w-full h-full flex items-center justify-center"
-              >
-                <div className="flex items-center space-x-1">
-                  <PlusCircleIcon className="text-grayDK h-10 w-10" aria-hidden="true" />
-                  <p className="text-grayDK">Ajouter un garant</p>
-                </div>
-              </Link>
-            </div>
-          ))}
+          <div className="grid grid-cols-3 gap-10">
+            <DossierLocatifCard name="Samba Diaw" type="Locataire" job="Indépendant" />
+            <DossierLocatifCard name="Samba Diaw" type="Garant" job="Indépendant" />
+            <Link
+              href="/user/tenant/applicants/new-guarantor"
+              className="rounded-[8px] border border-dashed w-full h-full flex items-center justify-center"
+            >
+              <div className="flex items-center space-x-1">
+                <PlusCircleIcon className="text-grayDK h-10 w-10" aria-hidden="true" />
+                <p className="text-grayDK">Ajouter un garant</p>
+              </div>
+            </Link>
+          </div>
 
-          <Link href="/user/applicants/new?guarantor=false" className="flex items-center space-x-1">
+          <Link href="/user/tenant/applicants/new-tenant" className="flex items-center space-x-1">
             <PlusCircleIcon className="text-greenDK h-10 w-10" aria-hidden="true" />
             <p className="">Ajouter un locataire</p>
           </Link>

@@ -4,6 +4,8 @@ import Image from "next/image";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
+import MBSLogo from "@/public/partners/mbs-logo.svg";
+import HBSLogo from "@/public/partners/hbs-logo.jpeg";
 import EngieLogo from "@/public/partners/engie-logo.png";
 import FreeLogo from "@/public/partners/free-logo.svg";
 import IlekLogo from "@/public/partners/ilek-logo.png";
@@ -14,6 +16,34 @@ import ClimbLogo from "@/public/partners/climb-logo.png";
 import PapernestLogo from "@/public/partners/papernest-logo.png";
 
 const partnersInfos = [
+  {
+    id: "partnerMBS",
+    logo: MBSLogo,
+    secteur: "Plomberie et travaux tout corps d'état",
+    description: {
+      __html:
+        "Une entreprise dynamique, familiale et expérimentée, à votre écoute. Spécialisée dans la recherche de fuite, le dégorgement, la plomberie, la couverture et les travaux tout corps d'état. Faire appel à MBS Services & Travaux c’est avant tout choisir la qualité, l’excellence et la tranquillité. Chaque situation est traitée de la meilleure des manières.",
+    },
+    knowMore: false,
+    button: {
+      title: "Découvrir MBS",
+      url: "https://www.mbs-services.fr/",
+    },
+  },
+  {
+    id: "partnerHBS",
+    logo: HBSLogo,
+    secteur: "Couverture",
+    description: {
+      __html:
+        "Une entreprise dynamique, familiale et expérimentée, à votre écoute. Spécialisée dans la recherche de fuite, le dégorgement, la plomberie, la couverture et les travaux tout corps d'état. Faire appel à MBS Services & Travaux c’est avant tout choisir la qualité, l’excellence et la tranquillité. Chaque situation est traitée de la meilleure des manières.",
+    },
+    knowMore: false,
+    button: {
+      title: "Découvrir HBS",
+      url: "https://www.mbs-services.fr/",
+    },
+  },
   {
     id: "partnerEngie",
     logo: EngieLogo,

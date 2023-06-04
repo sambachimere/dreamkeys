@@ -17,3 +17,10 @@ html {
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
 }
+
+input::placeholder {
+  color: #bcbcbc;
+}
+textarea::placeholder {
+  color: #bcbcbc;
+}

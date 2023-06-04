@@ -1,0 +1,101 @@
+import { XMarkIcon } from "@heroicons/react/24/outline";
+
+type Props = {
+  onXMarkIconClick: (e) => void;
+};
+
+export function SellHomePopup({ onXMarkIconClick }: Props) {
+  return (
+    <div className="shadow-shadowDK rounded-[8px] absolute top-10 left-[50%] -translate-x-1/2 bg-white">
+      <div className="flex justify-end pt-5 px-5">
+        <XMarkIcon
+          onClick={onXMarkIconClick}
+          className="cursor-pointer h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
+          aria-hidden="true"
+        />
+      </div>
+      <div className="space-y-5 pb-5 px-5">
+        <div className="text-center text-xl">
+          <p className="text-greenDK">Vous souhaitez mettre en vente un logement ?</p>
+          <p>DreamKeys gère la vente pour vous !</p>
+        </div>
+        <div className="w-full space-y-2">
+          <label htmlFor="situation-professionnelle-select" className="font-semibold">
+            Quel est le logement concerné ?
+          </label>
+          <select
+            name="logementAVendre"
+            id="logement-a-vendre-select"
+            className="rounded-full w-full border border-grayDK"
+            onChange={(e) => console.log(e.target.value)}
+            value=""
+          >
+            <option value="">--Choisir un appartement--</option>
+            <option value="66 Avenue Des Champs-Élysées, Paris - -10e étage - 87m²">
+              66 Avenue Des Champs-Élysées, Paris - -10e étage - 87m²
+            </option>
+          </select>
+        </div>
+        <div className="w-full space-y-2">
+          <p className="font-semibold">Vous avez sélectionné le logement suivant :</p>
+          <div className="flex gap-4 p-3 rounded-[8px] shadow-shadowDK">
+            <div className="w-44 aspect-[4/3] flex border overflow-hidden">
+              {/* Properties photos */}
+              {/* {property.property_medias.map((propertyMedia: PropertyMedia) => (
+                <div key={propertyMedia.image_filepath} className="h-full">
+                  <img src={getPropertyMediaSrc(propertyMedia)} alt="" />
+                </div>
+              ))} */}
+            </div>
+
+            <div className="flex flex-col justify-between">
+              {/* Properties details */}
+
+              <p className="text-greenDK text-xl">
+                {/* {property.address} */}
+                66 Avenue Des Champs-Élysées, Paris
+              </p>
+              <p className="text-lg">
+                {/* {property.surface.toLocaleString("fr")} m² - {property.price.toLocaleString("fr")} €{" "} */}
+                87m² - 1300€
+              </p>
+              <p className="text-lg text-grayDK">
+                {/* {property.floor_nb}e {property.floor_nb ? "étage" : ""} */}
+                Étage non précisé
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center space-x-2">
+          <input
+            id="notRead"
+            type="checkbox"
+            // checked={notRead}
+            // onChange={() => setNotRead(!notRead)}
+            checked={true}
+            onChange={() => {}}
+            style={{ appearance: "none" }}
+            className="p-1 text-greenDK border-2 border-greenDK outline-none cursor-pointer"
+          />
+          <label htmlFor="notRead">Il s'agit d'un autre logement</label>
+        </div>
+        <div className="w-full space-y-2">
+          <label className="font-semibold">Vos disponibilités</label>
+          <textarea
+            name="moreInfos"
+            rows={5}
+            // value={formData.moreInfos}
+            value=""
+            placeholder="Quand êtes-vous joignable?"
+            // onChange={handleChange}
+            onChange={() => {}}
+            className="rounded-[8px] w-full border border-grayDK"
+          />
+        </div>
+        <div className="flex justify-center">
+          <button className="bg-greenDK px-10 py-5 text-white rounded-full">Demander à être recontacté</button>
+        </div>
+      </div>
+    </div>
+  );
+}
