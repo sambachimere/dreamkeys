@@ -235,5 +235,7 @@ export async function deletePropertyMediaFiles(filePath: string[]) {
 }
 
 export function getPropertyMediaSrc(propertyMedia: PropertyMedia) {
+  if (!propertyMedia) return;
+
   return `${SUPABASE_PUBLIC_STORAGE_URL}/properties/${propertyMedia.image_filepath}`;
 }

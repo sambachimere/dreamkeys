@@ -3,9 +3,7 @@ import type { NextPage } from "next";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { TenantApplicationSteps } from "@/components/UI/TenantApplicationSteps";
-import { PencilIcon, TrashIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
-import { SVGAttestationEmploi, SVGAvisImpot, SVGBulletinPaie, SVGPasseport, SVGQuittanceLoyer } from "@/public/SVGIcons";
 import { DossierLocatifCard } from "@/components/UI/DossierLocatifCard";
 import { Fragment, useEffect } from "react";
 import { useSession } from "@supabase/auth-helpers-react";
@@ -80,7 +78,7 @@ const UserTenantApplicantsPage: NextPage = () => {
                   name={`${tenant.firstname} ${tenant.lastname}`}
                   type="Locataire"
                   job={tenant.job_title}
-                  href={`/user/applicant/${tenant.tenant_id}`}
+                  href={`/user/applicants/${tenant.tenant_id}`}
                 />
                 {tenant.guarantors?.map((guarantor) => (
                   <Fragment key={tenant.tenant_file_id + tenant.tenant_id + guarantor.guarantor_id}>
@@ -88,7 +86,7 @@ const UserTenantApplicantsPage: NextPage = () => {
                       name={`${guarantor.firstname} ${guarantor.lastname}`}
                       type="Garant"
                       job={guarantor.type}
-                      href={`/user/guarantor/${guarantor.guarantor_id}`}
+                      href={`/user/guarantors/${guarantor.guarantor_id}`}
                     />
                   </Fragment>
                 ))}

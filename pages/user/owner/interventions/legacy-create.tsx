@@ -9,7 +9,6 @@ import {
   updateInterventionById,
   uploadInterventionFiles,
 } from "@/services/InterventionService";
-import { Properties, getUserProperties } from "@/services/PropertiesService";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { IncidentTypes } from "@/types/database/IncidentTypes";
@@ -19,20 +18,13 @@ import { classNames } from "@/utils/classNames";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
 import { ChevronLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import {
-  BoltIcon,
-  ClipboardDocumentIcon,
-  FireIcon,
-  KeyIcon,
-  PaintBrushIcon,
   PlusIcon,
-  QuestionMarkCircleIcon,
   TrashIcon,
-  WrenchScrewdriverIcon,
 } from "@heroicons/react/24/outline";
 import { useSession } from "@supabase/auth-helpers-react";
 import type { NextPage } from "next";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 const INITIAL_INTERVENTION_FORM: Intervention["Insert"] = {
