@@ -1,4 +1,5 @@
 import { InterventionCard } from "@/components/Interventions/InterventionCard";
+import { Loader } from "@/components/UI/Loader/Loader";
 import { InterventionWithAllRelations } from "@/services/InterventionService";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
 import { classNames } from "@/utils/classNames";
@@ -12,9 +13,10 @@ import { useTranslation } from "react-i18next";
 const InterventionPage: NextPage = () => {
   const session = useSession();
   const t = useTranslation();
-  const [userInterventions, fetchUserInterventions] = useInterventionsStore((state) => [
+  const [userInterventions, fetchUserInterventions, isUserInterventionsLoading] = useInterventionsStore((state) => [
     state.userInterventions,
     state.fetchUserInterventions,
+    state.isUserInterventionsLoading,
   ]);
 
   const [interventionsByAdresses, setInterventionsByAdresses] = useState<InterventionWithAllRelations[][]>([]);
@@ -71,17 +73,21 @@ const InterventionPage: NextPage = () => {
 
       {/* LIST INCIDENT BY ADRESSE */}
       <div className={classNames("grid grid-cols-3 md:grid-cols-4 gap-4")}>
-        {interventionsByAdresses.map((interventions, interventionsIndex) => (
-          <Fragment key={`${session?.user?.id}-${interventionsIndex}`}>
-            {interventions.map((intervention, interventionIndex) => (
-              <InterventionCard
-                key={`${session?.user?.id}-${intervention.intervention_id}`}
-                intervention={intervention}
-                isFirst={interventionIndex === 0}
-              />
-            ))}
-          </Fragment>
-        ))}
+        {isUserInterventionsLoading ? (
+          <Loader />
+        ) : (
+          interventionsByAdresses.map((interventions, interventionsIndex) => (
+            <Fragment key={`${session?.user?.id}-${interventionsIndex}`}>
+              {interventions.map((intervention, interventionIndex) => (
+                <InterventionCard
+                  key={`${session?.user?.id}-${intervention.intervention_id}`}
+                  intervention={intervention}
+                  isFirst={interventionIndex === 0}
+                />
+              ))}
+            </Fragment>
+          ))
+        )}
       </div>
 
       {/* <div className={classNames("grid grid-cols-3 md:grid-cols-4 gap-4")}>

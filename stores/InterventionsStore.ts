@@ -11,6 +11,8 @@ import { devtools } from "zustand/middleware";
 export type InterventionsState = {
   userInterventions: InterventionWithAllRelations[];
   selectedIntervention: InterventionWithAllRelations;
+  isUserInterventionsLoading: boolean;
+  isSelectedInterventionLoading: boolean;
 };
 
 export type InterventionsActions = {
@@ -27,6 +29,8 @@ export type InterventionsStore = InterventionsState & InterventionsActions;
 const initialInterventionsState: InterventionsState = {
   userInterventions: [],
   selectedIntervention: null,
+  isUserInterventionsLoading: true,
+  isSelectedInterventionLoading: true,
 };
 
 export const useInterventionsStore = create<InterventionsStore>()(
@@ -45,19 +49,27 @@ export const useInterventionsStore = create<InterventionsStore>()(
 
       // SIDE-EFFECTS - Use for async logic/logic while setting/altering state
       fetchUserInterventions: async (params: { userId: Profiles["Row"]["profile_id"] }) => {
-        const _interventions = await getInterventionsByUserId({ userId: params.userId });
-        set({ userInterventions: _interventions });
-      },
-      fetchSelectedIntervention: async (params: { interventionId: InterventionWithAllRelations["intervention_id"] }) => {
-        const _intervention = await getInterventionById(params);
-        set({ selectedIntervention: _intervention });
+        set({ isUserInterventionsLoading: true });
+
+        const _interventions = await getInterventionsByUserId({ userId: params.userId }).catch(() => {
+          set({ isUserInterventionsLoading: false });
+          return [];
+        });
+
+        set({ userInterventions: _interventions, isUserInterventionsLoading: false });
       },
       fetchUserInterventionById: async (params: {
         userId: Profiles["Row"]["profile_id"];
         interventionId: Intervention["Row"]["intervention_id"];
       }) => {
-        const _intervention = await getInterventionById(params);
-        set({ selectedIntervention: _intervention });
+        set({ isSelectedInterventionLoading: true });
+
+        const _intervention = await getInterventionById(params).catch(() => {
+          set({ isSelectedInterventionLoading: false });
+          return null;
+        });
+
+        set({ selectedIntervention: _intervention, isSelectedInterventionLoading: false });
       },
     }),
     {

@@ -63,17 +63,28 @@ export function PropertyCard({ property }: PropertyCardProps) {
           <div className="flex gap-4">
             <div className="w-64 aspect-[4/3] flex border overflow-hidden">
               {/* Properties photos */}
-              {property.property_medias.map((propertyMedia: PropertyMedia) => (
-                <div key={propertyMedia.image_filepath} className="h-full">
-                  <img src={getPropertyMediaSrc(propertyMedia)} alt="" />
+              {/* {property.property_medias.map((propertyMedia: PropertyMedia) => (
+                <div key={propertyMedia.image_filepath} className="h-full aspect-[4/3] flex items-center justify-center">
+                  <img src={getPropertyMediaSrc(propertyMedia)} className="h-full aspect-[4/3] object-cover" alt="" />
                 </div>
-              ))}
+              ))} */}
+              <div className="h-full aspect-[4/3] flex items-center justify-center">
+                <Link href={`/user/owner/properties/${property.property_id}`}>
+                  <img
+                    src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
+                    className="h-full aspect-[4/3] object-cover"
+                    alt=""
+                  />
+                </Link>
+              </div>
             </div>
 
             <div className="flex flex-col justify-between">
               {/* Properties details */}
               <div>
-                <p className="text-greenDK text-xl">{property.address}</p>
+                <Link href={`/user/owner/properties/${property.property_id}`}>
+                  <p className="text-greenDK text-xl">{property.address}</p>
+                </Link>
                 <p className="text-lg">
                   {property.surface.toLocaleString("fr")} m² - {property.price.toLocaleString("fr")} €{" "}
                 </p>

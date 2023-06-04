@@ -149,7 +149,9 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
       >
         {/* INTERVENTION ADRESSE */}
         <div className="h-full flex flex-col gap-1 border-b-2 border-gray-200">
-          <p className="text-greenDK text-lg">{intervention.properties.address}</p>
+          <Link href={`/user/owner/interventions/${intervention.intervention_id}`}>
+            <p className="text-greenDK text-lg">{intervention.properties.address}</p>
+          </Link>
           <p className="text-gray-500 text-md">
             {intervention.properties.surface.toLocaleString("fr")}m² - {intervention.properties.price.toLocaleString("fr")}€
           </p>
@@ -160,8 +162,10 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
         <div className="h-full border-b-2 border-gray-200">
           <p className="text-md">
             Incident <span className="text-greenDK font-semibold">{t(intervention.intervention_type)}</span> déclaré le{" "}
-            <span className="text-greenDK font-semibold">{format(new Date(intervention.created_at), "dd/MM/yyyy 'à' HH:mm")}</span> par le
-            proprietaire
+            <span className="text-greenDK font-semibold">
+              {format(new Date(intervention.created_at), "dd/MM/yyyy 'à' HH:mm")}
+            </span>{" "}
+            par le proprietaire
           </p>
         </div>
 

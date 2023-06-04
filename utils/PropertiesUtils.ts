@@ -1,4 +1,4 @@
-import { PropertiesWithAllRelations } from "@/services/PropertiesService";
+import { Properties, PropertiesWithAllRelations } from "@/services/PropertiesService";
 
 export interface InfosStatus {
   documents: boolean;
@@ -31,4 +31,13 @@ export function getPropertyInfosStatus(property: PropertiesWithAllRelations) {
   infosStatus.medias = property.property_medias.length > 0;
 
   return infosStatus;
+}
+
+export function trimPropertiesRelations(properties: PropertiesWithAllRelations): Properties["Row"] {
+  const _properties = structuredClone(properties);
+
+  delete _properties.properties_documents;
+  delete _properties.applications;
+
+  return _properties;
 }

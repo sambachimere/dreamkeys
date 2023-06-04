@@ -26,6 +26,7 @@ export async function getInterventionById(params: { interventionId: Intervention
 
   if (error && status !== 406) {
     console.warn(error);
+    throw error;
   }
 
   return data as InterventionWithAllRelations;
@@ -44,6 +45,7 @@ export async function getInterventionsByUserId(params: { userId: string }) {
 
   if (error && status !== 406) {
     console.warn(error);
+    throw error;
   }
 
   return data as InterventionWithAllRelations[];
@@ -69,6 +71,7 @@ export async function createInterventionByPropertyId({
 
   if (error && status !== 406) {
     console.warn(error);
+    throw error;
   }
 
   return data as Intervention["Row"];
@@ -95,6 +98,7 @@ export async function updateInterventionById({
 
   if (error && status !== 406) {
     console.warn(error);
+    throw error;
   }
 
   return data as Intervention["Row"];
@@ -113,6 +117,7 @@ export async function deleteInterventionById(params: { interventionId: Intervent
 
   if (error && status !== 406) {
     console.warn(error);
+    throw error;
     throw error;
   }
 }
@@ -158,14 +163,12 @@ export async function downloadInterventionFile(filepath: string) {
     return;
   }
 
-  console.log("[downloadInterventionFile]", filepath);
-
   const { data, error } = await supabase.storage //
     .from("interventions")
     .download(filepath);
 
   if (error) {
-    console.warn(error);
+    console.warn(error, filepath);
     throw error;
   }
 
@@ -185,6 +188,7 @@ export async function deleteInterventionFile(filepath: string) {
   if (error) {
     console.warn(error);
     throw error;
+    throw error;
   }
 }
 
@@ -199,6 +203,7 @@ export async function getUserCurrentInterventionCount(params: { userId: Profiles
 
   if (error) {
     console.warn(error);
+    throw error;
     return -1;
   }
 

@@ -11,10 +11,7 @@ import { getIncidentIconByType } from "@/utils/InterventionUtils";
 import { classNames } from "@/utils/classNames";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
 import { ChevronLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
-import {
-  PlusIcon,
-  TrashIcon,
-} from "@heroicons/react/24/outline";
+import { PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { useSession } from "@supabase/auth-helpers-react";
 import type { NextPage } from "next";
 import Link from "next/link";
@@ -176,13 +173,16 @@ const CreateInterventionPage: NextPage = () => {
                   : ""
               )}
               onClick={() => {
-                setCreateInterventionForm((curr) => ({ ...curr, property_id: property.property_id }));
+                setCreateInterventionForm((curr) => {
+                  const _propertyId = curr.property_id === property.property_id ? null : property.property_id;
+                  return { ...curr, property_id: _propertyId };
+                });
               }}
             >
               <div className="aspect-video h-[10rem] overflow-hidden flex justify-center">
                 <img
                   className="h-full w-full object-cover"
-                  src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0]["image_filepath"]}`}
+                  src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias?.[0]?.["image_filepath"]}`}
                   alt={property.address}
                 />
               </div>
@@ -214,7 +214,12 @@ const CreateInterventionPage: NextPage = () => {
                   ? "border-2 border-greenDK text-greenDK"
                   : "border border-gray-400"
               )}
-              onClick={() => setCreateInterventionForm((curr) => ({ ...curr, intervention_type: incidentType }))}
+              onClick={() =>
+                setCreateInterventionForm((curr) => {
+                  const _incidentType = curr.intervention_type === incidentType ? null : incidentType;
+                  return { ...curr, intervention_type: _incidentType };
+                })
+              }
             >
               <div className="flex justify-center items-center w-full h-full max-h-20">
                 <_IncidentIconByType incidentType={incidentType} />

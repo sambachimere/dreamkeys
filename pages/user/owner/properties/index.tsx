@@ -1,5 +1,6 @@
 import { CreatePropertyForm } from "@/components/Properties/CreatePropertyForm";
 import { PropertyCard } from "@/components/Properties/PropertyCard";
+import { Loader } from "@/components/UI/Loader/Loader";
 import { Modal } from "@/components/UI/Modal/Modal";
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
@@ -10,7 +11,11 @@ import { useEffect, useState } from "react";
 
 const PropertiesPage: NextPage = () => {
   const session = useSession();
-  const [userProperties, fetchUserProperties] = usePropertiesStore((state) => [state.userProperties, state.fetchUserProperties]);
+  const [userProperties, fetchUserProperties, isUserPropertiesLoading] = usePropertiesStore((state) => [
+    state.userProperties,
+    state.fetchUserProperties,
+    state.isUserPropertiesLoading,
+  ]);
   const [openCreatePropertyModal, setOpenCreatePropertyModal] = useState(false);
 
   useEffect(() => {
@@ -81,9 +86,11 @@ const PropertiesPage: NextPage = () => {
 
         {/* Properties list */}
         <div className="flex flex-col gap-4 py-8">
-          {userProperties.map((property) => (
-            <PropertyCard key={property.property_id} property={property} />
-          ))}
+          {isUserPropertiesLoading ? (
+            <Loader />
+          ) : (
+            userProperties.map((property) => <PropertyCard key={property.property_id} property={property} />)
+          )}
         </div>
       </div>
     </AuthGuard>

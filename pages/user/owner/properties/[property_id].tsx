@@ -8,7 +8,14 @@ import {
   updatePropertyDocuments,
   uploadPropertyDocumentMediaFile,
 } from "@/services/PropertiesDocumentsService";
-import { deleteProperties } from "@/services/PropertiesService";
+import {
+  Properties,
+  deleteProperties,
+  deletePropertyMediaFiles,
+  getPropertyMediaSrc,
+  updateProperties,
+  uploadPropertyMediaFiles,
+} from "@/services/PropertiesService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import Link from "next/link";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
@@ -24,13 +31,20 @@ import {
   ClockIcon,
   ExclamationCircleIcon,
   ExclamationTriangleIcon,
+  MagnifyingGlassIcon,
   PencilSquareIcon,
+  PlusIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
-import { InfosStatus, getPropertyInfosStatus } from "@/utils/PropertiesUtils";
+import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/utils/PropertiesUtils";
 import { Modal } from "@/components/UI/Modal/Modal";
 import { UpdatePropertyForm } from "@/components/Properties/UpdatePropertyForm";
 import { toast } from "react-hot-toast";
+import FsLightbox from "fslightbox-react";
+import { MediaWithDescription } from "@/types/database/MediaWithDescription";
+import { PropertyMedia } from "@/types/database/PropertyMedia";
+import { Intervention } from "@/services/InterventionService";
+import { Loader } from "@/components/UI/Loader/Loader";
 
 type GroupedDocumentsStatus = {
   title: string;
@@ -49,9 +63,10 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
   const router = useRouter();
   const { property_id } = router.query;
 
-  const [selectedProperty, fetchUserPropertyById] = usePropertiesStore((state) => [
+  const [selectedProperty, fetchUserPropertyById, isSelectedPropertyLoading] = usePropertiesStore((state) => [
     state.selectedProperty,
     state.fetchUserPropertyById,
+    state.isSelectedPropertyLoading,
   ]);
   const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<GroupedDocumentsStatus[]>([]);
   const [propertyInfosStatus, setPropertyInfosStatus] = useState<InfosStatus>({
@@ -60,6 +75,19 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
   });
 
   const [showUpdatePropertyModal, setShowUpdatePropertyModal] = useState(false);
+
+  // Lightbox Image Viewer controller
+  const [lightboxController, setLightboxController] = useState({
+    toggler: false,
+    slide: 1,
+  });
+
+  function toggleLightboxOnSlide(index: number) {
+    setLightboxController({
+      toggler: !lightboxController.toggler,
+      slide: index + 1,
+    });
+  }
 
   useEffect(() => {
     if (!session?.user?.id || !property_id) {
@@ -172,6 +200,83 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
     }
   }
 
+  async function handleMediasUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    console.log(e.target.files);
+    if (!e.target.files) {
+      return;
+    }
+
+    const files: File[] = Array.from(e.target.files);
+    console.log({ handleMediasUploa: files });
+
+    // Upload files before insert new property
+    const _newPropertyMedias: PropertyMedia[] = await Promise.all(
+      files.map(async (file, i) => {
+        // catch error and output only uploaded files
+        try {
+          // const uploadedFilePath = await uploadPropertyMediaFiles(String(selectedIntervention.intervention_id), file, file.name);
+          const uploadedFilePath = await uploadPropertyMediaFiles(session.user.id, file);
+
+          const _propertyMedia: PropertyMedia = {
+            image_filepath: uploadedFilePath,
+            description: null,
+          };
+
+          return _propertyMedia;
+        } catch (error) {
+          console.warn(`[${i}, ${file.name}] Image upload error: `, error);
+          return null;
+        }
+      })
+    );
+
+    try {
+      const _trimmedSelectedProperty: Properties["Update"] = {
+        ...trimPropertiesRelations(selectedProperty),
+        property_medias: [...selectedProperty.property_medias, ..._newPropertyMedias],
+      };
+
+      await updateProperties({
+        userId: session?.user?.id,
+        property: _trimmedSelectedProperty,
+      });
+
+      initialLoad();
+    } catch (error) {
+      console.error("handleMediasUpload error: ", error);
+    }
+  }
+
+  async function handleMediasDelete(filepath: string) {
+    try {
+      const _toDeletePropertyMedia = selectedProperty.property_medias.find(
+        (media: PropertyMedia) => media.image_filepath === filepath
+      ) as PropertyMedia;
+
+      console.log({ _toDeletePropertyMedia });
+
+      if (!_toDeletePropertyMedia) {
+        return console.warn("No property media found");
+      }
+
+      await deletePropertyMediaFiles([_toDeletePropertyMedia.image_filepath]);
+
+      const _trimmedSelectedProperty: Properties["Update"] = {
+        ...trimPropertiesRelations(selectedProperty),
+        property_medias: selectedProperty.property_medias.filter((media: PropertyMedia) => media.image_filepath !== filepath),
+      };
+
+      await updateProperties({
+        userId: session?.user?.id,
+        property: _trimmedSelectedProperty,
+      });
+
+      initialLoad();
+    } catch (error) {
+      console.error("handleMediasDelete error: ", error);
+    }
+  }
+
   const _IconByDocumentStatus = ({ documentStatus }: { documentStatus: DocumentStatus }) => {
     switch (documentStatus) {
       case DocumentStatus.APPROVED:
@@ -232,6 +337,19 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
     documentName: string;
     documentInfo: GroupedDocumentsStatus["documents"][string];
   }) => {
+    // Lightbox Image Viewer controller
+    const [lightboxController, setLightboxController] = useState({
+      toggler: false,
+      slide: 1,
+    });
+
+    function toggleLightboxOnSlide(index: number) {
+      setLightboxController({
+        toggler: !lightboxController.toggler,
+        slide: index + 1,
+      });
+    }
+
     function getDocumentStatusText(status: DocumentStatus) {
       switch (status) {
         case DocumentStatus.APPROVED:
@@ -325,10 +443,24 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
         className="grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b h-56"
       >
         {/* File image */}
-        <div className="border h-full flex justify-center items-center overflow-hidden">
+        <div className="relative border h-full flex justify-center items-center overflow-hidden group">
           {documentInfo.path && (
-            <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
+            <>
+              <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
+              <div
+                className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer"
+                onClick={() => toggleLightboxOnSlide(0)}
+              >
+                <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
+              </div>
+            </>
           )}
+
+          <FsLightbox
+            toggler={lightboxController.toggler}
+            sources={[getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })]}
+            slide={lightboxController.slide}
+          />
         </div>
         {/* File Details */}
         <div className="flex flex-col">
@@ -371,6 +503,17 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
     );
   };
 
+  if (!selectedProperty && !isSelectedPropertyLoading) {
+    return (
+      <div className="flex flex-col items-center justify-center h-full">
+        <h2 className="text-2xl text-greenDK">Vous n'avez pas encore de bien enregistré</h2>
+        <Link href="/user/owner/properties/add">
+          <button className="mt-4 bg-greenDK text-white rounded-md p-2">Ajouter un bien</button>
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="mx-5 mt-5">
       <header className="flex justify-between items-center mb-8">
@@ -409,64 +552,117 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
         {<p className="text-sm text-[#24b47e] font-semibold">{selectedProperty?.address}</p>}
       </div>
 
-      <div className="mb-6">
-        <h2 className="text-3xl text-greenDK">{selectedProperty?.address}</h2>
-        <h3 className="text-xl">
-          {selectedProperty?.surface} m² - {selectedProperty?.price}€ / mois
-        </h3>
-      </div>
+      {isSelectedPropertyLoading ? (
+        <Loader />
+      ) : (
+        <>
+          <div className="mb-6">
+            <h2 className="text-3xl text-greenDK">{selectedProperty?.address}</h2>
+            <h3 className="text-xl">
+              {selectedProperty?.surface} m² - {selectedProperty?.price}€ / mois
+            </h3>
+          </div>
 
-      {/* Alert div if documents are missing or invalid */}
-      {!propertyInfosStatus.documents && (
-        <div className="border-l-8 border-orange-600 rounded-md shadow-shadowDK mb-8 p-4">
-          <h2 className="text-md">
-            Vos documents sont obligatoire pour la mise en lcoation et la gestion de votre bien. Nous ne precedrons pas a la mise
-            en location sans ces documents
-          </h2>
-        </div>
-      )}
+          <div className="flex flex-col gap-4 p-6 mb-8 shadow-shadowDK rounded-lg">
+            <header className="text-greenDK">
+              <h3 className="text-2xl">Images de la propriété</h3>
+            </header>
 
-      {/* Documents status */}
-      <div className="mb-8">
-        <_DocumentsStatuses />
-      </div>
+            <div className="grid grid-cols-5 gap-2">
+              {selectedProperty.property_medias.map((media: PropertyMedia, index: number) => (
+                <div key={`intervention_medias-${media.description}-${media.image_filepath}`} className="relative group">
+                  <img src={getPropertyMediaSrc(media)} alt={media.image_filepath} className="w-full aspect-square" />
+                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                    <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
+                      <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                    </button>
+                    <button type="button" onClick={() => handleMediasDelete(media.image_filepath)}>
+                      <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                    </button>
+                  </div>
+                </div>
+              ))}
 
-      {/* Tips div for documents updloads */}
-      <div className="border-l-8 border-greenDK rounded-md shadow-shadowDK mb-8 p-4">
-        <h2 className="text-lg text-greenDK mb-1">Ajout des documents</h2>
-        <h3 className="text-md">
-          La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la taille de vos
-          documents, vous pouvez utilisez le service{" "}
-          <a target="_blank" href="https://smallpdf.com/fr/compresser-pdf" className="text-greenDK underline">
-            smallpdf
-          </a>{" "}
-          ou{" "}
-          <a target="_blank" href="https://www.ilovepdf.com/fr/compresser_pdf" className="text-greenDK underline">
-            ilovepdf
-          </a>
-          .
-        </h3>
-      </div>
-
-      <div className="shadow-shadowDK rounded-md">
-        <header className="grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 bg-gray-100 border-b">
-          <h3>Fichier</h3>
-          <h3>Détails</h3>
-          <h3 className="justify-self-center">Modifier</h3>
-          <h3 className="justify-self-center">Supprimer</h3>
-        </header>
-        <div className="flex flex-col">
-          {groupedDocumentsStatus.flatMap((group) => {
-            return Object.entries(group.documents).map(([documentName, documentInfo]) => (
-              <_DocumentRow
-                key={`property-document-${documentName}-${documentInfo.status}`}
-                documentName={documentName}
-                documentInfo={documentInfo}
+              <FsLightbox
+                toggler={lightboxController.toggler}
+                sources={[...selectedProperty.property_medias.map((media: PropertyMedia) => getPropertyMediaSrc(media))]}
+                types={[...new Array(selectedProperty.property_medias.length).fill("image")]}
+                slide={lightboxController.slide}
               />
-            ));
-          })}
-        </div>
-      </div>
+
+              <div className="relative h-full w-full flex justify-center items-center text-gray-500 hover:text-greenDK border">
+                <label
+                  className="w-full h-full flex flex-col justify-center items-center gap-2 border p-2 text-center cursor-pointer"
+                  htmlFor="type_update_input"
+                >
+                  <PlusIcon className="w-7" />
+                  <span>Ajouter des medias</span>
+                </label>
+                <input
+                  className="z-10 w-full h-full opacity-0 absolute top-0 left-0 cursor-pointer"
+                  type="file"
+                  accept="image/*, application/pdf"
+                  id="update_input"
+                  multiple
+                  onChange={(e) => handleMediasUpload(e)}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Alert div if documents are missing or invalid */}
+          {!propertyInfosStatus.documents && (
+            <div className="border-l-8 border-orange-600 rounded-md shadow-shadowDK mb-8 p-4">
+              <h2 className="text-md">
+                Vos documents sont obligatoire pour la mise en lcoation et la gestion de votre bien. Nous ne precedrons pas a la
+                mise en location sans ces documents
+              </h2>
+            </div>
+          )}
+
+          {/* Documents status */}
+          <div className="mb-8">
+            <_DocumentsStatuses />
+          </div>
+
+          {/* Tips div for documents updloads */}
+          <div className="border-l-8 border-greenDK rounded-md shadow-shadowDK mb-8 p-4">
+            <h2 className="text-lg text-greenDK mb-1">Ajout des documents</h2>
+            <h3 className="text-md">
+              La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la taille de
+              vos documents, vous pouvez utilisez le service{" "}
+              <a target="_blank" href="https://smallpdf.com/fr/compresser-pdf" className="text-greenDK underline">
+                smallpdf
+              </a>{" "}
+              ou{" "}
+              <a target="_blank" href="https://www.ilovepdf.com/fr/compresser_pdf" className="text-greenDK underline">
+                ilovepdf
+              </a>
+              .
+            </h3>
+          </div>
+
+          <div className="shadow-shadowDK rounded-md">
+            <header className="grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 bg-gray-100 border-b">
+              <h3>Fichier</h3>
+              <h3>Détails</h3>
+              <h3 className="justify-self-center">Modifier</h3>
+              <h3 className="justify-self-center">Supprimer</h3>
+            </header>
+            <div className="flex flex-col">
+              {groupedDocumentsStatus.flatMap((group) => {
+                return Object.entries(group.documents).map(([documentName, documentInfo]) => (
+                  <_DocumentRow
+                    key={`property-document-${documentName}-${documentInfo.status}`}
+                    documentName={documentName}
+                    documentInfo={documentInfo}
+                  />
+                ));
+              })}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }

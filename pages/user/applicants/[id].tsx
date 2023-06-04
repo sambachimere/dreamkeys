@@ -2,23 +2,34 @@ import { useState } from "react";
 import type { NextPage } from "next";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
+import { DocumentCard } from "@/components/TenantFiles/DocumentCard";
 
 const ApplicantDetailsPage: NextPage = () => {
   return (
     <AuthGuard>
       <div className="mb-36 m-5 space-y-10">
-        <div className="space-y-3">
+        <header className="space-y-3">
           <h1 className="text-5xl font-semibold">Informations</h1>
           <p className="text-2xl text-greenDK">Mes informations complémentaires</p>
-        </div>
+        </header>
 
         <ApplicationForm />
 
-        <div className="z-50 fixed bottom-0 lg:left-72 bg-white border-t w-full h-28 flex items-center pl-10">
+        <div className="border-l-8 border-orangeDK rounded-md shadow-shadowDK mb-8 p-4">
+          <h2 className="text-lg text-orangeDK mb-1">Veuillez compléter votre dossier locatif</h2>
+          <h3 className="text-md">Il vous reste 6 documents à nous fournir pour ce locataire.</h3>
+          <p>Les fichiers doivent être au format JPG, PNG ou PDF et peser moins de 20 Mo.</p>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <DocumentCard />
+        </div>
+
+        <footer className="z-50 fixed bottom-0 lg:left-72 bg-white border-t w-full h-20 flex items-center pl-10">
           <button onClick={() => {}} className="px-4 py-2 bg-greenDK text-white rounded-full">
             Enregistrer mes informations
           </button>
-        </div>
+        </footer>
       </div>
     </AuthGuard>
   );

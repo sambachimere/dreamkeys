@@ -1,5 +1,5 @@
 import { Database } from "@/types/database/schema";
-import { supabase } from "@/utils/supabase";
+import { SUPABASE_PUBLIC_STORAGE_URL, supabase } from "@/utils/supabase";
 import { TenantFiles } from "./TenantFilesService";
 
 export type Tenants = Database["public"]["Tables"]["tenants"];
@@ -87,4 +87,36 @@ export async function deleteTenantById(params: { tenantId: Tenants["Row"]["tenan
   if (error && status !== 406) {
     throw error;
   }
+}
+
+export async function uploadTenantDocumentMediaFile(tenantId: string, folderName: string, file: File) {
+  const filePath = `${tenantId}/${folderName}/${file.name}`;
+
+  console.log("filePath: ", filePath);
+
+  const { error: uploadError } = await supabase.storage //
+    .from("tenants")
+    .upload(filePath, file, { upsert: true });
+
+  if (uploadError) {
+    console.warn(uploadError);
+    throw uploadError;
+  }
+
+  return filePath;
+}
+
+export async function deleteTenantDocumentMediaFile(filePath: string) {
+  const { error: deleteError } = await supabase.storage //
+    .from("tenants")
+    .remove([filePath]);
+
+  if (deleteError) {
+    console.warn(deleteError);
+    throw deleteError;
+  }
+}
+
+async function getTenantDocumentMediaFileSrc(filePath: string) {
+  return `${SUPABASE_PUBLIC_STORAGE_URL}/property-documents/${filePath}`;
 }
