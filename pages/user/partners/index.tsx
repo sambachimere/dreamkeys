@@ -155,7 +155,7 @@ const UserPartnersPage: NextPage = () => {
   const [partners, setPartners] = useState(partnersInfos);
 
   function handleOnKnowMoreClick(partnerId) {
-    setPartners((prevState) => {
+    setPartners((prevState: any) => {
       const newState = prevState.map((partner) => {
         if (partner.id === partnerId) {
           return {

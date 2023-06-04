@@ -6,9 +6,22 @@ import { Profiles } from "./ProfileService";
 
 export type Payments = Database["public"]["Tables"]["payments"];
 
-export type GetOwnerMonthlyGainsByProperty = Awaited<ReturnType<typeof getOwnerMonthlyGainsByProperty>>;
+// export type GetOwnerMonthlyGainsByProperty = Awaited<ReturnType<typeof getOwnerMonthlyGainsByProperty>>;
+export type GetOwnerMonthlyGainsByProperty = {
+  amount: number;
+  created_at: string;
+  date: string;
+  note: string;
+  payment_id: number;
+  property_id: number;
+  receiver: string;
+  sender: string;
+  status: string;
+  tenant_file_id: number;
+  type?: {};
+  formattedDate?: any;
+};
 export async function getOwnerMonthlyGainsByProperty(params: { year; month; propertyId: number; ownerId }) {
-  // console.log("[getOwnerMonthlyGainsByProperty] params: ", params);
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
   const lastDayOfMonth = new Date(
     new Date(params.year, params.month).getFullYear(),
@@ -29,12 +42,24 @@ export async function getOwnerMonthlyGainsByProperty(params: { year; month; prop
     console.warn(error);
   }
 
-  // console.log("[getMonthlyGainsByProperty] data: ", data);
-
-  return data as Payments["Row"][];
+  return data as GetOwnerMonthlyGainsByProperty[];
 }
 
-export type GetOwnerMonthlySpendingsByProperty = Awaited<ReturnType<typeof getOwnerMonthlySpendingsByProperty>>;
+// export type GetOwnerMonthlySpendingsByProperty = Awaited<ReturnType<typeof getOwnerMonthlySpendingsByProperty>>;
+export type GetOwnerMonthlySpendingsByProperty = {
+  amount: number;
+  created_at: string;
+  date: string;
+  note: string;
+  payment_id: number;
+  property_id: number;
+  receiver: string;
+  sender: string;
+  status: string;
+  tenant_file_id: number;
+  type?: {};
+  formattedDate?: any;
+};
 export async function getOwnerMonthlySpendingsByProperty(params: { year; month; propertyId: number; ownerId }) {
   // console.log("[getOwnerMonthlyGainsByProperty] params: ", params);
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
@@ -59,10 +84,15 @@ export async function getOwnerMonthlySpendingsByProperty(params: { year; month; 
 
   // console.log("[getMonthlyGainsByProperty] data: ", data);
 
-  return data as Payments["Row"][];
+  return data as GetOwnerMonthlySpendingsByProperty[];
 }
 
-export type GetOwnerMonthlyProfitByProperty = Awaited<ReturnType<typeof getOwnerMonthlyProfitByProperty>>;
+// export type GetOwnerMonthlyProfitByProperty = Awaited<ReturnType<typeof getOwnerMonthlyProfitByProperty>>;
+export type GetOwnerMonthlyProfitByProperty = {
+  date?: any;
+  total_profit: number;
+  formattedDate?: any;
+};
 export async function getOwnerMonthlyProfitByProperty(params: { year; month; propertyId: number; ownerId }) {
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
   const currentMonth = `${currentMonthStr}-01`;
@@ -84,7 +114,7 @@ export async function getOwnerMonthlyProfitByProperty(params: { year; month; pro
   };
   // console.log("result: ", result);
 
-  return result;
+  return result as GetOwnerMonthlyProfitByProperty;
 }
 
 export type GetOwnerMonthlyProfitByDatetime = Awaited<ReturnType<typeof getOwnerMonthlyProfitByDatetime>>;
@@ -125,7 +155,12 @@ export async function getOwnerAnnualProfitByDatetime(params: {
   return data;
 }
 
-export type GetOwnerMonthlyProfit = Awaited<ReturnType<typeof getOwnerMonthlyProfit>>;
+// export type GetOwnerMonthlyProfit = Awaited<ReturnType<typeof getOwnerMonthlyProfit>>;
+export type GetOwnerMonthlyProfit = {
+  date?: any;
+  profit: number;
+  formattedDate?: any;
+};
 export async function getOwnerMonthlyProfit(params: { year; month; ownerId }) {
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
   const currentMonth = `${currentMonthStr}-01`;
@@ -147,7 +182,7 @@ export async function getOwnerMonthlyProfit(params: { year; month; ownerId }) {
     profit: data[0]?.profit,
   };
 
-  return result;
+  return result as GetOwnerMonthlyProfit;
 }
 
 export type GetOwnerAnnuallyProfit = Awaited<ReturnType<typeof getOwnerAnnuallyProfit>>;
@@ -183,7 +218,6 @@ export type GetOwnerGain = {
   note: string;
   formattedDate?: string;
 };
-
 export async function getOwnerGains(params: { ownerId }) {
   console.log("owner id: ", params.ownerId);
   const { data, error, status } = await supabase.rpc("get_user_gains", {

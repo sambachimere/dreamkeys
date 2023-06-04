@@ -2,9 +2,9 @@ import { useSession } from "@supabase/auth-helpers-react";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { Tabs } from "@/components/UI/Tabs";
-import { UserSummaryFinances } from "./UserSummaryFinances";
-import { UserReceivedTransfers } from "./UserReceivedTransfers";
-import { UserLevies } from "./UserLevies";
+import { UserSummaryFinances } from "../../../../components/UI/UserSummaryFinances";
+import { UserReceivedTransfers } from "@/components/UI/UserReceivedTransfers";
+import { UserLevies } from "../../../../components/UI/UserLevies";
 
 type Props = {};
 
