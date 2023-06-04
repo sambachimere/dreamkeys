@@ -5,13 +5,12 @@ import { SVGAttestationEmploi, SVGAvisImpot, SVGBulletinPaie, SVGPasseport, SVGQ
 import { Tenants } from "@/services/TenantService";
 
 type Props = {
-  href: string;
   name: string;
   type: string;
   job: string;
 };
 
-export function DossierLocatifCard({ href, name, type, job }: Props) {
+export function DossierLocatifCard({ name, type, job }: Props) {
   return (
     <div className="shadow-shadowDK rounded-[8px]">
       <div className="p-5 space-y-3">
