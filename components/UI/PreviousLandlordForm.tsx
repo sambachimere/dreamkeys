@@ -1,0 +1,53 @@
+export function PreviousLandlordForm({ previousLandlordformData, handlePreviousLandlordFormChange }) {
+  return (
+    <form className="shadow-shadowDK rounded-[8px]">
+      <div className="p-10 space-y-5">
+        <p className="text-greenDK text-xl leading-none">Coordonnées du précédent bailleur</p>
+        <div className="flex item-center space-x-10">
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Prénom</label>
+            <input
+              type="text"
+              name="firstName"
+              value={previousLandlordformData.firstName}
+              onChange={handlePreviousLandlordFormChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Nom</label>
+            <input
+              type="text"
+              name="lastName"
+              value={previousLandlordformData.lastName}
+              onChange={handlePreviousLandlordFormChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+        </div>
+        <div className="flex item-center space-x-10">
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Adresse e-mail</label>
+            <input
+              type="email"
+              name="email"
+              value={previousLandlordformData.email}
+              onChange={handlePreviousLandlordFormChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+          <div className="w-full space-y-2">
+            <label className="font-semibold">Numéro de téléphone</label>
+            <input
+              type="tel"
+              name="tel"
+              value={previousLandlordformData.tel}
+              onChange={handlePreviousLandlordFormChange}
+              className="rounded-full w-full border border-grayDK"
+            />
+          </div>
+        </div>
+      </div>
+    </form>
+  );
+}

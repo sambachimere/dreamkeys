@@ -1,11 +1,6 @@
 import { TenantFileCard } from "@/components/TenantFiles/TenantFileCard";
 import { AuthGuard } from "@/layouts/AuthGuard";
-import {
-  createUserTenantFile,
-  deleteTenantFilesById,
-  getTenantFilesByUserId,
-  TenantFiles,
-} from "@/services/TenantFilesService";
+import { createUserTenantFile, deleteTenantFilesById, getTenantFilesByUserId, TenantFiles } from "@/services/TenantFilesService";
 import { useSession } from "@supabase/auth-helpers-react";
 import type { NextPage } from "next";
 import Link from "next/link";
@@ -90,9 +85,7 @@ const TenantPage: NextPage = () => {
                   id="rental_start_date"
                   name="rental_start_date"
                   value={tenantFilesForm.rental_start_date}
-                  onChange={(e) =>
-                    setTenantFilesForm({ ...tenantFilesForm, rental_start_date: e.target.value })
-                  }
+                  onChange={(e) => setTenantFilesForm({ ...tenantFilesForm, rental_start_date: e.target.value })}
                 />
               </div>
 
@@ -103,9 +96,7 @@ const TenantPage: NextPage = () => {
                   id="rental_end_date"
                   name="rental_end_date"
                   value={tenantFilesForm.rental_end_date}
-                  onChange={(e) =>
-                    setTenantFilesForm({ ...tenantFilesForm, rental_end_date: e.target.value })
-                  }
+                  onChange={(e) => setTenantFilesForm({ ...tenantFilesForm, rental_end_date: e.target.value })}
                 />
               </div>
 

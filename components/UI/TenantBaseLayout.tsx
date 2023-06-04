@@ -22,11 +22,12 @@ import { useRouter } from "next/router";
 import useAuthStore from "@/stores/AuthStore";
 import Logo from "@/public/logo.png";
 import { SVGTenantHome, SVGTenantApplications, SVGTenantApplicants, SVGTenantPartners } from "@/public/SVGIcons";
+import { supabase } from "@/utils/supabase";
 
 const navigation = [
-  { name: "Accueil", href: "/user/profile", icon: SVGTenantHome, current: true },
-  { name: "Candidatures", href: "/user/tenant_applications", icon: SVGTenantApplications, current: false },
-  { name: "Dossier locatif", href: "/user/applicants", icon: SVGTenantApplicants, current: false },
+  { name: "Accueil", href: "/user/tenant", icon: SVGTenantHome, current: true },
+  { name: "Candidatures", href: "/user/tenant/applications", icon: SVGTenantApplications, current: false },
+  { name: "Dossier locatif", href: "/user/tenant/applicants", icon: SVGTenantApplicants, current: false },
   { name: "Nos partenaires", href: "/user/partners", icon: SVGTenantPartners, current: false },
 ];
 const teams = [
@@ -109,7 +110,7 @@ export default function TenantBaseLayout({ children }) {
                   </Transition.Child>
                   {/* Sidebar component, swap this element with another sidebar if you like */}
                   <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-6 pb-4">
-                    <Link href="/user/owner" className="flex h-16 shrink-0 items-center">
+                    <Link href="/" className="flex h-16 shrink-0 items-center">
                       <Image src={Logo} alt="Logo DreamKeys" className="w-auto" />
                     </Link>
                     <nav className="flex flex-1 flex-col">
@@ -142,7 +143,7 @@ export default function TenantBaseLayout({ children }) {
                         </li>
                         <li className="mt-auto">
                           <Link
-                            href="/user/profile/edit"
+                            href="/user/tenant/edit"
                             className="group -mx-2 flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-greenDK"
                           >
                             <Cog6ToothIcon
@@ -160,12 +161,11 @@ export default function TenantBaseLayout({ children }) {
             </div>
           </Dialog>
         </Transition.Root>
-
         {/* Static sidebar for desktop */}
         <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
           {/* Sidebar component, swap this element with another sidebar if you like */}
           <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6 pb-4">
-            <Link href="/user/owner" className="flex h-16 shrink-0 items-center">
+            <Link href="/" className="flex h-16 shrink-0 items-center">
               <Image src={Logo} alt="Logo DreamKeys" className="h-8 w-auto" />
             </Link>
             <nav className="flex flex-1 flex-col">
@@ -197,20 +197,20 @@ export default function TenantBaseLayout({ children }) {
 
                 <li className="mt-auto border-t border-gray-200 pt-4">
                   <Link
-                    href="/user/profile/edit"
+                    href="/user/tenant/edit"
                     className={`${
-                      router.route === "/user/profile/edit" ? "bg-gray-50 text-greenDK" : ""
+                      router.route === "/user/tenant/edit" ? "bg-gray-50 text-greenDK" : ""
                     } group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK border-top`}
                   >
                     <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK" aria-hidden="true" />
                     Mon compte
                   </Link>
-                  <a
-                    href="#"
+                  <button
+                    onClick={() => supabase.auth.signOut()}
                     className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
                   >
                     Se déconnecter
-                  </a>
+                  </button>
                 </li>
               </ul>
             </nav>

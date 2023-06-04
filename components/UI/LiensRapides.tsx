@@ -96,7 +96,7 @@ export const Fiscalite = ({}: Props) => {
 export const Virement = ({}: Props) => {
   return (
     <Link
-      href="/user/owner/paiements"
+      href="/user/owner/finances"
       className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
     >
       <div className="w-6 text-greenDK">
@@ -113,7 +113,7 @@ export const Virement = ({}: Props) => {
 export const Prelevement = ({}: Props) => {
   return (
     <Link
-      href="/user/owner/paiements"
+      href="/user/owner/finances"
       className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
     >
       <div className="w-6 text-greenDK">
@@ -150,7 +150,7 @@ export const Parrainage = ({}: Props) => {
 export const Partenaires = ({}: Props) => {
   return (
     <Link
-      href="#"
+      href="/user/partners"
       className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
     >
       <div className="w-9 text-greenDK">
@@ -259,7 +259,7 @@ export const RendementLocatif = ({}: Props) => {
 export const RIBEtOffre = ({}: Props) => {
   return (
     <Link
-      href="#"
+      href="/user/owner/edit"
       className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
     >
       <div className="w-7 text-greenDK">
@@ -277,7 +277,7 @@ export const RIBEtOffre = ({}: Props) => {
 export const NotificationsSettings = ({}: Props) => {
   return (
     <Link
-      href="#"
+      href="/user/owner/edit"
       className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
     >
       <div className="w-7 text-greenDK">
@@ -295,7 +295,7 @@ export const NotificationsSettings = ({}: Props) => {
 export const Compte = ({}: Props) => {
   return (
     <Link
-      href="/user"
+      href="/user/owner/edit"
       className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
     >
       <div className="w-7 text-greenDK">

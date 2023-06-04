@@ -42,7 +42,7 @@ const UserProfilePage: NextPage = () => {
                 <h3 className="text-grayDK">Durée souhaitée</h3>
                 <p>Moins de 6 mois</p>
               </div>
-              <Link href="/user/applicants" className="flex items-center space-x-2 text-greenDK">
+              <Link href="/user/tenant/applicants" className="flex items-center space-x-2 text-greenDK">
                 <ChevronRightIcon className="h-6 w-6" aria-hidden="true" />
                 <p className="underline hover:no-underline">Voir plus d'informations</p>
               </Link>

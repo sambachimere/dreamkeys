@@ -11,10 +11,7 @@ import { getIncidentIconByType } from "@/utils/InterventionUtils";
 import { classNames } from "@/utils/classNames";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
 import { ChevronLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
-import {
-  PlusIcon,
-  TrashIcon,
-} from "@heroicons/react/24/outline";
+import { PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { useSession } from "@supabase/auth-helpers-react";
 import type { NextPage } from "next";
 import Link from "next/link";
@@ -180,11 +177,13 @@ const CreateInterventionPage: NextPage = () => {
               }}
             >
               <div className="aspect-video h-[10rem] overflow-hidden flex justify-center">
-                <img
-                  className="h-full w-full object-cover"
-                  src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0]["image_filepath"]}`}
-                  alt={property.address}
-                />
+                {property?.property_medias[0] ? (
+                  <img
+                    className="h-full w-full object-cover"
+                    src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0]["image_filepath"]}`}
+                    alt={property.address}
+                  />
+                ) : null}
               </div>
               <div className="flex flex-col gap-1">
                 <p className="text-greenDK text-xl">{property.address}</p>

@@ -20,10 +20,10 @@ export function DossierLocatifCard({ name, type, job }: Props) {
           <p>{job}</p>
         </div>
         <div className="flex items-center space-x-5">
-          <Link href="/user/applicants/490076/edit">
+          <Link href="/user/tenant/applicants/490076/edit">
             <PencilIcon className="text-grayDK h-6 w-6" aria-hidden="true" />
           </Link>
-          <Link href="/user/applicants/1">
+          <Link href="/user/tenant/applicants/1">
             <TrashIcon className="text-grayDK h-6 w-6" aria-hidden="true" />
           </Link>
         </div>
@@ -55,7 +55,7 @@ export function DossierLocatifCard({ name, type, job }: Props) {
         <p className="text-orangeDK text-center">Fiche incomplète</p>
 
         <div className="text-center">
-          <Link href="/user/applicants/1" className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5">
+          <Link href="/user/tenant/applicants/1" className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5">
             Compléter la fiche
           </Link>
         </div>

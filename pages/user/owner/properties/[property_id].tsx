@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { toast } from "react-hot-toast";
 import { useRouter } from "next/router";
 import { useSession } from "@supabase/auth-helpers-react";
 import {
@@ -12,6 +13,7 @@ import { deleteProperties } from "@/services/PropertiesService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import Link from "next/link";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
+import { HomeModernIcon } from "@heroicons/react/24/outline";
 import {
   DOCUMENT_FIELD_LABEL_MAP,
   DOCUMENT_STATUS_CRITICITY_MAP,
@@ -30,7 +32,223 @@ import {
 import { InfosStatus, getPropertyInfosStatus } from "@/utils/PropertiesUtils";
 import { Modal } from "@/components/UI/Modal/Modal";
 import { UpdatePropertyForm } from "@/components/Properties/UpdatePropertyForm";
-import { toast } from "react-hot-toast";
+import { Tabs } from "@/components/UI/Tabs";
+import { UserReceivedTransfers } from "@/components/UI/UserReceivedTransfers";
+
+export default function PropertyDetails() {
+  const session = useSession();
+  const router = useRouter();
+  const { property_id } = router.query;
+
+  const [showUpdatePropertyModal, setShowUpdatePropertyModal] = useState(false);
+  const [selectedProperty, fetchUserPropertyById] = usePropertiesStore((state) => [
+    state.selectedProperty,
+    state.fetchUserPropertyById,
+  ]);
+
+  async function initialLoad() {
+    await fetchUserPropertyById({ userId: session.user.id, propertyId: Number(property_id) });
+  }
+
+  async function handleDeleteProperty() {
+    const response = confirm("Êtes-vous sûr de vouloir supprimer ce bien ?");
+
+    if (!response) {
+      return;
+    }
+
+    try {
+      await deleteProperties({ propertyId: selectedProperty.property_id });
+      toast.success("Le bien a bien été supprimé");
+    } catch (error) {
+      console.error(error);
+      toast.error("Une erreur est survenue lors de la suppression du bien");
+    }
+  }
+
+  const tabsData = [
+    {
+      label: "Général",
+      content: <PropertyGeneral />,
+    },
+    {
+      label: "Justificatifs",
+      content: <SupportingDocuments session={session} />,
+    },
+    {
+      label: "Finances",
+      content: <PropertyFinances />,
+    },
+    {
+      label: "Documents",
+      content: <PropertyDocuments />,
+    },
+  ];
+
+  return (
+    <div className="m-4">
+      <header className="flex justify-between items-center">
+        <h2 className="text-4xl">Détails de ma propriété</h2>
+
+        <div className="flex items-center gap-8">
+          <button onClick={() => setShowUpdatePropertyModal(true)}>
+            <PencilSquareIcon className="w-7 text-grayDK hover:text-greenDK" />
+          </button>
+          <button onClick={() => handleDeleteProperty()}>
+            <TrashIcon className="w-7 text-grayDK hover:text-greenDK" />
+          </button>
+        </div>
+      </header>
+
+      {/* Document Update Modal */}
+      <Modal
+        showModal={showUpdatePropertyModal}
+        setShowModal={setShowUpdatePropertyModal}
+        className="w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+      >
+        <UpdatePropertyForm
+          cancelCallback={() => setShowUpdatePropertyModal(false)}
+          confirmCallback={async () => {
+            await initialLoad();
+            setShowUpdatePropertyModal(false);
+          }}
+        />
+      </Modal>
+
+      {/* <div className="flex items-center mb-8">
+        <Link href="/user/owner/properties">
+          <p className="text-sm text-[#24b47e] underline">Tous mes biens</p>
+        </Link>
+        <ChevronRightIcon className="w-5 h-5 text-[#24b47e]" />
+        {<p className="text-sm text-[#24b47e] font-semibold">{selectedProperty?.address}</p>}
+      </div> */}
+
+      <div>
+        <div className="flex items-center py-3">
+          <Link href="/user/owner/properties">
+            <p className="text-2xl text-[#24b47e] underline">Tous mes biens</p>
+          </Link>
+          <ChevronRightIcon className="w-7 h-7 text-[#24b47e]" />
+          <h2 className="text-2xl text-greenDK">{selectedProperty?.address}</h2>
+        </div>
+        <h3 className="text-xl">
+          {selectedProperty?.surface} m² - {selectedProperty?.price}€ / mois
+        </h3>
+      </div>
+
+      <div className="pt-4">
+        <Tabs tabsData={tabsData} />
+      </div>
+    </div>
+  );
+}
+
+export function PropertyGeneral() {
+  return (
+    <div>
+      <div className="mb-5">
+        <p className="text-lg font-semibold mb-2">Statut du logement</p>
+        <div className="flex space-x-5 h-52">
+          <div className="p-5 rounded-[8px] shadow-shadowDK flex flex-col justify-between w-[500px]">
+            <p className="text-orangeDK font-semibold">! En attente d'informations manquantes</p>
+
+            <Link href="#" className="flex items-center text-greenDK">
+              <ChevronRightIcon className="w-5 h-5 text-[#24b47e]" />
+              <p>Voir le mandat</p>
+            </Link>
+          </div>
+          <div className="p-5 rounded-[8px] shadow-shadowDK w-[500px] flex flex-col justify-between">
+            <div>
+              <p className="">Informations sur le logement</p>
+              <p className="text-orangeDK font-semibold">! Incomplet</p>
+            </div>
+
+            <div>
+              <p className="text-sm">Veuillez compléter vos informations pour permettre la mise en location.</p>
+              <button className="text-white p-3 bg-orangeDK rounded-full w-full text-center">Compléter les informations</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mb-5">
+        <h3 className="text-lg font-semibold mb-2">Actions requises</h3>
+
+        <div className="flex items-center space-x-6">
+          <Link href="#" className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
+            <div className="flex items-center space-x-3">
+              <p className="text-orangeDK text-4xl">1</p>
+              <p>transfert en cours</p>
+            </div>
+            <div className="flex items-center space-x-2 text-orangeDK">
+              <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <p>Compléter les informations</p>
+            </div>
+          </Link>
+          <Link href="#" className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
+            <div className="flex items-center space-x-3">
+              <p className="text-orangeDK text-4xl">1</p>
+              <p>transfert en attente de justificatifs</p>
+            </div>
+            <div className="flex items-center space-x-2 text-orangeDK">
+              <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <p>Terminer le transfert</p>
+            </div>
+          </Link>
+          <Link href="#" className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
+            <div className="flex items-center space-x-3">
+              <p className="text-orangeDK text-4xl">1</p>
+              <p>lot en attente d'informations</p>
+            </div>
+            <div className="flex items-center space-x-2 text-orangeDK">
+              <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <p>Remplir les informations</p>
+            </div>
+          </Link>
+        </div>
+      </div>
+      <div>
+        <div className="flex items-center mb-2 space-x-2">
+          <h3 className="text-lg font-semibold">Derniers événements</h3>
+          <Link href="#" className="text-greenDK">
+            Voir plus
+          </Link>
+        </div>
+
+        <Link href="#">
+          <div className="flex items-center justify-between p-2">
+            <div className="flex items-center space-x-2">
+              <div className="border border-greenDK rounded-full p-2">
+                <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
+              </div>
+              <p>Informations manquantes pour le transfert de gestion</p>
+            </div>
+            <div className="flex items-center space-x-2">
+              <p>Il y a environ un mois</p>
+              <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+            </div>
+          </div>
+          <hr />
+        </Link>
+        <Link href="#">
+          <div className="flex items-center justify-between p-2">
+            <div className="flex items-center space-x-2">
+              <div className="border border-greenDK rounded-full p-2">
+                <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
+              </div>
+              <p>Informations manquantes pour le transfert de gestion</p>
+            </div>
+            <div className="flex items-center space-x-2">
+              <p>Il y a environ un mois</p>
+              <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+            </div>
+          </div>
+          <hr />
+        </Link>
+      </div>
+    </div>
+  );
+}
 
 type GroupedDocumentsStatus = {
   title: string;
@@ -42,10 +260,11 @@ type GroupedDocumentsStatus = {
   };
 };
 
-type PropertyDetailsProps = {};
+type SupportingDocumentsProps = {
+  session: any;
+};
 
-export default function PropertyDetails({}: PropertyDetailsProps) {
-  const session = useSession();
+export function SupportingDocuments({ session }: SupportingDocumentsProps) {
   const router = useRouter();
   const { property_id } = router.query;
 
@@ -373,7 +592,7 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
 
   return (
     <div className="mx-5 mt-5">
-      <header className="flex justify-between items-center mb-8">
+      {/* <header className="flex justify-between items-center mb-8">
         <h2 className="text-4xl">Détails de ma propriété</h2>
 
         <div className="flex items-center gap-8">
@@ -384,7 +603,7 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
             <TrashIcon className="w-7 text-grayDK hover:text-greenDK" />
           </button>
         </div>
-      </header>
+      </header> */}
 
       {/* Document Update Modal */}
       <Modal
@@ -401,26 +620,26 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
         />
       </Modal>
 
-      <div className="flex items-center mb-8">
+      {/* <div className="flex items-center mb-8">
         <Link href="/user/owner/properties">
           <p className="text-sm text-[#24b47e] underline">Tous mes biens</p>
         </Link>
         <ChevronRightIcon className="w-5 h-5 text-[#24b47e]" />
         {<p className="text-sm text-[#24b47e] font-semibold">{selectedProperty?.address}</p>}
-      </div>
-
+      </div> */}
+      {/* 
       <div className="mb-6">
         <h2 className="text-3xl text-greenDK">{selectedProperty?.address}</h2>
         <h3 className="text-xl">
           {selectedProperty?.surface} m² - {selectedProperty?.price}€ / mois
         </h3>
-      </div>
+      </div> */}
 
       {/* Alert div if documents are missing or invalid */}
       {!propertyInfosStatus.documents && (
         <div className="border-l-8 border-orange-600 rounded-md shadow-shadowDK mb-8 p-4">
           <h2 className="text-md">
-            Vos documents sont obligatoire pour la mise en lcoation et la gestion de votre bien. Nous ne precedrons pas a la mise
+            Vos documents sont obligatoire pour la mise en location et la gestion de votre bien. Nous ne precedrons pas a la mise
             en location sans ces documents
           </h2>
         </div>
@@ -465,6 +684,151 @@ export default function PropertyDetails({}: PropertyDetailsProps) {
               />
             ));
           })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function PropertyFinances() {
+  return (
+    <div>
+      <div className="flex bg-[#E9ECEF] border border-grayDK font-semibold p-4 text-sm">
+        <p className="w-full">Date</p>
+        <p className="w-full">Montant</p>
+        <p className="w-full">Status</p>
+        <p className="w-full">Type</p>
+        <p className="w-full">Note</p>
+      </div>
+      <div className="w-full">
+        <div className="flex p-4 text-sm border-b">
+          <p className="w-full">05/05/2023</p>
+          <p className="w-full">1100€</p>
+          <p className="w-full">Valide</p>
+          <p className="w-full">Loyer</p>
+          <p className="w-full">Loyer payé le 05/05/2023</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function PropertyDocuments({ propertyId }: { propertyId?: string }) {
+  return (
+    <div className="shadow-shadowDK rounded-[8px]">
+      <div className="p-5 border-b border-grayDK">
+        <div className="flex items-center justify-between mb-3">
+          <p className="text-lg font-semibold">Documents de gestion</p>
+
+          <Link href="#" className="text-greenDK flex items-center">
+            <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
+            <p className="underline">Voir les diagnostics et justificatifs liés au bien</p>
+          </Link>
+        </div>
+        <div className="border border-grayDK">
+          <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
+            <p className="w-full">Type de document </p>
+            <p className="w-full">Date d'émission </p>
+            <p className="w-full">Détails</p>
+          </div>
+          <div className="w-full">
+            <div className="flex p-4 text-sm border-b">
+              <p className="w-full">Mandat de gestion </p>
+              <p className="w-full">Indisponible</p>
+              <p className="w-full">Il n'y a pas de mandat actuellement disponible </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="p-5 border-b border-grayDK">
+        <div className="flex items-center justify-between mb-3">
+          <p className="text-lg font-semibold">Documents du logement</p>
+
+          {/* <Link href="#" className="text-greenDK flex items-center">
+            <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
+            <p className="underline">Voir les diagnostics et justificatifs liés au bien</p>
+          </Link> */}
+        </div>
+        <div className="border border-grayDK">
+          <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
+            <p className="w-full">Type de document </p>
+            <p className="w-full">Date d'émission </p>
+            <p className="w-full">Détails</p>
+          </div>
+          <div className="w-full">
+            <div className="flex p-4 text-sm border-b relative">
+              <p className="w-full">Diagnostic de Performance Énergétique</p>
+              <p className="w-full">25/04/2023</p>
+              <p className="w-full">/</p>
+              <button className="absolute bg-orangeDK py-2 px-4 text-white rounded-full top-2 right-7">Télécharger</button>
+            </div>
+          </div>
+          <div className="w-full">
+            <div className="flex p-4 text-sm border-b relative">
+              <p className="w-full">État des Risques et Pollutions</p>
+              <p className="w-full">Indisponible</p>
+              <p className="w-full">Il n'y a pas de diagnostic actuellement disponible. </p>
+            </div>
+          </div>
+          <div className="w-full">
+            <div className="flex p-4 text-sm border-b relative">
+              <p className="w-full">Attestation de la surface habitable réelle</p>
+              <p className="w-full">Indisponible</p>
+              <p className="w-full">Il n'y a pas de diagnostic actuellement disponible.</p>
+            </div>
+          </div>
+          <div className="w-full">
+            <div className="flex p-4 text-sm border-b relative">
+              <p className="w-full">Diagnostic Amiante Parties Privatives</p>
+              <p className="w-full">Indisponible</p>
+              <p className="w-full">Il n'y a pas de diagnostic actuellement disponible.</p>
+            </div>
+          </div>
+          <div className="w-full">
+            <div className="flex p-4 text-sm border-b relative">
+              <p className="w-full">Constat de Risque d’Exposition au Plomb</p>
+              <p className="w-full">Indisponible</p>
+              <p className="w-full">Il n'y a pas de diagnostic actuellement disponible.</p>
+            </div>
+          </div>
+          <div className="w-full">
+            <div className="flex p-4 text-sm border-b relative">
+              <p className="w-full">État des installations intérieures d’électricité</p>
+              <p className="w-full">Indisponible</p>
+              <p className="w-full">Il n'y a pas de diagnostic actuellement disponible.</p>
+            </div>
+          </div>
+          <div className="w-full">
+            <div className="flex p-4 text-sm border-b relative">
+              <p className="w-full">État des installations intérieures de gaz</p>
+              <p className="w-full">Indisponible</p>
+              <p className="w-full">Il n'y a pas de diagnostic actuellement disponible.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="p-5">
+        <div className="flex items-center justify-between mb-3">
+          <p className="text-lg font-semibold">Documents de location</p>
+
+          <Link href="#" className="text-greenDK flex items-center">
+            <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
+            <p className="underline">Voir les paiements</p>
+          </Link>
+        </div>
+        <div className="border border-grayDK">
+          <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
+            <p className="w-full">Type de document </p>
+            <p className="w-full">Date d'émission </p>
+            <p className="w-full">Détails</p>
+          </div>
+          <div className="w-full">
+            <div className="flex p-4 text-sm border-b">
+              <p className="w-full">Bail</p>
+              <p className="w-full">Indisponible</p>
+              <p className="w-full">Pas de bail disponible</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>

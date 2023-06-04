@@ -1,14 +1,36 @@
 import Link from "next/link";
 import type { NextPage } from "next";
+import { useSession } from "@supabase/auth-helpers-react";
+import { useState, useEffect } from "react";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { TenantApplicationSteps } from "@/components/UI/TenantApplicationSteps";
-import { PencilIcon, TrashIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
-import { SVGAttestationEmploi, SVGAvisImpot, SVGBulletinPaie, SVGPasseport, SVGQuittanceLoyer } from "@/public/SVGIcons";
 import { DossierLocatifCard } from "@/components/UI/DossierLocatifCard";
+import { getTenantFilesByUserId, TenantFiles } from "@/services/TenantFilesService";
 
 const UserTenantApplicantsPage: NextPage = () => {
+  const session = useSession();
+  const [tenantFiles, setTenantFiles] = useState<TenantFiles["Row"][]>([]);
+
+  useEffect(() => {
+    if (!session?.user?.id) {
+      console.log("No active session");
+      return;
+    }
+
+    getTenantFiles();
+  }, [session]);
+
+  async function getTenantFiles() {
+    const tenantFiles = await getTenantFilesByUserId({
+      userId: session?.user.id,
+    });
+
+    console.log("tenantFiles", tenantFiles);
+    setTenantFiles(tenantFiles ?? []);
+  }
+
   return (
     <AuthGuard>
       <div className="m-5 space-y-10">
@@ -21,10 +43,10 @@ const UserTenantApplicantsPage: NextPage = () => {
           <p>Il vous reste à compléter les documents des personnes suivantes :</p>
           <ul className="text-orangeDK list-disc pl-10">
             <li>
-              <Link href="/user/applicants/1">Joël Tan</Link>
+              <Link href="/user/tenant/applicants/1">Joël Tan</Link>
             </li>
             <li>
-              <Link href="/user/applicants/2">Joël Tan</Link>
+              <Link href="/user/tenant/applicants/2">Joël Tan</Link>
             </li>
           </ul>
         </div>
@@ -45,7 +67,7 @@ const UserTenantApplicantsPage: NextPage = () => {
               </div>
             </div>
             <div>
-              <Link href="/user/informations-generales" className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+              <Link href="/user/tenant/informations-generales" className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
                 Modifier
               </Link>
             </div>
@@ -53,13 +75,13 @@ const UserTenantApplicantsPage: NextPage = () => {
         </div>
 
         <div className="space-y-5">
-          <h3 className="text-greenDK text-2xl">Dossier Locatif</h3>
+          <h3 className="text-greenDK text-2xl">Dossier locatif</h3>
 
           <div className="grid grid-cols-3 gap-10">
             <DossierLocatifCard name="Samba Diaw" type="Locataire" job="Indépendant" />
             <DossierLocatifCard name="Samba Diaw" type="Garant" job="Indépendant" />
             <Link
-              href="/user/applicants/new?guarantor=true"
+              href="/user/tenant/applicants/new-guarantor"
               className="rounded-[8px] border border-dashed w-full h-full flex items-center justify-center"
             >
               <div className="flex items-center space-x-1">
@@ -69,7 +91,7 @@ const UserTenantApplicantsPage: NextPage = () => {
             </Link>
           </div>
 
-          <Link href="/user/applicants/new?guarantor=false" className="flex items-center space-x-1">
+          <Link href="/user/tenant/applicants/new-tenant" className="flex items-center space-x-1">
             <PlusCircleIcon className="text-greenDK h-10 w-10" aria-hidden="true" />
             <p className="">Ajouter un locataire</p>
           </Link>

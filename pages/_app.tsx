@@ -1,6 +1,7 @@
 import type { AppProps } from "next/app";
 import { supabase } from "@/utils/supabase";
 import { SessionContextProvider, Session } from "@supabase/auth-helpers-react";
+import { XMarkIcon } from "@heroicons/react/24/outline";
 
 import useAuthStore from "@/stores/AuthStore";
 import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
@@ -12,6 +13,8 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import en from "@/i18n/en.json";
 import fr from "@/i18n/fr.json";
+import { useState } from "react";
+import { SellHomePopup } from "@/components/UI/SellHomePopup";
 
 i18n
   .use(initReactI18next)
@@ -44,12 +47,31 @@ export default function App({
 }>) {
   const { dashboard } = useAuthStore();
 
+  const [displaySellAHomeModal, setDisplaySellAHomeModal] = useState(false);
+
   return (
     <SessionContextProvider supabaseClient={supabase} initialSession={pageProps.initialSession}>
       {dashboard === "owner" && (
-        <OwnerBaseLayout>
-          <Component {...pageProps} />
-        </OwnerBaseLayout>
+        <div className="relative">
+          <div onClick={() => setDisplaySellAHomeModal(false)} className={`h-screen ${displaySellAHomeModal ? "blur-sm" : ""}`}>
+            <OwnerBaseLayout
+              handleOnSellingAHomeClick={(e) => {
+                e.stopPropagation();
+                setDisplaySellAHomeModal(!displaySellAHomeModal);
+              }}
+            >
+              <Component {...pageProps} />
+            </OwnerBaseLayout>
+          </div>
+          {displaySellAHomeModal && (
+            <SellHomePopup
+              onXMarkIconClick={(e) => {
+                e.stopPropagation();
+                setDisplaySellAHomeModal(false);
+              }}
+            />
+          )}
+        </div>
       )}
       {dashboard === "tenant" && (
         <TenantBaseLayout>
