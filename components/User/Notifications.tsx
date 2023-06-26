@@ -33,7 +33,7 @@ export function Notifications({}: Props) {
     sms: false,
     push: false,
   });
-  const [tel, setTel] = useState("");
+  const [phone_number, setTel] = useState("");
 
   useEffect(() => {
     console.log(housingInformationAlerts);
@@ -41,7 +41,7 @@ export function Notifications({}: Props) {
 
   return (
     <>
-      <div className="flex justify-start items-start space-x-5">
+      <div className="sm:flex justify-start items-start gap-5">
         <div className="w-full">
           <div className="pt-5">
             <Notification
@@ -163,7 +163,7 @@ export function Notifications({}: Props) {
             />
           </div>
         </div>
-        <form className="shadow-shadowDK rounded-[8px] w-3/4">
+        <form className="shadow-shadowDK rounded-[8px] sm:w-3/4">
           <div className="p-5 space-y-5">
             <p className="text-greenDK text-xl">
               Confirmez votre numéro de téléphone sur lequel vous <br /> souhaitez être contacté
@@ -176,8 +176,8 @@ export function Notifications({}: Props) {
               <label className="font-semibold">Votre numéro de téléphone</label>
               <input
                 type="tel"
-                name="tel"
-                value={tel}
+                name="phone_number"
+                value={phone_number}
                 onChange={(e) => setTel(e.target.value)}
                 className="rounded-full w-full border border-grayDK"
               />
@@ -231,9 +231,9 @@ function Notification({
         </div>
 
         {alerts.show ? (
-          <ChevronUpIcon className="h-8 w-8 cursor-pointer" aria-hidden="true" />
+          <ChevronUpIcon className="h-7 w-7 sm:h-8 sm:w-8 cursor-pointer" aria-hidden="true" />
         ) : (
-          <ChevronDownIcon className="h-8 w-8 cursor-pointer" aria-hidden="true" />
+          <ChevronDownIcon className="h-7 w-7 sm:h-8 sm:w-8 cursor-pointer" aria-hidden="true" />
         )}
       </div>
       {alerts.show ? (

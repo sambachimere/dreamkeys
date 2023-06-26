@@ -72,7 +72,7 @@ const InterventionPage: NextPage = () => {
       </div>
 
       {/* LIST INCIDENT BY ADRESSE */}
-      <div className={classNames("grid grid-cols-3 md:grid-cols-4 gap-4")}>
+      <div className={classNames("grid sm:grid-cols-3 md:grid-cols-4 gap-4")}>
         {isUserInterventionsLoading ? (
           <Loader />
         ) : (

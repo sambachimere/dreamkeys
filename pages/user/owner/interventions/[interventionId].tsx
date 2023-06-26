@@ -437,15 +437,19 @@ const InterventionDetailsPage: NextPage = () => {
       </Link>
 
       <div className="flex flex-col gap-3 mb-8">
-        <div className="flex items-center gap-2 text-3xl text-greenDK">
+        <div className="sm:flex items-center gap-2 text-xl sm:text-3xl text-greenDK">
           <p>{selectedIntervention.properties.address}</p>
-          <span>•</span>
-          <p>{selectedIntervention.properties.surface}m² </p>
-          <span className="w-3 h-[3px] bg-greenDK rounded" /> {selectedIntervention.properties.price}€
+          <span className="hidden sm:block">•</span>
+          <div className="flex items-center gap-2">
+            <p>{selectedIntervention.properties.surface}m² </p>
+            <span className="w-3 h-[3px] bg-greenDK rounded" /> {selectedIntervention.properties.price}€
+          </div>
         </div>
-        <div className="flex items-center gap-2 text-xl">
-          <_IconByIncidentType incidentType={selectedIntervention.intervention_type as IncidentTypes} classNames="h-8" />
-          <p className="text-2xl">{t(selectedIntervention.intervention_type)}</p>
+        <div className="sm:flex items-center gap-2 text-xl">
+          <div className="flex items-center gap-2">
+            <_IconByIncidentType incidentType={selectedIntervention.intervention_type as IncidentTypes} classNames="h-8" />
+            <p className="text-2xl">{t(selectedIntervention.intervention_type)}</p>
+          </div>
           <span className="w-3 h-[3px] bg-greenDK rounded"></span>
           <p className="translate-y-[1px]">
             Déclarer le <span>{format(new Date(selectedIntervention.created_at), "dd/MM/yyyy 'à' HH:mm")}</span>
@@ -583,7 +587,7 @@ const InterventionDetailsPage: NextPage = () => {
           <h3 className="text-2xl">Visuels de l'incidents</h3>
         </header>
 
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
           {selectedIntervention.intervention_medias.map((media: MediaWithDescription, index: number) => (
             <div key={`intervention_medias-${media.description}-${media.filepath}`} className="relative group">
               <img src={interventionMediaSrcMap[media.filepath]} alt={media.filepath} className="w-full aspect-square" />

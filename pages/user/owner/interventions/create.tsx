@@ -136,7 +136,7 @@ const CreateInterventionPage: NextPage = () => {
 
       <div className="flex flex-col gap-4 mb-8">
         <h2 className="text-2xl">Quel est le logement concerné ?</h2>
-        <div className="w-full grid grid-cols-2 gap-8 items-center">
+        <div className="w-full grid sm:grid-cols-2 gap-8 items-center">
           {/* Search filter */}
           <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
             <input className="w-full border-none outline-none focus:outline-none" type="text" placeholder="Rechercher..." />
@@ -146,17 +146,16 @@ const CreateInterventionPage: NextPage = () => {
           </div>
 
           {/* Filter */}
-          <div className="flex items-center gap-2">
+          {/* <div className="flex items-center gap-2">
             <label>Filtrer</label>
 
-            {/* TODO implement filter & remake custom div based generic select component for better styling control */}
             <select className="border-none outline-none focus:outline-none cursor-pointer text-greenDK [&>*]:text-black [&>*]:p-4">
               <option value="all-user-properties">Tous mes biens</option>
               <option value="all-user-properties">Tous mes biens</option>
               <option value="all-user-properties">Tous mes biens</option>
               <option value="all-user-properties">Tous mes biens</option>
             </select>
-          </div>
+          </div> */}
         </div>
 
         <div className="flex flex-col gap-4">
@@ -203,7 +202,7 @@ const CreateInterventionPage: NextPage = () => {
       <div className="flex flex-col gap-4 mb-8">
         <h2 className="text-2xl">Quel est la nature de votre incident ?</h2>
 
-        <div className="grid grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
           {Object.values(IncidentTypes).map((incidentType: IncidentTypes) => (
             <div
               key={`incident-type-${incidentType}`}
@@ -221,7 +220,7 @@ const CreateInterventionPage: NextPage = () => {
                 })
               }
             >
-              <div className="flex justify-center items-center w-full h-full max-h-20">
+              <div className="flex justify-center items-center w-full h-full max-h-14 sm:max-h-20">
                 <_IncidentIconByType incidentType={incidentType} />
               </div>
               <p>{t(incidentType)}</p>
@@ -237,13 +236,14 @@ const CreateInterventionPage: NextPage = () => {
           onChange={(e) => {
             setCreateInterventionForm((curr) => ({ ...curr, cause: e.target.value }));
           }}
+          rows={5}
         />
       </div>
 
       <div className="flex flex-col gap-6 mb-8">
         <h2 className="text-2xl">Ajouter des photos de votre incident </h2>
 
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {tmpInterventionMedias.map((imageFile, i) => (
             <div key={`selected-property-image-${imageFile.file.name}`} className="relative w-full aspect-square group">
               <img src={URL.createObjectURL(imageFile.file)} alt={imageFile.file.name} className="w-full aspect-square" />
@@ -257,7 +257,7 @@ const CreateInterventionPage: NextPage = () => {
 
           <div className="h-full w-full aspect-square flex justify-center items-center text-gray-500 hover:text-greenDK">
             <label
-              className="w-full h-full flex flex-col justify-center items-center gap-2 border p-2 text-center cursor-pointer"
+              className="w-full h-full flex flex-col justify-center items-center gap-2 border p-10 text-center cursor-pointer"
               htmlFor="type_update_input"
             >
               <PlusIcon className="w-7" />

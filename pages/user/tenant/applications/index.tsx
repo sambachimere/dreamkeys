@@ -8,8 +8,8 @@ import { TenantApplicationSteps } from "@/components/UI/TenantApplicationSteps";
 const UserTenantApplicationsPage: NextPage = () => {
   return (
     <AuthGuard>
-      <div className="m-5 space-y-10">
-        <h1 className="text-5xl font-semibold">Candidatures</h1>
+      <div className="sm:m-5 space-y-10">
+        <h1 className="text-3xl sm:text-5xl font-semibold">Candidatures</h1>
 
         <TenantApplicationSteps />
 

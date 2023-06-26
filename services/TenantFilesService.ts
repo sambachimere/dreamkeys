@@ -4,6 +4,20 @@ import { supabase } from "@/utils/supabase";
 import { Guarantors } from "./GuarantorService";
 
 export type TenantFiles = Database["public"]["Tables"]["tenant_files"];
+export type TenantFile = {
+  created_at: string | null;
+  prefered_move_in_timescope: string | null;
+  previous_city: string | null;
+  previous_lessor_email: string | null;
+  previous_lessor_fullname: string | null;
+  previous_lessor_phone_number: string | null;
+  previous_lessor_type: string | null;
+  rental_end_date: string | null;
+  rental_start_date: string;
+  tenant_file_id: number;
+  tenant_type: string | null;
+  user_id: string;
+};
 export type TenantFilesWithAllRelations = TenantFiles["Row"] & {
   tenants?: (Tenants["Row"] & {
     guarantors?: Guarantors["Row"][];

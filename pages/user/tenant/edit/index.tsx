@@ -10,7 +10,7 @@ const UserEditProfilePage: NextPage = () => {
   return (
     <AuthGuard>
       <div className="m-5 space-y-10">
-        <h1 className="text-5xl font-semibold">Mon compte</h1>
+        <h1 className="text-3xl sm:text-5xl font-semibold">Mon compte</h1>
 
         <div>
           <MyAccountForm />
@@ -44,8 +44,8 @@ const UserEditProfilePage: NextPage = () => {
               }}
             >
               <p>
-                Vous n'êtes pas satisfait des services de Flatlooker ? Vous pouvez à tout moment supprimer votre compte.
-                Attention, cette action est irréversible.
+                Vous n'êtes pas satisfait des services de DreamKeys ? Vous pouvez à tout moment supprimer votre compte. Attention,
+                cette action est irréversible.
               </p>
 
               <button onClick={() => {}} className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5">
@@ -63,10 +63,10 @@ export default UserEditProfilePage;
 
 function MyAccountForm() {
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
+    firstname: "",
+    lastname: "",
     email: "",
-    tel: "",
+    phone_number: "",
     newPassword: "",
     confirmNewPassword: "",
     currentPassword: "",
@@ -89,13 +89,13 @@ function MyAccountForm() {
     <form onSubmit={handleSubmit} className="shadow-shadowDK rounded-[8px]">
       <div className="p-10 space-y-5">
         <p className="text-greenDK text-xl leading-none">Changer mes informations</p>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Prénom</label>
             <input
               type="text"
-              name="firstName"
-              value={formData.firstName}
+              name="firstname"
+              value={formData.firstname}
               onChange={handleChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -104,14 +104,14 @@ function MyAccountForm() {
             <label className="font-semibold">Nom</label>
             <input
               type="text"
-              name="lastName"
-              value={formData.lastName}
+              name="lastname"
+              value={formData.lastname}
               onChange={handleChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Adresse e-mail</label>
             <input
@@ -126,8 +126,8 @@ function MyAccountForm() {
             <label className="font-semibold">Numéro de téléphone</label>
             <input
               type="tel"
-              name="tel"
-              value={formData.tel}
+              name="phone_number"
+              value={formData.phone_number}
               onChange={handleChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -137,7 +137,7 @@ function MyAccountForm() {
       <hr />
       <div className="p-10 space-y-5">
         <p className="text-greenDK text-xl leading-none">Changer mon mot de passe</p>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Nouveau mot de passe</label>
             <input
@@ -162,12 +162,12 @@ function MyAccountForm() {
       </div>
       <hr />
       <div className="p-10 space-y-5">
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-col sm:flex-row item-center gap-2 ">
           <p className="text-greenDK text-xl leading-none">Mot de passe actuel</p>
           <p>Obligatoire pour toute modification</p>
         </div>
-        <div className="flex item-center space-x-10 mr-10">
-          <div className="w-1/2 space-y-2">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10 sm:mr-10">
+          <div className="sm:w-1/2 space-y-2">
             <label className="font-semibold">Mot de passe</label>
             <input
               type="password"

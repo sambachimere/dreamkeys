@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { ProfessionalSituations } from "@/types/database/ProfessionalSituations";
 
 export function ProfessionalSituationForm({ formData, handleChange }) {
   return (
@@ -8,32 +8,32 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
           Situation professionnelle
         </label>
         <select
-          name="situationProfessionnelle"
+          name="professional_situation"
           id="situation-professionnelle-select"
           className="rounded-full w-full border border-grayDK"
           onChange={handleChange}
-          value={formData.situationProfessionnelle}
+          value={formData?.professional_situation}
         >
           <option value="">--Choisir une option--</option>
-          <option value="Salarié.e en CDI">Salarié.e en CDI</option>
-          <option value="Salarié.e en CDD">Salarié.e en CDD</option>
-          <option value="Indépendant.e">Indépendant.e</option>
-          <option value="Étudiant.e / Alternant.e">Étudiant.e / Alternant.e</option>
-          <option value="Retraité.e">Retraité.e</option>
-          <option value="Sans emploi">Sans emploi</option>
-          <option value="Autre">Autre</option>
+          <option value={ProfessionalSituations.CDI}>{ProfessionalSituations.CDI}</option>
+          <option value={ProfessionalSituations.CDD}>{ProfessionalSituations.CDD}</option>
+          <option value={ProfessionalSituations.INDEPENDANT}>{ProfessionalSituations.INDEPENDANT}</option>
+          <option value={ProfessionalSituations.STUDENTORWORKSTUDY}>{ProfessionalSituations.STUDENTORWORKSTUDY}</option>
+          <option value={ProfessionalSituations.RETIRED}>{ProfessionalSituations.RETIRED}</option>
+          <option value={ProfessionalSituations.UNEMPLOYED}>{ProfessionalSituations.UNEMPLOYED}</option>
+          <option value={ProfessionalSituations.OTHER}>{ProfessionalSituations.OTHER}</option>
         </select>
       </div>
-      {formData.situationProfessionnelle !== "" && (
+      {formData?.professional_situation !== "" && (
         <>
-          {formData.situationProfessionnelle === "Étudiant.e / Alternant.e" && (
+          {formData?.professional_situation === ProfessionalSituations.STUDENTORWORKSTUDY && (
             <div className="flex item-center space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Revenu net mensuel (€/mois)</label>
                 <input
                   type="number"
-                  name="netMonthlyIncome"
-                  value={formData.netMonthlyIncome}
+                  name="salary"
+                  value={formData?.salary}
                   onChange={handleChange}
                   className="rounded-full w-full border border-grayDK"
                 />
@@ -42,26 +42,27 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                 <label className="font-semibold">Date estimée de fin des études</label>
                 <input
                   type="date"
-                  name="estimatedCompletionDateOfStudy"
-                  value={formData.estimatedCompletionDateOfStudy}
+                  name="completion_date_of_study"
+                  value={formData?.completion_date_of_study}
                   onChange={handleChange}
                   className="rounded-full w-full border border-grayDK"
                 />
               </div>
             </div>
           )}
-          {formData.situationProfessionnelle !== "Étudiant.e / Alternant.e" && (
+          {formData?.professional_situation !== ProfessionalSituations.STUDENTORWORKSTUDY && (
             <div className="flex item-center space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">
-                  {formData.situationProfessionnelle === "Retraité.e" || formData.situationProfessionnelle === "Sans emploi"
+                  {formData?.professional_situation === ProfessionalSituations.RETIRED ||
+                  formData?.professional_situation === ProfessionalSituations.UNEMPLOYED
                     ? "Dans la situation actuelle depuis le"
                     : "Dans le poste actuel depuis le"}
                 </label>
                 <input
                   type="date"
-                  name="currentJobStartingDate"
-                  value={formData.currentJobStartingDate}
+                  name="job_start_date"
+                  value={formData?.job_start_date}
                   onChange={handleChange}
                   className="rounded-full w-full border border-grayDK"
                 />
@@ -70,24 +71,24 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                 <label className="font-semibold">Revenu net mensuel (€/mois)</label>
                 <input
                   type="number"
-                  name="netMonthlyIncome"
-                  value={formData.netMonthlyIncome}
+                  name="salary"
+                  value={formData?.salary}
                   onChange={handleChange}
                   className="rounded-full w-full border border-grayDK"
                 />
               </div>
             </div>
           )}
-          {formData.situationProfessionnelle !== "Étudiant.e / Alternant.e" &&
-          formData.situationProfessionnelle !== "Retraité.e" &&
-          formData.situationProfessionnelle !== "Sans emploi" ? (
+          {formData?.professional_situation !== ProfessionalSituations.STUDENTORWORKSTUDY &&
+          formData?.professional_situation !== ProfessionalSituations.RETIRED &&
+          formData?.professional_situation !== ProfessionalSituations.UNEMPLOYED ? (
             <div className="flex item-center space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Intitulé du poste</label>
                 <input
                   type="text"
-                  name="jobTitle"
-                  value={formData.jobTitle}
+                  name="job_title"
+                  value={formData?.job_title}
                   onChange={handleChange}
                   className="rounded-full w-full border border-grayDK"
                 />
@@ -96,37 +97,37 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                 <label className="font-semibold">Nom de la société</label>
                 <input
                   type="text"
-                  name="companyName"
-                  value={formData.companyName}
+                  name="company_name"
+                  value={formData?.company_name}
                   onChange={handleChange}
                   className="rounded-full w-full border border-grayDK"
                 />
               </div>
             </div>
           ) : null}
-          {formData.situationProfessionnelle === "Salarié.e en CDI" && (
+          {formData?.professional_situation === ProfessionalSituations.CDI && (
             <div className="w-full space-y-2">
               <div className="flex items-center space-x-2">
                 <input
-                  id="trialPeriod"
+                  id="trial_period"
                   type="checkbox"
-                  checked={formData.trialPeriod}
+                  checked={formData?.trial_period}
                   onChange={handleChange}
                   style={{ appearance: "none" }}
                   className="p-3 text-greenDK border-2 border-greenDK outline-none cursor-pointer"
                 />
-                <label htmlFor="trialPeriod">La personne est en période d'essai</label>
+                <label htmlFor="trial_period">La personne est en période d'essai</label>
               </div>
             </div>
           )}
-          {formData.situationProfessionnelle === "Salarié.e en CDD" && (
+          {formData?.professional_situation === ProfessionalSituations.CDD && (
             <div className="flex item-center space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Date de fin de contrat</label>
                 <input
                   type="date"
-                  name="endDateOfContract"
-                  value={formData.endDateOfContract}
+                  name="job_start_end"
+                  value={formData?.job_start_end}
                   onChange={handleChange}
                   className="rounded-full w-full border border-grayDK"
                 />

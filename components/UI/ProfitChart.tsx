@@ -30,7 +30,7 @@ const CustomizedAxisTick: FunctionComponent<any> = (props: any) => {
 
 export function ProfitChart({ data }) {
   return (
-    <div className="rounded-[8px] shadow-[0_10px_20px_#0066511a] p-7">
+    <div className="hidden sm:block rounded-[8px] shadow-[0_10px_20px_#0066511a] p-7">
       <p className="text-greenDK text-2xl text-center pb-7">Synthèse des bénéfices</p>
       <LineChart
         className=""

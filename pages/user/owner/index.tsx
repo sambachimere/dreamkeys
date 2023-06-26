@@ -15,6 +15,7 @@ import { getUserCurrentApplicationCount } from "@/services/ApplicationService";
 import { getUserCurrentInterventionCount } from "@/services/InterventionService";
 import { Profiles } from "@/services/ProfileService";
 import { Compte, Incident, Logement, Parrainage, Virement } from "@/components/UI/LiensRapides";
+import router from "next/router";
 
 const OwnerPage: NextPage = () => {
   const session = useSession();
@@ -73,10 +74,10 @@ const OwnerPage: NextPage = () => {
   return (
     <AuthGuard>
       <div className="m-5 space-y-10">
-        <h1 className="text-5xl font-semibold">Bonjour Joël !</h1>
+        <h1 className="text-4xl sm:text-5xl font-semibold">Bonjour Joël !</h1>
 
-        <div className="flex items-center space-x-6">
-          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-[343px]">
+        <div className="sm:flex items-center space-y-6 sm:space-y-0 sm:space-x-6">
+          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-full sm:w-[343px]">
             <p>Montant viré sur votre compte ce mois-ci</p>
             <div className="text-greenDK flex items-center justify-between">
               <HomeModernIcon className="h-9 w-9 shrink-0 text-greenDK" aria-hidden="true" />
@@ -87,7 +88,7 @@ const OwnerPage: NextPage = () => {
             </div>
             <p className="text-grayDK">Pas d'intervention en Avril 2023</p>
           </div>
-          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-[343px]">
+          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-full sm:w-[343px]">
             <p>Total depuis le début de {format(new Date(), "yyyy")}</p>
             <div className="text-greenDK flex items-center justify-between">
               <HomeModernIcon className="h-9 w-9 shrink-0 text-greenDK" aria-hidden="true" />
@@ -96,7 +97,7 @@ const OwnerPage: NextPage = () => {
             </div>
             <p className="text-grayDK">0 jour de vacance locative</p>
           </div>
-          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-[343px]">
+          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-full sm:w-[343px]">
             <p>Suivi des versements</p>
             <div className="space-y-5">
               <div className="flex items-center justify-between space-x-6">
@@ -138,7 +139,7 @@ const OwnerPage: NextPage = () => {
         <div>
           <h3 className="text-lg font-semibold mb-2">Notifications</h3>
 
-          <div className="flex items-center space-x-6">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
             <div className="p-5 border-l-[5px] border-greenDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
               <div className="flex items-center space-x-3">
                 <p className="text-greenDK text-4xl">0</p>
@@ -183,12 +184,12 @@ const OwnerPage: NextPage = () => {
         <div>
           <h3 className="text-lg font-semibold mb-2">Liens rapides</h3>
 
-          <div className="flex space-x-3">
-            <Logement />
-            <Virement />
-            <Incident />
-            <Parrainage />
-            <Compte />
+          <div className="flex flex-wrap gap-3">
+            <Logement onLogementIconClick={() => router.push("/user/owner/properties")} />
+            <Virement onVirementIconClick={() => router.push("/user/owner/finances")} />
+            <Incident onIncidentIconClick={() => router.push("/user/owner/interventions")} />
+            <Parrainage onParrainageIconClick={() => {}} />
+            <Compte onCompteIconClick={() => router.push("/user/owner/edit")} />
           </div>
         </div>
       </div>

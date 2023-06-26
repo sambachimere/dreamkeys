@@ -4,6 +4,7 @@ import { AuthGuard } from "@/layouts/AuthGuard";
 import { ca, el } from "date-fns/locale";
 import Link from "next/link";
 import { ChevronRightIcon, HomeModernIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/20/solid";
 
 type Props = {};
 
@@ -46,10 +47,8 @@ export default function NotificationsPage({}: Props) {
       setCategories((prev) => {
         return prev.map((category) => {
           if (e.target.id === category.id) {
-            console.log("housingInformations change: ", e.target.id);
             return { ...category, checked: !category.checked };
           } else if (e.target.id === category.id) {
-            console.log("preferences change: ", e.target.id);
             return { ...category, checked: !category.checked };
           } else {
             return category;
@@ -60,10 +59,8 @@ export default function NotificationsPage({}: Props) {
       setFlats((prev) => {
         return prev.map((flat) => {
           if (e.target.id === flat.id) {
-            console.log("flatOne change: ", e.target.id);
             return { ...flat, checked: !flat.checked };
           } else if (e.target.id === flat.id) {
-            console.log("flatTwo change: ", e.target.id);
             return { ...flat, checked: !flat.checked };
           } else {
             return flat;
@@ -78,16 +75,21 @@ export default function NotificationsPage({}: Props) {
       <div className="m-4 space-y-5">
         <div className="text-3xl">Centre de notifications</div>
 
-        <div className="flex items-centers space-x-3">
+        <div className="flex flex-wrap items-centers gap-3">
           <div>
             <div className="relative">
               <button
                 onClick={(e) => handleOnClick(e, "categories")}
-                className={`py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
+                className={`flex items-center py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
                   displayCategories ? "bg-[#f0faf8] text-greenDK border-greenDK" : ""
                 }`}
               >
                 Catégorie
+                {displayCategories ? (
+                  <ChevronUpIcon className="ml-1 h-5 w-5" aria-hidden="true" />
+                ) : (
+                  <ChevronDownIcon className="ml-1 h-5 w-5" aria-hidden="true" />
+                )}
               </button>
               {displayCategories && (
                 <div className="p-4 rounded-[8px] shadow-shadowDK space-y-2 absolute w-56 bg-white">
@@ -111,11 +113,16 @@ export default function NotificationsPage({}: Props) {
           <div className="relative">
             <button
               onClick={(e) => handleOnClick(e, "flats")}
-              className={`py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
+              className={`flex items-center py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
                 displayFlats ? "bg-[#f0faf8] text-greenDK border-greenDK" : ""
               }`}
             >
               Appartements
+              {displayFlats ? (
+                <ChevronUpIcon className="ml-1 h-5 w-5" aria-hidden="true" />
+              ) : (
+                <ChevronDownIcon className="ml-1 h-5 w-5" aria-hidden="true" />
+              )}
             </button>
             {displayFlats && (
               <div className="p-4 rounded-[8px] shadow-shadowDK space-y-2 absolute bg-white w-[730px]">
@@ -148,64 +155,28 @@ export default function NotificationsPage({}: Props) {
           </div>
         </div>
         <div>
-          <Link href="#">
-            <div className="flex items-center justify-between p-2">
-              <div className="flex items-center space-x-2">
-                <div className="border border-greenDK rounded-full p-2">
-                  <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
+          {[1, 2, 3].map((item) => (
+            <Link href="#">
+              <div className="flex flex-wrap items-center justify-between p-2">
+                <div className="flex items-center gap-2">
+                  <div className="hidden sm:block border border-greenDK rounded-full p-2">
+                    <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
+                  </div>
+                  <div className="">
+                    <p className="text-grayDK">
+                      #37011 - 66 Avenue Des Champs-Élysées, 75008, Paris - 87 m² - 1 300 € - Étage non précisé
+                    </p>
+                    <p>Informations manquantes pour le transfert de gestion</p>
+                  </div>
                 </div>
-                <div className="">
-                  <p className="text-grayDK">
-                    #37011 - 66 Avenue Des Champs-Élysées, 75008, Paris - 87 m² - 1 300 € - Étage non précisé
-                  </p>
-                  <p>Informations manquantes pour le transfert de gestion</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-2">
-                <p>Il y a environ un mois</p>
-                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-              </div>
-            </div>
-            <hr />
-          </Link>
-          <Link href="#">
-            <div className="flex items-center justify-between p-2">
-              <div className="flex items-center space-x-2">
-                <div className="border border-greenDK rounded-full p-2">
-                  <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
-                </div>
-                <div className="">
-                  <p className="text-grayDK">
-                    #37011 - 66 Avenue Des Champs-Élysées, 75008, Paris - 87 m² - 1 300 € - Étage non précisé
-                  </p>
-                  <p>Informations manquantes pour le transfert de gestion</p>
+                <div className="flex items-center space-x-2 mt-2">
+                  <p>Il y a environ un mois</p>
+                  <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
                 </div>
               </div>
-              <div className="flex items-center space-x-2">
-                <p>Il y a environ un mois</p>
-                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-              </div>
-            </div>
-            <hr />
-          </Link>
-          <Link href="#">
-            <div className="flex items-center justify-between p-2">
-              <div className="flex items-center space-x-2">
-                <div className="border border-greenDK rounded-full p-2">
-                  <Cog6ToothIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
-                </div>
-                <div className="">
-                  <p className="text-grayDK">Général</p>
-                  <p>Votre nouvelle offre de recherche de locataire premium a bien été prise en compte.</p>
-                </div>
-              </div>
-              <div className="flex items-center space-x-2">
-                <p>Il y a environ un mois</p>
-                <ChevronRightIcon className="h-5 w-5 shrink-0 text-white" aria-hidden="true" />
-              </div>
-            </div>
-            <hr />
-          </Link>
+              <hr />
+            </Link>
+          ))}
         </div>
       </div>
     </AuthGuard>

@@ -10,12 +10,12 @@ export const TenantApplicationSteps = () => {
       onClick={() => setOpenApplicationSteps(!openApplicationSteps)}
     >
       <div className="flex items-center justify-between border-b p-4">
-        <h2 className="text-lg font-medium text-orangeDK">Les étapes de votre candidature chez Flatlooker</h2>
+        <h2 className="text-md sm:text-lg font-medium text-orangeDK">Les étapes de votre candidature chez DreamKeys</h2>
         <div className="border border-orangeDK p-2 rounded-full">
           {openApplicationSteps ? (
-            <ChevronUpIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+            <ChevronUpIcon className="text-orangeDK h-5 sm:h-6 w-5 sm:w-6" aria-hidden="true" />
           ) : (
-            <ChevronDownIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+            <ChevronDownIcon className="text-orangeDK h-5 sm:h-6 w-5 sm:w-6" aria-hidden="true" />
           )}
         </div>
       </div>
@@ -70,7 +70,7 @@ export const TenantApplicationSteps = () => {
             </div>
             <p className="text-orangeDK text-md">Validation du propriétaire</p>
             <p className="text-sm pb-5">
-              Après accord du propriétaire, Flatlooker contresigne votre bail, et vous accompagne dans votre emménagement !
+              Après accord du propriétaire, DreamKeys contresigne votre bail, et vous accompagne dans votre emménagement !
             </p>
             <div className="w-20">
               <SVGProprietaire />

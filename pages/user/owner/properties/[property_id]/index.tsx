@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { toast } from "react-hot-toast";
-import { useRouter } from "next/router";
+import router, { useRouter } from "next/router";
 import { useSession } from "@supabase/auth-helpers-react";
 import {
   PropertiesDocuments,
@@ -9,7 +9,14 @@ import {
   updatePropertyDocuments,
   uploadPropertyDocumentMediaFile,
 } from "@/services/PropertiesDocumentsService";
-import { Properties, deleteProperties, deletePropertyMediaFiles, getPropertyMediaSrc, updateProperties, uploadPropertyMediaFiles } from "@/services/PropertiesService";
+import {
+  Properties,
+  deleteProperties,
+  deletePropertyMediaFiles,
+  getPropertyMediaSrc,
+  updateProperties,
+  uploadPropertyMediaFiles,
+} from "@/services/PropertiesService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import Link from "next/link";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
@@ -72,7 +79,7 @@ export default function PropertyDetails() {
   const tabsData = [
     {
       label: "Général",
-      content: <PropertyGeneral />,
+      content: <PropertyGeneral router={router} />,
     },
     {
       label: "Justificatifs",
@@ -90,7 +97,7 @@ export default function PropertyDetails() {
 
   return (
     <div className="m-4">
-      <header className="flex justify-between items-center">
+      <header className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
         <h2 className="text-4xl">Détails de ma propriété</h2>
 
         <div className="flex items-center gap-8">
@@ -107,7 +114,7 @@ export default function PropertyDetails() {
       <Modal
         showModal={showUpdatePropertyModal}
         setShowModal={setShowUpdatePropertyModal}
-        className="w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+        className="sm:w-1/2 h-4/5 sm:h-fit overflow-y-auto flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
       >
         <UpdatePropertyForm
           cancelCallback={() => setShowUpdatePropertyModal(false)}
@@ -127,14 +134,14 @@ export default function PropertyDetails() {
       </div> */}
 
       <div>
-        <div className="flex items-center py-3">
+        <div className="flex flex-wrap items-center py-3">
           <Link href="/user/owner/properties">
-            <p className="text-2xl text-[#24b47e] underline">Tous mes biens</p>
+            <p className="text-md sm:text-2xl text-[#24b47e] underline">Tous mes biens</p>
           </Link>
           <ChevronRightIcon className="w-7 h-7 text-[#24b47e]" />
-          <h2 className="text-2xl text-greenDK">{selectedProperty?.address}</h2>
+          <h2 className="text-md sm:text-2xl text-greenDK">{selectedProperty?.address}</h2>
         </div>
-        <h3 className="text-xl">
+        <h3 className="tex-md sm:text-xl">
           {selectedProperty?.surface} m² - {selectedProperty?.price}€ / mois
         </h3>
       </div>
@@ -146,13 +153,13 @@ export default function PropertyDetails() {
   );
 }
 
-export function PropertyGeneral() {
+export function PropertyGeneral({ router }) {
   return (
     <div>
       <div className="mb-5">
         <p className="text-lg font-semibold mb-2">Statut du logement</p>
-        <div className="flex space-x-5 h-52">
-          <div className="p-5 rounded-[8px] shadow-shadowDK flex flex-col justify-between w-[500px]">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 sm:h-52">
+          <div className="p-5 rounded-[8px] shadow-shadowDK flex flex-col gap-3 justify-between sm:w-[500px]">
             <p className="text-orangeDK font-semibold">! En attente d'informations manquantes</p>
 
             <Link href="#" className="flex items-center text-greenDK">
@@ -160,7 +167,7 @@ export function PropertyGeneral() {
               <p>Voir le mandat</p>
             </Link>
           </div>
-          <div className="p-5 rounded-[8px] shadow-shadowDK w-[500px] flex flex-col justify-between">
+          <div className="p-5 rounded-[8px] shadow-shadowDK sm:w-[500px] flex flex-col gap-3 justify-between">
             <div>
               <p className="">Informations sur le logement</p>
               <p className="text-orangeDK font-semibold">! Incomplet</p>
@@ -177,8 +184,12 @@ export function PropertyGeneral() {
       <div className="mb-5">
         <h3 className="text-lg font-semibold mb-2">Actions requises</h3>
 
-        <div className="flex items-center space-x-6">
-          <Link href="#" className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+          <Link
+            // href={`${router.pathname}/transfer`}
+            href={`/user/owner/properties/${router.query.property_id}/transfer`}
+            className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2"
+          >
             <div className="flex items-center space-x-3">
               <p className="text-orangeDK text-4xl">1</p>
               <p>transfert en cours</p>
@@ -218,36 +229,23 @@ export function PropertyGeneral() {
           </Link>
         </div>
 
-        <Link href="#">
-          <div className="flex items-center justify-between p-2">
-            <div className="flex items-center space-x-2">
-              <div className="border border-greenDK rounded-full p-2">
-                <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
+        {[1, 2, 3].map((item) => (
+          <Link href="#">
+            <div className="flex flex-wrap items-center justify-between p-2">
+              <div className="flex items-center gap-2">
+                <div className="hidden sm:block border border-greenDK rounded-full p-2">
+                  <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
+                </div>
+                <p>Informations manquantes pour le transfert de gestion</p>
               </div>
-              <p>Informations manquantes pour le transfert de gestion</p>
-            </div>
-            <div className="flex items-center space-x-2">
-              <p>Il y a environ un mois</p>
-              <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-            </div>
-          </div>
-          <hr />
-        </Link>
-        <Link href="#">
-          <div className="flex items-center justify-between p-2">
-            <div className="flex items-center space-x-2">
-              <div className="border border-greenDK rounded-full p-2">
-                <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
+              <div className="flex items-center space-x-2 mt-2">
+                <p>Il y a environ un mois</p>
+                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
               </div>
-              <p>Informations manquantes pour le transfert de gestion</p>
             </div>
-            <div className="flex items-center space-x-2">
-              <p>Il y a environ un mois</p>
-              <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-            </div>
-          </div>
-          <hr />
-        </Link>
+            <hr />
+          </Link>
+        ))}
       </div>
     </div>
   );
@@ -511,12 +509,13 @@ export function SupportingDocuments({ session }: SupportingDocumentsProps) {
     }
 
     return (
-      <div className={classNames("grid grid-cols-5 gap-4")}>
+      // <div className={classNames("grid grid-cols-5 gap-4")}>
+      <div className={classNames("flex items-start gap-4 overflow-x-auto")}>
         {groupedDocumentsStatus.map((group) => (
           <div key={`grouped-document-status-${group.title}`} className="flex flex-col">
             <div
               className={classNames(
-                "flex justify-center px-10 py-4 rounded-md",
+                "flex justify-center px-10 py-4 rounded-md w-64",
                 isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
               )}
             >
@@ -648,7 +647,7 @@ export function SupportingDocuments({ session }: SupportingDocumentsProps) {
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
-        className="grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b h-56"
+        className="grid sm:grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b sm:h-56"
       >
         {/* File image */}
         <div className="relative border h-full flex justify-center items-center overflow-hidden group">
@@ -684,7 +683,7 @@ export function SupportingDocuments({ session }: SupportingDocumentsProps) {
         </div>
 
         {/* Edit Button */}
-        <div className="flex justify-center items-center text-gray-500 hover:text-greenDK">
+        <div className="hidden sm:flex justify-center items-center text-gray-500 hover:text-greenDK">
           <label className="cursor-pointer" htmlFor={documentName}>
             <PencilSquareIcon className="w-7" />
           </label>
@@ -702,11 +701,33 @@ export function SupportingDocuments({ session }: SupportingDocumentsProps) {
 
         {/* Delete Button */}
         <button
-          className="flex justify-center items-center text-gray-500 hover:text-greenDK"
+          className="hidden sm:flex justify-center items-center text-gray-500 hover:text-greenDK"
           onClick={() => handleDocumentDelete()}
         >
           <TrashIcon className="w-7" />
         </button>
+
+        <div className="flex gap-5 sm:hidden">
+          <div className="justify-center items-center text-gray-500 hover:text-greenDK">
+            <label className="cursor-pointer" htmlFor={documentName}>
+              <PencilSquareIcon className="w-7" />
+            </label>
+            <input
+              style={{
+                visibility: "hidden",
+                position: "absolute",
+              }}
+              type="file"
+              accept="image/*, application/pdf"
+              id={documentName}
+              onChange={handleDocumentUpload}
+            />
+          </div>
+
+          <button className="justify-center items-center text-gray-500 hover:text-greenDK" onClick={() => handleDocumentDelete()}>
+            <TrashIcon className="w-7" />
+          </button>
+        </div>
       </div>
     );
   };
@@ -723,7 +744,7 @@ export function SupportingDocuments({ session }: SupportingDocumentsProps) {
   }
 
   return (
-    <div className="mx-5 mt-5">
+    <div className="sm:mx-5 mt-5">
       {/* Document Update Modal */}
       <Modal
         showModal={showUpdatePropertyModal}
@@ -755,7 +776,7 @@ export function SupportingDocuments({ session }: SupportingDocumentsProps) {
               <h3 className="text-2xl">Images de la propriété</h3>
             </header>
 
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid sm:grid-cols-5 gap-2">
               {selectedProperty.property_medias.map((media: PropertyMedia, index: number) => (
                 <div key={`intervention_medias-${media.description}-${media.image_filepath}`} className="relative group">
                   <img src={getPropertyMediaSrc(media)} alt={media.image_filepath} className="w-full aspect-square" />
@@ -830,7 +851,7 @@ export function SupportingDocuments({ session }: SupportingDocumentsProps) {
           </div>
 
           <div className="shadow-shadowDK rounded-md">
-            <header className="grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 bg-gray-100 border-b">
+            <header className="hidden sm:grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 bg-gray-100 border-b">
               <h3>Fichier</h3>
               <h3>Détails</h3>
               <h3 className="justify-self-center">Modifier</h3>
@@ -856,7 +877,8 @@ export function SupportingDocuments({ session }: SupportingDocumentsProps) {
 
 export function PropertyFinances() {
   return (
-    <div>
+    // <div className="overflow-x-auto">
+    <div className="">
       <div className="flex bg-[#E9ECEF] border border-grayDK font-semibold p-4 text-sm">
         <p className="w-full">Date</p>
         <p className="w-full">Montant</p>
@@ -865,7 +887,7 @@ export function PropertyFinances() {
         <p className="w-full">Note</p>
       </div>
       <div className="w-full">
-        <div className="flex p-4 text-sm border-b">
+        <div className="flex gap-4 overflow-x-auto p-4 text-sm border-b">
           <p className="w-full">05/05/2023</p>
           <p className="w-full">1100€</p>
           <p className="w-full">Valide</p>
@@ -881,7 +903,7 @@ export function PropertyDocuments({ propertyId }: { propertyId?: string }) {
   return (
     <div className="shadow-shadowDK rounded-[8px]">
       <div className="p-5 border-b border-grayDK">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <p className="text-lg font-semibold">Documents de gestion</p>
 
           <Link href="#" className="text-greenDK flex items-center">
@@ -926,7 +948,9 @@ export function PropertyDocuments({ propertyId }: { propertyId?: string }) {
               <p className="w-full">Diagnostic de Performance Énergétique</p>
               <p className="w-full">25/04/2023</p>
               <p className="w-full">/</p>
-              <button className="absolute bg-orangeDK py-2 px-4 text-white rounded-full top-2 right-7">Télécharger</button>
+              <button className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7">
+                Télécharger
+              </button>
             </div>
           </div>
           <div className="w-full">
@@ -974,7 +998,7 @@ export function PropertyDocuments({ propertyId }: { propertyId?: string }) {
         </div>
       </div>
       <div className="p-5">
-        <div className="flex items-center justify-between mb-3">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <p className="text-lg font-semibold">Documents de location</p>
 
           <Link href="#" className="text-greenDK flex items-center">

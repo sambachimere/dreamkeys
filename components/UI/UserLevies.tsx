@@ -50,7 +50,7 @@ export function UserLevies({ session }: Props) {
           </div>
           <div className="w-full px-4">
             {spendings.map((spending, i) => (
-              <div className="flex p-4 text-sm border-b" key={`${spending.date}-${i}`}>
+              <div className="flex gap-4 overflow-x-auto p-4 text-sm border-b" key={`${spending.date}-${i}`}>
                 <p className="w-full">{spending.formattedDate}</p>
                 <p className="w-full">{spending.amount}€</p>
                 <p className="w-full">{spending.status}</p>

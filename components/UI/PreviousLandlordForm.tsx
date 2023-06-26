@@ -8,8 +8,8 @@ export function PreviousLandlordForm({ previousLandlordformData, handlePreviousL
             <label className="font-semibold">Prénom</label>
             <input
               type="text"
-              name="firstName"
-              value={previousLandlordformData.firstName}
+              name="previous_lessor_firstname"
+              value={previousLandlordformData.previous_lessor_firstname}
               onChange={handlePreviousLandlordFormChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -18,8 +18,8 @@ export function PreviousLandlordForm({ previousLandlordformData, handlePreviousL
             <label className="font-semibold">Nom</label>
             <input
               type="text"
-              name="lastName"
-              value={previousLandlordformData.lastName}
+              name="previous_lessor_lastname"
+              value={previousLandlordformData.previous_lessor_lastname}
               onChange={handlePreviousLandlordFormChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -30,8 +30,8 @@ export function PreviousLandlordForm({ previousLandlordformData, handlePreviousL
             <label className="font-semibold">Adresse e-mail</label>
             <input
               type="email"
-              name="email"
-              value={previousLandlordformData.email}
+              name="previous_lessor_email"
+              value={previousLandlordformData.previous_lessor_email}
               onChange={handlePreviousLandlordFormChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -40,8 +40,8 @@ export function PreviousLandlordForm({ previousLandlordformData, handlePreviousL
             <label className="font-semibold">Numéro de téléphone</label>
             <input
               type="tel"
-              name="tel"
-              value={previousLandlordformData.tel}
+              name="previous_lessor_phone_number"
+              value={previousLandlordformData.previous_lessor_phone_number}
               onChange={handlePreviousLandlordFormChange}
               className="rounded-full w-full border border-grayDK"
             />

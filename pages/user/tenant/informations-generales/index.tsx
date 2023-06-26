@@ -1,49 +1,94 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { NextPage } from "next";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
-import {
-  SVGLocataireSeul,
-  SVGCouple,
-  SVGFamille,
-  SVGColocation,
-  DownArrow,
-  DoubleRightArrow,
-  HalfCircleArrow,
-  HalfCircleArrowPlus,
-  CalendarOne,
-  CalendarTwo,
-  CalendarThree,
-  CalendarFour,
-} from "@/public/SVGIcons";
 import { ChevronRightIcon, ChevronDownIcon, PlusCircleIcon, MinusCircleIcon } from "@heroicons/react/24/outline";
 import { SelectableCard } from "@/components/UI/SelectableCard";
 import { PreviousLandlordForm } from "@/components/UI/PreviousLandlordForm";
+import { RentalCompositions } from "@/types/database/TenantFile/RentalCompositions";
+import {
+  INITIAL_TENANT_FILE_GENERAL_INFO_FORM,
+  landlordTypesData,
+  leaseDurationsData,
+  moveInPeriodsData,
+  rentalCompositionsData,
+  trimTenantFile,
+} from "@/utils/TenantFileUtils";
+import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/TenantFilesService";
+import { get } from "http";
+import { useSession } from "@supabase/auth-helpers-react";
 
 const UserInformationsGeneralesPage: NextPage = () => {
-  const [flatTenantTypes, setFlatTenantTypes] = useState(flatTenantTypesData);
+  const session = useSession();
+  const [currentTenantFile, setCurrentTenantFile] = useState<TenantFiles["Update"]>({
+    ...INITIAL_TENANT_FILE_GENERAL_INFO_FORM,
+  });
+  const [rentalCompositions, setRentalCompositions] = useState(rentalCompositionsData);
   const [moveInPeriods, setMoveInPeriods] = useState(moveInPeriodsData);
   const [leaseDurations, setLeaseDurations] = useState(leaseDurationsData);
   const [landlordTypes, setLandlordTypes] = useState(landlordTypesData);
-  const [lastHousingAddress, setLastHousingAddress] = useState("");
   const [lastLandlord, setLastLandlord] = useState(false);
+
+  useEffect(() => {
+    if (!session?.user?.id) {
+      console.log("No active session");
+      return;
+    }
+
+    getTenantFile();
+  }, [session]);
+
+  useEffect(() => {
+    setRentalCompositions((prevState) =>
+      prevState.map((rentalComposition) => ({
+        ...rentalComposition,
+        selected: rentalComposition.name === currentTenantFile.rental_composition,
+      }))
+    );
+    setMoveInPeriods((prevState) =>
+      prevState.map((moveInPeriod) => ({
+        ...moveInPeriod,
+        selected: moveInPeriod.name === currentTenantFile.prefered_move_in_timescope,
+      }))
+    );
+    setLeaseDurations((prevState) =>
+      prevState.map((leaseDuration) => ({
+        ...leaseDuration,
+        selected: leaseDuration.name === currentTenantFile.prefered_rental_duration,
+      }))
+    );
+    setLandlordTypes((prevState) =>
+      prevState.map((landlordType) => ({
+        ...landlordType,
+        selected: landlordType.name === currentTenantFile.previous_lessor_type,
+      }))
+    );
+  }, [currentTenantFile]);
+
+  async function getTenantFile() {
+    const tenantFiles = await getTenantFilesByUserId({
+      userId: session?.user.id,
+    });
+
+    console.log("tenantFiles", tenantFiles[0]);
+    setCurrentTenantFile(tenantFiles[0]);
+  }
 
   function handleOnSelectableCardClick(cardType, cardId) {
     switch (cardType) {
-      case (cardType = "flatTenantType"):
-        setFlatTenantTypes((prevState) => {
-          const newState = prevState.map((flatTenantType) => {
-            if (flatTenantType.id === cardId) {
-              return {
-                ...flatTenantType,
-                selected: !flatTenantType.selected,
-              };
-            } else {
-              return {
-                ...flatTenantType,
-                selected: false,
-              };
+      case (cardType = "rentalComposition"):
+        setRentalCompositions((prevState) => {
+          const newState = prevState.map((rentalComposition) => {
+            if (rentalComposition.id === cardId) {
+              setCurrentTenantFile((prevForm) => ({
+                ...prevForm,
+                rental_composition: rentalComposition.name,
+              }));
             }
+            return {
+              ...rentalComposition,
+              selected: rentalComposition.id === cardId ? !rentalComposition.selected : false,
+            };
           });
 
           return newState;
@@ -52,16 +97,15 @@ const UserInformationsGeneralesPage: NextPage = () => {
         setMoveInPeriods((prevState) => {
           const newState = prevState.map((moveInPeriod) => {
             if (moveInPeriod.id === cardId) {
-              return {
-                ...moveInPeriod,
-                selected: !moveInPeriod.selected,
-              };
-            } else {
-              return {
-                ...moveInPeriod,
-                selected: false,
-              };
+              setCurrentTenantFile((prevForm) => ({
+                ...prevForm,
+                prefered_move_in_timescope: moveInPeriod.name,
+              }));
             }
+            return {
+              ...moveInPeriod,
+              selected: moveInPeriod.id === cardId ? !moveInPeriod.selected : false,
+            };
           });
 
           return newState;
@@ -70,16 +114,15 @@ const UserInformationsGeneralesPage: NextPage = () => {
         setLeaseDurations((prevState) => {
           const newState = prevState.map((leaseDuration) => {
             if (leaseDuration.id === cardId) {
-              return {
-                ...leaseDuration,
-                selected: !leaseDuration.selected,
-              };
-            } else {
-              return {
-                ...leaseDuration,
-                selected: false,
-              };
+              setCurrentTenantFile((prevForm) => ({
+                ...prevForm,
+                prefered_rental_duration: leaseDuration.name,
+              }));
             }
+            return {
+              ...leaseDuration,
+              selected: leaseDuration.id === cardId ? !leaseDuration.selected : false,
+            };
           });
 
           return newState;
@@ -88,16 +131,15 @@ const UserInformationsGeneralesPage: NextPage = () => {
         setLandlordTypes((prevState) => {
           const newState = prevState.map((landlordType) => {
             if (landlordType.id === cardId) {
-              return {
-                ...landlordType,
-                selected: !landlordType.selected,
-              };
-            } else {
-              return {
-                ...landlordType,
-                selected: false,
-              };
+              setCurrentTenantFile((prevForm) => ({
+                ...prevForm,
+                previous_lessor_type: landlordType.name,
+              }));
             }
+            return {
+              ...landlordType,
+              selected: landlordType.id === cardId ? !landlordType.selected : false,
+            };
           });
 
           return newState;
@@ -108,91 +150,94 @@ const UserInformationsGeneralesPage: NextPage = () => {
   function handleMathematicalOperation(number, operationType) {
     switch (operationType) {
       case (operationType = "plus"):
-        return Math.min(Math.max(parseInt(number), 2), 100) + 1;
+        return Math.min(Math.max(parseInt(number), 1), 100) + 1;
       case (operationType = "minus"):
-        return Math.min(Math.max(parseInt(number), 2), 100) - 1;
+        return Math.min(Math.max(parseInt(number), 1), 100) - 1;
     }
   }
   function handleFlatTenantsNumber(adult, mathematicalOperation) {
-    setFlatTenantTypes((prevState: any) => {
-      const newState = prevState.map((flatTenantType) => {
-        if (flatTenantType.name === "Famille" && adult === true) {
-          return {
-            ...flatTenantType,
-            numberOfAdults: handleMathematicalOperation(flatTenantType.numberOfAdults, mathematicalOperation),
-          };
-        } else if (flatTenantType.name === "Famille" && adult === false) {
-          return {
-            ...flatTenantType,
-            numberOfChildren: handleMathematicalOperation(flatTenantType.numberOfChildren, mathematicalOperation),
-          };
-        } else if (flatTenantType.name === "Colocation") {
-          return {
-            ...flatTenantType,
-            numberOfFlatmates: handleMathematicalOperation(flatTenantType.numberOfFlatmates, mathematicalOperation),
-          };
-        } else {
-          return flatTenantType;
-        }
-      });
-
-      return newState;
+    setCurrentTenantFile((prevState) => {
+      if (currentTenantFile.rental_composition === RentalCompositions.FAMILY && adult === true) {
+        return {
+          ...prevState,
+          number_of_adults: handleMathematicalOperation(currentTenantFile.number_of_adults, mathematicalOperation),
+        };
+      } else if (currentTenantFile.rental_composition === RentalCompositions.FAMILY && adult === false) {
+        return {
+          ...currentTenantFile,
+          number_of_children: handleMathematicalOperation(currentTenantFile.number_of_children, mathematicalOperation),
+        };
+      } else if (currentTenantFile.rental_composition === RentalCompositions.APARTMENT_SHARING) {
+        return {
+          ...currentTenantFile,
+          number_of_roommates: handleMathematicalOperation(currentTenantFile.number_of_roommates, mathematicalOperation),
+        };
+      } else {
+        return currentTenantFile;
+      }
     });
   }
 
-  function handleChange(e, dataType) {
+  function handleChange(e) {
     const { name, value, id } = e.target;
 
-    if (dataType === "flatTenantType") {
-    } else if (dataType === "moveInPeriod") {
-    } else if (dataType === "leaseDuration") {
-    } else if (dataType === "landlord") {
-    } else if (dataType === "lastHousingAddress") {
-      setLastHousingAddress(value);
-    } else if (dataType === "previousLandlord") {
-      setLandlordTypes((prevFormData) => ({
-        ...prevFormData,
-        [name]: value,
-      }));
+    setCurrentTenantFile((prevform) => ({
+      ...prevform,
+      [name]: value,
+    }));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+
+    try {
+      const _trimmedCurrentTenantFile = {
+        ...trimTenantFile(currentTenantFile),
+      };
+
+      await updateTenantFile({
+        tenantFile: _trimmedCurrentTenantFile,
+      });
+      getTenantFile();
+    } catch (error) {
+      console.log("handleSubmit error: ", error);
     }
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log(lastHousingAddress);
-  };
-
   return (
     <AuthGuard>
-      <div className="m-5 space-y-10 mb-36">
-        <h1 className="text-5xl font-semibold">Informations générales</h1>
+      <div className="sm:m-5 space-y-10 mb-36">
+        <h1 className="text-3xl sm:text-5xl font-semibold">Informations générales</h1>
 
         <div className="space-y-5">
           <h3 className="text-xl">Qui occupera le logement ?</h3>
-          <div className="grid grid-cols-4 gap-10 pb-5">
-            {flatTenantTypes.map((flatTenantType) => (
-              <div className="">
+          <div className="grid sm:grid-cols-4 gap-5 sm:gap-10 pb-5">
+            {rentalCompositions.map((rentalComposition) => (
+              <div className="" key={rentalComposition?.id}>
                 <SelectableCard
-                  key={flatTenantType.id}
-                  handleOnCardClick={() => handleOnSelectableCardClick("flatTenantType", flatTenantType.id)}
-                  name={flatTenantType.name}
-                  selected={flatTenantType.selected}
-                  SVGWidth={flatTenantType.SVGWidth}
+                  key={rentalComposition.id}
+                  handleOnCardClick={() => handleOnSelectableCardClick("rentalComposition", rentalComposition.id)}
+                  name={rentalComposition.name}
+                  selected={rentalComposition.selected}
+                  SVGWidth={rentalComposition.SVGWidth}
+                  useTailwind={rentalComposition.useTailwind}
                 >
-                  {flatTenantType.selected ? flatTenantType.selectedSVG : flatTenantType.SVG}
+                  {rentalComposition.selected ? rentalComposition.selectedSVG : rentalComposition.SVG}
                 </SelectableCard>
-                {flatTenantType.name === "Famille" && flatTenantType.selected && (
+                {rentalComposition.name === RentalCompositions.FAMILY && rentalComposition.selected && (
                   <FamilyNumberOfTenants
-                    flatTenantType={flatTenantType}
+                    tenantType={currentTenantFile}
+                    handleChange={(e) => handleChange(e)}
                     handleOnSubtractNumOfAdultsClick={() => handleFlatTenantsNumber(true, "minus")}
                     handleOnAddNumOfAdultsClick={() => handleFlatTenantsNumber(true, "plus")}
                     handleOnSubtractNumOfChildrenClick={() => handleFlatTenantsNumber(false, "minus")}
                     handleOnAddNumOfChildrenClick={() => handleFlatTenantsNumber(false, "plus")}
                   />
                 )}
-                {flatTenantType.name === "Colocation" && flatTenantType.selected && (
+                {rentalComposition.name === RentalCompositions.APARTMENT_SHARING && rentalComposition.selected && (
                   <NumberOfFlatmates
-                    flatTenantType={flatTenantType}
+                    tenantType={currentTenantFile}
+                    handleChange={(e) => handleChange(e)}
                     handleOnSubtractClick={() => handleFlatTenantsNumber(true, "minus")}
                     handleOnAddClick={() => handleFlatTenantsNumber(true, "plus")}
                   />
@@ -203,10 +248,10 @@ const UserInformationsGeneralesPage: NextPage = () => {
           <hr />
           <h3 className="text-xl">Quand souhaitez-vous emménager ?</h3>
           <p>
-            Merci de prévoir une une date hors week-end, afin qu’un agent Flatlooker soit disponible pour vous accueillir le jour
+            Merci de prévoir une une date hors week-end, afin qu’un agent DreamKeys soit disponible pour vous accueillir le jour
             de l’emménagement.
           </p>
-          <div className="grid grid-cols-4 gap-10 pb-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-10 pb-5">
             {moveInPeriods.map((moveInPeriod) => (
               <SelectableCard
                 key={moveInPeriod.id}
@@ -214,6 +259,7 @@ const UserInformationsGeneralesPage: NextPage = () => {
                 name={moveInPeriod.name}
                 selected={moveInPeriod.selected}
                 SVGWidth={moveInPeriod.SVGWidth}
+                useTailwind={moveInPeriod.useTailwind}
               >
                 {moveInPeriod.selected ? moveInPeriod.selectedSVG : moveInPeriod.SVG}
               </SelectableCard>
@@ -232,7 +278,7 @@ const UserInformationsGeneralesPage: NextPage = () => {
             Votre réponse ne constitue pas un engagement : cette estimation nous permet d’en savoir plus sur votre projet de vie
             et de location.
           </p>
-          <div className="grid grid-cols-4 gap-10 pb-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-10 pb-5">
             {leaseDurations.map((leaseDuration) => (
               <SelectableCard
                 key={leaseDuration.id}
@@ -240,6 +286,7 @@ const UserInformationsGeneralesPage: NextPage = () => {
                 name={leaseDuration.name}
                 selected={leaseDuration.selected}
                 SVGWidth={leaseDuration.SVGWidth}
+                useTailwind={leaseDuration.useTailwind}
               >
                 {leaseDuration.selected ? leaseDuration.selectedSVG : leaseDuration.SVG}
               </SelectableCard>
@@ -250,9 +297,9 @@ const UserInformationsGeneralesPage: NextPage = () => {
           <div className="pb-5">
             <input
               type="text"
-              name="firstName"
-              value={lastHousingAddress}
-              onChange={(e) => handleChange(e, "lastHousingAddress")}
+              name="previous_city"
+              value={currentTenantFile.previous_city}
+              onChange={(e) => handleChange(e)}
               className="rounded-full w-full border border-greenDK"
             />
           </div>
@@ -290,8 +337,8 @@ const UserInformationsGeneralesPage: NextPage = () => {
                 ))}
               </div>
               <PreviousLandlordForm
-                previousLandlordformData={landlordTypes}
-                handlePreviousLandlordFormChange={(e) => handleChange(e, "previousLandlordformData")}
+                previousLandlordformData={currentTenantFile}
+                handlePreviousLandlordFormChange={(e) => handleChange(e)}
               />
             </>
           ) : null}
@@ -309,7 +356,8 @@ const UserInformationsGeneralesPage: NextPage = () => {
 export default UserInformationsGeneralesPage;
 
 function FamilyNumberOfTenants({
-  flatTenantType,
+  tenantType,
+  handleChange,
   handleOnSubtractNumOfAdultsClick,
   handleOnAddNumOfAdultsClick,
   handleOnSubtractNumOfChildrenClick,
@@ -331,8 +379,9 @@ function FamilyNumberOfTenants({
               min="0"
               max="100"
               type="number"
-              name="numberOfAdults"
-              value={flatTenantType.numberOfAdults}
+              name="number_of_adults"
+              onChange={handleChange}
+              value={tenantType?.number_of_adults}
             />
             <p className="absolute left-[40px]">adulte(s)</p>
           </div>
@@ -357,8 +406,9 @@ function FamilyNumberOfTenants({
               min="0"
               max="100"
               type="number"
-              name="numberOfChildren"
-              value={flatTenantType.numberOfChildren}
+              name="number_of_children"
+              onChange={handleChange}
+              value={tenantType?.number_of_children}
             />
             <p className="absolute left-[40px]">enfant(s)</p>
           </div>
@@ -373,7 +423,7 @@ function FamilyNumberOfTenants({
   );
 }
 
-function NumberOfFlatmates({ flatTenantType, handleOnSubtractClick, handleOnAddClick }) {
+function NumberOfFlatmates({ tenantType, handleChange, handleOnSubtractClick, handleOnAddClick }) {
   return (
     <div className="shadow-shadowDK rounded-[8px] text-center mt-5 p-10 space-y-5">
       <div className="space-y-2">
@@ -386,8 +436,9 @@ function NumberOfFlatmates({ flatTenantType, handleOnSubtractClick, handleOnAddC
               min="0"
               max="100"
               type="number"
-              name="numberOfFlatmates"
-              value={flatTenantType.numberOfFlatmates}
+              name="number_of_roommates"
+              onChange={handleChange}
+              value={tenantType?.number_of_roommates}
             />
             <p className="absolute left-[40px]">coloc.</p>
           </div>
@@ -397,138 +448,3 @@ function NumberOfFlatmates({ flatTenantType, handleOnSubtractClick, handleOnAddC
     </div>
   );
 }
-
-const flatTenantTypesData = [
-  {
-    id: "flatTenantType1",
-    name: "Locataire seul",
-    selected: true,
-    SVG: <SVGLocataireSeul color="#636373" />,
-    selectedSVG: <SVGLocataireSeul color="#00b28e" />,
-    SVGWidth: "w-5",
-  },
-  {
-    id: "flatTenantType2",
-    name: "Couple (sans enfants)",
-    selected: false,
-    SVG: <SVGCouple color="#636373" />,
-    selectedSVG: <SVGCouple color="#00b28e" />,
-    SVGWidth: "w-9",
-  },
-  {
-    id: "flatTenantType3",
-    name: "Famille",
-    selected: false,
-    SVG: <SVGFamille color="#636373" />,
-    selectedSVG: <SVGFamille color="#00b28e" />,
-    SVGWidth: "w-16",
-    numberOfAdults: 2,
-    numberOfChildren: 3,
-  },
-  {
-    id: "flatTenantType4",
-    name: "Colocation",
-    selected: false,
-    SVG: <SVGColocation color="#636373" />,
-    selectedSVG: <SVGColocation color="#00b28e" />,
-    SVGWidth: "w-[93px]",
-    numberOfFlatmates: 2,
-  },
-];
-
-const moveInPeriodsData = [
-  {
-    id: "moveInPeriod1",
-    name: "Moins d'une semaine",
-    selected: true,
-    SVG: <DownArrow color="#636373" />,
-    selectedSVG: <DownArrow color="#00b28e" />,
-    SVGWidth: "w-10",
-  },
-  {
-    id: "moveInPeriod2",
-    name: "Une à deux semaine",
-    selected: false,
-    SVG: <DoubleRightArrow color="#636373" />,
-    selectedSVG: <DoubleRightArrow color="#00b28e" />,
-    SVGWidth: "w-14",
-  },
-  {
-    id: "moveInPeriod3",
-    name: "D'ici un mois",
-    selected: false,
-    SVG: <HalfCircleArrow color="#636373" />,
-    selectedSVG: <HalfCircleArrow color="#00b28e" />,
-    SVGWidth: "w-24",
-  },
-  {
-    id: "moveInPeriod4",
-    name: "Plus d'un mois",
-    selected: false,
-    SVG: <HalfCircleArrowPlus color="#636373" />,
-    selectedSVG: <HalfCircleArrowPlus color="#00b28e" />,
-    SVGWidth: "w-[110px]",
-  },
-];
-
-const leaseDurationsData = [
-  {
-    id: "leaseDuration1",
-    name: "Moins de 6 mois",
-    selected: true,
-    SVG: <CalendarOne color="#636373" />,
-    selectedSVG: <CalendarOne color="#00b28e" />,
-    SVGWidth: "w-12",
-  },
-  {
-    id: "leaseDuration2",
-    name: "6 à 12 mois",
-    selected: false,
-    SVG: <CalendarTwo color="#636373" />,
-    selectedSVG: <CalendarTwo color="#00b28e" />,
-    SVGWidth: "w-12",
-  },
-  {
-    id: "leaseDuration3",
-    name: "12 à 36 mois",
-    selected: false,
-    SVG: <CalendarThree color="#636373" />,
-    selectedSVG: <CalendarThree color="#00b28e" />,
-    SVGWidth: "w-14",
-  },
-  {
-    id: "leaseDuration4",
-    name: "Plus de 3 ans",
-    selected: false,
-    SVG: <CalendarFour color="#636373" />,
-    selectedSVG: <CalendarFour color="#00b28e" />,
-    SVGWidth: "w-[80px]",
-  },
-];
-
-const landlordTypesData = [
-  {
-    id: "landlordType1",
-    name: "Un proche",
-    selected: true,
-    SVG: <CalendarOne color="#636373" />,
-    selectedSVG: <CalendarOne color="#00b28e" />,
-    SVGWidth: "w-12",
-  },
-  {
-    id: "landlordType2",
-    name: "Une agence",
-    selected: false,
-    SVG: <CalendarTwo color="#636373" />,
-    selectedSVG: <CalendarTwo color="#00b28e" />,
-    SVGWidth: "w-12",
-  },
-  {
-    id: "landlordType3",
-    name: "Une propriétaire particulier",
-    selected: false,
-    SVG: <CalendarThree color="#636373" />,
-    selectedSVG: <CalendarThree color="#00b28e" />,
-    SVGWidth: "w-14",
-  },
-];

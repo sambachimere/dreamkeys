@@ -11,7 +11,7 @@ export function Tabs({ tabsData }) {
           return (
             <button
               key={idx}
-              className={`py-2 px-3 border-b transition-colors duration-300 ${
+              className={`text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300 ${
                 idx === activeTabIndex ? "border-teal-500" : "border-transparent hover:border-gray-200"
               }`}
               // Change the active tab on click.

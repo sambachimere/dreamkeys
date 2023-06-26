@@ -2,26 +2,24 @@ import React from "react";
 
 type Props = {
   formData: any;
-  handleChange: any;
-  handleOnSelectableCardClick: any;
-  tenants: any;
+  handleGuarantorChange: any;
 };
 
-export function AddNewThirdPartyGuarantorForm({ formData, handleChange }: Props) {
+export function ThirdPartyGuarantorForm({ formData, handleGuarantorChange }: Props) {
   return (
     <>
       <div className="px-10 pb-10 space-y-5">
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label htmlFor="third-party-name-select" className="font-semibold">
               Type de garantie
             </label>
             <select
-              name="thirdPartyName"
+              name="thirdparty_name"
               id="third-party-name-select"
               className="rounded-full w-full border border-grayDK"
-              onChange={handleChange}
-              value={formData.thirdPartyName}
+              onChange={handleGuarantorChange}
+              value={formData.thirdparty_name}
             >
               <option value="">--Choisir une option--</option>
               <option value="Garantme">Garantme</option>
@@ -33,10 +31,10 @@ export function AddNewThirdPartyGuarantorForm({ formData, handleChange }: Props)
             <label className="font-semibold">Référence du contrat</label>
             <input
               type="text"
-              name="contractReference"
+              name="contract_ref"
               placeholder="#XZF2497"
-              value={formData.contractReference}
-              onChange={handleChange}
+              value={formData.contract_ref}
+              onChange={handleGuarantorChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
@@ -48,11 +46,11 @@ export function AddNewThirdPartyGuarantorForm({ formData, handleChange }: Props)
           <div className="w-full space-y-2">
             <label className="font-semibold">Informations supplémentaires</label>
             <textarea
-              name="moreInfos"
+              name="additional_informations"
               rows={5}
-              value={formData.moreInfos}
+              value={formData.additional_informations}
               placeholder="Vous pouvez ici décrire la nature de la personne morale, le montant de la garantie qu’elle couvre ou tout autre élément relatif à son activité."
-              onChange={handleChange}
+              onChange={handleGuarantorChange}
               className="rounded-[8px] w-full border border-grayDK"
             />
           </div>

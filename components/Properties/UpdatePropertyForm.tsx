@@ -151,7 +151,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
   }
 
   return (
-    <form className="w-full flex flex-col gap-4" onSubmit={handleUpdateFormSubmit}>
+    <form className="w-full h-full flex flex-col gap-4" onSubmit={handleUpdateFormSubmit}>
       <header className="flex justify-center items-center text-center">
         <h2 className="text-3xl">Modifier cette propriété</h2>
       </header>
@@ -238,7 +238,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
         <div className="flex flex-col gap-4 justify-start">
           <div>
             <label htmlFor="type_update_input">Medias</label>
-            <div className="grid grid-cols-5 gap-2">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
               {selectedProperty.property_medias.map((propertyMedia: PropertyMedia) => (
                 <div key={`selected-property-image-${propertyMedia.image_filepath}`} className="relative group">
                   <img
@@ -292,7 +292,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
         </div>
       </div>
 
-      <footer className="w-full flex gap-2">
+      <footer className="w-full flex flex-col items-start sm:items-center sm:flex-row gap-4 pb-4 sm:pb-0">
         <button
           className={classNames(
             "flex items-center gap-2 border border-greenDK rounded-full p-2 bg-white text-greenDK",

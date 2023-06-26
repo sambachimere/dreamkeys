@@ -57,11 +57,11 @@ export function PropertyCard({ property }: PropertyCardProps) {
 
   return (
     <div className="overflow-hidden rounded-lg bg-white shadow-shadowDK">
-      <div className="flex [&>*]:p-4">
+      <div className="flex flex-col sm:flex-row [&>*]:p-4">
         {/* Properties details */}
-        <div className="w-full flex flex-col justify-between gap-4">
-          <div className="flex gap-4">
-            <div className="w-64 aspect-[4/3] flex border overflow-hidden">
+        <div className="w-full flex flex-col justify-between gap-4 border-b-2">
+          <div className="sm:flex gap-4">
+            <div className="sm:w-64 aspect-[4/3] flex border overflow-hidden">
               {/* Properties photos */}
               {/* {property.property_medias.map((propertyMedia: PropertyMedia) => (
                 <div key={propertyMedia.image_filepath} className="h-full aspect-[4/3] flex items-center justify-center">
@@ -110,11 +110,13 @@ export function PropertyCard({ property }: PropertyCardProps) {
           </div>
         </div>
 
-        <div className="w-1/2 flex flex-col justify-between border-l-2 border-lightGrayDK">
+        <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
           <div className="flex justify-between items-center">
             <p className="font-semibold">Information sur le logement</p>
             <_InfosStatusBadge />
           </div>
+
+          <div className="grid grid-rows-3 gap-1 py-4 sm:hidden"></div>
 
           {!infosStatus.documents && (
             <div className="text-sm">

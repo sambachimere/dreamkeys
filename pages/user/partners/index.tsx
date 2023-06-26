@@ -55,7 +55,7 @@ const partnersInfos = [
     knowMore: false,
     button: {
       title: "Découvrir Engie",
-      url: "https://particuliers.engie.fr/fournisseur-energie.html?utm_medium=affiliation_comparateur&utm_source=affilies_kw_tranquilit%C3%A9_idsite464709_nomsiteFlatlooker%20FR&utm_campaign=offreenergie&utm_content=lientexte&kwkuniv=P511AD1571745100-ccp511ad157174521d1&kw_sub_id=ccp511ad157174521d1",
+      url: "https://particuliers.engie.fr/fournisseur-energie.html",
     },
   },
   {
@@ -93,7 +93,7 @@ const partnersInfos = [
     },
     button: {
       title: "20€ offerts chez ilek",
-      url: "https://www.ilek.fr/particuliers/tunnel/flatlooker?kind=electricity",
+      url: "https://www.ilek.fr/particuliers/",
     },
   },
   {
@@ -112,7 +112,7 @@ const partnersInfos = [
     },
     button: {
       title: "1 mois offert chez Luko",
-      url: "https://www.luko.eu/fr/onboard?utm_source=Partner&utm_medium=realestate&utm_campaign=Flatlooker&utm_content=pts#Address",
+      url: "https://www.luko.eu/fr/",
     },
   },
   {
@@ -150,7 +150,7 @@ const partnersInfos = [
     },
     button: {
       title: "30% offers sur vos commissions",
-      url: "https://www.monpetitplacement.fr/?utm_source=partenaire&utm_medium=site&utm_campaign=flatlooker&c=FLAACQ&cp=FLATLOOKER30&a=sea",
+      url: "https://www.monpetitplacement.fr",
     },
   },
   {
@@ -163,7 +163,7 @@ const partnersInfos = [
     },
     button: {
       title: "Découvrir Climb",
-      url: "https://www.weareclimb.fr/partenaire/flatlooker",
+      url: "https://www.weareclimb.fr/",
     },
   },
   {
@@ -176,7 +176,7 @@ const partnersInfos = [
     },
     button: {
       title: "Découvrir Papernest",
-      url: "https://app.papernest.com/onboarding?anonymous&destination=box&account.partnership=Flatlooker&account.additional_data.logo_partner=flatlooker&pole=marketing&segment=box&medium=cta-primary&source=Web_partnerships&source2=flatlooker&housing_address=France&user.first_name=SAMBA&user.last_name=DIAW&user.email=sambachimerediaw@gmail.com&user.phone_number=33788336982",
+      url: "https://app.papernest.com/",
     },
   },
 ];
@@ -204,12 +204,12 @@ const UserPartnersPage: NextPage = () => {
   return (
     <AuthGuard>
       <div className="m-5 space-y-10">
-        <h1 className="text-5xl font-semibold">Nos partenaires</h1>
+        <h1 className="text-3xl sm:text-5xl font-semibold">Nos partenaires</h1>
         <p>
           DreamKeys fait équipe avec des prestataires de confiance, pour vous assurer un séjour de qualité dans votre logement.
         </p>
 
-        <div className="grid grid-cols-2 gap-10">
+        <div className="grid sm:grid-cols-2 gap-10">
           {partners.map((partner) => (
             <div key={partner.id} className="shadow-shadowDK p-10 flex flex-col justify-between min-h-96 space-y-5">
               <div className="space-y-5">

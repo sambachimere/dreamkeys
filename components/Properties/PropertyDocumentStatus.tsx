@@ -65,7 +65,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   };
 
   return (
-    <div className="w-1/2 flex flex-col justify-between border-l-2 border-lightGrayDK">
+    <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
       <div className="flex justify-between items-center">
         <p className="font-semibold">Statut du dossier</p>
         <_DocumentStatusBadge />

@@ -99,7 +99,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
   return (
     <form className="w-full flex flex-col gap-4" onSubmit={handleCreateFormSubmit}>
       <header className="flex justify-center items-center text-center">
-        <h2 className="text-3xl">Ajouter une propriété</h2>
+        <h2 className="text-xl sm:text-3xl">Ajouter une propriété</h2>
       </header>
 
       <div className="flex flex-col gap-4 [&>*]:flex [&>*]:flex-col [&>div>label]:mb-1">
@@ -182,7 +182,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
         </div>
       </div>
 
-      <footer className="w-full flex gap-2">
+      <footer className="w-full flex flex-col sm:flex-row items-start sm:items-center gap-2 pb-4 sm:pb-0">
         <button
           className={classNames(
             "flex items-center gap-2 border border-greenDK rounded-full p-2 bg-white text-greenDK",

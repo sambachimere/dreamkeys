@@ -38,7 +38,7 @@ import {
   NotificationsSettings,
   Compte,
 } from "@/components/UI/LiensRapides";
-import { useRouter } from "next/router";
+import router, { useRouter } from "next/router";
 import { supabase } from "@/utils/supabase";
 
 const navigation = [
@@ -63,7 +63,7 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick }) {
+export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick, handleOnAddAHomeClick }) {
   const { user, dashboard, signIn, signOut, switchDashboard } = useAuthStore();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -128,9 +128,9 @@ export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick })
                     </div>
                   </Transition.Child>
                   {/* Sidebar component, swap this element with another sidebar if you like */}
-                  <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-6 pb-4">
+                  <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white pt-5 px-6 pb-4">
                     <Link href="/" className="flex h-16 shrink-0 items-center">
-                      <Image src={Logo} alt="Logo DreamKeys" className="w-auto" />
+                      <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
                     </Link>
                     <nav className="flex flex-1 flex-col">
                       <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -138,42 +138,83 @@ export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick })
                           <ul role="list" className="-mx-2 space-y-1">
                             {navigation.map((item) => (
                               <li key={item.name}>
-                                <Link
-                                  href={item.href}
+                                <div
+                                  onClick={() => {
+                                    router.push(item.href);
+                                    setSidebarOpen(false);
+                                  }}
                                   className={classNames(
                                     item.href === router.route
-                                      ? "bg-gray-50 text-indigo-600"
-                                      : "text-gray-700 hover:text-indigo-600 hover:bg-gray-50",
-                                    "group flex items-center gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold"
+                                      ? "bg-gray-50 text-greenDK"
+                                      : "hover:text-greenDK hover:bg-gray-50",
+                                    "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
                                   )}
                                 >
                                   <item.icon
                                     className={classNames(
-                                      item.href === router.route
-                                        ? "text-indigo-600"
-                                        : "text-gray-400 group-hover:text-indigo-600",
+                                      item.href === router.route ? "text-greenDK" : "text-gray-400 group-hover:text-greenDK",
                                       "h-6 w-6 shrink-0"
                                     )}
                                     aria-hidden="true"
                                   />
                                   {item.name}
-                                </Link>
+                                </div>
                               </li>
                             ))}
+                            <li>
+                              <button
+                                onClick={() => {
+                                  setMenuOpen(!menuOpen);
+                                  setSidebarOpen(false);
+                                }}
+                                className={classNames(
+                                  "hover:text-greenDK hover:bg-gray-50",
+                                  "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full"
+                                )}
+                              >
+                                <Bars3Icon
+                                  className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
+                                  aria-hidden="true"
+                                />
+                                Menu
+                              </button>
+                            </li>
+                            <li className="p-2">
+                              <button
+                                onClick={handleOnDashboardSwitchClick}
+                                className="py-2 hover:text-greenDK transition px-5 border border-greenDK text-center text-greenDK text-sm leading-normal font-semibold"
+                              >
+                                Mon dashboard locataire
+                              </button>
+                            </li>
                           </ul>
                         </li>
 
-                        <li className="mt-auto">
-                          <a
-                            href="/user/owner/edit"
-                            className="group -mx-2 flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-greenDK"
+                        <li className="mt-auto border-t border-gray-200 pt-4">
+                          <div
+                            onClick={() => {
+                              router.push("/user/owner/edit");
+                              setSidebarOpen(false);
+                            }}
+                            className={classNames(
+                              router.route === "/user/owner/edit"
+                                ? "bg-gray-50 text-greenDK"
+                                : "hover:text-greenDK hover:bg-gray-50",
+                              "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
+                            )}
                           >
                             <Cog6ToothIcon
                               className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
                               aria-hidden="true"
                             />
                             Mes préférences
-                          </a>
+                          </div>
+                          <button
+                            onClick={() => supabase.auth.signOut()}
+                            className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
+                          >
+                            Se déconnecter
+                          </button>
                         </li>
                       </ul>
                     </nav>
@@ -187,9 +228,9 @@ export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick })
         {/* Static sidebar for desktop */}
         <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
           {/* Sidebar component, swap this element with another sidebar if you like */}
-          <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6 pb-4">
+          <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white pt-2 px-6 pb-4">
             <Link href="/" className="flex h-16 shrink-0 items-center">
-              <Image src={Logo} alt="Logo DreamKeys" className="h-8 w-auto" />
+              <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
             </Link>
             <nav className="flex flex-1 flex-col">
               <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -258,7 +299,7 @@ export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick })
             </button>
 
             {/* Profile dropdown */}
-            <Menu as="div" className="relative">
+            <Menu as="div" className="hidden sm:block sm:relative">
               <Menu.Button className="flex items-center p-1.5">
                 <span className="sr-only">Open user menu</span>
                 <img
@@ -363,36 +404,46 @@ export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick })
               </div>
             </div>
 
-            <button onClick={handleOnDashboardSwitchClick} className="py-2 hover:text-greenDK transition">
+            <button onClick={handleOnDashboardSwitchClick} className="hidden sm:block py-2 hover:text-greenDK transition">
               Mon dashboard locataire
             </button>
-            <button onClick={handleOnSellingAHomeClick} className="py-2 hover:text-greenDK transition">
+            <button onClick={handleOnSellingAHomeClick} className="hidden sm:block py-2 hover:text-greenDK transition">
               Mettre en vente un logement
             </button>
-            <button className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white transition">
+            <button
+              onClick={handleOnAddAHomeClick}
+              className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white transition"
+            >
               Ajouter un logement
             </button>
           </div>
 
           <main className={`py-4 ${menuOpen ? "blur-sm" : ""}`}>
-            <div className="px-4 sm:px-6 lg:px-8">{children}</div>
+            <div className="sm:px-6 lg:px-8">{children}</div>
           </main>
 
-          {menuOpen ? <MenuItems setMenuOpen={() => setMenuOpen(!menuOpen)} /> : null}
+          {menuOpen ? (
+            <MenuItems
+              setMenuOpen={() => setMenuOpen(!menuOpen)}
+              setIconClick={() => {
+                setMenuOpen(false);
+              }}
+            />
+          ) : null}
         </div>
       </div>
     </>
   );
 }
 
-const MenuItems = ({ setMenuOpen }) => {
+const MenuItems = ({ setMenuOpen, setIconClick }) => {
   return (
     <div onClick={setMenuOpen} className="fixed inset-0 h-full">
       <div
         onClick={(e) => {
           e.stopPropagation();
         }}
-        className="z-50 bg-white shadow-[0_10px_20px_#0066511a] pt-20 p-4 h-full w-[375px] left-72 bottom-0 fixed space-y-2 overflow-auto menu"
+        className="z-50 bg-white shadow-[0_10px_20px_#0066511a] pt-20 p-4 h-full w-full sm:w-[375px] sm:left-72 bottom-0 fixed space-y-2 overflow-auto menu"
       >
         <div className="flex items-center justify-between mb-4">
           <h3 className="text-2xl font-semibold">Menu</h3>
@@ -402,16 +453,36 @@ const MenuItems = ({ setMenuOpen }) => {
           <h1 className="font-semibold">Logements</h1>
           <div className="flex flex-wrap">
             <div className="mr-2">
-              <Logement />
+              <Logement
+                onLogementIconClick={() => {
+                  router.push("/user/owner/properties");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mr-2">
-              <Notification />
+              <Notification
+                onNotificationIconClick={() => {
+                  router.push("/user/owner/notifications");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mr-2">
-              <Incident />
+              <Incident
+                onIncidentIconClick={() => {
+                  router.push("/user/owner/interventions");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mt-2">
-              <Fiscalite />
+              <Fiscalite
+                onFiscaliteIconClick={() => {
+                  // router.push("");
+                  setIconClick();
+                }}
+              />
             </div>
           </div>
         </div>
@@ -419,10 +490,20 @@ const MenuItems = ({ setMenuOpen }) => {
           <h1 className="font-semibold">Mes finances</h1>
           <div className="flex flex-wrap">
             <div className="mr-2">
-              <Virement />
+              <Virement
+                onVirementIconClick={() => {
+                  router.push("/user/owner/finances");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mr-2">
-              <Prelevement />
+              <Prelevement
+                onPrelevementIconClick={() => {
+                  router.push("/user/owner/finances");
+                  setIconClick();
+                }}
+              />
             </div>
           </div>
         </div>
@@ -430,10 +511,20 @@ const MenuItems = ({ setMenuOpen }) => {
           <h1 className="font-semibold">Mes avantages</h1>
           <div className="flex flex-wrap">
             <div className="mr-2">
-              <Parrainage />
+              <Parrainage
+                onParrainageIconClick={() => {
+                  // router.push("");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mr-2">
-              <Partenaires />
+              <Partenaires
+                onPartenairesIconClick={() => {
+                  router.push("/user/partners");
+                  setIconClick();
+                }}
+              />
             </div>
           </div>
         </div>
@@ -441,19 +532,44 @@ const MenuItems = ({ setMenuOpen }) => {
           <h1 className="font-semibold">Mes outils</h1>
           <div className="flex flex-wrap">
             <div className="mr-2">
-              <Support />
+              <Support
+                onSupportIconClick={() => {
+                  // router.push("");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mr-2">
-              <Ressources />
+              <Ressources
+                onRessourcesIconClick={() => {
+                  // router.push("");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mr-2">
-              <EstimateurDeLoyer />
+              <EstimateurDeLoyer
+                onEstimateurDeLoyerIconClick={() => {
+                  // router.push("");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mt-2 mr-2">
-              <RegulariserLesCharges />
+              <RegulariserLesCharges
+                onRegulariserLesChargesIconClick={() => {
+                  // router.push("");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mt-2">
-              <RendementLocatif />
+              <RendementLocatif
+                onRendementLocatifIconClick={() => {
+                  // router.push("");
+                  setIconClick();
+                }}
+              />
             </div>
           </div>
         </div>
@@ -461,13 +577,28 @@ const MenuItems = ({ setMenuOpen }) => {
           <h1 className="font-semibold">Mes préférences</h1>
           <div className="flex flex-wrap">
             <div className="mr-2">
-              <RIBEtOffre />
+              <RIBEtOffre
+                onRIBEtOffreIconClick={() => {
+                  router.push("/user/owner/edit");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mr-2">
-              <NotificationsSettings />
+              <NotificationsSettings
+                onNotificationsSettingsIconClick={() => {
+                  router.push("/user/owner/edit");
+                  setIconClick();
+                }}
+              />
             </div>
             <div className="mr-2">
-              <Compte />
+              <Compte
+                onCompteIconClick={() => {
+                  router.push("/user/owner/edit");
+                  setIconClick();
+                }}
+              />
             </div>
           </div>
         </div>

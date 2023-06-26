@@ -29,7 +29,7 @@ export function UserSummaryFinances({ session }: Props) {
 
     retrieveOwnerProperties();
     retrieveOwnerProfitsByPeriod(2023, 1, 2023, 5, session.user.id);
-  }, [session]);
+  }, [session.user.id]);
 
   useEffect(() => {
     console.log("Properties:", properties);
@@ -407,7 +407,7 @@ export function UserSummaryFinances({ session }: Props) {
   return (
     <div className="space-y-10">
       <div>
-        <div className="flex items-center justify-between mb-5">
+        <div className="hidden sm:flex items-center justify-between mb-5">
           <div className="flex items-center space-x-5">
             {/* Periode Filter */}
             <div className="flex items-center space-x-2">
@@ -457,7 +457,7 @@ export function UserSummaryFinances({ session }: Props) {
         <ProfitChart data={chartData} />
       </div>
       <div>
-        <div className="w-full grid grid-cols-2 gap-8 items-center mb-5">
+        <div className="w-full grid sm:grid-cols-2 gap-8 items-center mb-5">
           {/* Search filter */}
           <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
             <input className="w-full border-none outline-none focus:outline-none" type="text" placeholder="Rechercher..." />
@@ -467,17 +467,16 @@ export function UserSummaryFinances({ session }: Props) {
           </div>
 
           {/* Filter */}
-          <div className="flex items-center">
+          {/* <div className="flex items-center">
             <label>Filtrer</label>
 
-            {/* TODO implement filter & remake custom div based generic select component for better styling control */}
             <select className="border-none outline-none focus:outline-none underline cursor-pointer text-greenDK [&>*]:text-greenDK [&>*]:p-2">
               <option value="all-user-properties">Tous mes biens</option>
               <option value="all-user-properties">Tous mes biens</option>
               <option value="all-user-properties">Tous mes biens</option>
               <option value="all-user-properties">Tous mes biens</option>
             </select>
-          </div>
+          </div> */}
         </div>
         {properties.map((property) => (
           <PropertySummaryFinances
@@ -497,68 +496,77 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
       className={`rounded-[8px] shadow-[0_10px_20px_#0066511a] ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}
     >
       <div>
-        <div className={`flex justify-between  ${property?.gainsByPropertyByPeriod?.length > 0 ? "border-b" : ""}`}>
+        <div
+          className={`flex flex-col sm:flex-row justify-between  ${
+            property?.gainsByPropertyByPeriod?.length > 0 ? "border-b" : ""
+          }`}
+        >
           <Link
             href={{
               pathname: `/user/owner/properties/${property.property_id}`,
             }}
             className="w-full border-r"
           >
-            <div className="flex space-x-7 p-7">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-7 p-7">
               {property?.property_medias[0]?.image_filepath ? (
                 <Image
                   src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`}
                   alt={property.property_medias[0].description}
                   width={100}
                   height={100}
-                  className="w-1/3 h-52"
+                  className="w-full sm:w-1/3 h-52"
                 />
               ) : null}
               <div className="space-y-1">
-                <p className="text-2xl text-greenDK">{property.address}</p>
-                <p className="text-2xl">{property.details}</p>
-                <p className="text-2xl text-grayDK">{property.floor}</p>
+                <p className="text-xl sm:text-2xl text-greenDK">{property.address}</p>
+                <p className="text-xl sm:text-2xl">{property.details}</p>
+                <p className="text-xl sm:text-2xl text-grayDK">{property.floor}</p>
               </div>
             </div>
           </Link>
           {property?.gainsByPropertyByPeriod?.length > 0 ? (
-            <div className="w-1/2 m-7 flex flex-col justify-between">
-              <div className="flex items-center justify-between text-2xl">
+            <div className="sm:w-1/2 mx-7 mb-7 sm:m-7 flex flex-col gap-2 justify-between">
+              <div className="flex items-center justify-between text-xl sm:text-2xl">
                 <p className="">Statut des paiements: </p>
                 <p className="text-greenDK">{property?.currentMonthPaymentsStatus?.status}</p>
               </div>
 
-              <div className="flex space-x-2">
-                <div className="w-1 h-full bg-greenDK" />
+              <div className="flex items-center gap-2">
+                <div className="w-1 h-8 sm:h-full bg-greenDK" />
                 <p className="text-lg leading-none">{property?.currentMonthPaymentsStatus?.note}</p>
               </div>
             </div>
           ) : (
-            <div className="w-1/2 m-7 flex flex-col justify-between">
-              <p className="text-2xl">Vous n'avez reçu aucun paiement à ce jour.</p>
+            <div className="sm:w-1/2 mx-7 mb-7 sm:m-7 flex flex-col gap-2 justify-between">
+              <p className="text-xl sm:text-2xl">Vous n'avez reçu aucun paiement à ce jour.</p>
             </div>
           )}
         </div>
 
         {property?.gainsByPropertyByPeriod?.length > 0 ? (
           <div>
-            <div className="text-2xl p-7 flex items-center space-x-1">
+            <div className="text-xl sm:text-2xl p-7 flex flex-col sm:flex-row items-start sm:items-center gap-1">
               <h3>Location</h3>
-              <h3 className="underline cursor-pointer text-greenDK">du 01/01/2023 au 30/05/2023</h3>
-              <ChevronDownIcon className="h-5 w-5 shrink-0 text-greenDK cursor-pointer" aria-hidden="true" />
-            </div>
-
-            <div className="m-4 space-y-4 text-center">
-              <div className="flex items-center space-x-1 text-2xl justify-center">
-                <p>Paiements effectués par</p>
-                <p className="cursor-pointer text-greenDK">Tenant Name</p>
+              <div className="flex items-center gap-1">
+                <h3 className="underline cursor-pointer text-greenDK">du 01/01/2023 au 30/05/2023</h3>
                 <ChevronDownIcon className="h-5 w-5 shrink-0 text-greenDK cursor-pointer" aria-hidden="true" />
               </div>
+            </div>
 
-              <div className="flex justify-center">
-                <div className="flex">
+            <div className="px-7 gap-4 text-center h-full">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1 text-xl sm:text-2xl justify-center mb-2">
+                <p>Paiements effectués par</p>
+                <div className="flex items-center gap-1">
+                  <p className="cursor-pointer text-greenDK">Tenant Name</p>
+                  <ChevronDownIcon className="h-5 w-5 shrink-0 text-greenDK cursor-pointer" aria-hidden="true" />
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row justify-center">
+                <div className="flex  overflow-x-auto">
                   {property?.gainsByPropertyByPeriod?.map((gainsByPropertyByMonth, i) => (
                     <div key={`gainsByPropertyByMonth-${i}`} className="h-72">
+                      {/* <div key={`gainsByPropertyByMonth-${i}`}> */}
                       {gainsByPropertyByMonth?.map((gainByPropertyByMonth) => (
                         <div
                           key={`${gainByPropertyByMonth.payment_id}-${i}}`}
@@ -577,7 +585,7 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
                   ))}
                 </div>
 
-                <div className="flex flex-col space-y-1">
+                <div className="flex flex-col gap-1 mt-5 sm:mt-0">
                   {property?.typeOfGains?.map((typeOfGain) => (
                     <div key={typeOfGain.name} className="flex items-center space-x-2">
                       <div className={`w-7 h-5  ${typeOfGain.color} rounded-[2px]`} />
@@ -601,7 +609,8 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
 
               {property.displayPaymentsDetails ? (
                 <div>
-                  <div className="shadow-[0_10px_20px_#0066511a] w-full p-4">
+                  {/* <div className="shadow-[0_10px_20px_#0066511a] w-full p-4"> */}
+                  <div className="w-full mt-5">
                     <div className="flex bg-[#E9ECEF] border border-grayDK font-semibold p-4 text-sm">
                       <p className="w-full">Date</p>
                       <p className="w-full">Montant</p>
@@ -610,14 +619,17 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
                       <p className="w-full">Note</p>
                     </div>
                   </div>
-                  <div className="w-full px-4">
+                  <div className="w-full ">
                     {property?.gainsByPropertyByPeriod
                       ?.slice(0)
                       .reverse()
                       .map((gainsByPropertyByMonth, i) => (
                         <div key={`gainsByPropertyByMonth-${i}`}>
                           {gainsByPropertyByMonth?.map((gainByPropertyByMonth, i) => (
-                            <div className="flex p-4 text-sm border-b items-center" key={`${gainByPropertyByMonth.payment_id}`}>
+                            <div
+                              className="flex p-4 gap-4 text-sm border-b items-center overflow-x-auto"
+                              key={`${gainByPropertyByMonth.payment_id}`}
+                            >
                               <p className="w-full">
                                 {new Date(gainByPropertyByMonth.date.toString()).toLocaleDateString("fr-FR", {
                                   month: "2-digit",

@@ -19,10 +19,10 @@ export default function Account() {
   const [avatar_url, setAvatarUrl] = useState<Profiles["avatar_url"]>(null);
   const [type, setType] = useState<Profiles["type"]>(null);
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
+    firstname: "",
+    lastname: "",
     email: "",
-    tel: "",
+    phone_number: "",
     type: "",
     avatar_url: "",
     newPassword: "",
@@ -55,12 +55,12 @@ export default function Account() {
 
         setFormData((prevFormData) => ({
           ...prevFormData,
-          firstName: data.first_name,
-          lastName: data.last_name,
+          firstname: data.first_name,
+          lastname: data.last_name,
           email: session?.user.email,
           type: data.type,
           avatar_url: data.avatar_url,
-          // tel: data.tel,
+          // phone_number: data.phone_number,
         }));
       }
     } catch (error) {
@@ -93,8 +93,8 @@ export default function Account() {
       await updateUserProfileByUserId({
         userId: user.id,
         updateParams: {
-          first_name: formData.firstName,
-          last_name: formData.lastName,
+          first_name: formData.firstname,
+          last_name: formData.lastname,
           type: formData.type,
           avatar_url: formData.avatar_url,
         },
@@ -133,13 +133,13 @@ function MyAccountForm({ formData, handleChange, handleSubmit }) {
     <form onSubmit={handleSubmit} className="shadow-shadowDK rounded-[8px]">
       <div className="p-10 space-y-5">
         <p className="text-greenDK text-xl leading-none">Changer mes informations</p>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Prénom</label>
             <input
               type="text"
-              name="firstName"
-              value={formData.firstName}
+              name="firstname"
+              value={formData.firstname}
               onChange={handleChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -148,14 +148,14 @@ function MyAccountForm({ formData, handleChange, handleSubmit }) {
             <label className="font-semibold">Nom</label>
             <input
               type="text"
-              name="lastName"
-              value={formData.lastName}
+              name="lastname"
+              value={formData.lastname}
               onChange={handleChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Adresse e-mail</label>
             <input
@@ -170,8 +170,8 @@ function MyAccountForm({ formData, handleChange, handleSubmit }) {
             <label className="font-semibold">Numéro de téléphone</label>
             <input
               type="tel"
-              name="tel"
-              value={formData.tel}
+              name="phone_number"
+              value={formData.phone_number}
               onChange={handleChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -181,7 +181,7 @@ function MyAccountForm({ formData, handleChange, handleSubmit }) {
       <hr />
       <div className="p-10 space-y-5">
         <p className="text-greenDK text-xl leading-none">Changer mon mot de passe</p>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Nouveau mot de passe</label>
             <input
@@ -206,12 +206,12 @@ function MyAccountForm({ formData, handleChange, handleSubmit }) {
       </div>
       <hr />
       <div className="p-10 space-y-5">
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-col sm:flex-row item-center gap-2">
           <p className="text-greenDK text-xl leading-none">Mot de passe actuel</p>
           <p>Obligatoire pour toute modification</p>
         </div>
-        <div className="flex item-center space-x-10 mr-10">
-          <div className="w-1/2 space-y-2">
+        <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10 sm:mr-10">
+          <div className="sm:w-1/2 space-y-2">
             <label className="font-semibold">Mot de passe</label>
             <input
               type="password"

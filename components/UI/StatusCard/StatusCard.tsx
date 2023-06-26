@@ -47,7 +47,7 @@ export function StatusCards({ children, statuses, isPendingValid }: StatusCardsP
 
   return statuses ? (
     <div
-      className="grid gap-4"
+      className="sm:grid gap-4"
       style={{
         gridTemplateColumns: `repeat(${statuses.length}, minmax(auto, 1fr))`,
       }}

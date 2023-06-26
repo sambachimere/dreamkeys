@@ -7,10 +7,10 @@ import {
 } from "@/services/GuarantorService";
 import { TenantFiles, getTenantFileById } from "@/services/TenantFilesService";
 import { Tenants, createTenant, deleteTenantById, getTenantsByTenantFileId, updateTenant } from "@/services/TenantService";
-import { GuarantorTypes } from "@/types/database/GuarantorTypes";
+import { GuarantorTypes } from "@/types/database/Guarantor/GuarantorTypes";
 import { ProfessionalSituations } from "@/types/database/ProfessionalSituations";
-import { TenantSituations } from "@/types/database/TenantSituations";
-import { TenantTypes } from "@/types/database/TenantTypes";
+import { TenantSituations } from "@/types/database/Tenant/TenantSituations";
+import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
@@ -25,7 +25,7 @@ const INITIAL_TENANT_FORM: Tenants["Insert"] = {
   date_of_birth: "",
   place_of_birth: "",
   professional_situation: "", //ProfessionalSituations.INDEPENDANT,
-  employer_name: "",
+  company_name: "",
   job_start_date: "",
   job_title: "",
   salary: 0,
@@ -46,7 +46,7 @@ const INITIAL_GUARANTOR_FORM: Guarantors["Insert"] = {
   professional_situation: "",
   salary: 0,
   nationality: "",
-  type: "",
+  guarantor_type: "",
   contract_ref: "",
   rcs_number: "",
   additional_informations: "",
@@ -94,7 +94,7 @@ const TenantFileDetails: NextPage = () => {
     }
 
     const tenantFileId = router.query.tenantFileId;
-    const tenants = await getTenantsByTenantFileId({ tenantFileId: tenantFileId as string });
+    const tenants = await getTenantsByTenantFileId({ tenantFileId: tenantFileId });
     setTenants(tenants);
   }
 
@@ -111,7 +111,7 @@ const TenantFileDetails: NextPage = () => {
     }
 
     const tenantFileId = router.query.tenantFileId;
-    const guarantors = await getGuarantorsByTenantFileId({ tenantFileId: tenantFileId as string });
+    const guarantors = await getGuarantorsByTenantFileId({ tenantFileId: tenantFileId });
 
     console.log("guarantors", guarantors);
     setGuarantors(guarantors);
@@ -169,8 +169,8 @@ const TenantFileDetails: NextPage = () => {
                 <option className="text-black" value={TenantTypes.PERSON}>
                   {TenantTypes.PERSON}
                 </option>
-                <option className="text-black" value={TenantTypes.SOCIETY}>
-                  {TenantTypes.SOCIETY}
+                <option className="text-black" value={TenantTypes.COMPANY}>
+                  {TenantTypes.COMPANY}
                 </option>
               </select>
             </div>
@@ -247,8 +247,8 @@ const TenantFileDetails: NextPage = () => {
                 <option className="text-black" value={ProfessionalSituations.INDEPENDANT}>
                   {ProfessionalSituations.INDEPENDANT}
                 </option>
-                <option className="text-black" value={ProfessionalSituations.INTERNSHIP}>
-                  {ProfessionalSituations.INTERNSHIP}
+                <option className="text-black" value={ProfessionalSituations.STUDENTORWORKSTUDY}>
+                  {ProfessionalSituations.STUDENTORWORKSTUDY}
                 </option>
               </select>
             </div>
@@ -256,7 +256,7 @@ const TenantFileDetails: NextPage = () => {
               <label htmlFor="insert_employer_name">employer_name?: string | null :</label>
               <input
                 type="text"
-                value={tenantForm.employer_name}
+                value={tenantForm.company_name}
                 onChange={(e) => setTenantForm((curr) => ({ ...curr, employer_name: e.target.value }))}
               />
             </div>
@@ -443,8 +443,8 @@ const TenantFileDetails: NextPage = () => {
                 <option className="text-black" value={ProfessionalSituations.INDEPENDANT}>
                   {ProfessionalSituations.INDEPENDANT}
                 </option>
-                <option className="text-black" value={ProfessionalSituations.INTERNSHIP}>
-                  {ProfessionalSituations.INTERNSHIP}
+                <option className="text-black" value={ProfessionalSituations.STUDENTORWORKSTUDY}>
+                  {ProfessionalSituations.STUDENTORWORKSTUDY}
                 </option>
               </select>
             </div>
@@ -469,7 +469,7 @@ const TenantFileDetails: NextPage = () => {
               <select
                 id="insert_guarantor_type"
                 className="w-full h-10 rounded border border-[#FFF3] bg-[#0000]"
-                value={guarantorForm.type}
+                value={guarantorForm.guarantor_type}
                 onChange={(e) => setGuarantorForm((curr) => ({ ...curr, type: e.target.value }))}
               >
                 <option className="text-black" value="">
@@ -478,14 +478,11 @@ const TenantFileDetails: NextPage = () => {
                 <option className="text-black" value={GuarantorTypes.PERSON}>
                   {GuarantorTypes.PERSON}
                 </option>
-                <option className="text-black" value={GuarantorTypes.SOCIETY}>
-                  {GuarantorTypes.SOCIETY}
+                <option className="text-black" value={GuarantorTypes.COMPANY}>
+                  {GuarantorTypes.COMPANY}
                 </option>
-                <option className="text-black" value={GuarantorTypes.VISA}>
-                  {GuarantorTypes.VISA}
-                </option>
-                <option className="text-black" value={GuarantorTypes.GUARANTME}>
-                  {GuarantorTypes.GUARANTME}
+                <option className="text-black" value={GuarantorTypes.THIRDPARTY}>
+                  {GuarantorTypes.THIRDPARTY}
                 </option>
               </select>
             </div>

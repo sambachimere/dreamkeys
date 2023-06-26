@@ -44,7 +44,7 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export default function TenantBaseLayout({ children }) {
+export default function TenantBaseLayout({ children, handleOnLinkingPerkClick, handleOnQuestionClick }) {
   const { user, dashboard, signIn, signOut, switchDashboard } = useAuthStore();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -109,9 +109,9 @@ export default function TenantBaseLayout({ children }) {
                     </div>
                   </Transition.Child>
                   {/* Sidebar component, swap this element with another sidebar if you like */}
-                  <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-6 pb-4">
+                  <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white pt-5 px-6 pb-4">
                     <Link href="/" className="flex h-16 shrink-0 items-center">
-                      <Image src={Logo} alt="Logo DreamKeys" className="w-auto" />
+                      <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
                     </Link>
                     <nav className="flex flex-1 flex-col">
                       <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -119,39 +119,62 @@ export default function TenantBaseLayout({ children }) {
                           <ul role="list" className="-mx-2 space-y-1">
                             {navigation.map((item) => (
                               <li key={item.name}>
-                                <Link
-                                  href={item.href}
+                                <div
+                                  onClick={() => {
+                                    router.push(item.href);
+                                    setSidebarOpen(false);
+                                  }}
                                   className={classNames(
                                     item.href === router.route
-                                      ? "bg-gray-50 text-indigo-600"
-                                      : "text-gray-700 hover:text-indigo-600 hover:bg-gray-50",
-                                    "group flex items-center gap-x-3 rounded-md p-2 text-sm leading-6 font-semibold"
+                                      ? "bg-gray-50 text-greenDK"
+                                      : "hover:text-greenDK hover:bg-gray-50",
+                                    "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
                                   )}
                                 >
                                   <item.icon
                                     className={classNames(
-                                      item.href === router.route ? "text-indigo-600" : "text-gray-400 group-hover:text-greenDK",
+                                      item.href === router.route ? "text-greenDK" : "text-gray-400 group-hover:text-greenDK",
                                       "h-6 w-6 shrink-0"
                                     )}
                                     aria-hidden="true"
                                   />
                                   {item.name}
-                                </Link>
+                                </div>
                               </li>
                             ))}
+                            <li className="p-2">
+                              <button
+                                onClick={handleOnDashboardSwitchClick}
+                                className="py-2 hover:text-greenDK transition px-5 border border-greenDK text-center text-greenDK text-sm leading-normal font-semibold"
+                              >
+                                Mon dashboard propriétaire
+                              </button>
+                            </li>
                           </ul>
                         </li>
-                        <li className="mt-auto">
-                          <Link
-                            href="/user/tenant/edit"
-                            className="group -mx-2 flex items-center gap-x-3 rounded-md p-2 text-sm font-semibold leading-6 text-gray-700 hover:bg-gray-50 hover:text-greenDK"
+
+                        <li className="mt-auto border-t border-gray-200 pt-4">
+                          <div
+                            onClick={() => {
+                              router.push("/user/tenant/edit");
+                              setSidebarOpen(false);
+                            }}
+                            className={`${
+                              router.route === "/user/tenant/edit" ? "bg-gray-50 text-greenDK" : ""
+                            } group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK border-top`}
                           >
                             <Cog6ToothIcon
                               className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
                               aria-hidden="true"
                             />
                             Mon compte
-                          </Link>
+                          </div>
+                          <button
+                            onClick={() => supabase.auth.signOut()}
+                            className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
+                          >
+                            Se déconnecter
+                          </button>
                         </li>
                       </ul>
                     </nav>
@@ -225,7 +248,7 @@ export default function TenantBaseLayout({ children }) {
             </button>
 
             {/* Profile dropdown */}
-            <Menu as="div" className="relative">
+            {/* <Menu as="div" className="relative">
               <Menu.Button className="flex items-center p-1.5">
                 <span className="sr-only">Open user menu</span>
                 <img
@@ -323,16 +346,16 @@ export default function TenantBaseLayout({ children }) {
                       )}
                     </Menu.Item>
                   ))} */}
-                </Menu.Items>
+            {/* </Menu.Items>
               </Transition>
-            </Menu>
+            </Menu>  */}
 
+            <div className="flex flex-1"></div>
             {/* Separator */}
-            <div className="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true" />
+            {/* <div className="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true" /> */}
 
-            <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
+            {/* <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
               <div className="flex items-center gap-x-4 lg:gap-x-6">
-                {/* Separator */}
                 <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
 
                 <button type="button" className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500">
@@ -340,13 +363,18 @@ export default function TenantBaseLayout({ children }) {
                   <BellIcon className="h-6 w-6" aria-hidden="true" />
                 </button>
               </div>
-            </div>
+            </div> */}
 
-            <button onClick={handleOnDashboardSwitchClick} className="py-2 hover:text-greenDK transition">
+            <button onClick={handleOnDashboardSwitchClick} className="hidden sm:block py-2 hover:text-greenDK transition">
               Mon dashboard propriétaire
             </button>
-            <button className="py-2 hover:text-greenDK transition">Économisez 150€ sur votre loyer</button>
-            <button className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white transition">
+            <button onClick={handleOnLinkingPerkClick} className="hidden sm:block py-2 hover:text-greenDK transition">
+              Économisez 150€ sur votre loyer
+            </button>
+            <button
+              onClick={handleOnQuestionClick}
+              className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white transition"
+            >
               Une question ?
             </button>
           </div>

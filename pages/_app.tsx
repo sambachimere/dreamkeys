@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { AppProps } from "next/app";
 import { supabase } from "@/utils/supabase";
 import { SessionContextProvider, Session } from "@supabase/auth-helpers-react";
@@ -13,8 +14,11 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import en from "@/i18n/en.json";
 import fr from "@/i18n/fr.json";
-import { useState } from "react";
-import { SellHomePopup } from "@/components/UI/SellHomePopup";
+
+import { CreatePropertyModal } from "@/components/UI/Modal/CreatePropertyModal";
+import { SellPropertyModal } from "@/components/UI/Modal/SellPropertyModal";
+import { LinkingPerkModal } from "@/components/UI/Modal/LinkingPerkModal";
+import { QuestionModal } from "@/components/UI/Modal/QuestionModal";
 
 i18n
   .use(initReactI18next)
@@ -47,35 +51,81 @@ export default function App({
 }>) {
   const { dashboard } = useAuthStore();
 
-  const [displaySellAHomeModal, setDisplaySellAHomeModal] = useState(false);
+  const [displaySellPropertyModal, setdisplaySellPropertyModal] = useState(false);
+  const [displayCreatePropertyModal, setdisplayCreatePropertyModal] = useState(false);
+  const [displayLinkingPerkModal, setDisplayLinkingPerkModal] = useState(false);
+  const [displayQuestionModal, setDisplayQuestionModal] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
 
   return (
     <SessionContextProvider supabaseClient={supabase} initialSession={pageProps.initialSession}>
       {dashboard === "owner" && (
-        <div className="relative">
-          <div onClick={() => setDisplaySellAHomeModal(false)} className={`h-screen ${displaySellAHomeModal ? "blur-sm" : ""}`}>
-            <OwnerBaseLayout
-              handleOnSellingAHomeClick={(e) => {
-                e.stopPropagation();
-                setDisplaySellAHomeModal(!displaySellAHomeModal);
-              }}
-            >
-              <Component {...pageProps} />
-            </OwnerBaseLayout>
-          </div>
-          {displaySellAHomeModal && (
-            <SellHomePopup
+        <OwnerBaseLayout
+          handleOnSellingAHomeClick={() => {
+            setOpenModal(true);
+            setdisplaySellPropertyModal(true);
+            setdisplayCreatePropertyModal(false);
+          }}
+          handleOnAddAHomeClick={() => {
+            setOpenModal(true);
+            setdisplayCreatePropertyModal(true);
+            setdisplaySellPropertyModal(false);
+          }}
+        >
+          <Component {...pageProps} />
+          {displayCreatePropertyModal && (
+            <CreatePropertyModal
+              openModal={openModal}
+              setOpenModal={setOpenModal}
               onXMarkIconClick={(e) => {
-                e.stopPropagation();
-                setDisplaySellAHomeModal(false);
+                setOpenModal(false);
+              }}
+              cancelCallback={() => setOpenModal(false)}
+            />
+          )}
+          {displaySellPropertyModal && (
+            <SellPropertyModal
+              openModal={openModal}
+              setOpenModal={setOpenModal}
+              onXMarkIconClick={(e) => {
+                setOpenModal(false);
               }}
             />
           )}
-        </div>
+        </OwnerBaseLayout>
       )}
       {dashboard === "tenant" && (
-        <TenantBaseLayout>
+        <TenantBaseLayout
+          handleOnLinkingPerkClick={() => {
+            setDisplayQuestionModal(false);
+            setDisplayLinkingPerkModal(true);
+            setOpenModal(true);
+          }}
+          handleOnQuestionClick={() => {
+            setDisplayLinkingPerkModal(false);
+            setDisplayQuestionModal(true);
+            setOpenModal(true);
+          }}
+        >
           <Component {...pageProps} />
+          {displayLinkingPerkModal && (
+            <LinkingPerkModal
+              openModal={openModal}
+              setOpenModal={setOpenModal}
+              onXMarkIconClick={(e) => {
+                setOpenModal(false);
+              }}
+            />
+          )}
+          {displayQuestionModal && (
+            <QuestionModal
+              openModal={openModal}
+              setOpenModal={setOpenModal}
+              onXMarkIconClick={(e) => {
+                setOpenModal(false);
+              }}
+            />
+          )}
         </TenantBaseLayout>
       )}
       <Toaster />

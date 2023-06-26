@@ -18,15 +18,11 @@ import {
   SVGRIBEtOffre,
 } from "@/public/SVGIcons";
 
-type Props = {};
-
-// Logement
-
-export const Logement = ({}: Props) => {
+export const Logement = ({ onLogementIconClick }) => {
   return (
-    <Link
-      href="/user/owner/properties"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onLogementIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-6 text-greenDK">
         <SVGLogement />
@@ -36,14 +32,14 @@ export const Logement = ({}: Props) => {
           Mon <span>logement</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const Notification = ({}: Props) => {
+export const Notification = ({ onNotificationIconClick }) => {
   return (
-    <Link
-      href="#"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onNotificationIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-6 text-greenDK">
         <SVGNotification />
@@ -53,14 +49,14 @@ export const Notification = ({}: Props) => {
           Mes <span>notifications</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const Incident = ({}: Props) => {
+export const Incident = ({ onIncidentIconClick }) => {
   return (
-    <Link
-      href="/user/owner/interventions"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onIncidentIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-9 text-greenDK">
         <SVGIncident />
@@ -70,14 +66,14 @@ export const Incident = ({}: Props) => {
           Mes <span>incidents</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const Fiscalite = ({}: Props) => {
+export const Fiscalite = ({ onFiscaliteIconClick }) => {
   return (
-    <Link
-      href="#"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onFiscaliteIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-6 text-greenDK">
         <SVGFiscalite />
@@ -87,17 +83,17 @@ export const Fiscalite = ({}: Props) => {
           Ma <span>fiscalité</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
 
 // Finances
 
-export const Virement = ({}: Props) => {
+export const Virement = ({ onVirementIconClick }) => {
   return (
-    <Link
-      href="/user/owner/finances"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onVirementIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-6 text-greenDK">
         <SVGVirement />
@@ -107,14 +103,14 @@ export const Virement = ({}: Props) => {
           Mes <span>virements</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const Prelevement = ({}: Props) => {
+export const Prelevement = ({ onPrelevementIconClick }) => {
   return (
-    <Link
-      href="/user/owner/finances"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onPrelevementIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-6 text-greenDK">
         <SVGPrelevement />
@@ -124,17 +120,17 @@ export const Prelevement = ({}: Props) => {
           Mes <span>prélèvements</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
 
 // Avantages
 
-export const Parrainage = ({}: Props) => {
+export const Parrainage = ({ onParrainageIconClick }) => {
   return (
-    <Link
-      href="#"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onParrainageIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-9 text-greenDK">
         <SVGParrainage />
@@ -144,14 +140,14 @@ export const Parrainage = ({}: Props) => {
           Mon <span>parrainage</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const Partenaires = ({}: Props) => {
+export const Partenaires = ({ onPartenairesIconClick }) => {
   return (
-    <Link
-      href="/user/partners"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onPartenairesIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-9 text-greenDK">
         <SVGPartenaires />
@@ -162,17 +158,17 @@ export const Partenaires = ({}: Props) => {
           <span>Partenaires</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
 
 // Outils
 
-export const Support = ({}: Props) => {
+export const Support = ({ onSupportIconClick }) => {
   return (
-    <Link
-      href="#"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onSupportIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-7 text-greenDK">
         <SVGSupport />
@@ -182,14 +178,14 @@ export const Support = ({}: Props) => {
           Centre <span>d'aide</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const Ressources = ({}: Props) => {
+export const Ressources = ({ onRessourcesIconClick }) => {
   return (
-    <Link
-      href="#"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onRessourcesIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-7 text-greenDK">
         <SVGRessources />
@@ -199,14 +195,14 @@ export const Ressources = ({}: Props) => {
           Mes <span>ressources</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const EstimateurDeLoyer = ({}: Props) => {
+export const EstimateurDeLoyer = ({ onEstimateurDeLoyerIconClick }) => {
   return (
-    <Link
-      href="#"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onEstimateurDeLoyerIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-7 text-greenDK">
         <SVGEstimateurDeLoyer />
@@ -216,14 +212,14 @@ export const EstimateurDeLoyer = ({}: Props) => {
           Estimateur <span>de loyer</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const RegulariserLesCharges = ({}: Props) => {
+export const RegulariserLesCharges = ({ onRegulariserLesChargesIconClick }) => {
   return (
-    <Link
-      href="#"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onRegulariserLesChargesIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-6 text-greenDK">
         <SVGRegulariserCharges />
@@ -233,14 +229,14 @@ export const RegulariserLesCharges = ({}: Props) => {
           Régulariser <span>les charges</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const RendementLocatif = ({}: Props) => {
+export const RendementLocatif = ({ onRendementLocatifIconClick }) => {
   return (
-    <Link
-      href="#"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onRendementLocatifIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-6 text-greenDK">
         <SVGRendementLocatif />
@@ -250,17 +246,17 @@ export const RendementLocatif = ({}: Props) => {
           Rendement <span>locatif</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
 
 // Mes préférences
 
-export const RIBEtOffre = ({}: Props) => {
+export const RIBEtOffre = ({ onRIBEtOffreIconClick }) => {
   return (
-    <Link
-      href="/user/owner/edit"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onRIBEtOffreIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-7 text-greenDK">
         <SVGRIBEtOffre />
@@ -271,14 +267,14 @@ export const RIBEtOffre = ({}: Props) => {
           <span>RIB et offre</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const NotificationsSettings = ({}: Props) => {
+export const NotificationsSettings = ({ onNotificationsSettingsIconClick }) => {
   return (
-    <Link
-      href="/user/owner/edit"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onNotificationsSettingsIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-7 text-greenDK">
         <SVGNotification />
@@ -289,14 +285,14 @@ export const NotificationsSettings = ({}: Props) => {
           <span>Notifications</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
-export const Compte = ({}: Props) => {
+export const Compte = ({ onCompteIconClick }) => {
   return (
-    <Link
-      href="/user/owner/edit"
-      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between"
+    <div
+      onClick={onCompteIconClick}
+      className="p-4 rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 w-[105px] h-[105px] flex flex-col justify-between cursor-pointer"
     >
       <div className="w-7 text-greenDK">
         <SVGCompte />
@@ -306,6 +302,6 @@ export const Compte = ({}: Props) => {
           Mon <span>compte</span>
         </p>
       </div>
-    </Link>
+    </div>
   );
 };

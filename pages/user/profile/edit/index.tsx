@@ -44,8 +44,8 @@ const UserEditProfilePage: NextPage = () => {
               }}
             >
               <p>
-                Vous n'êtes pas satisfait des services de Flatlooker ? Vous pouvez à tout moment supprimer votre compte.
-                Attention, cette action est irréversible.
+                Vous n'êtes pas satisfait des services de DreamKeys ? Vous pouvez à tout moment supprimer votre compte. Attention,
+                cette action est irréversible.
               </p>
 
               <button onClick={() => {}} className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5">
@@ -63,10 +63,10 @@ export default UserEditProfilePage;
 
 function MyAccountForm() {
   const [formData, setFormData] = useState({
-    firstName: "",
-    lastName: "",
+    firstname: "",
+    lastname: "",
     email: "",
-    tel: "",
+    phone_number: "",
     newPassword: "",
     confirmNewPassword: "",
   });
@@ -93,8 +93,8 @@ function MyAccountForm() {
             <label className="font-semibold">Prénom</label>
             <input
               type="text"
-              name="firstName"
-              value={formData.firstName}
+              name="firstname"
+              value={formData.firstname}
               onChange={handleChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -103,8 +103,8 @@ function MyAccountForm() {
             <label className="font-semibold">Nom</label>
             <input
               type="text"
-              name="lastName"
-              value={formData.lastName}
+              name="lastname"
+              value={formData.lastname}
               onChange={handleChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -125,8 +125,8 @@ function MyAccountForm() {
             <label className="font-semibold">Numéro de téléphone</label>
             <input
               type="tel"
-              name="tel"
-              value={formData.tel}
+              name="phone_number"
+              value={formData.phone_number}
               onChange={handleChange}
               className="rounded-full w-full border border-grayDK"
             />

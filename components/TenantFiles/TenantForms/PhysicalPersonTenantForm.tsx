@@ -3,33 +3,33 @@ import { ProfessionalSituationForm } from "./ProfessionalSituationForm";
 
 type Props = {
   formData: any;
-  flatTenantSituations: any;
-  flatTenantNationalities: any;
+  tenantSituations: any;
+  tenantNationalities: any;
   tenantResidencePermitDurations: any;
-  handleChange: any;
-  handleOnSelectableCardClick: any;
+  handleTenantChange: any;
+  handleOnSelectableTenantCardClick: any;
 };
 
 export function PhysicalPersonTenantForm({
   formData,
-  flatTenantSituations,
-  flatTenantNationalities,
+  tenantSituations,
+  tenantNationalities,
   tenantResidencePermitDurations,
-  handleChange,
-  handleOnSelectableCardClick,
+  handleTenantChange,
+  handleOnSelectableTenantCardClick,
 }: Props) {
   return (
     <>
       <div className="px-10 pb-10 space-y-5">
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Prénom</label>
             <input
               type="text"
-              name="firstName"
+              name="firstname"
               placeholder="Paul"
-              value={formData.firstName}
-              onChange={handleChange}
+              value={formData?.firstname}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
@@ -37,23 +37,23 @@ export function PhysicalPersonTenantForm({
             <label className="font-semibold">Nom</label>
             <input
               type="text"
-              name="lastName"
+              name="lastname"
               placeholder="Dupont"
-              value={formData.lastName}
-              onChange={handleChange}
+              value={formData?.lastname}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Adresse e-mail</label>
             <input
               type="email"
               name="email"
               placeholder="paul.dupont@mail.com"
-              value={formData.email}
-              onChange={handleChange}
+              value={formData?.email}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
@@ -61,22 +61,22 @@ export function PhysicalPersonTenantForm({
             <label className="font-semibold">Numéro de téléphone</label>
             <input
               type="tel"
-              name="tel"
+              name="phone_number"
               placeholder="0605040302"
-              value={formData.tel}
-              onChange={handleChange}
+              value={formData?.phone_number}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Lieu de naissance</label>
             <input
               type="text"
-              name="placeOfBirth"
-              value={formData.placeOfBirth}
-              onChange={handleChange}
+              name="place_of_birth"
+              value={formData?.place_of_birth}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
@@ -84,9 +84,9 @@ export function PhysicalPersonTenantForm({
             <label className="font-semibold">Date de naissance</label>
             <input
               type="date"
-              name="dateOfBirth"
-              value={formData.dateOfBirth}
-              onChange={handleChange}
+              name="date_of_birth"
+              value={formData?.date_of_birth}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
@@ -95,7 +95,7 @@ export function PhysicalPersonTenantForm({
 
       <hr />
       <div className="p-10 space-y-5">
-        <ProfessionalSituationForm formData={formData} handleChange={handleChange} />
+        <ProfessionalSituationForm formData={formData} handleChange={handleTenantChange} />
       </div>
       <hr />
       <div className="p-10 space-y-5">
@@ -103,38 +103,39 @@ export function PhysicalPersonTenantForm({
           <div className="w-full space-y-2">
             <label className="font-semibold">Informations supplémentaires</label>
             <textarea
-              name="moreInfos"
+              name="additional_informations"
               rows={5}
-              value={formData.moreInfos}
-              onChange={handleChange}
+              value={formData?.additional_informations}
+              onChange={handleTenantChange}
               className="rounded-[8px] w-full border border-grayDK"
-              placeholder="Présentez-nous ce locataire et son projet de location ! (activité professionnelle, raisons de l’emménagement, etc.) Flatlooker accorde une grande importance au projet de vie de ses locataires."
+              placeholder="Présentez-nous ce locataire et son projet de location ! (activité professionnelle, raisons de l’emménagement, etc.) DreamKeys accorde une grande importance au projet de vie de ses locataires."
             />
           </div>
         </div>
       </div>
       <hr />
       <div className="p-10 space-y-5">
-        <p className="font-semibold leading-none">Quelle est la situation du locataire ?</p>
-        <div className="grid grid-cols-3 gap-10 pb-5">
-          {flatTenantSituations.map((flatTenantSituation) => (
+        <p className="font-semibold sm:leading-none">Quelle est la situation du locataire ?</p>
+        <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+          {tenantSituations.map((flatTenantSituation) => (
             <SelectableCard
-              key={flatTenantSituation.id}
-              handleOnCardClick={() => handleOnSelectableCardClick("flatTenantSituation", flatTenantSituation.id)}
-              name={flatTenantSituation.name}
-              selected={flatTenantSituation.selected}
-              SVGWidth={flatTenantSituation.SVGWidth}
+              key={flatTenantSituation?.id}
+              handleOnCardClick={() => handleOnSelectableTenantCardClick("tenantSituation", flatTenantSituation.id)}
+              name={flatTenantSituation?.name}
+              selected={flatTenantSituation?.selected}
+              SVGWidth={flatTenantSituation?.SVGWidth}
+              useTailwind={flatTenantSituation.useTailwind}
             >
-              {flatTenantSituation.selected ? flatTenantSituation.selectedSVG : flatTenantSituation.SVG}
+              {flatTenantSituation?.selected ? flatTenantSituation?.selectedSVG : flatTenantSituation?.SVG}
             </SelectableCard>
           ))}
         </div>
-        <p className="font-semibold leading-none">Quelle est la nationalité du locataire ?</p>
-        <div className="grid grid-cols-3 gap-10 pb-5">
-          {flatTenantNationalities.map((flatTenantNationality) => (
+        <p className="font-semibold sm:leading-none">Quelle est la nationalité du locataire ?</p>
+        <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+          {tenantNationalities.map((flatTenantNationality) => (
             <SelectableCard
               key={flatTenantNationality.id}
-              handleOnCardClick={() => handleOnSelectableCardClick("flatTenantNationality", flatTenantNationality.id)}
+              handleOnCardClick={() => handleOnSelectableTenantCardClick("tenantNationality", flatTenantNationality.id)}
               name={flatTenantNationality.name}
               selected={flatTenantNationality.selected}
               SVGWidth={flatTenantNationality.SVGWidth}
@@ -143,17 +144,17 @@ export function PhysicalPersonTenantForm({
             </SelectableCard>
           ))}
         </div>
-        {flatTenantNationalities[1].selected === true ? (
+        {tenantNationalities[1].selected === true ? (
           <>
-            <p className="font-semibold leading-none">
+            <p className="font-semibold sm:leading-none">
               Quelle est la durée de validité restante du titre de séjour du locataire ?
             </p>
-            <div className="grid grid-cols-3 gap-10 pb-5">
+            <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
               {tenantResidencePermitDurations.map((tenantResidencePermitDuration) => (
                 <SelectableCard
                   key={tenantResidencePermitDuration.id}
                   handleOnCardClick={() =>
-                    handleOnSelectableCardClick("tenantResidencePermitDuration", tenantResidencePermitDuration.id)
+                    handleOnSelectableTenantCardClick("tenantResidencePermitDuration", tenantResidencePermitDuration.id)
                   }
                   name={tenantResidencePermitDuration.name}
                   selected={tenantResidencePermitDuration.selected}

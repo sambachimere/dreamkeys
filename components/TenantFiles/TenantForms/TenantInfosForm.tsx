@@ -1,49 +1,49 @@
 import { SelectableCard } from "@/components/UI/SelectableCard";
 import { PhysicalPersonTenantForm } from "./PhysicalPersonTenantForm";
 import { CompanyTenantForm } from "./CompanyTenantForm";
+import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 
 export function TenantInfosForm({
-  formDataPhysicalPerson,
-  formDataCompany,
-  flatTenantTypes,
-  flatTenantSituations,
-  flatTenantNationalities,
+  currentTenantForm,
+  tenantTypes,
+  tenantSituations,
+  tenantNationalities,
   tenantResidencePermitDurations,
-  handleChange,
-  handleOnSelectableCardClick,
+  handleTenantChange,
+  handleOnSelectableTenantCardClick,
   handleSubmit,
 }) {
   return (
     <form onSubmit={handleSubmit} className="shadow-shadowDK rounded-[8px]">
       <div className="p-10 space-y-5">
-        <p className="font-semibold leading-none">Quelle est la nature de ce locataire ?</p>
-        <div className="grid grid-cols-2 gap-10">
-          {flatTenantTypes.map((flatTenantType) => (
+        <p className="font-semibold sm:leading-none">Quelle est la nature de ce locataire ?</p>
+        <div className="grid sm:grid-cols-2 gap-5 sm:gap-10">
+          {tenantTypes.map((tenantType) => (
             <SelectableCard
-              key={flatTenantType.id}
-              handleOnCardClick={() => handleOnSelectableCardClick("flatTenantType", flatTenantType.id)}
-              name={flatTenantType.name}
-              selected={flatTenantType.selected}
-              SVGWidth={flatTenantType.SVGWidth}
+              key={tenantType.id}
+              handleOnCardClick={() => handleOnSelectableTenantCardClick("tenantType", tenantType.id)}
+              name={tenantType.name}
+              selected={tenantType.selected}
+              SVGWidth={tenantType.SVGWidth}
             >
-              {flatTenantType.selected ? flatTenantType.selectedSVG : flatTenantType.SVG}
+              {tenantType.selected ? tenantType.selectedSVG : tenantType.SVG}
             </SelectableCard>
           ))}
         </div>
       </div>
 
-      {flatTenantTypes[0].selected && (
+      {currentTenantForm.tenant_type === TenantTypes.PERSON && (
         <PhysicalPersonTenantForm
-          formData={formDataPhysicalPerson}
-          flatTenantSituations={flatTenantSituations}
-          flatTenantNationalities={flatTenantNationalities}
+          formData={currentTenantForm}
+          tenantSituations={tenantSituations}
+          tenantNationalities={tenantNationalities}
           tenantResidencePermitDurations={tenantResidencePermitDurations}
-          handleChange={(e) => handleChange(e, "physicalPerson")}
-          handleOnSelectableCardClick={handleOnSelectableCardClick}
+          handleTenantChange={(e) => handleTenantChange(e)}
+          handleOnSelectableTenantCardClick={handleOnSelectableTenantCardClick}
         />
       )}
-      {flatTenantTypes[1].selected && (
-        <CompanyTenantForm formData={formDataCompany} handleChange={(e) => handleChange(e, "company")} />
+      {currentTenantForm.tenant_type === TenantTypes.COMPANY && (
+        <CompanyTenantForm formData={currentTenantForm} handleTenantChange={(e) => handleTenantChange(e)} />
       )}
     </form>
   );
