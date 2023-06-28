@@ -1,14 +1,17 @@
-import { useState } from "react";
+import { ReactElement, useState } from "react";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { ca, el } from "date-fns/locale";
 import Link from "next/link";
 import { ChevronRightIcon, HomeModernIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/20/solid";
+import { NextPageWithLayout } from "@/pages/_app";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
 
 type Props = {};
 
-export default function NotificationsPage({}: Props) {
+// export default function NotificationsPage({}: Props) {
+const NotificationsPage: NextPageWithLayout = () => {
   const [categories, setCategories] = useState([
     { id: "housingInformations", name: "Informations logements", checked: false },
     { id: "preferences", name: "Préférences", checked: false },
@@ -181,4 +184,10 @@ export default function NotificationsPage({}: Props) {
       </div>
     </AuthGuard>
   );
-}
+};
+
+NotificationsPage.getLayout = function getLayout(page: ReactElement) {
+  return <OwnerBaseLayout>{page}</OwnerBaseLayout>;
+};
+
+export default NotificationsPage;

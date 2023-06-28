@@ -1,5 +1,7 @@
 import { InterventionCard } from "@/components/Interventions/InterventionCard";
 import { Loader } from "@/components/UI/Loader/Loader";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 import { InterventionWithAllRelations } from "@/services/InterventionService";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
 import { classNames } from "@/utils/classNames";
@@ -7,10 +9,10 @@ import { PlusIcon } from "@heroicons/react/24/outline";
 import { useSession } from "@supabase/auth-helpers-react";
 import type { NextPage } from "next";
 import Link from "next/link";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, ReactElement, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-const InterventionPage: NextPage = () => {
+const InterventionPage: NextPageWithLayout = () => {
   const session = useSession();
   const t = useTranslation();
   const [userInterventions, fetchUserInterventions, isUserInterventionsLoading] = useInterventionsStore((state) => [
@@ -97,6 +99,10 @@ const InterventionPage: NextPage = () => {
       </div> */}
     </div>
   );
+};
+
+InterventionPage.getLayout = function getLayout(page: ReactElement) {
+  return <OwnerBaseLayout>{page}</OwnerBaseLayout>;
 };
 
 export default InterventionPage;

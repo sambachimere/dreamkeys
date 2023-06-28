@@ -1,11 +1,13 @@
-import { useState } from "react";
+import { ReactElement, useState } from "react";
 import type { NextPage } from "next";
 import Link from "next/link";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { TenantApplicationSteps } from "@/components/UI/TenantApplicationSteps";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
-const UserTenantApplicationsPage: NextPage = () => {
+const UserTenantApplicationsPage: NextPageWithLayout = () => {
   return (
     <AuthGuard>
       <div className="sm:m-5 space-y-10">
@@ -24,6 +26,10 @@ const UserTenantApplicationsPage: NextPage = () => {
       </div>
     </AuthGuard>
   );
+};
+
+UserTenantApplicationsPage.getLayout = function getLayout(page: ReactElement) {
+  return <TenantBaseLayout>{page}</TenantBaseLayout>;
 };
 
 export default UserTenantApplicationsPage;

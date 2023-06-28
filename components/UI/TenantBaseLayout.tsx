@@ -23,12 +23,14 @@ import useAuthStore from "@/stores/AuthStore";
 import Logo from "@/public/logo.png";
 import { SVGTenantHome, SVGTenantApplications, SVGTenantApplicants, SVGTenantPartners } from "@/public/SVGIcons";
 import { supabase } from "@/utils/supabase";
+import { LinkingPerkModal } from "./Modal/LinkingPerkModal";
+import { QuestionModal } from "./Modal/QuestionModal";
 
 const navigation = [
   { name: "Accueil", href: "/user/tenant", icon: SVGTenantHome, current: true },
   { name: "Candidatures", href: "/user/tenant/applications", icon: SVGTenantApplications, current: false },
   { name: "Dossier locatif", href: "/user/tenant/applicants", icon: SVGTenantApplicants, current: false },
-  { name: "Nos partenaires", href: "/user/partners", icon: SVGTenantPartners, current: false },
+  { name: "Nos partenaires", href: "/user/tenant/partners", icon: SVGTenantPartners, current: false },
 ];
 const teams = [
   { id: 1, name: "Heroicons", href: "#", initial: "H", current: false },
@@ -44,12 +46,18 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export default function TenantBaseLayout({ children, handleOnLinkingPerkClick, handleOnQuestionClick }) {
+// export default function TenantBaseLayout({ children, handleOnLinkingPerkClick, handleOnQuestionClick }) {
+export default function TenantBaseLayout({ children }) {
   const { user, dashboard, signIn, signOut, switchDashboard } = useAuthStore();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
+
+  // Modals states
+  const [displayLinkingPerkModal, setDisplayLinkingPerkModal] = useState(false);
+  const [displayQuestionModal, setDisplayQuestionModal] = useState(false);
+  const [openModal, setOpenModal] = useState(false);
 
   async function copyTextToClipboard(text) {
     if ("clipboard" in navigator) {
@@ -62,6 +70,18 @@ export default function TenantBaseLayout({ children, handleOnLinkingPerkClick, h
   function handleOnDashboardSwitchClick() {
     switchDashboard("owner");
     router.push("/user/owner");
+  }
+
+  function handleOnLinkingPerkClick() {
+    setOpenModal(true);
+    setDisplayQuestionModal(false);
+    setDisplayLinkingPerkModal(true);
+  }
+
+  function handleOnQuestionClick() {
+    setOpenModal(true);
+    setDisplayLinkingPerkModal(false);
+    setDisplayQuestionModal(true);
   }
 
   return (
@@ -187,9 +207,9 @@ export default function TenantBaseLayout({ children, handleOnLinkingPerkClick, h
         {/* Static sidebar for desktop */}
         <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-72 lg:flex-col">
           {/* Sidebar component, swap this element with another sidebar if you like */}
-          <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6 pb-4">
+          <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white pt-2 px-6 pb-4">
             <Link href="/" className="flex h-16 shrink-0 items-center">
-              <Image src={Logo} alt="Logo DreamKeys" className="h-8 w-auto" />
+              <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
             </Link>
             <nav className="flex flex-1 flex-col">
               <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -384,6 +404,24 @@ export default function TenantBaseLayout({ children, handleOnLinkingPerkClick, h
           </main>
         </div>
       </div>
+      {displayLinkingPerkModal && (
+        <LinkingPerkModal
+          openModal={openModal}
+          setOpenModal={setOpenModal}
+          onXMarkIconClick={(e) => {
+            setOpenModal(false);
+          }}
+        />
+      )}
+      {displayQuestionModal && (
+        <QuestionModal
+          openModal={openModal}
+          setOpenModal={setOpenModal}
+          onXMarkIconClick={(e) => {
+            setOpenModal(false);
+          }}
+        />
+      )}
     </>
   );
 }

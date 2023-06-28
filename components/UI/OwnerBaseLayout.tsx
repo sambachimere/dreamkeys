@@ -40,14 +40,14 @@ import {
 } from "@/components/UI/LiensRapides";
 import router, { useRouter } from "next/router";
 import { supabase } from "@/utils/supabase";
+import { CreatePropertyModal } from "./Modal/CreatePropertyModal";
+import { SellPropertyModal } from "./Modal/SellPropertyModal";
+import { AuthGuard } from "@/layouts/AuthGuard";
 
 const navigation = [
   { name: "Accueil", href: "/user/owner", icon: HomeIcon, current: true },
   { name: "Logements", href: "/user/owner/properties", icon: HomeModernIcon, current: false },
-  // { name: "Recherche de locataire", href: "/user/owner/properties", icon: HomeModernIcon, current: false },
   { name: "Finances", href: "/user/owner/finances", icon: BanknotesIcon, current: false },
-  // { name: "Intervention", href: "/user/owner/interventions", icon: CalendarIcon, current: false },
-  // { name: "Documents", href: "#", icon: DocumentDuplicateIcon, current: false },
 ];
 const teams = [
   { id: 1, name: "Heroicons", href: "#", initial: "H", current: false },
@@ -63,12 +63,17 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick, handleOnAddAHomeClick }) {
+export default function OwnerBaseLayout({ children }) {
   const { user, dashboard, signIn, signOut, switchDashboard } = useAuthStore();
   const router = useRouter();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
+
+  // Modals states
+  const [openModal, setOpenModal] = useState(false);
+  const [displaySellPropertyModal, setdisplaySellPropertyModal] = useState(false);
+  const [displayCreatePropertyModal, setdisplayCreatePropertyModal] = useState(false);
 
   async function copyTextToClipboard(text) {
     if ("clipboard" in navigator) {
@@ -81,6 +86,18 @@ export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick, h
   function handleOnDashboardSwitchClick() {
     switchDashboard("tenant");
     router.push("/user/tenant");
+  }
+
+  function handleOnSellingAHomeClick() {
+    setOpenModal(true);
+    setdisplaySellPropertyModal(true);
+    setdisplayCreatePropertyModal(false);
+  }
+
+  function handleOnAddAHomeClick() {
+    setOpenModal(true);
+    setdisplayCreatePropertyModal(true);
+    setdisplaySellPropertyModal(false);
   }
 
   return (
@@ -274,7 +291,10 @@ export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick, h
                 <li className="mt-auto border-t border-gray-200 pt-4">
                   <Link
                     href="/user/owner/edit"
-                    className="group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK border-top"
+                    className={classNames(
+                      router.route === "/user/owner/edit" ? "bg-gray-50 text-greenDK" : "hover:text-greenDK hover:bg-gray-50",
+                      "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
+                    )}
                   >
                     <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK" aria-hidden="true" />
                     Mes préférences
@@ -432,6 +452,25 @@ export default function OwnerBaseLayout({ children, handleOnSellingAHomeClick, h
           ) : null}
         </div>
       </div>
+      {displayCreatePropertyModal && (
+        <CreatePropertyModal
+          openModal={openModal}
+          setOpenModal={setOpenModal}
+          onXMarkIconClick={(e) => {
+            setOpenModal(false);
+          }}
+          cancelCallback={() => setOpenModal(false)}
+        />
+      )}
+      {displaySellPropertyModal && (
+        <SellPropertyModal
+          openModal={openModal}
+          setOpenModal={setOpenModal}
+          onXMarkIconClick={(e) => {
+            setOpenModal(false);
+          }}
+        />
+      )}
     </>
   );
 }
@@ -521,7 +560,7 @@ const MenuItems = ({ setMenuOpen, setIconClick }) => {
             <div className="mr-2">
               <Partenaires
                 onPartenairesIconClick={() => {
-                  router.push("/user/partners");
+                  router.push("/user/owner/partners");
                   setIconClick();
                 }}
               />

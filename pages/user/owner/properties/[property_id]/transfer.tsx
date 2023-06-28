@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { ReactElement, useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 
@@ -14,10 +14,12 @@ import {
 } from "@/utils/PropertyManagementTransferUtils";
 import { MandatesTermination } from "@/components/Properties/Transfer/MandatesTermination";
 import { SendingDocuments } from "@/components/Properties/Transfer/SendingDocuments";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
 type Props = {};
 
-export default function TransferPage({}: Props) {
+const TransferPage: NextPageWithLayout = ({}: Props) => {
   const router = useRouter();
   // Selectable cards data
   const [propertyManagerTypes, setPropertyManagerTypes] = useState(propertyManagerTypesData);
@@ -160,4 +162,10 @@ export default function TransferPage({}: Props) {
       </div>
     </div>
   );
-}
+};
+
+TransferPage.getLayout = function getLayout(page: ReactElement) {
+  return <OwnerBaseLayout>{page}</OwnerBaseLayout>;
+};
+
+export default TransferPage;

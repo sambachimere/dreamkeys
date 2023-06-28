@@ -5,8 +5,11 @@ import Account from "@/components/User/Account";
 import { Tabs } from "@/components/UI/Tabs";
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { Notifications } from "@/components/User/Notifications";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
+import { ReactElement } from "react";
+import { NextPageWithLayout } from "@/pages/_app";
 
-const AccountPage: NextPage = () => {
+const AccountPage: NextPageWithLayout = () => {
   const session = useSession();
 
   const tabsData = [
@@ -31,6 +34,10 @@ const AccountPage: NextPage = () => {
       </div>
     </AuthGuard>
   );
+};
+
+AccountPage.getLayout = function getLayout(page: ReactElement) {
+  return <OwnerBaseLayout>{page}</OwnerBaseLayout>;
 };
 
 export default AccountPage;

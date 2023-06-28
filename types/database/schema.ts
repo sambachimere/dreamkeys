@@ -3,7 +3,7 @@ export type Json =
   | number
   | boolean
   | null
-  | { [key: string]: Json }
+  | { [key: string]: Json | undefined }
   | Json[]
 
 export interface Database {
@@ -312,6 +312,115 @@ export interface Database {
           }
         ]
       }
+      notifications: {
+        Row: {
+          application_id: number | null
+          created_at: string | null
+          description: string | null
+          gurantor_id: string | null
+          id: string
+          intervention_id: number | null
+          notification_type: string | null
+          payment_id: number | null
+          profile_id: string | null
+          property_document_id: number | null
+          property_id: number | null
+          redirection_text: string | null
+          redirection_url: string | null
+          tenant_file_id: number | null
+          tenant_id: string | null
+        }
+        Insert: {
+          application_id?: number | null
+          created_at?: string | null
+          description?: string | null
+          gurantor_id?: string | null
+          id?: string
+          intervention_id?: number | null
+          notification_type?: string | null
+          payment_id?: number | null
+          profile_id?: string | null
+          property_document_id?: number | null
+          property_id?: number | null
+          redirection_text?: string | null
+          redirection_url?: string | null
+          tenant_file_id?: number | null
+          tenant_id?: string | null
+        }
+        Update: {
+          application_id?: number | null
+          created_at?: string | null
+          description?: string | null
+          gurantor_id?: string | null
+          id?: string
+          intervention_id?: number | null
+          notification_type?: string | null
+          payment_id?: number | null
+          profile_id?: string | null
+          property_document_id?: number | null
+          property_id?: number | null
+          redirection_text?: string | null
+          redirection_url?: string | null
+          tenant_file_id?: number | null
+          tenant_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_application_id_fkey"
+            columns: ["application_id"]
+            referencedRelation: "applications"
+            referencedColumns: ["application_id"]
+          },
+          {
+            foreignKeyName: "notifications_gurantor_id_fkey"
+            columns: ["gurantor_id"]
+            referencedRelation: "guarantors"
+            referencedColumns: ["guarantor_id"]
+          },
+          {
+            foreignKeyName: "notifications_intervention_id_fkey"
+            columns: ["intervention_id"]
+            referencedRelation: "interventions"
+            referencedColumns: ["intervention_id"]
+          },
+          {
+            foreignKeyName: "notifications_payment_id_fkey"
+            columns: ["payment_id"]
+            referencedRelation: "payments"
+            referencedColumns: ["payment_id"]
+          },
+          {
+            foreignKeyName: "notifications_profile_id_fkey"
+            columns: ["profile_id"]
+            referencedRelation: "profiles"
+            referencedColumns: ["profile_id"]
+          },
+          {
+            foreignKeyName: "notifications_property_document_id_fkey"
+            columns: ["property_document_id"]
+            referencedRelation: "properties_documents"
+            referencedColumns: ["property_documents_id"]
+          },
+          {
+            foreignKeyName: "notifications_property_id_fkey"
+            columns: ["property_id"]
+            referencedRelation: "properties"
+            referencedColumns: ["property_id"]
+          },
+          {
+            foreignKeyName: "notifications_tenant_file_id_fkey"
+            columns: ["tenant_file_id"]
+            referencedRelation: "tenant_files"
+            referencedColumns: ["tenant_file_id"]
+          },
+          {
+            foreignKeyName: "notifications_tenant_id_fkey"
+            columns: ["tenant_id"]
+            referencedRelation: "tenants"
+            referencedColumns: ["tenant_id"]
+          }
+        ]
+      }
       payments: {
         Row: {
           amount: number
@@ -364,6 +473,82 @@ export interface Database {
             columns: ["tenant_file_id"]
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
+          }
+        ]
+      }
+      profile_settings: {
+        Row: {
+          alerts_admin_documents_email: boolean | null
+          alerts_admin_documents_push: boolean | null
+          alerts_avantages_email: boolean | null
+          alerts_avantages_push: boolean | null
+          alerts_finances_email: boolean | null
+          alerts_finances_push: boolean | null
+          alerts_finances_sms: boolean | null
+          alerts_incidents_email: boolean | null
+          alerts_incidents_push: boolean | null
+          alerts_incidents_sms: boolean | null
+          alerts_property_email: boolean | null
+          alerts_property_push: boolean | null
+          alerts_settings_email: boolean | null
+          alerts_settings_push: boolean | null
+          alerts_tenant_search_email: boolean | null
+          alerts_tenant_search_push: boolean | null
+          alerts_tenant_search_sms: boolean | null
+          created_at: string | null
+          id: number
+          profile_id: string | null
+        }
+        Insert: {
+          alerts_admin_documents_email?: boolean | null
+          alerts_admin_documents_push?: boolean | null
+          alerts_avantages_email?: boolean | null
+          alerts_avantages_push?: boolean | null
+          alerts_finances_email?: boolean | null
+          alerts_finances_push?: boolean | null
+          alerts_finances_sms?: boolean | null
+          alerts_incidents_email?: boolean | null
+          alerts_incidents_push?: boolean | null
+          alerts_incidents_sms?: boolean | null
+          alerts_property_email?: boolean | null
+          alerts_property_push?: boolean | null
+          alerts_settings_email?: boolean | null
+          alerts_settings_push?: boolean | null
+          alerts_tenant_search_email?: boolean | null
+          alerts_tenant_search_push?: boolean | null
+          alerts_tenant_search_sms?: boolean | null
+          created_at?: string | null
+          id?: number
+          profile_id?: string | null
+        }
+        Update: {
+          alerts_admin_documents_email?: boolean | null
+          alerts_admin_documents_push?: boolean | null
+          alerts_avantages_email?: boolean | null
+          alerts_avantages_push?: boolean | null
+          alerts_finances_email?: boolean | null
+          alerts_finances_push?: boolean | null
+          alerts_finances_sms?: boolean | null
+          alerts_incidents_email?: boolean | null
+          alerts_incidents_push?: boolean | null
+          alerts_incidents_sms?: boolean | null
+          alerts_property_email?: boolean | null
+          alerts_property_push?: boolean | null
+          alerts_settings_email?: boolean | null
+          alerts_settings_push?: boolean | null
+          alerts_tenant_search_email?: boolean | null
+          alerts_tenant_search_push?: boolean | null
+          alerts_tenant_search_sms?: boolean | null
+          created_at?: string | null
+          id?: number
+          profile_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "profile_settings_profile_id_fkey"
+            columns: ["profile_id"]
+            referencedRelation: "profiles"
+            referencedColumns: ["profile_id"]
           }
         ]
       }

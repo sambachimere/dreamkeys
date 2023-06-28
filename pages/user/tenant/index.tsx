@@ -1,5 +1,5 @@
 import type { NextPage } from "next";
-import { use, useEffect, useState } from "react";
+import { ReactElement, use, useEffect, useState } from "react";
 import { SVGTenant } from "@/public/SVGIcons";
 import Link from "next/link";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
@@ -10,8 +10,10 @@ import { useSession } from "@supabase/auth-helpers-react";
 import { Tenants, getTenantsByTenantFileId } from "@/services/TenantService";
 import { Guarantors, getGuarantorsByTenantFileId } from "@/services/GuarantorService";
 import router from "next/router";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
-const TenantHomePage: NextPage = () => {
+const TenantHomePage: NextPageWithLayout = () => {
   const session = useSession();
 
   const [userTenantFiles, fetchUserTenantFiles] = useTenantFilesStore((state) => [
@@ -184,6 +186,10 @@ const TenantHomePage: NextPage = () => {
       </div>
     </AuthGuard>
   );
+};
+
+TenantHomePage.getLayout = function getLayout(page: ReactElement) {
+  return <TenantBaseLayout>{page}</TenantBaseLayout>;
 };
 
 export default TenantHomePage;

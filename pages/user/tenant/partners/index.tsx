@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { ReactElement, useState } from "react";
 import type { NextPage } from "next";
 import Image from "next/image";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
@@ -14,6 +14,8 @@ import NextoriesLogo from "@/public/partners/nextories-logo.png";
 import MonPetitPlacementLogo from "@/public/partners/mon-petit-placement-logo.svg";
 import ClimbLogo from "@/public/partners/climb-logo.png";
 import PapernestLogo from "@/public/partners/papernest-logo.png";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
 const partnersInfos = [
   {
@@ -181,7 +183,7 @@ const partnersInfos = [
   },
 ];
 
-const UserPartnersPage: NextPage = () => {
+const UserPartnersPage: NextPageWithLayout = () => {
   const [partners, setPartners] = useState(partnersInfos);
 
   function handleOnKnowMoreClick(partnerId) {
@@ -253,6 +255,10 @@ const UserPartnersPage: NextPage = () => {
       </div>
     </AuthGuard>
   );
+};
+
+UserPartnersPage.getLayout = function getLayout(page: ReactElement) {
+  return <TenantBaseLayout>{page}</TenantBaseLayout>;
 };
 
 export default UserPartnersPage;

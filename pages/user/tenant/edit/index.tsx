@@ -1,10 +1,11 @@
-import type { NextPage } from "next";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
-import { useState } from "react";
+import { ReactElement, useState } from "react";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
-const UserEditProfilePage: NextPage = () => {
+const UserEditProfilePage: NextPageWithLayout = () => {
   const [openDeleteAccordion, setOpenDeleteAccordion] = useState(false);
 
   return (
@@ -57,6 +58,10 @@ const UserEditProfilePage: NextPage = () => {
       </div>
     </AuthGuard>
   );
+};
+
+UserEditProfilePage.getLayout = function getLayout(page: ReactElement) {
+  return <TenantBaseLayout>{page}</TenantBaseLayout>;
 };
 
 export default UserEditProfilePage;

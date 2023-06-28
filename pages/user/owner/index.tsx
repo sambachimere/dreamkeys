@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useState, useEffect, ReactElement, use } from "react";
+import { useSession, useUser } from "@supabase/auth-helpers-react";
 import { format, subMonths } from "date-fns";
 import type { NextPage } from "next";
 import Link from "next/link";
@@ -16,9 +16,14 @@ import { getUserCurrentInterventionCount } from "@/services/InterventionService"
 import { Profiles } from "@/services/ProfileService";
 import { Compte, Incident, Logement, Parrainage, Virement } from "@/components/UI/LiensRapides";
 import router from "next/router";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
+import Login from "@/components/User/Login";
 
-const OwnerPage: NextPage = () => {
+const OwnerPage: NextPageWithLayout = () => {
   const session = useSession();
+  const user = useUser();
   const [applicationCount, setApplicationCount] = useState(null);
   const [interventionCount, setInterventionCount] = useState(null);
   const [ownerMonthlyProfitByMonth, setOwnerMonthlyProfitByMonth] = useState<GetOwnerMonthlyProfitByDatetime>([]);
@@ -35,6 +40,10 @@ const OwnerPage: NextPage = () => {
     fetchOwnerMonthlyProfit(session.user.id);
     fetchOwnerAnnualProfit(session.user.id);
   }, [session]);
+
+  if (!user) {
+    return <Login />;
+  }
 
   async function fetchUserPropertyApplicationCount(userId: Profiles["Row"]["profile_id"]) {
     const applicationCount = await getUserCurrentApplicationCount({ userId });
@@ -195,6 +204,10 @@ const OwnerPage: NextPage = () => {
       </div>
     </AuthGuard>
   );
+};
+
+OwnerPage.getLayout = function getLayout(page: ReactElement) {
+  return <OwnerBaseLayout>{page}</OwnerBaseLayout>;
 };
 
 export default OwnerPage;

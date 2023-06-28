@@ -18,11 +18,13 @@ import { format } from "date-fns";
 import type { NextPage } from "next";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { ReactElement, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import FsLightbox from "fslightbox-react";
 import { Loader } from "@/components/UI/Loader/Loader";
+import { NextPageWithLayout } from "@/pages/_app";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {
@@ -79,7 +81,7 @@ const INITIAL_STATUSES: StatusCardInput[] = [
   },
 ];
 
-const InterventionDetailsPage: NextPage = () => {
+const InterventionDetailsPage: NextPageWithLayout = () => {
   const session = useSession();
   const router = useRouter();
   const { t } = useTranslation();
@@ -590,7 +592,7 @@ const InterventionDetailsPage: NextPage = () => {
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
           {selectedIntervention.intervention_medias.map((media: MediaWithDescription, index: number) => (
             <div key={`intervention_medias-${media.description}-${media.filepath}`} className="relative group">
-              <img src={interventionMediaSrcMap[media.filepath]} alt={media.filepath} className="w-full aspect-square" />
+              <img src={interventionMediaSrcMap[media.filepath]} alt={media.filepath} className="w-full max-h-52 aspect-square" />
               <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                 <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
                   <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
@@ -636,6 +638,10 @@ const InterventionDetailsPage: NextPage = () => {
   ) : (
     <div>{t("Loading intervention...")}</div>
   );
+};
+
+InterventionDetailsPage.getLayout = function getLayout(page: ReactElement) {
+  return <OwnerBaseLayout>{page}</OwnerBaseLayout>;
 };
 
 export default InterventionDetailsPage;

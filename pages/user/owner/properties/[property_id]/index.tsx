@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, ReactElement } from "react";
 import { toast } from "react-hot-toast";
 import router, { useRouter } from "next/router";
 import { useSession } from "@supabase/auth-helpers-react";
@@ -44,8 +44,10 @@ import { UserReceivedTransfers } from "@/components/UI/UserReceivedTransfers";
 import { Loader } from "@/components/UI/Loader/Loader";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import FsLightbox from "fslightbox-react";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
-export default function PropertyDetails() {
+const PropertyDetails: NextPageWithLayout = () => {
   const session = useSession();
   const router = useRouter();
   const { property_id } = router.query;
@@ -151,7 +153,7 @@ export default function PropertyDetails() {
       </div>
     </div>
   );
-}
+};
 
 export function PropertyGeneral({ router }) {
   return (
@@ -1024,3 +1026,9 @@ export function PropertyDocuments({ propertyId }: { propertyId?: string }) {
     </div>
   );
 }
+
+PropertyDetails.getLayout = function getLayout(page: ReactElement) {
+  return <OwnerBaseLayout>{page}</OwnerBaseLayout>;
+};
+
+export default PropertyDetails;

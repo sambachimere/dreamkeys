@@ -1,4 +1,4 @@
-import { SetStateAction, useEffect, useState } from "react";
+import { ReactElement, SetStateAction, useEffect, useState } from "react";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -55,8 +55,10 @@ import { ApplicantDocumentMediaFile } from "@/components/TenantFiles/ApplicantDo
 import { redirect } from "next/dist/server/api-utils";
 import { LeaveCurrentPageModal } from "@/components/UI/Modal/LeaveCurrentPageModal";
 import { get } from "http";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
-const AddNewApplicantPage: NextPage = () => {
+const AddNewApplicantPage: NextPageWithLayout = () => {
   const router = useRouter();
 
   // Applicant forms
@@ -1820,6 +1822,10 @@ const AddNewApplicantPage: NextPage = () => {
       )}
     </AuthGuard>
   );
+};
+
+AddNewApplicantPage.getLayout = function getLayout(page: ReactElement) {
+  return <TenantBaseLayout>{page}</TenantBaseLayout>;
 };
 
 export default AddNewApplicantPage;

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { ReactElement, useEffect, useState } from "react";
 import type { NextPage } from "next";
 
 import { CreatePropertyForm } from "@/components/Properties/CreatePropertyForm";
@@ -11,8 +11,10 @@ import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { MagnifyingGlassIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { useSession } from "@supabase/auth-helpers-react";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/20/solid";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
-const PropertiesPage: NextPage = () => {
+const PropertiesPage: NextPageWithLayout = () => {
   const session = useSession();
   const [userProperties, fetchUserProperties, isUserPropertiesLoading] = usePropertiesStore((state) => [
     state.userProperties,
@@ -167,6 +169,10 @@ const PropertiesPage: NextPage = () => {
       </div>
     </AuthGuard>
   );
+};
+
+PropertiesPage.getLayout = function getLayout(page: ReactElement) {
+  return <OwnerBaseLayout>{page}</OwnerBaseLayout>;
 };
 
 export default PropertiesPage;

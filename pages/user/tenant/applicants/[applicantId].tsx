@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { ReactElement, useEffect, useState } from "react";
 import type { NextPage } from "next";
 import { useRouter } from "next/router";
 import Link from "next/link";
@@ -51,8 +51,10 @@ import { ApplicantDocumentMediaFile } from "@/components/TenantFiles/ApplicantDo
 import { TenantDocumentsFolders } from "@/types/database/Tenant/TenantDocumentsFolders";
 import { GuarantorDocumentsFolders } from "@/types/database/Guarantor/GuarantorDocumentsFolders";
 import { LeaveCurrentPageModal } from "@/components/UI/Modal/LeaveCurrentPageModal";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
-const ApplicantInfosDetailsPage: NextPage = () => {
+const ApplicantInfosDetailsPage: NextPageWithLayout = () => {
   const router = useRouter();
 
   // Applicant forms
@@ -1718,6 +1720,10 @@ const ApplicantInfosDetailsPage: NextPage = () => {
       )}
     </AuthGuard>
   );
+};
+
+ApplicantInfosDetailsPage.getLayout = function getLayout(page: ReactElement) {
+  return <TenantBaseLayout>{page}</TenantBaseLayout>;
 };
 
 export default ApplicantInfosDetailsPage;

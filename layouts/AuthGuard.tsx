@@ -34,9 +34,7 @@ export const AuthGuard: FC<PropsWithChildren> = ({ children }) => {
 
   return !session ? (
     <div className="text-white p-4">
-      <button onClick={() => setShowAdminForm((curr) => !curr)}>
-        {showAdminForm ? "Hide" : "Show"} admin form
-      </button>
+      <button onClick={() => setShowAdminForm((curr) => !curr)}>{showAdminForm ? "Hide" : "Show"} admin form</button>
 
       {!showAdminForm ? (
         <Auth supabaseClient={supabase} appearance={{ theme: ThemeSupa }} />

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { ReactElement, useEffect, useState } from "react";
 import type { NextPage } from "next";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
@@ -17,8 +17,10 @@ import {
 import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/TenantFilesService";
 import { get } from "http";
 import { useSession } from "@supabase/auth-helpers-react";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
-const UserInformationsGeneralesPage: NextPage = () => {
+const UserInformationsGeneralesPage: NextPageWithLayout = () => {
   const session = useSession();
   const [currentTenantFile, setCurrentTenantFile] = useState<TenantFiles["Update"]>({
     ...INITIAL_TENANT_FILE_GENERAL_INFO_FORM,
@@ -353,8 +355,6 @@ const UserInformationsGeneralesPage: NextPage = () => {
   );
 };
 
-export default UserInformationsGeneralesPage;
-
 function FamilyNumberOfTenants({
   tenantType,
   handleChange,
@@ -422,6 +422,12 @@ function FamilyNumberOfTenants({
     </div>
   );
 }
+
+UserInformationsGeneralesPage.getLayout = function getLayout(page: ReactElement) {
+  return <TenantBaseLayout>{page}</TenantBaseLayout>;
+};
+
+export default UserInformationsGeneralesPage;
 
 function NumberOfFlatmates({ tenantType, handleChange, handleOnSubtractClick, handleOnAddClick }) {
   return (

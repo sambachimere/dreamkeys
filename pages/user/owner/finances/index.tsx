@@ -5,10 +5,13 @@ import { Tabs } from "@/components/UI/Tabs";
 import { UserSummaryFinances } from "../../../../components/UI/UserSummaryFinances";
 import { UserReceivedTransfers } from "@/components/UI/UserReceivedTransfers";
 import { UserLevies } from "../../../../components/UI/UserLevies";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
+import { ReactElement } from "react";
+import { NextPageWithLayout } from "@/pages/_app";
 
 type Props = {};
 
-export default function PaymentsPage({}: Props) {
+const PaymentsPage: NextPageWithLayout = ({}: Props) => {
   const session = useSession();
 
   const tabsData = [
@@ -37,4 +40,10 @@ export default function PaymentsPage({}: Props) {
       </div>
     </AuthGuard>
   );
-}
+};
+
+PaymentsPage.getLayout = function getLayout(page: ReactElement) {
+  return <OwnerBaseLayout>{page}</OwnerBaseLayout>;
+};
+
+export default PaymentsPage;

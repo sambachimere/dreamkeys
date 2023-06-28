@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { ReactElement, use, useEffect, useState } from "react";
 import type { NextPage } from "next";
 import Link from "next/link";
 
@@ -15,8 +15,10 @@ import { te } from "date-fns/locale";
 import { DeleteModal } from "@/components/UI/Modal/DeleteModal";
 import { set } from "date-fns";
 import { trimTenantFile } from "@/utils/TenantFileUtils";
+import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
+import { NextPageWithLayout } from "@/pages/_app";
 
-const UserTenantApplicantsPage: NextPage = () => {
+const UserTenantApplicantsPage: NextPageWithLayout = () => {
   //* START : Joel's previous work / TODO
   // const [userTenantFiles, fetchUserTenantFiles] = useTenantFilesStore((state) => [
   //   state.userTenantFiles,
@@ -328,6 +330,10 @@ const UserTenantApplicantsPage: NextPage = () => {
       </div>
     </AuthGuard>
   );
+};
+
+UserTenantApplicantsPage.getLayout = function getLayout(page: ReactElement) {
+  return <TenantBaseLayout>{page}</TenantBaseLayout>;
 };
 
 export default UserTenantApplicantsPage;
