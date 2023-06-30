@@ -14,8 +14,7 @@ import { classNames } from "@/utils/classNames";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
 import { ChevronLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import { PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useSession } from "@supabase/auth-helpers-react";
-import type { NextPage } from "next";
+import { useUser } from "@supabase/auth-helpers-react";
 import Link from "next/link";
 import { ReactElement, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -30,7 +29,8 @@ const INITIAL_INTERVENTION_FORM: Intervention["Insert"] = {
 type TmpMediaWithDescription = { file: File; description: string };
 
 const CreateInterventionPage: NextPageWithLayout = () => {
-  const session = useSession();
+  const user = useUser();
+
   const { t } = useTranslation();
 
   const [userProperties, fetchUserProperties] = usePropertiesStore((state) => [state.userProperties, state.fetchUserProperties]);
@@ -40,15 +40,15 @@ const CreateInterventionPage: NextPageWithLayout = () => {
   const [tmpInterventionMedias, setTmpInterventionMedias] = useState<TmpMediaWithDescription[]>([]);
 
   useEffect(() => {
-    if (!session) {
+    if (!user) {
       return;
     }
 
     initialFetches();
-  }, [session?.user?.id]);
+  }, [user?.id]);
 
   function initialFetches() {
-    fetchUserProperties({ userId: session.user.id });
+    fetchUserProperties({ userId: user.id });
   }
 
   function handleLoadTmpInterventionMedias(e: React.ChangeEvent<HTMLInputElement>) {
@@ -71,7 +71,7 @@ const CreateInterventionPage: NextPageWithLayout = () => {
 
   async function createIntervention() {
     if (!createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id) {
-      console.log("incomplete form");
+      // // console.log("incomplete form");
       return;
     }
 

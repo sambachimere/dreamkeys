@@ -10,9 +10,8 @@ import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 type Profiles = Database["public"]["Tables"]["profiles"]["Row"];
 
 export default function Account() {
-  const session = useSession();
-
   const user = useUser();
+
   const [loading, setLoading] = useState(true);
   const [firstname, setFirstname] = useState<Profiles["first_name"]>(null);
   const [lastname, setLastname] = useState<Profiles["last_name"]>(null);
@@ -31,14 +30,14 @@ export default function Account() {
   });
 
   useEffect(() => {
-    if (!session) {
+    if (!user) {
       return;
     }
 
     getProfile();
 
     getCurrentProfile({ userId: user?.id });
-  }, [session?.user?.id]);
+  }, [user]);
 
   async function getProfile() {
     try {
@@ -57,7 +56,7 @@ export default function Account() {
           ...prevFormData,
           firstname: data.first_name,
           lastname: data.last_name,
-          email: session?.user.email,
+          email: user?.email,
           type: data.type,
           avatar_url: data.avatar_url,
           // phone_number: data.phone_number,
@@ -65,7 +64,7 @@ export default function Account() {
       }
     } catch (error) {
       alert("Error loading user data!");
-      console.log(error);
+      // // console.log(error);
     } finally {
       setLoading(false);
     }
@@ -103,7 +102,7 @@ export default function Account() {
       alert("Profile updated!");
     } catch (error) {
       alert("Error updating the data!");
-      console.log(error);
+      // // console.log(error);
     } finally {
       setLoading(false);
     }
@@ -111,7 +110,7 @@ export default function Account() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    console.log(formData);
+    // // console.log(formData);
   }
 
   return (

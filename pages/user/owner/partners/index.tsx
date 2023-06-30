@@ -204,7 +204,7 @@ const OwnerPartnersPage: NextPageWithLayout = () => {
   }
 
   return (
-    <AuthGuard>
+    <>
       <div className="m-5 space-y-10">
         <h1 className="text-3xl sm:text-5xl font-semibold">Nos partenaires</h1>
         <p>
@@ -253,7 +253,7 @@ const OwnerPartnersPage: NextPageWithLayout = () => {
           ))}
         </div>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 

@@ -125,7 +125,7 @@ const TransferPage: NextPageWithLayout = ({}: Props) => {
   function handleSubmit(e) {
     e.preventDefault();
 
-    console.log("currentPropertyManagementTransferForm: ", currentPropertyManagementTransferForm);
+    // // console.log("currentPropertyManagementTransferForm: ", currentPropertyManagementTransferForm);
   }
 
   return (
@@ -155,7 +155,7 @@ const TransferPage: NextPageWithLayout = ({}: Props) => {
         <SendingDocuments />
       </div>
 
-      <div className="z-50 fixed bottom-0 lg:left-72 bg-white border-t w-full h-28 flex items-center pl-5 sm:pl-12">
+      <div className="z-50 fixed bottom-0 left-0 lg:left-72 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
         <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
           Enregistrer mes informations
         </button>

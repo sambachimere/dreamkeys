@@ -1,6 +1,16 @@
 import { useState } from "react";
 
-export function Tabs({ tabsData }) {
+type TabsData = {
+  label: string;
+  /** React Component */
+  content: any;
+}[];
+
+export type TabsProps = {
+  tabsData: TabsData;
+};
+
+export function Tabs({ tabsData }: TabsProps) {
   const [activeTabIndex, setActiveTabIndex] = useState(0);
 
   return (
@@ -23,9 +33,7 @@ export function Tabs({ tabsData }) {
         })}
       </div>
       {/* Show active tab content. */}
-      <div className="py-4">
-        <p>{tabsData[activeTabIndex].content}</p>
-      </div>
+      <div className="py-4">{tabsData[activeTabIndex].content}</div>
     </div>
   );
 }

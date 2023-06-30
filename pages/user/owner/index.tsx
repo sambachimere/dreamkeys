@@ -1,5 +1,5 @@
 import { useState, useEffect, ReactElement, use } from "react";
-import { useSession, useUser } from "@supabase/auth-helpers-react";
+import { useUser } from "@supabase/auth-helpers-react";
 import { format, subMonths } from "date-fns";
 import type { NextPage } from "next";
 import Link from "next/link";
@@ -19,11 +19,11 @@ import router from "next/router";
 import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
 import { NextPageWithLayout } from "@/pages/_app";
 import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
-import Login from "@/components/User/Login";
+import AuthForm from "@/components/User/AuthForm";
 
 const OwnerPage: NextPageWithLayout = () => {
-  const session = useSession();
   const user = useUser();
+
   const [applicationCount, setApplicationCount] = useState(null);
   const [interventionCount, setInterventionCount] = useState(null);
   const [ownerMonthlyProfitByMonth, setOwnerMonthlyProfitByMonth] = useState<GetOwnerMonthlyProfitByDatetime>([]);
@@ -31,18 +31,18 @@ const OwnerPage: NextPageWithLayout = () => {
   const [currentMonthlyProfit, setCurrentMonthlyProfit] = useState(0);
 
   useEffect(() => {
-    if (!session?.user?.id) {
+    if (!user?.id) {
       return;
     }
 
-    fetchUserPropertyApplicationCount(session.user.id);
-    fetchUserPropertyInterventionCount(session.user.id);
-    fetchOwnerMonthlyProfit(session.user.id);
-    fetchOwnerAnnualProfit(session.user.id);
-  }, [session]);
+    fetchUserPropertyApplicationCount(user.id);
+    fetchUserPropertyInterventionCount(user.id);
+    fetchOwnerMonthlyProfit(user.id);
+    fetchOwnerAnnualProfit(user.id);
+  }, [user]);
 
   if (!user) {
-    return <Login />;
+    return <AuthForm />;
   }
 
   async function fetchUserPropertyApplicationCount(userId: Profiles["Row"]["profile_id"]) {
@@ -81,7 +81,7 @@ const OwnerPage: NextPageWithLayout = () => {
   }
 
   return (
-    <AuthGuard>
+    <>
       <div className="m-5 space-y-10">
         <h1 className="text-4xl sm:text-5xl font-semibold">Bonjour Joël !</h1>
 
@@ -202,7 +202,7 @@ const OwnerPage: NextPageWithLayout = () => {
           </div>
         </div>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 

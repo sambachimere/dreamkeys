@@ -26,7 +26,7 @@ export function LinkingPerkModal({ openModal, setOpenModal, onXMarkIconClick }: 
   };
 
   function handleSubmit(e) {
-    console.log("LinkingPerkForm: ", formData);
+    // console.log("LinkingPerkForm: ", formData);
     onXMarkIconClick(e);
   }
 

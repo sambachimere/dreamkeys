@@ -248,7 +248,7 @@ const AddNewApplicantPage: NextPageWithLayout = () => {
         }
       }
     }
-    console.log("numberOfIncompleteDocuments", _numberOfIncompleteDocuments);
+    // // console.log("numberOfIncompleteDocuments", _numberOfIncompleteDocuments);
     setNumberOfIncompleteDocuments(_numberOfIncompleteDocuments);
 
     handleApplicantFileStatus();
@@ -385,7 +385,7 @@ const AddNewApplicantPage: NextPageWithLayout = () => {
       }
     }
 
-    console.log("numberOfIncompleteDocuments", _numberOfIncompleteDocuments);
+    // // console.log("numberOfIncompleteDocuments", _numberOfIncompleteDocuments);
     setNumberOfIncompleteDocuments(_numberOfIncompleteDocuments);
 
     handleApplicantFileStatus();
@@ -412,7 +412,7 @@ const AddNewApplicantPage: NextPageWithLayout = () => {
   }
   async function getCurrentTenant(applicantId) {
     if (!applicantId) {
-      console.log("No applicantId");
+      // // console.log("No applicantId");
       return;
     }
 
@@ -422,7 +422,7 @@ const AddNewApplicantPage: NextPageWithLayout = () => {
   }
   async function getCurrentGuarantor(applicantId) {
     if (!applicantId) {
-      console.log("No applicantId");
+      // // console.log("No applicantId");
       return;
     }
 
@@ -1331,7 +1331,7 @@ const AddNewApplicantPage: NextPageWithLayout = () => {
   }
 
   return (
-    <AuthGuard>
+    <>
       <div className="mb-36 m-5 space-y-10">
         <div className="space-y-3">
           <Link href="/user/tenant/applicants" className="text-grayDK">
@@ -1778,7 +1778,7 @@ const AddNewApplicantPage: NextPageWithLayout = () => {
           ) : null}
         </div>
 
-        <div className="z-50 fixed bottom-0 lg:left-72 bg-white border-t w-full h-28 flex items-center pl-10">
+        <div className="z-50 fixed bottom-0 left-0 lg:left-72 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
           {router.query.guarantor === "false" ? (
             !currentTenantForm?.tenant_id ? (
               <button onClick={addNewTenant} className="px-4 py-2 bg-greenDK text-white rounded-full">
@@ -1820,7 +1820,7 @@ const AddNewApplicantPage: NextPageWithLayout = () => {
           handleLeave={() => router.push("/user/tenant/applicants")}
         />
       )}
-    </AuthGuard>
+    </>
   );
 };
 

@@ -30,7 +30,7 @@ export function TenantFileCard({ tenantFile, refreshCallback }: TenantFileCardPr
     await updateTenantFile({
       tenantFile: currentTenantFileForm,
     });
-    console.log("updateCurrentTenantFile", tenantFile.tenant_file_id);
+    // // console.log("updateCurrentTenantFile", tenantFile.tenant_file_id);
 
     refreshCallback?.();
   }

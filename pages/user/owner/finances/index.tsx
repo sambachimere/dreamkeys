@@ -1,4 +1,4 @@
-import { useSession } from "@supabase/auth-helpers-react";
+import { useUser, useSupabaseClient } from "@supabase/auth-helpers-react";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { Tabs } from "@/components/UI/Tabs";
@@ -12,25 +12,25 @@ import { NextPageWithLayout } from "@/pages/_app";
 type Props = {};
 
 const PaymentsPage: NextPageWithLayout = ({}: Props) => {
-  const session = useSession();
+  const user = useUser();
 
   const tabsData = [
     {
       label: "Récapitulatif",
-      content: <UserSummaryFinances session={session} />,
+      content: <UserSummaryFinances user={user} />,
     },
     {
       label: "Virements reçus",
-      content: <UserReceivedTransfers session={session} />,
+      content: <UserReceivedTransfers user={user} />,
     },
     {
       label: "Prélèvements",
-      content: <UserLevies session={session} />,
+      content: <UserLevies user={user} />,
     },
   ];
 
   return (
-    <AuthGuard>
+    <>
       <div className="m-4">
         <div className="text-3xl mb-4">Mes finances</div>
 
@@ -38,7 +38,7 @@ const PaymentsPage: NextPageWithLayout = ({}: Props) => {
           <Tabs tabsData={tabsData} />
         </div>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 

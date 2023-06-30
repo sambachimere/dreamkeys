@@ -6,7 +6,7 @@ const CustomizedLabel: FunctionComponent<any> = (props: any) => {
   const { x, y, stroke, value } = props;
 
   useEffect(() => {
-    console.log("value: ", value);
+    // // console.log("value: ", value);
   }, []);
 
   return (

@@ -27,7 +27,7 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
   const [applicantFileStatus, setApplicantFileStatus] = useState(false);
 
   useEffect(() => {
-    console.log("applicant: ", applicant);
+    // // console.log("applicant: ", applicant);
     handleApplicantFileStatus();
   }, [applicant]);
 

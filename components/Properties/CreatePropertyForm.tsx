@@ -3,7 +3,7 @@ import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { classNames } from "@/utils/classNames";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useUser } from "@supabase/auth-helpers-react";
 import { useState } from "react";
 
 type CreatePropertyFormProps = {
@@ -28,7 +28,7 @@ const INITIAL_CREATE_PROPERTY_FORM_VALUE: Properties["Insert"] = {
 };
 
 export function CreatePropertyForm({ children, confirmCallback, cancelCallback }: CreatePropertyFormProps) {
-  const session = useSession();
+  const user = useUser();
   const [fetchUserProperties] = usePropertiesStore((state) => [state.fetchUserProperties]);
 
   const [tmpPropertyImageFiles, setTmpPropertyImageFiles] = useState<File[]>([]);
@@ -37,19 +37,19 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
   });
 
   async function retrieveUserProperties() {
-    if (!session?.user?.id) {
-      console.warn("No active session");
+    if (!user?.id) {
+      console.warn("No active user");
       return;
     }
 
-    fetchUserProperties({ userId: session.user.id });
+    fetchUserProperties({ userId: user.id });
   }
 
   async function handleCreateFormSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    if (!session.user.id) {
-      return console.warn("No active session");
+    if (!user.id) {
+      return console.warn("No active user");
     }
 
     // Upload files before insert new property
@@ -57,7 +57,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
       tmpPropertyImageFiles.map(async (file) => {
         // catch error and output only uploaded files
         try {
-          const uploadedFilePath = await uploadPropertyMediaFiles(session.user.id, file);
+          const uploadedFilePath = await uploadPropertyMediaFiles(user.id, file);
 
           const _property_media: PropertyMedia = {
             image_filepath: uploadedFilePath || "",
@@ -76,10 +76,10 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
       property_medias: _property_medias.filter((item) => !!item), // * to trim null element is some uploads failed
     };
 
-    console.log("[handleCreateFormSubmit] insert", propertyToInsert);
+    // // console.log("[handleCreateFormSubmit] insert", propertyToInsert);
 
     await createProperties({
-      userId: session.user.id,
+      userId: user.id,
       properties: [propertyToInsert],
     }).then(() => {
       setCreatePropertyForm({ ...INITIAL_CREATE_PROPERTY_FORM_VALUE });
@@ -90,7 +90,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
 
   function handleCreateFormChange(key: keyof Properties["Insert"], value: any) {
     if (!(key in createPropertyForm)) {
-      return console.log(`Key ${key} does not exist in creation form`);
+      return; // console.log(`Key ${key} does not exist in creation form`);
     }
 
     setCreatePropertyForm((prev) => ({ ...prev, [key]: value }));

@@ -1,3 +1,7 @@
+import { useUser } from "@supabase/auth-helpers-react";
+import type { NextPage } from "next";
+import { useEffect, useState } from "react";
+
 import { Applications, createApplication, deleteApplication, getApplicationsByUserId } from "@/services/ApplicationService";
 import { Guarantors } from "@/services/GuarantorService";
 import { Profiles } from "@/services/ProfileService";
@@ -6,9 +10,6 @@ import { getTenantFilesByUserId } from "@/services/TenantFilesService";
 import { TenantFiles } from "@/services/TenantFilesService";
 import { Tenants } from "@/services/TenantService";
 import { SUPABASE_PUBLIC_STORAGE_URL, supabase } from "@/utils/supabase";
-import { useSession } from "@supabase/auth-helpers-react";
-import type { NextPage } from "next";
-import { useEffect, useState } from "react";
 
 type TenantFileWithAllRelations = TenantFiles["Row"] & {
   tenants?: (Tenants["Row"] & {
@@ -17,24 +18,25 @@ type TenantFileWithAllRelations = TenantFiles["Row"] & {
 };
 
 const PropertiesSearchPage: NextPage = () => {
-  const session = useSession();
+  const user = useUser();
+
   const [selectedTenantFile, setSelectedTenantFile] = useState<TenantFiles["Row"]>();
   const [tenantFiles, setTenantFiles] = useState<TenantFileWithAllRelations[]>([]);
   const [properties, setProperties] = useState<Properties["Row"][]>();
   const [applications, setApplications] = useState<Applications["Row"][]>([]);
 
   useEffect(() => {
-    if (!session?.user?.id) {
-      console.log("No user id");
+    if (!user?.id) {
+      // // console.log("No user id");
       return;
     }
 
     _initialFetch();
-  }, [session?.user?.id]);
+  }, [user?.id]);
 
   function _initialFetch() {
-    if (!session?.user?.id) {
-      console.log("No user id");
+    if (!user?.id) {
+      // // console.log("No user id");
       return;
     }
 
@@ -44,7 +46,7 @@ const PropertiesSearchPage: NextPage = () => {
   }
 
   async function getTenantFiles() {
-    // const _tenantFiles = await getTenantFilesByUserId({ userId: session.user.id });
+    // const _tenantFiles = await getTenantFilesByUserId({ userId: user.id });
     const { data, error, status } = await supabase //
       .from("tenant_files")
       .select(`*, profiles(*), tenants(*, guarantors(*))`)
@@ -63,9 +65,9 @@ const PropertiesSearchPage: NextPage = () => {
   }
 
   async function getCurrentUserApplications() {
-    const data = await getApplicationsByUserId({ userId: session.user.id });
+    const data = await getApplicationsByUserId({ userId: user.id });
 
-    console.log("applications", data);
+    // // console.log("applications", data);
 
     setApplications(data as any);
   }

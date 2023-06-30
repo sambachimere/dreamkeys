@@ -1,17 +1,14 @@
 import Link from "next/link";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useSession, useUser } from "@supabase/auth-helpers-react";
 import { useState } from "react";
 import Image from "next/image";
 
 import { NewsletterForm } from "@/components/UI/NewsletterForm";
 import Logo from "@/public/logo.png";
 import { CodeAccesModal } from "@/components/UI/Modal/CodeAccesModal";
-import { SignInModal } from "@/components/UI/Modal/SignInModal";
+import { AuthModal } from "@/components/UI/Modal/AuthModal";
 
 export default function Home() {
-  const session = useSession();
-
-  console.log("current session", session);
   return <LandingPage />;
 }
 
@@ -33,7 +30,7 @@ function LandingPage({}) {
       <Image src={Logo} alt="Logo DreamKeys" className="w-[800px] px-4" />
       <div className="flex flex-col gap-10">
         <div className="flex flex-col gap-4">
-          <h1 className="text-2xl md:text-3xl text-[#1C2E41]">Nous vous contacterons au lancement !</h1>
+          <h1 className="text-2xl md:text-3xl text-[#1C2E41] px-5">Nous vous contacterons au lancement !</h1>
           <NewsletterForm />
         </div>
         <div className="px-5">
@@ -42,7 +39,7 @@ function LandingPage({}) {
         <div className="px-5">
           <button
             onClick={() => setShowModalCodeAcces(true)}
-            className="border rounded-[8px] bg-greenDK text-white text-2xl px-5 py-4"
+            className="border rounded-[8px] bg-greenDK text-white text-lg sm:text-2xl px-5 py-4 w-full"
           >
             J'ai un code d'accès à la version test
           </button>
@@ -61,7 +58,7 @@ function LandingPage({}) {
         />
       )}
       {showModalSignInAccess && (
-        <SignInModal
+        <AuthModal
           openModal={showModalSignInAccess}
           setOpenModal={setShowModalSignInAcces}
           onXMarkIconClick={(e) => {

@@ -19,13 +19,13 @@ export function PhysicalPersonGuarantorForm({
   handleOnSelectableGuarantorCardClick,
 }: Props) {
   // useEffect(() => {
-  //   console.log("formData", formData);
+  //   // console.log("formData", formData);
   // }, [formData]);
 
   return (
     <>
       <div className="px-10 pb-10 space-y-5">
-        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+        <div className="flex item-center space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Prénom</label>
             <input
@@ -49,7 +49,7 @@ export function PhysicalPersonGuarantorForm({
             />
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+        <div className="flex item-center space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Adresse e-mail</label>
             <input
@@ -73,7 +73,7 @@ export function PhysicalPersonGuarantorForm({
             />
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+        <div className="flex item-center space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Lieu de naissance</label>
             <input
@@ -112,15 +112,15 @@ export function PhysicalPersonGuarantorForm({
               value={formData?.additional_informations}
               onChange={handleGuarantorChange}
               className="rounded-[8px] w-full border border-grayDK"
-              placeholder=""
+              placeholder="Présentez-nous ce locataire et son projet de location ! (activité professionnelle, raisons de l’emménagement, etc.) DreamKeys accorde une grande importance au projet de vie de ses locataires."
             />
           </div>
         </div>
       </div>
       <hr />
       <div className="p-10 space-y-5">
-        <p className="font-semibold sm:leading-none">Quelle est la situation du garant ?</p>
-        <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+        <p className="font-semibold leading-none">Quelle est la situation du locataire ?</p>
+        <div className="grid grid-cols-3 gap-10 pb-5">
           {guarantorSituations.map((guarantorSituation) => (
             <SelectableCard
               key={guarantorSituation?.id}
@@ -134,8 +134,8 @@ export function PhysicalPersonGuarantorForm({
             </SelectableCard>
           ))}
         </div>
-        <p className="font-semibold sm:leading-none">Quelle est la nationalité du garant ?</p>
-        <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+        <p className="font-semibold leading-none">Quelle est la nationalité du locataire ?</p>
+        <div className="grid grid-cols-3 gap-10 pb-5">
           {guarantorNationalities.map((guarantorNationality) => (
             <SelectableCard
               key={guarantorNationality.id}
@@ -150,10 +150,10 @@ export function PhysicalPersonGuarantorForm({
         </div>
         {guarantorNationalities[1].selected === true ? (
           <>
-            <p className="font-semibold sm:leading-none">
-              Quelle est la durée de validité restante du titre de séjour du garant ?
+            <p className="font-semibold leading-none">
+              Quelle est la durée de validité restante du titre de séjour du locataire ?
             </p>
-            <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+            <div className="grid grid-cols-3 gap-10 pb-5">
               {guarantorResidencePermitDurations.map((guarantorResidencePermitDuration) => (
                 <SelectableCard
                   key={guarantorResidencePermitDuration.id}

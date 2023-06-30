@@ -3,7 +3,7 @@ import { Dispatch, SetStateAction, useState } from "react";
 import router from "next/router";
 
 import { Modal } from "./Modal";
-import Login from "@/components/User/Login";
+import AuthForm from "@/components/User/AuthForm";
 
 type Props = {
   onXMarkIconClick: (e) => void;
@@ -13,7 +13,7 @@ type Props = {
   handleSubmitCode: () => void;
 };
 
-export function SignInModal({ openModal, setOpenModal, onXMarkIconClick, handleEnterCode, handleSubmitCode }: Props) {
+export function AuthModal({ openModal, setOpenModal, onXMarkIconClick, handleEnterCode, handleSubmitCode }: Props) {
   const [code, setCode] = useState("");
 
   function handleSubmit(e) {
@@ -27,6 +27,7 @@ export function SignInModal({ openModal, setOpenModal, onXMarkIconClick, handleE
     <Modal
       showModal={openModal}
       setShowModal={setOpenModal}
+      backdropClassnames="overflow-y-auto"
       className="w-full sm:w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
     >
       <div className="w-full">
@@ -37,8 +38,7 @@ export function SignInModal({ openModal, setOpenModal, onXMarkIconClick, handleE
             aria-hidden="true"
           />
         </div>
-        <p className="font-semibold text-2xl pb-10 text-greenDK">Connectez-vous afin d'accéder à votre compte</p>
-        <Login />
+        <AuthForm />
       </div>
     </Modal>
   );

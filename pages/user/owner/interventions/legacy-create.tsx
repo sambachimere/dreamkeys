@@ -17,11 +17,8 @@ import { getIncidentIconByType, trimInterventionRelations } from "@/utils/Interv
 import { classNames } from "@/utils/classNames";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
 import { ChevronLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
-import {
-  PlusIcon,
-  TrashIcon,
-} from "@heroicons/react/24/outline";
-import { useSession } from "@supabase/auth-helpers-react";
+import { PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { useSession, useUser } from "@supabase/auth-helpers-react";
 import type { NextPage } from "next";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -37,7 +34,8 @@ const INITIAL_INTERVENTION_FORM: Intervention["Insert"] = {
 type TmpMediaWithDescription = { file: File; description: string };
 
 const CreateInterventionPage: NextPage = () => {
-  const session = useSession();
+  const user = useUser();
+
   const { t } = useTranslation();
 
   const [userProperties, fetchUserProperties] = usePropertiesStore((state) => [state.userProperties, state.fetchUserProperties]);
@@ -52,16 +50,16 @@ const CreateInterventionPage: NextPage = () => {
   const [tmpInterventionMedias, setTmpInterventionMedias] = useState<TmpMediaWithDescription[]>([]);
 
   useEffect(() => {
-    if (!session) {
+    if (!user) {
       return;
     }
 
     initialFetches();
-  }, [session?.user?.id]);
+  }, [user?.id]);
 
   function initialFetches() {
-    fetchUserProperties({ userId: session.user.id });
-    fetchUserInterventions({ userId: session.user.id });
+    fetchUserProperties({ userId: user.id });
+    fetchUserInterventions({ userId: user.id });
   }
 
   function handleLoadTmpInterventionMedias(e: React.ChangeEvent<HTMLInputElement>) {
@@ -84,7 +82,7 @@ const CreateInterventionPage: NextPage = () => {
 
   async function createIntervention() {
     if (!createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id) {
-      console.log("incomplete form");
+      // // console.log("incomplete form");
       return;
     }
 
@@ -421,7 +419,7 @@ const CreateInterventionPage: NextPage = () => {
                 key={`intervention-${intervention.intervention_id}`}
                 intervention={intervention}
                 refetchCallback={() => {
-                  console.log("[refetchCallback] re-fetchInterventionList()");
+                  // // console.log("[refetchCallback] re-fetchInterventionList()");
                   initialFetches();
                 }}
               />
@@ -467,7 +465,7 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
     fetchInterventionFiles();
 
     return () => {
-      console.log("revokedObjectURLs");
+      // // console.log("revokedObjectURLs");
       URL.revokeObjectURL(quotationFileURL);
       URL.revokeObjectURL(interventionBillFileURL);
 
@@ -478,7 +476,7 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
   }, [intervention]);
 
   async function handleTmpQuotationFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    console.log("handleTmpQuotationFileUpload", e);
+    // // console.log("handleTmpQuotationFileUpload", e);
     const files: FileList = e.target.files;
 
     if (!files || files.length === 0) {
@@ -520,7 +518,7 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
   }
 
   async function handleTmpInterventionBillFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    console.log("handleTmpInterventionBillFileUpload", e);
+    // // console.log("handleTmpInterventionBillFileUpload", e);
     const files: FileList = e.target.files;
 
     if (!files || files.length === 0) {
@@ -602,7 +600,7 @@ function InterventionCard({ intervention, refetchCallback }: InterventionCardPro
     const file = new Blob([blob], { type: "application/pdf" });
     const fileURL = URL.createObjectURL(file);
 
-    console.log("[getInterventionFile]", { filename, blob, fileURL });
+    // // console.log("[getInterventionFile]", { filename, blob, fileURL });
     return fileURL;
   }
 

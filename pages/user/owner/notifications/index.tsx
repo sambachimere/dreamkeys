@@ -45,7 +45,7 @@ const NotificationsPage: NextPageWithLayout = () => {
   }
 
   function handleChange(e, stateToChange) {
-    console.log("e", e.target.id);
+    // // console.log("e", e.target.id);
     if (stateToChange === "categories") {
       setCategories((prev) => {
         return prev.map((category) => {
@@ -74,7 +74,7 @@ const NotificationsPage: NextPageWithLayout = () => {
   }
 
   return (
-    <AuthGuard>
+    <>
       <div className="m-4 space-y-5">
         <div className="text-3xl">Centre de notifications</div>
 
@@ -182,7 +182,7 @@ const NotificationsPage: NextPageWithLayout = () => {
           ))}
         </div>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 

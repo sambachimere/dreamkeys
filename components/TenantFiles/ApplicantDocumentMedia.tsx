@@ -36,7 +36,7 @@ export function ApplicantDocumentMediaFile({
   setDisplayMissingDocumentMediaFileInput,
 }: Props) {
   // useEffect(() => {
-  //   console.log("applicantData", applicantData);
+  //   // console.log("applicantData", applicantData);
   // }, [applicantData]);
 
   return (

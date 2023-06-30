@@ -10,7 +10,7 @@ import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { classNames } from "@/utils/classNames";
 import { PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useUser } from "@supabase/auth-helpers-react";
 import { set } from "date-fns";
 import { useState } from "react";
 import { toast } from "react-hot-toast";
@@ -22,7 +22,7 @@ type UpdatePropertyFormProps = {
 };
 
 export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }: UpdatePropertyFormProps) {
-  const session = useSession();
+  const user = useUser();
   const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
 
   const [updatePropertyForm, setUpdatePropertyForm] = useState<Properties["Update"]>({
@@ -33,8 +33,8 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
   async function handleUpdateFormSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    if (!session.user.id) {
-      return console.warn("No user session");
+    if (!user.id) {
+      return console.warn("No user user");
     }
 
     // Upload files before insert new property
@@ -42,7 +42,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
       tmpPropertyImageFiles.map(async (file, i) => {
         // catch error and output only uploaded files
         try {
-          const uploadedFilePath = await uploadPropertyMediaFiles(session.user.id, file);
+          const uploadedFilePath = await uploadPropertyMediaFiles(user.id, file);
 
           const _propertyMedia: PropertyMedia = {
             description: null,
@@ -70,7 +70,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
 
     try {
       await updateProperties({
-        userId: session.user.id,
+        userId: user.id,
         property: _newProperty,
       });
 
@@ -87,7 +87,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
 
   function handleUpdateFormChange(key: keyof Properties["Update"], value: any) {
     if (!(key in updatePropertyForm)) {
-      return console.log(`Key ${key} does not exist in creation form`);
+      // return // console.log(`Key ${key} does not exist in creation form`);
     }
 
     setUpdatePropertyForm((prev) => ({ ...prev, [key]: value }));
@@ -109,13 +109,13 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
 
   async function handleDeleteImageFile(propertyMedia: PropertyMedia) {
     try {
-      console.log("handleDeleteImageFile", { propertyMedia });
+      // // console.log("handleDeleteImageFile", { propertyMedia });
 
       const _toDeletePropertyMedia = selectedProperty.property_medias.find(
         (_propertyMedia: PropertyMedia) => _propertyMedia.image_filepath === propertyMedia.image_filepath
       ) as PropertyMedia;
 
-      console.log({ _toDeletePropertyMedia });
+      // // console.log({ _toDeletePropertyMedia });
 
       if (!_toDeletePropertyMedia) {
         return console.warn("No property media found");
@@ -124,7 +124,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
       await deletePropertyMediaFiles([propertyMedia.image_filepath]);
 
       const _newPropertyMedias = selectedProperty.property_medias.filter((_propertyMedia: PropertyMedia) => {
-        console.log({ a: _propertyMedia.image_filepath, b: _toDeletePropertyMedia.description });
+        // // console.log({ a: _propertyMedia.image_filepath, b: _toDeletePropertyMedia.description });
         return _propertyMedia.image_filepath !== _toDeletePropertyMedia.image_filepath;
       });
       const _newProperty: Properties["Update"] = {
@@ -132,13 +132,13 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
         property_medias: _newPropertyMedias,
       };
 
-      console.log({ _newPropertyMedias });
+      // // console.log({ _newPropertyMedias });
 
       if ("properties_documents" in _newProperty) delete _newProperty["properties_documents"];
       if ("applications" in _newProperty) delete _newProperty["applications"];
 
       await updateProperties({
-        userId: session.user.id,
+        userId: user.id,
         property: _newProperty,
       });
 

@@ -25,7 +25,7 @@ const ApplicationDetailsPage: NextPage = () => {
 
   async function handleApplicationStatusChange(status: ApplicationStatuses) {
     if (!application) {
-      console.log("No application found");
+      // // console.log("No application found");
       return;
     }
 

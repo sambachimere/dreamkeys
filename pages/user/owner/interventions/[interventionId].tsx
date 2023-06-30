@@ -1,6 +1,7 @@
 import { StatusCardInput, StatusCards } from "@/components/UI/StatusCard/StatusCard";
 import {
   Intervention,
+  deleteInterventionById,
   deleteInterventionFile,
   downloadInterventionFile,
   updateInterventionById,
@@ -13,7 +14,7 @@ import { getIncidentIconByType, trimInterventionRelations } from "@/utils/Interv
 import { DocumentStatus } from "@/utils/PropertiesDocumentsUtils";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 import { MagnifyingGlassIcon, PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useSession, useUser } from "@supabase/auth-helpers-react";
 import { format } from "date-fns";
 import type { NextPage } from "next";
 import Link from "next/link";
@@ -82,7 +83,8 @@ const INITIAL_STATUSES: StatusCardInput[] = [
 ];
 
 const InterventionDetailsPage: NextPageWithLayout = () => {
-  const session = useSession();
+  const user = useUser();
+
   const router = useRouter();
   const { t } = useTranslation();
 
@@ -114,12 +116,12 @@ const InterventionDetailsPage: NextPageWithLayout = () => {
   }
 
   useEffect(() => {
-    if (!interventionId || !session?.user?.id) {
+    if (!interventionId || !user?.id) {
       return;
     }
 
-    fetchUserInterventionById({ userId: session?.user?.id, interventionId: Number(interventionId) });
-  }, [session?.user?.id, interventionId]);
+    fetchUserInterventionById({ userId: user?.id, interventionId: Number(interventionId) });
+  }, [user?.id, interventionId]);
 
   useEffect(() => {
     if (!selectedIntervention) {
@@ -298,7 +300,7 @@ const InterventionDetailsPage: NextPageWithLayout = () => {
       });
 
       if (updatedIntervention) {
-        fetchUserInterventionById({ userId: session?.user?.id, interventionId: Number(interventionId) });
+        fetchUserInterventionById({ userId: user?.id, interventionId: Number(interventionId) });
       }
     } catch (error) {
       console.error(error);
@@ -317,20 +319,20 @@ const InterventionDetailsPage: NextPageWithLayout = () => {
         intervention: _trimmedSelectedIntervention,
       });
 
-      fetchUserInterventionById({ userId: session?.user?.id, interventionId: Number(interventionId) });
+      fetchUserInterventionById({ userId: user?.id, interventionId: Number(interventionId) });
     } catch (error) {
       console.error(error);
     }
   }
 
   async function handleMediasUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    console.log(e.target.files);
+    // // console.log(e.target.files);
     if (!e.target.files) {
       return;
     }
 
     const files: File[] = Array.from(e.target.files);
-    console.log({ handleMediasUploa: files });
+    // // console.log({ handleMediasUploa: files });
 
     // Upload files before insert new property
     const _newPropertyMedias: MediaWithDescription[] = await Promise.all(
@@ -363,7 +365,7 @@ const InterventionDetailsPage: NextPageWithLayout = () => {
         intervention: _trimmedSelectedIntervention,
       });
 
-      fetchUserInterventionById({ userId: session?.user?.id, interventionId: Number(interventionId) });
+      fetchUserInterventionById({ userId: user?.id, interventionId: Number(interventionId) });
     } catch (error) {
       console.error("handleMediasUpload error: ", error);
     }
@@ -375,7 +377,7 @@ const InterventionDetailsPage: NextPageWithLayout = () => {
         (media: MediaWithDescription) => media.filepath === filepath
       ) as MediaWithDescription;
 
-      console.log({ _toDeleteInterventionMedia });
+      // // console.log({ _toDeleteInterventionMedia });
 
       if (!_toDeleteInterventionMedia) {
         return console.warn("No property media found");
@@ -395,7 +397,7 @@ const InterventionDetailsPage: NextPageWithLayout = () => {
         intervention: _trimmedSelectedIntervention,
       });
 
-      fetchUserInterventionById({ userId: session?.user?.id, interventionId: Number(interventionId) });
+      fetchUserInterventionById({ userId: user?.id, interventionId: Number(interventionId) });
     } catch (error) {
       console.error("handleMediasDelete error: ", error);
     }
@@ -415,11 +417,29 @@ const InterventionDetailsPage: NextPageWithLayout = () => {
 
       toast.success("Description de l'intervention mise à jour");
 
-      fetchUserInterventionById({ userId: session?.user?.id, interventionId: Number(interventionId) });
+      fetchUserInterventionById({ userId: user?.id, interventionId: Number(interventionId) });
       setShowUpdateInterventionCause(false);
     } catch (error) {
       toast.error("Erreur lors de la mise à jour de la description de l'intervention");
       console.error("handleUpdateInterventionCause error: ", error);
+    }
+  }
+
+  async function handleDeleteIntervention() {
+    try {
+      // delete all interventions medias
+      await Promise.all(
+        selectedIntervention.intervention_medias.map(async (media: MediaWithDescription) => {
+          await deleteInterventionFile(media.filepath);
+        })
+      );
+
+      await deleteInterventionById({ interventionId: selectedIntervention.intervention_id });
+      toast.success("Intervention supprimée");
+      router.push("/user/owner/interventions");
+    } catch (error) {
+      toast.error("Erreur lors de la suppression de l'intervention");
+      console.error("handleDeleteIntervention error: ", error);
     }
   }
 
@@ -431,6 +451,13 @@ const InterventionDetailsPage: NextPageWithLayout = () => {
     <div className="flex flex-col justify-center p-4">
       <header className="flex justify-between items-center mb-8">
         <h2 className="text-4xl">Détails de l'intervention</h2>
+
+        <div>
+          <button className="flex justify-center items-center gap-1 hover:text-greenDK">
+            <p>(Manager only)</p>
+            <TrashIcon className="w-8 h-8 text-redDK" onClick={handleDeleteIntervention} />
+          </button>
+        </div>
       </header>
 
       <Link href="/user/owner/interventions" className="flex items-center text-grayDK hover:text-greenDK -translate-x-1 mb-6">

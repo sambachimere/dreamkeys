@@ -9,7 +9,7 @@ const UserEditProfilePage: NextPageWithLayout = () => {
   const [openDeleteAccordion, setOpenDeleteAccordion] = useState(false);
 
   return (
-    <AuthGuard>
+    <>
       <div className="m-5 space-y-10">
         <h1 className="text-3xl sm:text-5xl font-semibold">Mon compte</h1>
 
@@ -56,7 +56,7 @@ const UserEditProfilePage: NextPageWithLayout = () => {
           ) : null}
         </div>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 
@@ -87,7 +87,7 @@ function MyAccountForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log(formData);
+    // console.log(formData);
   };
 
   return (

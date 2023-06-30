@@ -78,7 +78,7 @@ const TenantFileDetails: NextPage = () => {
 
   async function getCurrentTenantFile() {
     if (!router.query.tenantFileId) {
-      console.log("No tenantFileId");
+      // // console.log("No tenantFileId");
       return;
     }
 
@@ -89,7 +89,7 @@ const TenantFileDetails: NextPage = () => {
 
   async function getTenants() {
     if (!router.query.tenantFileId) {
-      console.log("No tenantFileId");
+      // // console.log("No tenantFileId");
       return;
     }
 
@@ -99,26 +99,26 @@ const TenantFileDetails: NextPage = () => {
   }
 
   async function addNewTenant() {
-    console.log("createTenant", tenantForm);
+    // // console.log("createTenant", tenantForm);
     await createTenant({ tenantFileId: tenantForm.tenant_file_id, tenant: tenantForm });
     _initialLoad();
   }
 
   async function getGuarantors() {
     if (!router.query.tenantFileId) {
-      console.log("No tenantFileId");
+      // // console.log("No tenantFileId");
       return;
     }
 
     const tenantFileId = router.query.tenantFileId;
     const guarantors = await getGuarantorsByTenantFileId({ tenantFileId: tenantFileId });
 
-    console.log("guarantors", guarantors);
+    // // console.log("guarantors", guarantors);
     setGuarantors(guarantors);
   }
 
   async function addNewGuarantor() {
-    console.log("createGuarantor", guarantorForm);
+    // // console.log("createGuarantor", guarantorForm);
     await createGuarantor({ guarantor: guarantorForm });
     _initialLoad();
   }

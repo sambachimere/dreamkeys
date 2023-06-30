@@ -1,11 +1,12 @@
 import { adminAuthSupabase, supabase } from "@/utils/supabase";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useUser } from "@supabase/auth-helpers-react";
 import { Auth } from "@supabase/auth-ui-react";
 import { ThemeSupa } from "@supabase/auth-ui-shared";
 import { FC, PropsWithChildren, useState } from "react";
 
 export const AuthGuard: FC<PropsWithChildren> = ({ children }) => {
-  const session = useSession();
+  const user = useUser();
+
   const [showAdminForm, setShowAdminForm] = useState(false);
   const [userForm, setUserForm] = useState({
     email: "",
@@ -15,7 +16,7 @@ export const AuthGuard: FC<PropsWithChildren> = ({ children }) => {
   async function createAutoConfirmAccount(e: React.FormEvent) {
     e.preventDefault();
 
-    console.log("createAutoConfirmAccount", userForm);
+    // // console.log("createAutoConfirmAccount", userForm);
 
     const { data, error } = await adminAuthSupabase.createUser({
       email: userForm.email,
@@ -28,11 +29,11 @@ export const AuthGuard: FC<PropsWithChildren> = ({ children }) => {
       alert(error);
     }
 
-    console.log("createAutoConfirmAccount done", { data, error });
+    // // console.log("createAutoConfirmAccount done", { data, error });
     alert("user created ✅");
   }
 
-  return !session ? (
+  return !user ? (
     <div className="text-white p-4">
       <button onClick={() => setShowAdminForm((curr) => !curr)}>{showAdminForm ? "Hide" : "Show"} admin form</button>
 

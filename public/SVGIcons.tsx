@@ -2489,7 +2489,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
           fill="none"
         ></rect>
         <g id="Groupe_6942" data-name="Groupe 6942" transform="translate(800.023 700.875)">
-          <g id="Rectangle_676" data-name="Rectangle 676" fill="#fff" stroke="#bcbcbc" stroke-width="1">
+          <g id="Rectangle_676" data-name="Rectangle 676" fill="#fff" stroke="#bcbcbc" strokeWidth="1">
             <rect width="77.955" height="110.25" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="76.955" height="109.25" fill="none"></rect>
           </g>
@@ -2498,8 +2498,8 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             data-name="attestation d’emploi"
             transform="translate(37.5 12.5)"
             fill="#bcbcbc"
-            font-size="4"
-            font-family="VarelaRound-Regular, Varela Round"
+            fontSize="4"
+            fontFamily="VarelaRound-Regular, Varela Round"
           >
             <tspan x="-24.114" y="0">
               ATTESTATION D’EMPLOI
@@ -2512,7 +2512,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 19.5)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_432"
@@ -2521,7 +2521,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 26.25)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_434"
@@ -2530,7 +2530,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 33)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_431"
@@ -2539,7 +2539,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 22.5)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_433"
@@ -2548,7 +2548,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 30)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_435"
@@ -2557,7 +2557,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 36.75)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_436"
@@ -2566,7 +2566,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 43.5)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_438"
@@ -2575,7 +2575,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 57)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_439"
@@ -2584,7 +2584,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 71.25)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_440"
@@ -2593,7 +2593,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 74.25)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_441"
@@ -2602,7 +2602,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 78)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_437"
@@ -2611,10 +2611,10 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
             transform="translate(6.75 50.25)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g id="Groupe_6747" data-name="Groupe 6747" transform="translate(30 67.5)">
-            <g id="Ellipse_85" data-name="Ellipse 85" fill="none" stroke="#bcbcbc" stroke-width="1">
+            <g id="Ellipse_85" data-name="Ellipse 85" fill="none" stroke="#bcbcbc" strokeWidth="1">
               <ellipse cx="8.25" cy="8.625" rx="8.25" ry="8.625" stroke="none"></ellipse>
               <ellipse cx="8.25" cy="8.625" rx="7.75" ry="8.125" fill="none"></ellipse>
             </g>
@@ -2624,7 +2624,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
               transform="translate(1.352 1.751)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             >
               <circle cx="6.891" cy="6.891" r="6.891" stroke="none"></circle>
               <circle cx="6.891" cy="6.891" r="6.391" fill="none"></circle>
@@ -2636,7 +2636,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
               transform="translate(3.75 9)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
             <line
               id="Ligne_443"
@@ -2645,7 +2645,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
               transform="translate(5.25 6.75)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
             <line
               id="Ligne_444"
@@ -2654,7 +2654,7 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
               transform="translate(5.25 11.25)"
               fill="none"
               stroke="#bcbcbc"
-              stroke-width="1"
+              strokeWidth="1"
             ></line>
           </g>
         </g>
@@ -2677,8 +2677,8 @@ export const SVGAutreDocument = ({ className }: { className?: string }) => {
 DOCUMENT"
               transform="translate(38.977 17.655)"
               fill="#bcbcbc"
-              font-size="5"
-              font-family="VarelaRound-Regular, Varela Round"
+              fontSize="5"
+              fontFamily="VarelaRound-Regular, Varela Round"
             >
               <tspan x="-8.61" y="0">
                 AUTRE
@@ -2694,7 +2694,7 @@ DOCUMENT"
                 transform="translate(-0.875)"
                 fill="none"
                 stroke="#bcbcbc"
-                stroke-width="1"
+                strokeWidth="1"
               >
                 <circle cx="22.5" cy="22.5" r="22.5" stroke="none"></circle>
                 <circle cx="22.5" cy="22.5" r="22" fill="none"></circle>
@@ -2704,8 +2704,8 @@ DOCUMENT"
                 data-name="?"
                 transform="translate(21.625 28.501)"
                 fill="#bcbcbc"
-                font-size="18"
-                font-family="VarelaRound-Regular, Varela Round"
+                fontSize="18"
+                fontFamily="VarelaRound-Regular, Varela Round"
               >
                 <tspan x="-4.473" y="0">
                   ?
@@ -2720,7 +2720,7 @@ DOCUMENT"
             transform="translate(706.421 745.398)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_762"
@@ -2729,7 +2729,7 @@ DOCUMENT"
             transform="translate(706.421 748.844)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_763"
@@ -2738,7 +2738,7 @@ DOCUMENT"
             transform="translate(706.421 752.289)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
         </g>
       </g>
@@ -3015,7 +3015,7 @@ export function IdentityCardIcon() {
             transform="translate(54.75)"
             fill="#fff"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <path d="M0,0H50.682a5,5,0,0,1,5,5V73.75a5,5,0,0,1-5,5H0a0,0,0,0,1,0,0V0A0,0,0,0,1,0,0Z" stroke="none"></path>
             <path
@@ -3029,7 +3029,7 @@ export function IdentityCardIcon() {
             transform="translate(83.482 72.66) rotate(-90)"
             fill="#fff"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <path
               d="M7.612,0h0a7.612,7.612,0,0,1,7.612,7.612v4.567a0,0,0,0,1,0,0H0a0,0,0,0,1,0,0V7.612A7.612,7.612,0,0,1,7.612,0Z"
@@ -3047,7 +3047,7 @@ export function IdentityCardIcon() {
             transform="translate(103.782 75.705) rotate(-90)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_452"
@@ -3056,7 +3056,7 @@ export function IdentityCardIcon() {
             transform="translate(64.493 35.39)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_597"
@@ -3065,7 +3065,7 @@ export function IdentityCardIcon() {
             transform="translate(64.493 11.29)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_594"
@@ -3074,7 +3074,7 @@ export function IdentityCardIcon() {
             transform="translate(60.808 63.606)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_596"
@@ -3083,7 +3083,7 @@ export function IdentityCardIcon() {
             transform="translate(58.385 21.202)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_595"
@@ -3092,7 +3092,7 @@ export function IdentityCardIcon() {
             transform="translate(63.884 75.705) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_453"
@@ -3101,7 +3101,7 @@ export function IdentityCardIcon() {
             transform="translate(70.5 51.517) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_454"
@@ -3110,7 +3110,7 @@ export function IdentityCardIcon() {
             transform="translate(73.529 51.509) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_456"
@@ -3119,7 +3119,7 @@ export function IdentityCardIcon() {
             transform="translate(76.558 31.14)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_457"
@@ -3128,7 +3128,7 @@ export function IdentityCardIcon() {
             transform="translate(79.586 35.997)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_598"
@@ -3137,7 +3137,7 @@ export function IdentityCardIcon() {
             transform="translate(82.615 51.517) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_599"
@@ -3146,7 +3146,7 @@ export function IdentityCardIcon() {
             transform="translate(88.673 51.517) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_600"
@@ -3155,7 +3155,7 @@ export function IdentityCardIcon() {
             transform="translate(91.702 32.961)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_601"
@@ -3164,7 +3164,7 @@ export function IdentityCardIcon() {
             transform="translate(94.731 36.3)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_455"
@@ -3172,7 +3172,7 @@ export function IdentityCardIcon() {
             transform="translate(76.558 11.29)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_602"
@@ -3180,7 +3180,7 @@ export function IdentityCardIcon() {
             transform="translate(88.673 10.048)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_603"
@@ -3188,7 +3188,7 @@ export function IdentityCardIcon() {
             transform="translate(91.702 13.702)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_604"
@@ -3196,7 +3196,7 @@ export function IdentityCardIcon() {
             transform="translate(94.731 17.264)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_449"
@@ -3205,7 +3205,7 @@ export function IdentityCardIcon() {
             transform="translate(106.827 75.705) rotate(-90)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g
             id="Ellipse_87"
@@ -3213,7 +3213,7 @@ export function IdentityCardIcon() {
             transform="translate(71.687 70.833) rotate(-90)"
             fill="#fff"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <circle cx="6.09" cy="6.09" r="6.09" stroke="none"></circle>
             <circle cx="6.09" cy="6.09" r="5.59" fill="none"></circle>
@@ -3224,7 +3224,7 @@ export function IdentityCardIcon() {
             transform="translate(68.311 75.705) rotate(-90)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="21.314" height="27.403" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="20.314" height="26.403" fill="none"></rect>
@@ -3235,7 +3235,7 @@ export function IdentityCardIcon() {
             transform="translate(64.561 7.455) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="4.064" height="31.153" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="3.064" height="30.153" fill="none"></rect>
@@ -3246,7 +3246,7 @@ export function IdentityCardIcon() {
             transform="translate(57.811 7.455) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="4.064" height="4.153" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="3.064" height="3.153" fill="none"></rect>
@@ -3268,7 +3268,7 @@ export function IdentityCardIcon() {
             transform="translate(36.061 32.955) rotate(-90)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="22.814" height="15.403" rx="2" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="21.814" height="14.403" rx="1.5" fill="none"></rect>
@@ -3280,7 +3280,7 @@ export function IdentityCardIcon() {
             transform="translate(33.635 22.54)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_650"
@@ -3289,7 +3289,7 @@ export function IdentityCardIcon() {
             transform="translate(33.635 45.79)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_658"
@@ -3298,7 +3298,7 @@ export function IdentityCardIcon() {
             transform="translate(3.635 54.04)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_659"
@@ -3307,7 +3307,7 @@ export function IdentityCardIcon() {
             transform="translate(5.885 63.79)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_660"
@@ -3316,7 +3316,7 @@ export function IdentityCardIcon() {
             transform="translate(8.135 51.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_661"
@@ -3325,7 +3325,7 @@ export function IdentityCardIcon() {
             transform="translate(10.385 45.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_662"
@@ -3334,7 +3334,7 @@ export function IdentityCardIcon() {
             transform="translate(12.635 56.29)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_663"
@@ -3343,7 +3343,7 @@ export function IdentityCardIcon() {
             transform="translate(14.885 51.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_664"
@@ -3352,7 +3352,7 @@ export function IdentityCardIcon() {
             transform="translate(17.135 43.54)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_665"
@@ -3361,7 +3361,7 @@ export function IdentityCardIcon() {
             transform="translate(19.385 54.04)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_666"
@@ -3370,7 +3370,7 @@ export function IdentityCardIcon() {
             transform="translate(21.635 60.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_651"
@@ -3379,7 +3379,7 @@ export function IdentityCardIcon() {
             transform="translate(35.885 51.79)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_652"
@@ -3388,7 +3388,7 @@ export function IdentityCardIcon() {
             transform="translate(38.135 39.04)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_653"
@@ -3397,7 +3397,7 @@ export function IdentityCardIcon() {
             transform="translate(40.385 55.54)"
             fill="none"
             stroke="#bcbcbc"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_654"
@@ -3406,7 +3406,7 @@ export function IdentityCardIcon() {
             transform="translate(44.135 60.79)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_655"
@@ -3415,7 +3415,7 @@ export function IdentityCardIcon() {
             transform="translate(46.385 58.54)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_656"
@@ -3424,7 +3424,7 @@ export function IdentityCardIcon() {
             transform="translate(48.635 56.29)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <line
             id="Ligne_657"
@@ -3433,7 +3433,7 @@ export function IdentityCardIcon() {
             transform="translate(50.885 58.54)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           ></line>
           <g
             id="Rectangle_777"
@@ -3441,7 +3441,7 @@ export function IdentityCardIcon() {
             transform="translate(17.311 7.455) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="4.064" height="31.153" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="3.064" height="30.153" fill="none"></rect>
@@ -3452,7 +3452,7 @@ export function IdentityCardIcon() {
             transform="translate(3.811 7.455) rotate(-90)"
             fill="none"
             stroke="#eaeaea"
-            stroke-width="1"
+            strokeWidth="1"
           >
             <rect width="4.064" height="4.153" stroke="none"></rect>
             <rect x="0.5" y="0.5" width="3.064" height="3.153" fill="none"></rect>

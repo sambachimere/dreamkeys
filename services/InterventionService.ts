@@ -8,8 +8,10 @@ import { Payments } from "./PaymentsService";
 export type Intervention = Database["public"]["Tables"]["interventions"];
 export type InterventionWithAllRelations = Intervention["Row"] & {
   properties: Properties["Row"];
-  tenant_files?: TenantFiles["Row"][];
-  payments?: Payments["Row"][];
+  // tenant_files?: TenantFiles["Row"][];
+  tenant_files?: any;
+  // payments?: Payments["Row"][];
+  payments?: any;
 };
 
 export async function getInterventionById(params: { interventionId: Intervention["Row"]["intervention_id"] }) {
@@ -28,6 +30,8 @@ export async function getInterventionById(params: { interventionId: Intervention
     console.warn(error);
     throw error;
   }
+
+  // console.log("InterventionWithAllRelations: ", data);
 
   return data as InterventionWithAllRelations;
 }

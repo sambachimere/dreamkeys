@@ -57,7 +57,7 @@ export function NewsletterForm() {
 
   return (
     <main className="w-full">
-      <form onSubmit={handleOnSubmit} className="flex flex-col sm:flex-row text-2xl text-[#D96051] mx-5">
+      <form onSubmit={handleOnSubmit} className="flex flex-col sm:flex-row text-lg sm:text-2xl text-[#D96051] mx-5">
         <input
           id="email"
           type="email"
@@ -66,7 +66,7 @@ export function NewsletterForm() {
           onChange={handleOnChange}
           required
           value={inputs.email}
-          className="text-2xl w-full border border-[#D96051] bg-white px-4 py-2 text-center xl:text-start text-[#D96051] focus:text-[#D96051] focus:outline-none focus:ring-2 focus:ring-[#D96051] focus:border-transparent"
+          className="text-lg sm:text-2xl w-full border border-[#D96051] bg-white px-4 py-2 text-center xl:text-start text-[#D96051] focus:text-[#D96051] focus:outline-none focus:ring-2 focus:ring-[#D96051] focus:border-transparent"
         />
 
         <button

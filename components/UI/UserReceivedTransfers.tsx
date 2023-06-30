@@ -3,24 +3,22 @@ import { useEffect, useState } from "react";
 import { getOwnerGains } from "@/services/PaymentsService";
 
 type Props = {
-  session: any;
+  user: any;
 };
 
-export function UserReceivedTransfers({ session }: Props) {
+export function UserReceivedTransfers({ user }: Props) {
   const [gains, setGains] = useState([]);
 
   useEffect(() => {
-    if (!session?.user?.id) {
+    if (!user) {
       return;
     }
 
-    console.log("user id: ", session.user.id);
-
     retrieveOwnerGains();
-  }, [session]);
+  }, [user]);
 
   async function retrieveOwnerGains() {
-    const _gains: any[] = await getOwnerGains({ ownerId: session.user.id });
+    const _gains: any[] = await getOwnerGains({ ownerId: user.id });
 
     if (!_gains) {
       return console.warn("No property retrieved");

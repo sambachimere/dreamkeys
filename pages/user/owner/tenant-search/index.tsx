@@ -2,7 +2,7 @@ import { ApplicationWithAllRelations, Applications, getApplicationsByOwnerId } f
 import { PropertiesWithAllRelations, getUserPropertiesWithAllRelations } from "@/services/PropertiesService";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useUser } from "@supabase/auth-helpers-react";
 import { format } from "date-fns";
 import type { NextPage } from "next";
 import Link from "next/link";
@@ -10,21 +10,22 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 
 const TenantSearchPage: NextPage = () => {
-  const session = useSession();
+  const user = useUser();
+
   const router = useRouter();
   const [properties, setProperties] = useState<PropertiesWithAllRelations[]>([]);
 
   useEffect(() => {
-    if (!session?.user?.id) {
-      console.log("No user id");
+    if (!user?.id) {
+      // // console.log("No user id");
       return;
     }
 
     getOwnerApplicationsByProperty();
-  }, [session?.user?.id]);
+  }, [user?.id]);
 
   async function getOwnerApplicationsByProperty() {
-    const data = await getUserPropertiesWithAllRelations({ userId: session.user.id });
+    const data = await getUserPropertiesWithAllRelations({ userId: user.id });
     setProperties(data || []);
   }
 

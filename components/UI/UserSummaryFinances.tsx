@@ -14,29 +14,31 @@ import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
 import { ProfitChart } from "@/components/UI/ProfitChart";
 
 type Props = {
-  session: any;
+  user: any;
 };
 
-export function UserSummaryFinances({ session }: Props) {
+export function UserSummaryFinances({ user }: Props) {
   const [properties, setProperties] = useState([]);
   const [monthlyProfitsByPeriod, setMonthlyProfitsByPeriod] = useState([]);
   const [chartData, setChartData] = useState([]);
 
   useEffect(() => {
-    if (!session?.user?.id) {
+    if (!user) {
       return;
     }
 
+    // // console.log("User:", user);
+
     retrieveOwnerProperties();
-    retrieveOwnerProfitsByPeriod(2023, 1, 2023, 5, session.user.id);
-  }, [session.user.id]);
+    retrieveOwnerProfitsByPeriod(2023, 1, 2023, 5, user.id);
+  }, [user]);
 
   useEffect(() => {
-    console.log("Properties:", properties);
+    // // console.log("Properties:", properties);
   }, [properties]);
 
   async function retrieveOwnerProperties() {
-    const _properties = await getUserProperties({ userId: session.user.id });
+    const _properties = await getUserProperties({ userId: user.id });
     if (!_properties) {
       return console.warn("No property retrieved");
     }
@@ -47,7 +49,7 @@ export function UserSummaryFinances({ session }: Props) {
         new Date().getFullYear(),
         new Date().getMonth(),
         _properties[i].property_id,
-        session.user.id
+        user.id
       );
       const { gainsByPropertyByPeriod, typeOfGains } = await retrieveOwnerGainsByPropertyByPeriod(
         2023,
@@ -55,7 +57,7 @@ export function UserSummaryFinances({ session }: Props) {
         2023,
         5,
         _properties[i].property_id,
-        session.user.id
+        user.id
       );
       const { profitsByPropertyByPeriod } = await retrieveOwnerProfitsByPropertyByPeriod(
         2023,
@@ -63,7 +65,7 @@ export function UserSummaryFinances({ session }: Props) {
         2023,
         5,
         _properties[i].property_id,
-        session.user.id
+        user.id
       );
       const { spendingsByPropertyByPeriod, typeOfSpendings } = await retrieveOwnerSpendingsByPropertyByPeriod(
         2023,
@@ -71,7 +73,7 @@ export function UserSummaryFinances({ session }: Props) {
         2023,
         4,
         _properties[i].property_id,
-        session.user.id
+        user.id
       );
 
       setProperties((prevState) => {
@@ -107,7 +109,7 @@ export function UserSummaryFinances({ session }: Props) {
       propertyId: propertyId,
       ownerId: ownerId,
     });
-    // console.log("retrieveCurrentMonthPaiementsStatusByProperty: ", _monthlyGains);
+    // // console.log("retrieveCurrentMonthPaiementsStatusByProperty: ", _monthlyGains);
 
     if (!_monthlyGains) {
       return console.warn("No monthly gains retrieved");
@@ -337,7 +339,7 @@ export function UserSummaryFinances({ session }: Props) {
 
           _monthlyProfit.formattedDate = formattedDate;
 
-          console.log("retrieveOwnerProfitsByPeriod: ", _monthlyProfit);
+          // // console.log("retrieveOwnerProfitsByPeriod: ", _monthlyProfit);
           _profitsByPeriod.push(_monthlyProfit);
 
           const chartMonth = month.charAt(0).toUpperCase() + month.substring(1);
@@ -348,8 +350,8 @@ export function UserSummaryFinances({ session }: Props) {
       _startMonth = 1;
     }
 
-    console.log("profitsByPeriod: ", _profitsByPeriod);
-    console.log("_chartData: ", _chartData);
+    // // console.log("profitsByPeriod: ", _profitsByPeriod);
+    // // console.log("_chartData: ", _chartData);
     setMonthlyProfitsByPeriod(_profitsByPeriod);
     setChartData(_chartData);
     // return { profitsByPeriod: _profitsByPeriod };
@@ -381,7 +383,7 @@ export function UserSummaryFinances({ session }: Props) {
       return console.warn("No monthly profit retrieved");
     }
 
-    // console.log("retrieveOwnerMonthlyProfit: ", _monthlyProfit);
+    // // console.log("retrieveOwnerMonthlyProfit: ", _monthlyProfit);
 
     return _monthlyProfit;
   }

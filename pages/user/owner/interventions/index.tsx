@@ -6,14 +6,13 @@ import { InterventionWithAllRelations } from "@/services/InterventionService";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
 import { classNames } from "@/utils/classNames";
 import { PlusIcon } from "@heroicons/react/24/outline";
-import { useSession } from "@supabase/auth-helpers-react";
-import type { NextPage } from "next";
+import { useSession, useUser } from "@supabase/auth-helpers-react";
 import Link from "next/link";
 import { Fragment, ReactElement, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 const InterventionPage: NextPageWithLayout = () => {
-  const session = useSession();
+  const user = useUser();
   const t = useTranslation();
   const [userInterventions, fetchUserInterventions, isUserInterventionsLoading] = useInterventionsStore((state) => [
     state.userInterventions,
@@ -26,12 +25,12 @@ const InterventionPage: NextPageWithLayout = () => {
   const [interventions, setInterventions] = useState<InterventionWithAllRelations[]>([]);
 
   useEffect(() => {
-    if (!session?.user?.id) {
+    if (!user?.id) {
       return;
     }
 
-    fetchUserInterventions({ userId: session?.user?.id });
-  }, [session?.user?.id]);
+    fetchUserInterventions({ userId: user?.id });
+  }, [user?.id]);
 
   useEffect(() => {
     // Aggregate by adresse
@@ -79,10 +78,10 @@ const InterventionPage: NextPageWithLayout = () => {
           <Loader />
         ) : (
           interventionsByAdresses.map((interventions, interventionsIndex) => (
-            <Fragment key={`${session?.user?.id}-${interventionsIndex}`}>
+            <Fragment key={`${user?.id}-${interventionsIndex}`}>
               {interventions.map((intervention, interventionIndex) => (
                 <InterventionCard
-                  key={`${session?.user?.id}-${intervention.intervention_id}`}
+                  key={`${user?.id}-${intervention.intervention_id}`}
                   intervention={intervention}
                   isFirst={interventionIndex === 0}
                 />
@@ -94,7 +93,7 @@ const InterventionPage: NextPageWithLayout = () => {
 
       {/* <div className={classNames("grid grid-cols-3 md:grid-cols-4 gap-4")}>
         {interventions.map((intervention) => (
-          <InterventionCard key={`${session?.user?.id}-${intervention.intervention_id}`} intervention={intervention} />
+          <InterventionCard key={`${user?.id}-${intervention.intervention_id}`} intervention={intervention} />
         ))}
       </div> */}
     </div>

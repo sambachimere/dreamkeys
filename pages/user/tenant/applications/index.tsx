@@ -9,7 +9,7 @@ import { NextPageWithLayout } from "@/pages/_app";
 
 const UserTenantApplicationsPage: NextPageWithLayout = () => {
   return (
-    <AuthGuard>
+    <>
       <div className="sm:m-5 space-y-10">
         <h1 className="text-3xl sm:text-5xl font-semibold">Candidatures</h1>
 
@@ -24,7 +24,7 @@ const UserTenantApplicationsPage: NextPageWithLayout = () => {
           </h2>
         </div>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 

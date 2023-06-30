@@ -20,6 +20,13 @@ export const MANDATORY_PROPERTY_FIELDS = [
 ];
 
 export function getPropertyInfosStatus(property: PropertiesWithAllRelations) {
+  if (!property) {
+    return {
+      documents: false,
+      medias: false,
+    };
+  }
+
   const infosStatus: InfosStatus = {
     documents: false,
     medias: false,

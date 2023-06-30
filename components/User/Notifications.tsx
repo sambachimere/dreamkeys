@@ -36,7 +36,7 @@ export function Notifications({}: Props) {
   const [phone_number, setTel] = useState("");
 
   useEffect(() => {
-    console.log(housingInformationAlerts);
+    // // console.log(housingInformationAlerts);
   }, [housingInformationAlerts]);
 
   return (
@@ -220,7 +220,7 @@ function Notification({
   setPushEnabled,
 }: NotificationProps) {
   useEffect(() => {
-    console.log(alerts);
+    // // console.log(alerts);
   }, [alerts]);
   return (
     <div>

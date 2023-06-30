@@ -12,7 +12,7 @@ export function QuestionModal({ openModal, setOpenModal, onXMarkIconClick }: Pro
   const [question, setQuestion] = useState("");
 
   function handleSubmit(e) {
-    console.log("homeToSellInfos: ", question);
+    // // console.log("homeToSellInfos: ", question);
     onXMarkIconClick(e);
   }
 

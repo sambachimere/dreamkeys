@@ -1,10 +1,15 @@
 import { Database } from "@/types/database/schema";
 import { supabase } from "@/utils/supabase";
 
-import { round10 } from "@/utils/math";
 import { Profiles } from "./ProfileService";
+import { Properties } from "./PropertiesService";
+import { TenantFiles } from "./TenantFilesService";
 
 export type Payments = Database["public"]["Tables"]["payments"];
+export type PaymentsWithAllRelations = Payments["Row"] & {
+  tenant_files: TenantFiles["Row"][];
+  properties: Properties["Row"][];
+};
 
 // export type GetOwnerMonthlyGainsByProperty = Awaited<ReturnType<typeof getOwnerMonthlyGainsByProperty>>;
 export type GetOwnerMonthlyGainsByProperty = {
@@ -61,7 +66,7 @@ export type GetOwnerMonthlySpendingsByProperty = {
   formattedDate?: any;
 };
 export async function getOwnerMonthlySpendingsByProperty(params: { year; month; propertyId: number; ownerId }) {
-  // console.log("[getOwnerMonthlyGainsByProperty] params: ", params);
+  // // console.log("[getOwnerMonthlyGainsByProperty] params: ", params);
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
   const lastDayOfMonth = new Date(
     new Date(params.year, params.month).getFullYear(),
@@ -82,7 +87,7 @@ export async function getOwnerMonthlySpendingsByProperty(params: { year; month; 
     console.warn(error);
   }
 
-  // console.log("[getMonthlyGainsByProperty] data: ", data);
+  // // console.log("[getMonthlyGainsByProperty] data: ", data);
 
   return data as GetOwnerMonthlySpendingsByProperty[];
 }
@@ -102,7 +107,7 @@ export async function getOwnerMonthlyProfitByProperty(params: { year; month; pro
     p_month: currentMonth,
     p_property_id: params.propertyId,
   });
-  // console.log("getOwnerMonthlyProfitByProperty data: ", data);
+  // // console.log("getOwnerMonthlyProfitByProperty data: ", data);
 
   if (error && status !== 406) {
     console.warn(error);
@@ -112,7 +117,7 @@ export async function getOwnerMonthlyProfitByProperty(params: { year; month; pro
     total_profit: data[0]?.profit,
     date: data[0]?.date,
   };
-  // console.log("result: ", result);
+  // // console.log("result: ", result);
 
   return result as GetOwnerMonthlyProfitByProperty;
 }
@@ -194,7 +199,7 @@ export async function getOwnerAnnuallyProfit(params: { year: number; ownerId }) 
     p_user_id: params.ownerId,
     p_year: currentYear,
   });
-  console.log("getOwnerAnnuallyProfit data: ", data);
+  // // console.log("getOwnerAnnuallyProfit data: ", data);
 
   if (error && status !== 406) {
     console.warn(error);
@@ -219,7 +224,7 @@ export type GetOwnerGain = {
   formattedDate?: string;
 };
 export async function getOwnerGains(params: { ownerId }) {
-  console.log("owner id: ", params.ownerId);
+  // console.log("owner id: ", params.ownerId);
   const { data, error, status } = await supabase.rpc("get_user_gains", {
     p_user_id: params.ownerId,
   });
@@ -236,10 +241,28 @@ export async function getOwnerGains(params: { ownerId }) {
 }
 
 export async function getOwnerSpendings(params: { ownerId }) {
-  console.log("owner id: ", params.ownerId);
+  // console.log("owner id: ", params.ownerId);
   const { data, error, status } = await supabase.rpc("get_user_spendings", {
     p_user_id: params.ownerId,
   });
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  if (!data) {
+    return null;
+  }
+
+  return data;
+}
+
+export async function getAllUserPayments(params: { userId: Profiles["Row"]["profile_id"] }) {
+  const { data, error, status } = await supabase //
+    .from("payments")
+    .select("*")
+    .or(`sender.eq.${params.userId}, receiver.eq.${params.userId}`)
+    .order("date", { ascending: false });
 
   if (error && status !== 406) {
     console.warn(error);

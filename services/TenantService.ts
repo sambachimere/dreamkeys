@@ -26,7 +26,7 @@ export async function getTenantsByTenantFileId(params: { tenantFileId }) {
 }
 
 export async function getTenant(params: { tenantId: Tenants["Row"]["tenant_id"] }) {
-  console.log("getTenant -> tenantId", params.tenantId);
+  // console.log("getTenant -> tenantId", params.tenantId);
   if (!params.tenantId) {
     return;
   }
@@ -73,7 +73,7 @@ export async function updateTenant(params: { tenantFileId: Tenants["Insert"]["te
     return;
   }
 
-  console.log("params.tenant", params.tenant);
+  // console.log("params.tenant", params.tenant);
 
   if (!params.tenant) {
     console.warn("No tenant to update");
@@ -113,7 +113,7 @@ export async function deleteTenantById(params: { tenantId: Tenants["Row"]["tenan
  * upload file to storage bucket "tenants" under `{tenantId}/{folderName}` folder, use consistent filename to overwrite existing file
  */
 export async function uploadTenantDocumentMediaFiles(tenantId: string, folderName: string, file: File) {
-  console.log("uploadTenantDocumentMediaFiles -> tenantId: ", tenantId);
+  // console.log("uploadTenantDocumentMediaFiles -> tenantId: ", tenantId);
   if (!tenantId) {
     console.warn("Unable to upload tenant document media files: Missing params");
     return;
@@ -148,7 +148,7 @@ export async function uploadTenantDocumentMediaFiles(tenantId: string, folderNam
 export async function uploadTenantDocumentMediaFile(tenantId: string, folderName: string, file: File) {
   const filePath = `${tenantId}/${folderName}/${file.name}`;
 
-  console.log("filePath: ", filePath);
+  // console.log("filePath: ", filePath);
 
   const { error: uploadError } = await supabase.storage //
     .from("tenants")

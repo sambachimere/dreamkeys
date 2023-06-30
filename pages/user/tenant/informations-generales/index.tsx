@@ -15,13 +15,13 @@ import {
   trimTenantFile,
 } from "@/utils/TenantFileUtils";
 import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/TenantFilesService";
-import { get } from "http";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useUser } from "@supabase/auth-helpers-react";
 import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
 import { NextPageWithLayout } from "@/pages/_app";
 
 const UserInformationsGeneralesPage: NextPageWithLayout = () => {
-  const session = useSession();
+  const user = useUser();
+
   const [currentTenantFile, setCurrentTenantFile] = useState<TenantFiles["Update"]>({
     ...INITIAL_TENANT_FILE_GENERAL_INFO_FORM,
   });
@@ -32,13 +32,13 @@ const UserInformationsGeneralesPage: NextPageWithLayout = () => {
   const [lastLandlord, setLastLandlord] = useState(false);
 
   useEffect(() => {
-    if (!session?.user?.id) {
-      console.log("No active session");
+    if (!user?.id) {
+      // // console.log("No active user");
       return;
     }
 
     getTenantFile();
-  }, [session]);
+  }, [user]);
 
   useEffect(() => {
     setRentalCompositions((prevState) =>
@@ -69,10 +69,10 @@ const UserInformationsGeneralesPage: NextPageWithLayout = () => {
 
   async function getTenantFile() {
     const tenantFiles = await getTenantFilesByUserId({
-      userId: session?.user.id,
+      userId: user?.id,
     });
 
-    console.log("tenantFiles", tenantFiles[0]);
+    // // console.log("tenantFiles", tenantFiles[0]);
     setCurrentTenantFile(tenantFiles[0]);
   }
 
@@ -202,12 +202,12 @@ const UserInformationsGeneralesPage: NextPageWithLayout = () => {
       });
       getTenantFile();
     } catch (error) {
-      console.log("handleSubmit error: ", error);
+      // // console.log("handleSubmit error: ", error);
     }
   }
 
   return (
-    <AuthGuard>
+    <>
       <div className="sm:m-5 space-y-10 mb-36">
         <h1 className="text-3xl sm:text-5xl font-semibold">Informations générales</h1>
 
@@ -346,12 +346,12 @@ const UserInformationsGeneralesPage: NextPageWithLayout = () => {
           ) : null}
         </div>
       </div>
-      <div className="z-50 fixed bottom-0 lg:left-72 bg-white border-t w-full h-28 flex items-center pl-10">
+      <div className="z-50 fixed bottom-0 left-0 lg:left-72 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
         <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
           Enregistrer mes informations
         </button>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 

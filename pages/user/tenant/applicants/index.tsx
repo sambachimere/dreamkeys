@@ -1,12 +1,11 @@
-import { ReactElement, use, useEffect, useState } from "react";
-import type { NextPage } from "next";
+import { ReactElement, useEffect, useState } from "react";
 import Link from "next/link";
 
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { TenantApplicationSteps } from "@/components/UI/TenantApplicationSteps";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
 import { DossierLocatifCard } from "@/components/UI/DossierLocatifCard";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useUser } from "@supabase/auth-helpers-react";
 import { useTenantFilesStore } from "@/stores/TenantFilesStore";
 import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/TenantFilesService";
 import { Tenants, deleteTenantById, getTenantsByTenantFileId } from "@/services/TenantService";
@@ -26,15 +25,16 @@ const UserTenantApplicantsPage: NextPageWithLayout = () => {
   // ]);
 
   // useEffect(() => {
-  //   if (!session?.user?.id) {
+  //   if (!user?.id) {
   //     return;
   //   }
 
   //   fetchUserTenantFiles(session.user.id);
-  // }, [session?.user?.id]);
+  // }, [user?.id]);
   //* END : Joel's previous work
 
-  const session = useSession();
+  const user = useUser();
+
   const [tenantFile, setTenantFile] = useState<TenantFiles["Row"]>();
   const [tenants, setTenants] = useState<Tenants["Row"][]>([]);
   const [guarantors, setGuarantors] = useState<(Guarantors["Row"] & { tenants: Tenants["Row"] })[]>([]);
@@ -46,20 +46,20 @@ const UserTenantApplicantsPage: NextPageWithLayout = () => {
   const [tenantFileIsComplete, setTenantFileIsComplete] = useState(null);
 
   useEffect(() => {
-    if (!session?.user?.id) {
-      console.log("No active session");
+    if (!user?.id) {
+      // // console.log("No active user");
       return;
     }
 
     getTenantFiles();
-  }, [session]);
+  }, [user]);
 
   useEffect(() => {
     if (!tenantFile?.tenant_file_id) {
       return;
     }
 
-    console.log("tenantFile", tenantFile);
+    // // console.log("tenantFile", tenantFile);
 
     getTenants();
     getGuarantors();
@@ -80,7 +80,7 @@ const UserTenantApplicantsPage: NextPageWithLayout = () => {
 
         getTenantFiles();
       } catch (error) {
-        console.log("handleSubmit error: ", error);
+        // // console.log("handleSubmit error: ", error);
       }
     };
     updateData();
@@ -88,24 +88,24 @@ const UserTenantApplicantsPage: NextPageWithLayout = () => {
 
   async function getTenantFiles() {
     const tenantFiles = await getTenantFilesByUserId({
-      userId: session?.user.id,
+      userId: user?.id,
     });
 
-    console.log("tenantFiles", tenantFiles[0]);
+    // // console.log("tenantFiles", tenantFiles[0]);
     setTenantFile(tenantFiles[0]);
   }
 
   async function getTenants() {
     const tenants = await getTenantsByTenantFileId({ tenantFileId: tenantFile?.tenant_file_id as number });
 
-    console.log("tenants", tenants);
+    // // console.log("tenants", tenants);
     setTenants(tenants);
   }
 
   async function getGuarantors() {
     const guarantors = await getGuarantorsByTenantFileId({ tenantFileId: tenantFile?.tenant_file_id as number });
 
-    console.log("guarantors", guarantors);
+    // // console.log("guarantors", guarantors);
     setGuarantors(guarantors);
   }
 
@@ -154,7 +154,7 @@ const UserTenantApplicantsPage: NextPageWithLayout = () => {
   }
 
   return (
-    <AuthGuard>
+    <>
       <div className="sm:m-5 space-y-10">
         <h1 className="text-3xl sm:text-5xl font-semibold">Dossier locatif</h1>
 
@@ -328,7 +328,7 @@ const UserTenantApplicantsPage: NextPageWithLayout = () => {
           </Link>
         </div>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 

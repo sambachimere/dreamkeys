@@ -1,21 +1,18 @@
 import { ReactElement, useEffect, useState } from "react";
-import type { NextPage } from "next";
+import { MagnifyingGlassIcon, PlusIcon } from "@heroicons/react/24/outline";
+import { useSession, useUser } from "@supabase/auth-helpers-react";
+import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/20/solid";
 
-import { CreatePropertyForm } from "@/components/Properties/CreatePropertyForm";
 import { CreatePropertyModal } from "@/components/UI/Modal/CreatePropertyModal";
 import { PropertyCard } from "@/components/Properties/PropertyCard";
 import { Loader } from "@/components/UI/Loader/Loader";
-import { Modal } from "@/components/UI/Modal/Modal";
-import { AuthGuard } from "@/layouts/AuthGuard";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { MagnifyingGlassIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { useSession } from "@supabase/auth-helpers-react";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/20/solid";
 import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
 import { NextPageWithLayout } from "@/pages/_app";
 
 const PropertiesPage: NextPageWithLayout = () => {
-  const session = useSession();
+  const user = useUser();
+
   const [userProperties, fetchUserProperties, isUserPropertiesLoading] = usePropertiesStore((state) => [
     state.userProperties,
     state.fetchUserProperties,
@@ -46,24 +43,24 @@ const PropertiesPage: NextPageWithLayout = () => {
   }
 
   useEffect(() => {
-    if (!session?.user?.id) {
+    if (!user?.id) {
       return;
     }
 
     retrieveUserProperties();
-  }, [session]);
+  }, [user]);
 
   async function retrieveUserProperties() {
-    if (!session?.user?.id) {
-      console.warn("No active session");
+    if (!user?.id) {
+      console.warn("No active user");
       return;
     }
 
-    fetchUserProperties({ userId: session.user.id });
+    fetchUserProperties({ userId: user.id });
   }
 
   return (
-    <AuthGuard>
+    <>
       <div className="p-4">
         <header className="mb-8">
           <h2 className="text-4xl">Information sur mes logements</h2>
@@ -167,7 +164,7 @@ const PropertiesPage: NextPageWithLayout = () => {
           )}
         </div>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 

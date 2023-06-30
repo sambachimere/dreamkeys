@@ -15,7 +15,7 @@ export function SellPropertyModal({ openModal, setOpenModal, onXMarkIconClick }:
   });
 
   function handleSubmit(e) {
-    console.log("homeToSellInfos: ", homeToSellInfos);
+    // console.log("homeToSellInfos: ", homeToSellInfos);
     onXMarkIconClick(e);
   }
 

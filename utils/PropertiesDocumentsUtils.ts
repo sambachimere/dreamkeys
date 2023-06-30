@@ -41,6 +41,32 @@ export const DOCUMENT_FIELD_LABEL_MAP: {
     short: "Diagnostics",
     long: "Diagnostics de performamance énergétique",
   },
+
+  state_of_risks_and_pollution: {
+    short: "État des Risques et Pollutions",
+    long: "État des Risques et Pollutions",
+  },
+  certificate_of_actual_living_space: {
+    short: "Attestation de la surface habitable réelle",
+    long: "Attestation de la surface habitable réelle",
+  },
+  asbestos_diagnosis_private_parts: {
+    short: "Diagnostic Amiante Parties Privatives",
+    long: "Diagnostic Amiante Parties Privatives",
+  },
+  lead_exposure_risk_report: {
+    short: "Constat de Risque d’Exposition au Plomb",
+    long: "Constat de Risque d’Exposition au Plomb",
+  },
+  condition_of_interior_electrical_installations: {
+    short: "État des installations intérieures d’électricité",
+    long: "État des installations intérieures d’électricité",
+  },
+  state_of_interior_gas_installations: {
+    short: "État des installations intérieures de gaz",
+    long: "État des installations intérieures de gaz",
+  },
+
   housing_insurance: {
     short: "Attestation d'assurance habitation",
     long: "Attestation d'assurance habitation",
@@ -88,6 +114,31 @@ export const MANDATORY_PROPERTIES_DOCUMENT_MAP: MandatoryPropertyDocumentMap = {
     path: "energy_diagnostic_path",
     status: "energy_diagnostic_status",
   },
+  state_of_risks_and_pollution: {
+    path: "state_of_risks_and_pollution_path",
+    status: "state_of_risks_and_pollution_status",
+  },
+  certificate_of_actual_living_space: {
+    path: "certificate_of_actual_living_space_path",
+    status: "certificate_of_actual_living_space_status",
+  },
+  asbestos_diagnosis_private_parts: {
+    path: "asbestos_diagnosis_private_parts_path",
+    status: "asbestos_diagnosis_private_parts_status",
+  },
+  lead_exposure_risk_report: {
+    path: "lead_exposure_risk_report_path",
+    status: "lead_exposure_risk_report_status",
+  },
+  condition_of_interior_electrical_installations: {
+    path: "condition_of_interior_electrical_installations_path",
+    status: "condition_of_interior_electrical_installations_status",
+  },
+  state_of_interior_gas_installations: {
+    path: "state_of_interior_gas_installations_path",
+    status: "state_of_interior_gas_installations_status",
+  },
+
   housing_insurance: {
     path: "housing_insurance_path",
     status: "housing_insurance_status",

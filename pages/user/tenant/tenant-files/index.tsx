@@ -1,13 +1,13 @@
 import { TenantFileCard } from "@/components/TenantFiles/TenantFileCard";
 import { AuthGuard } from "@/layouts/AuthGuard";
 import { createUserTenantFile, deleteTenantFilesById, getTenantFilesByUserId, TenantFiles } from "@/services/TenantFilesService";
-import { useSession } from "@supabase/auth-helpers-react";
+import { useUser } from "@supabase/auth-helpers-react";
 import type { NextPage } from "next";
-import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 
 const TenantPage: NextPage = () => {
-  const session = useSession();
+  const user = useUser();
+
   const [tenantFiles, setTenantFiles] = useState<TenantFiles["Row"][]>([]);
   const [tenantFilesForm, setTenantFilesForm] = useState<TenantFiles["Insert"]>({
     user_id: "",
@@ -16,39 +16,39 @@ const TenantPage: NextPage = () => {
   });
 
   useEffect(() => {
-    if (!session?.user?.id) {
-      console.log("No active session");
+    if (!user?.id) {
+      // // console.log("No active user");
       return;
     }
 
     getTenantFiles();
-  }, [session]);
+  }, [user]);
 
   async function getTenantFiles() {
     const tenantFiles = await getTenantFilesByUserId({
-      userId: session?.user.id,
+      userId: user?.id,
     });
 
-    console.log("tenantFiles", tenantFiles);
+    // // console.log("tenantFiles", tenantFiles);
     setTenantFiles(tenantFiles ?? []);
   }
 
   async function createTenantFile(e: FormEvent) {
     e.preventDefault();
-    if (!session) {
-      console.log("No active session");
+    if (!user) {
+      // // console.log("No active user");
       return;
     }
 
     if (!tenantFilesForm.rental_start_date) {
-      console.log('missing "rental_start_date"');
+      // // console.log('missing "rental_start_date"');
       alert('missing "rental_start_date"');
       return;
     }
 
     await createUserTenantFile({
       createParams: {
-        user_id: session?.user.id,
+        user_id: user?.id,
         rental_start_date: tenantFilesForm.rental_start_date,
         rental_end_date: tenantFilesForm.rental_end_date,
       },
@@ -101,7 +101,7 @@ const TenantPage: NextPage = () => {
               </div>
 
               <button type="submit">
-                Create a tenant file for user : {session?.user.email ?? ""} ({session?.user.id ?? ""})
+                Create a tenant file for user : {user?.email ?? ""} ({user?.id ?? ""})
               </button>
             </form>
           </div>

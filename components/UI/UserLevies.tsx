@@ -3,24 +3,24 @@ import { useEffect, useState } from "react";
 import { getOwnerSpendings } from "@/services/PaymentsService";
 
 type Props = {
-  session: any;
+  user: any;
 };
 
-export function UserLevies({ session }: Props) {
+export function UserLevies({ user }: Props) {
   const [spendings, setSpendings] = useState([]);
 
   useEffect(() => {
-    if (!session?.user?.id) {
+    if (!user) {
       return;
     }
 
-    console.log("user id: ", session.user.id);
+    // // console.log("user id: ", user.id);
 
     retrieveOwnerSpendings();
-  }, [session]);
+  }, [user]);
 
   async function retrieveOwnerSpendings() {
-    const _spendings: any[] = await getOwnerSpendings({ ownerId: session.user.id });
+    const _spendings: any[] = await getOwnerSpendings({ ownerId: user.id });
 
     if (!_spendings) {
       return console.warn("No property retrieved");

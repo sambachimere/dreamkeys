@@ -10,7 +10,7 @@ export async function getUserPropertyDocuments(params: { userId: string; propert
     return console.warn("Unable to retrieve user property documents: Missing params");
   }
 
-  console.log("params: ", params.userId);
+  // console.log("params: ", params.userId);
 
   const { data, error } = await supabase //
     .from("properties_documents")
@@ -55,7 +55,7 @@ export async function createPropertyDocuments(params: { userId: string; property
 }
 
 export async function updatePropertyDocuments(params: { userId: string; propertyDocuments: PropertiesDocuments["Update"] }) {
-  console.log("updatePropertyDocuments: propertyDocuments", params.propertyDocuments);
+  // console.log("updatePropertyDocuments: propertyDocuments", params.propertyDocuments);
 
   if (!params.userId) {
     return console.warn("Unable to retrieve user property documents: Missing params");
@@ -107,7 +107,7 @@ export async function deletePropertyDocuments(params: {
 export async function uploadPropertyDocumentMediaFile(propertyDocumentsId: string, folderName: string, file: File) {
   const filePath = `${propertyDocumentsId}/${folderName}/${file.name}`;
 
-  console.log("filePath: ", filePath);
+  // console.log("filePath: ", filePath);
 
   const { error: uploadError } = await supabase.storage //
     .from("property-documents")

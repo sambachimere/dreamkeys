@@ -242,7 +242,7 @@ const ApplicantInfosDetailsPage: NextPageWithLayout = () => {
         }
       }
     }
-    console.log("numberOfIncompleteDocuments", _numberOfIncompleteDocuments);
+    // // console.log("numberOfIncompleteDocuments", _numberOfIncompleteDocuments);
     setNumberOfIncompleteDocuments(_numberOfIncompleteDocuments);
 
     handleApplicantFileStatus();
@@ -379,7 +379,7 @@ const ApplicantInfosDetailsPage: NextPageWithLayout = () => {
       }
     }
 
-    console.log("numberOfIncompleteDocuments", _numberOfIncompleteDocuments);
+    // // console.log("numberOfIncompleteDocuments", _numberOfIncompleteDocuments);
     setNumberOfIncompleteDocuments(_numberOfIncompleteDocuments);
 
     handleApplicantFileStatus();
@@ -407,7 +407,7 @@ const ApplicantInfosDetailsPage: NextPageWithLayout = () => {
   // Get current applicant
   async function getCurrentTenant(applicantId) {
     if (!router.query.applicantId) {
-      console.log("No applicantId");
+      // // console.log("No applicantId");
       return;
     }
 
@@ -417,7 +417,7 @@ const ApplicantInfosDetailsPage: NextPageWithLayout = () => {
   }
   async function getCurrentGuarantor(applicantId) {
     if (!router.query.applicantId) {
-      console.log("No applicantId");
+      // // console.log("No applicantId");
       return;
     }
 
@@ -1262,7 +1262,7 @@ const ApplicantInfosDetailsPage: NextPageWithLayout = () => {
   }
 
   return (
-    <AuthGuard>
+    <>
       <div className="mb-36 m-5 space-y-10">
         <div className="space-y-3">
           <Link href="/user/tenant/applicants" className="text-grayDK">
@@ -1718,7 +1718,7 @@ const ApplicantInfosDetailsPage: NextPageWithLayout = () => {
           handleLeave={() => router.push("/user/tenant/applicants")}
         />
       )}
-    </AuthGuard>
+    </>
   );
 };
 

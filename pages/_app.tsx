@@ -1,4 +1,4 @@
-import { ReactElement, ReactNode } from "react";
+import { ReactElement, ReactNode, useState } from "react";
 import type { AppProps } from "next/app";
 import { supabase } from "@/utils/supabase";
 import { SessionContextProvider, Session } from "@supabase/auth-helpers-react";
@@ -12,6 +12,7 @@ import en from "@/i18n/en.json";
 import fr from "@/i18n/fr.json";
 
 import { NextPage } from "next";
+import { createPagesBrowserClient } from "@supabase/auth-helpers-nextjs";
 
 i18n
   .use(initReactI18next)
@@ -32,8 +33,8 @@ i18n
     },
   })
   .then((t) => {
-    console.log("i18n is ready");
-    console.log(t("Welcome to React"));
+    // // console.log("i18n is ready");
+    // // console.log(t("Welcome to React"));
   });
 
 export type NextPageWithLayout<P = {}, IP = P> = NextPage<P, IP> & {
@@ -45,10 +46,12 @@ type AppPropsWithLayout = AppProps & {
 };
 
 export default function App({ Component, pageProps }: AppPropsWithLayout) {
+  const [supabaseClient] = useState(() => createPagesBrowserClient());
   const getLayout = Component.getLayout || ((page) => page);
 
   return getLayout(
-    <SessionContextProvider supabaseClient={supabase} initialSession={pageProps.initialSession}>
+    // <SessionContextProvider supabaseClient={supabase} initialSession={pageProps.initialSession}>
+    <SessionContextProvider supabaseClient={supabaseClient} initialSession={pageProps.initialSession}>
       <Component {...pageProps} />
       <Toaster />
     </SessionContextProvider>

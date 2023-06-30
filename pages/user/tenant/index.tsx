@@ -1,20 +1,18 @@
-import type { NextPage } from "next";
-import { ReactElement, use, useEffect, useState } from "react";
+import { ReactElement, useEffect, useState } from "react";
+import router from "next/router";
+import { useUser } from "@supabase/auth-helpers-react";
 import { SVGTenant } from "@/public/SVGIcons";
 import Link from "next/link";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 
-import { AuthGuard } from "@/layouts/AuthGuard";
 import { useTenantFilesStore } from "@/stores/TenantFilesStore";
-import { useSession } from "@supabase/auth-helpers-react";
 import { Tenants, getTenantsByTenantFileId } from "@/services/TenantService";
 import { Guarantors, getGuarantorsByTenantFileId } from "@/services/GuarantorService";
-import router from "next/router";
 import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
 import { NextPageWithLayout } from "@/pages/_app";
 
 const TenantHomePage: NextPageWithLayout = () => {
-  const session = useSession();
+  const user = useUser();
 
   const [userTenantFiles, fetchUserTenantFiles] = useTenantFilesStore((state) => [
     state.userTenantFiles,
@@ -24,15 +22,15 @@ const TenantHomePage: NextPageWithLayout = () => {
   const [guarantors, setGuarantors] = useState<Guarantors["Row"][]>([]);
 
   useEffect(() => {
-    if (!session?.user?.id) {
+    if (!user?.id) {
       return;
     }
 
-    fetchUserTenantFiles(session.user.id);
-  }, [session?.user?.id]);
+    fetchUserTenantFiles(user.id);
+  }, [user?.id]);
 
   useEffect(() => {
-    console.log("tenant file: ", userTenantFiles[0]);
+    // // console.log("tenant file: ", userTenantFiles[0]);
 
     if (!userTenantFiles[0]?.tenant_file_id) {
       return;
@@ -46,19 +44,19 @@ const TenantHomePage: NextPageWithLayout = () => {
     const tenants = await getTenantsByTenantFileId({ tenantFileId: userTenantFiles[0]?.tenant_file_id as number });
 
     let numberOfIncompleteFiles = 0;
-    console.log("tenants", tenants);
+    // // console.log("tenants", tenants);
     setTenants(tenants);
   }
 
   async function getGuarantors() {
     const guarantors = await getGuarantorsByTenantFileId({ tenantFileId: userTenantFiles[0]?.tenant_file_id as number });
 
-    console.log("guarantors", guarantors);
+    // // console.log("guarantors", guarantors);
     setGuarantors(guarantors);
   }
 
   return (
-    <AuthGuard>
+    <>
       <div className="sm:m-5 space-y-10">
         <h1 className="text-3xl sm:text-5xl font-semibold">Bonjour Joël !</h1>
 
@@ -184,7 +182,7 @@ const TenantHomePage: NextPageWithLayout = () => {
           </div>
         </div>
       </div>
-    </AuthGuard>
+    </>
   );
 };
 

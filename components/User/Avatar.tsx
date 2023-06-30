@@ -24,24 +24,20 @@ export default function Avatar({
 
   async function downloadImage(path: string) {
     try {
-      console.log('path', path);
+      // // console.log('path', path);
 
-      const { data, error } = await supabase.storage
-        .from("avatars")
-        .download(path);
+      const { data, error } = await supabase.storage.from("avatars").download(path);
       if (error) {
         throw error;
       }
       const url = URL.createObjectURL(data);
       setAvatarUrl(url);
     } catch (error) {
-      console.log("Error downloading image: ", error);
+      // // console.log("Error downloading image: ", error);
     }
   }
 
-  const uploadAvatar: React.ChangeEventHandler<HTMLInputElement> = async (
-    event
-  ) => {
+  const uploadAvatar: React.ChangeEventHandler<HTMLInputElement> = async (event) => {
     try {
       setUploading(true);
 
@@ -54,9 +50,7 @@ export default function Avatar({
       const fileName = `${uid}.${fileExt}`;
       const filePath = `${fileName}`;
 
-      let { error: uploadError } = await supabase.storage
-        .from("avatars")
-        .upload(filePath, file, { upsert: true });
+      let { error: uploadError } = await supabase.storage.from("avatars").upload(filePath, file, { upsert: true });
 
       if (uploadError) {
         throw uploadError;
@@ -65,7 +59,7 @@ export default function Avatar({
       onUpload(filePath);
     } catch (error) {
       alert("Error uploading avatar!");
-      console.log(error);
+      // // console.log(error);
     } finally {
       setUploading(false);
     }
@@ -74,17 +68,9 @@ export default function Avatar({
   return (
     <div>
       {avatarUrl ? (
-        <img
-          src={avatarUrl}
-          alt="Avatar"
-          className="avatar image"
-          style={{ height: size, width: size }}
-        />
+        <img src={avatarUrl} alt="Avatar" className="avatar image" style={{ height: size, width: size }} />
       ) : (
-        <div
-          className="avatar no-image"
-          style={{ height: size, width: size }}
-        />
+        <div className="avatar no-image" style={{ height: size, width: size }} />
       )}
       <div style={{ width: size }}>
         <label className="button primary block" htmlFor="single">
