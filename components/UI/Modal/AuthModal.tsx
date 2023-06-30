@@ -1,0 +1,45 @@
+import { XMarkIcon } from "@heroicons/react/24/outline";
+import { Dispatch, SetStateAction, useState } from "react";
+import router from "next/router";
+
+import { Modal } from "./Modal";
+import AuthForm from "@/components/User/AuthForm";
+
+type Props = {
+  onXMarkIconClick: (e) => void;
+  openModal: boolean;
+  setOpenModal: Dispatch<SetStateAction<boolean>>;
+  handleEnterCode: (e) => void;
+  handleSubmitCode: () => void;
+};
+
+export function AuthModal({ openModal, setOpenModal, onXMarkIconClick, handleEnterCode, handleSubmitCode }: Props) {
+  const [code, setCode] = useState("");
+
+  function handleSubmit(e) {
+    if (code === "DreamKeys2023") {
+      router.push("/user/owner");
+    }
+    onXMarkIconClick(e);
+  }
+
+  return (
+    <Modal
+      showModal={openModal}
+      setShowModal={setOpenModal}
+      backdropClassnames="overflow-y-auto"
+      className="w-full sm:w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+    >
+      <div className="w-full">
+        <div className="flex justify-end px-5">
+          <XMarkIcon
+            onClick={onXMarkIconClick}
+            className="cursor-pointer h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
+            aria-hidden="true"
+          />
+        </div>
+        <AuthForm />
+      </div>
+    </Modal>
+  );
+}

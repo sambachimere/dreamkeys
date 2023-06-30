@@ -1,0 +1,50 @@
+import { Properties, PropertiesWithAllRelations } from "@/services/PropertiesService";
+
+export interface InfosStatus {
+  documents: boolean;
+  medias: boolean;
+}
+
+export const MANDATORY_PROPERTY_FIELDS = [
+  "address",
+  "construction_year",
+  "floor",
+  "floor_count",
+  "floor_nb",
+  "has_cellar",
+  "has_elevator",
+  "has_garage",
+  "has_terrace",
+  "price",
+  "surface",
+];
+
+export function getPropertyInfosStatus(property: PropertiesWithAllRelations) {
+  if (!property) {
+    return {
+      documents: false,
+      medias: false,
+    };
+  }
+
+  const infosStatus: InfosStatus = {
+    documents: false,
+    medias: false,
+  };
+
+  infosStatus.documents = MANDATORY_PROPERTY_FIELDS.every((field) => {
+    return property[field] !== null;
+  });
+  infosStatus.medias = property.property_medias.length > 0;
+
+  return infosStatus;
+}
+
+export function trimPropertiesRelations(properties: PropertiesWithAllRelations): Properties["Row"] {
+  const _properties = structuredClone(properties);
+
+  delete _properties.properties_documents;
+  delete _properties.applications;
+
+  return _properties;
+}

@@ -10,3 +10,4 @@ if (!SUPABASE_ANON_KEY) console.error("Missing SUPABASE_ANON_KEY");
 export const SUPABASE_PUBLIC_STORAGE_URL = `${SUPABASE_URL}/storage/v1/object/public`;
 
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY);
+export const adminAuthSupabase = supabase.auth.admin;

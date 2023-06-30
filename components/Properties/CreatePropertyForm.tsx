@@ -1,0 +1,213 @@
+import { Properties, createProperties, uploadPropertyMediaFiles } from "@/services/PropertiesService";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { PropertyMedia } from "@/types/database/PropertyMedia";
+import { classNames } from "@/utils/classNames";
+import { PlusIcon } from "@heroicons/react/24/outline";
+import { useUser } from "@supabase/auth-helpers-react";
+import { useState } from "react";
+
+type CreatePropertyFormProps = {
+  children?: React.ReactNode;
+  confirmCallback?: () => any;
+  cancelCallback?: () => any;
+};
+
+const INITIAL_CREATE_PROPERTY_FORM_VALUE: Properties["Insert"] = {
+  owner_id: "",
+  address: "",
+  construction_year: 0,
+  floor_count: 0,
+  floor_nb: 0,
+  surface: 0,
+  price: 0,
+  has_cellar: false,
+  has_elevator: false,
+  has_garage: false,
+  has_terrace: false,
+  property_medias: [],
+};
+
+export function CreatePropertyForm({ children, confirmCallback, cancelCallback }: CreatePropertyFormProps) {
+  const user = useUser();
+  const [fetchUserProperties] = usePropertiesStore((state) => [state.fetchUserProperties]);
+
+  const [tmpPropertyImageFiles, setTmpPropertyImageFiles] = useState<File[]>([]);
+  const [createPropertyForm, setCreatePropertyForm] = useState<Properties["Insert"]>({
+    ...INITIAL_CREATE_PROPERTY_FORM_VALUE,
+  });
+
+  async function retrieveUserProperties() {
+    if (!user?.id) {
+      console.warn("No active user");
+      return;
+    }
+
+    fetchUserProperties({ userId: user.id });
+  }
+
+  async function handleCreateFormSubmit(e: React.FormEvent) {
+    e.preventDefault();
+
+    if (!user.id) {
+      return console.warn("No active user");
+    }
+
+    // Upload files before insert new property
+    const _property_medias: PropertyMedia[] = await Promise.all(
+      tmpPropertyImageFiles.map(async (file) => {
+        // catch error and output only uploaded files
+        try {
+          const uploadedFilePath = await uploadPropertyMediaFiles(user.id, file);
+
+          const _property_media: PropertyMedia = {
+            image_filepath: uploadedFilePath || "",
+            description: "image description",
+          };
+
+          return _property_media;
+        } catch (e) {
+          console.warn(e);
+        }
+      })
+    );
+
+    const propertyToInsert: Properties["Insert"] = {
+      ...createPropertyForm,
+      property_medias: _property_medias.filter((item) => !!item), // * to trim null element is some uploads failed
+    };
+
+    // // console.log("[handleCreateFormSubmit] insert", propertyToInsert);
+
+    await createProperties({
+      userId: user.id,
+      properties: [propertyToInsert],
+    }).then(() => {
+      setCreatePropertyForm({ ...INITIAL_CREATE_PROPERTY_FORM_VALUE });
+      setTmpPropertyImageFiles([]);
+      retrieveUserProperties();
+    });
+  }
+
+  function handleCreateFormChange(key: keyof Properties["Insert"], value: any) {
+    if (!(key in createPropertyForm)) {
+      return; // console.log(`Key ${key} does not exist in creation form`);
+    }
+
+    setCreatePropertyForm((prev) => ({ ...prev, [key]: value }));
+  }
+
+  return (
+    <form className="w-full flex flex-col gap-4" onSubmit={handleCreateFormSubmit}>
+      <header className="flex justify-center items-center text-center">
+        <h2 className="text-xl sm:text-3xl">Ajouter une propriété</h2>
+      </header>
+
+      <div className="flex flex-col gap-4 [&>*]:flex [&>*]:flex-col [&>div>label]:mb-1">
+        <div>
+          <label htmlFor="address_create_input">Adresse</label>
+          <div className="border rounded-full overflow-hidden">
+            <input
+              className="w-full border-none outline-none"
+              type="text"
+              id="address_create_input"
+              value={createPropertyForm.address}
+              onChange={(e) => handleCreateFormChange("address", e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="construction_year_create_input">Année de construction</label>
+          <div className="border rounded-full overflow-hidden">
+            <input
+              className="w-full border-none outline-none"
+              type="number"
+              id="construction_year_create_input"
+              value={createPropertyForm.construction_year}
+              onChange={(e) => handleCreateFormChange("construction_year", e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="floor_count_create_input">Nombres d'étages</label>
+          <div className="border rounded-full overflow-hidden">
+            <input
+              className="w-full border-none outline-none"
+              type="number"
+              id="floor_count_create_input"
+              value={createPropertyForm.floor_count}
+              onChange={(e) => handleCreateFormChange("floor_count", e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="floor_nb_create_input">Etage de la propriété</label>
+          <div className="border rounded-full overflow-hidden">
+            <input
+              className="w-full border-none outline-none"
+              type="text"
+              id="floor_nb_create_input"
+              value={createPropertyForm.floor_nb}
+              onChange={(e) => handleCreateFormChange("floor_nb", e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="price_create_input">Loyer/mois</label>
+          <div className="border rounded-full overflow-hidden">
+            <input
+              className="w-full border-none outline-none"
+              type="number"
+              id="price_create_input"
+              value={createPropertyForm.price}
+              onChange={(e) => handleCreateFormChange("price", e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="surface_create_input">Surface</label>
+          <div className="border rounded-full overflow-hidden">
+            <input
+              className="w-full border-none outline-none"
+              type="number"
+              id="surface_create_input"
+              value={createPropertyForm.surface}
+              onChange={(e) => handleCreateFormChange("surface", e.target.value)}
+            />
+          </div>
+        </div>
+      </div>
+
+      <footer className="w-full flex flex-col sm:flex-row items-start sm:items-center gap-2 pb-4 sm:pb-0">
+        <button
+          className={classNames(
+            "flex items-center gap-2 border border-greenDK rounded-full p-2 bg-white text-greenDK",
+            "hover:bg-greenDK hover:text-white group"
+          )}
+          type="submit"
+          onClick={() => confirmCallback?.()}
+        >
+          <div className="w-fit p-1 rounded-full bg-greenDK group-hover:bg-white">
+            <PlusIcon className="w-6 text-white group-hover:text-greenDK" />
+          </div>
+          <p>Ajouter cette priopriété</p>
+        </button>
+
+        <button
+          className={classNames(
+            "flex items-center gap-2 border border-greenDK rounded-full py-2 px-4 bg-white text-greenDK",
+            "hover:bg-greenDK hover:text-white group"
+          )}
+          type="button"
+          onClick={() => cancelCallback?.()}
+        >
+          <p>Annuler</p>
+        </button>
+      </footer>
+    </form>
+  );
+}
