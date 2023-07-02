@@ -38,11 +38,17 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
     window.URL.revokeObjectURL(url);
   }
 
+  console.log("PropertyDocuments", {
+    isSelectedPropertyLoading,
+    selectedPropertyDocuments,
+    selectedProperty,
+  });
+
   if (isSelectedPropertyLoading) {
     return <Loader />;
   }
 
-  if (!selectedProperty) {
+  if (!selectedProperty || !selectedPropertyDocuments) {
     return <div>Property not found</div>;
   }
 

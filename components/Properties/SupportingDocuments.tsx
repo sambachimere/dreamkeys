@@ -95,7 +95,16 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
   }
 
   useEffect(() => {
+    console.log("SupportingDocuments", {
+      selectedProperty,
+    });
+
     if (!selectedProperty) {
+      return;
+    }
+
+    if (!selectedProperty.properties_documents[0]) {
+      console.warn("No documents found for this property");
       return;
     }
 
@@ -549,6 +558,7 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
 
         {/* Delete Button */}
         <button
+          title="delete"
           className="hidden sm:flex justify-center items-center text-gray-500 hover:text-greenDK"
           onClick={() => handleDocumentDelete()}
         >
@@ -572,7 +582,11 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
             />
           </div>
 
-          <button className="justify-center items-center text-gray-500 hover:text-greenDK" onClick={() => handleDocumentDelete()}>
+          <button
+            title="delete"
+            className="justify-center items-center text-gray-500 hover:text-greenDK"
+            onClick={() => handleDocumentDelete()}
+          >
             <TrashIcon className="w-7" />
           </button>
         </div>
@@ -629,10 +643,10 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
                 <div key={`intervention_medias-${media.description}-${media.image_filepath}`} className="relative group">
                   <img src={getPropertyMediaSrc(media)} alt={media.image_filepath} className="w-full aspect-square" />
                   <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                    <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
+                    <button title="zoom" type="button" onClick={() => toggleLightboxOnSlide(index)}>
                       <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
                     </button>
-                    <button type="button" onClick={() => handleMediasDelete(media.image_filepath)}>
+                    <button title="delete" type="button" onClick={() => handleMediasDelete(media.image_filepath)}>
                       <TrashIcon className="w-7 text-white hover:text-greenDK" />
                     </button>
                   </div>
@@ -655,6 +669,7 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
                   <span>Ajouter des medias</span>
                 </label>
                 <input
+                  placeholder="Ajouter des medias"
                   className="z-10 w-full h-full opacity-0 absolute top-0 left-0 cursor-pointer"
                   type="file"
                   accept="image/*, application/pdf"
@@ -687,11 +702,16 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
             <h3 className="text-md">
               La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la taille de
               vos documents, vous pouvez utilisez le service{" "}
-              <a target="_blank" href="https://smallpdf.com/fr/compresser-pdf" className="text-greenDK underline">
+              <a rel="noopener" target="_blank" href="https://smallpdf.com/fr/compresser-pdf" className="text-greenDK underline">
                 smallpdf
               </a>{" "}
               ou{" "}
-              <a target="_blank" href="https://www.ilovepdf.com/fr/compresser_pdf" className="text-greenDK underline">
+              <a
+                rel="noopener"
+                target="_blank"
+                href="https://www.ilovepdf.com/fr/compresser_pdf"
+                className="text-greenDK underline"
+              >
                 ilovepdf
               </a>
               .

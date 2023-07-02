@@ -182,6 +182,11 @@ export const MANDATORY_PROPERTIES_DOCUMENT_MAP: MandatoryPropertyDocumentMap = {
 };
 
 export function getPropertyDocumentsStatusMap(propertyDocuments: PropertiesDocuments["Row"]) {
+  if (!propertyDocuments) {
+    console.warn("No property documents provided");
+    return {};
+  }
+
   const documentStatusMap: DocumentStatusMap = {};
 
   for (const documentKey in MANDATORY_PROPERTIES_DOCUMENT_MAP) {

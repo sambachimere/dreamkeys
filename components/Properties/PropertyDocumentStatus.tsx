@@ -27,6 +27,11 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   }, [property]);
 
   function getCurrentPropertyDocumentsStatus(property: PropertiesWithAllRelations) {
+    if (!property.properties_documents[0]) {
+      console.warn("No property document found");
+      return;
+    }
+
     const propertyDocumentsStatusMap = getPropertyDocumentsStatusMap(property.properties_documents[0]);
     const _documentStatusCounts = getDocumentStatusCount(propertyDocumentsStatusMap);
     const _propertyDocumentsHighestStatus = getPropertyDocumentsHighestStatus(propertyDocumentsStatusMap);
