@@ -1,5 +1,6 @@
 // "use client";
 
+import { supabase } from "@/utils/supabase";
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
 import { set } from "date-fns";
 import Link from "next/link";
@@ -19,7 +20,7 @@ export default function AuthForm() {
   });
   const [isOwner, setIsOwner] = useState(false);
   const router = useRouter();
-  const supabase = createClientComponentClient();
+  // const supabase = createClientComponentClient();
 
   function handleChange(e) {
     if (e.target.name === "is_owner") {
