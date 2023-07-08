@@ -11,38 +11,66 @@ import {
   SVGPasseport,
 } from "@/public/SVGIcons";
 
-export const INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA = {
+export type PropertyManagementTransferForm = {
+  property_manager_type: PropertyManagerTypes;
+  agency_name: string;
+  agency_address: string;
+  agent_fullname: string;
+  agent_phone_number: string;
+  agent_email: string;
+  agency_mandate_cancellation_step: AgencyMandateCancellationSteps;
+  when_to_contact_previous_agency: WhenToContactPreviousAgency;
+  when_to_terminate_current_mandate: WhenToTerminateCurrentMandate;
+  mandate_signature_date: string;
+  forget_mandate_signature_date: boolean;
+};
+
+export const INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA: PropertyManagementTransferForm = {
   property_manager_type: null,
   agency_name: "",
   agency_address: "",
   agent_fullname: "",
   agent_phone_number: "",
   agent_email: "",
-  agency_mandate_cancellation_step: "",
-  when_to_contact_previous_agency: "",
-  when_to_terminate_current_mandate: "",
+  agency_mandate_cancellation_step: null,
+  when_to_contact_previous_agency: null,
+  when_to_terminate_current_mandate: null,
   mandate_signature_date: "",
+  forget_mandate_signature_date: false,
 };
 
 export enum PropertyManagerTypes {
-  PERSON = "Je gère ce bien moi-même",
-  AGENCY = "Je passe par une agence pour ce bien",
+  PERSON = "PERSON",
+  AGENCY = "AGENCY",
 }
 export enum AgencyMandateCancellationSteps {
-  TODO = "Je n’ai pas encore commencé les démarches",
-  INPROGRESS = "La résiliation est en cours : j’ai déjà envoyé une lettre recommandée avec AR",
-  DONE = "La résiliation est effective : j’ai récupéré tous les documents et ne suis plus lié à cette agence",
+  // TODO = "Je n’ai pas encore commencé les démarches",
+  TODO = "TODO",
+  INPROGRESS = "INPROGRESS",
+  DONE = "DONE",
 }
 export enum WhenToContactPreviousAgency {
-  NOW = "J’autorise DreamKeys à commencer les démarches de transfert de mon contrat",
-  LATER = "Je souhaite prévenir mon agence avant que DreamKeys débute la procédure",
+  NOW = "NOW",
+  LATER = "LATER",
 }
 export enum WhenToTerminateCurrentMandate {
-  ASAP = "Dès que possible",
-  LATER = "À la fin de mon mandat actuel",
+  ASAP = "ASAP",
+  LATER = "LATER",
 }
 
-export const propertyManagerTypesData = [
+export type SelectableCardData<T> = {
+  id: T;
+  name: T;
+  selected: boolean;
+  /** <SVGComponent color="${color}" /> */
+  SVG: JSX.Element;
+  /** <SVGComponent color="${color}" /> */
+  selectedSVG: JSX.Element;
+  /* tailwindcss classes */
+  SVGWidth: string;
+};
+
+export const propertyManagerTypesData: SelectableCardData<PropertyManagerTypes>[] = [
   {
     id: PropertyManagerTypes.PERSON,
     name: PropertyManagerTypes.PERSON,
@@ -60,7 +88,8 @@ export const propertyManagerTypesData = [
     SVGWidth: "w-14",
   },
 ];
-export const agencyMandateCancellationStepsData = [
+
+export const agencyMandateCancellationStepsData: SelectableCardData<AgencyMandateCancellationSteps>[] = [
   {
     id: AgencyMandateCancellationSteps.TODO,
     name: AgencyMandateCancellationSteps.TODO,
@@ -86,7 +115,7 @@ export const agencyMandateCancellationStepsData = [
     SVGWidth: "w-14",
   },
 ];
-export const whenToContactPreviousAgencyData = [
+export const whenToContactPreviousAgencyData: SelectableCardData<WhenToContactPreviousAgency>[] = [
   {
     id: WhenToContactPreviousAgency.NOW,
     name: WhenToContactPreviousAgency.NOW,
@@ -104,7 +133,7 @@ export const whenToContactPreviousAgencyData = [
     SVGWidth: "w-14",
   },
 ];
-export const whenToTerminateCurrentMandateData = [
+export const whenToTerminateCurrentMandateData: SelectableCardData<WhenToTerminateCurrentMandate>[] = [
   {
     id: WhenToTerminateCurrentMandate.ASAP,
     name: WhenToTerminateCurrentMandate.ASAP,

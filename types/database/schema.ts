@@ -600,6 +600,7 @@ export interface Database {
           has_elevator: boolean | null
           has_garage: boolean
           has_terrace: boolean | null
+          management_type: string | null
           owner_id: string
           price: number | null
           property_id: number
@@ -620,6 +621,7 @@ export interface Database {
           has_elevator?: boolean | null
           has_garage: boolean
           has_terrace?: boolean | null
+          management_type?: string | null
           owner_id: string
           price?: number | null
           property_id?: number
@@ -640,6 +642,7 @@ export interface Database {
           has_elevator?: boolean | null
           has_garage?: boolean
           has_terrace?: boolean | null
+          management_type?: string | null
           owner_id?: string
           price?: number | null
           property_id?: number

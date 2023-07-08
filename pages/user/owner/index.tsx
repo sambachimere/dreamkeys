@@ -14,15 +14,16 @@ import {
 import { getUserCurrentApplicationCount } from "@/services/ApplicationService";
 import { getUserCurrentInterventionCount } from "@/services/InterventionService";
 import { Profiles } from "@/services/ProfileService";
-import { Compte, Incident, Logement, Parrainage, Virement } from "@/components/UI/LiensRapides";
 import router from "next/router";
-import TenantBaseLayout from "@/components/UI/TenantBaseLayout";
 import { NextPageWithLayout } from "@/pages/_app";
-import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
 import AuthForm from "@/components/User/AuthForm";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { Logement, Virement, Incident, Parrainage, Compte } from "@/components/UI/LiensRapides";
+import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
 
 const OwnerPage: NextPageWithLayout = () => {
   const user = useUser();
+  const [fetchUserProperties, userProperties] = usePropertiesStore((state) => [state.fetchUserProperties, state.userProperties]);
 
   const [applicationCount, setApplicationCount] = useState(null);
   const [interventionCount, setInterventionCount] = useState(null);
@@ -34,6 +35,8 @@ const OwnerPage: NextPageWithLayout = () => {
     if (!user?.id) {
       return;
     }
+
+    fetchUserProperties({ userId: user.id });
 
     fetchUserPropertyApplicationCount(user.id);
     fetchUserPropertyInterventionCount(user.id);
@@ -175,18 +178,27 @@ const OwnerPage: NextPageWithLayout = () => {
         <div>
           <h3 className="text-lg font-semibold mb-2">Lot</h3>
 
-          <div>
-            <div className="flex flex-col items-center p-5 w-[280px] text-center rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
-              <div className="flex flex-col items-center text-grayDK">
-                <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
-                <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
-                <p>Revenez dans quelques instants</p>
+          <div className="flex flex-wrap gap-4">
+            {userProperties.map((property) => (
+              <div
+                key={property.property_id}
+                className="flex flex-col items-center p-5 w-[280px] text-center rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2"
+              >
+                <div className="flex flex-col items-center text-grayDK">
+                  <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
+                  <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
+                  <p>Revenez dans quelques instants</p>
+                </div>
+                <div>
+                  <p>{property.address}</p>
+                  <p>
+                    {property.surface} m² - N/C - {property.price} €
+                  </p>
+                  {/* <p>66 Avenue des Champs-Élysées, 75008 Paris</p>
+                  <p>87 m² - N/C - 1 300 € - #37011</p> */}
+                </div>
               </div>
-              <div>
-                <p>66 Avenue des Champs-Élysées, 75008 Paris</p>
-                <p>87 m² - N/C - 1 300 € - #37011</p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
 

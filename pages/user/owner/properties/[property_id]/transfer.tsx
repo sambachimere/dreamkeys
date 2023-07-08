@@ -1,4 +1,4 @@
-import { ReactElement, useState } from "react";
+import { ReactElement, useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 
@@ -11,121 +11,40 @@ import {
   whenToContactPreviousAgencyData,
   INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA,
   whenToTerminateCurrentMandateData,
+  PropertyManagementTransferForm,
 } from "@/utils/PropertyManagementTransferUtils";
 import { MandatesTermination } from "@/components/Properties/Transfer/MandatesTermination";
 import { SendingDocuments } from "@/components/Properties/Transfer/SendingDocuments";
 import OwnerBaseLayout from "@/components/UI/OwnerBaseLayout";
 import { NextPageWithLayout } from "@/pages/_app";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { useSession } from "@supabase/auth-helpers-react";
 
 type Props = {};
 
 const TransferPage: NextPageWithLayout = ({}: Props) => {
+  const [fetchUserPropertyById, propertyManagementTransferForm, setPropertyManagementTransferForm] = usePropertiesStore(
+    (state) => [state.fetchUserPropertyById, state.propertyManagementTransferForm, state.setPropertyManagementTransferForm]
+  );
   const router = useRouter();
-  // Selectable cards data
-  const [propertyManagerTypes, setPropertyManagerTypes] = useState(propertyManagerTypesData);
-  const [agencyMandateCancellationSteps, setAgencyMandateCancellationSteps] = useState(agencyMandateCancellationStepsData);
-  const [whenToContactPreviousAgency, setWhenToContactPreviousAgency] = useState(whenToContactPreviousAgencyData);
-  const [whenToTerminateCurrentMandate, setWhenToTerminateCurrentMandate] = useState(whenToTerminateCurrentMandateData);
+  const session = useSession();
 
-  const [currentPropertyManagementTransferForm, setCurrentPropertyManagementTransferForm] = useState({
-    ...INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA,
-  });
-
-  function handleOnSelectableCardClick(cardType, cardId) {
-    switch (cardType) {
-      case "propertyManagerType":
-        setPropertyManagerTypes((prevState) => {
-          const newState = prevState.map((propertyManagerType) => {
-            if (propertyManagerType.id === cardId) {
-              setCurrentPropertyManagementTransferForm((prevForm) => ({
-                ...prevForm,
-                property_manager_type: propertyManagerType.name,
-              }));
-            }
-            return {
-              ...propertyManagerType,
-              selected: propertyManagerType.id === cardId ? !propertyManagerType.selected : false,
-            };
-          });
-          return newState;
-        });
-        break;
-
-      case "agencyMandateCancellationStep":
-        setAgencyMandateCancellationSteps((prevState) => {
-          const newState = prevState.map((agencyMandateCancellationStep) => {
-            if (agencyMandateCancellationStep.id === cardId) {
-              setCurrentPropertyManagementTransferForm((prevForm) => ({
-                ...prevForm,
-                agency_mandate_cancellation_step: agencyMandateCancellationStep.name,
-              }));
-            }
-
-            return {
-              ...agencyMandateCancellationStep,
-              selected: agencyMandateCancellationStep.id === cardId ? !agencyMandateCancellationStep.selected : false,
-            };
-          });
-          return newState;
-        });
-        break;
-
-      case "whenToContactPreviousAgency":
-        setWhenToContactPreviousAgency((prevState) => {
-          const newState = prevState.map((whenToContact) => {
-            if (whenToContact.id === cardId) {
-              setCurrentPropertyManagementTransferForm((prevForm) => ({
-                ...prevForm,
-                when_to_contact_previous_agency: whenToContact.name,
-              }));
-            }
-
-            return {
-              ...whenToContact,
-              selected: whenToContact.id === cardId ? !whenToContact.selected : false,
-            };
-          });
-          return newState;
-        });
-        break;
-
-      case "whenToTerminateCurrentMandate":
-        setWhenToTerminateCurrentMandate((prevState) => {
-          const newState = prevState.map((whenToTerminate) => {
-            if (whenToTerminate.id === cardId) {
-              setCurrentPropertyManagementTransferForm((prevForm) => ({
-                ...prevForm,
-                when_to_terminate_current_mandate: whenToTerminate.name,
-              }));
-            }
-
-            return {
-              ...whenToTerminate,
-              selected: whenToTerminate.id === cardId ? !whenToTerminate.selected : false,
-            };
-          });
-          return newState;
-        });
-        break;
-
-      default:
-        break;
+  useEffect(() => {
+    if (!session) {
+      return;
     }
-  }
 
-  function handleChange(e) {
-    const { name, value, id } = e.target;
+    if (!router.query.property_id) return;
 
-    setCurrentPropertyManagementTransferForm((prevformData) => ({
-      ...prevformData,
-      [name]: value,
-    }));
-  }
+    fetchUserPropertyById({
+      userId: session.user.id,
+      propertyId: Number(router.query.property_id),
+    });
+  }, [session, router]);
 
   function handleSubmit(e) {
     e.preventDefault();
-
-    // // console.log("currentPropertyManagementTransferForm: ", currentPropertyManagementTransferForm);
+    console.log("propertyManagementTransferForm: ", propertyManagementTransferForm);
   }
 
   return (
@@ -136,21 +55,9 @@ const TransferPage: NextPageWithLayout = ({}: Props) => {
         </Link>
         <h1 className="text-3xl sm:text-5xl font-semibold">Transfert de gestion</h1>
 
-        <PropertyManagerInfosForm
-          propertyManagerTypes={propertyManagerTypes}
-          currentPropertyManagementTransferForm={currentPropertyManagementTransferForm}
-          handleChange={handleChange}
-          handleOnSelectableCardClick={handleOnSelectableCardClick}
-        />
+        <PropertyManagerInfosForm />
         <hr />
-        <MandatesTermination
-          agencyMandateCancellationSteps={agencyMandateCancellationSteps}
-          whenToContactPreviousAgency={whenToContactPreviousAgency}
-          whenToTerminateCurrentMandate={whenToTerminateCurrentMandate}
-          currentPropertyManagementTransferForm={currentPropertyManagementTransferForm}
-          handleChange={handleChange}
-          handleOnSelectableCardClick={handleOnSelectableCardClick}
-        />
+        <MandatesTermination />
         <hr />
         <SendingDocuments />
       </div>

@@ -1,9 +1,14 @@
+import { set } from "date-fns";
 import { Profiles } from "@/services/ProfileService";
 import {
   PropertiesWithAllRelations,
   getUserPropertiesByIdWithAllRelations,
   getUserPropertiesWithAllRelations,
 } from "@/services/PropertiesService";
+import {
+  INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA,
+  PropertyManagementTransferForm,
+} from "@/utils/PropertyManagementTransferUtils";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
@@ -12,10 +17,13 @@ export type PropertiesState = {
   selectedProperty: PropertiesWithAllRelations | null;
   isUserPropertiesLoading: boolean;
   isSelectedPropertyLoading: boolean;
+
+  propertyManagementTransferForm: PropertyManagementTransferForm;
 };
 
 export type PropertiesActions = {
   setUserProperties: (userProperties: PropertiesWithAllRelations[]) => void;
+  setPropertyManagementTransferForm: (propertyManagementTransferForm: PropertyManagementTransferForm) => void;
   fetchUserProperties: (params: { userId: Profiles["Row"]["profile_id"] }) => Promise<void>;
   fetchUserPropertyById: (params: {
     userId: Profiles["Row"]["profile_id"];
@@ -30,6 +38,10 @@ const initialPropertiesState: PropertiesState = {
   selectedProperty: null,
   isUserPropertiesLoading: true,
   isSelectedPropertyLoading: true,
+
+  propertyManagementTransferForm: {
+    ...INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA,
+  },
 };
 
 export const usePropertiesStore = create<PropertiesStore>()(
@@ -45,6 +57,10 @@ export const usePropertiesStore = create<PropertiesStore>()(
 
       setCurrentSelectedProperty: (selectedProperty: PropertiesWithAllRelations) => {
         set({ selectedProperty });
+      },
+
+      setPropertyManagementTransferForm: (propertyManagementTransferForm: PropertyManagementTransferForm) => {
+        set({ propertyManagementTransferForm });
       },
 
       // SIDE-EFFECTS - Use for async logic/logic while setting/altering state
