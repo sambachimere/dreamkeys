@@ -34,13 +34,16 @@ export async function getTenant(params: { tenantId: Tenants["Row"]["tenant_id"] 
   const { data, error, status } = await supabase //
     .from("tenants")
     .select("*")
-    .eq("tenant_id", params.tenantId);
+    .eq("tenant_id", params.tenantId)
+    .single();
+
+  console.log("getTenant -> data", data);
 
   if (error && status !== 406) {
     throw error;
   }
 
-  return data[0] as Tenants["Row"];
+  return data as Tenants["Row"];
 }
 
 export async function createTenant(params: { tenantFileId: Tenants["Insert"]["tenant_file_id"]; tenant: Tenants["Insert"] }) {

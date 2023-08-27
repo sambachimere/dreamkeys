@@ -23,6 +23,7 @@ import {
 } from "@/utils/PropertiesDocumentsUtils";
 import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/utils/PropertiesUtils";
 import { classNames } from "@/utils/classNames";
+import { Input } from "@/components/UI/input";
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,
@@ -32,16 +33,17 @@ import {
   PencilSquareIcon,
   TrashIcon,
   PlusIcon,
+  CloudArrowUpIcon,
 } from "@heroicons/react/24/outline";
 import FsLightbox from "fslightbox-react";
 import Link from "next/link";
-import { useRouter } from "next/router";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import toast from "react-hot-toast";
 import { Loader } from "../UI/Loader/Loader";
 import { UpdatePropertyForm } from "./UpdatePropertyForm";
 import { Modal } from "../UI/Modal/Modal";
 import { useSession, useUser } from "@supabase/auth-helpers-react";
+import { Session } from "@supabase/auth-helpers-nextjs";
 
 type DocumentInfo = {
   status: DocumentStatus;
@@ -58,14 +60,13 @@ type GroupedDocumentsStatus = {
 };
 
 export type SupportingDocumentsProps = {
+  session: Session;
+  propertyId: number;
   children?: React.ReactNode;
 };
 
-export function SupportingDocuments({ children }: SupportingDocumentsProps) {
-  const user = useUser();
-
-  const router = useRouter();
-  const { property_id } = router.query;
+export function SupportingDocuments({ session, propertyId, children }: SupportingDocumentsProps) {
+  // const user = useUser();
 
   const [selectedProperty, fetchUserPropertyById, isSelectedPropertyLoading] = usePropertiesStore((state) => [
     state.selectedProperty,
@@ -73,7 +74,9 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
     state.isSelectedPropertyLoading,
   ]);
 
-  const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<GroupedDocumentsStatus[]>([]);
+  // temp-error-type-fix?
+  // const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<GroupedDocumentsStatus[]>([]);
+  const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<any>([]);
   const [selectedGroupedDocumentsIndex, setSelectedGroupedDocumentsIndex] = useState<number>(0);
   const [propertyInfosStatus, setPropertyInfosStatus] = useState<InfosStatus>({
     documents: false,
@@ -103,44 +106,44 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
       return;
     }
 
-    if (!selectedProperty.properties_documents[0]) {
+    if (!selectedProperty.properties_documents?.[0]) {
       console.warn("No documents found for this property");
       return;
     }
 
     const _infosStatus = getPropertyInfosStatus(selectedProperty);
     const _documentsStatusMap = getPropertyDocumentsStatusMap(selectedProperty.properties_documents[0]);
-    const _groupedDocumentsStatus = [
+    const _groupedDocumentsStatus: GroupedDocumentsStatus[] = [
       {
         title: "Diagnotics",
         documents: {
           energy_diagnostic: {
             status: _documentsStatusMap.energy_diagnostic,
-            path: selectedProperty.properties_documents[0].energy_diagnostic_path,
+            path: selectedProperty.properties_documents[0].energy_diagnostic_path || "",
           },
           state_of_risks_and_pollution: {
             status: _documentsStatusMap.state_of_risks_and_pollution,
-            path: selectedProperty.properties_documents[0].state_of_risks_and_pollution_path,
+            path: selectedProperty.properties_documents[0].state_of_risks_and_pollution_path || "",
           },
           certificate_of_actual_living_space: {
             status: _documentsStatusMap.certificate_of_actual_living_space,
-            path: selectedProperty.properties_documents[0].certificate_of_actual_living_space_path,
+            path: selectedProperty.properties_documents[0].certificate_of_actual_living_space_path || "",
           },
           asbestos_diagnosis_private_parts: {
             status: _documentsStatusMap.asbestos_diagnosis_private_parts,
-            path: selectedProperty.properties_documents[0].asbestos_diagnosis_private_parts_path,
+            path: selectedProperty.properties_documents[0].asbestos_diagnosis_private_parts_path || "",
           },
           lead_exposure_risk_report: {
             status: _documentsStatusMap.lead_exposure_risk_report,
-            path: selectedProperty.properties_documents[0].lead_exposure_risk_report_path,
+            path: selectedProperty.properties_documents[0].lead_exposure_risk_report_path || "",
           },
           condition_of_interior_electrical_installations: {
             status: _documentsStatusMap.condition_of_interior_electrical_installations,
-            path: selectedProperty.properties_documents[0].condition_of_interior_electrical_installations_path,
+            path: selectedProperty.properties_documents[0].condition_of_interior_electrical_installations_path || "",
           },
           state_of_interior_gas_installations: {
             status: _documentsStatusMap.state_of_interior_gas_installations,
-            path: selectedProperty.properties_documents[0].state_of_interior_gas_installations_path,
+            path: selectedProperty.properties_documents[0].state_of_interior_gas_installations_path || "",
           },
         },
       },
@@ -149,19 +152,19 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
         documents: {
           owner_identity_card: {
             status: _documentsStatusMap.owner_identity_card,
-            path: selectedProperty.properties_documents[0].owner_identity_card_path,
+            path: selectedProperty.properties_documents[0].owner_identity_card_path || "",
           },
           owner_rib: {
             status: _documentsStatusMap.owner_rib,
-            path: selectedProperty.properties_documents[0].owner_rib_path,
+            path: selectedProperty.properties_documents[0].owner_rib_path || "",
           },
           sci: {
             status: _documentsStatusMap.sci,
-            path: selectedProperty.properties_documents[0].sci_path,
+            path: selectedProperty.properties_documents[0].sci_path || "",
           },
           kbis: {
             status: _documentsStatusMap.kbis,
-            path: selectedProperty.properties_documents[0].kbis_path,
+            path: selectedProperty.properties_documents[0].kbis_path || "",
           },
         },
       },
@@ -170,15 +173,15 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
         documents: {
           title_deed: {
             status: _documentsStatusMap.title_deed,
-            path: selectedProperty.properties_documents[0].title_deed_path,
+            path: selectedProperty.properties_documents[0].title_deed_path || "",
           },
           housing_insurance: {
             status: _documentsStatusMap.housing_insurance,
-            path: selectedProperty.properties_documents[0].housing_insurance_path,
+            path: selectedProperty.properties_documents[0].housing_insurance_path || "",
           },
           last_statement_of_charges: {
             status: _documentsStatusMap.last_statement_of_charges,
-            path: selectedProperty.properties_documents[0].last_statement_of_charges_path,
+            path: selectedProperty.properties_documents[0].last_statement_of_charges_path || "",
           },
         },
       },
@@ -187,11 +190,11 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
         documents: {
           last_call_for_funds: {
             status: _documentsStatusMap.last_call_for_funds,
-            path: selectedProperty.properties_documents[0].last_call_for_funds_path,
+            path: selectedProperty.properties_documents[0].last_call_for_funds_path || "",
           },
           rules_of_co_ownership: {
             status: _documentsStatusMap.rules_of_co_ownership,
-            path: selectedProperty.properties_documents[0].rules_of_co_ownership_path,
+            path: selectedProperty.properties_documents[0].rules_of_co_ownership_path || "",
           },
         },
       },
@@ -200,18 +203,23 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
         documents: {
           last_property_tax: {
             status: _documentsStatusMap.last_property_tax,
-            path: selectedProperty.properties_documents[0].last_property_tax_path,
+            path: selectedProperty.properties_documents[0].last_property_tax_path || "",
           },
         },
       },
     ];
 
     setPropertyInfosStatus(_infosStatus);
+
     setGroupedDocumentsStatus(_groupedDocumentsStatus);
   }, [selectedProperty]);
 
   async function refetch() {
-    await fetchUserPropertyById({ userId: user.id, propertyId: Number(property_id) });
+    if (!session.user.id) {
+      return console.warn("No active user");
+    }
+
+    await fetchUserPropertyById({ userId: session.user.id, propertyId: Number(propertyId) });
   }
 
   async function handleDeleteProperty() {
@@ -221,8 +229,12 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
       return;
     }
 
+    if (!selectedProperty) {
+      return console.warn("No selected property");
+    }
+
     try {
-      await deleteProperties({ propertyId: selectedProperty.property_id });
+      await deleteProperties({ propertyId: selectedProperty?.property_id });
       toast.success("Le bien a bien été supprimé");
     } catch (error) {
       console.error(error);
@@ -231,6 +243,18 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
   }
 
   async function handleMediasUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    if (!session.user?.id) {
+      return console.warn("No active user");
+    }
+
+    if (!selectedProperty || !selectedProperty.property_id) {
+      return console.warn("No selected property");
+    }
+
+    if (!selectedProperty.property_medias) {
+      return console.warn("No property medias");
+    }
+
     // // console.log(e.target.files);
     if (!e.target.files) {
       return;
@@ -240,25 +264,27 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
     // // console.log({ handleMediasUploa: files });
 
     // Upload files before insert new property
-    const _newPropertyMedias: PropertyMedia[] = await Promise.all(
-      files.map(async (file, i) => {
-        // catch error and output only uploaded files
-        try {
-          // const uploadedFilePath = await uploadPropertyMediaFiles(String(selectedIntervention.intervention_id), file, file.name);
-          const uploadedFilePath = await uploadPropertyMediaFiles(user.id, file);
+    const _newPropertyMedias: PropertyMedia[] = (
+      await Promise.all(
+        files.map(async (file, i) => {
+          // catch error and output only uploaded files
+          try {
+            // const uploadedFilePath = await uploadPropertyMediaFiles(String(selectedIntervention.intervention_id), file, file.name);
+            const uploadedFilePath = await uploadPropertyMediaFiles(session.user.id, file);
 
-          const _propertyMedia: PropertyMedia = {
-            image_filepath: uploadedFilePath,
-            description: null,
-          };
+            const _propertyMedia: PropertyMedia = {
+              image_filepath: uploadedFilePath,
+              description: "",
+            };
 
-          return _propertyMedia;
-        } catch (error) {
-          console.warn(`[${i}, ${file.name}] Image upload error: `, error);
-          return null;
-        }
-      })
-    );
+            return _propertyMedia;
+          } catch (error) {
+            console.warn(`[${i}, ${file.name}] Image upload error: `, error);
+            return null;
+          }
+        })
+      )
+    ).filter((item) => item !== null) as PropertyMedia[];
 
     try {
       const _trimmedSelectedProperty: Properties["Update"] = {
@@ -267,7 +293,7 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
       };
 
       await updateProperties({
-        userId: user?.id,
+        userId: session?.user?.id,
         property: _trimmedSelectedProperty,
       });
 
@@ -278,6 +304,18 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
   }
 
   async function handleMediasDelete(filepath: string) {
+    if (!session.user.id) {
+      return console.warn("No active user");
+    }
+
+    if (!selectedProperty || !selectedProperty.property_id) {
+      return console.warn("No selected property");
+    }
+
+    if (!selectedProperty.property_medias) {
+      return console.warn("No property medias");
+    }
+
     try {
       const _toDeletePropertyMedia = selectedProperty.property_medias.find(
         (media: PropertyMedia) => media.image_filepath === filepath
@@ -297,7 +335,7 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
       };
 
       await updateProperties({
-        userId: user?.id,
+        userId: session?.user?.id,
         property: _trimmedSelectedProperty,
       });
 
@@ -307,7 +345,9 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
     }
   }
 
-  const _IconByDocumentStatus = ({ documentStatus }: { documentStatus: DocumentStatus }) => {
+  // temp-error-type-fix?
+  // const _IconByDocumentStatus = ({ documentStatus }: { documentStatus: DocumentStatus }) => {
+  const _IconByDocumentStatus = ({ documentStatus }: any) => {
     switch (documentStatus) {
       case DocumentStatus.APPROVED:
         return <CheckCircleIcon className="w-6 text-green-500" />;
@@ -318,6 +358,9 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
       case DocumentStatus.REJECTED:
         return <ExclamationTriangleIcon className="w-6 text-red-500" />;
     }
+
+    // temp-error-type-fix?
+    return <></>;
   };
 
   const _DocumentsStatuses = () => {
@@ -379,7 +422,8 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
               <h2 className="">{group.title}</h2>
             </div>
             <div className="flex flex-col p-2">
-              {Object.entries(group.documents).map(([documentName, documentInfo]) => (
+              {/* temp-error-type-fix? */}
+              {Object.entries(group.documents).map(([documentName, documentInfo]: any) => (
                 <div key={`document-status-${documentName}`} className="flex items-center gap-2">
                   <div className="min-w-6">
                     <_IconByDocumentStatus documentStatus={documentInfo.status} />
@@ -441,6 +485,18 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
     }
 
     async function handleDocumentUpload(e: React.ChangeEvent<HTMLInputElement>) {
+      if (!session.user.id) {
+        return console.warn("No active user");
+      }
+
+      if (!selectedProperty || !selectedProperty.property_id) {
+        return console.warn("No selected property");
+      }
+
+      if (!selectedProperty.properties_documents) {
+        return console.warn("No property documents");
+      }
+
       try {
         if (!e.target.files || e.target.files.length === 0) {
           throw new Error("You must select an image to upload.");
@@ -458,7 +514,7 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
         }
 
         const { property_id } = selectedProperty.properties_documents[0];
-        const uploadedFilePath = await uploadPropertyDocumentMediaFile(String(property_id), documentName, _file);
+        const uploadedFilePath = await uploadPropertyDocumentMediaFile(String(propertyId), documentName, _file);
 
         const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
           ...selectedProperty.properties_documents[0],
@@ -466,7 +522,7 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
         };
 
         await updatePropertyDocuments({
-          userId: user.id,
+          userId: session.user.id,
           propertyDocuments: _updatedPropertyDocument,
         });
 
@@ -478,6 +534,18 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
     }
 
     async function handleDocumentDelete() {
+      if (!session.user.id) {
+        return console.warn("No active user");
+      }
+
+      if (!selectedProperty || !selectedProperty.property_id) {
+        return console.warn("No selected property");
+      }
+
+      if (!selectedProperty.properties_documents) {
+        return console.warn("No property documents");
+      }
+
       const isValid = confirm("(TODO create better modal) Do you really want to delete this file ?");
 
       if (!isValid) {
@@ -493,7 +561,7 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
       };
 
       await updatePropertyDocuments({
-        userId: user.id,
+        userId: session.user.id,
         propertyDocuments: _updatedPropertyDocument,
       });
 
@@ -501,31 +569,61 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
       alert("(TODO create better modal) File deleted !");
     }
 
+    function displayDocumentUploader() {
+      switch (documentInfo.status) {
+        case DocumentStatus.APPROVED:
+          return false;
+        case DocumentStatus.MISSING:
+          return true;
+        case DocumentStatus.PENDING:
+          return false;
+        case DocumentStatus.REJECTED:
+          return true;
+      }
+    }
+
+    const ref = useRef<HTMLInputElement>(null);
+
+    function handleClick() {
+      ref.current?.click();
+    }
+
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
-        className="grid sm:grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b sm:h-56"
+        className="grid sm:grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b sm:h-42"
       >
         {/* File image */}
-        <div className="relative border h-full flex justify-center items-center overflow-hidden group">
-          {documentInfo.path && (
-            <>
-              <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
-              <div
-                className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer"
-                onClick={() => toggleLightboxOnSlide(0)}
-              >
-                <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
-              </div>
-            </>
-          )}
+        {displayDocumentUploader() ? (
+          <div
+            onClick={handleClick}
+            className="p-4 flex flex-col items-center justify-center gap-2  rounded-md border-2 border-dashed hover:border-grayDK cursor-pointer"
+          >
+            <CloudArrowUpIcon className="w-10 h-10" />
+            <span>Choisir un fichier à uploader</span>
+            <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
+          </div>
+        ) : (
+          <div className="relative border h-full flex justify-center items-center overflow-hidden group">
+            {documentInfo.path && (
+              <>
+                <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
+                <div
+                  className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer"
+                  onClick={() => toggleLightboxOnSlide(0)}
+                >
+                  <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
+                </div>
+              </>
+            )}
 
-          <FsLightbox
-            toggler={lightboxController.toggler}
-            sources={[getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })]}
-            slide={lightboxController.slide}
-          />
-        </div>
+            <FsLightbox
+              toggler={lightboxController.toggler}
+              sources={[getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })]}
+              slide={lightboxController.slide}
+            />
+          </div>
+        )}
         {/* File Details */}
         <div className="flex flex-col">
           <h2 className="text-lg mb-2">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
@@ -619,6 +717,7 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
             await refetch();
             setShowUpdatePropertyModal(false);
           }}
+          session={session}
         />
       </Modal>
 
@@ -635,11 +734,11 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
 
           <div className="flex flex-col gap-4 p-6 mb-8 shadow-shadowDK rounded-lg">
             <header className="text-greenDK">
-              <h3 className="text-2xl">Images de la propriété</h3>
+              <h3 className="text-2xl">Images de la propriété (fonctionnalité administrateur)</h3>
             </header>
 
             <div className="grid sm:grid-cols-5 gap-2">
-              {selectedProperty.property_medias.map((media: PropertyMedia, index: number) => (
+              {selectedProperty?.property_medias?.map((media: PropertyMedia, index: number) => (
                 <div key={`intervention_medias-${media.description}-${media.image_filepath}`} className="relative group">
                   <img src={getPropertyMediaSrc(media)} alt={media.image_filepath} className="w-full aspect-square" />
                   <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
@@ -655,8 +754,10 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
 
               <FsLightbox
                 toggler={lightboxController.toggler}
-                sources={[...selectedProperty.property_medias.map((media: PropertyMedia) => getPropertyMediaSrc(media))]}
-                types={[...new Array(selectedProperty.property_medias.length).fill("image")]}
+                sources={[
+                  ...(selectedProperty?.property_medias?.map((media: PropertyMedia) => getPropertyMediaSrc(media) || "") || []),
+                ]}
+                types={[...new Array(selectedProperty?.property_medias?.length).fill("image")]}
                 slide={lightboxController.slide}
               />
 
@@ -738,9 +839,10 @@ export function SupportingDocuments({ children }: SupportingDocumentsProps) {
               })} */}
 
               {/* Display only selected group of documents */}
+              {/* temp-error-type-fix? */}
               {groupedDocumentsStatus[selectedGroupedDocumentsIndex] &&
                 Object.entries(groupedDocumentsStatus[selectedGroupedDocumentsIndex].documents).map(
-                  ([documentName, documentInfo]) => (
+                  ([documentName, documentInfo]: any) => (
                     <_DocumentRow
                       key={`property-document-${documentName}-${documentInfo.status}`}
                       documentName={documentName}

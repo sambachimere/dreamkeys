@@ -80,8 +80,8 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
         <div className="flex items-center space-x-5">
           <Link
             href={{
-              pathname: "/user/tenant/applicants/[applicantId]",
-              query: { applicantId: `${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`, guarantor: isGuarantor },
+              pathname: `/user/tenant/applicants/${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`,
+              query: { guarantor: isGuarantor },
             }}
           >
             <PencilIcon className="text-grayDK h-6 w-6" aria-hidden="true" />
@@ -248,8 +248,8 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
           {applicant.file_is_complete ? (
             <Link
               href={{
-                pathname: "/user/tenant/applicants/[applicantId]",
-                query: { applicantId: `${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`, guarantor: isGuarantor },
+                pathname: `/user/tenant/applicants/${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`,
+                query: { guarantor: isGuarantor },
               }}
               className="px-4 py-2 bg-greenDK text-white rounded-full mt-5"
             >
@@ -258,8 +258,8 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
           ) : (
             <Link
               href={{
-                pathname: "/user/tenant/applicants/[applicantId]",
-                query: { applicantId: `${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`, guarantor: isGuarantor },
+                pathname: `/user/tenant/applicants/${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`,
+                query: { guarantor: isGuarantor },
               }}
               className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5"
             >

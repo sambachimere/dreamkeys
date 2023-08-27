@@ -78,7 +78,7 @@ export function TenantFileCard({ tenantFile, refreshCallback }: TenantFileCardPr
 
         <div>
           <label htmlFor="created_at">created_at :</label>
-          <input type="datetime" value={currentTenantFileForm.created_at} disabled />
+          <input type="datetime" value={currentTenantFileForm.created_at || ""} disabled />
         </div>
 
         <footer className="flex justify-between">

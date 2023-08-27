@@ -69,7 +69,7 @@ export const INITIAL_TENANT_FORM: Tenants["Insert"] = {
   tenant_file_id: 0,
   // tenant_id: "",
   tenant_situation: "", //TenantSituations.RENT_FREE,
-  tenant_type: null, //TenantTypes.PERSON,
+  tenant_type: "", //TenantTypes.PERSON,
   trial_period: false,
   work_certificate_medias: null,
   work_certificate_medias_missing: null,

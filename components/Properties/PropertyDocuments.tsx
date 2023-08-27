@@ -1,23 +1,27 @@
+import { format } from "date-fns";
+import { Session } from "@supabase/auth-helpers-nextjs";
+
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { getPropertyDocumentImageSrc, getUserPropertyDocuments } from "@/services/PropertiesDocumentsService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
-import Link from "next/link";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Loader } from "../UI/Loader/Loader";
-import { format } from "date-fns";
 
 export type PropertyDocumentsProps = {
+  session: Session;
   children?: React.ReactNode;
   propertyId?: string;
 };
 
 export function PropertyDocuments({ children, propertyId }: PropertyDocumentsProps) {
-  const [selectedProperty, isSelectedPropertyLoading] = usePropertiesStore((state) => [
+  const [selectedProperty, isSelectedPropertyLoading, setCurrentPropertyTabIndex] = usePropertiesStore((state) => [
     state.selectedProperty,
     state.isSelectedPropertyLoading,
+    state.setCurrentPropertyTabIndex,
   ]);
 
-  const selectedPropertyDocuments = useMemo(() => selectedProperty.properties_documents[0] ?? null, [selectedProperty]);
+  const selectedPropertyDocuments = useMemo(() => selectedProperty?.properties_documents?.[0] ?? null, [selectedProperty]);
 
   async function downloadPropertyDocument(propertyDocumentPath: string) {
     const blob = await fetch(
@@ -38,12 +42,6 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
     window.URL.revokeObjectURL(url);
   }
 
-  console.log("PropertyDocuments", {
-    isSelectedPropertyLoading,
-    selectedPropertyDocuments,
-    selectedProperty,
-  });
-
   if (isSelectedPropertyLoading) {
     return <Loader />;
   }
@@ -62,19 +60,50 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <p className="text-lg font-semibold">Documents de gestion</p>
 
-          <Link href="#" className="text-greenDK flex items-center">
+          <div className="text-greenDK flex items-center cursor-pointer" onClick={() => setCurrentPropertyTabIndex(1)}>
             <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les diagnostics et justificatifs liés au bien</p>
-          </Link>
+          </div>
         </div>
+        {/* <Table className="border border-grayDK">
+          <TableHeader>
+            <TableRow className="bg-[#E9ECEF] border border-grayDK">
+              <TableHead className="text-sm font-semibold">Type de document</TableHead>
+              <TableHead className="text-sm font-semibold">Date d'émission</TableHead>
+              <TableHead className="text-sm font-semibold">Détails</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell>Mandat de gestion</TableCell>
+              <TableCell>
+                {selectedPropertyDocuments.certificate_of_actual_living_space_updated_at
+                  ? format(new Date(selectedPropertyDocuments.certificate_of_actual_living_space_updated_at), "yyyy/MM/dd")
+                  : "Indisponible"}
+              </TableCell>
+              {selectedPropertyDocuments.certificate_of_actual_living_space_details ? (
+                <TableCell>{selectedPropertyDocuments.certificate_of_actual_living_space_details}</TableCell>
+              ) : (
+                <TableCell>Il n'y a pas de mandat actuellement disponible. </TableCell>
+              )}
+              {selectedPropertyDocuments.certificate_of_actual_living_space_path ? (
+                <button
+                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full top-2 right-7"
+                  onClick={() => downloadPropertyDocument(selectedPropertyDocuments.certificate_of_actual_living_space_path)}
+                >
+                  Télécharger
+                </button>
+              ) : null}
+            </TableRow>
+          </TableBody>
+        </Table> */}
         <div className="border border-grayDK">
           <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
-            <p className="w-full">Type de document </p>
-            <p className="w-full">Date d'émission </p>
+            <p className="w-full">Type de document</p>
+            <p className="w-full">Date d'émission</p>
             <p className="w-full">Détails</p>
           </div>
           <div className="w-full">
-            {/* TODO */}
             <div className="flex p-4 text-sm border-b">
               <p className="w-full">Mandat de gestion</p>
               <p className="w-full">
@@ -90,7 +119,9 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
               {selectedPropertyDocuments.certificate_of_actual_living_space_path ? (
                 <button
                   className="absolute bg-orangeDK py-2 px-4 text-white rounded-full top-2 right-7"
-                  onClick={() => downloadPropertyDocument(selectedPropertyDocuments.certificate_of_actual_living_space_path)}
+                  onClick={() =>
+                    downloadPropertyDocument(String(selectedPropertyDocuments.certificate_of_actual_living_space_path))
+                  }
                 >
                   Télécharger
                 </button>
@@ -132,7 +163,7 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
               {selectedPropertyDocuments.energy_diagnostic_path ? (
                 <button
                   className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
-                  onClick={() => downloadPropertyDocument(selectedPropertyDocuments.energy_diagnostic_path)}
+                  onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.energy_diagnostic_path))}
                 >
                   Télécharger
                 </button>
@@ -155,7 +186,7 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
               {selectedPropertyDocuments.state_of_risks_and_pollution_path ? (
                 <button
                   className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
-                  onClick={() => downloadPropertyDocument(selectedPropertyDocuments.state_of_risks_and_pollution_path)}
+                  onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.state_of_risks_and_pollution_path))}
                 >
                   Télécharger
                 </button>
@@ -178,7 +209,9 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
               {selectedPropertyDocuments.certificate_of_actual_living_space_path ? (
                 <button
                   className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
-                  onClick={() => downloadPropertyDocument(selectedPropertyDocuments.certificate_of_actual_living_space_path)}
+                  onClick={() =>
+                    downloadPropertyDocument(String(selectedPropertyDocuments.certificate_of_actual_living_space_path))
+                  }
                 >
                   Télécharger
                 </button>
@@ -201,7 +234,9 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
               {selectedPropertyDocuments.asbestos_diagnosis_private_parts_path ? (
                 <button
                   className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
-                  onClick={() => downloadPropertyDocument(selectedPropertyDocuments.asbestos_diagnosis_private_parts_path)}
+                  onClick={() =>
+                    downloadPropertyDocument(String(selectedPropertyDocuments.asbestos_diagnosis_private_parts_path))
+                  }
                 >
                   Télécharger
                 </button>
@@ -224,7 +259,7 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
               {selectedPropertyDocuments.lead_exposure_risk_report_path ? (
                 <button
                   className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
-                  onClick={() => downloadPropertyDocument(selectedPropertyDocuments.lead_exposure_risk_report_path)}
+                  onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.lead_exposure_risk_report_path))}
                 >
                   Télécharger
                 </button>
@@ -251,7 +286,9 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
                 <button
                   className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
                   onClick={() =>
-                    downloadPropertyDocument(selectedPropertyDocuments.condition_of_interior_electrical_installations_path)
+                    downloadPropertyDocument(
+                      String(selectedPropertyDocuments.condition_of_interior_electrical_installations_path)
+                    )
                   }
                 >
                   Télécharger
@@ -275,7 +312,9 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
               {selectedPropertyDocuments.state_of_interior_gas_installations_path ? (
                 <button
                   className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
-                  onClick={() => downloadPropertyDocument(selectedPropertyDocuments.state_of_interior_gas_installations_path)}
+                  onClick={() =>
+                    downloadPropertyDocument(String(selectedPropertyDocuments.state_of_interior_gas_installations_path))
+                  }
                 >
                   Télécharger
                 </button>
@@ -288,10 +327,10 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <p className="text-lg font-semibold">Documents de location</p>
 
-          <Link href="#" className="text-greenDK flex items-center">
+          <div className="text-greenDK flex items-center cursor-pointer" onClick={() => setCurrentPropertyTabIndex(2)}>
             <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les paiements</p>
-          </Link>
+          </div>
         </div>
         <div className="border border-grayDK">
           <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
@@ -315,7 +354,7 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
               {selectedPropertyDocuments.current_lease_path ? (
                 <button
                   className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
-                  onClick={() => downloadPropertyDocument(selectedPropertyDocuments.current_lease_path)}
+                  onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.current_lease_path))}
                 >
                   Télécharger
                 </button>

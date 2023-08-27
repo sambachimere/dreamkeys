@@ -12,15 +12,15 @@ import {
 } from "@/public/SVGIcons";
 
 export type PropertyManagementTransferForm = {
-  property_manager_type: PropertyManagerTypes;
+  property_manager_type: PropertyManagerTypes | null;
   agency_name: string;
   agency_address: string;
   agent_fullname: string;
   agent_phone_number: string;
   agent_email: string;
-  agency_mandate_cancellation_step: AgencyMandateCancellationSteps;
-  when_to_contact_previous_agency: WhenToContactPreviousAgency;
-  when_to_terminate_current_mandate: WhenToTerminateCurrentMandate;
+  agency_mandate_cancellation_step: AgencyMandateCancellationSteps | null;
+  when_to_contact_previous_agency: WhenToContactPreviousAgency | null;
+  when_to_terminate_current_mandate: WhenToTerminateCurrentMandate | null;
   mandate_signature_date: string;
   forget_mandate_signature_date: boolean;
 };

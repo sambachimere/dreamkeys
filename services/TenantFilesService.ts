@@ -69,6 +69,8 @@ export async function getTenantFilesByUserId(params: { userId: string }) {
     return;
   }
 
+  console.log("params.userId", params.userId);
+
   const { data, error, status } = await supabase //
     .from("tenant_files")
     .select(`*, tenants(*, guarantors(*))`)

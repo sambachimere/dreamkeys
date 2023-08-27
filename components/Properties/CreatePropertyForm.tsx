@@ -10,9 +10,10 @@ type CreatePropertyFormProps = {
   children?: React.ReactNode;
   confirmCallback?: () => any;
   cancelCallback?: () => any;
+  session?: any;
 };
 
-const INITIAL_CREATE_PROPERTY_FORM_VALUE: Properties["Insert"] = {
+export const INITIAL_CREATE_PROPERTY_FORM_VALUE: Properties["Insert"] = {
   owner_id: "",
   address: "",
   construction_year: 0,
@@ -20,6 +21,7 @@ const INITIAL_CREATE_PROPERTY_FORM_VALUE: Properties["Insert"] = {
   floor_nb: 0,
   surface: 0,
   price: 0,
+  number_of_rooms: null,
   has_cellar: false,
   has_elevator: false,
   has_garage: false,
@@ -27,8 +29,8 @@ const INITIAL_CREATE_PROPERTY_FORM_VALUE: Properties["Insert"] = {
   property_medias: [],
 };
 
-export function CreatePropertyForm({ children, confirmCallback, cancelCallback }: CreatePropertyFormProps) {
-  const user = useUser();
+export function CreatePropertyForm({ children, confirmCallback, cancelCallback, session }: CreatePropertyFormProps) {
+  // const user = useUser();
   const [fetchUserProperties] = usePropertiesStore((state) => [state.fetchUserProperties]);
 
   const [tmpPropertyImageFiles, setTmpPropertyImageFiles] = useState<File[]>([]);
@@ -37,39 +39,42 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
   });
 
   async function retrieveUserProperties() {
-    if (!user?.id) {
+    if (!session?.user?.id) {
       console.warn("No active user");
       return;
     }
 
-    fetchUserProperties({ userId: user.id });
+    fetchUserProperties({ userId: session.user.id });
   }
 
   async function handleCreateFormSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    if (!user.id) {
+    if (!session?.user?.id) {
       return console.warn("No active user");
     }
 
     // Upload files before insert new property
-    const _property_medias: PropertyMedia[] = await Promise.all(
-      tmpPropertyImageFiles.map(async (file) => {
-        // catch error and output only uploaded files
-        try {
-          const uploadedFilePath = await uploadPropertyMediaFiles(user.id, file);
+    const _property_medias: PropertyMedia[] = (
+      await Promise.all(
+        tmpPropertyImageFiles.map(async (file) => {
+          // catch error and output only uploaded files
+          try {
+            const uploadedFilePath = await uploadPropertyMediaFiles(session.user.id, file);
 
-          const _property_media: PropertyMedia = {
-            image_filepath: uploadedFilePath || "",
-            description: "image description",
-          };
+            const _property_media: PropertyMedia = {
+              image_filepath: uploadedFilePath || "",
+              description: "image description",
+            };
 
-          return _property_media;
-        } catch (e) {
-          console.warn(e);
-        }
-      })
-    );
+            return _property_media;
+          } catch (e) {
+            console.warn(e);
+            return null;
+          }
+        })
+      )
+    ).filter((item) => item !== null) as PropertyMedia[];
 
     const propertyToInsert: Properties["Insert"] = {
       ...createPropertyForm,
@@ -79,7 +84,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
     // // console.log("[handleCreateFormSubmit] insert", propertyToInsert);
 
     await createProperties({
-      userId: user.id,
+      userId: session?.user?.id,
       properties: [propertyToInsert],
     }).then(() => {
       setCreatePropertyForm({ ...INITIAL_CREATE_PROPERTY_FORM_VALUE });
@@ -123,7 +128,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
               className="w-full border-none outline-none"
               type="number"
               id="construction_year_create_input"
-              value={createPropertyForm.construction_year}
+              value={createPropertyForm.construction_year || ""}
               onChange={(e) => handleCreateFormChange("construction_year", e.target.value)}
             />
           </div>
@@ -136,7 +141,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
               className="w-full border-none outline-none"
               type="number"
               id="floor_count_create_input"
-              value={createPropertyForm.floor_count}
+              value={createPropertyForm.floor_count || ""}
               onChange={(e) => handleCreateFormChange("floor_count", e.target.value)}
             />
           </div>
@@ -149,7 +154,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
               className="w-full border-none outline-none"
               type="text"
               id="floor_nb_create_input"
-              value={createPropertyForm.floor_nb}
+              value={createPropertyForm.floor_nb || ""}
               onChange={(e) => handleCreateFormChange("floor_nb", e.target.value)}
             />
           </div>
@@ -162,7 +167,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
               className="w-full border-none outline-none"
               type="number"
               id="price_create_input"
-              value={createPropertyForm.price}
+              value={createPropertyForm.price || ""}
               onChange={(e) => handleCreateFormChange("price", e.target.value)}
             />
           </div>
@@ -175,7 +180,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback }
               className="w-full border-none outline-none"
               type="number"
               id="surface_create_input"
-              value={createPropertyForm.surface}
+              value={createPropertyForm.surface || ""}
               onChange={(e) => handleCreateFormChange("surface", e.target.value)}
             />
           </div>

@@ -1,25 +1,38 @@
+"use client";
+
 import { create } from "zustand";
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { redirect } from "next/navigation";
 
 export type AuthStore = {
-  user: boolean;
-  dashboard: string;
-  signIn: any;
-  signOut: any;
-  switchDashboard: any;
+  signIn: (email: string, password: string) => Promise<void>;
+  signOut: () => Promise<void>;
 };
 
-const initialAuthenticationState = {
-  user: null,
-  dashboard: "owner",
-};
+const supabase = createClientComponentClient();
 
-const useAuthStore = create<AuthStore>((set) => ({
-  ...initialAuthenticationState,
-  signIn: () => {},
-  signOut: () => {},
-  switchDashboard: (dashboardName: string) => {
-    set({ dashboard: dashboardName });
+export const useAuthStore = create<AuthStore>((set) => ({
+  signIn: async (email, password) => {
+    const { error, data } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    if (error) {
+      throw error;
+    }
+  },
+  signOut: async () => {
+    try {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        throw error;
+      }
+
+      redirect("/");
+    } catch (error) {
+      console.error("Error:", error);
+    }
   },
 }));
-
-export default useAuthStore;

@@ -1,47 +1,67 @@
-import { getAllUserPayments } from "@/services/PaymentsService";
+import { useEffect, useState } from "react";
 import { useSession, useUser } from "@supabase/auth-helpers-react";
 import { format } from "date-fns";
-import { use, useEffect, useState } from "react";
 
-export function PropertyFinances() {
-  const user = useUser();
+import { Payments, getAllUserPayments } from "@/services/PaymentsService";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
-  const [allUserPayments, setAllUserPayments] = useState([]);
+export function PropertyFinances({ session }) {
+  // const user = useUser();
+
+  const [allUserPayments, setAllUserPayments] = useState<Payments["Row"][]>([]);
 
   useEffect(() => {
-    if (!user?.id) {
+    if (!session?.user?.id) {
       return;
     }
 
     fetchAllUserPayments();
-  }, [user]);
+  }, [session]);
 
   async function fetchAllUserPayments() {
-    const _allUserPayments = await getAllUserPayments({ userId: user.id });
+    if (!session.user) {
+      console.log("No active user");
+      return;
+    }
 
-    // // console.log(_allUserPayments);
-    setAllUserPayments(_allUserPayments);
+    const _allUserPayments = (await getAllUserPayments({ userId: session.user.id })) || [];
+
+    console.log(_allUserPayments);
+
+    if (_allUserPayments) {
+      setAllUserPayments(_allUserPayments);
+    }
   }
 
   return (
     <div>
-      <div className="flex bg-[#E9ECEF] border border-grayDK font-semibold p-4 text-sm">
-        <p className="w-full">Date</p>
-        <p className="w-full">Montant</p>
-        <p className="w-full">Status</p>
-        <p className="w-full">Type</p>
-        <p className="w-full">Note</p>
-      </div>
       <div className="w-full">
-        {allUserPayments.map((payment) => (
-          <div className="flex gap-4 overflow-x-auto p-4 text-sm border-b">
-            <p className="w-full">{format(new Date(payment.date), "yyyy/MM/dd")}</p>
-            <p className="w-full">{payment.amount}€</p>
-            <p className="w-full">{payment.status}</p>
-            <p className="w-full">{payment.type}</p>
-            <p className="w-full">{payment.note}</p>
-          </div>
-        ))}
+        {allUserPayments.length === 0 ? (
+          <p>Vous n'avez pas encore reçu de paiement.</p>
+        ) : (
+          <Table>
+            <TableHeader>
+              <TableRow className="bg-[#E9ECEF] border border-grayDK">
+                <TableHead className="text-sm font-semibold">Date</TableHead>
+                <TableHead className="text-sm font-semibold">Montant</TableHead>
+                <TableHead className="text-sm font-semibold">Status</TableHead>
+                <TableHead className="text-sm font-semibold">Type</TableHead>
+                <TableHead className="text-sm font-semibold">Note</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {allUserPayments.map((payment) => (
+                <TableRow key={payment.payment_id}>
+                  <TableCell>{format(new Date(payment?.date), "yyyy/MM/dd")}</TableCell>
+                  <TableCell>{payment?.amount}€</TableCell>
+                  <TableCell>{payment?.status}</TableCell>
+                  <TableCell>{payment?.type}</TableCell>
+                  <TableCell>{payment?.note}</TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        )}
       </div>
     </div>
   );

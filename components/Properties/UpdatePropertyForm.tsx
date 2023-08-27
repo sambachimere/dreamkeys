@@ -1,3 +1,10 @@
+import { set } from "date-fns";
+import { useState, useEffect } from "react";
+import { toast } from "react-hot-toast";
+import { PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { useUser } from "@supabase/auth-helpers-react";
+import { Session } from "@supabase/auth-helpers-nextjs";
+
 import { getPropertyDocumentImageSrc } from "@/services/PropertiesDocumentsService";
 import {
   Properties,
@@ -9,60 +16,74 @@ import {
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { classNames } from "@/utils/classNames";
-import { PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useUser } from "@supabase/auth-helpers-react";
-import { set } from "date-fns";
-import { useState } from "react";
-import { toast } from "react-hot-toast";
+import { Switch } from "@/components/UI/switch";
+import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
+import { Loader } from "../UI/Loader/Loader";
 
 type UpdatePropertyFormProps = {
   children?: React.ReactNode;
   confirmCallback?: () => any;
   cancelCallback?: () => any;
+  session: Session;
 };
 
-export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }: UpdatePropertyFormProps) {
+export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, session }: UpdatePropertyFormProps) {
+  useEffect(() => {
+    if (!session?.user?.id) {
+      return;
+    }
+  }, [session]);
+
   const user = useUser();
   const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
 
-  const [updatePropertyForm, setUpdatePropertyForm] = useState<Properties["Update"]>({
+  // temp-error-type-fix?
+  // const [updatePropertyForm, setUpdatePropertyForm] = useState<Properties["Update"]>({
+  //   ...selectedProperty,
+  // });
+  const [updatePropertyForm, setUpdatePropertyForm] = useState<any>({
     ...selectedProperty,
   });
   const [tmpPropertyImageFiles, setTmpPropertyImageFiles] = useState<File[]>([]);
 
+  const [isFurnished, setIsFurnished] = useState<boolean>(false);
+
   async function handleUpdateFormSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    if (!user.id) {
+    if (!session.user.id) {
       return console.warn("No user user");
     }
 
     // Upload files before insert new property
-    const _newPropertyMedias: PropertyMedia[] = await Promise.all(
-      tmpPropertyImageFiles.map(async (file, i) => {
-        // catch error and output only uploaded files
-        try {
-          const uploadedFilePath = await uploadPropertyMediaFiles(user.id, file);
+    const _newPropertyMedias: PropertyMedia[] = (
+      await Promise.all(
+        tmpPropertyImageFiles.map(async (file, i) => {
+          // catch error and output only uploaded files
+          try {
+            const uploadedFilePath = await uploadPropertyMediaFiles(session.user.id, file);
 
-          const _propertyMedia: PropertyMedia = {
-            description: null,
-            image_filepath: uploadedFilePath,
-          };
+            const _propertyMedia: PropertyMedia = {
+              image_filepath: uploadedFilePath,
+              description: "",
+            };
 
-          return _propertyMedia;
-        } catch (error) {
-          console.warn(`[${i}, ${file.name}] Image upload error: `, error);
-          return null;
-        }
-      })
-    );
+            return _propertyMedia;
+          } catch (error) {
+            console.warn(`[${i}, ${file.name}] Image upload error: `, error);
+            return null;
+          }
+        })
+      )
+    ).filter((property_media) => property_media !== null) as PropertyMedia[];
 
     // Remove null values from array
     const newPropertyMedias = _newPropertyMedias.filter((property_media) => property_media !== null);
 
     const _newProperty: Properties["Update"] = {
       ...updatePropertyForm,
-      property_medias: [...updatePropertyForm.property_medias, ...newPropertyMedias],
+      property_medias: [...(updatePropertyForm.property_medias || []), ...newPropertyMedias],
+      furnished: isFurnished ? PropertyStates.FURNISHED : PropertyStates.NOT_FURNISHED,
     };
 
     if ("properties_documents" in _newProperty) delete _newProperty["properties_documents"];
@@ -70,7 +91,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
 
     try {
       await updateProperties({
-        userId: user.id,
+        userId: session.user.id,
         property: _newProperty,
       });
 
@@ -108,6 +129,18 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
   }
 
   async function handleDeleteImageFile(propertyMedia: PropertyMedia) {
+    if (!user || !user.id) {
+      return console.warn("No user user");
+    }
+
+    if (!selectedProperty) {
+      return console.log("No selected property");
+    }
+
+    if (!selectedProperty.property_medias) {
+      return console.log("No selected property medias");
+    }
+
     try {
       // // console.log("handleDeleteImageFile", { propertyMedia });
 
@@ -138,7 +171,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
       if ("applications" in _newProperty) delete _newProperty["applications"];
 
       await updateProperties({
-        userId: user.id,
+        userId: session.user.id,
         property: _newProperty,
       });
 
@@ -148,6 +181,10 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
       console.error(error);
       toast.error("Erreur lors de la mise à jour de la propriété");
     }
+  }
+
+  if (!selectedProperty) {
+    return <Loader />;
   }
 
   return (
@@ -171,13 +208,31 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
         </div>
 
         <div>
+          <label htmlFor="number_of_rooms_update_input">Nombre de pièces</label>
+          <div className="border rounded-full overflow-hidden">
+            <input
+              className="w-full border-none outline-none"
+              type="number"
+              id="number_of_rooms_update_input"
+              value={updatePropertyForm.number_of_rooms ? updatePropertyForm.number_of_rooms : 1}
+              onChange={(e) => handleUpdateFormChange("number_of_rooms", e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="number_of_rooms_update_input">Meublé</label>
+          <Switch checked={isFurnished} onCheckedChange={() => setIsFurnished((prev) => !prev)} />
+        </div>
+
+        <div>
           <label htmlFor="construction_year_update_input">Année de construction</label>
           <div className="border rounded-full overflow-hidden">
             <input
               className="w-full border-none outline-none"
               type="number"
               id="construction_year_update_input"
-              value={updatePropertyForm.construction_year}
+              value={updatePropertyForm.construction_year || 2023}
               onChange={(e) => handleUpdateFormChange("construction_year", e.target.value)}
             />
           </div>
@@ -190,7 +245,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
               className="w-full border-none outline-none"
               type="number"
               id="floor_count_update_input"
-              value={updatePropertyForm.floor_count}
+              value={updatePropertyForm.floor_count || 1}
               onChange={(e) => handleUpdateFormChange("floor_count", e.target.value)}
             />
           </div>
@@ -203,7 +258,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
               className="w-full border-none outline-none"
               type="text"
               id="floor_nb_update_input"
-              value={updatePropertyForm.floor_nb}
+              value={updatePropertyForm.floor_nb || 1}
               onChange={(e) => handleUpdateFormChange("floor_nb", e.target.value)}
             />
           </div>
@@ -216,7 +271,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
               className="w-full border-none outline-none"
               type="number"
               id="price_update_input"
-              value={updatePropertyForm.price}
+              value={updatePropertyForm.price || 1}
               onChange={(e) => handleUpdateFormChange("price", e.target.value)}
             />
           </div>
@@ -229,7 +284,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
               className="w-full border-none outline-none"
               type="number"
               id="surface_update_input"
-              value={updatePropertyForm.surface}
+              value={updatePropertyForm.surface || ""}
               onChange={(e) => handleUpdateFormChange("surface", e.target.value)}
             />
           </div>
@@ -239,7 +294,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback }
           <div>
             <label htmlFor="type_update_input">Medias</label>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-              {selectedProperty.property_medias.map((propertyMedia: PropertyMedia) => (
+              {selectedProperty.property_medias?.map((propertyMedia: PropertyMedia) => (
                 <div key={`selected-property-image-${propertyMedia.image_filepath}`} className="relative group">
                   <img
                     src={getPropertyMediaSrc(propertyMedia)}

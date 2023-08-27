@@ -22,5 +22,9 @@
   "WhenToContactPreviousAgency_LATER": "Je souhaite prévenir mon agence avant que DreamKeys débute la procédure",
 
   "WhenToTerminateCurrentMandate_ASAP": "Dès que possible",
-  "WhenToTerminateCurrentMandate_LATER": "À la fin de mon mandat actuel"
+  "WhenToTerminateCurrentMandate_LATER": "À la fin de mon mandat actuel",
+
+  "FURNISHED": "Meublé",
+  "NOT_FURNISHED": "Non meublé",
+  "PARTIALLY_FURNISHED": "Partiellement meublé"
 }

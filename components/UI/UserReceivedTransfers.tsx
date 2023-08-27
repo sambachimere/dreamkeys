@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
 import { getOwnerGains } from "@/services/PaymentsService";
 
@@ -7,7 +8,7 @@ type Props = {
 };
 
 export function UserReceivedTransfers({ user }: Props) {
-  const [gains, setGains] = useState([]);
+  const [gains, setGains] = useState<any[]>([]);
 
   useEffect(() => {
     if (!user) {
@@ -18,7 +19,7 @@ export function UserReceivedTransfers({ user }: Props) {
   }, [user]);
 
   async function retrieveOwnerGains() {
-    const _gains: any[] = await getOwnerGains({ ownerId: user.id });
+    const _gains: any = await getOwnerGains({ ownerId: user.id });
 
     if (!_gains) {
       return console.warn("No property retrieved");
@@ -35,35 +36,34 @@ export function UserReceivedTransfers({ user }: Props) {
 
   return (
     <div>
-      {gains.length > 0 ? (
-        <>
-          {/* <div className="shadow-[0_10px_20px_#0066511a] w-full p-4"> */}
-          <div className="w-full p-4">
-            <div className="flex bg-[#E9ECEF] border border-grayDK font-semibold p-4 text-sm">
-              <p className="w-full">Date</p>
-              <p className="w-full">Montant</p>
-              <p className="w-full">Status</p>
-              <p className="w-full">Type</p>
-              <p className="w-full">Note</p>
-            </div>
-          </div>
-          <div className="w-full px-4">
-            {gains.map((gain, i) => (
-              <div className="flex gap-4 overflow-x-auto p-4 text-sm border-b" key={`${gain.date}-${i}`}>
-                <p className="w-full">{gain.formattedDate}</p>
-                <p className="w-full">{gain.amount}€</p>
-                <p className="w-full">{gain.status}</p>
-                <p className="w-full">{gain.type}</p>
-                <p className="w-full">{gain.note}</p>
-              </div>
+      <div className="space-y-3">
+        <p className="">
+          Vous pouvez trouver ci-dessous le détail des virements qui ont été effectués sur votre compte bancaire.
+        </p>
+        <Table>
+          <TableHeader className="bg-gray-200 text-md">
+            <TableRow className="hover:bg-gray-200">
+              <TableHead className="font-semibold text-[#646464]">Date du virement</TableHead>
+              <TableHead className="font-semibold text-[#646464]">Montant</TableHead>
+              <TableHead className="font-semibold text-[#646464]">Type</TableHead>
+              <TableHead className="font-semibold text-[#646464]">Compte bénéficiaire</TableHead>
+              <TableHead className="font-semibold text-[#646464]">Description</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {gains.map((gain: any, i) => (
+              <TableRow className="hover:bg-gray-50" key={`gain-${gain.type}-${gain.formattedDate}`}>
+                <TableCell className="font-semibold">{gain.formattedDate}</TableCell>
+                <TableCell>{gain.amount}€</TableCell>
+                <TableCell>{gain.type}</TableCell>
+                <TableCell>{gain.status}</TableCell>
+                <TableCell>{gain.note}</TableCell>
+              </TableRow>
             ))}
-          </div>
-        </>
-      ) : (
-        <div>
-          <p>Aucun virement reçu à ce jour.</p>
-        </div>
-      )}
+          </TableBody>
+        </Table>
+        {gains.length === 0 && <p className="ml-4">Il n'y a pas encore eu de virement sur votre compte</p>}
+      </div>
     </div>
   );
 }

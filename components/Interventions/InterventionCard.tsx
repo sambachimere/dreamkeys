@@ -12,6 +12,7 @@ import {
 import { format } from "date-fns";
 import { t } from "i18next";
 import Link from "next/link";
+import { Loader } from "../UI/Loader/Loader";
 
 type InterventionCardProps = {
   intervention: InterventionWithAllRelations;
@@ -132,6 +133,10 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
     return <_StepLabelAndIcon {...stepLabelAndIcon} />;
   };
 
+  if (!intervention || !intervention.properties) {
+    return <Loader />;
+  }
+
   return (
     <div className="flex flex-col gap-6">
       <header className={classNames("flex justify-center px-10 py-4 rounded-md bg-gray-200 text-gray-500 font-semibold")}>
@@ -153,20 +158,23 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
             <p className="text-greenDK text-lg">{intervention.properties.address}</p>
           </Link>
           <p className="text-gray-500 text-md">
-            {intervention.properties.surface.toLocaleString("fr")}m² - {intervention.properties.price.toLocaleString("fr")}€
+            {intervention.properties.surface?.toLocaleString("fr")}m² - {intervention.properties.price?.toLocaleString("fr")}€
           </p>
           <p className="text-grayDK text-md">{intervention.properties.floor_nb}e étage</p>
         </div>
 
         {/* INTERVENTION DETAILS */}
         <div className="h-full border-b-2 border-gray-200">
-          <p className="text-md">
-            Incident <span className="text-greenDK font-semibold">{t(intervention.intervention_type)}</span> déclaré le{" "}
-            <span className="text-greenDK font-semibold">
-              {format(new Date(intervention.created_at), "dd/MM/yyyy 'à' HH:mm")}
-            </span>{" "}
-            par le proprietaire
-          </p>
+          {/* temp-error-type-fix? */}
+          {intervention.created_at && (
+            <p className="text-md">
+              Incident <span className="text-greenDK font-semibold">{t(intervention.intervention_type)}</span> déclaré le{" "}
+              <span className="text-greenDK font-semibold">
+                {format(new Date(intervention.created_at), "dd/MM/yyyy 'à' HH:mm")}
+              </span>{" "}
+              par le proprietaire
+            </p>
+          )}
         </div>
 
         {/* INTERVENTION STATUS */}

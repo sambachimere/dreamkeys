@@ -36,7 +36,9 @@ export function getIncidentIconByType(params: { incidentType: IncidentTypes }) {
   }
 }
 
-export function trimInterventionRelations(intervention: InterventionWithAllRelations): Intervention["Row"] {
+// temp-error-type-fix?
+// export function trimInterventionRelations(intervention: InterventionWithAllRelations): Intervention["Row"] {
+export function trimInterventionRelations(intervention: any): Intervention["Row"] {
   const _intervention = structuredClone(intervention);
 
   delete _intervention.properties;

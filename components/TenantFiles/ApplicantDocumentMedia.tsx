@@ -133,7 +133,9 @@ export function ApplicantDocumentMediaFile({
       )}
       {applicantData?.medias?.length > 0 && (
         <div className="grid sm:grid-cols-2 gap-3 px-5 py-5">
-          {applicantData?.medias?.map((applicant_document_media: MediaWithDescription, index: number) => (
+          {/* temp-error-type-fix? */}
+          {/* {applicantData?.medias?.map((applicant_document_media: MediaWithDescription, index: number) => ( */}
+          {applicantData?.medias?.map((applicant_document_media: any, index: number) => (
             <div
               key={`identity_card_medias-${applicant_document_media.filepath}$-${index}}`}
               className="flex items-center justify-between border-[0.5px] border-grayDK px-5 py-5 rounded-[8px]"

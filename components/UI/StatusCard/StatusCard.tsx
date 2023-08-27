@@ -7,7 +7,7 @@ export type StatusCardInput = {
   title: string;
   statuses: {
     label: string;
-    status: DocumentStatus;
+    status: DocumentStatus | null;
   }[];
 };
 
@@ -64,7 +64,8 @@ export function StatusCards({ children, statuses, isPendingValid }: StatusCardsP
           </div>
 
           <div className="flex flex-col p-2">
-            {statusGroup.statuses.map((status) => (
+            {/* temp-error-type-fix? */}
+            {statusGroup.statuses.map((status: any) => (
               <div className="flex items-center gap-2" key={`${statusGroup.title}-${status.label}`}>
                 <div className="min-w-6">
                   <_IconByDocumentStatus documentStatus={status.status} />

@@ -60,13 +60,14 @@ export async function getGuarantor(params: { guarantorId: Guarantors["Row"]["gua
   const { data, error, status } = await supabase //
     .from("guarantors")
     .select("*")
-    .eq("guarantor_id", params.guarantorId);
+    .eq("guarantor_id", params.guarantorId)
+    .single();
 
   if (error && status !== 406) {
     throw error;
   }
 
-  return data[0] as Guarantors["Row"];
+  return data as Guarantors["Row"];
 }
 
 export async function createGuarantor(params: { guarantor: Guarantors["Insert"] }) {

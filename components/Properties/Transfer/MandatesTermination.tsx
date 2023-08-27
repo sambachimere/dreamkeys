@@ -8,6 +8,7 @@ import { SelectableCard } from "@/components/UI/SelectableCard";
 import { useRouter } from "next/router";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { useTranslation } from "react-i18next";
+import { format } from "date-fns";
 
 export type MandatesTerminationProps = {
   children?: React.ReactNode;
@@ -30,31 +31,22 @@ export function MandatesTermination({}: MandatesTerminationProps) {
   }
 
   return (
-    <div>
-      <div className="py-10 space-y-5">
-        <div className="flex items-center gap-3 text-xl sm:text-2xl text-greenDK">
-          <div className="border border-greenDK h-10 sm:h-14 w-10 sm:w-14 rounded-full flex items-center justify-center">
-            <p>2</p>
-          </div>
-          <p>Résiliation du mandat</p>
-        </div>
+    <div className="pb-20">
+      <div className="pb-5 space-y-5">
+        <p className="text-xl sm:text-2xl text-greenDK mt-5 md:hidden underline">Résiliation du mandat</p>
 
         {propertyManagementTransferForm.property_manager_type === PropertyManagerTypes.PERSON ? (
           <>
             <div>Aucune resilation de mandat n'est nécessaire dans votre situation.</div>
-            {/* <PropertiesManagers
-                handleChange={handleChange}
-                currentPropertyManagementTransferForm={currentPropertyManagementTransferForm}
-            />*/}
           </>
         ) : (
           <div>
-            <div className="py-10 space-y-5">
+            <div className="pb-5 md:pt-5 space-y-5">
               <p className="font-semibold sm:leading-none">
                 Avez-vous déjà résilié votre mandat avec l’agence{" "}
                 <span className="text-greenDK">Samba DIAW – 5, Rue D'es Coures, 25600, Vieux-Charmont</span> ?
               </p>
-              <div className="grid sm:grid-cols-3 gap-5 sm:gap-10">
+              <div className="grid sm:grid-cols-3 gap-5">
                 {agencyMandateCancellationStepsData.map((agencyMandateCancellationStep) => (
                   <SelectableCard
                     key={agencyMandateCancellationStep.id}
@@ -64,7 +56,8 @@ export function MandatesTermination({}: MandatesTerminationProps) {
                         agency_mandate_cancellation_step: agencyMandateCancellationStep.id,
                       })
                     }
-                    name={t(`AgencyMandateCancellationSteps_${agencyMandateCancellationStep.name}`)}
+                    // name={t(`AgencyMandateCancellationSteps_${agencyMandateCancellationStep.name}`)}
+                    name={t(`${agencyMandateCancellationStep.name}`)}
                     selected={
                       propertyManagementTransferForm.agency_mandate_cancellation_step === agencyMandateCancellationStep.id
                     }
@@ -78,9 +71,9 @@ export function MandatesTermination({}: MandatesTerminationProps) {
               </div>
             </div>
 
-            <div className="py-10 space-y-5">
+            <div className="py-5 space-y-5">
               <p className="font-semibold sm:leading-none">Est-ce que nous pouvons contacter votre agence actuelle ?</p>
-              <div className="grid sm:grid-cols-3 gap-10">
+              <div className="grid sm:grid-cols-3 gap-5">
                 {whenToContactPreviousAgencyData.map((whenToContact) => (
                   <SelectableCard
                     key={whenToContact.id}
@@ -102,9 +95,9 @@ export function MandatesTermination({}: MandatesTerminationProps) {
               </div>
             </div>
 
-            <div className="py-10 space-y-5">
+            <div className="py-5 space-y-5">
               <p className="font-semibold leading-none">Quand souhaitez-vous résilier votre mandat ?</p>
-              <div className="grid sm:grid-cols-3 gap-5 sm:gap-10">
+              <div className="grid sm:grid-cols-3 gap-5">
                 {whenToTerminateCurrentMandateData.map((whenToTerminate) => (
                   <SelectableCard
                     key={whenToTerminate.id}
@@ -126,13 +119,17 @@ export function MandatesTermination({}: MandatesTerminationProps) {
               </div>
             </div>
 
-            <div className="py-10 space-y-5">
+            <div className="py-5 space-y-5">
               <p className="font-semibold sm:leading-none">Quelle est la date de signature de votre mandat ?</p>
               <div className="flex items-center space-x-10">
                 <input
                   type="date"
                   name="mandate_signature_date"
-                  value={propertyManagementTransferForm?.mandate_signature_date}
+                  value={
+                    propertyManagementTransferForm?.mandate_signature_date
+                      ? format(new Date(propertyManagementTransferForm?.mandate_signature_date), "yyyy-MM-dd")
+                      : ""
+                  }
                   onChange={(e) => {
                     setPropertyManagementTransferForm({
                       ...propertyManagementTransferForm,
@@ -150,9 +147,9 @@ export function MandatesTermination({}: MandatesTerminationProps) {
                     onChange={(e) => {
                       setPropertyManagementTransferForm({
                         ...propertyManagementTransferForm,
-                        forget_mandate_signature_date: null,
+                        forget_mandate_signature_date: e.target.checked,
+                        mandate_signature_date: e.target.checked ? "" : propertyManagementTransferForm.mandate_signature_date,
                       });
-                      handleChange(e);
                     }}
                     style={{ appearance: "none" }}
                     className="p-3 text-greenDK border-2 border-greenDK outline-none cursor-pointer"

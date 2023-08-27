@@ -52,7 +52,7 @@ export function Notifications({}: Props) {
                 setHousingInformationAlerts({ ...housingInformationAlerts, show: !housingInformationAlerts.show })
               }
               emailEnabled={housingInformationAlerts.email}
-              smsEnabled={null}
+              smsEnabled={false}
               pushEnabled={housingInformationAlerts.push}
               setEmailEnabled={() =>
                 setHousingInformationAlerts({ ...housingInformationAlerts, email: !housingInformationAlerts.email })
@@ -106,7 +106,7 @@ export function Notifications({}: Props) {
                 setAlertsAdministrativeDocuments({ ...alertsAdministrativeDocuments, show: !alertsAdministrativeDocuments.show })
               }
               emailEnabled={alertsAdministrativeDocuments.email}
-              smsEnabled={null}
+              smsEnabled={false}
               pushEnabled={alertsAdministrativeDocuments.push}
               setEmailEnabled={() =>
                 setAlertsAdministrativeDocuments({
@@ -142,7 +142,7 @@ export function Notifications({}: Props) {
               alerts={alertsBenefits}
               showAlerts={() => setAlertsBenefits({ ...alertsBenefits, show: !alertsBenefits.show })}
               emailEnabled={alertsBenefits.email}
-              smsEnabled={null}
+              smsEnabled={false}
               pushEnabled={alertsBenefits.push}
               setEmailEnabled={() => setAlertsBenefits({ ...alertsBenefits, email: !alertsBenefits.email })}
               setPushEnabled={() => setAlertsBenefits({ ...alertsBenefits, push: !alertsBenefits.push })}
@@ -156,7 +156,7 @@ export function Notifications({}: Props) {
               alerts={alertsPreferences}
               showAlerts={() => setAlertsPreferences({ ...alertsPreferences, show: !alertsPreferences.show })}
               emailEnabled={alertsPreferences.email}
-              smsEnabled={null}
+              smsEnabled={false}
               pushEnabled={alertsPreferences.push}
               setEmailEnabled={() => setAlertsPreferences({ ...alertsPreferences, email: !alertsPreferences.email })}
               setPushEnabled={() => setAlertsPreferences({ ...alertsPreferences, push: !alertsPreferences.push })}

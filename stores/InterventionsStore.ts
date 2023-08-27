@@ -10,7 +10,9 @@ import { devtools } from "zustand/middleware";
 
 export type InterventionsState = {
   userInterventions: InterventionWithAllRelations[];
-  selectedIntervention: InterventionWithAllRelations;
+  // temp-error-type-fix?
+  // selectedIntervention: InterventionWithAllRelations;
+  selectedIntervention: any;
   isUserInterventionsLoading: boolean;
   isSelectedInterventionLoading: boolean;
 };

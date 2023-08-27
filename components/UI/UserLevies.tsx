@@ -1,26 +1,27 @@
 import { useEffect, useState } from "react";
 
 import { getOwnerSpendings } from "@/services/PaymentsService";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
 type Props = {
   user: any;
 };
 
 export function UserLevies({ user }: Props) {
-  const [spendings, setSpendings] = useState([]);
+  const [spendings, setSpendings] = useState<any[]>([]);
 
   useEffect(() => {
     if (!user) {
       return;
     }
 
-    // // console.log("user id: ", user.id);
+    // console.log("user id: ", user.id);
 
     retrieveOwnerSpendings();
   }, [user]);
 
   async function retrieveOwnerSpendings() {
-    const _spendings: any[] = await getOwnerSpendings({ ownerId: user.id });
+    const _spendings: any = await getOwnerSpendings({ ownerId: user.id });
 
     if (!_spendings) {
       return console.warn("No property retrieved");
@@ -37,34 +38,31 @@ export function UserLevies({ user }: Props) {
 
   return (
     <div>
-      {spendings.length > 0 ? (
-        <>
-          <div className="shadow-[0_10px_20px_#0066511a] w-full p-4">
-            <div className="flex bg-[#E9ECEF] border border-grayDK font-semibold p-4 text-sm">
-              <p className="w-full">Date</p>
-              <p className="w-full">Montant</p>
-              <p className="w-full">Status</p>
-              <p className="w-full">Type</p>
-              <p className="w-full">Note</p>
-            </div>
-          </div>
-          <div className="w-full px-4">
-            {spendings.map((spending, i) => (
-              <div className="flex gap-4 overflow-x-auto p-4 text-sm border-b" key={`${spending.date}-${i}`}>
-                <p className="w-full">{spending.formattedDate}</p>
-                <p className="w-full">{spending.amount}€</p>
-                <p className="w-full">{spending.status}</p>
-                <p className="w-full">{spending.type}</p>
-                <p className="w-full">{spending.note}</p>
-              </div>
+      <div className="space-y-3">
+        <p className="">
+          Vous pouvez trouver ci-dessous le détail des prélèvements qui ont été effectués sur votre compte bancaire.
+        </p>
+        <Table>
+          <TableHeader className="bg-gray-200 text-md">
+            <TableRow className="hover:bg-gray-200">
+              <TableHead className="font-semibold text-[#646464]">Date du prélèvement</TableHead>
+              <TableHead className="font-semibold text-[#646464]">Montant</TableHead>
+              <TableHead className="font-semibold text-[#646464]">Type</TableHead>
+              <TableHead className="font-semibold text-[#646464]">Description</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {spendings.map((spending: any, i) => (
+              <TableRow className="hover:bg-gray-50" key={`spending-${spending.type}-${spending.formattedDate}`}>
+                <TableCell className="font-semibold">{spending.formattedDate}</TableCell>
+                <TableCell>{spending.amount}€</TableCell>
+                <TableCell>{spending.note}</TableCell>
+              </TableRow>
             ))}
-          </div>
-        </>
-      ) : (
-        <div>
-          <p>Aucun prélèvement à ce jour.</p>
-        </div>
-      )}
+          </TableBody>
+        </Table>
+        {spendings.length === 0 && <p className="ml-4">Il n'y a pas encore eu de prélèvement sur votre compte</p>}
+      </div>
     </div>
   );
 }

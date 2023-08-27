@@ -9,16 +9,36 @@ import {
   getOwnerMonthlyProfitByProperty,
   getOwnerMonthlyProfit,
 } from "@/services/PaymentsService";
-import { getUserProperties } from "@/services/PropertiesService";
+import { getUserProperties, Properties } from "@/services/PropertiesService";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
 import { ProfitChart } from "@/components/UI/ProfitChart";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
+import { Linechart } from "@/components/UI/line-chart";
+
+import { DatePickerWithRange } from "@/components/UI/DatePickerWithRange";
+import { Comboboxes } from "./comboboxes";
 
 type Props = {
   user: any;
 };
 
+const locationsPeriod = [
+  { id: 1, name: "01/01/2023 au 30/05/2023" },
+  { id: 2, name: "01/06/2023 au 31/12/2023" },
+  { id: 3, name: "01/01/2024 au 30/05/2024" },
+  { id: 4, name: "01/06/2024 au 31/12/2024" },
+  { id: 5, name: "01/01/2025 au 30/05/2025" },
+];
+const tenantsNames = [
+  { id: 1, name: "Charles Dupont" },
+  { id: 2, name: "Marie Dupont" },
+  { id: 3, name: "Jean Dupont" },
+  { id: 4, name: "Pierre Dupont" },
+  { id: 5, name: "Paul Dupont" },
+];
+
 export function UserSummaryFinances({ user }: Props) {
-  const [properties, setProperties] = useState([]);
+  const [properties, setProperties] = useState<Properties["Row"][]>([]);
   const [monthlyProfitsByPeriod, setMonthlyProfitsByPeriod] = useState([]);
   const [chartData, setChartData] = useState([]);
 
@@ -27,15 +47,13 @@ export function UserSummaryFinances({ user }: Props) {
       return;
     }
 
-    // // console.log("User:", user);
-
     retrieveOwnerProperties();
     retrieveOwnerProfitsByPeriod(2023, 1, 2023, 5, user.id);
   }, [user]);
 
   useEffect(() => {
-    // // console.log("Properties:", properties);
-  }, [properties]);
+    console.log("monthlyProfitsByPeriod:", monthlyProfitsByPeriod);
+  }, [monthlyProfitsByPeriod]);
 
   async function retrieveOwnerProperties() {
     const _properties = await getUserProperties({ userId: user.id });
@@ -135,8 +153,8 @@ export function UserSummaryFinances({ user }: Props) {
 
   // OWNER GAINS FUNCTIONS
   async function retrieveOwnerGainsByPropertyByPeriod(startYear, startMonth, endYear, endMonth, propertyId, ownerId) {
-    let _gainsByPropertyByPeriod = [];
-    let _typeOfGains = [];
+    let _gainsByPropertyByPeriod: any = [];
+    let _typeOfGains: any = [];
     let yearLeft = endYear - startYear;
     let _startMonth = startMonth;
 
@@ -247,8 +265,8 @@ export function UserSummaryFinances({ user }: Props) {
 
   // OWNER SPENDING FUNCTIONS
   async function retrieveOwnerSpendingsByPropertyByPeriod(startYear, startMonth, endYear, endMonth, propertyId, ownerId) {
-    let _spendingsByPropertyByPeriod = [];
-    let _typeOfSpendings = [];
+    let _spendingsByPropertyByPeriod: any = [];
+    let _typeOfSpendings: any = [];
     let yearLeft = endYear - startYear;
     let _startMonth = startMonth;
 
@@ -296,7 +314,7 @@ export function UserSummaryFinances({ user }: Props) {
 
   // OWNER PROFIT FUNCTIONS
   async function retrieveOwnerProfitsByPropertyByPeriod(startYear, startMonth, endYear, endMonth, propertyId, ownerId) {
-    let _profitsByPropertyByPeriod = [];
+    let _profitsByPropertyByPeriod: any = [];
     let yearLeft = endYear - startYear;
     let _startMonth = startMonth;
 
@@ -323,8 +341,8 @@ export function UserSummaryFinances({ user }: Props) {
   }
 
   async function retrieveOwnerProfitsByPeriod(startYear, startMonth, endYear, endMonth, ownerId) {
-    let _profitsByPeriod = [];
-    let _chartData = [];
+    let _profitsByPeriod: any = [];
+    let _chartData: any = [];
     let yearLeft = endYear - startYear;
     let _startMonth = startMonth;
 
@@ -395,7 +413,7 @@ export function UserSummaryFinances({ user }: Props) {
         if (property.property_id === propertyId) {
           return {
             ...property,
-            displayPaymentsDetails: !property.displayPaymentsDetails,
+            displayPaymentsDetails: !(property as any).displayPaymentsDetails, // ! typing null present, is the property really absent or is it a dev error ?
           };
         }
 
@@ -407,25 +425,25 @@ export function UserSummaryFinances({ user }: Props) {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-5">
       <div>
-        <div className="hidden sm:flex items-center justify-between mb-5">
+        <div className="flex items-center justify-between mb-5">
           <div className="flex items-center space-x-5">
             {/* Periode Filter */}
-            <div className="flex items-center space-x-2">
+            {/* <div className="flex items-center space-x-2">
               <label>Période</label>
 
-              {/* TODO implement filter & remake custom div based generic select component for better styling control */}
               <select className="border rounded-full outline-none focus:outline-none cursor-pointer [&>*]:text-greenDK [&>*]:p-4">
                 <option value="all-user-properties">Personnalisé</option>
                 <option value="all-user-properties">x</option>
                 <option value="all-user-properties">y</option>
                 <option value="all-user-properties">z</option>
               </select>
-            </div>
+            </div> */}
 
             {/* Calendar Filter */}
-            <div className="flex items-center space-x-5">
+            <DatePickerWithRange className="" />
+            {/* <div className="flex items-center space-x-5">
               <div className="flex items-center space-x-2">
                 <label>Du</label>
                 <input
@@ -451,22 +469,26 @@ export function UserSummaryFinances({ user }: Props) {
                   max="2019-12-31"
                 />
               </div>
-            </div>
+            </div> */}
           </div>
 
-          <button className="bg-greenDK px-4 py-2 rounded-full text-white">Télécharger le récapitulatif .csv</button>
+          <button className="hidden sm:flex bg-greenDK px-4 py-2 rounded-full text-white">
+            Télécharger le récapitulatif .csv
+          </button>
         </div>
-        <ProfitChart data={chartData} />
+        <Linechart benefitsSummaryData={chartData} />
+        {/* <ProfitChart data={chartData} /> */}
       </div>
+      <button className="sm:hidden bg-greenDK px-4 py-2 rounded-full text-white">Télécharger le récapitulatif .csv</button>
       <div>
         <div className="w-full grid sm:grid-cols-2 gap-8 items-center mb-5">
           {/* Search filter */}
-          <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
+          {/* <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
             <input className="w-full border-none outline-none focus:outline-none" type="text" placeholder="Rechercher..." />
             <button className="p-2 h-full">
               <MagnifyingGlassIcon className="w-6" />
             </button>
-          </div>
+          </div> */}
 
           {/* Filter */}
           {/* <div className="flex items-center">
@@ -480,13 +502,15 @@ export function UserSummaryFinances({ user }: Props) {
             </select>
           </div> */}
         </div>
-        {properties.map((property) => (
-          <PropertySummaryFinances
-            key={property.property_id}
-            property={property}
-            handleDisplayPaymentsDetailsByProperty={() => handleDisplayPaymentsDetailsByProperty(property.property_id)}
-          />
-        ))}
+        <div className="space-y-5">
+          {properties.map((property) => (
+            <PropertySummaryFinances
+              key={property.property_id}
+              property={property}
+              handleDisplayPaymentsDetailsByProperty={() => handleDisplayPaymentsDetailsByProperty(property.property_id)}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -494,9 +518,7 @@ export function UserSummaryFinances({ user }: Props) {
 
 function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByProperty }) {
   return (
-    <div
-      className={`rounded-[8px] shadow-[0_10px_20px_#0066511a] ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}
-    >
+    <div className={`rounded-[8px] border ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}>
       <div>
         <div
           className={`flex flex-col sm:flex-row justify-between  ${
@@ -516,19 +538,19 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
                   alt={property.property_medias[0].description}
                   width={100}
                   height={100}
-                  className="w-full sm:w-1/3 h-52"
+                  className="w-full sm:w-1/3 sm:h-52"
                 />
               ) : null}
-              <div className="space-y-1">
-                <p className="text-xl sm:text-2xl text-greenDK">{property.address}</p>
-                <p className="text-xl sm:text-2xl">{property.details}</p>
-                <p className="text-xl sm:text-2xl text-grayDK">{property.floor}</p>
+              <div className="sm:space-y-1">
+                <p className="text-lg sm:text-xl text-greenDK">{property.address}</p>
+                <p className="text-lg sm:text-xl">{property.details}</p>
+                <p className="text-lg sm:text-xl text-grayDK">{property.floor}</p>
               </div>
             </div>
           </Link>
           {property?.gainsByPropertyByPeriod?.length > 0 ? (
             <div className="sm:w-1/2 mx-7 mb-7 sm:m-7 flex flex-col gap-2 justify-between">
-              <div className="flex items-center justify-between text-xl sm:text-2xl">
+              <div className="flex items-center justify-between text-lg sm:text-xl">
                 <p className="">Statut des paiements: </p>
                 <p className="text-greenDK">{property?.currentMonthPaymentsStatus?.status}</p>
               </div>
@@ -540,28 +562,26 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
             </div>
           ) : (
             <div className="sm:w-1/2 mx-7 mb-7 sm:m-7 flex flex-col gap-2 justify-between">
-              <p className="text-xl sm:text-2xl">Vous n'avez reçu aucun paiement à ce jour.</p>
+              <p className="text-lg sm:text-xl">Vous n'avez reçu aucun paiement à ce jour.</p>
             </div>
           )}
         </div>
 
         {property?.gainsByPropertyByPeriod?.length > 0 ? (
           <div>
-            <div className="text-xl sm:text-2xl p-7 flex flex-col sm:flex-row items-start sm:items-center gap-1">
-              <h3>Location</h3>
-              <div className="flex items-center gap-1">
-                <h3 className="underline cursor-pointer text-greenDK">du 01/01/2023 au 30/05/2023</h3>
-                <ChevronDownIcon className="h-5 w-5 shrink-0 text-greenDK cursor-pointer" aria-hidden="true" />
-              </div>
+            <div className="text-lg sm:text-xl p-7 flex flex-col sm:flex-row items-start sm:items-center gap-2">
+              <h3 className="font-semibold">Location du</h3>
+              <Comboboxes data={locationsPeriod} width="w-[295px]" />
             </div>
 
             <div className="px-7 gap-4 text-center h-full">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1 text-xl sm:text-2xl justify-center mb-2">
-                <p>Paiements effectués par</p>
-                <div className="flex items-center gap-1">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-lg sm:text-xl  justify-center mb-4">
+                <p className="font-semibold">Paiements effectués par</p>
+                <Comboboxes data={tenantsNames} width="w-[230px]" />
+                {/* <div className="flex items-center gap-1">
                   <p className="cursor-pointer text-greenDK">Tenant Name</p>
                   <ChevronDownIcon className="h-5 w-5 shrink-0 text-greenDK cursor-pointer" aria-hidden="true" />
-                </div>
+                </div> */}
               </div>
 
               <div className="flex flex-col sm:flex-row justify-center">
@@ -610,9 +630,33 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
               </div>
 
               {property.displayPaymentsDetails ? (
-                <div>
-                  {/* <div className="shadow-[0_10px_20px_#0066511a] w-full p-4"> */}
-                  <div className="w-full mt-5">
+                <div className="mt-5">
+                  <Table>
+                    <TableHeader className="bg-gray-200 text-md">
+                      <TableRow className="hover:bg-gray-200">
+                        <TableHead className="font-semibold text-[#646464] text-center">Date du prélèvement</TableHead>
+                        <TableHead className="font-semibold text-[#646464] text-center">Montant</TableHead>
+                        <TableHead className="font-semibold text-[#646464] text-center">Type</TableHead>
+                        <TableHead className="font-semibold text-[#646464] text-center">Description</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {property?.gainsByPropertyByPeriod
+                        ?.slice(0)
+                        .reverse()
+                        .map((gainsByPropertyByMonth, i) =>
+                          gainsByPropertyByMonth?.map((gainByPropertyByMonth) => (
+                            <TableRow className="hover:bg-gray-50" key={`${gainByPropertyByMonth.payment_id}-${i}}`}>
+                              <TableCell className="font-semibold">{gainByPropertyByMonth.formattedDate}</TableCell>
+                              <TableCell>{gainByPropertyByMonth.amount}€</TableCell>
+                              <TableCell>{gainByPropertyByMonth.type.name}</TableCell>
+                              <TableCell>{gainByPropertyByMonth.note}</TableCell>
+                            </TableRow>
+                          ))
+                        )}
+                    </TableBody>
+                  </Table>
+                  {/* <div className="w-full mt-5">
                     <div className="flex bg-[#E9ECEF] border border-grayDK font-semibold p-4 text-sm">
                       <p className="w-full">Date</p>
                       <p className="w-full">Montant</p>
@@ -647,7 +691,7 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
                           ))}
                         </div>
                       ))}
-                  </div>
+                  </div> */}
                 </div>
               ) : null}
             </div>

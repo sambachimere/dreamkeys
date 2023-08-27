@@ -8,9 +8,10 @@ type Props = {
   openModal: boolean;
   setOpenModal: Dispatch<SetStateAction<boolean>>;
   cancelCallback: () => void;
+  session: any;
 };
 
-export function CreatePropertyModal({ openModal, setOpenModal, onXMarkIconClick, cancelCallback }: Props) {
+export function CreatePropertyModal({ openModal, setOpenModal, onXMarkIconClick, cancelCallback, session }: Props) {
   function handleSubmit(e) {
     onXMarkIconClick(e);
   }
@@ -29,7 +30,7 @@ export function CreatePropertyModal({ openModal, setOpenModal, onXMarkIconClick,
             aria-hidden="true"
           />
         </div>
-        <CreatePropertyForm cancelCallback={cancelCallback} />
+        <CreatePropertyForm cancelCallback={cancelCallback} session={session} />
       </div>
     </Modal>
   );

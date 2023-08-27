@@ -1,5 +1,5 @@
 import { InfosStatus } from "@/utils/PropertiesUtils";
-import { CheckCircleIcon, ExclamationCircleIcon, ClockIcon } from "@heroicons/react/24/outline";
+import { CheckCircleIcon, ExclamationCircleIcon, ClockIcon, QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
 
 export type InfosStatusBadgeProps = {
   children?: React.ReactNode;
@@ -35,4 +35,11 @@ export function InfosStatusBadge({ children, infosStatus }: InfosStatusBadgeProp
       </div>
     );
   }
+
+  return (
+    <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+      <QuestionMarkCircleIcon className="h-6" />
+      <p>En attente</p>
+    </div>
+  );
 }

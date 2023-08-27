@@ -1,12 +1,13 @@
 import { UserTypes } from "../types/database/UserTypes";
 import { Database } from "@/types/database/schema";
 import { SUPABASE_PUBLIC_STORAGE_URL, supabase } from "@/utils/supabase";
-import { Profiles, getProfileByUserId } from "./ProfileService";
+import { Profiles, getCurrentProfile, getProfileByUserId } from "./ProfileService";
 import { Applications } from "./ApplicationService";
 import { TenantFiles } from "./TenantFilesService";
 import { Tenants } from "./TenantService";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { PropertiesDocuments } from "./PropertiesDocumentsService";
+import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
 
 export type Properties = Database["public"]["Tables"]["properties"];
 export type PropertiesWithAllRelations = Properties["Row"] & {
@@ -33,22 +34,18 @@ export async function getAllProperties() {
   return data as Properties["Row"][];
 }
 
-export async function getAvailablePropertiesByDistanceToCoordinates(params: {
-  coordinates: { latitude: number; longitude: number };
-  distance: number; // in km
-}) {
-  // if (!params.coordinates || !params.distance) {
-  //   return console.warn("Unable to retrieve properties: Missing params");
-  // }
-  // const { data, error, status } = await supabase //
-  //   .rpc("get_properties_by_distance_to_coordinates", {
-  //     coordinates: params.coordinates,
-  //     distance: params.distance,
-  //   });
-  // if (error && status !== 406) {
-  //   throw error;
-  // }
-  // return data as Properties["Row"][];
+export async function getAvailablePropertiesByCoordinates(params: { mapBounds: LatLngBounds }) {
+  const { mapBounds } = params;
+
+  const properties = await supabase //
+    .from("properties")
+    .select("*")
+    .gte("geo_coords->lat", mapBounds.southEast.lat)
+    .gte("geo_coords->lng", mapBounds.southEast.lng)
+    .lte("geo_coords->lat", mapBounds.northEast.lat)
+    .lte("geo_coords->lng", mapBounds.northEast.lng);
+
+  return properties.data as Properties["Row"][];
 }
 
 export async function getUserProperties(params: { userId: string }) {
@@ -64,6 +61,36 @@ export async function getUserProperties(params: { userId: string }) {
   if (error && status !== 406) {
     throw error;
   }
+
+  return data as Properties["Row"][];
+}
+
+export async function getUserPropertiesByMandateId(params: { userId: string }) {
+  // if (!params.userId || !params.mandateId) {
+  if (!params.userId) {
+    return console.warn("Unable to retrieve user properties by mandate id: missing params");
+  }
+
+  const userProfile = await getCurrentProfile({ userId: params.userId });
+
+  // console.log("getUserPropertiesByMandateId -> userProfile:  ", userProfile);
+
+  if (!userProfile) {
+    return console.warn("Unable to retrieve user properties by mandate id: missing user profile");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select("*")
+    .eq("owner_id", params.userId)
+    .eq("mandate_id", userProfile.last_mandate_id)
+    .order("created_at", { ascending: true });
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  // console.log("getUserPropertiesByMandateId: ", data);
 
   return data as Properties["Row"][];
 }
@@ -146,7 +173,7 @@ export async function createProperties(params: { userId: string; properties: Pro
 
   const userProfile = await getProfileByUserId({ userId: params.userId });
 
-  if (userProfile.type === UserTypes.TENANT) {
+  if (userProfile && userProfile.type === UserTypes.TENANT) {
     return console.warn(`Cannot create properties for current user type: ${userProfile.type}`);
   }
 
@@ -165,6 +192,7 @@ export async function createProperties(params: { userId: string; properties: Pro
 }
 
 export async function updateProperties(params: { userId: string; property: Properties["Update"] }) {
+  console.log("updateProperties -> updateProperty ", params.property);
   if (!params.userId) {
     return console.warn("Unable to retrieve user properties: Missing params");
   }
@@ -175,7 +203,7 @@ export async function updateProperties(params: { userId: string; property: Prope
 
   const userProfile = await getProfileByUserId({ userId: params.userId });
 
-  if (userProfile.type === UserTypes.TENANT) {
+  if (userProfile && userProfile.type === UserTypes.TENANT) {
     return console.warn(`Cannot create properties for current user type: ${UserTypes.TENANT}`);
   }
 

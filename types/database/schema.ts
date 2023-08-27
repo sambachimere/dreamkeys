@@ -312,6 +312,94 @@ export interface Database {
           }
         ]
       }
+      mandates: {
+        Row: {
+          availability_to_discuss: string
+          company_name: string
+          company_postal_address: string
+          created_at: string
+          entirely_or_partially_rented: string | null
+          execute_contract: boolean
+          housings_availabilities: string | null
+          housings_infos: string
+          housings_managers: string[] | null
+          id: number
+          most_important_factor: string | null
+          multiple_housings: boolean
+          num_of_housings: number
+          owner_status: string | null
+          profile_id: string | null
+          promotionnal_code: boolean | null
+          quote_complete_rental_management_service: string | null
+          quote_tenant_search_service: string | null
+          quote_unpaid_rent_insurance_service: string | null
+          siren_number: string
+          special_needs_due_to_situation: string
+          the_promotionnal_code: string
+          total_rent: number
+          updated_at: string | null
+        }
+        Insert: {
+          availability_to_discuss?: string
+          company_name?: string
+          company_postal_address?: string
+          created_at?: string
+          entirely_or_partially_rented?: string | null
+          execute_contract?: boolean
+          housings_availabilities?: string | null
+          housings_infos?: string
+          housings_managers?: string[] | null
+          id?: number
+          most_important_factor?: string | null
+          multiple_housings?: boolean
+          num_of_housings?: number
+          owner_status?: string | null
+          profile_id?: string | null
+          promotionnal_code?: boolean | null
+          quote_complete_rental_management_service?: string | null
+          quote_tenant_search_service?: string | null
+          quote_unpaid_rent_insurance_service?: string | null
+          siren_number?: string
+          special_needs_due_to_situation?: string
+          the_promotionnal_code?: string
+          total_rent?: number
+          updated_at?: string | null
+        }
+        Update: {
+          availability_to_discuss?: string
+          company_name?: string
+          company_postal_address?: string
+          created_at?: string
+          entirely_or_partially_rented?: string | null
+          execute_contract?: boolean
+          housings_availabilities?: string | null
+          housings_infos?: string
+          housings_managers?: string[] | null
+          id?: number
+          most_important_factor?: string | null
+          multiple_housings?: boolean
+          num_of_housings?: number
+          owner_status?: string | null
+          profile_id?: string | null
+          promotionnal_code?: boolean | null
+          quote_complete_rental_management_service?: string | null
+          quote_tenant_search_service?: string | null
+          quote_unpaid_rent_insurance_service?: string | null
+          siren_number?: string
+          special_needs_due_to_situation?: string
+          the_promotionnal_code?: string
+          total_rent?: number
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mandates_profile_id_fkey"
+            columns: ["profile_id"]
+            referencedRelation: "profiles"
+            referencedColumns: ["profile_id"]
+          }
+        ]
+      }
       notifications: {
         Row: {
           application_id: number | null
@@ -421,6 +509,24 @@ export interface Database {
           }
         ]
       }
+      payment_types: {
+        Row: {
+          created_at: string
+          id: number
+          name: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          name?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          name?: string | null
+        }
+        Relationships: []
+      }
       payments: {
         Row: {
           amount: number
@@ -428,6 +534,7 @@ export interface Database {
           date: string
           note: string | null
           payment_id: number
+          payment_type_id: number | null
           property_id: number
           receiver: string | null
           sender: string
@@ -441,6 +548,7 @@ export interface Database {
           date: string
           note?: string | null
           payment_id?: number
+          payment_type_id?: number | null
           property_id: number
           receiver?: string | null
           sender: string
@@ -454,6 +562,7 @@ export interface Database {
           date?: string
           note?: string | null
           payment_id?: number
+          payment_type_id?: number | null
           property_id?: number
           receiver?: string | null
           sender?: string
@@ -462,6 +571,12 @@ export interface Database {
           type?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "payments_payment_type_id_fkey"
+            columns: ["payment_type_id"]
+            referencedRelation: "payment_types"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "payments_property_id_fkey"
             columns: ["property_id"]
@@ -554,30 +669,147 @@ export interface Database {
       }
       profiles: {
         Row: {
+          availability: string | null
           avatar_url: string | null
+          company_name: string | null
+          company_postal_address: string | null
+          email: string | null
+          execute_contract: boolean | null
+          first_connection: boolean | null
           first_name: string | null
+          furnished_housing: string | null
+          hear_about_dreamkeys: string | null
+          hear_about_dreamkeys_other: string | null
+          housing_address: string | null
+          housing_availability: string | null
+          housing_or_room_renting: string | null
+          housing_pinel: boolean | null
+          housing_rent: number | null
+          housing_surface: number | null
+          housings_infos: string | null
+          housings_managers: string[] | null
+          last_active_dashboard: string | null
+          last_mandate_id: number | null
           last_name: string | null
+          most_important_factor: string | null
+          multiple_housings: boolean | null
+          num_of_housings: number | null
+          number_of_rooms: number | null
+          onboarding_completed: boolean | null
+          owner_status: string | null
+          phone_number: string | null
+          postal_address: string | null
           profile_id: string
+          promotionnal_code: boolean | null
+          quote_complete_rental_management_service: string | null
+          quote_tenant_search_service: string | null
+          quote_unpaid_rent_insurance_service: string | null
+          receive_newsletter: boolean | null
+          siren_number: string | null
+          special_needs_due_to_situation: string | null
+          tenant_search: string | null
+          the_promotionnal_code: string | null
+          to_be_deleted: boolean | null
           type: string | null
           updated_at: string | null
         }
         Insert: {
+          availability?: string | null
           avatar_url?: string | null
+          company_name?: string | null
+          company_postal_address?: string | null
+          email?: string | null
+          execute_contract?: boolean | null
+          first_connection?: boolean | null
           first_name?: string | null
+          furnished_housing?: string | null
+          hear_about_dreamkeys?: string | null
+          hear_about_dreamkeys_other?: string | null
+          housing_address?: string | null
+          housing_availability?: string | null
+          housing_or_room_renting?: string | null
+          housing_pinel?: boolean | null
+          housing_rent?: number | null
+          housing_surface?: number | null
+          housings_infos?: string | null
+          housings_managers?: string[] | null
+          last_active_dashboard?: string | null
+          last_mandate_id?: number | null
           last_name?: string | null
+          most_important_factor?: string | null
+          multiple_housings?: boolean | null
+          num_of_housings?: number | null
+          number_of_rooms?: number | null
+          onboarding_completed?: boolean | null
+          owner_status?: string | null
+          phone_number?: string | null
+          postal_address?: string | null
           profile_id: string
+          promotionnal_code?: boolean | null
+          quote_complete_rental_management_service?: string | null
+          quote_tenant_search_service?: string | null
+          quote_unpaid_rent_insurance_service?: string | null
+          receive_newsletter?: boolean | null
+          siren_number?: string | null
+          special_needs_due_to_situation?: string | null
+          tenant_search?: string | null
+          the_promotionnal_code?: string | null
+          to_be_deleted?: boolean | null
           type?: string | null
           updated_at?: string | null
         }
         Update: {
+          availability?: string | null
           avatar_url?: string | null
+          company_name?: string | null
+          company_postal_address?: string | null
+          email?: string | null
+          execute_contract?: boolean | null
+          first_connection?: boolean | null
           first_name?: string | null
+          furnished_housing?: string | null
+          hear_about_dreamkeys?: string | null
+          hear_about_dreamkeys_other?: string | null
+          housing_address?: string | null
+          housing_availability?: string | null
+          housing_or_room_renting?: string | null
+          housing_pinel?: boolean | null
+          housing_rent?: number | null
+          housing_surface?: number | null
+          housings_infos?: string | null
+          housings_managers?: string[] | null
+          last_active_dashboard?: string | null
+          last_mandate_id?: number | null
           last_name?: string | null
+          most_important_factor?: string | null
+          multiple_housings?: boolean | null
+          num_of_housings?: number | null
+          number_of_rooms?: number | null
+          onboarding_completed?: boolean | null
+          owner_status?: string | null
+          phone_number?: string | null
+          postal_address?: string | null
           profile_id?: string
+          promotionnal_code?: boolean | null
+          quote_complete_rental_management_service?: string | null
+          quote_tenant_search_service?: string | null
+          quote_unpaid_rent_insurance_service?: string | null
+          receive_newsletter?: boolean | null
+          siren_number?: string | null
+          special_needs_due_to_situation?: string | null
+          tenant_search?: string | null
+          the_promotionnal_code?: string | null
+          to_be_deleted?: boolean | null
           type?: string | null
           updated_at?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "profiles_last_mandate_id_fkey"
+            columns: ["last_mandate_id"]
+            referencedRelation: "mandates"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "profiles_profile_id_fkey"
             columns: ["profile_id"]
@@ -589,68 +821,131 @@ export interface Database {
       properties: {
         Row: {
           address: string
+          agency_address: string | null
+          agency_mandate_cancellation_step: string | null
+          agency_name: string | null
+          agent_email: string | null
+          agent_fullname: string | null
+          agent_phone_number: string | null
+          announcement_is_created: boolean | null
+          availability: string | null
           construction_year: number | null
           created_at: string | null
           details: string | null
           floor: string | null
           floor_count: number | null
           floor_nb: number | null
+          forget_mandate_signature_date: boolean
+          furnished: string | null
           geo_coords: Json | null
           has_cellar: boolean | null
           has_elevator: boolean | null
           has_garage: boolean
           has_terrace: boolean | null
-          management_type: string | null
+          housing_or_room_renting: string | null
+          mandate_id: number | null
+          mandate_signature_date: string | null
+          number_of_rooms: string | null
           owner_id: string
+          pinel: boolean | null
           price: number | null
           property_id: number
+          property_manager_type: string | null
           property_medias: Json[] | null
           property_meta: Json | null
-          surface: number | null
+          rent: number
+          surface: number
+          tenant_search: string | null
+          when_to_contact_previous_agency: string | null
+          when_to_terminate_current_mandate: string | null
         }
         Insert: {
           address: string
+          agency_address?: string | null
+          agency_mandate_cancellation_step?: string | null
+          agency_name?: string | null
+          agent_email?: string | null
+          agent_fullname?: string | null
+          agent_phone_number?: string | null
+          announcement_is_created?: boolean | null
+          availability?: string | null
           construction_year?: number | null
           created_at?: string | null
           details?: string | null
           floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null
+          forget_mandate_signature_date?: boolean
+          furnished?: string | null
           geo_coords?: Json | null
           has_cellar?: boolean | null
           has_elevator?: boolean | null
           has_garage: boolean
           has_terrace?: boolean | null
-          management_type?: string | null
+          housing_or_room_renting?: string | null
+          mandate_id?: number | null
+          mandate_signature_date?: string | null
+          number_of_rooms?: string | null
           owner_id: string
+          pinel?: boolean | null
           price?: number | null
           property_id?: number
+          property_manager_type?: string | null
           property_medias?: Json[] | null
           property_meta?: Json | null
-          surface?: number | null
+          rent?: number
+          surface?: number
+          tenant_search?: string | null
+          when_to_contact_previous_agency?: string | null
+          when_to_terminate_current_mandate?: string | null
         }
         Update: {
           address?: string
+          agency_address?: string | null
+          agency_mandate_cancellation_step?: string | null
+          agency_name?: string | null
+          agent_email?: string | null
+          agent_fullname?: string | null
+          agent_phone_number?: string | null
+          announcement_is_created?: boolean | null
+          availability?: string | null
           construction_year?: number | null
           created_at?: string | null
           details?: string | null
           floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null
+          forget_mandate_signature_date?: boolean
+          furnished?: string | null
           geo_coords?: Json | null
           has_cellar?: boolean | null
           has_elevator?: boolean | null
           has_garage?: boolean
           has_terrace?: boolean | null
-          management_type?: string | null
+          housing_or_room_renting?: string | null
+          mandate_id?: number | null
+          mandate_signature_date?: string | null
+          number_of_rooms?: string | null
           owner_id?: string
+          pinel?: boolean | null
           price?: number | null
           property_id?: number
+          property_manager_type?: string | null
           property_medias?: Json[] | null
           property_meta?: Json | null
-          surface?: number | null
+          rent?: number
+          surface?: number
+          tenant_search?: string | null
+          when_to_contact_previous_agency?: string | null
+          when_to_terminate_current_mandate?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "properties_mandate_id_fkey"
+            columns: ["mandate_id"]
+            referencedRelation: "mandates"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "properties_owner_id_fkey"
             columns: ["owner_id"]
@@ -708,10 +1003,18 @@ export interface Database {
           lead_exposure_risk_report_path: string | null
           lead_exposure_risk_report_status: boolean | null
           lead_exposure_risk_report_updated_at: string | null
+          legal_representatives_mandate_details: string | null
+          legal_representatives_mandate_path: string | null
+          legal_representatives_mandate_status: boolean | null
+          legal_representatives_mandate_updated_at: string | null
           management_mandate_details: string | null
           management_mandate_path: string | null
           management_mandate_status: boolean | null
           management_mandate_updated_at: string | null
+          other_document_mandate_details: string | null
+          other_document_mandate_path: string | null
+          other_document_mandate_status: boolean | null
+          other_document_mandate_updated_at: string | null
           owner_identity_card_details: string | null
           owner_identity_card_path: string | null
           owner_identity_card_status: boolean | null
@@ -742,6 +1045,10 @@ export interface Database {
           title_deed_path: string | null
           title_deed_status: boolean | null
           title_deed_updated_at: string | null
+          title_deeds_mandate_details: string | null
+          title_deeds_mandate_path: string | null
+          title_deeds_mandate_status: boolean | null
+          title_deeds_mandate_updated_at: string | null
         }
         Insert: {
           asbestos_diagnosis_private_parts_details?: string | null
@@ -791,10 +1098,18 @@ export interface Database {
           lead_exposure_risk_report_path?: string | null
           lead_exposure_risk_report_status?: boolean | null
           lead_exposure_risk_report_updated_at?: string | null
+          legal_representatives_mandate_details?: string | null
+          legal_representatives_mandate_path?: string | null
+          legal_representatives_mandate_status?: boolean | null
+          legal_representatives_mandate_updated_at?: string | null
           management_mandate_details?: string | null
           management_mandate_path?: string | null
           management_mandate_status?: boolean | null
           management_mandate_updated_at?: string | null
+          other_document_mandate_details?: string | null
+          other_document_mandate_path?: string | null
+          other_document_mandate_status?: boolean | null
+          other_document_mandate_updated_at?: string | null
           owner_identity_card_details?: string | null
           owner_identity_card_path?: string | null
           owner_identity_card_status?: boolean | null
@@ -825,6 +1140,10 @@ export interface Database {
           title_deed_path?: string | null
           title_deed_status?: boolean | null
           title_deed_updated_at?: string | null
+          title_deeds_mandate_details?: string | null
+          title_deeds_mandate_path?: string | null
+          title_deeds_mandate_status?: boolean | null
+          title_deeds_mandate_updated_at?: string | null
         }
         Update: {
           asbestos_diagnosis_private_parts_details?: string | null
@@ -874,10 +1193,18 @@ export interface Database {
           lead_exposure_risk_report_path?: string | null
           lead_exposure_risk_report_status?: boolean | null
           lead_exposure_risk_report_updated_at?: string | null
+          legal_representatives_mandate_details?: string | null
+          legal_representatives_mandate_path?: string | null
+          legal_representatives_mandate_status?: boolean | null
+          legal_representatives_mandate_updated_at?: string | null
           management_mandate_details?: string | null
           management_mandate_path?: string | null
           management_mandate_status?: boolean | null
           management_mandate_updated_at?: string | null
+          other_document_mandate_details?: string | null
+          other_document_mandate_path?: string | null
+          other_document_mandate_status?: boolean | null
+          other_document_mandate_updated_at?: string | null
           owner_identity_card_details?: string | null
           owner_identity_card_path?: string | null
           owner_identity_card_status?: boolean | null
@@ -908,6 +1235,10 @@ export interface Database {
           title_deed_path?: string | null
           title_deed_status?: boolean | null
           title_deed_updated_at?: string | null
+          title_deeds_mandate_details?: string | null
+          title_deeds_mandate_path?: string | null
+          title_deeds_mandate_status?: boolean | null
+          title_deeds_mandate_updated_at?: string | null
         }
         Relationships: [
           {
@@ -915,6 +1246,46 @@ export interface Database {
             columns: ["property_id"]
             referencedRelation: "properties"
             referencedColumns: ["property_id"]
+          }
+        ]
+      }
+      signatories: {
+        Row: {
+          created_at: string
+          email: string
+          first_name: string
+          id: number
+          last_name: string
+          mandate_id: number | null
+          postal_address: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          email?: string
+          first_name?: string
+          id?: number
+          last_name?: string
+          mandate_id?: number | null
+          postal_address?: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          first_name?: string
+          id?: number
+          last_name?: string
+          mandate_id?: number | null
+          postal_address?: string
+          updated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "signatories_mandate_id_fkey"
+            columns: ["mandate_id"]
+            referencedRelation: "mandates"
+            referencedColumns: ["id"]
           }
         ]
       }
@@ -1318,6 +1689,12 @@ export interface Database {
           sender: string
           note: string
         }[]
+      }
+      verify_user_password: {
+        Args: {
+          password: string
+        }
+        Returns: boolean
       }
     }
     Enums: {

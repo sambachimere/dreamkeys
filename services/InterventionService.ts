@@ -161,7 +161,7 @@ export async function uploadInterventionFiles(interventionId: string, file: File
   return filePath;
 }
 
-export async function downloadInterventionFile(filepath: string) {
+export async function downloadInterventionFile(filepath: string | null) {
   if (!filepath) {
     console.warn("Unable to download intervention media files: Missing filepath");
     return;

@@ -37,6 +37,10 @@ export async function createPropertyDocuments(params: { userId: string; property
 
   const userProfile = await getProfileByUserId({ userId: params.userId });
 
+  if (!userProfile) {
+    return console.warn("Unable to create property documents: User profile not found");
+  }
+
   if (userProfile.type !== UserTypes.OWNER) {
     return console.warn(`Cannot create property documents for current user type: ${userProfile.type}`);
   }
@@ -66,6 +70,10 @@ export async function updatePropertyDocuments(params: { userId: string; property
   }
 
   const userProfile = await getProfileByUserId({ userId: params.userId });
+
+  if (!userProfile) {
+    return console.warn("Unable to create property documents: User profile not found");
+  }
 
   if (userProfile.type === UserTypes.TENANT) {
     return console.warn(`Cannot update property documents for current user type: ${UserTypes.TENANT}`);
@@ -104,7 +112,11 @@ export async function deletePropertyDocuments(params: {
   }
 }
 
-export async function uploadPropertyDocumentMediaFile(propertyDocumentsId: string, folderName: string, file: File) {
+export async function uploadPropertyDocumentMediaFile(
+  propertyDocumentsId: string,
+  folderName: string,
+  file: File
+): Promise<string> {
   const filePath = `${propertyDocumentsId}/${folderName}/${file.name}`;
 
   // console.log("filePath: ", filePath);

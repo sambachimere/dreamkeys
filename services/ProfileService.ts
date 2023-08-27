@@ -1,7 +1,12 @@
+import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+
 import { Database } from "@/types/database/schema";
-import { supabase } from "@/utils/supabase";
+import { redirect } from "next/navigation";
+// import { supabase } from "@/utils/supabase";
 
 export type Profiles = Database["public"]["Tables"]["profiles"];
+
+const supabase = createClientComponentClient();
 
 export async function getCurrentProfile(params: { userId: string }) {
   if (!params.userId) {
@@ -9,8 +14,13 @@ export async function getCurrentProfile(params: { userId: string }) {
     return;
   }
 
+  // const { data, error, status } = await supabase //
+  //   .rpc("get_user_profile", { p_user_id: params.userId })
+  //   .single();
   const { data, error, status } = await supabase //
-    .rpc("get_user_profile", { p_user_id: params.userId })
+    .from("profiles")
+    .select("*")
+    .eq("profile_id", params.userId)
     .single();
 
   if (error && status !== 406) {
@@ -19,6 +29,7 @@ export async function getCurrentProfile(params: { userId: string }) {
   }
 
   return data as Profiles["Row"];
+  // return data;
 }
 
 export async function getProfileByUserId(params: { userId: string }) {
@@ -40,21 +51,32 @@ export async function getProfileByUserId(params: { userId: string }) {
   return data as Profiles["Row"];
 }
 
-export async function updateUserProfileByUserId({
-  userId,
-  updateParams,
-}: {
-  userId: string;
-  updateParams: Profiles["Update"];
-}) {
+export async function createUserProfile({ createParams }: { createParams: Profiles["Insert"] }) {
+  const profile = {
+    profile_id: createParams.profile_id,
+    first_name: createParams.first_name,
+    last_name: createParams.last_name,
+    type: createParams.type,
+    avatar_url: createParams.avatar_url,
+  };
+
+  const { error, status } = await supabase //
+    .from("profiles")
+    .insert(profile);
+
+  if (error && status !== 406) {
+    throw error;
+  }
+}
+
+export async function updateUserProfileByUserId({ userId, updateParams }: { userId: string; updateParams: Profiles["Update"] }) {
   const updates = {
     profile_id: userId,
-    first_name: updateParams.first_name,
-    last_name: updateParams.last_name,
-    type: updateParams.type,
-    avatar_url: updateParams.avatar_url,
+    ...updateParams,
     updated_at: new Date().toISOString(),
   };
+
+  console.log("updates", updates);
 
   const { error, status } = await supabase //
     .from("profiles")
@@ -62,5 +84,31 @@ export async function updateUserProfileByUserId({
 
   if (error && status !== 406) {
     throw error;
+  }
+}
+
+export async function verifyUserPassword(params: { password: string }) {
+  const { data, error } = await supabase.rpc("verify_user_password", {
+    password: params.password,
+  });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
+export async function handleSignOut() {
+  try {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      throw error;
+    }
+
+    redirect("/");
+  } catch (error) {
+    console.error("Error:", error);
   }
 }

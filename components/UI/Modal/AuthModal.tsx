@@ -1,6 +1,5 @@
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import { Dispatch, SetStateAction, useState } from "react";
-import router from "next/router";
+import { Dispatch, SetStateAction } from "react";
 
 import { Modal } from "./Modal";
 import AuthForm from "@/components/User/AuthForm";
@@ -9,20 +8,9 @@ type Props = {
   onXMarkIconClick: (e) => void;
   openModal: boolean;
   setOpenModal: Dispatch<SetStateAction<boolean>>;
-  handleEnterCode: (e) => void;
-  handleSubmitCode: () => void;
 };
 
-export function AuthModal({ openModal, setOpenModal, onXMarkIconClick, handleEnterCode, handleSubmitCode }: Props) {
-  const [code, setCode] = useState("");
-
-  function handleSubmit(e) {
-    if (code === "DreamKeys2023") {
-      router.push("/user/owner");
-    }
-    onXMarkIconClick(e);
-  }
-
+export function AuthModal({ openModal, setOpenModal, onXMarkIconClick }: Props) {
   return (
     <Modal
       showModal={openModal}

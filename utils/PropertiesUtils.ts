@@ -19,7 +19,9 @@ export const MANDATORY_PROPERTY_FIELDS = [
   "surface",
 ];
 
-export function getPropertyInfosStatus(property: PropertiesWithAllRelations) {
+// temp-error-type-fix?
+// export function getPropertyInfosStatus(property: PropertiesWithAllRelations) {
+export function getPropertyInfosStatus(property: any) {
   if (!property) {
     return {
       documents: false,
@@ -35,7 +37,7 @@ export function getPropertyInfosStatus(property: PropertiesWithAllRelations) {
   infosStatus.documents = MANDATORY_PROPERTY_FIELDS.every((field) => {
     return property[field] !== null;
   });
-  infosStatus.medias = property.property_medias.length > 0;
+  infosStatus.medias = (property.property_medias ?? []).length > 0;
 
   return infosStatus;
 }

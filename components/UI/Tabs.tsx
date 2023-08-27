@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type TabsData = {
   label: string;
@@ -8,10 +8,21 @@ type TabsData = {
 
 export type TabsProps = {
   tabsData: TabsData;
+  tabIndex?: number;
+  onTabIndexChange?: (tabIndex: number) => void;
 };
 
-export function Tabs({ tabsData }: TabsProps) {
-  const [activeTabIndex, setActiveTabIndex] = useState(0);
+export function Tabs({ tabsData, tabIndex, onTabIndexChange }: TabsProps) {
+  const [activeTabIndex, setActiveTabIndex] = useState(tabIndex ?? 0);
+
+  useEffect(() => {
+    setActiveTabIndex(tabIndex ?? 0);
+  }, [tabIndex]);
+
+  function handleTabChange(index: number) {
+    setActiveTabIndex(index);
+    onTabIndexChange?.(index);
+  }
 
   return (
     <div>
@@ -22,10 +33,10 @@ export function Tabs({ tabsData }: TabsProps) {
             <button
               key={idx}
               className={`text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300 ${
-                idx === activeTabIndex ? "border-teal-500" : "border-transparent hover:border-gray-200"
+                idx === activeTabIndex ? "border-teal-500 text-greenDK" : "border-transparent hover:border-gray-200"
               }`}
               // Change the active tab on click.
-              onClick={() => setActiveTabIndex(idx)}
+              onClick={() => handleTabChange(idx)}
             >
               {tab.label}
             </button>
