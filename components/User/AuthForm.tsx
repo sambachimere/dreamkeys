@@ -14,6 +14,7 @@ export default function AuthForm() {
   const router = useRouter();
   const supabase = createClientComponentClient();
   const [userProfile, fetchUserProfile] = useProfilesStore((state) => [state.userProfile, state.fetchUserProfile]);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const [formType, setFormType] = useState("signIn");
   const [userForm, setUserForm] = useState({
@@ -95,6 +96,7 @@ export default function AuthForm() {
   };
 
   const handleSignIn = async () => {
+    setIsLoading(true);
     const email = userForm.email;
     const password = userForm.password;
 
@@ -110,24 +112,28 @@ export default function AuthForm() {
       return;
     }
 
-    await fetchUserProfile({ userId: data?.user?.id })
-      .then(() => {
-        // redirectSignedInUser(userProfile);
-        if (userProfile?.first_connection) {
-          router.push("/user/premiere-connexion");
-        } else if (userProfile?.last_active_dashboard === "owner" && !userProfile?.onboarding_completed) {
-          router.push("/user/owner/onboarding");
-        } else if (userProfile?.last_active_dashboard === "owner" && userProfile?.onboarding_completed) {
-          router.push("/user/owner");
-        } else if (userProfile?.last_active_dashboard === "tenant") {
-          router.push("/user/tenant");
-        } else if (userProfile?.last_active_dashboard === "admin") {
-          router.push("/user/tenant");
-        }
-      })
-      .catch((error) => {
-        console.log("error: ", error);
-      });
+    try {
+      await fetchUserProfile({ userId: data?.user?.id });
+
+      console.log("userProfile: ", userProfile);
+
+      if (userProfile?.first_connection) {
+        router.push("/user/premiere-connexion");
+      } else if (userProfile?.last_active_dashboard === "owner" && !userProfile?.onboarding_completed) {
+        router.push("/user/owner/onboarding");
+      } else if (userProfile?.last_active_dashboard === "owner" && userProfile?.onboarding_completed) {
+        router.push("/user/owner");
+      } else if (userProfile?.last_active_dashboard === "tenant") {
+        router.push("/user/tenant");
+      } else if (userProfile?.last_active_dashboard === "admin") {
+        router.push("/user/tenant");
+      }
+
+      setIsLoading(false);
+    } catch (error) {
+      console.log("error: ", error);
+      setIsLoading(false);
+    }
   };
 
   function redirectSignedInUser(user) {
@@ -254,7 +260,7 @@ export default function AuthForm() {
           {formType === "signIn" ? (
             <>
               <button onClick={handleSignIn} className="p-4 bg-greenDK text-white rounded-[8px] sm:text-lg">
-                Accéder à mon compte
+                {isLoading ? "Connexion..." : "Accéder à mon compte"}
               </button>
               <button onClick={() => setFormType("signUp")} className="text-greenDK underline text-xs sm:text-sm">
                 Mot de passe oublié

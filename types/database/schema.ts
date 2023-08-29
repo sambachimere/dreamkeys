@@ -1651,6 +1651,17 @@ export interface Database {
           profit: number
         }[]
       }
+      get_user_monthly_profits_by_period: {
+        Args: {
+          user_id: string
+          start_date: string
+          end_date: string
+        }
+        Returns: {
+          date: string
+          total_profit: number
+        }[]
+      }
       get_user_profile: {
         Args: {
           p_user_id: string

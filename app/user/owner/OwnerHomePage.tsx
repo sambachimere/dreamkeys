@@ -184,11 +184,11 @@ export function OwnerHomePage({ session }) {
           {userProperties.length ? <h3 className="text-lg font-semibold mb-2">Lot</h3> : null}
           <div className="flex items-center gap-5 overflow-scroll">
             {userProperties.map((property) => (
-              <div className="px-1 py-5">
+              <div className="px-1 py-5" key={property.address}>
                 <div className="flex flex-wrap gap-4">
                   <div
                     key={property.property_id}
-                    className="flex flex-col items-center p-5 w-[280px] text-center rounded-[8px] shadow-shadowDK space-y-2"
+                    className="flex flex-col items-center p-5 h-52 w-[280px] text-center rounded-[8px] shadow-shadowDK space-y-2"
                   >
                     <div className="flex flex-col items-center text-grayDK">
                       <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />

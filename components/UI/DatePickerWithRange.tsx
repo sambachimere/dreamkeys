@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { addDays, format } from "date-fns";
+import { startOfYear, addDays, format } from "date-fns";
 import frLocale from "date-fns/locale/fr";
 import { Calendar as CalendarIcon } from "lucide-react";
 import { DateRange } from "react-day-picker";
@@ -11,11 +11,16 @@ import { Button } from "@/components/UI/button";
 import { Calendar } from "@/components/UI/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/UI/popover";
 
-export function DatePickerWithRange({ className }: React.HTMLAttributes<HTMLDivElement>) {
-  const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(2023, 0, 20),
-    to: addDays(new Date(2023, 0, 20), 20),
-  });
+type DatePickerWithRangeProps = {
+  className?: React.HTMLAttributes<HTMLDivElement>;
+  date?: DateRange;
+  setDate?: (date: DateRange) => void;
+};
+
+export function DatePickerWithRange({ className, date, setDate }: DatePickerWithRangeProps) {
+  React.useEffect(() => {
+    console.log("date", date);
+  }, [date]);
 
   return (
     <div className={cn("grid gap-2", className)}>

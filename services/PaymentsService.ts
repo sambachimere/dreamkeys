@@ -276,3 +276,29 @@ export async function getAllUserPayments(params: { userId: Profiles["Row"]["prof
 
   return data;
 }
+
+export type GetUserMonthlyProfitByPeriod = {
+  date: any;
+  total_profit: number;
+};
+export const getUserMonthlyProfitsByPeriod = async (params: {
+  userId: Profiles["Row"]["profile_id"];
+  startDate: string;
+  endDate: string;
+}) => {
+  const { data, error, status } = await supabase.rpc("get_user_monthly_profits_by_period", {
+    user_id: params.userId,
+    start_date: params.startDate,
+    end_date: params.endDate,
+  });
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  if (!data) {
+    return [];
+  }
+
+  return data as GetUserMonthlyProfitByPeriod[];
+};

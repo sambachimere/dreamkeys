@@ -42,7 +42,7 @@ import toast from "react-hot-toast";
 import { Loader } from "../UI/Loader/Loader";
 import { UpdatePropertyForm } from "./UpdatePropertyForm";
 import { Modal } from "../UI/Modal/Modal";
-import { useSession, useUser } from "@supabase/auth-helpers-react";
+// import { useSession, useUser } from "@supabase/auth-helpers-react";
 import { Session } from "@supabase/auth-helpers-nextjs";
 
 type DocumentInfo = {

@@ -1,43 +1,30 @@
 import { Card, Title, LineChart } from "@tremor/react";
 
-const chartdata = [
-  {
-    year: "Janvier",
-    "Évolution des bénéfices": 2.04,
-  },
-  {
-    year: "Février",
-    "Évolution des bénéfices": 1.96,
-  },
-  {
-    year: "Mars",
-    "Évolution des bénéfices": 1.96,
-  },
-  {
-    year: "Avril",
-    "Évolution des bénéfices": 1.93,
-  },
-  {
-    year: "Mai",
-    "Évolution des bénéfices": 1.88,
-  },
-  //...
-];
+// const dataFormatter = (number: number) => `${Intl.NumberFormat("us").format(number).toString()}%`;
+const dataFormatter = (number: number) => `${Intl.NumberFormat("us").format(number).toString()}`;
 
-const dataFormatter = (number: number) => `${Intl.NumberFormat("us").format(number).toString()}%`;
+export const Linechart = ({ benefitsSummaryData }) => {
+  const chartdata = benefitsSummaryData.map((item) => {
+    const monthName = new Date(item.date).toLocaleString("fr-FR", { month: "long" });
+    return {
+      month: monthName.charAt(0).toUpperCase() + monthName.slice(1),
+      "Bénéfices du mois": item.total_profit,
+    };
+  });
 
-export const Linechart = ({ benefitsSummaryData }) => (
-  <Card className="shadow-shadowDK">
-    <Title className="text-xl text-greenDK">Synthèse des bénéfices</Title>
-    <LineChart
-      className="mt-6"
-      data={chartdata}
-      // data={benefitsSummaryData}
-      index="year"
-      categories={["Évolution des bénéfices"]}
-      colors={["emerald", "gray"]}
-      valueFormatter={dataFormatter}
-      yAxisWidth={40}
-    />
-  </Card>
-);
+  return (
+    <Card className="shadow-shadowDK">
+      <Title className="text-xl text-greenDK">Synthèse des bénéfices</Title>
+      <LineChart
+        className="mt-6"
+        data={chartdata}
+        // data={benefitsSummaryData}
+        index="month"
+        categories={["Bénéfices du mois"]}
+        colors={["emerald", "gray"]}
+        valueFormatter={dataFormatter}
+        yAxisWidth={40}
+      />
+    </Card>
+  );
+};

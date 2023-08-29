@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSession, useUser } from "@supabase/auth-helpers-react";
+// import { useSession, useUser } from "@supabase/auth-helpers-react";
 import { format } from "date-fns";
 
 import { Payments, getAllUserPayments } from "@/services/PaymentsService";

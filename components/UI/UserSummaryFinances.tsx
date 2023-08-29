@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { DateRange } from "react-day-picker";
+import { startOfYear, addDays, format } from "date-fns";
+
 import { ChevronDownIcon, ChevronUpIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
 import {
@@ -9,9 +12,9 @@ import {
   getOwnerMonthlyProfitByProperty,
   getOwnerMonthlyProfit,
 } from "@/services/PaymentsService";
+import { usePaymentsStore } from "@/stores/PaymentsStore";
 import { getUserProperties, Properties } from "@/services/PropertiesService";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
-import { ProfitChart } from "@/components/UI/ProfitChart";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { Linechart } from "@/components/UI/line-chart";
 
@@ -39,21 +42,59 @@ const tenantsNames = [
 
 export function UserSummaryFinances({ user }: Props) {
   const [properties, setProperties] = useState<Properties["Row"][]>([]);
-  const [monthlyProfitsByPeriod, setMonthlyProfitsByPeriod] = useState([]);
-  const [chartData, setChartData] = useState([]);
+  // const [monthlyProfitsByPeriod, setMonthlyProfitsByPeriod] = useState([]);
+  // const [chartData, setChartData] = useState([]);
+
+  const [userMonthlyProfitsByPeriod, fetchUserMonthlyProfitsByPeriod] = usePaymentsStore((state) => [
+    state.userMonthlyProfitsByPeriod,
+    state.fetchUserMonthlyProfitsByPeriod,
+  ]);
+
+  const [date, setDate] = useState<DateRange | undefined>({
+    // from: new Date(2023, 0, 20),
+    from: startOfYear(new Date()),
+    // to: addDays(new Date(2023, 0, 20), 20),
+    to: addDays(new Date(), 0),
+  });
 
   useEffect(() => {
     if (!user) {
       return;
     }
 
+    initalLoad();
     retrieveOwnerProperties();
-    retrieveOwnerProfitsByPeriod(2023, 1, 2023, 5, user.id);
+    // retrieveOwnerProfitsByPeriod(2023, 1, 2023, 5, user.id);
   }, [user]);
 
+  // useEffect(() => {
+  //   console.log("properties:", properties);
+  // }, [properties]);
+
+  // useEffect(() => {
+  //   console.log("monthlyProfitsByPeriod:", monthlyProfitsByPeriod);
+  // }, [monthlyProfitsByPeriod]);
+
+  // useEffect(() => {
+  //   console.log("userMonthlyProfitsByPeriod:", userMonthlyProfitsByPeriod);
+  // }, [userMonthlyProfitsByPeriod]);
+
   useEffect(() => {
-    console.log("monthlyProfitsByPeriod:", monthlyProfitsByPeriod);
-  }, [monthlyProfitsByPeriod]);
+    // console.log("date:", date);
+    const startDate = date?.from?.toISOString().split("T")[0];
+    const endDate = date?.to?.toISOString().split("T")[0];
+
+    const fetchData = async () => {
+      const data = await fetchUserMonthlyProfitsByPeriod({ userId: user.id, startDate: startDate, endDate: endDate });
+    };
+    fetchData().catch(console.error);
+  }, [date]);
+
+  async function initalLoad() {
+    const startDate = date?.from?.toISOString().split("T")[0];
+    const endDate = date?.to?.toISOString().split("T")[0];
+    await fetchUserMonthlyProfitsByPeriod({ userId: user.id, startDate: startDate, endDate: endDate });
+  }
 
   async function retrieveOwnerProperties() {
     const _properties = await getUserProperties({ userId: user.id });
@@ -70,29 +111,31 @@ export function UserSummaryFinances({ user }: Props) {
         user.id
       );
       const { gainsByPropertyByPeriod, typeOfGains } = await retrieveOwnerGainsByPropertyByPeriod(
-        2023,
+        new Date().getFullYear(),
         1,
-        2023,
-        5,
+        new Date().getFullYear(),
+        new Date().getMonth(),
         _properties[i].property_id,
         user.id
       );
-      const { profitsByPropertyByPeriod } = await retrieveOwnerProfitsByPropertyByPeriod(
-        2023,
-        1,
-        2023,
-        5,
-        _properties[i].property_id,
-        user.id
-      );
+      // const { profitsByPropertyByPeriod } = await retrieveOwnerProfitsByPropertyByPeriod(
+      //   2023,
+      //   1,
+      //   2023,
+      //   5,
+      //   _properties[i].property_id,
+      //   user.id
+      // );
       const { spendingsByPropertyByPeriod, typeOfSpendings } = await retrieveOwnerSpendingsByPropertyByPeriod(
-        2023,
+        new Date().getFullYear(),
         1,
-        2023,
-        4,
+        new Date().getFullYear(),
+        new Date().getMonth(),
         _properties[i].property_id,
         user.id
       );
+
+      console.log("currentMonthPaymentsStatus: ", currentMonthPaymentsStatus);
 
       setProperties((prevState) => {
         const newState = prevState.map((property) => {
@@ -103,7 +146,7 @@ export function UserSummaryFinances({ user }: Props) {
               typeOfGains: typeOfGains,
               currentMonthPaymentsStatus: currentMonthPaymentsStatus,
               displayPaymentsDetails: false,
-              profitsByPropertyByPeriod: profitsByPropertyByPeriod,
+              // profitsByPropertyByPeriod: profitsByPropertyByPeriod,
               spendingsByPropertyByPeriod: spendingsByPropertyByPeriod,
               typeOfSpendings: typeOfSpendings,
             };
@@ -127,7 +170,7 @@ export function UserSummaryFinances({ user }: Props) {
       propertyId: propertyId,
       ownerId: ownerId,
     });
-    // // console.log("retrieveCurrentMonthPaiementsStatusByProperty: ", _monthlyGains);
+    // console.log("retrieveCurrentMonthPaiementsStatusByProperty: ", _monthlyGains);
 
     if (!_monthlyGains) {
       return console.warn("No monthly gains retrieved");
@@ -313,98 +356,95 @@ export function UserSummaryFinances({ user }: Props) {
   }
 
   // OWNER PROFIT FUNCTIONS
-  async function retrieveOwnerProfitsByPropertyByPeriod(startYear, startMonth, endYear, endMonth, propertyId, ownerId) {
-    let _profitsByPropertyByPeriod: any = [];
-    let yearLeft = endYear - startYear;
-    let _startMonth = startMonth;
+  // async function retrieveOwnerProfitsByPropertyByPeriod(startYear, startMonth, endYear, endMonth, propertyId, ownerId) {
+  //   let _profitsByPropertyByPeriod: any = [];
+  //   let yearLeft = endYear - startYear;
+  //   let _startMonth = startMonth;
 
-    for (let i = startYear; i <= endYear; i++) {
-      let _endMonth = yearLeft !== 0 ? 12 : endMonth;
-      for (let y = _startMonth; y <= _endMonth; y++) {
-        const _monthlyProfitByProperty = await retrieveOwnerMonthlyProfitByProperty(i, y, propertyId, ownerId);
+  //   for (let i = startYear; i <= endYear; i++) {
+  //     let _endMonth = yearLeft !== 0 ? 12 : endMonth;
+  //     for (let y = _startMonth; y <= _endMonth; y++) {
+  //       const _monthlyProfitByProperty = await retrieveOwnerMonthlyProfitByProperty(i, y, propertyId, ownerId);
 
-        if (_monthlyProfitByProperty) {
-          if (!_monthlyProfitByProperty.total_profit) continue;
-          const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlyProfitByProperty?.date));
-          const year = new Date(_monthlyProfitByProperty.date).getFullYear();
-          const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
+  //       if (_monthlyProfitByProperty) {
+  //         if (!_monthlyProfitByProperty.total_profit) continue;
+  //         const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlyProfitByProperty?.date));
+  //         const year = new Date(_monthlyProfitByProperty.date).getFullYear();
+  //         const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
 
-          _monthlyProfitByProperty.formattedDate = formattedDate;
-          _profitsByPropertyByPeriod.push(_monthlyProfitByProperty);
-        }
-      }
-      yearLeft--;
-      _startMonth = 1;
-    }
+  //         _monthlyProfitByProperty.formattedDate = formattedDate;
+  //         _profitsByPropertyByPeriod.push(_monthlyProfitByProperty);
+  //       }
+  //     }
+  //     yearLeft--;
+  //     _startMonth = 1;
+  //   }
 
-    return { profitsByPropertyByPeriod: _profitsByPropertyByPeriod };
-  }
+  //   return { profitsByPropertyByPeriod: _profitsByPropertyByPeriod };
+  // }
 
-  async function retrieveOwnerProfitsByPeriod(startYear, startMonth, endYear, endMonth, ownerId) {
-    let _profitsByPeriod: any = [];
-    let _chartData: any = [];
-    let yearLeft = endYear - startYear;
-    let _startMonth = startMonth;
+  // async function retrieveOwnerProfitsByPeriod(startYear, startMonth, endYear, endMonth, ownerId) {
+  //   let _profitsByPeriod: any = [];
+  //   let _chartData: any = [];
+  //   let yearLeft = endYear - startYear;
+  //   let _startMonth = startMonth;
 
-    for (let i = startYear; i <= endYear; i++) {
-      let _endMonth = yearLeft !== 0 ? 12 : endMonth;
-      for (let y = _startMonth; y <= _endMonth; y++) {
-        const _monthlyProfit = await retrieveOwnerMonthlyProfit(i, y, ownerId);
-        if (_monthlyProfit) {
-          const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlyProfit.date));
-          const year = new Date(_monthlyProfit.date).getFullYear();
-          const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
+  //   for (let i = startYear; i <= endYear; i++) {
+  //     let _endMonth = yearLeft !== 0 ? 12 : endMonth;
+  //     for (let y = _startMonth; y <= _endMonth; y++) {
+  //       const _monthlyProfit = await retrieveOwnerMonthlyProfit(i, y, ownerId);
+  //       if (_monthlyProfit) {
+  //         const month = Intl.DateTimeFormat("fr-FR", { month: "long" }).format(new Date(_monthlyProfit.date));
+  //         const year = new Date(_monthlyProfit.date).getFullYear();
+  //         const formattedDate = `${month.charAt(0).toUpperCase() + month.substring(1)} ${year}`;
 
-          _monthlyProfit.formattedDate = formattedDate;
+  //         _monthlyProfit.formattedDate = formattedDate;
 
-          // // console.log("retrieveOwnerProfitsByPeriod: ", _monthlyProfit);
-          _profitsByPeriod.push(_monthlyProfit);
+  //         // // console.log("retrieveOwnerProfitsByPeriod: ", _monthlyProfit);
+  //         _profitsByPeriod.push(_monthlyProfit);
 
-          const chartMonth = month.charAt(0).toUpperCase() + month.substring(1);
-          _chartData.push({ name: chartMonth, uv: _monthlyProfit.profit, amt: _monthlyProfit.profit });
-        }
-      }
-      yearLeft--;
-      _startMonth = 1;
-    }
+  //         const chartMonth = month.charAt(0).toUpperCase() + month.substring(1);
+  //         _chartData.push({ name: chartMonth, uv: _monthlyProfit.profit, amt: _monthlyProfit.profit });
+  //       }
+  //     }
+  //     yearLeft--;
+  //     _startMonth = 1;
+  //   }
 
-    // // console.log("profitsByPeriod: ", _profitsByPeriod);
-    // // console.log("_chartData: ", _chartData);
-    setMonthlyProfitsByPeriod(_profitsByPeriod);
-    setChartData(_chartData);
-    // return { profitsByPeriod: _profitsByPeriod };
-  }
+  //   setMonthlyProfitsByPeriod(_profitsByPeriod);
+  //   setChartData(_chartData);
+  // }
 
-  async function retrieveOwnerMonthlyProfitByProperty(year, month, propertyId, ownerId) {
-    const _monthlyProfit = await getOwnerMonthlyProfitByProperty({
-      year: year,
-      month: month,
-      propertyId: propertyId,
-      ownerId: ownerId,
-    });
+  // async function retrieveOwnerMonthlyProfitByProperty(year, month, propertyId, ownerId) {
+  //   const _monthlyProfit = await getOwnerMonthlyProfitByProperty({
+  //     year: year,
+  //     month: month,
+  //     propertyId: propertyId,
+  //     ownerId: ownerId,
+  //   });
 
-    if (!_monthlyProfit) {
-      return console.warn("No monthly profit retrieved");
-    }
+  //   if (!_monthlyProfit) {
+  //     return console.warn("No monthly profit retrieved");
+  //   }
 
-    return _monthlyProfit;
-  }
+  //   return _monthlyProfit;
+  // }
 
-  async function retrieveOwnerMonthlyProfit(year, month, ownerId) {
-    const _monthlyProfit = await getOwnerMonthlyProfit({
-      year: year,
-      month: month,
-      ownerId: ownerId,
-    });
+  // async function retrieveOwnerMonthlyProfit(year, month, ownerId) {
+  //   const _monthlyProfit = await getOwnerMonthlyProfit({
+  //     year: year,
+  //     month: month,
+  //     ownerId: ownerId,
+  //   });
 
-    if (!_monthlyProfit) {
-      return console.warn("No monthly profit retrieved");
-    }
+  //   if (!_monthlyProfit) {
+  //     return console.warn("No monthly profit retrieved");
+  //   }
 
-    // // console.log("retrieveOwnerMonthlyProfit: ", _monthlyProfit);
+  //   // // console.log("retrieveOwnerMonthlyProfit: ", _monthlyProfit);
 
-    return _monthlyProfit;
-  }
+  //   return _monthlyProfit;
+  // }
 
   // OTHERS
   function handleDisplayPaymentsDetailsByProperty(propertyId) {
@@ -424,62 +464,68 @@ export function UserSummaryFinances({ user }: Props) {
     });
   }
 
+  // CSV Download
+  const downloadFile = ({ data, fileName, fileType }) => {
+    const blob = new Blob([data], { type: fileType });
+
+    const a = document.createElement("a");
+    a.download = fileName;
+    a.href = window.URL.createObjectURL(blob);
+    const clickEvt = new MouseEvent("click", {
+      view: window,
+      bubbles: true,
+      cancelable: true,
+    });
+    a.dispatchEvent(clickEvt);
+    a.remove();
+  };
+
+  const exportToCsv = (e) => {
+    e.preventDefault();
+    let headers = ["Mois,Bénéfice"];
+
+    const _userMonthlyProfitsByPeriod = userMonthlyProfitsByPeriod.map((item) => {
+      const monthName = new Date(item.date).toLocaleString("fr-FR", { month: "long" });
+      return {
+        month: monthName.charAt(0).toUpperCase() + monthName.slice(1),
+        profit: item.total_profit,
+      };
+    });
+
+    let userMonthlyProfitsByPeriodCsv = _userMonthlyProfitsByPeriod.reduce((acc, _userMonthlyProfit) => {
+      const { month, profit } = _userMonthlyProfit;
+      acc.push([month, profit].join(","));
+      return acc;
+    }, []);
+
+    // console.log("userMonthlyProfitsByPeriodCsv: ", userMonthlyProfitsByPeriodCsv);
+
+    downloadFile({
+      data: [...headers, ...userMonthlyProfitsByPeriodCsv].join("\n"),
+      fileName: "synthese-des-benefices.csv",
+      fileType: "text/csv",
+    });
+  };
+
   return (
     <div className="space-y-5">
       <div>
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center space-x-5">
-            {/* Periode Filter */}
-            {/* <div className="flex items-center space-x-2">
-              <label>Période</label>
-
-              <select className="border rounded-full outline-none focus:outline-none cursor-pointer [&>*]:text-greenDK [&>*]:p-4">
-                <option value="all-user-properties">Personnalisé</option>
-                <option value="all-user-properties">x</option>
-                <option value="all-user-properties">y</option>
-                <option value="all-user-properties">z</option>
-              </select>
-            </div> */}
-
             {/* Calendar Filter */}
-            <DatePickerWithRange className="" />
-            {/* <div className="flex items-center space-x-5">
-              <div className="flex items-center space-x-2">
-                <label>Du</label>
-                <input
-                  className="border rounded-full outline-none focus:outline-none cursor-pointer"
-                  type="date"
-                  id="start"
-                  name="trip-start"
-                  value="2018-02-22"
-                  min="2018-02-01"
-                  max="2018-12-31"
-                />
-              </div>
-
-              <div className="flex items-center gap-2">
-                <label>Au</label>
-                <input
-                  className="border rounded-full outline-none focus:outline-none cursor-pointer"
-                  type="date"
-                  id="start"
-                  name="trip-start"
-                  value="2019-02-22"
-                  min="2019-02-01"
-                  max="2019-12-31"
-                />
-              </div>
-            </div> */}
+            <DatePickerWithRange date={date} setDate={setDate} />
           </div>
 
-          <button className="hidden sm:flex bg-greenDK px-4 py-2 rounded-full text-white">
+          <button onClick={exportToCsv} className="hidden sm:flex bg-greenDK px-4 py-2 rounded-full text-white">
             Télécharger le récapitulatif .csv
           </button>
         </div>
-        <Linechart benefitsSummaryData={chartData} />
+        <Linechart benefitsSummaryData={userMonthlyProfitsByPeriod} />
         {/* <ProfitChart data={chartData} /> */}
       </div>
-      <button className="sm:hidden bg-greenDK px-4 py-2 rounded-full text-white">Télécharger le récapitulatif .csv</button>
+      <button onClick={exportToCsv} className="sm:hidden bg-greenDK px-4 py-2 rounded-full text-white">
+        Télécharger le récapitulatif .csv
+      </button>
       <div>
         <div className="w-full grid sm:grid-cols-2 gap-8 items-center mb-5">
           {/* Search filter */}
@@ -488,18 +534,6 @@ export function UserSummaryFinances({ user }: Props) {
             <button className="p-2 h-full">
               <MagnifyingGlassIcon className="w-6" />
             </button>
-          </div> */}
-
-          {/* Filter */}
-          {/* <div className="flex items-center">
-            <label>Filtrer</label>
-
-            <select className="border-none outline-none focus:outline-none underline cursor-pointer text-greenDK [&>*]:text-greenDK [&>*]:p-2">
-              <option value="all-user-properties">Tous mes biens</option>
-              <option value="all-user-properties">Tous mes biens</option>
-              <option value="all-user-properties">Tous mes biens</option>
-              <option value="all-user-properties">Tous mes biens</option>
-            </select>
           </div> */}
         </div>
         <div className="space-y-5">
@@ -569,20 +603,16 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
 
         {property?.gainsByPropertyByPeriod?.length > 0 ? (
           <div>
-            <div className="text-lg sm:text-xl p-7 flex flex-col sm:flex-row items-start sm:items-center gap-2">
+            {/* <div className="text-lg sm:text-xl p-7 flex flex-col sm:flex-row items-start sm:items-center gap-2">
               <h3 className="font-semibold">Location du</h3>
               <Comboboxes data={locationsPeriod} width="w-[295px]" />
-            </div>
+            </div> */}
 
-            <div className="px-7 gap-4 text-center h-full">
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-lg sm:text-xl  justify-center mb-4">
+            <div className="px-7 mt-7 gap-4 text-center h-full">
+              {/* <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-lg sm:text-xl  justify-center mb-4">
                 <p className="font-semibold">Paiements effectués par</p>
                 <Comboboxes data={tenantsNames} width="w-[230px]" />
-                {/* <div className="flex items-center gap-1">
-                  <p className="cursor-pointer text-greenDK">Tenant Name</p>
-                  <ChevronDownIcon className="h-5 w-5 shrink-0 text-greenDK cursor-pointer" aria-hidden="true" />
-                </div> */}
-              </div>
+              </div> */}
 
               <div className="flex flex-col sm:flex-row justify-center">
                 <div className="flex  overflow-x-auto">
@@ -656,42 +686,6 @@ function PropertySummaryFinances({ property, handleDisplayPaymentsDetailsByPrope
                         )}
                     </TableBody>
                   </Table>
-                  {/* <div className="w-full mt-5">
-                    <div className="flex bg-[#E9ECEF] border border-grayDK font-semibold p-4 text-sm">
-                      <p className="w-full">Date</p>
-                      <p className="w-full">Montant</p>
-                      <p className="w-full">Status</p>
-                      <p className="w-full">Type</p>
-                      <p className="w-full">Note</p>
-                    </div>
-                  </div>
-                  <div className="w-full ">
-                    {property?.gainsByPropertyByPeriod
-                      ?.slice(0)
-                      .reverse()
-                      .map((gainsByPropertyByMonth, i) => (
-                        <div key={`gainsByPropertyByMonth-${i}`}>
-                          {gainsByPropertyByMonth?.map((gainByPropertyByMonth, i) => (
-                            <div
-                              className="flex p-4 gap-4 text-sm border-b items-center overflow-x-auto"
-                              key={`${gainByPropertyByMonth.payment_id}`}
-                            >
-                              <p className="w-full">
-                                {new Date(gainByPropertyByMonth.date.toString()).toLocaleDateString("fr-FR", {
-                                  month: "2-digit",
-                                  day: "2-digit",
-                                  year: "numeric",
-                                })}
-                              </p>
-                              <p className="w-full">{gainByPropertyByMonth.amount}</p>
-                              <p className="w-full">{gainByPropertyByMonth.status}</p>
-                              <p className="w-full">{gainByPropertyByMonth.type.name}</p>
-                              <p className="w-full">{gainByPropertyByMonth.note}</p>
-                            </div>
-                          ))}
-                        </div>
-                      ))}
-                  </div> */}
                 </div>
               ) : null}
             </div>
