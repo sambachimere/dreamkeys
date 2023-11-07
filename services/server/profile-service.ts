@@ -25,3 +25,26 @@ export async function getCurrentProfile(params: { userId: string }) {
   return data as Profiles["Row"];
   // return data;
 }
+
+export async function updateUserProfileByUserId({ userId, updateParams }: { userId: string; updateParams: Profiles["Update"] }) {
+  const cookieStore = cookies();
+  const supabase = createClient(cookieStore);
+
+  const updates = {
+    ...updateParams,
+    updated_at: new Date().toISOString(),
+  };
+
+  // console.log("updates", updates);
+
+  const { error, status } = await supabase //
+    .from("profiles")
+    .update(updates)
+    .match({
+      profile_id: userId,
+    });
+
+  if (error && status !== 406) {
+    throw error;
+  }
+}

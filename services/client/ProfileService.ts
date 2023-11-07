@@ -71,20 +71,31 @@ export async function createUserProfile({ createParams }: { createParams: Profil
 
 export async function updateUserProfileByUserId({ userId, updateParams }: { userId: string; updateParams: Profiles["Update"] }) {
   const updates = {
-    profile_id: userId,
     ...updateParams,
     updated_at: new Date().toISOString(),
   };
 
-  console.log("updates", updates);
+  // console.log("updateUserProfileByUserId -> updates", updates);
 
-  const { error, status } = await supabase //
+  // console.log("updates", updates);
+
+  const { data, error, status } = await supabase //
     .from("profiles")
-    .upsert(updates);
+    .update(updates)
+    .match({
+      profile_id: userId,
+    })
+    .select("*")
+    .single();
+
+  // console.log("updateUserProfileByUserId -> data", data);
+  // console.log("updateUserProfileByUserId -> error", error);
 
   if (error && status !== 406) {
     throw error;
   }
+
+  return data as Profiles["Row"];
 }
 
 export async function verifyUserPassword(params: { password: string }) {
@@ -113,7 +124,7 @@ export async function handleSignOut() {
   }
 }
 
-// TODO: move to supabase-admin.ts
+// TODO: move to supabase-admin.ts: should be a server action? --start
 export async function validateOnboarding(params: { userId: string }) {
   const { userId } = params;
 
@@ -140,3 +151,5 @@ export async function validateOnboarding(params: { userId: string }) {
     throw error;
   }
 }
+
+// TODO: move to supabase-admin.ts: should be a server action? --end

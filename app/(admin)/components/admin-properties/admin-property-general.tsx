@@ -1,8 +1,8 @@
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
 import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
 import { InfosStatusBadge } from "./InfosStatusBadge";
@@ -14,12 +14,13 @@ import {
 } from "@/lib/PropertiesDocumentsUtils";
 import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
 import { classNames } from "@/lib/classNames";
-import { Mandates } from "@/services/client/MandatesService";
-import { Profiles, validateOnboarding } from "@/services/client/ProfileService";
+import { Mandates, validateMandateSignature } from "@/services/client/MandatesService";
+import { Profiles, updateUserProfileByUserId, validateOnboarding } from "@/services/client/ProfileService";
 import { Signatories } from "@/services/client/SignatoriesService";
 import { useToast } from "@/components/UI/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { formatDate, calculateAge } from "@/lib/utils";
+import { CreatePropertyRoutes } from "@/app/user/owner/properties/create/create-property-layout";
 
 export function AdminPropertyGeneral({
   propertyId,
@@ -157,6 +158,10 @@ export function AdminPropertyGeneral({
   function handleOnboardingValidation() {
     try {
       validateOnboarding({ userId: property.owner_id });
+      validateMandateSignature({
+        userId: property.owner_id,
+        lastProfileMandateId: profile.last_mandate_id,
+      });
 
       router.refresh();
     } catch (error) {
@@ -169,6 +174,33 @@ export function AdminPropertyGeneral({
       toast({
         title: "Onboarding validé",
         description: "Le propriétaire a maintenant accès à son dashboard",
+      });
+    }
+  }
+
+  function handleValidateMandateSignature() {
+    try {
+      updateUserProfileByUserId({
+        userId: property.owner_id,
+        updateParams: {
+          current_create_property_page: CreatePropertyRoutes.YOUR_PROPERTY,
+        },
+      });
+      validateMandateSignature({
+        userId: property.owner_id,
+        lastProfileMandateId: profile.last_mandate_id,
+      });
+
+      router.refresh();
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: "Une erreur est survenue, veuillez réessayer.",
+        variant: "orange",
+      });
+    } finally {
+      toast({
+        title: "Signature du mandat validé",
       });
     }
   }
@@ -293,18 +325,27 @@ export function AdminPropertyGeneral({
                 <InfosStatusBadge infosStatus={infosStatus} />
               </div>
 
-              {!infosStatus.documents && (
+              {/* {!infosStatus.documents && (
                 <div>
                   <p className="text-sm">Veuillez compléter vos informations pour permettre la mise en location.</p>
                   <button className="text-white p-3 bg-orangeDK rounded-full w-full text-center">
                     Compléter les informations
                   </button>
                 </div>
-              )}
+              )} */}
             </div>
           </div>
         )}
       </div>
+
+      {!mandate.signed ? (
+        <button
+          onClick={handleValidateMandateSignature}
+          className="border-2 font-semibold bg-greenDK text-white rounded-full px-4 py-2 mb-4 text-lg"
+        >
+          Valider la signature du mandat
+        </button>
+      ) : null}
 
       {!profile.onboarding_completed ? (
         <div className="space-y-3 border border-orangeDK p-5 mb-5 w-fit">

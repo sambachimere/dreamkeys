@@ -122,7 +122,8 @@ export async function getUserPropertiesWithAllRelations(params: { userId: string
           )
       `
     )
-    .eq("owner_id", params.userId);
+    .eq("owner_id", params.userId)
+    .order("created_at", { ascending: false });
 
   if (error && status !== 406) {
     throw error;

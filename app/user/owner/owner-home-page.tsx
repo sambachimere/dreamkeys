@@ -158,7 +158,7 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
                     key={property.property_id}
                     className="flex flex-col items-center p-3  w-[280px] text-center rounded-[8px] shadow-shadowDK space-y-2"
                   >
-                    {property.property_medias?.length === 0 ? (
+                    {property.property_medias?.length === 0 || !property.property_medias ? (
                       <div className="flex flex-col items-center text-grayDK text-center">
                         <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
                         <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>

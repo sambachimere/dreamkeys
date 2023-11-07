@@ -360,6 +360,7 @@ export interface Database {
           quote_complete_rental_management_service: string | null
           quote_tenant_search_service: string | null
           quote_unpaid_rent_insurance_service: string | null
+          signed: boolean | null
           siren_number: string
           special_needs_due_to_situation: string
           the_promotionnal_code: string
@@ -386,6 +387,7 @@ export interface Database {
           quote_complete_rental_management_service?: string | null
           quote_tenant_search_service?: string | null
           quote_unpaid_rent_insurance_service?: string | null
+          signed?: boolean | null
           siren_number?: string
           special_needs_due_to_situation?: string
           the_promotionnal_code?: string
@@ -412,6 +414,7 @@ export interface Database {
           quote_complete_rental_management_service?: string | null
           quote_tenant_search_service?: string | null
           quote_unpaid_rent_insurance_service?: string | null
+          signed?: boolean | null
           siren_number?: string
           special_needs_due_to_situation?: string
           the_promotionnal_code?: string
@@ -727,6 +730,7 @@ export interface Database {
           avatar_url: string | null
           company_name: string | null
           company_postal_address: string | null
+          current_create_property_page: string
           email: string | null
           execute_contract: boolean | null
           first_connection: boolean | null
@@ -774,6 +778,7 @@ export interface Database {
           avatar_url?: string | null
           company_name?: string | null
           company_postal_address?: string | null
+          current_create_property_page?: string
           email?: string | null
           execute_contract?: boolean | null
           first_connection?: boolean | null
@@ -821,6 +826,7 @@ export interface Database {
           avatar_url?: string | null
           company_name?: string | null
           company_postal_address?: string | null
+          current_create_property_page?: string
           email?: string | null
           execute_contract?: boolean | null
           first_connection?: boolean | null
@@ -936,7 +942,7 @@ export interface Database {
           when_to_terminate_current_mandate: string | null
         }
         Insert: {
-          address: string
+          address?: string
           agency_address?: string | null
           agency_mandate_cancellation_step?: string | null
           agency_name?: string | null
@@ -961,7 +967,7 @@ export interface Database {
           geo_coords?: Json | null
           has_cellar?: boolean | null
           has_elevator?: boolean | null
-          has_garage: boolean
+          has_garage?: boolean
           has_terrace?: boolean | null
           housing_or_room_renting?: string | null
           is_rented?: boolean | null
@@ -980,7 +986,7 @@ export interface Database {
           property_meta?: Json | null
           published?: boolean | null
           reference?: string | null
-          rent: number
+          rent?: number
           surface?: number
           tenant_search?: string | null
           webpage_description?: string | null
@@ -1793,6 +1799,7 @@ export interface Database {
           quote_complete_rental_management_service: string | null
           quote_tenant_search_service: string | null
           quote_unpaid_rent_insurance_service: string | null
+          signed: boolean | null
           siren_number: string
           special_needs_due_to_situation: string
           the_promotionnal_code: string

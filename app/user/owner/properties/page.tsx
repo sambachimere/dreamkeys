@@ -4,23 +4,26 @@ import { PropertiesPage } from "./properties-page";
 import { getSession } from "@/services/server/auth-service";
 
 import { getUserPropertiesWithAllRelations } from "@/services/client/PropertiesService";
+import { getCurrentProfile } from "@/services/server/profile-service";
 
 export default async function Page() {
   const session = await getSession();
+
+  const profile = await getCurrentProfile({ userId: session.user.id });
 
   if (!session?.user?.id) {
     return;
   }
 
-  const _properties = await getUserPropertiesWithAllRelations({ userId: session.user.id });
+  const properties = await getUserPropertiesWithAllRelations({ userId: session.user.id });
 
-  if (!_properties) {
-    return;
+  console.log("/user/owner/properties", properties);
+
+  if (!properties) return;
+
+  if (properties?.length === 1) {
+    redirect(`/user/owner/properties/${properties[0].property_id}`);
   }
 
-  if (_properties?.length === 1) {
-    redirect(`/user/owner/properties/${_properties[0].property_id}`);
-  }
-
-  return <PropertiesPage session={session} />;
+  return <PropertiesPage session={session} profile={profile} userProperties={properties} />;
 }

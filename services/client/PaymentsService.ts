@@ -299,6 +299,9 @@ export const getUserMonthlyProfitsByPeriod = async (params: {
     console.warn(error);
   }
 
+  // console.log("getUserMonthlyProfitsByPeriod data: ", data);
+  // console.log("getUserMonthlyProfitsByPeriod error: ", error);
+
   if (!data) {
     return [];
   }

@@ -55,7 +55,7 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
   const supabase = createClient();
   const [userProfile, setUserProfile] = useState(profile);
 
-  console.log("OwnerDashboardLayout -> pathname: ", pathname);
+  // console.log("OwnerDashboardLayout -> pathname: ", pathname);
 
   const navigation = [
     { name: "Inscription", href: userProfile.last_onboarding_page, icon: AdjustmentsHorizontalIcon, current: true },
@@ -596,12 +596,12 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                 {/* <button onClick={handleOnSellingAHomeClick} className="hidden sm:block py-2 hover:text-greenDK transition">
                   Mettre en vente un logement
                 </button> */}
-                <button
-                  onClick={handleOnAddAHomeClick}
+                <Link
+                  href={userProfile.current_create_property_page}
                   className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white transition"
                 >
                   Ajouter un logement
-                </button>
+                </Link>
               </>
             )}
           </div>
