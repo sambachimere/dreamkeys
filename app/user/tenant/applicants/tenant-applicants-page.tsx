@@ -14,7 +14,7 @@ import { Guarantors, deleteGuarantorById, getGuarantorsByTenantFileId } from "@/
 import { DeleteModal } from "@/components/UI/Modal/DeleteModal";
 import { trimTenantFile } from "@/lib/TenantFileUtils";
 
-export const UserTenantApplicantsPage = ({ session, tenantFile, tenants }) => {
+export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
   const router = useRouter();
 
   const [deleteApplicant, setDeleteApplicant] = useState({

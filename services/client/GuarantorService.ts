@@ -102,6 +102,9 @@ export async function createGuarantor(params: { guarantor: Guarantors["Insert"] 
     .select()
     .single();
 
+  console.log("createGuarantor -> data", data);
+  console.log("createGuarantor -> error", error);
+
   if (error && status !== 406) {
     console.warn(error);
   }

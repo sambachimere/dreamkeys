@@ -68,6 +68,9 @@ export async function createTenant(params: { tenantFileId: Tenants["Insert"]["te
     .select()
     .single();
 
+  console.log("createTenant -> data", data);
+  console.log("createTenant -> error", error);
+
   if (error && status !== 406) {
     console.warn(error);
   }

@@ -1,4 +1,4 @@
-import { UserTenantApplicantsPage } from "./UserTenantApplicantsPage";
+import { TenantApplicantsPage } from "./tenant-applicants-page";
 import { getSession } from "@/services/server/auth-service";
 import { getGuarantorsByTenant, getGuarantorsByTenantFileId, getGuarantorsByTenantIds } from "@/services/client/GuarantorService";
 import { getTenantFilesByUserId, getUserTenantFile } from "@/services/client/TenantFilesService";
@@ -29,5 +29,5 @@ export default async function Page() {
     );
   }
 
-  return <UserTenantApplicantsPage session={session} tenantFile={tenantFile} tenants={updatedTenants} />;
+  return <TenantApplicantsPage session={session} tenantFile={tenantFile} tenants={updatedTenants} />;
 }
