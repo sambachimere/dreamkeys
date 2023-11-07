@@ -1,5 +1,5 @@
 import { CreateInterventionPage } from "./CreateInterventionPage";
-import { getSession } from "@/app/supabase-server";
+import { getSession } from "@/services/server/auth-service";
 
 type Props = {};
 

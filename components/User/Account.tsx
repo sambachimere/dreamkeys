@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { updateUserProfileByUserId } from "@/services/ProfileService";
+import { updateUserProfileByUserId } from "@/services/client/ProfileService";
 import { useProfilesStore } from "@/stores/ProfilesStore";
 
 export default function Account({ session }) {

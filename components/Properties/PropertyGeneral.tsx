@@ -1,21 +1,23 @@
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { InfosStatus, getPropertyInfosStatus } from "@/utils/PropertiesUtils";
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
+import { formatDate, calculateAge } from "@/lib/utils";
 import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Loader } from "../UI/Loader/Loader";
-import { PropertiesWithAllRelations } from "@/services/PropertiesService";
+import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
 import { InfosStatusBadge } from "./InfosStatusBadge";
 import {
   DocumentStatus,
   getDocumentStatusCount,
   getPropertyDocumentsHighestStatus,
   getPropertyDocumentsStatusMap,
-} from "@/utils/PropertiesDocumentsUtils";
-import { useRouter } from "next/router";
-import { PropertyManagerTypes } from "@/utils/PropertyManagementTransferUtils";
+} from "@/lib/PropertiesDocumentsUtils";
+import { useRouter } from "next/navigation";
+import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
 
-export function PropertyGeneral({ propertyId }: { propertyId: number }) {
+export function PropertyGeneral({ propertyId, validatedApplication }: { propertyId: number; validatedApplication?: any }) {
   // const router = useRouter();
   const [selectedProperty, isSelectedPropertyLoading, setCurrentPropertyTabIndex] = usePropertiesStore((state) => [
     state.selectedProperty,
@@ -148,63 +150,123 @@ export function PropertyGeneral({ propertyId }: { propertyId: number }) {
     <div>
       <div className="mb-5">
         <p className="text-lg font-semibold mb-2">Statut du logement</p>
-        {/* <div className="flex space-x-5 h-52"> */}
-        <div className="flex flex-col sm:flex-row gap-3 sm:gap-5">
-          {/* <div className="p-5 rounded-[8px] shadow-shadowDK flex flex-col justify-between w-[500px]"> */}
-          <div className="p-5 rounded-[8px] shadow-shadowDK flex flex-col gap-3 justify-between sm:w-[500px]">
-            {/* <p className="text-orangeDK font-semibold">! En attente d'informations manquantes</p> */}
-
-            <div className="flex justify-between gap-2">
-              <p className="">Statut du dossier</p>
-              <_DocumentStatusBadge />
-            </div>
-
-            <div className="grid grid-rows-3 gap-1 py-4 [&>*]:flex [&>*]:items-center text-sm">
-              {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 && (
-                <p className="h-full border-l-2 border-orange-500 pl-4">
-                  {documentStatusCounts[DocumentStatus.MISSING]} Documents manquants
-                </p>
-              )}
-              {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 && (
-                <p className="h-full border-l-2 border-blue-500 pl-4">
-                  {documentStatusCounts[DocumentStatus.PENDING]} Documents en verifications
-                </p>
-              )}
-              {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 && (
-                <p className="h-full border-l-2 border-red-500 pl-4">
-                  {documentStatusCounts[DocumentStatus.REJECTED]} Documents rejectés
-                </p>
-              )}
-            </div>
-
-            <div onClick={() => {}} className="flex items-center text-greenDK">
-              <ChevronRightIcon className="w-5 h-5 text-[#24b47e]" />
-              <a href="" target="_blank" rel="noopener noreferrer">
-                Voir le mandat
-              </a>
-            </div>
-          </div>
-          {/* <div className="p-5 rounded-[8px] shadow-shadowDK w-[500px] flex flex-col justify-between"> */}
-          <div className="p-5 rounded-[8px] shadow-shadowDK sm:w-[500px] flex flex-col gap-3 justify-between">
-            <div className="flex justify-between gap-2">
-              <p className="">Informations sur le logement</p>
-              <InfosStatusBadge infosStatus={infosStatus} />
-            </div>
-
-            {!infosStatus.documents && (
-              <div>
-                <p className="text-sm">Veuillez compléter vos informations pour permettre la mise en location.</p>
-                <button className="text-white p-3 bg-orangeDK rounded-full w-full text-center">Compléter les informations</button>
+        {selectedProperty.is_rented ? (
+          <>
+            <h1 className="text-greenDK text-lg underline mb-2">
+              Votre logement est en location depuis le {formatDate(validatedApplication.application_rental_start_date)}
+            </h1>
+            <div className="flex flex-col lg:flex-row gap-4 justify-between">
+              <div className="shadow-shadowDK p-4 rounded-md flex flex-col gap-2 w-full">
+                <p className="text-greenDK">Locataires</p>
+                <Table className="border">
+                  <TableHeader>
+                    <TableRow className="bg-grayDK/10">
+                      <TableHead>Nom</TableHead>
+                      <TableHead>Âge</TableHead>
+                      <TableHead>Revenu</TableHead>
+                      <TableHead>Emploi</TableHead>
+                      <TableHead>Depuis le</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {validatedApplication.tenants
+                      .filter((tenant) => tenant !== null)
+                      .map((tenant) => (
+                        <TableRow key={tenant.firstname}>
+                          <TableCell className="font-medium">{tenant.firstname}</TableCell>
+                          <TableCell className="font-medium">{calculateAge(tenant.date_of_birth)}</TableCell>
+                          <TableCell className="font-medium">{tenant.salary}€</TableCell>
+                          <TableCell className="font-medium">{tenant.professional_situation}</TableCell>
+                          <TableCell className="font-medium">{formatDate(tenant.job_start_date)}</TableCell>
+                        </TableRow>
+                      ))}
+                  </TableBody>
+                </Table>
               </div>
-            )}
+              <div className="shadow-shadowDK p-4 rounded-md flex flex-col gap-2 w-full">
+                <p className="text-greenDK">Garants</p>
+                <Table className="border">
+                  <TableHeader>
+                    <TableRow className="bg-grayDK/10">
+                      <TableHead>Nom</TableHead>
+                      <TableHead>Âge</TableHead>
+                      <TableHead>Revenu</TableHead>
+                      <TableHead>Emploi</TableHead>
+                      <TableHead>Depuis le</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {validatedApplication.guarantors
+                      .filter((guarantor) => guarantor !== null)
+                      .map((guarantor) => (
+                        <TableRow key={guarantor.firstname}>
+                          <TableCell className="font-medium">{guarantor.firstname}</TableCell>
+                          <TableCell className="font-medium">{calculateAge(guarantor.date_of_birth)}</TableCell>
+                          <TableCell className="font-medium">{guarantor.salary}€</TableCell>
+                          <TableCell className="font-medium">{guarantor.professional_situation}</TableCell>
+                          <TableCell className="font-medium">{formatDate(guarantor.job_start_date)}</TableCell>
+                        </TableRow>
+                      ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-5">
+            <div className="p-5 rounded-[8px] shadow-shadowDK flex flex-col gap-3 justify-between sm:w-[500px]">
+              <div className="flex justify-between gap-2">
+                <p className="">Statut du dossier</p>
+                <_DocumentStatusBadge />
+              </div>
+
+              <div className="grid grid-rows-3 gap-1 py-4 [&>*]:flex [&>*]:items-center text-sm">
+                {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 && (
+                  <p className="h-full border-l-2 border-orange-500 pl-4">
+                    {documentStatusCounts[DocumentStatus.MISSING]} Documents manquants
+                  </p>
+                )}
+                {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 && (
+                  <p className="h-full border-l-2 border-blue-500 pl-4">
+                    {documentStatusCounts[DocumentStatus.PENDING]} Documents en verifications
+                  </p>
+                )}
+                {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 && (
+                  <p className="h-full border-l-2 border-red-500 pl-4">
+                    {documentStatusCounts[DocumentStatus.REJECTED]} Documents rejectés
+                  </p>
+                )}
+              </div>
+
+              <div onClick={() => {}} className="flex items-center text-greenDK">
+                <ChevronRightIcon className="w-5 h-5 text-[#24b47e]" />
+                <a href="" target="_blank" rel="noopener noreferrer">
+                  Voir le mandat
+                </a>
+              </div>
+            </div>
+            <div className="p-5 rounded-[8px] shadow-shadowDK sm:w-[500px] flex flex-col gap-3 justify-between">
+              <div className="flex justify-between gap-2">
+                <p className="">Informations sur le logement</p>
+                <InfosStatusBadge infosStatus={infosStatus} />
+              </div>
+
+              {!infosStatus.documents && (
+                <div>
+                  <p className="text-sm">Veuillez compléter vos informations pour permettre la mise en location.</p>
+                  <button className="text-white p-3 bg-orangeDK rounded-full w-full text-center">
+                    Compléter les informations
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <div className="mb-5">
         <h3 className="text-lg font-semibold mb-2">Actions requises</h3>
 
-        {/* <div className="flex items-center space-x-6"> */}
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-6">
           {!isTransferComplete() && (
             <Link

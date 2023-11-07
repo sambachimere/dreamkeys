@@ -1,5 +1,5 @@
-import { DocumentStatus } from "@/utils/PropertiesDocumentsUtils";
-import { classNames } from "@/utils/classNames";
+import { DocumentStatus } from "@/lib/PropertiesDocumentsUtils";
+import { classNames } from "@/lib/classNames";
 import { MinusSmallIcon } from "@heroicons/react/20/solid";
 import { CheckCircleIcon, ExclamationCircleIcon, ClockIcon, ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 
@@ -17,6 +17,7 @@ export type StatusCardsProps = {
   isPendingValid?: boolean;
 };
 export function StatusCards({ children, statuses, isPendingValid }: StatusCardsProps) {
+  // console.log("StatusCards -> statuses", statuses);
   function isCurrentGroupValid(statusCardInput: StatusCardInput) {
     const isNotValid = statusCardInput.statuses.some((status) =>
       isPendingValid

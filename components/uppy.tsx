@@ -1,0 +1,77 @@
+"use client";
+
+import React, { useEffect } from "react";
+import Uppy from "@uppy/core";
+import { Dashboard } from "@uppy/react";
+import Tus from "@uppy/tus";
+
+import "@uppy/core/dist/style.min.css";
+import "@uppy/dashboard/dist/style.min.css";
+
+const supabaseStorageURL = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/upload/resumable`;
+
+// Keep the Uppy instance outside of your component
+const uppy = new Uppy().use(Tus, {
+  endpoint: supabaseStorageURL,
+  headers: {
+    authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
+    apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  },
+  uploadDataDuringCreation: true,
+  chunkSize: 6 * 1024 * 1024,
+  allowedMetaFields: ["bucketName", "objectName", "contentType", "cacheControl"],
+});
+
+export const UppyUploader = ({
+  bucketName,
+  folder,
+  onFilesUploaded,
+}: {
+  bucketName: string;
+  folder?: string;
+  onFilesUploaded: (filePaths: string[]) => void;
+}) => {
+  useEffect(() => {
+    uppy.on("file-added", (file) => {
+      const supabaseMetadata = {
+        bucketName: bucketName,
+        objectName: folder ? `${folder}/${file.name}` : file.name,
+        contentType: file.type,
+      };
+
+      file.meta = {
+        ...file.meta,
+        ...supabaseMetadata,
+      };
+
+      // console.log("file added", file);
+    });
+
+    uppy.on("complete", (result) => {
+      if (result.successful) {
+        // console.log("Upload complete! We’ve uploaded these files:", result.successful);
+
+        const files = result.successful.map((file) => file.meta.objectName) as string[];
+        // console.log("uppy on complete files", files);
+
+        onFilesUploaded?.(files);
+      } else {
+        console.log("Errors:");
+        result.failed.forEach((file) => {
+          console.log(file.error);
+        });
+      }
+
+      uppy.on("upload-error", (file, error, response) => {
+        console.log("error with file:", file.id);
+        console.log("error message:", error);
+
+        if (response.status === 409) {
+          console.log("file already exists");
+        }
+      });
+    });
+  }, []);
+
+  return <Dashboard uppy={uppy} height={275} showProgressDetails={true} />;
+};

@@ -1,5 +1,8 @@
+import { useEffect, useState } from "react";
+
 import {
   CheckIcon,
+  ClockIcon,
   CloudArrowUpIcon,
   ExclamationCircleIcon,
   PauseIcon,
@@ -8,36 +11,197 @@ import {
 } from "@heroicons/react/24/outline";
 
 import { MediaWithDescription } from "@/types/database/MediaWithDescription";
-import { useEffect } from "react";
-
-type Props = {
-  staticData;
-  applicantData;
-  handleDocumentMediasUpload;
-  handleMissingDocumentDelete;
-  handleMediasDelete;
-  documentMediasSrcMap;
-  missingDocumentMediaFileInput;
-  setMissingDocumentMediaFileInput;
-  displayMissingDocumentMediaFileInput;
-  setDisplayMissingDocumentMediaFileInput;
-};
+import {
+  downloadTenantDocumentMediaFile,
+  downloadTenantDocumentMediasFiles,
+  deleteTenantDocumentMediaFile,
+  updateTenant,
+  updateTenantColumns,
+} from "@/services/client/TenantService";
+import { useToast } from "@/components/UI/use-toast";
+import { useRouter } from "next/navigation";
+import {
+  deleteGuarantorDocumentMediaFile,
+  downloadGuarantorDocumentMediasFiles,
+  updateGuarantorColumns,
+} from "@/services/client/GuarantorService";
 
 export function ApplicantDocumentMediaFile({
   staticData,
+  documentStatus,
+  rejectsReasons,
   applicantData,
   handleDocumentMediasUpload,
   handleMissingDocumentDelete,
-  handleMediasDelete,
   documentMediasSrcMap,
   missingDocumentMediaFileInput,
   setMissingDocumentMediaFileInput,
   displayMissingDocumentMediaFileInput,
   setDisplayMissingDocumentMediaFileInput,
-}: Props) {
-  // useEffect(() => {
-  //   // console.log("applicantData", applicantData);
-  // }, [applicantData]);
+}) {
+  const { toast } = useToast();
+  const router = useRouter();
+
+  const [documents, setDocuments] = useState([]);
+  const [status, setStatus] = useState(documentStatus);
+  // const [reason, setReason] = useState(rejectsReasons?.[staticData.documentFoldeName] || "");
+
+  useEffect(() => {
+    // console.log("AdminApplicantDocumentMediaFile -> documentStatus: " + staticData.documentFoldeName, documentStatus);
+    setStatus(documentStatus);
+  }, [documentStatus]);
+
+  useEffect(() => {
+    // console.log("applicant data: " + staticData.documentFoldeName, applicantData);
+    fetchDocumentMedias();
+  }, [applicantData]);
+
+  async function fetchDocumentMedias() {
+    if (!applicantData?.medias) return;
+
+    let documentMedias = [];
+    if (applicantData?.applicantType === "tenant") {
+      documentMedias = await downloadTenantDocumentMediasFiles(applicantData?.tenant_id, staticData.documentFoldeName);
+    } else if (applicantData?.applicantType === "guarantor") {
+      documentMedias = await downloadGuarantorDocumentMediasFiles(applicantData?.guarantor_id, staticData.documentFoldeName);
+    }
+
+    const images = documentMedias.map((document) => {
+      return {
+        fileName: document.fileName,
+        fileData: URL.createObjectURL(document.fileData),
+      };
+    });
+
+    setDocuments(images);
+  }
+
+  async function deleteTenantDocumentMedia(documentToDelete) {
+    try {
+      await deleteTenantDocumentMediaFile(applicantData?.tenant_id, staticData.documentFoldeName, documentToDelete.fileName);
+
+      const images = documents.filter((document) => document.fileData !== documentToDelete.fileData);
+
+      setDocuments(images);
+
+      console.log(
+        "document filepath: ",
+        `${applicantData?.tenant_id}/${staticData.documentFoldeName}/${documentToDelete.fileName}`
+      );
+      const updatedMedias = applicantData?.medias?.filter(
+        (media) => media.filepath !== `${applicantData?.tenant_id}/${staticData.documentFoldeName}/${documentToDelete.fileName}`
+      );
+
+      const updates = {
+        [`${staticData.documentFoldeName}_status`]: images?.length === 0 ? null : status,
+        [`${staticData.documentFoldeName}_medias`]: updatedMedias,
+      };
+
+      await updateTenantColumns({
+        tenantId: applicantData?.tenant_id,
+        updates,
+      });
+
+      setStatus(images?.length === 0 ? null : status);
+
+      // router.refresh();
+
+      toast({
+        title: "Document supprimé",
+        description: "Le document a été supprimé avec succès.",
+      });
+    } catch (error) {
+      console.log(error);
+
+      toast({
+        title: "Erreur",
+        description: "Une erreur est survenue lors de la suppression du document.",
+        variant: "orange",
+      });
+    }
+  }
+
+  async function deleteGuarantorDocumentMedia(documentToDelete) {
+    try {
+      await deleteGuarantorDocumentMediaFile(
+        applicantData?.guarantor_id,
+        staticData.documentFoldeName,
+        documentToDelete.fileName
+      );
+
+      const images = documents.filter((document) => document.fileData !== documentToDelete.fileData);
+
+      setDocuments(images);
+
+      console.log(
+        "document filepath: ",
+        `${applicantData?.guarantor_id}/${staticData.documentFoldeName}/${documentToDelete.fileName}`
+      );
+      const updatedMedias = applicantData?.medias?.filter(
+        (media) =>
+          media.filepath !== `${applicantData?.guarantor_id}/${staticData.documentFoldeName}/${documentToDelete.fileName}`
+      );
+
+      const updates = {
+        [`${staticData.documentFoldeName}_status`]: images?.length === 0 ? null : status,
+        [`${staticData.documentFoldeName}_medias`]: updatedMedias,
+      };
+
+      await updateGuarantorColumns({
+        guarantorId: applicantData?.guarantor_id,
+        updates,
+      });
+
+      setStatus(images?.length === 0 ? null : status);
+
+      // router.refresh();
+
+      toast({
+        title: "Document supprimé",
+        description: "Le document a été supprimé avec succès.",
+      });
+    } catch (error) {
+      console.log(error);
+
+      toast({
+        title: "Erreur",
+        description: "Une erreur est survenue lors de la suppression du document.",
+        variant: "orange",
+      });
+    }
+  }
+
+  function getDocumentStatus(status) {
+    if (status === null && documents?.length === 0) {
+      return (
+        <div className="text-orangeDK flex items-center space-x-2">
+          <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+          <p>Incomplet</p>
+        </div>
+      );
+    } else if (status === null && documents?.length !== 0) {
+      return (
+        <div className="text-blue-500 flex items-center space-x-2">
+          <ClockIcon className="h-6 w-6" aria-hidden="true" />
+          <p>En attente de validation</p>
+        </div>
+      );
+    } else if (status === true) {
+      return (
+        <div className="text-greenDK flex items-center space-x-2">
+          <CheckIcon className="h-6 w-6" aria-hidden="true" />
+          <p>Validé</p>
+        </div>
+      );
+    } else if (status === false) {
+      return (
+        <div className="text-orangeDK flex items-center space-x-2">
+          <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+          <p>Rejeté</p>
+        </div>
+      );
+    }
+  }
 
   return (
     <div className="shadow-shadowDK rounded-[8px]">
@@ -49,17 +213,7 @@ export function ApplicantDocumentMediaFile({
             <span className="w-3 h-[1px] bg-black" />
 
             {!applicantData?.medias_missing ? (
-              applicantData?.status === true ? (
-                <div className="text-greenDK flex items-center space-x-2">
-                  <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                  <p>Envoyé</p>
-                </div>
-              ) : (
-                <div className="text-orangeDK flex items-center space-x-2">
-                  <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                  <p>Incomplet</p>
-                </div>
-              )
+              getDocumentStatus(status)
             ) : (
               <div className="text-orangeDK flex items-center space-x-2">
                 <PauseIcon className="text-orangeDK h-6 w-" aria-hidden="true" />
@@ -67,6 +221,11 @@ export function ApplicantDocumentMediaFile({
               </div>
             )}
           </div>
+          {status === false && (
+            <p className="text-orangeDK">
+              <span className="font-semibold">Raison du rejet:</span> {rejectsReasons?.[staticData.documentFoldeName]}
+            </p>
+          )}
           <div className="sm:w-[700px] mb-5 text-center sm:text-left px-5 sm:px-0 pb-5 sm:pb-0">
             {staticData?.documentDescription}
           </div>
@@ -131,11 +290,45 @@ export function ApplicantDocumentMediaFile({
           </div>
         </div>
       )}
-      {applicantData?.medias?.length > 0 && (
+      {/* {documents.map((url, index) => (
+        <img key={index} src={url} alt={`Image ${index}`} />
+      ))} */}
+      {documents?.length > 0 && (
         <div className="grid sm:grid-cols-2 gap-3 px-5 py-5">
           {/* temp-error-type-fix? */}
           {/* {applicantData?.medias?.map((applicant_document_media: MediaWithDescription, index: number) => ( */}
-          {applicantData?.medias?.map((applicant_document_media: any, index: number) => (
+          {documents?.map((document: any, index: number) => (
+            <div
+              key={`${document.fileName}-${index}`}
+              className="flex items-center justify-between border-[0.5px] border-grayDK px-5 py-5 rounded-[8px]"
+            >
+              {document.fileName.endsWith(".pdf") ? (
+                <p>{document.fileName}</p>
+              ) : (
+                <img src={document.fileData} alt={`${staticData.documentFoldeName} image ${index}`} className="w-[100px]" />
+              )}
+              <button
+                onClick={() => {
+                  if (applicantData?.applicantType === "tenant") {
+                    deleteTenantDocumentMedia(document);
+                  } else if (applicantData?.applicantType === "guarantor") {
+                    deleteGuarantorDocumentMedia(document);
+                  }
+                }}
+                className="flex items-center space-x-2 text-orangeDK"
+              >
+                <TrashIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+                <p>Supprimer</p>
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+      {/* {applicantData?.medias?.length > 0 && (
+        <div className="grid sm:grid-cols-2 gap-3 px-5 py-5"> */}
+      {/* temp-error-type-fix? */}
+      {/* {applicantData?.medias?.map((applicant_document_media: MediaWithDescription, index: number) => ( */}
+      {/* {applicantData?.medias?.map((applicant_document_media: any, index: number) => (
             <div
               key={`identity_card_medias-${applicant_document_media.filepath}$-${index}}`}
               className="flex items-center justify-between border-[0.5px] border-grayDK px-5 py-5 rounded-[8px]"
@@ -155,9 +348,9 @@ export function ApplicantDocumentMediaFile({
                 <p>Supprimer</p>
               </button>
             </div>
-          ))}
-        </div>
-      )}
+          ))} */}
+      {/* </div>
+      )} */}
     </div>
   );
 }

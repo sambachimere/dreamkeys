@@ -1,4 +1,4 @@
-import { classNames } from "@/utils/classNames";
+import { classNames } from "@/lib/classNames";
 import { QuestionMarkCircleIcon, MinusIcon, ExclamationTriangleIcon, CloudArrowUpIcon } from "@heroicons/react/24/outline";
 
 type DocumentCardProps = {

@@ -1,7 +1,9 @@
-import { Properties, createProperties, uploadPropertyMediaFiles } from "@/services/PropertiesService";
+"use client";
+
+import { Properties, createProperties, uploadPropertyMediaFiles } from "@/services/client/PropertiesService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
-import { classNames } from "@/utils/classNames";
+import { classNames } from "@/lib/classNames";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { useUser } from "@supabase/auth-helpers-react";
 import { useState } from "react";
@@ -20,7 +22,7 @@ export const INITIAL_CREATE_PROPERTY_FORM_VALUE: Properties["Insert"] = {
   floor_count: 0,
   floor_nb: 0,
   surface: 0,
-  price: 0,
+  rent: 0,
   number_of_rooms: null,
   has_cellar: false,
   has_elevator: false,
@@ -167,8 +169,8 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
               className="w-full border-none outline-none"
               type="number"
               id="price_create_input"
-              value={createPropertyForm.price || ""}
-              onChange={(e) => handleCreateFormChange("price", e.target.value)}
+              value={createPropertyForm.rent || ""}
+              onChange={(e) => handleCreateFormChange("rent", e.target.value)}
             />
           </div>
         </div>

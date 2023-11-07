@@ -4,7 +4,7 @@ import {
   updatePropertyDocuments,
   deletePropertyDocumentMediaFile,
   getPropertyDocumentImageSrc,
-} from "@/services/PropertiesDocumentsService";
+} from "@/services/client/PropertiesDocumentsService";
 import {
   deleteProperties,
   uploadPropertyMediaFiles,
@@ -12,7 +12,7 @@ import {
   updateProperties,
   deletePropertyMediaFiles,
   getPropertyMediaSrc,
-} from "@/services/PropertiesService";
+} from "@/services/client/PropertiesService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import {
@@ -20,9 +20,9 @@ import {
   getPropertyDocumentsStatusMap,
   DOCUMENT_STATUS_CRITICITY_MAP,
   DOCUMENT_FIELD_LABEL_MAP,
-} from "@/utils/PropertiesDocumentsUtils";
-import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/utils/PropertiesUtils";
-import { classNames } from "@/utils/classNames";
+} from "@/lib/PropertiesDocumentsUtils";
+import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/lib/PropertiesUtils";
+import { classNames } from "@/lib/classNames";
 import { Input } from "@/components/UI/input";
 import {
   CheckCircleIcon,
@@ -43,7 +43,9 @@ import { Loader } from "../UI/Loader/Loader";
 import { UpdatePropertyForm } from "./UpdatePropertyForm";
 import { Modal } from "../UI/Modal/Modal";
 // import { useSession, useUser } from "@supabase/auth-helpers-react";
-import { Session } from "@supabase/auth-helpers-nextjs";
+import { Session } from "@supabase/supabase-js";
+import { useToast } from "../UI/use-toast";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
 
 type DocumentInfo = {
   status: DocumentStatus;
@@ -67,6 +69,7 @@ export type SupportingDocumentsProps = {
 
 export function SupportingDocuments({ session, propertyId, children }: SupportingDocumentsProps) {
   // const user = useUser();
+  const { toast } = useToast();
 
   const [selectedProperty, fetchUserPropertyById, isSelectedPropertyLoading] = usePropertiesStore((state) => [
     state.selectedProperty,
@@ -83,6 +86,7 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
     medias: false,
   });
   const [showUpdatePropertyModal, setShowUpdatePropertyModal] = useState(false);
+  const [showDeletePropertyDocumentModal, setShowDeletePropertyDocumentModal] = useState(false);
 
   // Lightbox Image Viewer controller
   const [lightboxController, setLightboxController] = useState({
@@ -235,10 +239,16 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
 
     try {
       await deleteProperties({ propertyId: selectedProperty?.property_id });
-      toast.success("Le bien a bien été supprimé");
+
+      toast({
+        title: "Le bien a bien été supprimé",
+      });
     } catch (error) {
       console.error(error);
-      toast.error("Une erreur est survenue lors de la suppression du bien");
+
+      toast({
+        title: "Une erreur est survenue lors de la suppression du bien",
+      });
     }
   }
 
@@ -467,7 +477,7 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         case DocumentStatus.PENDING:
           return "est en attente de vérification";
         case DocumentStatus.REJECTED:
-          return "à été rejeté";
+          return "a été rejeté";
       }
     }
 
@@ -506,19 +516,21 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         const fileExtension = file.name.split(".").pop();
         const _file = new File([file], `${documentName}.${fileExtension}`, { type: file.type });
 
-        const isValid = confirm("(TODO create better modal) file to upload : " + _file.name);
-
-        if (!isValid) {
-          // // console.log("file upload canceled");
-          return;
-        }
-
         const { property_id } = selectedProperty.properties_documents[0];
         const uploadedFilePath = await uploadPropertyDocumentMediaFile(String(propertyId), documentName, _file);
+
+        const updatedReasons = {
+          ...(selectedProperty?.properties_documents[0]?.rejects_reasons as {}),
+          [documentName]: "",
+        };
 
         const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
           ...selectedProperty.properties_documents[0],
           [`${documentName}_path`]: uploadedFilePath,
+          [`${documentName}_status`]: null,
+          rejects_reasons: updatedReasons,
+          [`${documentName}_updated_at`]: new Date().toISOString(),
+          [`${documentName}_details`]: "/",
         };
 
         await updatePropertyDocuments({
@@ -527,12 +539,54 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         });
 
         refetch();
-        alert("(TODO create better modal) File uploaded !");
       } catch (error) {
         console.warn(error);
+      } finally {
+        toast({
+          title: "Document envoyé!",
+        });
       }
     }
 
+    // async function handleDocumentDelete() {
+    //   if (!session.user.id) {
+    //     return console.warn("No active user");
+    //   }
+
+    //   if (!selectedProperty || !selectedProperty.property_id) {
+    //     return console.warn("No selected property");
+    //   }
+
+    //   if (!selectedProperty.properties_documents) {
+    //     return console.warn("No property documents");
+    //   }
+
+    //   deletePropertyDocumentMediaFile(documentInfo.path);
+
+    //   const updatedReasons = {
+    //     ...(selectedProperty?.properties_documents[0]?.rejects_reasons as {}),
+    //     [documentName]: "",
+    //   };
+
+    //   const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
+    //     ...selectedProperty.properties_documents[0],
+    //     [`${documentName}_path`]: "",
+    //     [`${documentName}_status`]: null,
+    //     rejects_reasons: updatedReasons,
+    //   };
+
+    //   await updatePropertyDocuments({
+    //     userId: session.user.id,
+    //     propertyDocuments: _updatedPropertyDocument,
+    //   });
+
+    //   refetch();
+
+    //   setShowDeletePropertyDocumentModal(false);
+    //   toast({
+    //     title: "Document supprimé!",
+    //   });
+    // }
     async function handleDocumentDelete() {
       if (!session.user.id) {
         return console.warn("No active user");
@@ -545,28 +599,39 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
       if (!selectedProperty.properties_documents) {
         return console.warn("No property documents");
       }
+      try {
+        deletePropertyDocumentMediaFile(documentInfo.path);
 
-      const isValid = confirm("(TODO create better modal) Do you really want to delete this file ?");
+        const updatedReasons = {
+          ...(selectedProperty?.properties_documents[0]?.rejects_reasons as {}),
+          [documentName]: "",
+        };
 
-      if (!isValid) {
-        // // console.log("file deletion canceled");
-        return;
+        const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
+          ...selectedProperty.properties_documents[0],
+          [`${documentName}_path`]: "",
+          [`${documentName}_status`]: null,
+          rejects_reasons: updatedReasons,
+        };
+
+        await updatePropertyDocuments({
+          userId: session.user.id,
+          propertyDocuments: _updatedPropertyDocument,
+        });
+
+        refetch();
+
+        setShowDeletePropertyDocumentModal(false);
+        toast({
+          title: "Document supprimé!",
+        });
+      } catch (error) {
+        console.error(error);
+      } finally {
+        toast({
+          title: "Document supprimé!",
+        });
       }
-
-      deletePropertyDocumentMediaFile(documentInfo.path);
-
-      const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
-        ...selectedProperty.properties_documents[0],
-        [`${documentName}_path`]: "",
-      };
-
-      await updatePropertyDocuments({
-        userId: session.user.id,
-        propertyDocuments: _updatedPropertyDocument,
-      });
-
-      refetch();
-      alert("(TODO create better modal) File deleted !");
     }
 
     function displayDocumentUploader() {
@@ -578,7 +643,7 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         case DocumentStatus.PENDING:
           return false;
         case DocumentStatus.REJECTED:
-          return true;
+          return false;
       }
     }
 
@@ -635,36 +700,18 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
               Votre {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)}
             </p>
           </div>
+          {documentInfo.status === DocumentStatus.REJECTED && (
+            <p>
+              <span className="font-semibold">Raison du rejet:</span>{" "}
+              {/* {selectedProperty?.properties_documents?.[0][`${documentName}_rejection_reason`]} */}
+              {selectedProperty?.properties_documents[0]?.rejects_reasons?.[documentName] || ""}
+            </p>
+          )}
         </div>
 
         {/* Edit Button */}
-        <div className="hidden sm:flex justify-center items-center text-gray-500 hover:text-greenDK">
-          <label className="cursor-pointer" htmlFor={documentName}>
-            <PencilSquareIcon className="w-7" />
-          </label>
-          <input
-            style={{
-              visibility: "hidden",
-              position: "absolute",
-            }}
-            type="file"
-            accept="image/*, application/pdf"
-            id={documentName}
-            onChange={handleDocumentUpload}
-          />
-        </div>
-
-        {/* Delete Button */}
-        <button
-          title="delete"
-          className="hidden sm:flex justify-center items-center text-gray-500 hover:text-greenDK"
-          onClick={() => handleDocumentDelete()}
-        >
-          <TrashIcon className="w-7" />
-        </button>
-
-        <div className="flex gap-5 sm:hidden">
-          <div className="justify-center items-center text-gray-500 hover:text-greenDK">
+        {documentInfo.status !== DocumentStatus.APPROVED && (
+          <div className="hidden sm:flex justify-center items-center text-gray-500 hover:text-greenDK">
             <label className="cursor-pointer" htmlFor={documentName}>
               <PencilSquareIcon className="w-7" />
             </label>
@@ -679,14 +726,72 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
               onChange={handleDocumentUpload}
             />
           </div>
+        )}
 
+        {/* Delete Button */}
+        {documentInfo.status !== DocumentStatus.APPROVED && (
           <button
             title="delete"
-            className="justify-center items-center text-gray-500 hover:text-greenDK"
+            className="hidden sm:flex justify-center items-center text-gray-500 hover:text-greenDK"
             onClick={() => handleDocumentDelete()}
+            // onClick={() => setShowDeletePropertyDocumentModal(true)}
           >
             <TrashIcon className="w-7" />
           </button>
+        )}
+
+        {/* Delete Document Modal */}
+        {/* TODO: `onClick={() => handleDocumentDelete()}` not working */}
+        <Dialog open={showDeletePropertyDocumentModal} onOpenChange={setShowDeletePropertyDocumentModal}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Voulez-vous vraiment supprimer ce document?</DialogTitle>
+            </DialogHeader>
+
+            <div className="w-full flex items-center gap-4">
+              <button
+                onClick={() => setShowDeletePropertyDocumentModal(false)}
+                className="font-semibold border border-orangeDK text-orangeDK rounded-full px-4 py-2 "
+              >
+                Annuler
+              </button>
+              <button
+                onClick={() => handleDocumentDelete()}
+                className="font-semibold bg-orangeDK text-white rounded-full px-4 py-2 "
+              >
+                Supprimer
+              </button>
+            </div>
+          </DialogContent>
+        </Dialog>
+
+        <div className="flex gap-5 sm:hidden">
+          {documentInfo.status !== DocumentStatus.APPROVED && (
+            <div className="justify-center items-center text-gray-500 hover:text-greenDK">
+              <label className="cursor-pointer" htmlFor={documentName}>
+                <PencilSquareIcon className="w-7" />
+              </label>
+              <input
+                style={{
+                  visibility: "hidden",
+                  position: "absolute",
+                }}
+                type="file"
+                accept="image/*, application/pdf"
+                id={documentName}
+                onChange={handleDocumentUpload}
+              />
+            </div>
+          )}
+          {documentInfo.status !== DocumentStatus.APPROVED && (
+            <button
+              title="delete"
+              className="justify-center items-center text-gray-500 hover:text-greenDK"
+              onClick={() => handleDocumentDelete()}
+            >
+              <TrashIcon className="w-7" />
+            </button>
+          )}
         </div>
       </div>
     );
@@ -728,11 +833,11 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
           {/* <div className="mb-6">
               <h2 className="text-3xl text-greenDK">{selectedProperty?.address}</h2>
               <h3 className="text-xl">
-                {selectedProperty?.surface} m² - {selectedProperty?.price}€ / mois
+                {selectedProperty?.surface} m² - {selectedProperty?.rent}€ / mois
               </h3>
             </div> */}
 
-          <div className="flex flex-col gap-4 p-6 mb-8 shadow-shadowDK rounded-lg">
+          {/* <div className="flex flex-col gap-4 p-6 mb-8 shadow-shadowDK rounded-lg">
             <header className="text-greenDK">
               <h3 className="text-2xl">Images de la propriété (fonctionnalité administrateur)</h3>
             </header>
@@ -780,7 +885,7 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
                 />
               </div>
             </div>
-          </div>
+          </div> */}
 
           {/* Alert div if documents are missing or invalid */}
           {!propertyInfosStatus.documents && (

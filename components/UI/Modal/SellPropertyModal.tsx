@@ -78,7 +78,7 @@ export function SellPropertyModal({ openModal, setOpenModal, onXMarkIconClick }:
                       66 Avenue Des Champs-Élysées, Paris
                     </p>
                     <p className="text-lg">
-                      {/* {property.surface.toLocaleString("fr")} m² - {property.price.toLocaleString("fr")} €{" "} */}
+                      {/* {property.surface.toLocaleString("fr")} m² - {property.rent.toLocaleString("fr")} €{" "} */}
                       87m² - 1300€
                     </p>
                     <p className="text-lg text-grayDK">

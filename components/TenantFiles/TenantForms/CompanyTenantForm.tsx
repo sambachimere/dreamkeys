@@ -1,3 +1,5 @@
+import { formatDateFromDbToInput } from "@/lib/utils";
+
 type Props = {
   formData: any;
   handleTenantChange: any;
@@ -61,7 +63,7 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
             <input
               type="date"
               name="date_of_creation"
-              value={formData.date_of_creation}
+              value={formatDateFromDbToInput(formData.date_of_creation)}
               onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />

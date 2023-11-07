@@ -1,0 +1,321 @@
+import { UserTypes } from "../../types/database/UserTypes";
+import { Database } from "@/types/database/schema";
+import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
+import { createClient } from "@/lib/supabase/client";
+import { Profiles, getCurrentProfile, getProfileByUserId } from "./ProfileService";
+import { Applications } from "./ApplicationService";
+import { TenantFiles } from "./TenantFilesService";
+import { Tenants } from "./TenantService";
+import { PropertyMedia } from "@/types/database/PropertyMedia";
+import { PropertiesDocuments } from "./PropertiesDocumentsService";
+import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
+
+const supabase = createClient();
+
+export type Properties = Database["public"]["Tables"]["properties"];
+export type PropertiesWithAllRelations = Properties["Row"] & {
+  properties_documents?: PropertiesDocuments["Row"][];
+  applications?: (Applications["Row"] & {
+    tenant_files?: TenantFiles["Row"] & {
+      profiles: Profiles["Row"];
+      tenants?: (Tenants["Row"] & {
+        guarantors?: Database["public"]["Tables"]["guarantors"]["Row"][];
+      })[];
+    };
+  })[];
+};
+
+export async function getAllProperties() {
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select("*");
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as Properties["Row"][];
+}
+
+export async function getAvailablePropertiesByCoordinates(params: { mapBounds: LatLngBounds }) {
+  const { mapBounds } = params;
+
+  const properties = await supabase //
+    .from("properties")
+    .select("*")
+    .gte("geo_coords->lat", mapBounds.southEast.lat)
+    .gte("geo_coords->lng", mapBounds.southEast.lng)
+    .lte("geo_coords->lat", mapBounds.northEast.lat)
+    .lte("geo_coords->lng", mapBounds.northEast.lng)
+    .eq("published", true)
+    .neq("webpage_slug", null)
+    .neq("webpage_slug", "");
+
+  return properties.data as Properties["Row"][];
+}
+
+export async function getUserProperties(params: { userId: string }) {
+  if (!params.userId) {
+    return console.warn("Unable to retrieve user properties: Missing params");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select("*")
+    .eq("owner_id", params.userId);
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as Properties["Row"][];
+}
+
+export async function getUserPropertiesByMandateId(params: { userId: string }) {
+  // if (!params.userId || !params.mandateId) {
+  if (!params.userId) {
+    return console.warn("Unable to retrieve user properties by mandate id: missing params");
+  }
+
+  const userProfile = await getCurrentProfile({ userId: params.userId });
+
+  // console.log("getUserPropertiesByMandateId -> userProfile:  ", userProfile);
+
+  if (!userProfile) {
+    return console.warn("Unable to retrieve user properties by mandate id: missing user profile");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select("*")
+    .eq("owner_id", params.userId)
+    .eq("mandate_id", userProfile.last_mandate_id)
+    .order("created_at", { ascending: true });
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  // console.log("getUserPropertiesByMandateId: ", data);
+
+  return data as Properties["Row"][];
+}
+
+export async function getUserPropertiesWithAllRelations(params: { userId: string }) {
+  if (!params.userId) {
+    return console.warn("Unable to retrieve user properties: Missing params");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select(
+      `
+        *
+        , properties_documents(*)
+        , applications(*,
+            tenant_files(*,
+              profiles(*),
+              tenants(*,
+                guarantors(*)
+              )
+            )
+          )
+      `
+    )
+    .eq("owner_id", params.userId);
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as PropertiesWithAllRelations[];
+}
+
+export async function getUserPropertiesByIdWithAllRelations(params: {
+  userId: Properties["Row"]["owner_id"];
+  propertyId: Properties["Row"]["property_id"];
+}) {
+  if (!params.userId) {
+    return console.warn("Unable to retrieve user properties: Missing params");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select(
+      `
+        *
+        , properties_documents(*)
+        , applications(*,
+            tenant_files(*,
+              profiles(*),
+              tenants(*,
+                guarantors(*)
+              )
+            )
+          )
+      `
+    )
+    .match({
+      owner_id: params.userId,
+      property_id: params.propertyId,
+    })
+    .single();
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as PropertiesWithAllRelations;
+}
+
+export async function getPropertyBySlug(slug: string) {
+  try {
+    let { data, error } = await supabase.from("properties").select("*").eq("webpage_slug", slug).single();
+
+    if (error) {
+      console.log("error getting property by slug", error);
+      throw error;
+    }
+
+    return data as Properties["Row"];
+  } catch (error) {
+    console.log("error getting property by slug", error);
+    throw error;
+  }
+}
+
+export async function createProperties(params: { userId: string; properties: Properties["Insert"][] }) {
+  if (!params.properties || params.properties.length <= 0) {
+    return console.warn("No properties to create");
+  }
+
+  const userProfile = await getProfileByUserId({ userId: params.userId });
+
+  if (userProfile && userProfile.type === UserTypes.TENANT) {
+    return console.warn(`Cannot create properties for current user type: ${userProfile.type}`);
+  }
+
+  const properties = params.properties.map((property) => ({
+    ...property,
+    owner_id: params.userId, // * to make sure correct owner_id is passed
+  }));
+
+  console.log("createProperties -> properties", properties);
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .insert(properties);
+
+  console.log("createProperties -> data", data);
+  console.log("createProperties -> error", error);
+
+  if (error && status !== 406) {
+    throw error;
+  }
+}
+
+export async function updateProperties(params: { userId: string; property: Properties["Update"] }) {
+  console.log("updateProperties -> updateProperty ", params.property);
+  if (!params.userId) {
+    return console.warn("Unable to retrieve user properties: Missing params");
+  }
+
+  if (!params.property) {
+    return console.warn("No properties to update");
+  }
+
+  const userProfile = await getProfileByUserId({ userId: params.userId });
+
+  if (userProfile && userProfile.type === UserTypes.TENANT) {
+    return console.warn(`Cannot create properties for current user type: ${UserTypes.TENANT}`);
+  }
+
+  const property = {
+    ...params.property,
+    owner_id: params.userId, // * to make sure correct owner_id is passed
+  };
+
+  const { error, status } = await supabase.from("properties").update(property).eq("property_id", property.property_id);
+
+  if (error && status !== 406) {
+    throw error;
+  }
+}
+
+export async function deleteProperties(params: { propertyId: Properties["Row"]["property_id"] }) {
+  if (!params.propertyId) {
+    console.warn("Unable to delete property: Missing params");
+    return;
+  }
+
+  const { error, status } = await supabase //
+    .from("properties")
+    .delete()
+    .eq("property_id", params.propertyId);
+
+  if (error && status !== 406) {
+    console.warn(error);
+    throw error;
+  }
+}
+
+export async function uploadPropertyMediaFiles(userId: string, file: File) {
+  const filePath = `${userId}/${file.name}`;
+
+  const { error: uploadError } = await supabase.storage //
+    .from("properties")
+    .upload(filePath, file, { upsert: true });
+
+  if (uploadError) {
+    console.warn(uploadError);
+    throw uploadError;
+  }
+
+  return filePath;
+}
+
+export async function deletePropertyMediaFiles(filePath: string[]) {
+  const { error: uploadError } = await supabase.storage //
+    .from("properties")
+    .remove([...filePath]);
+
+  if (uploadError) {
+    console.warn(uploadError);
+    throw uploadError;
+  }
+}
+
+export function getPropertyMediaSrc(propertyMedia: PropertyMedia) {
+  if (!propertyMedia) return;
+
+  return `${SUPABASE_PUBLIC_STORAGE_URL}/properties/${propertyMedia.image_filepath}`;
+}
+
+// TODO: move to supabase-admin.ts
+
+export async function getUserPropertiesByIdWithAllRelationsAdmin(params: { propertyId: Properties["Row"]["property_id"] }) {
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select(
+      `
+        *
+        , properties_documents(*)
+        , applications(*,
+            tenant_files(*,
+              profiles(*),
+              tenants(*,
+                guarantors(*)
+              )
+            )
+          )
+      `
+    )
+    .eq("property_id", params.propertyId)
+    .single();
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as PropertiesWithAllRelations;
+}

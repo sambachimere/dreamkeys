@@ -1,12 +1,12 @@
 "use client";
 
-import { getPropertyMediaSrc, Properties } from "@/services/PropertiesService";
+import { getPropertyMediaSrc, Properties } from "@/services/client/PropertiesService";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { CustomSwiper } from "../UI/CustomSwiper";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/UI/select";
 import { PropertiesSortBy } from "@/types/core/Properties/PropertiesSortBy";
 import { useState } from "react";
-import { initI18n } from "@/utils/i18n";
+import { initI18n } from "@/lib/i18n";
 import { useTranslation } from "react-i18next";
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
 import Link from "next/link";
@@ -30,19 +30,19 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
   function _propertiesCompareFn(propertyA: Properties["Row"], propertyB: Properties["Row"]): number {
     switch (sortBy) {
       case PropertiesSortBy.PRICE_ASC:
-        return propertyA.price - propertyB.price;
+        return propertyA.rent - propertyB.rent;
       case PropertiesSortBy.PRICE_DSC:
-        return propertyB.price - propertyA.price;
+        return propertyB.rent - propertyA.rent;
       case PropertiesSortBy.SURFACE_ASC:
         return propertyA.surface - propertyB.surface;
       case PropertiesSortBy.SURFACE_DSC:
         return propertyB.surface - propertyA.surface;
       case PropertiesSortBy.PRICE_SURFACE_ASC:
-        return propertyA.price / propertyA.surface - propertyB.price / propertyB.surface;
+        return propertyA.rent / propertyA.surface - propertyB.rent / propertyB.surface;
       case PropertiesSortBy.PRICE_SURFACE_DSC:
-        return propertyB.price / propertyB.surface - propertyA.price / propertyA.surface;
+        return propertyB.rent / propertyB.surface - propertyA.rent / propertyA.surface;
       default:
-        return propertyA.price - propertyB.price;
+        return propertyA.rent - propertyB.rent;
     }
   }
 
@@ -89,13 +89,13 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
               </div>
 
               <Link
-                href={`/appartements/location-${property.address}`}
+                href={`/appartements/${property.webpage_slug}`}
                 className="w-full h-full flex flex-col justify-between px-3 py-2"
               >
                 <h4 className="text-grayDK text-sm uppercase">{property.address}</h4>
                 <div className="text-sm">
                   <p className="text-greenDK font-semibold">
-                    {property.price}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²
+                    {property.rent}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²
                   </p>
                   <div className="flex items-center gap-2 ">
                     <p>{property.number_of_rooms} pièces</p>

@@ -1,23 +1,25 @@
-import { createRouteHandlerClient } from "@supabase/auth-helpers-nextjs";
-import { cookies } from "next/headers";
+import { createClient } from "@/lib/supabase/server";
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 
-import type { NextRequest } from "next/server";
-import type { Database } from "@/types/database/schema";
+export async function GET(request: Request) {
+  // The `/auth/callback` route is required for the server-side auth flow implemented
+  // by the Auth Helpers package. It exchanges an auth code for the user's session.
+  // https://supabase.com/docs/guides/auth/auth-helpers/nextjs#managing-sign-in-with-code-exchange
 
-export const dynamic = "force-dynamic";
+  // console.log("auth/callback/route.ts -> GET -> request", request);
 
-export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
 
   if (code) {
-    const supabase = createRouteHandlerClient<Database>({ cookies });
+    const cookieStore = cookies();
+    const supabase = createClient(cookieStore);
     await supabase.auth.exchangeCodeForSession(code);
   }
 
-  // const url = request.nextUrl.clone();
-  // url.pathname = "/user/premiere-connexion";
-  // return NextResponse.redirect(url);
-  return NextResponse.redirect(new URL("/user/premiere-connexion", request.url));
+  // console.log("auth/callback/route.ts -> GET -> requestUrl.origin", requestUrl.origin);
+
+  // URL to redirect to after sign in process completes
+  return NextResponse.redirect(requestUrl.origin + "/user/premiere-connexion");
 }

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-import { PencilIcon, TrashIcon, ExclamationCircleIcon, CheckIcon } from "@heroicons/react/24/outline";
+import { PencilIcon, TrashIcon, ExclamationCircleIcon, CheckIcon, ClockIcon } from "@heroicons/react/24/outline";
 import {
   SVGAttestationEmploi,
   SVGAutreDocument,
@@ -10,8 +10,8 @@ import {
   SVGPasseport,
   SVGQuittanceLoyer,
 } from "@/public/SVGIcons";
-import { Tenants } from "@/services/TenantService";
-import { Guarantors } from "@/services/GuarantorService";
+import { Tenants } from "@/services/client/TenantService";
+import { Guarantors } from "@/services/client/GuarantorService";
 import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 import { GuarantorTypes } from "@/types/database/Guarantor/GuarantorTypes";
 
@@ -47,6 +47,55 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
       if (applicant.identity_card_status && applicant.other_document_status) {
         setApplicantFileStatus(true);
       }
+    }
+  }
+
+  function getDocumentStatus(status, medias) {
+    // console.log("getDocumentStatus -> status", status);
+    // console.log("getDocumentStatus -> medias", medias);
+    if (status === null && medias?.length === 0) {
+      return <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />;
+    } else if (status === null && medias === null) {
+      return <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />;
+    } else if (status === null && medias?.length !== 0) {
+      return <ClockIcon className="text-blue-500 h-6 w-6" aria-hidden="true" />;
+    } else if (status === true) {
+      return <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />;
+    } else if (status === false) {
+      return <ExclamationCircleIcon className="text-orangeDK  h-6 w-6" aria-hidden="true" />;
+    }
+  }
+
+  function tenantFolderStatus() {
+    if (applicant.tenant_type === TenantTypes.PERSON) {
+      return (
+        applicant.identity_card_status &&
+        applicant.proof_of_residence_status &&
+        applicant.work_certificate_status &&
+        applicant.proof_of_income_status &&
+        applicant.tax_notice_status
+      );
+    }
+    if (applicant.tenant_type === TenantTypes.COMPANY) {
+      return applicant.identity_card_status && applicant.other_document_status;
+    }
+  }
+
+  function guarantorFolderStatus() {
+    if (applicant.guarantor_type === GuarantorTypes.PERSON) {
+      return (
+        applicant.identity_card_status &&
+        applicant.proof_of_residence_status &&
+        applicant.work_certificate_status &&
+        applicant.proof_of_income_status &&
+        applicant.tax_notice_status
+      );
+    }
+    if (applicant.guarantor_type === GuarantorTypes.COMPANY) {
+      return applicant.identity_card_status && applicant.other_document_status;
+    }
+    if (applicant.guarantor_type === GuarantorTypes.THIRDPARTY) {
+      return applicant.warranty_certificate_status && applicant.other_document_status;
     }
   }
 
@@ -98,43 +147,23 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
             <div className="flex items-center justify-around">
               <div className="w-full flex flex-col items-center">
                 <SVGPasseport />
-                {applicant.identity_card_status ? (
-                  <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                )}
+                {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
               </div>
               <div className="w-full flex flex-col items-center">
                 <SVGQuittanceLoyer />
-                {applicant.proof_of_residence_status ? (
-                  <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                )}
+                {getDocumentStatus(applicant.proof_of_residence_status, applicant.proof_of_residence_medias)}
               </div>
               <div className="w-full flex flex-col items-center">
                 <SVGAttestationEmploi />
-                {applicant.work_certificate_status ? (
-                  <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                )}
+                {getDocumentStatus(applicant.work_certificate_status, applicant.work_certificate_medias)}
               </div>
               <div className="w-full flex flex-col items-center">
                 <SVGBulletinPaie />
-                {applicant.proof_of_income_status ? (
-                  <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                )}
+                {getDocumentStatus(applicant.proof_of_income_status, applicant.proof_of_income_medias)}
               </div>
               <div className="w-full flex flex-col items-center">
                 <SVGAvisImpot />
-                {applicant.tax_notice_status ? (
-                  <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                )}
+                {getDocumentStatus(applicant.tax_notice_status, applicant.tax_notice_medias)}
               </div>
             </div>
           ) : (
@@ -142,19 +171,11 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
               <div className="flex items-center justify-center">
                 <div className="w-[90px] flex flex-col items-center">
                   <SVGPasseport />
-                  {applicant.identity_card_status ? (
-                    <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                  ) : (
-                    <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                  )}
+                  {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
                 </div>
                 <div className="w-[90px] flex flex-col items-center">
                   <SVGAutreDocument />
-                  {applicant.other_document_status ? (
-                    <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                  ) : (
-                    <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                  )}
+                  {getDocumentStatus(applicant.other_document_status, applicant.other_document_medias)}
                 </div>
               </div>
             </>
@@ -163,43 +184,23 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
           <div className="flex items-center justify-around">
             <div className="w-full flex flex-col items-center">
               <SVGPasseport />
-              {applicant.identity_card_status ? (
-                <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-              ) : (
-                <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-              )}
+              {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
             </div>
             <div className="w-full flex flex-col items-center">
               <SVGQuittanceLoyer />
-              {applicant.proof_of_residence_status ? (
-                <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-              ) : (
-                <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-              )}
+              {getDocumentStatus(applicant.proof_of_residence_status, applicant.proof_of_residence_medias)}
             </div>
             <div className="w-full flex flex-col items-center">
               <SVGAttestationEmploi />
-              {applicant.work_certificate_status ? (
-                <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-              ) : (
-                <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-              )}
+              {getDocumentStatus(applicant.work_certificate_status, applicant.work_certificate_medias)}
             </div>
             <div className="w-full flex flex-col items-center">
               <SVGBulletinPaie />
-              {applicant.proof_of_income_status ? (
-                <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-              ) : (
-                <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-              )}
+              {getDocumentStatus(applicant.proof_of_income_status, applicant.proof_of_income_medias)}
             </div>
             <div className="w-full flex flex-col items-center">
               <SVGAvisImpot />
-              {applicant.tax_notice_status ? (
-                <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-              ) : (
-                <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-              )}
+              {getDocumentStatus(applicant.tax_notice_status, applicant.tax_notice_medias)}
             </div>
           </div>
         ) : applicant.guarantor_type === TenantTypes.COMPANY ? (
@@ -207,19 +208,11 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
             <div className="flex items-center justify-center">
               <div className="w-[90px] flex flex-col items-center">
                 <SVGPasseport />
-                {applicant.identity_card_status ? (
-                  <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                )}
+                {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
               </div>
               <div className="w-[90px] flex flex-col items-center">
                 <SVGAutreDocument />
-                {applicant.other_document_status ? (
-                  <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-                ) : (
-                  <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-                )}
+                {getDocumentStatus(applicant.other_document_status, applicant.other_document_medias)}
               </div>
             </div>
           </>
@@ -227,18 +220,20 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
           <div className="flex items-center justify-center">
             <div className="w-[90px] flex flex-col items-center">
               <SVGAutreDocument />
-              {applicant.warranty_certificate_status ? (
-                <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
-              ) : (
-                <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-              )}
+              {getDocumentStatus(applicant.warranty_certificate_status, applicant.warranty_certificate_medias)}
             </div>
           </div>
         )}
 
         {/* {applicantFileStatus ? ( */}
-        {applicant.file_is_complete ? (
-          <p className="text-greenDK text-center">Dossier complet, en cours de validation</p>
+        {isGuarantor ? (
+          guarantorFolderStatus() ? (
+            <p className="text-greenDK text-center">Dossier complet</p>
+          ) : (
+            <p className="text-orangeDK text-center">Fiche incomplète</p>
+          )
+        ) : tenantFolderStatus() ? (
+          <p className="text-greenDK text-center">Dossier complet</p>
         ) : (
           <p className="text-orangeDK text-center">Fiche incomplète</p>
         )}
@@ -263,7 +258,13 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
               }}
               className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5"
             >
-              Compléter la fiche
+              {isGuarantor
+                ? guarantorFolderStatus()
+                  ? "Modifier la fiche"
+                  : "Compléter la fiche"
+                : tenantFolderStatus()
+                ? "Modifier la fiche"
+                : "Compléter la fiche"}
             </Link>
           )}
         </div>

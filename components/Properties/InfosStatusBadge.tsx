@@ -1,4 +1,4 @@
-import { InfosStatus } from "@/utils/PropertiesUtils";
+import { InfosStatus } from "@/lib/PropertiesUtils";
 import { CheckCircleIcon, ExclamationCircleIcon, ClockIcon, QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
 
 export type InfosStatusBadgeProps = {

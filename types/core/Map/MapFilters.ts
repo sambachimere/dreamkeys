@@ -1,5 +1,5 @@
 export type MapFilters = {
-  price: {
+  rent: {
     min: number;
     max: number;
   };

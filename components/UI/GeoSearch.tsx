@@ -1,20 +1,21 @@
-import { getAutoCompleteSuggestions, getLookupDetails } from "@/services/GeoEncoderService";
+import { getAutoCompleteSuggestions, getLookupDetails } from "@/services/client/GeoEncoderService";
 import { Autocomplete } from "@/types/lib/HERE/autocomplete";
 import { Lookup } from "@/types/lib/HERE/lookup";
-import { classNames } from "@/utils/classNames";
+import { classNames } from "@/lib/classNames";
 import { use, useRef, useState } from "react";
 
 export type GeoSearchProps = {
   onLookupResult?: (lookupResult: Lookup) => void;
+  propertyAddres?: string;
 };
 
 let _searchDebouncer: NodeJS.Timeout;
 
-export function GeoSearch({ onLookupResult }: GeoSearchProps) {
+export function GeoSearch({ onLookupResult, propertyAddres }: GeoSearchProps) {
   const currentAutocompleteController = useRef<AbortController | null>(null);
   const currentLookupController = useRef<AbortController | null>(null);
 
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState(propertyAddres || "");
   const [searchResults, setSearchResults] = useState<Autocomplete[]>([]);
 
   function _clearCurrentControllersIfExist() {
@@ -92,7 +93,7 @@ export function GeoSearch({ onLookupResult }: GeoSearchProps) {
         className={classNames(
           "z-50 absolute -bottom-2 w-full translate-y-full flex flex-col justify-center items-center",
           "rounded-[30px] border bg-white overflow-hidden shadow-shadowDK",
-          searchResults.length > 0 ? "visible" : "hidden"
+          searchResults?.length > 0 ? "visible" : "hidden"
         )}
         onClick={(e) => e.stopPropagation()}
       >

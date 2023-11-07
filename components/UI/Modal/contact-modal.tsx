@@ -10,7 +10,7 @@ export function ContactModal({ openContactModal, setOpenContactModal }) {
       showModal={openContactModal}
       setShowModal={setOpenContactModal}
       backdropClassnames=""
-      className="w-full sm:w-1/2 flex flex-col gap-8 p-4 bg-white h-[calc(100%-100px)] md:h-fit overflow-y-scroll"
+      className="w-full sm:w-2/3 xl:w-1/2 flex flex-col gap-8 p-4 bg-white h-[calc(100%-100px)] md:h-fit overflow-y-scroll"
     >
       <div className="w-full h-full">
         <div className="flex justify-end px-5">

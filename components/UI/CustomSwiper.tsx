@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 
 // import function to register Swiper custom elements
 import { register } from "swiper/element/bundle";
-import { classNames } from "@/utils/classNames";
+import { classNames } from "@/lib/classNames";
 
 // register Swiper custom elements
 register();

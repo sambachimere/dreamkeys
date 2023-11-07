@@ -2,9 +2,9 @@
 
 import { InterventionCard } from "@/components/Interventions/InterventionCard";
 import { Loader } from "@/components/UI/Loader/Loader";
-import { InterventionWithAllRelations } from "@/services/InterventionService";
+import { InterventionWithAllRelations } from "@/services/client/InterventionService";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
-import { classNames } from "@/utils/classNames";
+import { classNames } from "@/lib/classNames";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
@@ -33,7 +33,7 @@ export const InterventionPage = ({ session }) => {
   useEffect(() => {
     // Aggregate by adresse
     const interventions = userInterventions.reduce((acc, curr) => {
-      const _currentPropertyId = curr.properties.property_id;
+      const _currentPropertyId = curr.property_id;
       const _currentPropertyInterventions = acc[_currentPropertyId] || [];
 
       return {
@@ -44,12 +44,14 @@ export const InterventionPage = ({ session }) => {
 
     const _interventionsByAdresses = Object.entries(interventions).map(([propertyId, interventions]) => {
       return interventions;
-    });
+    }) as InterventionWithAllRelations[][];
+
+    console.log("InterventionPage -> _interventionsByAdresses", _interventionsByAdresses);
 
     // Flatten to prevent double iteration later on
     const _flattenInterventionsByAdresses = Object.entries(interventions).flatMap(([propertyId, interventions]) => {
       return interventions;
-    });
+    }) as InterventionWithAllRelations[];
 
     setInterventions(_flattenInterventionsByAdresses);
     setInterventionsByAdresses(_interventionsByAdresses);

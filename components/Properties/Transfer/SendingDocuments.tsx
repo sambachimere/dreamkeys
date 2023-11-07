@@ -2,12 +2,12 @@ import { useMemo, useState } from "react";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 import { DocumentData, UploadDocumentMediaFile } from "./UploadDocumentMediaFile";
-import { DOCUMENTS_MEDIAS_STATIC_DATA } from "@/utils/PropertyManagementTransferUtils";
+import { DOCUMENTS_MEDIAS_STATIC_DATA } from "@/lib/PropertyManagementTransferUtils";
 import { MediaWithDescription, MediaWithDescriptionAndFile } from "@/types/database/MediaWithDescription";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { Loader } from "@/components/UI/Loader/Loader";
-import { getPropertyDocumentImageSrc } from "@/services/PropertiesDocumentsService";
-import { PropertiesWithAllRelations } from "@/services/PropertiesService";
+import { getPropertyDocumentImageSrc } from "@/services/client/PropertiesDocumentsService";
+import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
 
 type SendingDocumentsProps = {};
 export function SendingDocuments({}: SendingDocumentsProps) {

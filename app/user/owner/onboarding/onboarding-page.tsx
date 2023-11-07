@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MinusCircleIcon, PlusCircleIcon, CheckIcon, XMarkIcon, PencilSquareIcon, TrashIcon } from "@heroicons/react/24/outline";
 
-import { Signatories, createSignatories, deleteSignatory, updateSignatory } from "@/services/SignatoriesService";
+import { Signatories, createSignatories, deleteSignatory, updateSignatory } from "@/services/client/SignatoriesService";
 
 import { useProfilesStore } from "@/stores/ProfilesStore";
-import { Profile } from "@/utils/ProfileUtils";
+import { Profile } from "@/lib/ProfileUtils";
 import { useMandateStore } from "@/stores/MandatesStore";
 import { useSignatoriesStore } from "@/stores/SignatoriesStore";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
@@ -19,32 +19,33 @@ import {
   housingsEntirelyOrPartiallyRentedData,
   homesManagersData,
   housingAvailabilityData,
-} from "@/utils/OwnerOnboardingUtils";
+} from "@/lib/OwnerOnboardingUtils";
 import { TenantSearch } from "@/types/database/OwnerOnboarding/TenantSearch";
 import { HousingOrRoomRenting } from "@/types/database/OwnerOnboarding/HousingOrRoomRenting";
 import { Toggler } from "@/components/UI/Toggler";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { updateUserProfileByUserId } from "@/services/ProfileService";
+import { updateUserProfileByUserId } from "@/services/client/ProfileService";
 import { SpecialNeeds } from "@/types/database/OwnerOnboarding/special-needs";
 import { HearAboutDreamkeys } from "@/types/database/OwnerOnboarding/hear-about-dreamkeys";
 import { Keys, SVGCompleteRentalManagementService, SVGUnpaidRentInsurance } from "@/public/SVGIcons";
 
 import { ModalTenantSearchService } from "@/components/UI/Modal/modal-tenant-search-service";
 import { ModalCompleteRentalManagementService } from "@/components/UI/Modal/modal-complete-rental-management-service";
-import { Properties, createProperties, deleteProperties, updateProperties } from "@/services/PropertiesService";
+import { Properties, createProperties, deleteProperties, updateProperties } from "@/services/client/PropertiesService";
 import toast from "react-hot-toast";
-import { updateMandate } from "@/services/MandatesService";
+import { updateMandate } from "@/services/client/MandatesService";
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/Properties/CreatePropertyForm";
 import { ContactModal } from "@/components/UI/Modal/contact-modal";
 
-export function OnboardingPage({ session }) {
+export function OnboardingPage({ session, profile }) {
   const router = useRouter();
 
-  const [userProfile, setUserProfile, fetchUserProfile] = useProfilesStore((state) => [
-    state.userProfile,
-    state.setUserProfile,
-    state.fetchUserProfile,
-  ]);
+  const [userProfile, setUserProfile] = useState<Profile | null>(profile);
+  // const [userProfile, setUserProfile, fetchUserProfile] = useProfilesStore((state) => [
+  //   state.userProfile,
+  //   state.setUserProfile,
+  //   state.fetchUserProfile,
+  // ]);
   const [mandate, setMandate, fetchLastProfileMandate] = useMandateStore((state) => [
     state.mandate,
     state.setMandate,
@@ -94,13 +95,13 @@ export function OnboardingPage({ session }) {
     initialLoad();
   }, [session]);
 
-  useEffect(() => {
-    console.log("displayPropertiesForms", displayPropertiesForms);
-  }, [displayPropertiesForms]);
+  // useEffect(() => {
+  //   console.log("displayPropertiesForms", displayPropertiesForms);
+  // }, [displayPropertiesForms]);
 
-  useEffect(() => {
-    // console.log("userProfile", userProfile);
-  }, [userProfile]);
+  // useEffect(() => {
+  //   console.log("userProfile", userProfile);
+  // }, [userProfile]);
 
   useEffect(() => {
     // console.log("mandate", mandate);
@@ -172,12 +173,12 @@ export function OnboardingPage({ session }) {
     setDisplaySignatoriesForms(_displaySignatoriesForms);
   }, [signatoriesByMandateId]);
 
-  useEffect(() => {
-    console.log("updateSignatoriesByMandateId: ", updateSignatoriesByMandateId);
-  }, [updateSignatoriesByMandateId]);
+  // useEffect(() => {
+  //   console.log("updateSignatoriesByMandateId: ", updateSignatoriesByMandateId);
+  // }, [updateSignatoriesByMandateId]);
 
   async function initialLoad() {
-    await fetchUserProfile({ userId: session?.user?.id });
+    // await fetchUserProfile({ userId: session?.user?.id });
     await fetchLastProfileMandate({ profileId: session?.user?.id });
     await fetchUserPropertiesByMandateId({ userId: session?.user?.id });
     await fetchSignatoriesByMandateId({ userId: session?.user?.id });
@@ -1530,13 +1531,13 @@ export function OnboardingPage({ session }) {
                     <input
                       type="radio"
                       name="most_important_factor"
-                      id="price"
+                      id="rent"
                       className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer"
                       value="Le prix (tarifs attractifs)"
                       onChange={handleChangeMandate}
                       checked={mandate?.most_important_factor === "Le prix (tarifs attractifs)"}
                     />
-                    <label htmlFor="price" className="cursor-pointer">
+                    <label htmlFor="rent" className="cursor-pointer">
                       Le prix (tarifs attractifs)
                     </label>
                   </div>
@@ -2945,7 +2946,7 @@ function UnpaidRentInsurance({ handleChange, mandate, shortVersion = false }) {
                 <SVGUnpaidRentInsurance />
               </div>
             </div>
-            <p className="text-greenDK text-2xl">Assurance Loyers Impayés</p>
+            <p className="text-greenDK text-2xl">Assurance loyers impayés</p>
             <p className="text-xl">2.5 % du loyer</p>
             <p className="text-grayDK">charges comprises TTC / mois</p>
             <p className="text-grayDK">

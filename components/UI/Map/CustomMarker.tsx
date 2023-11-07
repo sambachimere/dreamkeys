@@ -1,10 +1,10 @@
 "use client";
 
-import { getPropertyMediaSrc, Properties } from "@/services/PropertiesService";
+import { getPropertyMediaSrc, Properties } from "@/services/client/PropertiesService";
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
-import { classNames } from "@/utils/classNames";
-import { initI18n } from "@/utils/i18n";
+import { classNames } from "@/lib/classNames";
+import { initI18n } from "@/lib/i18n";
 import { LatLngExpression } from "leaflet";
 import { useTranslation } from "react-i18next";
 import { CustomSwiper } from "../CustomSwiper";
@@ -48,7 +48,7 @@ export function MarkerPropertyNoDetails({ property }: MarkerPropertyNoDetailsPro
         "text-lg text-greenDK bg-white shadow-shadowDK rounded"
       )}
     >
-      <p className="font-light text-sm z-10 whitespace-nowrap">{property.price} €</p>
+      <p className="font-light text-sm z-10 whitespace-nowrap">{property.rent} €</p>
       <span className="absolute -bottom-[7px] bg-white w-4 h-4 rotate-45 z-0"></span>
     </div>
   );
@@ -80,7 +80,7 @@ export function MarkerPropertyDetails({ children, property }: MarkerPropertyDeta
           <h4 className="text-grayDK">{property.address}</h4>
           <div>
             <p className="text-greenDK font-semibold">
-              {property.price}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²
+              {property.rent}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²
             </p>
             <div className="flex items-center gap-2 ">
               <p>{property.number_of_rooms} pièces</p>

@@ -1,20 +1,19 @@
-"use client";
+import { getSession } from "@/services/server/auth-service";
+import { AppartmentsMap } from "./appartments-map";
+import { getCurrentProfile } from "@/services/client/ProfileService";
 
-import { ClientSideWrapper } from "@/components/utils/ClientSideWrapper";
-// import "@/styles/globals.css";
+export default async function AppartmentLayout({ children }: { children: React.ReactNode }) {
+  const session = await getSession();
+  // console.log("AppartmentLayout -> session", session);
 
-import { Navbar } from "@/components/UI/navbar";
+  const userProfile = await getCurrentProfile({ userId: session?.user?.id });
+  console.log("AppartmentLayout -> userProfile", userProfile);
 
-export default function AppartmentLayout({ children }: { children: React.ReactNode }) {
   return (
     <div>
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-      <Navbar fullWidth />
-
-      <div className="relative h-[calc(100vh-4rem)]">
-        <ClientSideWrapper>{children}</ClientSideWrapper>
-      </div>
+      <AppartmentsMap children={children} userProfile={userProfile} />
     </div>
   );
 }

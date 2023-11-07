@@ -1,14 +1,39 @@
-import { getCurrentProfile } from "@/services/ProfileService";
-import { OwnerHomePage } from "./OwnerHomePage";
-import { getSession } from "@/services/AuthService";
-import { redirect } from "next/navigation";
+import { getSession } from "@/services/server/auth-service";
+import { OwnerHomePage } from "./owner-home-page";
+import {
+  getOwnerAnnualBenefit,
+  getOwnerCurrentMonthlyBenefit,
+  getOwnerMonthlyProfitByDatetime,
+} from "@/services/server/payments-service";
+import { subMonths } from "date-fns";
+import { getCurrentProfile } from "@/services/client/ProfileService";
 
 export default async function Page() {
   const session = await getSession();
 
-  if (!session) {
-    redirect("/");
-  }
+  const userProfile = await getCurrentProfile({ userId: session?.user?.id });
 
-  return <OwnerHomePage session={session} />;
+  const ownerAnnualBenefit = await getOwnerAnnualBenefit({ ownerId: session.user.id });
+  // console.log("ownerAnnualBenefit", ownerAnnualBenefit);
+  const currentYear = new Date().getFullYear();
+  const currentYearBenefit = ownerAnnualBenefit.filter((result) => {
+    const resultYear = new Date(result.year).getFullYear();
+    return resultYear === currentYear;
+  })[0];
+  console.log("currentYearBenefit: ", currentYearBenefit);
+
+  let currentMonthlyBenefit = await getOwnerCurrentMonthlyBenefit({ ownerId: session.user.id });
+  currentMonthlyBenefit = currentMonthlyBenefit?.[0]?.monthly_benefit;
+  // console.log("currentMonthlyBenefit", currentMonthlyBenefit);
+
+  return (
+    <OwnerHomePage
+      session={session}
+      userProfile={userProfile}
+      currentMonthlyBenefit={currentMonthlyBenefit}
+      currentYearBenefit={currentYearBenefit}
+    />
+  );
 }
+
+// 024be305-b385-44f7-9ff6-49f882cdd648

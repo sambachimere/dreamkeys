@@ -1,0 +1,773 @@
+import {
+  uploadPropertyDocumentMediaFile,
+  PropertiesDocuments,
+  updatePropertyDocuments,
+  deletePropertyDocumentMediaFile,
+  getPropertyDocumentImageSrc,
+  updatePropertyDocumentsAdmin,
+} from "@/services/client/PropertiesDocumentsService";
+import {
+  deleteProperties,
+  uploadPropertyMediaFiles,
+  Properties,
+  updateProperties,
+  deletePropertyMediaFiles,
+  getPropertyMediaSrc,
+  PropertiesWithAllRelations,
+  getUserPropertiesByIdWithAllRelationsAdmin,
+} from "@/services/client/PropertiesService";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { PropertyMedia } from "@/types/database/PropertyMedia";
+import {
+  DocumentStatus,
+  getPropertyDocumentsStatusMap,
+  DOCUMENT_STATUS_CRITICITY_MAP,
+  DOCUMENT_FIELD_LABEL_MAP,
+} from "@/lib/PropertiesDocumentsUtils";
+import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/lib/PropertiesUtils";
+import { classNames } from "@/lib/classNames";
+import { Input } from "@/components/UI/input";
+import {
+  CheckCircleIcon,
+  ExclamationCircleIcon,
+  ClockIcon,
+  ExclamationTriangleIcon,
+  MagnifyingGlassIcon,
+  PencilSquareIcon,
+  TrashIcon,
+  PlusIcon,
+  CloudArrowUpIcon,
+} from "@heroicons/react/24/outline";
+import FsLightbox from "fslightbox-react";
+import Link from "next/link";
+import { useState, useEffect, useMemo, useRef } from "react";
+import toast from "react-hot-toast";
+import { Loader } from "../../../../components/UI/Loader/Loader";
+import { UpdatePropertyForm } from "./UpdatePropertyForm";
+import { Modal } from "../../../../components/UI/Modal/Modal";
+// import { useSession, useUser } from "@supabase/auth-helpers-react";
+import { Session } from "@supabase/supabase-js";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
+import { useToast } from "@/components/UI/use-toast";
+
+type DocumentInfo = {
+  status: DocumentStatus;
+  path: string;
+};
+
+type DocumentInfoMap = {
+  [documentInfo: string]: DocumentInfo;
+};
+
+type GroupedDocumentsStatus = {
+  title: string;
+  documents: DocumentInfoMap;
+};
+
+export type SupportingDocumentsProps = {
+  session: Session;
+  propertyId: number;
+  property: PropertiesWithAllRelations;
+  children?: React.ReactNode;
+};
+
+export function AdminSupportingDocuments({ session, propertyId, property, children }: SupportingDocumentsProps) {
+  const [propertyData, setPropertyData] = useState<PropertiesWithAllRelations>(property);
+  const { toast } = useToast();
+
+  // temp-error-type-fix?
+  // const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<GroupedDocumentsStatus[]>([]);
+  const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<any>([]);
+  const [selectedGroupedDocumentsIndex, setSelectedGroupedDocumentsIndex] = useState<number>(0);
+  const [propertyInfosStatus, setPropertyInfosStatus] = useState<InfosStatus>({
+    documents: false,
+    medias: false,
+  });
+
+  useEffect(() => {
+    console.log("SupportingDocuments", {
+      propertyData,
+    });
+
+    if (!propertyData) {
+      return;
+    }
+
+    if (!propertyData.properties_documents?.[0]) {
+      console.warn("No documents found for this property");
+      return;
+    }
+
+    const _infosStatus = getPropertyInfosStatus(propertyData);
+    const _documentsStatusMap = getPropertyDocumentsStatusMap(propertyData.properties_documents[0]);
+    const _groupedDocumentsStatus: GroupedDocumentsStatus[] = [
+      {
+        title: "Diagnotics",
+        documents: {
+          energy_diagnostic: {
+            status: _documentsStatusMap.energy_diagnostic,
+            path: propertyData.properties_documents[0].energy_diagnostic_path || "",
+          },
+          state_of_risks_and_pollution: {
+            status: _documentsStatusMap.state_of_risks_and_pollution,
+            path: propertyData.properties_documents[0].state_of_risks_and_pollution_path || "",
+          },
+          certificate_of_actual_living_space: {
+            status: _documentsStatusMap.certificate_of_actual_living_space,
+            path: propertyData.properties_documents[0].certificate_of_actual_living_space_path || "",
+          },
+          asbestos_diagnosis_private_parts: {
+            status: _documentsStatusMap.asbestos_diagnosis_private_parts,
+            path: propertyData.properties_documents[0].asbestos_diagnosis_private_parts_path || "",
+          },
+          lead_exposure_risk_report: {
+            status: _documentsStatusMap.lead_exposure_risk_report,
+            path: propertyData.properties_documents[0].lead_exposure_risk_report_path || "",
+          },
+          condition_of_interior_electrical_installations: {
+            status: _documentsStatusMap.condition_of_interior_electrical_installations,
+            path: propertyData.properties_documents[0].condition_of_interior_electrical_installations_path || "",
+          },
+          state_of_interior_gas_installations: {
+            status: _documentsStatusMap.state_of_interior_gas_installations,
+            path: propertyData.properties_documents[0].state_of_interior_gas_installations_path || "",
+          },
+        },
+      },
+      {
+        title: "Identité",
+        documents: {
+          owner_identity_card: {
+            status: _documentsStatusMap.owner_identity_card,
+            path: propertyData.properties_documents[0].owner_identity_card_path || "",
+          },
+          owner_rib: {
+            status: _documentsStatusMap.owner_rib,
+            path: propertyData.properties_documents[0].owner_rib_path || "",
+          },
+          sci: {
+            status: _documentsStatusMap.sci,
+            path: propertyData.properties_documents[0].sci_path || "",
+          },
+          kbis: {
+            status: _documentsStatusMap.kbis,
+            path: propertyData.properties_documents[0].kbis_path || "",
+          },
+        },
+      },
+      {
+        title: "Logement",
+        documents: {
+          title_deed: {
+            status: _documentsStatusMap.title_deed,
+            path: propertyData.properties_documents[0].title_deed_path || "",
+          },
+          housing_insurance: {
+            status: _documentsStatusMap.housing_insurance,
+            path: propertyData.properties_documents[0].housing_insurance_path || "",
+          },
+          last_statement_of_charges: {
+            status: _documentsStatusMap.last_statement_of_charges,
+            path: propertyData.properties_documents[0].last_statement_of_charges_path || "",
+          },
+        },
+      },
+      {
+        title: "Copropriété",
+        documents: {
+          last_call_for_funds: {
+            status: _documentsStatusMap.last_call_for_funds,
+            path: propertyData.properties_documents[0].last_call_for_funds_path || "",
+          },
+          rules_of_co_ownership: {
+            status: _documentsStatusMap.rules_of_co_ownership,
+            path: propertyData.properties_documents[0].rules_of_co_ownership_path || "",
+          },
+        },
+      },
+      {
+        title: "Impôts",
+        documents: {
+          last_property_tax: {
+            status: _documentsStatusMap.last_property_tax,
+            path: propertyData.properties_documents[0].last_property_tax_path || "",
+          },
+        },
+      },
+    ];
+
+    setPropertyInfosStatus(_infosStatus);
+
+    setGroupedDocumentsStatus(_groupedDocumentsStatus);
+  }, [propertyData]);
+
+  async function refetch() {
+    if (!session.user.id) {
+      return console.warn("No active user");
+    }
+
+    const property = await getUserPropertiesByIdWithAllRelationsAdmin({ propertyId: Number(propertyId) });
+    setPropertyData(property);
+  }
+
+  // temp-error-type-fix?
+  // const _IconByDocumentStatus = ({ documentStatus }: { documentStatus: DocumentStatus }) => {
+  const _IconByDocumentStatus = ({ documentStatus }: any) => {
+    switch (documentStatus) {
+      case DocumentStatus.APPROVED:
+        return <CheckCircleIcon className="w-6 text-green-500" />;
+      case DocumentStatus.MISSING:
+        return <ExclamationCircleIcon className="w-6 text-red-500" />;
+      case DocumentStatus.PENDING:
+        return <ClockIcon className="w-6 text-yellow-500" />;
+      case DocumentStatus.REJECTED:
+        return <ExclamationTriangleIcon className="w-6 text-red-500" />;
+    }
+
+    // temp-error-type-fix?
+    return <></>;
+  };
+
+  const _DocumentsStatuses = () => {
+    // function isCurrentGroupValid(group: (typeof groupedDocumentsStatus)[number]) {
+    //   if (!group) return;
+    //   const _criticities: number[] = Object.values(group.documents).map(
+    //     (document) => DOCUMENT_STATUS_CRITICITY_MAP[document.status]
+    //   );
+    //   const maxCriticity = Math.max(..._criticities);
+    //   return maxCriticity < 2;
+    // }
+
+    const _groupedDocumentsStatus = groupedDocumentsStatus.map((groupedDocumentStatus) => {
+      if (groupedDocumentStatus.title !== "Diagnotics") {
+        return groupedDocumentStatus;
+      }
+
+      let _documentStatus: DocumentStatus = DocumentStatus.APPROVED;
+
+      for (const key in groupedDocumentStatus.documents) {
+        const _documentInfo = groupedDocumentStatus.documents[key];
+
+        if (_documentInfo.status === DocumentStatus.MISSING) {
+          _documentStatus = DocumentStatus.MISSING;
+          break;
+        }
+
+        if (_documentInfo.status === DocumentStatus.PENDING) {
+          _documentStatus = DocumentStatus.PENDING;
+        }
+      }
+
+      const _groupedDocumentsStatus: GroupedDocumentsStatus = {
+        title: "Diagnostics",
+        documents: {
+          energy_diagnostic: {
+            status: _documentStatus,
+            path: "",
+          },
+        },
+      };
+
+      return _groupedDocumentsStatus;
+    });
+
+    return (
+      // <div className={classNames("grid grid-cols-5 gap-4")}>
+      <div className={classNames("flex items-start gap-4 overflow-x-auto")}>
+        {_groupedDocumentsStatus.map((group, index) => (
+          <div key={`grouped-document-status-${group.title}`} className="flex flex-col">
+            <div
+              className={classNames(
+                "flex justify-center px-10 py-4 rounded-md cursor-pointer",
+                // isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
+                selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200"
+              )}
+              onClick={() => setSelectedGroupedDocumentsIndex(index)}
+            >
+              <h2 className="">{group.title}</h2>
+            </div>
+            <div className="flex flex-col p-2">
+              {/* temp-error-type-fix? */}
+              {Object.entries(group.documents).map(([documentName, documentInfo]: any) => (
+                <div key={`document-status-${documentName}`} className="flex items-center gap-2">
+                  <div className="min-w-6">
+                    <_IconByDocumentStatus documentStatus={documentInfo.status} />
+                  </div>
+                  <p className="text-sm">{DOCUMENT_FIELD_LABEL_MAP[documentName].short}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  };
+
+  const _DocumentRow = ({
+    documentName,
+    documentInfo,
+  }: {
+    documentName: string;
+    documentInfo: GroupedDocumentsStatus["documents"][string];
+  }) => {
+    // Lightbox Image Viewer controller
+    const [lightboxController, setLightboxController] = useState({
+      toggler: false,
+      slide: 1,
+    });
+
+    function toggleLightboxOnSlide(index: number) {
+      setLightboxController({
+        toggler: !lightboxController.toggler,
+        slide: index + 1,
+      });
+    }
+
+    function getDocumentStatusText(status: DocumentStatus) {
+      // console.log("getDocumentStatusText: ", { status });
+      switch (status) {
+        case DocumentStatus.APPROVED:
+          return "a été approuvé";
+        case DocumentStatus.MISSING:
+          return "est manquant";
+        case DocumentStatus.PENDING:
+          return "est en attente de vérification";
+        case DocumentStatus.REJECTED:
+          return "a été rejeté";
+      }
+    }
+
+    function getStatusTextColor(status: DocumentStatus) {
+      switch (status) {
+        case DocumentStatus.APPROVED:
+          return "text-green-500";
+        case DocumentStatus.MISSING:
+          return "text-red-500";
+        case DocumentStatus.PENDING:
+          return "text-yellow-500";
+        case DocumentStatus.REJECTED:
+          return "text-red-500";
+      }
+    }
+
+    async function handleDocumentUpload(e: React.ChangeEvent<HTMLInputElement>) {
+      if (!session.user.id) {
+        return console.warn("No active user");
+      }
+
+      if (!propertyData || !propertyData.property_id) {
+        return console.warn("No selected property");
+      }
+
+      if (!propertyData.properties_documents) {
+        return console.warn("No property documents");
+      }
+
+      try {
+        if (!e.target.files || e.target.files.length === 0) {
+          throw new Error("You must select an image to upload.");
+        }
+
+        const file: File = e.target.files[0];
+        const fileExtension = file.name.split(".").pop();
+        const _file = new File([file], `${documentName}.${fileExtension}`, { type: file.type });
+
+        const isValid = confirm("(TODO create better modal) file to upload : " + _file.name);
+
+        if (!isValid) {
+          // console.log("file upload canceled");
+          return;
+        }
+
+        const { property_id } = propertyData.properties_documents[0];
+        const uploadedFilePath = await uploadPropertyDocumentMediaFile(String(propertyId), documentName, _file);
+
+        const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
+          ...propertyData.properties_documents[0],
+          [`${documentName}_path`]: uploadedFilePath,
+        };
+
+        await updatePropertyDocuments({
+          userId: session.user.id,
+          propertyDocuments: _updatedPropertyDocument,
+        });
+
+        refetch();
+        alert("(TODO create better modal) File uploaded !");
+      } catch (error) {
+        console.warn(error);
+      }
+    }
+
+    async function handleDocumentDelete() {
+      if (!session.user.id) {
+        return console.warn("No active user");
+      }
+
+      if (!propertyData || !propertyData.property_id) {
+        return console.warn("No selected property");
+      }
+
+      if (!propertyData.properties_documents) {
+        return console.warn("No property documents");
+      }
+
+      const isValid = confirm("(TODO create better modal) Do you really want to delete this file ?");
+
+      if (!isValid) {
+        // // console.log("file deletion canceled");
+        return;
+      }
+
+      deletePropertyDocumentMediaFile(documentInfo.path);
+
+      const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
+        ...propertyData.properties_documents[0],
+        [`${documentName}_path`]: "",
+      };
+
+      await updatePropertyDocuments({
+        userId: session.user.id,
+        propertyDocuments: _updatedPropertyDocument,
+      });
+
+      refetch();
+      alert("(TODO create better modal) File deleted !");
+    }
+
+    function displayMissingDocumentPlaceholder() {
+      switch (documentInfo.status) {
+        case DocumentStatus.APPROVED:
+          return false;
+        case DocumentStatus.MISSING:
+          return true;
+        case DocumentStatus.PENDING:
+          return false;
+        case DocumentStatus.REJECTED:
+          return false;
+      }
+    }
+
+    const ref = useRef<HTMLInputElement>(null);
+
+    function handleClick() {
+      ref.current?.click();
+    }
+
+    async function handleValidateDocument() {
+      try {
+        const updatedReasons = {
+          ...(propertyData?.properties_documents[0]?.rejects_reasons as {}),
+          [documentName]: "",
+        };
+        const _updatedPropertyDocuments: PropertiesDocuments["Update"] = {
+          ...propertyData.properties_documents[0],
+          rejects_reasons: updatedReasons,
+          [`${documentName}_status`]: true,
+        };
+        await updatePropertyDocumentsAdmin({
+          propertyDocuments: _updatedPropertyDocuments,
+        });
+        refetch();
+      } catch (error) {
+        console.warn(error);
+      } finally {
+        toast({
+          title: "Document validé !",
+        });
+      }
+    }
+
+    return (
+      <div
+        key={`property-document-${documentName}-${documentInfo.status}`}
+        className="grid sm:grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b sm:h-42"
+      >
+        {/* File image */}
+        {displayMissingDocumentPlaceholder() ? (
+          <>
+            <div onClick={handleClick} className="p-4 flex flex-col items-center justify-center gap-2  rounded-md border-2 ">
+              <ExclamationCircleIcon className="w-7 h-7 " />
+              <span>Document manquant</span>
+              <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
+            </div>
+            {/* <div
+              onClick={handleClick}
+              className="p-4 flex flex-col items-center justify-center gap-2  rounded-md border-2 border-dashed hover:border-grayDK cursor-pointer"
+            >
+              <CloudArrowUpIcon className="w-10 h-10" />
+              <span>Choisir un fichier à uploader</span>
+              <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
+            </div> */}
+          </>
+        ) : (
+          <div className="relative border h-full flex justify-center items-center overflow-hidden group">
+            {documentInfo.path && (
+              <>
+                <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
+                <div
+                  className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer"
+                  onClick={() => toggleLightboxOnSlide(0)}
+                >
+                  <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
+                </div>
+              </>
+            )}
+
+            <FsLightbox
+              toggler={lightboxController.toggler}
+              sources={[getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })]}
+              slide={lightboxController.slide}
+            />
+          </div>
+        )}
+        {/* File Details */}
+        <div className="flex flex-col">
+          <h2 className="text-lg mb-2">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
+          <div className={classNames("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
+            <div className="min-w-6">
+              <_IconByDocumentStatus documentStatus={documentInfo.status} />
+            </div>
+            <p className="text-sm font-semibold">
+              {/* Votre {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)} */}
+              {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)}
+            </p>
+          </div>
+          {documentInfo.status === DocumentStatus.REJECTED && (
+            <p>
+              <span className="font-semibold">Raison du rejet:</span>{" "}
+              {propertyData?.properties_documents[0]?.rejects_reasons?.[documentName] || ""}
+            </p>
+          )}
+        </div>
+
+        {/* Validate Button */}
+        <div className="hidden sm:flex justify-center items-center">
+          <button
+            className={classNames(
+              "text-greenDK text-xl border border-greenDK px-4 py-2",
+              documentInfo.status === DocumentStatus.MISSING && "opacity-50 cursor-not-allowed",
+              documentInfo.status === DocumentStatus.APPROVED && "opacity-50 cursor-not-allowed"
+            )}
+            onClick={handleValidateDocument}
+            disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
+            aria-disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
+          >
+            Valider
+          </button>
+        </div>
+
+        <div className="hidden sm:flex justify-center items-center">
+          <RejectReasonDialog
+            documentName={documentName}
+            documentInfo={documentInfo}
+            propertyData={propertyData}
+            refetch={() => refetch()}
+          />
+        </div>
+
+        <div className="flex gap-5 sm:hidden">
+          <button
+            className={classNames(
+              "text-greenDK text-xl border border-greenDK px-4 py-2",
+              documentInfo.status === DocumentStatus.MISSING && "opacity-50 cursor-not-allowed",
+              documentInfo.status === DocumentStatus.APPROVED && "opacity-50 cursor-not-allowed"
+            )}
+            onClick={handleValidateDocument}
+            disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
+            aria-disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
+          >
+            Valider
+          </button>
+          <RejectReasonDialog
+            documentName={documentName}
+            documentInfo={documentInfo}
+            propertyData={propertyData}
+            refetch={() => refetch()}
+          />
+
+          {/* <div className="justify-center items-center text-gray-500 hover:text-greenDK">
+            <label className="cursor-pointer" htmlFor={documentName}>
+              <PencilSquareIcon className="w-7" />
+            </label>
+            <input
+              style={{
+                visibility: "hidden",
+                position: "absolute",
+              }}
+              type="file"
+              accept="image/*, application/pdf"
+              id={documentName}
+              onChange={handleDocumentUpload}
+            />
+          </div> */}
+
+          {/* <button
+            title="delete"
+            className="justify-center items-center text-gray-500 hover:text-greenDK"
+            onClick={() => handleDocumentDelete()}
+          >
+            <TrashIcon className="w-7" />
+          </button> */}
+        </div>
+      </div>
+    );
+  };
+
+  // if (!propertyData) {
+  //   return (
+  //     <div className="flex flex-col items-center justify-center h-full">
+  //       <h2 className="text-2xl text-greenDK">Vous n'avez pas encore de bien enregistré</h2>
+  //       <Link href="/user/owner/properties/add">
+  //         <button className="mt-4 bg-greenDK text-white rounded-md p-2">Ajouter un bien</button>
+  //       </Link>
+  //     </div>
+  //   );
+  // }
+
+  return (
+    <div className="sm:mx-5 mt-5">
+      {/* Document Update Modal */}
+
+      {/* <div className="mb-6">
+              <h2 className="text-3xl text-greenDK">{propertyData?.address}</h2>
+              <h3 className="text-xl">
+                {propertyData?.surface} m² - {propertyData?.rent}€ / mois
+              </h3>
+            </div> */}
+
+      {/* Alert div if documents are missing or invalid */}
+      {!propertyInfosStatus.documents && (
+        <div className="border-l-8 border-orange-600 rounded-md shadow-shadowDK mb-8 p-4">
+          <h2 className="text-md">
+            Vos documents sont obligatoire pour la mise en lcoation et la gestion de votre bien. Nous ne precedrons pas a la mise
+            en location sans ces documents
+          </h2>
+        </div>
+      )}
+
+      {/* Documents status */}
+      <div className="mb-8">
+        <_DocumentsStatuses />
+      </div>
+
+      {/* Tips div for documents updloads */}
+      <div className="border-l-8 border-greenDK rounded-md shadow-shadowDK mb-8 p-4">
+        <h2 className="text-lg text-greenDK mb-1">Ajout des documents</h2>
+        <h3 className="text-md">
+          La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la taille de vos
+          documents, vous pouvez utilisez le service{" "}
+          <a rel="noopener" target="_blank" href="https://smallpdf.com/fr/compresser-pdf" className="text-greenDK underline">
+            smallpdf
+          </a>{" "}
+          ou{" "}
+          <a rel="noopener" target="_blank" href="https://www.ilovepdf.com/fr/compresser_pdf" className="text-greenDK underline">
+            ilovepdf
+          </a>
+          .
+        </h3>
+      </div>
+
+      <div className="shadow-shadowDK rounded-md">
+        <header className="hidden sm:grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 bg-gray-100 border-b">
+          <h3>Fichier</h3>
+          <h3>Détails</h3>
+          <h3 className="justify-self-center text-greenDK">Valider</h3>
+          <h3 className="justify-self-center text-red-500">Rejeter</h3>
+        </header>
+        <div className="flex flex-col">
+          {/* Display all documents with no filter */}
+          {/* {groupedDocumentsStatus.flatMap((group) => {
+                return Object.entries(group.documents).map(([documentName, documentInfo]) => (
+                  <_DocumentRow
+                    key={`property-document-${documentName}-${documentInfo.status}`}
+                    documentName={documentName}
+                    documentInfo={documentInfo}
+                  />
+                ));
+              })} */}
+
+          {/* Display only selected group of documents */}
+          {/* temp-error-type-fix? */}
+          {groupedDocumentsStatus[selectedGroupedDocumentsIndex] &&
+            Object.entries(groupedDocumentsStatus[selectedGroupedDocumentsIndex].documents).map(
+              ([documentName, documentInfo]: any) => (
+                <_DocumentRow
+                  key={`property-document-${documentName}-${documentInfo.status}`}
+                  documentName={documentName}
+                  documentInfo={documentInfo}
+                />
+              )
+            )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function RejectReasonDialog({ documentName, documentInfo, propertyData, refetch }) {
+  const [showRejectPropertyDoumentModal, setShowRejectPropertyDoumentModal] = useState(false);
+  const [reason, setReason] = useState("");
+  const { toast } = useToast();
+
+  async function handleRejectReason() {
+    try {
+      const updatedReasons = {
+        ...(propertyData?.properties_documents[0]?.rejects_reasons as {}),
+        [documentName]: reason,
+      };
+      const _updatedPropertyDocuments: PropertiesDocuments["Update"] = {
+        ...propertyData.properties_documents[0],
+        rejects_reasons: updatedReasons,
+        [`${documentName}_status`]: false,
+      };
+      await updatePropertyDocumentsAdmin({
+        propertyDocuments: _updatedPropertyDocuments,
+      });
+
+      refetch();
+    } catch (error) {
+      console.warn(error);
+    } finally {
+      setShowRejectPropertyDoumentModal(false);
+      toast({
+        title: "Raison du rejet envoyée",
+      });
+    }
+  }
+
+  return (
+    <Dialog open={showRejectPropertyDoumentModal} onOpenChange={setShowRejectPropertyDoumentModal}>
+      <DialogTrigger
+        className={classNames(
+          "text-red-500 text-xl border border-red-500 px-4 py-2",
+          (documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED) &&
+            "opacity-50 cursor-not-allowed"
+        )}
+        disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED}
+        aria-disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED}
+      >
+        Rejeter
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Veuillez indiquer la raison du rejet</DialogTitle>
+        </DialogHeader>
+
+        <div className="w-full space-y-4">
+          <input
+            type="text"
+            name="reject_reason"
+            value={reason}
+            placeholder="Raison du rejet"
+            onChange={(e) => setReason(e.target.value)}
+            className="rounded-full w-full border border-grayDK"
+          />
+          <button onClick={handleRejectReason} className="font-semibold bg-orangeDK text-white rounded-full px-4 py-2 ">
+            Envoyer
+          </button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

@@ -1,8 +1,12 @@
 import { InterventionDetailsPage } from "./InterventionDetailsPage";
-import { getSession } from "@/services/AuthService";
+import { getSession } from "@/services/server/auth-service";
+import { getInterventionById } from "@/services/client/InterventionService";
 
 export default async function Page({ params }: { params: { interventionId: string } }) {
   const session = await getSession();
 
-  return <InterventionDetailsPage interventionId={params.interventionId} session={session} />;
+  const interventionId = Number(params.interventionId);
+  const intervention = await getInterventionById({ interventionId });
+
+  return <InterventionDetailsPage interventionId={params.interventionId} session={session} intervention={intervention} />;
 }

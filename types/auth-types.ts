@@ -1,0 +1,6 @@
+export enum AuthenticationErrors {
+  SIGN_IN_ERROR = "Could not authenticate user",
+  SIGN_UP_ERROR = "Could not authenticate user",
+  PASSWORDS_DO_NOT_MATCH = "Passwords do not match",
+  SUCCESSFUL_SIGN_UP = "Check email to continue sign in process",
+}

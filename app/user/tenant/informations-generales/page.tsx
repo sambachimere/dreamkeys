@@ -1,8 +1,11 @@
+import { getUserTenantFile } from "@/services/client/TenantFilesService";
 import { UserInformationsGeneralesPage } from "./UserInformationsGeneralesPage";
-import { getSession } from "@/services/AuthService";
+import { getSession } from "@/services/server/auth-service";
 
 export default async function Page() {
   const session = await getSession();
 
-  return <UserInformationsGeneralesPage session={session} />;
+  const tenantFile = await getUserTenantFile({ userId: session.user.id });
+
+  return <UserInformationsGeneralesPage session={session} tenantFile={tenantFile} />;
 }

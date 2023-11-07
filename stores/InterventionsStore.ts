@@ -3,13 +3,14 @@ import {
   InterventionWithAllRelations,
   getInterventionById,
   getInterventionsByUserId,
-} from "@/services/InterventionService";
-import { Profiles } from "@/services/ProfileService";
+} from "@/services/client/InterventionService";
+import { Profiles } from "@/services/client/ProfileService";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
 export type InterventionsState = {
-  userInterventions: InterventionWithAllRelations[];
+  // userInterventions: InterventionWithAllRelations[];
+  userInterventions: any[];
   // temp-error-type-fix?
   // selectedIntervention: InterventionWithAllRelations;
   selectedIntervention: any;
@@ -42,7 +43,8 @@ export const useInterventionsStore = create<InterventionsStore>()(
       ...initialInterventionsState,
 
       // ACTIONS/SETTERS - Use for custom/specific set logic
-      setUserInterventionList: (userInterventions: InterventionWithAllRelations[]) => {
+      // setUserInterventionList: (userInterventions: InterventionWithAllRelations[]) => {
+      setUserInterventionList: (userInterventions) => {
         set({ userInterventions });
       },
       setSelectedIntervention: (selectedIntervention: InterventionWithAllRelations) => {
@@ -53,10 +55,15 @@ export const useInterventionsStore = create<InterventionsStore>()(
       fetchUserInterventions: async (params: { userId: Profiles["Row"]["profile_id"] }) => {
         set({ isUserInterventionsLoading: true });
 
+        console.log("fetchUserInterventions -> params: ", params);
+
         const _interventions = await getInterventionsByUserId({ userId: params.userId }).catch(() => {
           set({ isUserInterventionsLoading: false });
           return [];
         });
+
+        console.log(typeof _interventions);
+        console.log("fetchUserInterventions -> _interventions: ", _interventions);
 
         set({ userInterventions: _interventions, isUserInterventionsLoading: false });
       },

@@ -8,7 +8,7 @@ import {
 } from "@heroicons/react/24/outline";
 
 import { MediaWithDescription, MediaWithDescriptionAndFile } from "@/types/database/MediaWithDescription";
-import { DOCUMENTS_MEDIAS_STATIC_DATA } from "@/utils/PropertyManagementTransferUtils";
+import { DOCUMENTS_MEDIAS_STATIC_DATA } from "@/lib/PropertyManagementTransferUtils";
 import { ChangeEvent, useState } from "react";
 import { MediaPreview } from "@/components/UI/MediaPreview";
 

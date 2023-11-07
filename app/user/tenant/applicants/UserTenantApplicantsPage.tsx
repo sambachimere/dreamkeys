@@ -2,111 +2,26 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { TenantApplicationSteps } from "@/components/UI/TenantApplicationSteps";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
 import { DossierLocatifCard } from "@/components/UI/DossierLocatifCard";
 import { useUser } from "@supabase/auth-helpers-react";
-import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/TenantFilesService";
-import { Tenants, deleteTenantById, getTenantsByTenantFileId } from "@/services/TenantService";
-import { Guarantors, deleteGuarantorById, getGuarantorsByTenantFileId } from "@/services/GuarantorService";
+import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/client/TenantFilesService";
+import { Tenants, deleteTenantById, getTenantsByTenantFileId } from "@/services/client/TenantService";
+import { Guarantors, deleteGuarantorById, getGuarantorsByTenantFileId } from "@/services/client/GuarantorService";
 import { DeleteModal } from "@/components/UI/Modal/DeleteModal";
-import { trimTenantFile } from "@/utils/TenantFileUtils";
+import { trimTenantFile } from "@/lib/TenantFileUtils";
 
-export const UserTenantApplicantsPage = ({ session }) => {
-  //* START : Joel's previous work / TODO
-  // const [userTenantFiles, fetchUserTenantFiles] = useTenantFilesStore((state) => [
-  //   state.userTenantFiles,
-  //   state.fetchUserTenantFiles,
-  // ]);
+export const UserTenantApplicantsPage = ({ session, tenantFile, tenants }) => {
+  const router = useRouter();
 
-  // useEffect(() => {
-  //   if (!session?.user?.id) {
-  //     return;
-  //   }
-
-  //   fetchUserTenantFiles(session.user.id);
-  // }, [session?.user?.id]);
-  //* END : Joel's previous work
-
-  const user = useUser();
-
-  const [tenantFile, setTenantFile] = useState<TenantFiles["Row"]>();
-  const [tenants, setTenants] = useState<Tenants["Row"][]>([]);
-  const [guarantors, setGuarantors] = useState<(Guarantors["Row"] & { tenants: Tenants["Row"] })[]>([]);
   const [deleteApplicant, setDeleteApplicant] = useState({
     displayModal: false,
     applicantType: "",
     applicantId: "",
   });
-  const [tenantFileIsComplete, setTenantFileIsComplete] = useState<boolean>();
-
-  useEffect(() => {
-    if (!session?.user?.id) {
-      // // console.log("No active user");
-      return;
-    }
-
-    getTenantFiles();
-  }, [session]);
-
-  useEffect(() => {
-    if (!tenantFile?.tenant_file_id) {
-      return;
-    }
-
-    // // console.log("tenantFile", tenantFile);
-
-    getTenants();
-    getGuarantors();
-    handleTenantFileStatus();
-  }, [tenantFile]);
-
-  useEffect(() => {
-    const updateData = async () => {
-      try {
-        const _tenantFile = {
-          ...trimTenantFile(tenantFile),
-          file_is_complete: tenantFileIsComplete,
-        };
-
-        await updateTenantFile({
-          tenantFile: _tenantFile,
-        });
-
-        getTenantFiles();
-      } catch (error) {
-        // // console.log("handleSubmit error: ", error);
-      }
-    };
-    updateData();
-  }, [tenantFileIsComplete]);
-
-  async function getTenantFiles() {
-    const tenantFiles = await getTenantFilesByUserId({
-      userId: session?.user?.id,
-    });
-
-    if (tenantFiles) {
-      setTenantFile(tenantFiles[0]);
-    }
-  }
-
-  async function getTenants() {
-    const tenants = await getTenantsByTenantFileId({ tenantFileId: tenantFile?.tenant_file_id as number });
-
-    if (tenants) {
-      setTenants(tenants);
-    }
-  }
-
-  async function getGuarantors() {
-    const guarantors = await getGuarantorsByTenantFileId({ tenantFileId: tenantFile?.tenant_file_id as number });
-
-    if (guarantors) {
-      setGuarantors(guarantors);
-    }
-  }
 
   async function handleDeleteApplicant() {
     if (!deleteApplicant.applicantId || !deleteApplicant.applicantType) {
@@ -114,42 +29,15 @@ export const UserTenantApplicantsPage = ({ session }) => {
     }
     if (deleteApplicant.applicantType === "tenant") {
       await deleteTenantById({ tenantId: deleteApplicant.applicantId });
-      getTenants();
+      // getTenants();
     } else if (deleteApplicant.applicantType === "guarantor") {
       await deleteGuarantorById({ guarantorId: deleteApplicant.applicantId });
-      getGuarantors();
+      // getGuarantors();
     }
+
+    router.refresh();
 
     setDeleteApplicant({ ...deleteApplicant, displayModal: false });
-  }
-
-  function handleTenantFileStatus() {
-    let _tenantFileIsComplete = false;
-    let _tenantsFilesAreComplete = false;
-    let _guarantorsFilesAreComplete = false;
-
-    for (let i = 0; i < tenants.length; i++) {
-      if (tenants[i].file_is_complete) {
-        _tenantsFilesAreComplete = true;
-      } else {
-        _tenantsFilesAreComplete = false;
-        break;
-      }
-    }
-    for (let i = 0; i < guarantors.length; i++) {
-      if (guarantors[i].file_is_complete) {
-        _guarantorsFilesAreComplete = true;
-      } else {
-        _guarantorsFilesAreComplete = false;
-        break;
-      }
-    }
-
-    if (_tenantsFilesAreComplete && _guarantorsFilesAreComplete) {
-      _tenantFileIsComplete = true;
-    }
-
-    setTenantFileIsComplete(_tenantFileIsComplete);
   }
 
   return (
@@ -161,11 +49,11 @@ export const UserTenantApplicantsPage = ({ session }) => {
 
         <div
           className={`border-l-8 ${
-            tenantFileIsComplete ? "border-greenDK" : "border-orangeDK"
+            tenantFile?.file_is_complete ? "border-greenDK" : "border-orangeDK"
           } rounded-md shadow-shadowDK mb-8 p-4 pr-7 flex items-center justify-between`}
         >
           <div>
-            {tenantFileIsComplete ? (
+            {tenantFile?.file_is_complete ? (
               <>
                 <h2 className="text-lg font-medium text-greenDK mb-2">Votre dossier locatif est désormais complet</h2>
                 <p>
@@ -175,11 +63,16 @@ export const UserTenantApplicantsPage = ({ session }) => {
               </>
             ) : (
               <>
-                <h2 className="text-lg font-medium text-orangeDK mb-2">Veuillez compléter votre dossier locatif</h2>
-                <p>Il vous reste à compléter les documents des personnes suivantes :</p>
+                {/* TODO: */}
+                <h2 className="text-lg font-medium text-orangeDK">
+                  Vos candidatures seront présentées après validation de votre dossier
+                </h2>
+                {/* <h2 className="text-lg font-medium text-orangeDK">Veuillez compléter votre dossier locatif</h2> */}
+                {/* <p className="mt-2">Il vous reste à compléter les documents des personnes suivantes :</p> */}
               </>
             )}
-            <ul className="text-orangeDK list-disc pl-10">
+            {/* TODO: */}
+            {/* <ul className="text-orangeDK list-disc pl-10">
               {tenants?.map((tenant) => {
                 return (
                   <div>
@@ -214,9 +107,9 @@ export const UserTenantApplicantsPage = ({ session }) => {
                   </div>
                 );
               })}
-            </ul>
+            </ul> */}
           </div>
-          {tenantFileIsComplete && (
+          {tenantFile?.file_is_complete && (
             <div>
               <Link href="/user/tenant/applications" className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
                 Rechercher un logement
@@ -235,9 +128,11 @@ export const UserTenantApplicantsPage = ({ session }) => {
                 <p className="text-grayDK">Durée souhaitée</p>
               </div>
               <div className="space-y-5">
-                <p className="">{tenantFile?.rental_composition}</p>
-                <p className="">{tenantFile?.prefered_move_in_timescope}</p>
-                <p className="">{tenantFile?.prefered_rental_duration}</p>
+                <p className="">{tenantFile?.rental_composition ? tenantFile?.rental_composition : "À compléter"}</p>
+                <p className="">
+                  {tenantFile?.prefered_move_in_timescope ? tenantFile?.prefered_move_in_timescope : "À compléter"}
+                </p>
+                <p className="">{tenantFile?.prefered_rental_duration ? tenantFile?.prefered_rental_duration : "À compléter"}</p>
               </div>
             </div>
             <div>
@@ -265,7 +160,7 @@ export const UserTenantApplicantsPage = ({ session }) => {
                       setDeleteApplicant({ displayModal: true, applicantType: "tenant", applicantId: tenant.tenant_id })
                     }
                   />
-                  {guarantors?.map(
+                  {tenant?.guarantors?.map(
                     (guarantor) =>
                       guarantor.tenant_id === tenant.tenant_id && (
                         <DossierLocatifCard
@@ -291,9 +186,6 @@ export const UserTenantApplicantsPage = ({ session }) => {
                           displayModal: !deleteApplicant.displayModal,
                         })
                       }
-                      onXMarkIconClick={() => {
-                        setDeleteApplicant({ ...deleteApplicant, displayModal: false });
-                      }}
                       text={deleteApplicant.applicantType === "tenant" ? "ce locataire" : "ce garant"}
                       handleDelete={handleDeleteApplicant}
                     />

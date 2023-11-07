@@ -5,7 +5,7 @@ import {
   PropertyManagerTypes,
   SelectableCardData,
   propertyManagerTypesData,
-} from "@/utils/PropertyManagementTransferUtils";
+} from "@/lib/PropertyManagementTransferUtils";
 import { ChangeEvent, Fragment, useEffect, useState } from "react";
 import { Loader } from "@/components/UI/Loader/Loader";
 import { useTranslation } from "react-i18next";

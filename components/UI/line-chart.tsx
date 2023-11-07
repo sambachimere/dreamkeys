@@ -15,16 +15,22 @@ export const Linechart = ({ benefitsSummaryData }) => {
   return (
     <Card className="shadow-shadowDK">
       <Title className="text-xl text-greenDK">Synthèse des bénéfices</Title>
-      <LineChart
-        className="mt-6"
-        data={chartdata}
-        // data={benefitsSummaryData}
-        index="month"
-        categories={["Bénéfices du mois"]}
-        colors={["emerald", "gray"]}
-        valueFormatter={dataFormatter}
-        yAxisWidth={40}
-      />
+      {chartdata.length === 0 ? (
+        <div className="flex items-center justify-center h-40 border mt-6">
+          <p className="text-grayDK text-lg">Aucuns bénéfices pour le moment</p>
+        </div>
+      ) : (
+        <LineChart
+          className="mt-6"
+          data={chartdata}
+          // data={benefitsSummaryData}
+          index="month"
+          categories={["Bénéfices du mois"]}
+          colors={["emerald", "gray"]}
+          valueFormatter={dataFormatter}
+          yAxisWidth={40}
+        />
+      )}
     </Card>
   );
 };

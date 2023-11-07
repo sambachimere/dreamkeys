@@ -13,8 +13,8 @@ import { useAppartmentsMapStore } from "@/stores/AppartementsMapStore";
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
-import { classNames } from "@/utils/classNames";
-import { initI18n } from "@/utils/i18n";
+import { classNames } from "@/lib/classNames";
+import { initI18n } from "@/lib/i18n";
 
 // FOR PRODUCTION BUILDS
 import dynamic from "next/dynamic";
@@ -103,24 +103,24 @@ export default function AppartmentPage() {
               <div
                 className={classNames(
                   "px-4 py-2 border hover:border-greenDK hover:text-greenDK rounded-full cursor-pointer",
-                  filters.price.min === null && filters.price.max === null
+                  filters.rent.min === null && filters.rent.max === null
                     ? "border-dashed border-gray-400"
                     : "border border-greenDK text-greenDK font-bold"
                 )}
               >
-                {filters.price.min === null && filters.price.max === null ? (
+                {filters.rent.min === null && filters.rent.max === null ? (
                   <p>€ Loyer</p>
                 ) : (
                   <div className="flex items-center gap-2">
                     <p>
-                      {filters.price.min} - {filters.price.max} €
+                      {filters.rent.min} - {filters.rent.max} €
                     </p>
                     <button
                       className="font-light text-sm cursor-pointer"
                       onClick={() => {
                         setFilters({
                           ...filters,
-                          price: {
+                          rent: {
                             min: null,
                             max: null,
                           },
@@ -140,12 +140,12 @@ export default function AppartmentPage() {
                   min: "€ Min",
                   max: "€ Max",
                 }}
-                values={[filters.price.min, filters.price.max]}
+                values={[filters.rent.min, filters.rent.max]}
                 onValueSubmit={(values) => {
-                  console.log("Price RangeForm values", values);
+                  console.log("rent RangeForm values", values);
                   setFilters({
                     ...filters,
-                    price: {
+                    rent: {
                       min: values[0],
                       max: values[1],
                     },

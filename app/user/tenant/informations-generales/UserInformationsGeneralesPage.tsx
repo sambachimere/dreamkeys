@@ -13,30 +13,37 @@ import {
   moveInPeriodsData,
   rentalCompositionsData,
   trimTenantFile,
-} from "@/utils/TenantFileUtils";
-import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/TenantFilesService";
+} from "@/lib/TenantFileUtils";
+import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/client/TenantFilesService";
 import { useUser } from "@supabase/auth-helpers-react";
+// import toast from "react-hot-toast";
 
-export const UserInformationsGeneralesPage = ({ session }) => {
-  const user = useUser();
+import { useToast } from "@/components/UI/use-toast";
+import { useRouter } from "next/navigation";
 
-  const [currentTenantFile, setCurrentTenantFile] = useState<TenantFiles["Update"]>({
-    ...INITIAL_TENANT_FILE_GENERAL_INFO_FORM,
-  });
+export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
+  const router = useRouter();
+
+  const { toast } = useToast();
+
+  // const [currentTenantFile, setCurrentTenantFile] = useState<TenantFiles["Update"]>({
+  //   ...INITIAL_TENANT_FILE_GENERAL_INFO_FORM,
+  // });
+  const [currentTenantFile, setCurrentTenantFile] = useState<TenantFiles["Update"]>(tenantFile);
   const [rentalCompositions, setRentalCompositions] = useState(rentalCompositionsData);
   const [moveInPeriods, setMoveInPeriods] = useState(moveInPeriodsData);
   const [leaseDurations, setLeaseDurations] = useState(leaseDurationsData);
   const [landlordTypes, setLandlordTypes] = useState(landlordTypesData);
   const [lastLandlord, setLastLandlord] = useState(false);
 
-  useEffect(() => {
-    if (!session?.user?.id) {
-      // // console.log("No active user");
-      return;
-    }
+  // useEffect(() => {
+  //   if (!session?.user?.id) {
+  //     // // console.log("No active user");
+  //     return;
+  //   }
 
-    getTenantFile();
-  }, [session]);
+  //   getTenantFile();
+  // }, [session]);
 
   useEffect(() => {
     setRentalCompositions((prevState) =>
@@ -199,15 +206,25 @@ export const UserInformationsGeneralesPage = ({ session }) => {
       await updateTenantFile({
         tenantFile: _trimmedCurrentTenantFile,
       });
-      getTenantFile();
+      // getTenantFile();
+
+      router.refresh();
+
+      toast({
+        title: "Vos informations ont bien été mises à jour.",
+      });
     } catch (error) {
-      // // console.log("handleSubmit error: ", error);
+      console.log("handleSubmit error: ", error);
+      toast({
+        title: "Une erreur est survenue lors de la sauvegarde de vos informations.",
+        variant: "orange",
+      });
     }
   }
 
   return (
     <>
-      <div className="sm:m-5 space-y-10 mb-36">
+      <div className="sm:m-5 space-y-10 pb-36">
         <h1 className="text-3xl sm:text-5xl font-semibold">Informations générales</h1>
 
         <div className="space-y-5">
@@ -249,8 +266,8 @@ export const UserInformationsGeneralesPage = ({ session }) => {
           <hr />
           <h3 className="text-xl">Quand souhaitez-vous emménager ?</h3>
           <p>
-            Merci de prévoir une une date hors week-end, afin qu’un agent DreamKeys soit disponible pour vous accueillir le jour
-            de l’emménagement.
+            Merci de prévoir une date hors week-end, afin qu’un agent DreamKeys soit disponible pour vous accueillir le jour de
+            l’emménagement.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-10 pb-5">
             {moveInPeriods.map((moveInPeriod) => (
@@ -345,7 +362,7 @@ export const UserInformationsGeneralesPage = ({ session }) => {
           ) : null}
         </div>
       </div>
-      <div className="z-50 fixed bottom-0 left-0 lg:left-72 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
+      <div className="z-50 fixed bottom-0 left-0 lg:left-60 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
         <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
           Enregistrer mes informations
         </button>

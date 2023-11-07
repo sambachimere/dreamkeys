@@ -12,7 +12,7 @@ import {
   getTenant,
   updateTenant,
   uploadTenantDocumentMediaFiles,
-} from "@/services/TenantService";
+} from "@/services/client/TenantService";
 import { TenantInfosForm } from "@/components/TenantFiles/TenantForms/TenantInfosForm";
 import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 import { TenantSituations } from "@/types/database/Tenant/TenantSituations";
@@ -26,7 +26,7 @@ import {
   getGuarantor,
   updateGuarantor,
   uploadGuarantorDocumentMediaFiles,
-} from "@/services/GuarantorService";
+} from "@/services/client/GuarantorService";
 import {
   INITIAL_TENANT_FORM,
   TENANT_DOCUMENTS_MEDIAS_STATIC_DATA,
@@ -34,7 +34,7 @@ import {
   tenantResidencePermitDurationsData,
   tenantSituationsData,
   tenantTypesData,
-} from "@/utils/TenantUtils";
+} from "@/lib/TenantUtils";
 import {
   GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA,
   INITIAL_GUARANTOR_FORM,
@@ -42,7 +42,7 @@ import {
   guarantorResidencePermitDurationsData,
   guarantorSituationsData,
   guarantorTypesData,
-} from "@/utils/GuarantorUtils";
+} from "@/lib/GuarantorUtils";
 import { GuarantorInfosForm } from "@/components/TenantFiles/GuarantorForms/GuarantorInfosForm";
 import { GuarantorNationalities } from "@/types/database/Guarantor/GuarantorNationalities";
 import { GuarantorTypes } from "@/types/database/Guarantor/GuarantorTypes";
@@ -879,238 +879,6 @@ export const AddNewApplicantPage = () => {
     }
   }
 
-  // Handle Medias Delete
-  async function handleMediasDelete(filepath: string, documentMedias, documentMediasName) {
-    try {
-      const _toDeleteTenantDocumentMedia = documentMedias.find(
-        (media: MediaWithDescription) => media.filepath === filepath
-      ) as MediaWithDescription;
-
-      if (!_toDeleteTenantDocumentMedia) {
-        return console.warn("No property media found");
-      }
-
-      if (!_toDeleteTenantDocumentMedia.filepath) return;
-      await deleteTenantDocumentMediaFile(_toDeleteTenantDocumentMedia.filepath);
-
-      if (documentMediasName === TenantDocumentsFolders.IDENTITY_CARD) {
-        await updateTenant({
-          tenantFileId: currentTenantForm.tenant_file_id,
-          tenant: {
-            ...currentTenantForm,
-            identity_card_medias: currentTenantForm?.identity_card_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            identity_card_status:
-              currentTenantForm?.identity_card_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentTenantForm.identity_card_status,
-          },
-        });
-      } else if (documentMediasName === TenantDocumentsFolders.PROOF_OF_RESIDENCE) {
-        await updateTenant({
-          tenantFileId: currentTenantForm.tenant_file_id,
-          tenant: {
-            ...currentTenantForm,
-            proof_of_residence_medias: currentTenantForm?.proof_of_residence_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            proof_of_residence_status:
-              currentTenantForm?.proof_of_residence_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentTenantForm.proof_of_residence_status,
-          },
-        });
-      } else if (documentMediasName === TenantDocumentsFolders.WORK_CERTIFICATE) {
-        await updateTenant({
-          tenantFileId: currentTenantForm.tenant_file_id,
-          tenant: {
-            ...currentTenantForm,
-            work_certificate_medias: currentTenantForm?.work_certificate_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            work_certificate_status:
-              currentTenantForm?.work_certificate_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentTenantForm.work_certificate_status,
-          },
-        });
-      } else if (documentMediasName === TenantDocumentsFolders.PROOF_OF_INCOME) {
-        await updateTenant({
-          tenantFileId: currentTenantForm.tenant_file_id,
-          tenant: {
-            ...currentTenantForm,
-            proof_of_income_medias: currentTenantForm?.proof_of_income_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            proof_of_income_status:
-              currentTenantForm?.proof_of_income_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentTenantForm.proof_of_income_status,
-          },
-        });
-      } else if (documentMediasName === TenantDocumentsFolders.TAX_NOTICE) {
-        await updateTenant({
-          tenantFileId: currentTenantForm.tenant_file_id,
-          tenant: {
-            ...currentTenantForm,
-            tax_notice_medias: currentTenantForm?.tax_notice_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            tax_notice_status:
-              currentTenantForm?.tax_notice_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentTenantForm.tax_notice_status,
-          },
-        });
-      } else if (documentMediasName === TenantDocumentsFolders.OTHER_DOCUMENT) {
-        await updateTenant({
-          tenantFileId: currentTenantForm.tenant_file_id,
-          tenant: {
-            ...currentTenantForm,
-            other_document_medias: currentTenantForm?.other_document_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            other_document_status:
-              currentTenantForm?.other_document_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentTenantForm.other_document_status,
-          },
-        });
-      }
-
-      getCurrentTenant(currentTenantForm?.tenant_id);
-    } catch (error) {
-      console.error("handleMediasDelete error: ", error);
-    }
-  }
-  async function handleGuarantorMediasDelete(filepath: string, documentMedias, documentMediasName) {
-    try {
-      const _toDeleteGuarantorDocumentMedia = documentMedias.find(
-        (media: MediaWithDescription) => media.filepath === filepath
-      ) as MediaWithDescription;
-
-      if (!_toDeleteGuarantorDocumentMedia) {
-        return console.warn("No property media found");
-      }
-
-      if (!_toDeleteGuarantorDocumentMedia.filepath) return;
-      await deleteGuarantorDocumentMediaFile(_toDeleteGuarantorDocumentMedia.filepath);
-
-      if (documentMediasName === GuarantorDocumentsFolders.IDENTITY_CARD) {
-        await updateGuarantor({
-          guarantor: {
-            ...currentGuarantorForm,
-            identity_card_medias: currentGuarantorForm?.identity_card_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            identity_card_status:
-              currentGuarantorForm?.identity_card_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentGuarantorForm.identity_card_status,
-          },
-        });
-      } else if (documentMediasName === GuarantorDocumentsFolders.PROOF_OF_RESIDENCE) {
-        await updateGuarantor({
-          guarantor: {
-            ...currentGuarantorForm,
-            proof_of_residence_medias: currentGuarantorForm?.proof_of_residence_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            proof_of_residence_status:
-              currentGuarantorForm?.proof_of_residence_medias?.filter(
-                (media: MediaWithDescription) => media.filepath !== filepath
-              ).length === 0
-                ? false
-                : currentGuarantorForm.proof_of_residence_status,
-          },
-        });
-      } else if (documentMediasName === GuarantorDocumentsFolders.WORK_CERTIFICATE) {
-        await updateGuarantor({
-          guarantor: {
-            ...currentGuarantorForm,
-            work_certificate_medias: currentGuarantorForm?.work_certificate_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            work_certificate_status:
-              currentGuarantorForm?.work_certificate_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentGuarantorForm.work_certificate_status,
-          },
-        });
-      } else if (documentMediasName === GuarantorDocumentsFolders.PROOF_OF_INCOME) {
-        await updateGuarantor({
-          guarantor: {
-            ...currentGuarantorForm,
-            proof_of_income_medias: currentGuarantorForm?.proof_of_income_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            proof_of_income_status:
-              currentGuarantorForm?.proof_of_income_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentGuarantorForm.proof_of_income_status,
-          },
-        });
-      } else if (documentMediasName === GuarantorDocumentsFolders.TAX_NOTICE) {
-        await updateGuarantor({
-          guarantor: {
-            ...currentGuarantorForm,
-            tax_notice_medias: currentGuarantorForm?.tax_notice_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            tax_notice_status:
-              currentGuarantorForm?.tax_notice_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentGuarantorForm.tax_notice_status,
-          },
-        });
-      } else if (documentMediasName === GuarantorDocumentsFolders.OTHER_DOCUMENT) {
-        await updateGuarantor({
-          guarantor: {
-            ...currentGuarantorForm,
-            other_document_medias: currentGuarantorForm?.other_document_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            other_document_status:
-              currentGuarantorForm?.other_document_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
-                .length === 0
-                ? false
-                : currentGuarantorForm.other_document_status,
-          },
-        });
-      } else if (documentMediasName === GuarantorDocumentsFolders.WARRANTY_CERTIFICATE) {
-        await updateGuarantor({
-          guarantor: {
-            ...currentGuarantorForm,
-            warranty_certificate_medias: currentGuarantorForm?.warranty_certificate_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
-            ),
-            warranty_certificate_status:
-              currentGuarantorForm?.warranty_certificate_medias?.filter(
-                (media: MediaWithDescription) => media.filepath !== filepath
-              ).length === 0
-                ? false
-                : currentGuarantorForm.warranty_certificate_status,
-          },
-        });
-      }
-
-      getCurrentGuarantor(currentGuarantorForm?.guarantor_id);
-    } catch (error) {
-      console.error("handleGuarantorMediasDelete error: ", error);
-    }
-  }
-
   // Handle missing document delete
   function handleMissingDocumentDelete() {
     setMissingTenantDocuments({
@@ -1417,6 +1185,8 @@ export const AddNewApplicantPage = () => {
               <>
                 <ApplicantDocumentMediaFile
                   staticData={TENANT_DOCUMENTS_MEDIAS_STATIC_DATA.identity_card}
+                  documentStatus={currentTenantForm?.identity_card_status}
+                  rejectsReasons={currentTenantForm?.documents_rejects_reasons}
                   applicantData={{
                     status: currentTenantForm?.identity_card_status,
                     medias: currentTenantForm?.identity_card_medias,
@@ -1424,7 +1194,6 @@ export const AddNewApplicantPage = () => {
                   }}
                   handleDocumentMediasUpload={(e) => handleTenantDocumentMediasUpload(e, TenantDocumentsFolders.IDENTITY_CARD)}
                   handleMissingDocumentDelete={() => handleMissingDocumentDelete()}
-                  handleMediasDelete={handleMediasDelete}
                   documentMediasSrcMap={identityCardMediaSrcMap}
                   missingDocumentMediaFileInput={missingTenantDocuments.identityCardInput}
                   setMissingDocumentMediaFileInput={(e) =>
@@ -1440,6 +1209,8 @@ export const AddNewApplicantPage = () => {
                 />
                 <ApplicantDocumentMediaFile
                   staticData={TENANT_DOCUMENTS_MEDIAS_STATIC_DATA.proof_of_residence}
+                  documentStatus={currentTenantForm?.proof_of_residence_status}
+                  rejectsReasons={currentTenantForm?.documents_rejects_reasons}
                   applicantData={{
                     status: currentTenantForm?.proof_of_residence_status,
                     medias: currentTenantForm?.proof_of_residence_medias,
@@ -1448,7 +1219,6 @@ export const AddNewApplicantPage = () => {
                   handleDocumentMediasUpload={(e) =>
                     handleTenantDocumentMediasUpload(e, TenantDocumentsFolders.PROOF_OF_RESIDENCE)
                   }
-                  handleMediasDelete={handleMediasDelete}
                   handleMissingDocumentDelete={() => handleMissingDocumentDelete()}
                   documentMediasSrcMap={proofOfResidenceMediaSrcMap}
                   missingDocumentMediaFileInput={missingTenantDocuments.proofOfResidenceInput}
@@ -1465,13 +1235,14 @@ export const AddNewApplicantPage = () => {
                 />
                 <ApplicantDocumentMediaFile
                   staticData={TENANT_DOCUMENTS_MEDIAS_STATIC_DATA.work_certificate}
+                  documentStatus={currentTenantForm?.work_certificate_status}
+                  rejectsReasons={currentTenantForm?.documents_rejects_reasons}
                   applicantData={{
                     status: currentTenantForm?.work_certificate_status,
                     medias: currentTenantForm?.work_certificate_medias,
                     medias_missing: currentTenantForm?.work_certificate_medias_missing,
                   }}
                   handleDocumentMediasUpload={(e) => handleTenantDocumentMediasUpload(e, TenantDocumentsFolders.WORK_CERTIFICATE)}
-                  handleMediasDelete={handleMediasDelete}
                   handleMissingDocumentDelete={() => handleMissingDocumentDelete()}
                   documentMediasSrcMap={workCertificateMediaSrcMap}
                   missingDocumentMediaFileInput={missingTenantDocuments.workCertificateInput}
@@ -1488,13 +1259,14 @@ export const AddNewApplicantPage = () => {
                 />
                 <ApplicantDocumentMediaFile
                   staticData={TENANT_DOCUMENTS_MEDIAS_STATIC_DATA.proof_of_income}
+                  documentStatus={currentTenantForm?.proof_of_income_status}
+                  rejectsReasons={currentTenantForm?.documents_rejects_reasons}
                   applicantData={{
                     status: currentTenantForm?.proof_of_income_status,
                     medias: currentTenantForm?.proof_of_income_medias,
                     medias_missing: currentTenantForm?.proof_of_income_medias_missing,
                   }}
                   handleDocumentMediasUpload={(e) => handleTenantDocumentMediasUpload(e, TenantDocumentsFolders.PROOF_OF_INCOME)}
-                  handleMediasDelete={handleMediasDelete}
                   handleMissingDocumentDelete={() => handleMissingDocumentDelete()}
                   documentMediasSrcMap={proofOfIncomeMediaSrcMap}
                   missingDocumentMediaFileInput={missingTenantDocuments.proofOfIncomeInput}
@@ -1511,13 +1283,14 @@ export const AddNewApplicantPage = () => {
                 />
                 <ApplicantDocumentMediaFile
                   staticData={TENANT_DOCUMENTS_MEDIAS_STATIC_DATA.tax_notice}
+                  documentStatus={currentTenantForm?.tax_notice_status}
+                  rejectsReasons={currentTenantForm?.documents_rejects_reasons}
                   applicantData={{
                     status: currentTenantForm?.tax_notice_status,
                     medias: currentTenantForm?.tax_notice_medias,
                     medias_missing: currentTenantForm?.tax_notice_medias_missing,
                   }}
                   handleDocumentMediasUpload={(e) => handleTenantDocumentMediasUpload(e, TenantDocumentsFolders.TAX_NOTICE)}
-                  handleMediasDelete={handleMediasDelete}
                   handleMissingDocumentDelete={() => handleMissingDocumentDelete()}
                   documentMediasSrcMap={taxNoticeMediaSrcMap}
                   missingDocumentMediaFileInput={missingTenantDocuments.taxNoticeInput}
@@ -1537,6 +1310,8 @@ export const AddNewApplicantPage = () => {
               <>
                 <ApplicantDocumentMediaFile
                   staticData={TENANT_DOCUMENTS_MEDIAS_STATIC_DATA.identity_card}
+                  documentStatus={currentTenantForm?.identity_card_status}
+                  rejectsReasons={currentTenantForm?.documents_rejects_reasons}
                   applicantData={{
                     status: currentTenantForm?.identity_card_status,
                     medias: currentTenantForm?.identity_card_medias,
@@ -1544,7 +1319,6 @@ export const AddNewApplicantPage = () => {
                   }}
                   handleDocumentMediasUpload={(e) => handleTenantDocumentMediasUpload(e, TenantDocumentsFolders.IDENTITY_CARD)}
                   handleMissingDocumentDelete={() => handleMissingDocumentDelete()}
-                  handleMediasDelete={handleMediasDelete}
                   documentMediasSrcMap={identityCardMediaSrcMap}
                   missingDocumentMediaFileInput={missingTenantDocuments.identityCardInput}
                   setMissingDocumentMediaFileInput={(e) =>
@@ -1560,6 +1334,8 @@ export const AddNewApplicantPage = () => {
                 />
                 <ApplicantDocumentMediaFile
                   staticData={TENANT_DOCUMENTS_MEDIAS_STATIC_DATA.other_document}
+                  documentStatus={currentTenantForm?.other_document_status}
+                  rejectsReasons={currentTenantForm?.documents_rejects_reasons}
                   applicantData={{
                     status: currentTenantForm?.other_document_status,
                     medias: currentTenantForm?.other_document_medias,
@@ -1567,7 +1343,6 @@ export const AddNewApplicantPage = () => {
                   }}
                   handleDocumentMediasUpload={(e) => handleTenantDocumentMediasUpload(e, TenantDocumentsFolders.OTHER_DOCUMENT)}
                   handleMissingDocumentDelete={() => handleMissingDocumentDelete()}
-                  handleMediasDelete={handleMediasDelete}
                   documentMediasSrcMap={otherDocumentMediaSrcMap}
                   missingDocumentMediaFileInput={missingTenantDocuments.otherDocumentInput}
                   setMissingDocumentMediaFileInput={(e) =>
@@ -1587,6 +1362,8 @@ export const AddNewApplicantPage = () => {
             <>
               <ApplicantDocumentMediaFile
                 staticData={GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA.identity_card}
+                documentStatus={currentGuarantorForm?.identity_card_status}
+                rejectsReasons={currentGuarantorForm?.documents_rejects_reasons}
                 applicantData={{
                   status: currentGuarantorForm?.identity_card_status,
                   medias: currentGuarantorForm?.identity_card_medias,
@@ -1596,7 +1373,6 @@ export const AddNewApplicantPage = () => {
                   handleGuarantorDocumentMediasUpload(e, GuarantorDocumentsFolders.IDENTITY_CARD)
                 }
                 handleMissingDocumentDelete={() => handleMissingGuarantorDocumentDelete()}
-                handleMediasDelete={handleGuarantorMediasDelete}
                 documentMediasSrcMap={identityCardMediaSrcMap}
                 missingDocumentMediaFileInput={missingGuarantorDocuments.identityCardInput}
                 setMissingDocumentMediaFileInput={(e) =>
@@ -1612,6 +1388,8 @@ export const AddNewApplicantPage = () => {
               />
               <ApplicantDocumentMediaFile
                 staticData={GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA.proof_of_residence}
+                documentStatus={currentGuarantorForm?.proof_of_residence_status}
+                rejectsReasons={currentGuarantorForm?.documents_rejects_reasons}
                 applicantData={{
                   status: currentGuarantorForm?.proof_of_residence_status,
                   medias: currentGuarantorForm?.proof_of_residence_medias,
@@ -1620,7 +1398,6 @@ export const AddNewApplicantPage = () => {
                 handleDocumentMediasUpload={(e) =>
                   handleGuarantorDocumentMediasUpload(e, GuarantorDocumentsFolders.PROOF_OF_RESIDENCE)
                 }
-                handleMediasDelete={handleGuarantorMediasDelete}
                 handleMissingDocumentDelete={() => handleMissingGuarantorDocumentDelete()}
                 documentMediasSrcMap={proofOfResidenceMediaSrcMap}
                 missingDocumentMediaFileInput={missingGuarantorDocuments.proofOfResidenceInput}
@@ -1637,6 +1414,8 @@ export const AddNewApplicantPage = () => {
               />
               <ApplicantDocumentMediaFile
                 staticData={GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA.work_certificate}
+                documentStatus={currentGuarantorForm?.work_certificate_status}
+                rejectsReasons={currentGuarantorForm?.documents_rejects_reasons}
                 applicantData={{
                   status: currentGuarantorForm?.work_certificate_status,
                   medias: currentGuarantorForm?.work_certificate_medias,
@@ -1645,7 +1424,6 @@ export const AddNewApplicantPage = () => {
                 handleDocumentMediasUpload={(e) =>
                   handleGuarantorDocumentMediasUpload(e, GuarantorDocumentsFolders.WORK_CERTIFICATE)
                 }
-                handleMediasDelete={handleGuarantorMediasDelete}
                 handleMissingDocumentDelete={() => handleMissingGuarantorDocumentDelete()}
                 documentMediasSrcMap={workCertificateMediaSrcMap}
                 missingDocumentMediaFileInput={missingGuarantorDocuments.workCertificateInput}
@@ -1662,6 +1440,8 @@ export const AddNewApplicantPage = () => {
               />
               <ApplicantDocumentMediaFile
                 staticData={GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA.proof_of_income}
+                documentStatus={currentGuarantorForm?.proof_of_income_status}
+                rejectsReasons={currentGuarantorForm?.documents_rejects_reasons}
                 applicantData={{
                   status: currentGuarantorForm?.proof_of_income_status,
                   medias: currentGuarantorForm?.proof_of_income_medias,
@@ -1670,7 +1450,6 @@ export const AddNewApplicantPage = () => {
                 handleDocumentMediasUpload={(e) =>
                   handleGuarantorDocumentMediasUpload(e, GuarantorDocumentsFolders.PROOF_OF_INCOME)
                 }
-                handleMediasDelete={handleGuarantorMediasDelete}
                 handleMissingDocumentDelete={() => handleMissingGuarantorDocumentDelete()}
                 documentMediasSrcMap={proofOfIncomeMediaSrcMap}
                 missingDocumentMediaFileInput={missingGuarantorDocuments.proofOfIncomeInput}
@@ -1687,13 +1466,14 @@ export const AddNewApplicantPage = () => {
               />
               <ApplicantDocumentMediaFile
                 staticData={GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA.tax_notice}
+                documentStatus={currentGuarantorForm?.tax_notice_status}
+                rejectsReasons={currentGuarantorForm?.documents_rejects_reasons}
                 applicantData={{
                   status: currentGuarantorForm?.tax_notice_status,
                   medias: currentGuarantorForm?.tax_notice_medias,
                   medias_missing: currentGuarantorForm?.tax_notice_medias_missing,
                 }}
                 handleDocumentMediasUpload={(e) => handleGuarantorDocumentMediasUpload(e, GuarantorDocumentsFolders.TAX_NOTICE)}
-                handleMediasDelete={handleGuarantorMediasDelete}
                 handleMissingDocumentDelete={() => handleMissingGuarantorDocumentDelete()}
                 documentMediasSrcMap={taxNoticeMediaSrcMap}
                 missingDocumentMediaFileInput={missingGuarantorDocuments.taxNoticeInput}
@@ -1713,6 +1493,8 @@ export const AddNewApplicantPage = () => {
             <>
               <ApplicantDocumentMediaFile
                 staticData={GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA.identity_card}
+                documentStatus={currentGuarantorForm?.identity_card_status}
+                rejectsReasons={currentGuarantorForm?.documents_rejects_reasons}
                 applicantData={{
                   status: currentGuarantorForm?.identity_card_status,
                   medias: currentGuarantorForm?.identity_card_medias,
@@ -1722,7 +1504,6 @@ export const AddNewApplicantPage = () => {
                   handleGuarantorDocumentMediasUpload(e, GuarantorDocumentsFolders.IDENTITY_CARD)
                 }
                 handleMissingDocumentDelete={() => handleMissingGuarantorDocumentDelete()}
-                handleMediasDelete={handleGuarantorMediasDelete}
                 documentMediasSrcMap={identityCardMediaSrcMap}
                 missingDocumentMediaFileInput={missingGuarantorDocuments.identityCardInput}
                 setMissingDocumentMediaFileInput={(e) =>
@@ -1738,6 +1519,8 @@ export const AddNewApplicantPage = () => {
               />
               <ApplicantDocumentMediaFile
                 staticData={GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA.other_document}
+                documentStatus={currentGuarantorForm?.other_document_status}
+                rejectsReasons={currentGuarantorForm?.documents_rejects_reasons}
                 applicantData={{
                   status: currentGuarantorForm?.other_document_status,
                   medias: currentGuarantorForm?.other_document_medias,
@@ -1747,7 +1530,6 @@ export const AddNewApplicantPage = () => {
                   handleGuarantorDocumentMediasUpload(e, GuarantorDocumentsFolders.OTHER_DOCUMENT)
                 }
                 handleMissingDocumentDelete={() => handleMissingGuarantorDocumentDelete()}
-                handleMediasDelete={handleGuarantorMediasDelete}
                 documentMediasSrcMap={otherDocumentMediaSrcMap}
                 missingDocumentMediaFileInput={missingGuarantorDocuments.otherDocumentInput}
                 setMissingDocumentMediaFileInput={(e) =>
@@ -1764,6 +1546,8 @@ export const AddNewApplicantPage = () => {
             </>
           ) : currentGuarantorForm.guarantor_type === GuarantorTypes.COMPANY ? (
             <ApplicantDocumentMediaFile
+              documentStatus={currentGuarantorForm?.warranty_certificate_status}
+              rejectsReasons={currentGuarantorForm?.documents_rejects_reasons}
               staticData={GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA.warranty_certificate}
               applicantData={{
                 status: currentGuarantorForm?.warranty_certificate_status,
@@ -1774,7 +1558,6 @@ export const AddNewApplicantPage = () => {
                 handleGuarantorDocumentMediasUpload(e, GuarantorDocumentsFolders.WARRANTY_CERTIFICATE)
               }
               handleMissingDocumentDelete={() => handleMissingGuarantorDocumentDelete()}
-              handleMediasDelete={handleGuarantorMediasDelete}
               documentMediasSrcMap={warrantyCertificateMediaSrcMap}
               missingDocumentMediaFileInput={missingGuarantorDocuments.warrantyCertificateInput}
               setMissingDocumentMediaFileInput={(e) =>
@@ -1791,7 +1574,7 @@ export const AddNewApplicantPage = () => {
           ) : null}
         </div>
 
-        <div className="z-50 fixed bottom-0 left-0 lg:left-72 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
+        <div className="z-50 fixed bottom-0 left-0 lg:left-60 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
           {guarantor === "false" ? (
             !currentTenantForm?.tenant_id ? (
               <button onClick={addNewTenant} className="px-4 py-2 bg-greenDK text-white rounded-full">

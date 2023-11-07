@@ -1,3 +1,4 @@
+import { formatDateFromDbToInput } from "@/lib/utils";
 import { SelectableCard } from "../../UI/SelectableCard";
 import { ProfessionalSituationForm } from "../TenantForms/ProfessionalSituationForm";
 
@@ -89,7 +90,7 @@ export function PhysicalPersonGuarantorForm({
             <input
               type="date"
               name="date_of_birth"
-              value={formData?.date_of_birth}
+              value={formData?.date_of_birth ? formatDateFromDbToInput(formData.date_of_birth) : ""}
               onChange={handleGuarantorChange}
               className="rounded-full w-full border border-grayDK"
             />
@@ -119,7 +120,7 @@ export function PhysicalPersonGuarantorForm({
       </div>
       <hr />
       <div className="p-10 space-y-5">
-        <p className="font-semibold leading-none">Quelle est la situation du locataire ?</p>
+        <p className="font-semibold leading-none">Quelle est la situation du garant ?</p>
         <div className="grid grid-cols-3 gap-10 pb-5">
           {guarantorSituations.map((guarantorSituation) => (
             <SelectableCard
@@ -134,7 +135,7 @@ export function PhysicalPersonGuarantorForm({
             </SelectableCard>
           ))}
         </div>
-        <p className="font-semibold leading-none">Quelle est la nationalité du locataire ?</p>
+        <p className="font-semibold leading-none">Quelle est la nationalité du garant ?</p>
         <div className="grid grid-cols-3 gap-10 pb-5">
           {guarantorNationalities.map((guarantorNationality) => (
             <SelectableCard

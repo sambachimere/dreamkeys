@@ -1,10 +1,14 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { Disclosure, Menu, Transition } from "@headlessui/react";
 import { Bars3Icon, BellIcon, XMarkIcon } from "@heroicons/react/24/outline";
-
-import Logo from "@/public/logo.png";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+
+import Logo from "@/public/logo.png";
+import { AuthModal } from "./Modal/auth-modal";
+import { ContactModal } from "./Modal/contact-modal";
+import { redirectSignedInUser } from "@/lib/utils";
 
 const navigation = [
   { name: "Vous êtes propriétaire ?", href: "#", current: false },
@@ -17,7 +21,12 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export function Navbar({ fullWidth = false }) {
+export function Navbar({ fullWidth = false, userProfile }) {
+  const router = useRouter();
+
+  const [showModalSignInAccess, setShowModalSignInAcces] = useState(false);
+  const [openContactModal, setOpenContactModal] = useState(false);
+
   return (
     <Disclosure as="nav" className="bg-white border-b">
       {({ open }) => (
@@ -67,7 +76,7 @@ export function Navbar({ fullWidth = false }) {
               </div>
               <div className="absolute inset-y-0 right-0 flex items-center pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
                 <div className="flex space-x-4">
-                  {navigation.map((item) => (
+                  {/* {navigation.map((item) => (
                     <a
                       key={item.name}
                       href={item.href}
@@ -78,16 +87,39 @@ export function Navbar({ fullWidth = false }) {
                     >
                       {item.name}
                     </a>
-                  ))}
+                  ))} */}
                   <a
                     href="#"
-                    className={classNames(
-                      "bg-greenDK text-white hover:bg-greenDK hover:text-white rounded-full px-3 py-2 text-sm font-medium"
-                    )}
-                    aria-current="page"
+                    className={classNames("hover:text-greenDK rounded-md px-3 py-2 text-sm font-medium hidden sm:ml-6 sm:block")}
                   >
-                    Mon compte
+                    Vous êtes propriétaire ?
                   </a>
+                  <button
+                    onClick={() => setOpenContactModal(true)}
+                    className={classNames("hover:text-greenDK rounded-md px-3 py-2 text-sm font-medium hidden sm:ml-6 sm:block")}
+                  >
+                    Nous contacter
+                  </button>
+                  {userProfile ? (
+                    <button
+                      onClick={() => redirectSignedInUser(userProfile, router)}
+                      className={classNames(
+                        "bg-greenDK text-white hover:bg-greenDK hover:text-white rounded-full px-3 py-2 text-sm font-medium"
+                      )}
+                      aria-current="page"
+                    >
+                      Mon compte
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => setShowModalSignInAcces(true)}
+                      className={classNames(
+                        "bg-greenDK text-white hover:bg-greenDK hover:text-white rounded-full px-3 py-2 text-sm font-medium"
+                      )}
+                    >
+                      Se connecter
+                    </button>
+                  )}
                 </div>
                 {/* <button
                   type="button"
@@ -159,6 +191,11 @@ export function Navbar({ fullWidth = false }) {
                 </Menu> */}
               </div>
             </div>
+            <AuthModal openModal={showModalSignInAccess} setOpenModal={setShowModalSignInAcces} noRedirection />
+            <ContactModal
+              openContactModal={openContactModal}
+              setOpenContactModal={() => setOpenContactModal(!openContactModal)}
+            />
           </div>
 
           <Disclosure.Panel className="sm:hidden">

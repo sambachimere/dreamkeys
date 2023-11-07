@@ -1,6 +1,6 @@
-import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/PropertiesService";
+import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/PropertiesService";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
-import { InfosStatus, getPropertyInfosStatus } from "@/utils/PropertiesUtils";
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,
@@ -13,6 +13,8 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { PropertyDocumentStatus } from "./PropertyDocumentStatus";
 import { InfosStatusBadge } from "./InfosStatusBadge";
+import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { formatDate } from "@/lib/utils";
 
 export type PropertyCardProps = {
   property: PropertiesWithAllRelations;
@@ -22,14 +24,28 @@ export function PropertyCard({ property }: PropertyCardProps) {
     documents: false,
     medias: false,
   });
+  const [validatedApplication, setValidatedApplication] = useState(null);
 
   useEffect(() => {
+    // console.log("property", property);
     getCurrentPropertyInfoStatus(property);
+    getValidatedApplication();
   }, [property]);
+
+  useEffect(() => {
+    console.log("validatedApplication", validatedApplication);
+  }, [validatedApplication]);
 
   function getCurrentPropertyInfoStatus(property: PropertiesWithAllRelations) {
     const _infosStatus = getPropertyInfosStatus(property);
     setInfosStatus(_infosStatus);
+  }
+
+  function getValidatedApplication() {
+    const _validatedApplication = property.applications?.find(
+      (application) => application.status === ApplicationStatuses.VALIDATED
+    );
+    setValidatedApplication(_validatedApplication);
   }
 
   return (
@@ -71,7 +87,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
                   <p className="text-greenDK text-xl">{property.address}</p>
                 </Link>
                 <p className="text-lg">
-                  {property.surface?.toLocaleString("fr")} m² - {property.price?.toLocaleString("fr")} €{" "}
+                  {property.surface?.toLocaleString("fr")} m² - {property.rent?.toLocaleString("fr")} €{" "}
                 </p>
                 <p className="text-lg text-grayDK">
                   {property.floor_nb}e {property.floor_nb ? "étage" : ""}
@@ -95,30 +111,48 @@ export function PropertyCard({ property }: PropertyCardProps) {
           </div>
         </div>
 
-        <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
-          <div className="flex justify-between items-center">
-            <p className="font-semibold">Information sur le logement</p>
-            <InfosStatusBadge infosStatus={infosStatus} />
+        {property.is_rented ? (
+          <div className=" flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
+            <p className="font-semibold text-greenDK underline">
+              Votre logement est en location depuis le {formatDate(validatedApplication?.rental_start_date)}
+            </p>
+
+            <p className="font-semibold">Nombre de locataires: {validatedApplication?.tenant_files?.tenants?.length}</p>
+
+            <Link
+              href={`/user/owner/properties/${property.property_id}`}
+              className="w-full px-4 py-2 bg-greenDK rounded-full text-white text-center"
+            >
+              Voir le logement
+            </Link>
           </div>
+        ) : (
+          <>
+            <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
+              <div className="flex justify-between items-center">
+                <p className="font-semibold">Information sur le logement</p>
+                <InfosStatusBadge infosStatus={infosStatus} />
+              </div>
 
-          <div className="grid grid-rows-3 gap-1 py-4 sm:hidden"></div>
+              <div className="grid grid-rows-3 gap-1 py-4 sm:hidden"></div>
 
-          {!infosStatus.documents && (
-            <div className="text-sm">
-              <p>Veuillez completer vos informations pour permettre la mise en location</p>
+              {!infosStatus.documents && (
+                <div className="text-sm">
+                  <p>Veuillez completer vos informations pour permettre la mise en location</p>
+                </div>
+              )}
+
+              <Link href={`/user/owner/properties/${property.property_id}`}>
+                {infosStatus.documents ? (
+                  <button className="w-full px-4 py-2 bg-greenDK rounded-full text-white">Voir les informations</button>
+                ) : (
+                  <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white">Completer les informations</button>
+                )}
+              </Link>
             </div>
-          )}
-
-          <Link href={`/user/owner/properties/${property.property_id}`}>
-            {infosStatus.documents ? (
-              <button className="w-full px-4 py-2 bg-greenDK rounded-full text-white">Voir les informations</button>
-            ) : (
-              <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white">Completer les informations</button>
-            )}
-          </Link>
-        </div>
-
-        <PropertyDocumentStatus property={property} />
+            <PropertyDocumentStatus property={property} />
+          </>
+        )}
       </div>
     </div>
   );

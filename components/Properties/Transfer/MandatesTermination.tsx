@@ -3,7 +3,7 @@ import {
   agencyMandateCancellationStepsData,
   whenToContactPreviousAgencyData,
   whenToTerminateCurrentMandateData,
-} from "@/utils/PropertyManagementTransferUtils";
+} from "@/lib/PropertyManagementTransferUtils";
 import { SelectableCard } from "@/components/UI/SelectableCard";
 import { useRouter } from "next/router";
 import { usePropertiesStore } from "@/stores/PropertiesStore";

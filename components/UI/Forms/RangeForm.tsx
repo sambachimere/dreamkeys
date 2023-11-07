@@ -1,4 +1,4 @@
-import { classNames } from "@/utils/classNames";
+import { classNames } from "@/lib/classNames";
 import { Slider } from "@/components/UI/slider";
 import { useEffect, useState } from "react";
 import { Button } from "../button";

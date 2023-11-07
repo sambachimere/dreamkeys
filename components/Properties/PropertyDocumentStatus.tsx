@@ -1,11 +1,11 @@
-import { PropertiesWithAllRelations } from "@/services/PropertiesService";
+import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
 import {
   DocumentStatus,
   getPropertyDocumentsStatusMap,
   getDocumentStatusCount,
   getPropertyDocumentsHighestStatus,
   DOCUMENT_STATUS_CRITICITY_MAP,
-} from "@/utils/PropertiesDocumentsUtils";
+} from "@/lib/PropertiesDocumentsUtils";
 import { ExclamationCircleIcon, ClockIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useState, useEffect } from "react";

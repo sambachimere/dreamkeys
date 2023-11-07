@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClientComponentClient } from "@supabase/auth-helpers-nextjs";
+import { createClient } from "@/lib/supabase/client";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 import { useProfilesStore } from "@/stores/ProfilesStore";
-import { updateUserProfileByUserId, verifyUserPassword } from "@/services/ProfileService";
+import { updateUserProfileByUserId, verifyUserPassword } from "@/services/client/ProfileService";
 import { useRouter } from "next/navigation";
 
 type ErrorsType = {
@@ -15,7 +15,7 @@ type ErrorsType = {
 
 export const UserEditProfilePage = ({ session }) => {
   const router = useRouter();
-  const supabase = createClientComponentClient();
+  const supabase = createClient();
   const [openDeleteAccordion, setOpenDeleteAccordion] = useState(false);
   const [userProfile, setUserProfile, fetchUserProfile] = useProfilesStore((state) => [
     state.userProfile,

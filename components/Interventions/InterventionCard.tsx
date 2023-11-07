@@ -1,5 +1,5 @@
-import { InterventionWithAllRelations } from "@/services/InterventionService";
-import { classNames } from "@/utils/classNames";
+import { InterventionWithAllRelations } from "@/services/client/InterventionService";
+import { classNames } from "@/lib/classNames";
 import {
   ArrowPathIcon,
   XMarkIcon,
@@ -15,10 +15,12 @@ import Link from "next/link";
 import { Loader } from "../UI/Loader/Loader";
 
 type InterventionCardProps = {
-  intervention: InterventionWithAllRelations;
+  intervention;
   isFirst?: boolean;
 };
 export function InterventionCard({ intervention, isFirst }: InterventionCardProps) {
+  // console.log("InterventionCard -> intervention: ", intervention);
+
   const _StepLabelAndIcon = (params: { color: string; icon: () => JSX.Element; label: string }) => (
     <div className={classNames("grid grid-cols-[20px_1fr] gap-2 border-b-2 border-gray-200", params.color || "text-blue-600")}>
       <params.icon />
@@ -133,7 +135,10 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
     return <_StepLabelAndIcon {...stepLabelAndIcon} />;
   };
 
-  if (!intervention || !intervention.properties) {
+  // if (!intervention || !intervention.properties) {
+  //   return <Loader />;
+  // }
+  if (!intervention) {
     return <Loader />;
   }
 
@@ -155,24 +160,25 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
         {/* INTERVENTION ADRESSE */}
         <div className="h-full flex flex-col gap-1 border-b-2 border-gray-200">
           <Link href={`/user/owner/interventions/${intervention.intervention_id}`}>
-            <p className="text-greenDK text-lg">{intervention.properties.address}</p>
+            {/* <p className="text-greenDK text-lg">{intervention.properties.address}</p> */}
+            <p className="text-greenDK text-lg">{intervention.address}</p>
           </Link>
           <p className="text-gray-500 text-md">
-            {intervention.properties.surface?.toLocaleString("fr")}m² - {intervention.properties.price?.toLocaleString("fr")}€
+            {intervention.surface?.toLocaleString("fr")}m² - {intervention.rent?.toLocaleString("fr")}€
           </p>
-          <p className="text-grayDK text-md">{intervention.properties.floor_nb}e étage</p>
+          <p className="text-grayDK text-md">{intervention.floor_nb}e étage</p>
         </div>
 
         {/* INTERVENTION DETAILS */}
         <div className="h-full border-b-2 border-gray-200">
           {/* temp-error-type-fix? */}
-          {intervention.created_at && (
+          {intervention.intervention_created_at && (
             <p className="text-md">
               Incident <span className="text-greenDK font-semibold">{t(intervention.intervention_type)}</span> déclaré le{" "}
               <span className="text-greenDK font-semibold">
-                {format(new Date(intervention.created_at), "dd/MM/yyyy 'à' HH:mm")}
+                {format(new Date(intervention.intervention_created_at), "dd/MM/yyyy 'à' HH:mm")}
               </span>{" "}
-              par le proprietaire
+              {/* par le proprietaire */}
             </p>
           )}
         </div>

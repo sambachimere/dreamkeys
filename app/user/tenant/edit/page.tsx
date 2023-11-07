@@ -1,4 +1,4 @@
-import { getSession } from "@/services/AuthService";
+import { getSession } from "@/services/server/auth-service";
 import { UserEditProfilePage } from "./UserEditProfilePage";
 
 export default async function Page() {

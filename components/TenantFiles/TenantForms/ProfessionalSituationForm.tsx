@@ -1,3 +1,4 @@
+import { formatDateFromDbToInput } from "@/lib/utils";
 import { ProfessionalSituations } from "@/types/database/ProfessionalSituations";
 
 export function ProfessionalSituationForm({ formData, handleChange }) {
@@ -62,7 +63,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                 <input
                   type="date"
                   name="job_start_date"
-                  value={formData?.job_start_date}
+                  value={formData?.job_start_date ? formatDateFromDbToInput(formData.job_start_date) : ""}
                   onChange={handleChange}
                   className="rounded-full w-full border border-grayDK"
                 />

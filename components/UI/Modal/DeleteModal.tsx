@@ -3,24 +3,23 @@ import { Dispatch, SetStateAction } from "react";
 import { Modal } from "./Modal";
 
 type Props = {
-  onXMarkIconClick: (e) => void;
   text: string;
   openModal: boolean;
-  setOpenModal: Dispatch<SetStateAction<boolean>>;
+  setOpenModal: (e) => void;
   handleDelete: () => void;
 };
 
-export function DeleteModal({ onXMarkIconClick, text, openModal, setOpenModal, handleDelete }: Props) {
+export function DeleteModal({ text, openModal, setOpenModal, handleDelete }: Props) {
   return (
     <Modal
       showModal={openModal}
       setShowModal={setOpenModal}
-      className="w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+      className="sm:w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
     >
       <div className="w-full">
         <div className="flex justify-end px-5">
           <XMarkIcon
-            onClick={onXMarkIconClick}
+            onClick={setOpenModal}
             className="cursor-pointer h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
             aria-hidden="true"
           />

@@ -3,19 +3,19 @@ import { useState, useEffect } from "react";
 import { toast } from "react-hot-toast";
 import { PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { useUser } from "@supabase/auth-helpers-react";
-import { Session } from "@supabase/auth-helpers-nextjs";
+import { Session } from "@supabase/supabase-js";
 
-import { getPropertyDocumentImageSrc } from "@/services/PropertiesDocumentsService";
+import { getPropertyDocumentImageSrc } from "@/services/client/PropertiesDocumentsService";
 import {
   Properties,
   deletePropertyMediaFiles,
   getPropertyMediaSrc,
   updateProperties,
   uploadPropertyMediaFiles,
-} from "@/services/PropertiesService";
+} from "@/services/client/PropertiesService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
-import { classNames } from "@/utils/classNames";
+import { classNames } from "@/lib/classNames";
 import { Switch } from "@/components/UI/switch";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
 import { Loader } from "../UI/Loader/Loader";
@@ -271,8 +271,8 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
               className="w-full border-none outline-none"
               type="number"
               id="price_update_input"
-              value={updatePropertyForm.price || 1}
-              onChange={(e) => handleUpdateFormChange("price", e.target.value)}
+              value={updatePropertyForm.rent || 1}
+              onChange={(e) => handleUpdateFormChange("rent", e.target.value)}
             />
           </div>
         </div>

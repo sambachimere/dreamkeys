@@ -1,19 +1,20 @@
 "use client";
 
+import { fromIncidentTypeToText } from "@/lib/utils";
 import {
   Intervention,
   createInterventionByPropertyId,
   updateInterventionById,
   uploadInterventionFiles,
-} from "@/services/InterventionService";
+} from "@/services/client/InterventionService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { IncidentTypes } from "@/types/database/IncidentTypes";
 import { MediaWithDescription } from "@/types/database/MediaWithDescription";
-import { getIncidentIconByType } from "@/utils/InterventionUtils";
-import { classNames } from "@/utils/classNames";
-import { SUPABASE_PUBLIC_STORAGE_URL } from "@/utils/supabase";
+import { getIncidentIconByType } from "@/lib/InterventionUtils";
+import { classNames } from "@/lib/classNames";
+import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { ChevronLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
-import { PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { Cog6ToothIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { useUser } from "@supabase/auth-helpers-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -150,12 +151,12 @@ export const CreateInterventionPage = ({ session }) => {
         <h2 className="text-2xl">Quel est le logement concerné ?</h2>
         <div className="w-full grid sm:grid-cols-2 gap-8 items-center">
           {/* Search filter */}
-          <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
+          {/* <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
             <input className="w-full border-none outline-none focus:outline-none" type="text" placeholder="Rechercher..." />
             <button className="p-2 h-full">
               <MagnifyingGlassIcon className="w-6" />
             </button>
-          </div>
+          </div> */}
 
           {/* Filter */}
           {/* <div className="flex items-center gap-2">
@@ -192,18 +193,26 @@ export const CreateInterventionPage = ({ session }) => {
                 });
               }}
             >
-              <div className="aspect-video h-[10rem] overflow-hidden flex justify-center">
-                <img
-                  className="h-full w-full object-cover"
-                  src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias?.[0]?.["image_filepath"]}`}
-                  alt={property.address}
-                />
-              </div>
+              {property.property_medias?.[0]?.["image_filepath"] ? (
+                <div className="aspect-video h-[10rem] overflow-hidden flex justify-center">
+                  <img
+                    className="h-full w-full object-cover"
+                    src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias?.[0]?.["image_filepath"]}`}
+                    alt={property.address}
+                  />
+                </div>
+              ) : (
+                <div className="w-full sm:w-1/4 border p-7 flex flex-col items-center text-grayDK text-center">
+                  <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
+                  <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
+                </div>
+              )}
+
               <div className="flex flex-col gap-1">
                 <p className="text-greenDK text-xl">{property.address}</p>
                 <p className="text-lg">
                   {/* temp-error-type-fix? */}
-                  {property.surface.toLocaleString("fr")} m² - {property.price && property.price.toLocaleString("fr")} €{" "}
+                  {property.surface.toLocaleString("fr")} m² - {property.rent && property.rent.toLocaleString("fr")} €{" "}
                 </p>
                 <p className="text-lg text-grayDK">
                   {property.floor_nb}e {property.floor_nb ? "étage" : ""}
@@ -240,7 +249,8 @@ export const CreateInterventionPage = ({ session }) => {
               <div className="flex justify-center items-center w-full h-full max-h-14 sm:max-h-20">
                 <_IncidentIconByType incidentType={incidentType} />
               </div>
-              <p>{t(incidentType)}</p>
+              {/* <p>{t(incidentType)}</p> */}
+              <p>{fromIncidentTypeToText(incidentType)}</p>
             </div>
           ))}
         </div>
@@ -297,13 +307,16 @@ export const CreateInterventionPage = ({ session }) => {
 
       <footer>
         <button
-          className="bg-teal-500 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded disabled:bg-gray-500"
+          className="bg-greenDK text-white font-bold py-2 px-4 rounded disabled:bg-gray-500"
           disabled={
+            !createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id
+          }
+          aria-disabled={
             !createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id
           }
           onClick={createIntervention}
         >
-          Create intervention
+          Créer une intervention
         </button>
       </footer>
     </div>

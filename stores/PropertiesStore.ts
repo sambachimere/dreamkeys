@@ -4,16 +4,16 @@ import {
   PropertyManagerTypes,
   WhenToContactPreviousAgency,
   WhenToTerminateCurrentMandate,
-} from "./../utils/PropertyManagementTransferUtils";
-import { Profiles } from "@/services/ProfileService";
+} from "../lib/PropertyManagementTransferUtils";
+import { Profiles } from "@/services/client/ProfileService";
 import {
   Properties,
   PropertiesWithAllRelations,
   getUserPropertiesByIdWithAllRelations,
   getUserPropertiesByMandateId,
   getUserPropertiesWithAllRelations,
-} from "@/services/PropertiesService";
-import { INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA } from "@/utils/PropertyManagementTransferUtils";
+} from "@/services/client/PropertiesService";
+import { INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA } from "@/lib/PropertyManagementTransferUtils";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 

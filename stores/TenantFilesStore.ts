@@ -1,5 +1,5 @@
-import { Profiles } from "@/services/ProfileService";
-import { TenantFilesWithAllRelations, getTenantFilesByUserId } from "@/services/TenantFilesService";
+import { Profiles } from "@/services/client/ProfileService";
+import { TenantFilesWithAllRelations, getTenantFilesByUserId } from "@/services/client/TenantFilesService";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 

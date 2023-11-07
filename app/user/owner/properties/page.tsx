@@ -1,9 +1,9 @@
 import { redirect } from "next/navigation";
 
-import { PropertiesPage } from "./PropertiesPage";
-import { getSession } from "@/services/AuthService";
+import { PropertiesPage } from "./properties-page";
+import { getSession } from "@/services/server/auth-service";
 
-import { getUserPropertiesWithAllRelations } from "@/services/PropertiesService";
+import { getUserPropertiesWithAllRelations } from "@/services/client/PropertiesService";
 
 export default async function Page() {
   const session = await getSession();

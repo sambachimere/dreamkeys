@@ -1,8 +1,8 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
-import { Profiles } from "@/services/ProfileService";
-import { Signatories, getSignatoriesByMandateId } from "@/services/SignatoriesService";
+import { Profiles } from "@/services/client/ProfileService";
+import { Signatories, getSignatoriesByMandateId } from "@/services/client/SignatoriesService";
 
 export type SignatoriesState = {
   isSignatoriesLoading: boolean;

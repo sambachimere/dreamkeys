@@ -35,6 +35,9 @@ export interface Database {
           application_id: number
           created_at: string | null
           property_id: number
+          rental_end_date: string | null
+          rental_start_date: string | null
+          show_to_owner: boolean | null
           status: string | null
           tenant_file_id: number
         }
@@ -42,6 +45,9 @@ export interface Database {
           application_id?: number
           created_at?: string | null
           property_id: number
+          rental_end_date?: string | null
+          rental_start_date?: string | null
+          show_to_owner?: boolean | null
           status?: string | null
           tenant_file_id: number
         }
@@ -49,6 +55,9 @@ export interface Database {
           application_id?: number
           created_at?: string | null
           property_id?: number
+          rental_end_date?: string | null
+          rental_start_date?: string | null
+          show_to_owner?: boolean | null
           status?: string | null
           tenant_file_id?: number
         }
@@ -56,12 +65,14 @@ export interface Database {
           {
             foreignKeyName: "applications_property_id_fkey"
             columns: ["property_id"]
+            isOneToOne: false
             referencedRelation: "properties"
             referencedColumns: ["property_id"]
           },
           {
             foreignKeyName: "applications_tenant_file_id_fkey"
             columns: ["tenant_file_id"]
+            isOneToOne: false
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
           }
@@ -76,6 +87,7 @@ export interface Database {
           created_at: string | null
           date_of_birth: string | null
           date_of_creation: string | null
+          documents_rejects_reasons: Json | null
           email: string | null
           file_is_complete: boolean | null
           firstname: string | null
@@ -127,6 +139,7 @@ export interface Database {
           created_at?: string | null
           date_of_birth?: string | null
           date_of_creation?: string | null
+          documents_rejects_reasons?: Json | null
           email?: string | null
           file_is_complete?: boolean | null
           firstname?: string | null
@@ -178,6 +191,7 @@ export interface Database {
           created_at?: string | null
           date_of_birth?: string | null
           date_of_creation?: string | null
+          documents_rejects_reasons?: Json | null
           email?: string | null
           file_is_complete?: boolean | null
           firstname?: string | null
@@ -225,6 +239,7 @@ export interface Database {
           {
             foreignKeyName: "guarantors_tenant_id_fkey"
             columns: ["tenant_id"]
+            isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["tenant_id"]
           }
@@ -248,6 +263,9 @@ export interface Database {
           quotation_owner_validation: boolean | null
           quotation_path: string | null
           quotation_status: boolean | null
+          quotations: Json[] | null
+          realisation_medias: Json[] | null
+          reject_bill_reason: string | null
           review_status: boolean | null
           tenant_file_id: number | null
         }
@@ -268,6 +286,9 @@ export interface Database {
           quotation_owner_validation?: boolean | null
           quotation_path?: string | null
           quotation_status?: boolean | null
+          quotations?: Json[] | null
+          realisation_medias?: Json[] | null
+          reject_bill_reason?: string | null
           review_status?: boolean | null
           tenant_file_id?: number | null
         }
@@ -288,6 +309,9 @@ export interface Database {
           quotation_owner_validation?: boolean | null
           quotation_path?: string | null
           quotation_status?: boolean | null
+          quotations?: Json[] | null
+          realisation_medias?: Json[] | null
+          reject_bill_reason?: string | null
           review_status?: boolean | null
           tenant_file_id?: number | null
         }
@@ -295,18 +319,21 @@ export interface Database {
           {
             foreignKeyName: "interventions_payment_id_fkey"
             columns: ["payment_id"]
+            isOneToOne: false
             referencedRelation: "payments"
             referencedColumns: ["payment_id"]
           },
           {
             foreignKeyName: "interventions_property_id_fkey"
             columns: ["property_id"]
+            isOneToOne: false
             referencedRelation: "properties"
             referencedColumns: ["property_id"]
           },
           {
             foreignKeyName: "interventions_tenant_file_id_fkey"
             columns: ["tenant_file_id"]
+            isOneToOne: false
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
           }
@@ -395,6 +422,7 @@ export interface Database {
           {
             foreignKeyName: "mandates_profile_id_fkey"
             columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
           }
@@ -456,54 +484,63 @@ export interface Database {
           {
             foreignKeyName: "notifications_application_id_fkey"
             columns: ["application_id"]
+            isOneToOne: false
             referencedRelation: "applications"
             referencedColumns: ["application_id"]
           },
           {
             foreignKeyName: "notifications_gurantor_id_fkey"
             columns: ["gurantor_id"]
+            isOneToOne: false
             referencedRelation: "guarantors"
             referencedColumns: ["guarantor_id"]
           },
           {
             foreignKeyName: "notifications_intervention_id_fkey"
             columns: ["intervention_id"]
+            isOneToOne: false
             referencedRelation: "interventions"
             referencedColumns: ["intervention_id"]
           },
           {
             foreignKeyName: "notifications_payment_id_fkey"
             columns: ["payment_id"]
+            isOneToOne: false
             referencedRelation: "payments"
             referencedColumns: ["payment_id"]
           },
           {
             foreignKeyName: "notifications_profile_id_fkey"
             columns: ["profile_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
           },
           {
             foreignKeyName: "notifications_property_document_id_fkey"
             columns: ["property_document_id"]
+            isOneToOne: false
             referencedRelation: "properties_documents"
             referencedColumns: ["property_documents_id"]
           },
           {
             foreignKeyName: "notifications_property_id_fkey"
             columns: ["property_id"]
+            isOneToOne: false
             referencedRelation: "properties"
             referencedColumns: ["property_id"]
           },
           {
             foreignKeyName: "notifications_tenant_file_id_fkey"
             columns: ["tenant_file_id"]
+            isOneToOne: false
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
           },
           {
             foreignKeyName: "notifications_tenant_id_fkey"
             columns: ["tenant_id"]
+            isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["tenant_id"]
           }
@@ -529,63 +566,79 @@ export interface Database {
       }
       payments: {
         Row: {
-          amount: number
+          amount: number | null
+          application_id: number | null
+          beneficiary_account: Json | null
           created_at: string | null
-          date: string
+          date: string | null
           note: string | null
           payment_id: number
           payment_type_id: number | null
-          property_id: number
+          property_id: number | null
           receiver: string | null
-          sender: string
-          status: string
-          tenant_file_id: number
-          type: string
+          sender: string | null
+          status: string | null
+          tenant_file_id: number | null
+          type: string | null
         }
         Insert: {
-          amount: number
+          amount?: number | null
+          application_id?: number | null
+          beneficiary_account?: Json | null
           created_at?: string | null
-          date: string
+          date?: string | null
           note?: string | null
           payment_id?: number
           payment_type_id?: number | null
-          property_id: number
+          property_id?: number | null
           receiver?: string | null
-          sender: string
-          status: string
-          tenant_file_id: number
-          type: string
+          sender?: string | null
+          status?: string | null
+          tenant_file_id?: number | null
+          type?: string | null
         }
         Update: {
-          amount?: number
+          amount?: number | null
+          application_id?: number | null
+          beneficiary_account?: Json | null
           created_at?: string | null
-          date?: string
+          date?: string | null
           note?: string | null
           payment_id?: number
           payment_type_id?: number | null
-          property_id?: number
+          property_id?: number | null
           receiver?: string | null
-          sender?: string
-          status?: string
-          tenant_file_id?: number
-          type?: string
+          sender?: string | null
+          status?: string | null
+          tenant_file_id?: number | null
+          type?: string | null
         }
         Relationships: [
           {
+            foreignKeyName: "payments_application_id_fkey"
+            columns: ["application_id"]
+            isOneToOne: false
+            referencedRelation: "applications"
+            referencedColumns: ["application_id"]
+          },
+          {
             foreignKeyName: "payments_payment_type_id_fkey"
             columns: ["payment_type_id"]
+            isOneToOne: false
             referencedRelation: "payment_types"
             referencedColumns: ["id"]
           },
           {
             foreignKeyName: "payments_property_id_fkey"
             columns: ["property_id"]
+            isOneToOne: false
             referencedRelation: "properties"
             referencedColumns: ["property_id"]
           },
           {
             foreignKeyName: "payments_tenant_file_id_fkey"
             columns: ["tenant_file_id"]
+            isOneToOne: false
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
           }
@@ -662,6 +715,7 @@ export interface Database {
           {
             foreignKeyName: "profile_settings_profile_id_fkey"
             columns: ["profile_id"]
+            isOneToOne: true
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
           }
@@ -691,6 +745,7 @@ export interface Database {
           last_active_dashboard: string | null
           last_mandate_id: number | null
           last_name: string | null
+          last_onboarding_page: string
           most_important_factor: string | null
           multiple_housings: boolean | null
           num_of_housings: number | null
@@ -705,6 +760,7 @@ export interface Database {
           quote_tenant_search_service: string | null
           quote_unpaid_rent_insurance_service: string | null
           receive_newsletter: boolean | null
+          rib: Json | null
           siren_number: string | null
           special_needs_due_to_situation: string | null
           tenant_search: string | null
@@ -736,6 +792,7 @@ export interface Database {
           last_active_dashboard?: string | null
           last_mandate_id?: number | null
           last_name?: string | null
+          last_onboarding_page?: string
           most_important_factor?: string | null
           multiple_housings?: boolean | null
           num_of_housings?: number | null
@@ -750,6 +807,7 @@ export interface Database {
           quote_tenant_search_service?: string | null
           quote_unpaid_rent_insurance_service?: string | null
           receive_newsletter?: boolean | null
+          rib?: Json | null
           siren_number?: string | null
           special_needs_due_to_situation?: string | null
           tenant_search?: string | null
@@ -781,6 +839,7 @@ export interface Database {
           last_active_dashboard?: string | null
           last_mandate_id?: number | null
           last_name?: string | null
+          last_onboarding_page?: string
           most_important_factor?: string | null
           multiple_housings?: boolean | null
           num_of_housings?: number | null
@@ -795,6 +854,7 @@ export interface Database {
           quote_tenant_search_service?: string | null
           quote_unpaid_rent_insurance_service?: string | null
           receive_newsletter?: boolean | null
+          rib?: Json | null
           siren_number?: string | null
           special_needs_due_to_situation?: string | null
           tenant_search?: string | null
@@ -807,12 +867,14 @@ export interface Database {
           {
             foreignKeyName: "profiles_last_mandate_id_fkey"
             columns: ["last_mandate_id"]
+            isOneToOne: false
             referencedRelation: "mandates"
             referencedColumns: ["id"]
           },
           {
             foreignKeyName: "profiles_profile_id_fkey"
             columns: ["profile_id"]
+            isOneToOne: true
             referencedRelation: "users"
             referencedColumns: ["id"]
           }
@@ -829,22 +891,31 @@ export interface Database {
           agent_phone_number: string | null
           announcement_is_created: boolean | null
           availability: string | null
+          charges: number | null
+          charges_details: Json | null
           construction_year: number | null
           created_at: string | null
           details: string | null
+          energy_expenses: Json | null
           floor: string | null
           floor_count: number | null
           floor_nb: number | null
           forget_mandate_signature_date: boolean
           furnished: string | null
+          furniture_and_equipment: Json | null
+          general_features: Json | null
           geo_coords: Json | null
           has_cellar: boolean | null
           has_elevator: boolean | null
           has_garage: boolean
           has_terrace: boolean | null
           housing_or_room_renting: string | null
+          is_rented: boolean | null
           mandate_id: number | null
           mandate_signature_date: string | null
+          measures: Json | null
+          monthly_payment_status: Json | null
+          nearby_transports: Json[] | null
           number_of_rooms: string | null
           owner_id: string
           pinel: boolean | null
@@ -853,9 +924,14 @@ export interface Database {
           property_manager_type: string | null
           property_medias: Json[] | null
           property_meta: Json | null
+          published: boolean | null
+          reference: string | null
           rent: number
           surface: number
           tenant_search: string | null
+          webpage_description: string | null
+          webpage_slug: string | null
+          webpage_title: string | null
           when_to_contact_previous_agency: string | null
           when_to_terminate_current_mandate: string | null
         }
@@ -869,22 +945,31 @@ export interface Database {
           agent_phone_number?: string | null
           announcement_is_created?: boolean | null
           availability?: string | null
+          charges?: number | null
+          charges_details?: Json | null
           construction_year?: number | null
           created_at?: string | null
           details?: string | null
+          energy_expenses?: Json | null
           floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null
           forget_mandate_signature_date?: boolean
           furnished?: string | null
+          furniture_and_equipment?: Json | null
+          general_features?: Json | null
           geo_coords?: Json | null
           has_cellar?: boolean | null
           has_elevator?: boolean | null
           has_garage: boolean
           has_terrace?: boolean | null
           housing_or_room_renting?: string | null
+          is_rented?: boolean | null
           mandate_id?: number | null
           mandate_signature_date?: string | null
+          measures?: Json | null
+          monthly_payment_status?: Json | null
+          nearby_transports?: Json[] | null
           number_of_rooms?: string | null
           owner_id: string
           pinel?: boolean | null
@@ -893,9 +978,14 @@ export interface Database {
           property_manager_type?: string | null
           property_medias?: Json[] | null
           property_meta?: Json | null
-          rent?: number
+          published?: boolean | null
+          reference?: string | null
+          rent: number
           surface?: number
           tenant_search?: string | null
+          webpage_description?: string | null
+          webpage_slug?: string | null
+          webpage_title?: string | null
           when_to_contact_previous_agency?: string | null
           when_to_terminate_current_mandate?: string | null
         }
@@ -909,22 +999,31 @@ export interface Database {
           agent_phone_number?: string | null
           announcement_is_created?: boolean | null
           availability?: string | null
+          charges?: number | null
+          charges_details?: Json | null
           construction_year?: number | null
           created_at?: string | null
           details?: string | null
+          energy_expenses?: Json | null
           floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null
           forget_mandate_signature_date?: boolean
           furnished?: string | null
+          furniture_and_equipment?: Json | null
+          general_features?: Json | null
           geo_coords?: Json | null
           has_cellar?: boolean | null
           has_elevator?: boolean | null
           has_garage?: boolean
           has_terrace?: boolean | null
           housing_or_room_renting?: string | null
+          is_rented?: boolean | null
           mandate_id?: number | null
           mandate_signature_date?: string | null
+          measures?: Json | null
+          monthly_payment_status?: Json | null
+          nearby_transports?: Json[] | null
           number_of_rooms?: string | null
           owner_id?: string
           pinel?: boolean | null
@@ -933,9 +1032,14 @@ export interface Database {
           property_manager_type?: string | null
           property_medias?: Json[] | null
           property_meta?: Json | null
+          published?: boolean | null
+          reference?: string | null
           rent?: number
           surface?: number
           tenant_search?: string | null
+          webpage_description?: string | null
+          webpage_slug?: string | null
+          webpage_title?: string | null
           when_to_contact_previous_agency?: string | null
           when_to_terminate_current_mandate?: string | null
         }
@@ -943,12 +1047,14 @@ export interface Database {
           {
             foreignKeyName: "properties_mandate_id_fkey"
             columns: ["mandate_id"]
+            isOneToOne: false
             referencedRelation: "mandates"
             referencedColumns: ["id"]
           },
           {
             foreignKeyName: "properties_owner_id_fkey"
             columns: ["owner_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
           }
@@ -977,7 +1083,7 @@ export interface Database {
           current_lease_updated_at: string | null
           energy_diagnostic_details: string | null
           energy_diagnostic_path: string | null
-          energy_diagnostic_status: string | null
+          energy_diagnostic_status: boolean | null
           energy_diagnostic_updated_at: string | null
           housing_insurance_details: string | null
           housing_insurance_path: string | null
@@ -1025,14 +1131,15 @@ export interface Database {
           owner_rib_updated_at: string | null
           property_documents_id: number
           property_id: number
+          rejects_reasons: Json | null
           rules_of_co_ownership_details: string | null
           rules_of_co_ownership_path: string | null
           rules_of_co_ownership_status: boolean | null
           rules_of_co_ownership_updated_at: string | null
+          sci_details: string | null
           sci_path: string | null
           sci_status: boolean | null
-          sci_status_details: string | null
-          sci_status_updated_at: string | null
+          sci_updated_at: string | null
           state_of_interior_gas_installations_details: string | null
           state_of_interior_gas_installations_path: string | null
           state_of_interior_gas_installations_status: boolean | null
@@ -1072,7 +1179,7 @@ export interface Database {
           current_lease_updated_at?: string | null
           energy_diagnostic_details?: string | null
           energy_diagnostic_path?: string | null
-          energy_diagnostic_status?: string | null
+          energy_diagnostic_status?: boolean | null
           energy_diagnostic_updated_at?: string | null
           housing_insurance_details?: string | null
           housing_insurance_path?: string | null
@@ -1120,14 +1227,15 @@ export interface Database {
           owner_rib_updated_at?: string | null
           property_documents_id?: number
           property_id?: number
+          rejects_reasons?: Json | null
           rules_of_co_ownership_details?: string | null
           rules_of_co_ownership_path?: string | null
           rules_of_co_ownership_status?: boolean | null
           rules_of_co_ownership_updated_at?: string | null
+          sci_details?: string | null
           sci_path?: string | null
           sci_status?: boolean | null
-          sci_status_details?: string | null
-          sci_status_updated_at?: string | null
+          sci_updated_at?: string | null
           state_of_interior_gas_installations_details?: string | null
           state_of_interior_gas_installations_path?: string | null
           state_of_interior_gas_installations_status?: boolean | null
@@ -1167,7 +1275,7 @@ export interface Database {
           current_lease_updated_at?: string | null
           energy_diagnostic_details?: string | null
           energy_diagnostic_path?: string | null
-          energy_diagnostic_status?: string | null
+          energy_diagnostic_status?: boolean | null
           energy_diagnostic_updated_at?: string | null
           housing_insurance_details?: string | null
           housing_insurance_path?: string | null
@@ -1215,14 +1323,15 @@ export interface Database {
           owner_rib_updated_at?: string | null
           property_documents_id?: number
           property_id?: number
+          rejects_reasons?: Json | null
           rules_of_co_ownership_details?: string | null
           rules_of_co_ownership_path?: string | null
           rules_of_co_ownership_status?: boolean | null
           rules_of_co_ownership_updated_at?: string | null
+          sci_details?: string | null
           sci_path?: string | null
           sci_status?: boolean | null
-          sci_status_details?: string | null
-          sci_status_updated_at?: string | null
+          sci_updated_at?: string | null
           state_of_interior_gas_installations_details?: string | null
           state_of_interior_gas_installations_path?: string | null
           state_of_interior_gas_installations_status?: boolean | null
@@ -1244,6 +1353,7 @@ export interface Database {
           {
             foreignKeyName: "properties_documents_property_id_fkey"
             columns: ["property_id"]
+            isOneToOne: false
             referencedRelation: "properties"
             referencedColumns: ["property_id"]
           }
@@ -1284,6 +1394,7 @@ export interface Database {
           {
             foreignKeyName: "signatories_mandate_id_fkey"
             columns: ["mandate_id"]
+            isOneToOne: false
             referencedRelation: "mandates"
             referencedColumns: ["id"]
           }
@@ -1360,6 +1471,7 @@ export interface Database {
           {
             foreignKeyName: "tenant_files_user_id_fkey"
             columns: ["user_id"]
+            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
           }
@@ -1373,6 +1485,7 @@ export interface Database {
           created_at: string | null
           date_of_birth: string | null
           date_of_creation: string | null
+          documents_rejects_reasons: Json | null
           email: string | null
           file_is_complete: boolean | null
           firstname: string | null
@@ -1426,6 +1539,7 @@ export interface Database {
           created_at?: string | null
           date_of_birth?: string | null
           date_of_creation?: string | null
+          documents_rejects_reasons?: Json | null
           email?: string | null
           file_is_complete?: boolean | null
           firstname?: string | null
@@ -1479,6 +1593,7 @@ export interface Database {
           created_at?: string | null
           date_of_birth?: string | null
           date_of_creation?: string | null
+          documents_rejects_reasons?: Json | null
           email?: string | null
           file_is_complete?: boolean | null
           firstname?: string | null
@@ -1529,6 +1644,7 @@ export interface Database {
           {
             foreignKeyName: "tenants_tenant_file_id_fkey"
             columns: ["tenant_file_id"]
+            isOneToOne: false
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
           }
@@ -1552,6 +1668,220 @@ export interface Database {
         }
         Returns: Record<string, unknown>
       }
+      get_annual_benefit_for_owner: {
+        Args: {
+          p_owner_id: string
+        }
+        Returns: {
+          year: string
+          annual_benefit: number
+        }[]
+      }
+      get_applications_by_property: {
+        Args: {
+          p_webpage_slug: string
+        }
+        Returns: {
+          property_id: number
+          property_address: string
+          property_surface: number
+          property_rent: number
+          application_id: number
+          show_to_owner: boolean
+          application_created_at: string
+          application_status: string
+          application_rental_start_date: string
+          tenant_file_id: number
+          tenant_file_created_at: string
+          tenant_file_is_completed: boolean
+          tenants: Json
+          guarantors: Json
+        }[]
+      }
+      get_current_monthly_benefit_for_owner: {
+        Args: {
+          p_owner_id: string
+        }
+        Returns: {
+          month: string
+          monthly_benefit: number
+        }[]
+      }
+      get_interventions: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          intervention_id: number
+          intervention_created_at: string
+          intervention_tenant_file_id: number
+          intervention_property_id: number
+          intervention_type: string
+          cause: string
+          review_status: boolean
+          quotation_path: string
+          quotation_status: boolean
+          quotation_owner_validation: boolean
+          intervention_datetime: string
+          intervention_status: boolean
+          intervention_bill_path: string
+          intervention_bill_status: boolean
+          intervention_bill_owner_validation: boolean
+          intervention_payment_id: number
+          intervention_payment_status: boolean
+          intervention_medias: Json[]
+          quotations: Json[]
+          realisation_medias: Json[]
+          reject_bill_reason: string
+          address: string
+          surface: number
+          rent: number
+          floor: string
+        }[]
+      }
+      get_interventions_by_tenant_file: {
+        Args: {
+          p_tenant_file_id: number
+        }
+        Returns: {
+          intervention_id: number
+          intervention_created_at: string
+          intervention_tenant_file_id: number
+          intervention_property_id: number
+          intervention_type: string
+          cause: string
+          review_status: boolean
+          quotation_path: string
+          quotation_status: boolean
+          quotation_owner_validation: boolean
+          intervention_datetime: string
+          intervention_status: boolean
+          intervention_bill_path: string
+          intervention_bill_status: boolean
+          intervention_bill_owner_validation: boolean
+          intervention_payment_id: number
+          intervention_payment_status: boolean
+          intervention_medias: Json[]
+          quotations: Json[]
+          realisation_medias: Json[]
+          reject_bill_reason: string
+          address: string
+          surface: number
+          rent: number
+          floor: string
+        }[]
+      }
+      get_mandate: {
+        Args: {
+          p_property_id: number
+        }
+        Returns: {
+          availability_to_discuss: string
+          company_name: string
+          company_postal_address: string
+          created_at: string
+          entirely_or_partially_rented: string | null
+          execute_contract: boolean
+          housings_availabilities: string | null
+          housings_infos: string
+          housings_managers: string[] | null
+          id: number
+          most_important_factor: string | null
+          multiple_housings: boolean
+          num_of_housings: number
+          owner_status: string | null
+          profile_id: string | null
+          promotionnal_code: boolean | null
+          quote_complete_rental_management_service: string | null
+          quote_tenant_search_service: string | null
+          quote_unpaid_rent_insurance_service: string | null
+          siren_number: string
+          special_needs_due_to_situation: string
+          the_promotionnal_code: string
+          total_rent: number
+          updated_at: string | null
+        }[]
+      }
+      get_owner_applications_by_property: {
+        Args: {
+          p_webpage_slug: string
+          p_owner_id: string
+        }
+        Returns: {
+          property_id: number
+          property_address: string
+          property_surface: number
+          property_rent: number
+          application_id: number
+          show_to_owner: boolean
+          application_created_at: string
+          application_status: string
+          application_rental_start_date: string
+          tenant_file_id: number
+          tenant_file_created_at: string
+          tenants: Json
+          guarantors: Json
+        }[]
+      }
+      get_owner_properties_with_applications: {
+        Args: {
+          owner_uuid: string
+        }
+        Returns: {
+          property_id: number
+          created_at: string
+          owner_id: string
+          address: string
+          furnished: string
+          number_of_rooms: string
+          rent: number
+          charges: number
+          webpage_slug: string
+          property_medias: Json[]
+          surface: number
+          pending_count: number
+          validated_count: number
+          refused_count: number
+        }[]
+      }
+      get_payments_by_application_id_by_period: {
+        Args: {
+          p_application_id: number
+          p_start_date: string
+          p_end_date: string
+        }
+        Returns: {
+          payment_id: number
+          payment_created_at: string
+          payment_date: string
+          payment_amount: number
+          payment_sender: string
+          payment_receiver: string
+          payment_type: string
+          payment_note: string
+          payment_type_id: number
+          payment_beneficiary_account: Json
+          payment_year: number
+          payment_month: number
+        }[]
+      }
+      get_properties_with_applications: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          property_id: number
+          created_at: string
+          owner_id: string
+          address: string
+          furnished: string
+          number_of_rooms: string
+          rent: number
+          charges: number
+          webpage_slug: string
+          property_medias: Json[]
+          surface: number
+          pending_count: number
+          validated_count: number
+          refused_count: number
+        }[]
+      }
       get_user_annual_profit_by_datetime: {
         Args: {
           p_user_id: string
@@ -1559,7 +1889,7 @@ export interface Database {
           p_end_datetime: string
         }
         Returns: {
-          month: string
+          year: string
           total_profit: number
         }[]
       }
@@ -1592,10 +1922,41 @@ export interface Database {
         Returns: {
           date: string
           amount: number
-          status: string
           type: string
-          sender: string
+          beneficiary_account: Json
           note: string
+        }[]
+      }
+      get_user_interventions: {
+        Args: {
+          p_user_id: string
+        }
+        Returns: {
+          intervention_id: number
+          intervention_created_at: string
+          intervention_tenant_file_id: number
+          intervention_property_id: number
+          intervention_type: string
+          cause: string
+          review_status: boolean
+          quotation_path: string
+          quotation_status: boolean
+          quotation_owner_validation: boolean
+          intervention_datetime: string
+          intervention_status: boolean
+          intervention_bill_path: string
+          intervention_bill_status: boolean
+          intervention_bill_owner_validation: boolean
+          intervention_payment_id: number
+          intervention_payment_status: boolean
+          intervention_medias: Json[]
+          quotations: Json[]
+          realisation_medias: Json[]
+          reject_bill_reason: string
+          address: string
+          surface: number
+          rent: number
+          floor: string
         }[]
       }
       get_user_monthly_gains: {
@@ -1695,10 +2056,26 @@ export interface Database {
         Returns: {
           date: string
           amount: number
-          status: string
           type: string
-          sender: string
           note: string
+        }[]
+      }
+      get_validated_application_for_property: {
+        Args: {
+          p_property_id: number
+          p_owner_id: string
+        }
+        Returns: {
+          property_id: number
+          application_id: number
+          application_created_at: string
+          application_status: string
+          application_rental_start_date: string
+          application_rental_end_date: string
+          tenant_file_id: number
+          tenant_file_created_at: string
+          tenants: Json
+          guarantors: Json
         }[]
       }
       verify_user_password: {

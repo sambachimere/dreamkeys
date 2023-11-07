@@ -1,4 +1,4 @@
-import { getAvailablePropertiesByCoordinates, Properties } from "@/services/PropertiesService";
+import { getAvailablePropertiesByCoordinates, Properties } from "@/services/client/PropertiesService";
 import { Position } from "@/types/lib/HERE/lookup";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
@@ -39,7 +39,7 @@ const initialAppartmentsMapState: AppartmentsMapState = {
   lookupPosition: DEFAULT_POSITION,
   mapBounds: DEFAULT_BOUNDS,
   filters: {
-    price: {
+    rent: {
       min: null,
       max: null,
     },
@@ -90,11 +90,11 @@ export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
         const filteredProperties =
           filters != null
             ? properties.filter((property) => {
-                const { price, surface, number_of_rooms, floor_count, furnished, has_elevator, has_garage } = property;
+                const { rent, surface, number_of_rooms, floor_count, furnished, has_elevator, has_garage } = property;
 
                 const isPriceInRange =
-                  filters.price.min !== null && filters.price.max !== null
-                    ? price >= filters.price.min && price <= filters.price.max
+                  filters.rent.min !== null && filters.rent.max !== null
+                    ? rent >= filters.rent.min && rent <= filters.rent.max
                     : true;
                 const isSurfaceInRange =
                   filters.surface.min !== null && filters.surface.max !== null

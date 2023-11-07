@@ -1,6 +1,8 @@
 import { SelectableCard } from "../../UI/SelectableCard";
 import { ProfessionalSituationForm } from "./ProfessionalSituationForm";
 
+import { formatDateFromDbToInput } from "@/lib/utils";
+
 type Props = {
   formData: any;
   tenantSituations: any;
@@ -85,7 +87,7 @@ export function PhysicalPersonTenantForm({
             <input
               type="date"
               name="date_of_birth"
-              value={formData?.date_of_birth}
+              value={formData?.date_of_birth ? formatDateFromDbToInput(formData.date_of_birth) : ""}
               onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />

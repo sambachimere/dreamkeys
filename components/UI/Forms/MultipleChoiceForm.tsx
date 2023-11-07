@@ -1,4 +1,4 @@
-import { classNames } from "@/utils/classNames";
+import { classNames } from "@/lib/classNames";
 import { useEffect, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 

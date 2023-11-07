@@ -1,9 +1,9 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
-import { Profiles } from "@/services/ProfileService";
-import { Mandates, getLastProfileMandate } from "@/services/MandatesService";
-import { Mandate, INITIAL_MANDATE_FORM_DATA } from "@/utils/MandateUtils";
+import { Profiles } from "@/services/client/ProfileService";
+import { Mandates, getLastProfileMandate } from "@/services/client/MandatesService";
+import { Mandate, INITIAL_MANDATE_FORM_DATA } from "@/lib/MandateUtils";
 
 export type MandateState = {
   isMandateLoading: boolean;

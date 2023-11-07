@@ -1,8 +1,8 @@
 import { format } from "date-fns";
-import { Session } from "@supabase/auth-helpers-nextjs";
+import { Session } from "@supabase/supabase-js";
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
-import { getPropertyDocumentImageSrc, getUserPropertyDocuments } from "@/services/PropertiesDocumentsService";
+import { getPropertyDocumentImageSrc, getUserPropertyDocuments } from "@/services/client/PropertiesDocumentsService";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { useMemo } from "react";
@@ -60,10 +60,11 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <p className="text-lg font-semibold">Documents de gestion</p>
 
-          <div className="text-greenDK flex items-center cursor-pointer" onClick={() => setCurrentPropertyTabIndex(1)}>
+          {/* TODO: */}
+          {/* <div className="text-greenDK flex items-center cursor-pointer" onClick={() => setCurrentPropertyTabIndex(1)}>
             <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les diagnostics et justificatifs liés au bien</p>
-          </div>
+          </div> */}
         </div>
         {/* <Table className="border border-grayDK">
           <TableHeader>
@@ -327,10 +328,11 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <p className="text-lg font-semibold">Documents de location</p>
 
-          <div className="text-greenDK flex items-center cursor-pointer" onClick={() => setCurrentPropertyTabIndex(2)}>
+          {/* TODO: */}
+          {/* <div className="text-greenDK flex items-center cursor-pointer" onClick={() => setCurrentPropertyTabIndex(2)}>
             <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les paiements</p>
-          </div>
+          </div> */}
         </div>
         <div className="border border-grayDK">
           <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
