@@ -67,7 +67,7 @@ export const INITIAL_TENANT_FORM: Tenants["Insert"] = {
   tax_notice_path: "",
   tax_notice_status: null,
   tenant_file_id: 0,
-  // tenant_id: "",
+  tenant_id: "",
   tenant_situation: "", //TenantSituations.RENT_FREE,
   tenant_type: "", //TenantTypes.PERSON,
   trial_period: false,
