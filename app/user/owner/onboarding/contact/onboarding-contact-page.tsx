@@ -1,29 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { MinusCircleIcon, PlusCircleIcon } from "@heroicons/react/24/outline";
 
 import { Profile } from "@/lib/ProfileUtils";
-import { SelectableCard } from "@/components/UI/SelectableCard";
-import {
-  propertyStatesData,
-  tenantSearchData,
-  housingOrRoomRentingData,
-  housingsEntirelyOrPartiallyRentedData,
-  homesManagersData,
-} from "@/lib/OwnerOnboardingUtils";
+
 import { updateUserProfileByUserId } from "@/services/client/ProfileService";
 import { Properties, createProperties, updateProperties } from "@/services/client/PropertiesService";
 import { updateMandate } from "@/services/client/MandatesService";
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/Properties/CreatePropertyForm";
 import { OnboardingRoutes } from "../onboarding-layout";
-import Link from "next/link";
 
 export function OnboardingContactPage({ session, profile, lastProfileMandate, properties }) {
   const router = useRouter();
-  const pathname = usePathname();
 
   const [userProfile, setUserProfile] = useState<Profile | null>(profile);
   const [mandate, setMandate] = useState(lastProfileMandate);
@@ -32,194 +23,9 @@ export function OnboardingContactPage({ session, profile, lastProfileMandate, pr
     ...INITIAL_CREATE_PROPERTY_FORM_VALUE,
   });
 
-  // Applicant selectable cards data
-  const [propertyStates, setPropertyStates] = useState(propertyStatesData);
-  const [housingOrRoomRenting, setHousingOrRoomRenting] = useState(housingOrRoomRentingData);
-  const [housingsEntirelyOrPartiallyRented, setHousingsEntirelyOrPartiallyRented] = useState(
-    housingsEntirelyOrPartiallyRentedData
-  );
-  const [tenantSearch, setTenantSearch] = useState(tenantSearchData);
-  const [homesManagers, setHomesManagers] = useState(homesManagersData);
-
-  useEffect(() => {
-    setHomesManagers((prevState) =>
-      prevState.map((homesManager) => ({
-        ...homesManager,
-        selected: mandate?.housings_managers?.includes(homesManager.name) ? true : false,
-      }))
-    );
-    setHousingsEntirelyOrPartiallyRented((prevState) =>
-      prevState.map((item) => ({
-        ...item,
-        selected: item.name === mandate?.entirely_or_partially_rented,
-      }))
-    );
-  }, [mandate]);
-
-  useEffect(() => {
-    setPropertyStates((prevState) =>
-      prevState.map((propertyState) => ({
-        ...propertyState,
-        selected: propertyState.name === userPropertiesByMandateId[0]?.furnished,
-      }))
-    );
-
-    setHousingOrRoomRenting((prevState) =>
-      prevState.map((housingOrRoomRenting) => ({
-        ...housingOrRoomRenting,
-        selected: housingOrRoomRenting.name === userPropertiesByMandateId[0]?.housing_or_room_renting,
-      }))
-    );
-
-    setTenantSearch((prevState) =>
-      prevState.map((tenantSearch) => ({
-        ...tenantSearch,
-        selected: tenantSearch.name === userPropertiesByMandateId[0]?.tenant_search,
-      }))
-    );
-  }, [userPropertiesByMandateId]);
-
   useEffect(() => {
     console.log("Profile user profile: ", userProfile);
   }, [userProfile]);
-
-  function handleOnSelectableCardClick(cardType, cardId) {
-    switch (cardType) {
-      case (cardType = "propertyStates"):
-        setPropertyStates((prevState) => {
-          const newState = prevState.map((propertyState) => {
-            if (propertyState.id === cardId) {
-              const _userPropertiesByMandateId = userPropertiesByMandateId.map((property) => {
-                if (property.property_id === userPropertiesByMandateId[0].property_id) {
-                  return { ...property, furnished: propertyState.name };
-                } else {
-                  return property;
-                }
-              });
-              setUserPropertiesByMandateId(_userPropertiesByMandateId);
-            }
-            return {
-              ...propertyState,
-              selected: propertyState.id === cardId ? !propertyState.selected : false,
-            };
-          });
-
-          return newState;
-        });
-      case (cardType = "housingOrRoomRenting"):
-        setHousingOrRoomRenting((prevState) => {
-          const newState = prevState.map((housingOrRoomRenting) => {
-            if (housingOrRoomRenting.id === cardId) {
-              const _userPropertiesByMandateId = userPropertiesByMandateId.map((property) => {
-                if (property.property_id === userPropertiesByMandateId[0].property_id) {
-                  return { ...property, housing_or_room_renting: housingOrRoomRenting.name };
-                } else {
-                  return property;
-                }
-              });
-              setUserPropertiesByMandateId(_userPropertiesByMandateId);
-            }
-            return {
-              ...housingOrRoomRenting,
-              selected: housingOrRoomRenting.id === cardId ? !housingOrRoomRenting.selected : false,
-            };
-          });
-
-          return newState;
-        });
-      case (cardType = "tenantSearch"):
-        setTenantSearch((prevState) => {
-          const newState = prevState.map((tenantSearch) => {
-            if (tenantSearch.id === cardId) {
-              const _userPropertiesByMandateId = userPropertiesByMandateId.map((property) => {
-                if (property.property_id === userPropertiesByMandateId[0].property_id) {
-                  return { ...property, tenant_search: tenantSearch.name };
-                } else {
-                  return property;
-                }
-              });
-              setUserPropertiesByMandateId(_userPropertiesByMandateId);
-            }
-            return {
-              ...tenantSearch,
-              selected: tenantSearch.id === cardId ? !tenantSearch.selected : false,
-            };
-          });
-
-          return newState;
-        });
-      case (cardType = "homesManagers"):
-        setHomesManagers((prevState) => {
-          const newState = prevState.map((homeManager) => {
-            if (homeManager.id === cardId && mandate) {
-              let _housing_managers = mandate.housings_managers;
-              if (mandate.housings_managers !== null && homeManager.selected) {
-                _housing_managers = mandate.housings_managers.filter((manager) => manager !== homeManager.name);
-              } else if (mandate.housings_managers !== null && !homeManager.selected) {
-                _housing_managers = Array.from(new Set([...mandate.housings_managers, homeManager.name]));
-              } else {
-                _housing_managers = [homeManager.name];
-              }
-              console.log("_housing_managers", _housing_managers);
-              setMandate({
-                ...mandate,
-                housings_managers: _housing_managers,
-              });
-            }
-            return {
-              ...homeManager,
-              selected: homeManager.id === cardId ? !homeManager.selected : homeManager.selected,
-            };
-          });
-
-          return newState;
-        });
-      case (cardType = "housingsEntirelyOrPartiallyRented"):
-        setHousingsEntirelyOrPartiallyRented((prevState) => {
-          const newState = prevState.map((item) => {
-            if (item.id === cardId && mandate) {
-              setMandate({
-                ...mandate,
-                entirely_or_partially_rented: item.name,
-              });
-            }
-            return {
-              ...item,
-              selected: item.id === cardId ? !item.selected : false,
-            };
-          });
-
-          return newState;
-        });
-    }
-  }
-
-  function handleChangePropertiesByMandateId(e, propertyId) {
-    const _userPropertiesByMandateId = userPropertiesByMandateId.map((property) => {
-      if (property.property_id === propertyId) {
-        return { ...property, [e.target.name]: e.target.value };
-      } else {
-        return property;
-      }
-    });
-
-    // console.log("_userPropertiesByMandateId: ", _userPropertiesByMandateId);
-
-    setUserPropertiesByMandateId(_userPropertiesByMandateId);
-  }
-
-  function handleChangePropertyNumberOfRooms(propertyId, value) {
-    const _userPropertiesByMandateId = userPropertiesByMandateId.map((property) => {
-      if (property.property_id === propertyId) {
-        console.log("property: ", property);
-        return { ...property, number_of_rooms: value };
-      } else {
-        return property;
-      }
-    });
-
-    setUserPropertiesByMandateId(_userPropertiesByMandateId);
-  }
 
   function handleChangeUserProfile(e) {
     if (userProfile) {

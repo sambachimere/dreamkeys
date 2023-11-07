@@ -63,7 +63,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
               ))} */}
               <div className="h-full aspect-[4/3] flex items-center justify-center">
                 <Link href={`/user/owner/properties/${property.property_id}`}>
-                  {property.property_medias?.length === 0 ? (
+                  {property.property_medias?.length === 0 || !property.property_medias ? (
                     <div className="flex flex-col items-center text-grayDK text-center">
                       <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
                       <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>

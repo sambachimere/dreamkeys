@@ -148,7 +148,7 @@ export function OwnerSummaryFinances({ user }: Props) {
           </div> */}
         </div>
         <div className="space-y-5">
-          {properties.map((property) => (
+          {properties?.map((property) => (
             <PropertySummaryFinances
               key={property.property_id}
               property={property}
@@ -353,7 +353,7 @@ function PropertySummaryFinances({ property }) {
             className="w-full border-r"
           >
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-7 p-7">
-              {property?.property_medias[0]?.image_filepath ? (
+              {property?.property_medias && property?.property_medias[0]?.image_filepath ? (
                 <Image
                   src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`}
                   alt={property.property_medias[0].description}

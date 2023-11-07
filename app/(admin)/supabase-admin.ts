@@ -181,7 +181,7 @@ export async function getMandateByPropertyId(params: { propertyId: number }) {
     p_property_id: params.propertyId,
   });
 
-  console.log("getMandateByPropertyId -> data", data);
+  // console.log("getMandateByPropertyId -> data", data);
 
   if (error && status !== 406) {
     console.error(error);

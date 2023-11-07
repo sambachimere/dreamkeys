@@ -27,3 +27,55 @@ export async function getProfileLastMandate(params: {
 
   return data as Mandates["Row"];
 }
+
+export async function getProfileLastUnsignedMandate(params: {
+  profileId: Profiles["Row"]["profile_id"];
+  lastProfileMandateId: Profiles["Row"]["last_mandate_id"];
+}) {
+  const cookieStore = cookies();
+  const supabase = createClient(cookieStore);
+
+  if (!params.profileId || !params.lastProfileMandateId) {
+    console.warn("Unable to retrieve mandate: missing params");
+    return;
+  }
+
+  const { data, error, status } = await supabase //
+    .from("mandates")
+    .select("*")
+    .match({ profile_id: params.profileId, id: params.lastProfileMandateId, signed: false });
+
+  const lastProfileUnsignedMandate = data[0] ? data[0] : null;
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  // return data as Mandates["Row"][];
+  return lastProfileUnsignedMandate as Mandates["Row"];
+}
+
+export async function createMandate(params: { profileId: string }) {
+  const cookieStore = cookies();
+  const supabase = createClient(cookieStore);
+
+  if (!params.profileId) {
+    console.warn("Unable to create mandates: Missing params");
+    return;
+  }
+
+  const { data, error, status } = await supabase //
+    .from("mandates")
+    .insert({
+      profile_id: params.profileId,
+    })
+    .select()
+    .single();
+
+  if (error && status !== 406) {
+    console.warn(error);
+    throw error;
+  }
+
+  return data as Mandates["Row"];
+}

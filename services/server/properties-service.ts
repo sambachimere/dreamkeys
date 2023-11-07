@@ -24,3 +24,29 @@ export async function getUserPropertiesByMandateId(params: { userId: string; man
 
   return data as Properties["Row"][];
 }
+
+export async function createProperty(params: { userId: string; mandateId: number }) {
+  const cookiesStore = cookies();
+  const supabase = createClient(cookiesStore);
+  if (!params.userId || !params.mandateId) {
+    return console.warn("Unable to create property");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .insert({
+      owner_id: params.userId,
+      mandate_id: params.mandateId,
+    })
+    .select("*")
+    .single();
+
+  // console.log("createProperties -> data", data);
+  // console.log("createProperties -> error", error);
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as Properties["Row"];
+}

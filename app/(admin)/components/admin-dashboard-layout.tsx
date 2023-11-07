@@ -43,8 +43,6 @@ import { redirect, usePathname, useRouter } from "next/navigation";
 import { CreatePropertyModal } from "@/components/UI/Modal/CreatePropertyModal";
 import { SellPropertyModal } from "@/components/UI/Modal/SellPropertyModal";
 import { useProfilesStore } from "@/stores/ProfilesStore";
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
-import { Database } from "@/types/database/schema";
 
 const navigation = [
   { name: "Accueil", href: "/admin/dashboard", icon: HomeIcon, current: true },
@@ -67,7 +65,6 @@ export function AdminDashboardLayout({ session, children }) {
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [isCopied, setIsCopied] = useState(false);
 
   // Modals states
   const [openModal, setOpenModal] = useState(false);
@@ -86,48 +83,12 @@ export function AdminDashboardLayout({ session, children }) {
     await fetchUserProfile({ userId: session.user.id });
   }
 
-  async function copyTextToClipboard(text) {
-    if ("clipboard" in navigator) {
-      return await navigator.clipboard.writeText(text);
-    } else {
-      return document.execCommand("copy", true, text);
-    }
-  }
-
-  function handleOnDashboardSwitchClick() {
-    router.push("/user/tenant");
-  }
-
-  function handleOnSellingAHomeClick() {
-    setOpenModal(true);
-    setdisplaySellPropertyModal(true);
-    setdisplayCreatePropertyModal(false);
-  }
-
-  function handleOnAddAHomeClick() {
-    setOpenModal(true);
-    setdisplayCreatePropertyModal(true);
-    setdisplaySellPropertyModal(false);
-  }
-
   async function handleSignOut() {
     console.log("updateLastActiveDashboard --> userProfile: ", userProfile);
     try {
       await supabase.auth.signOut();
 
       router.push("/admin");
-
-      // if (userProfile?.profile_id) {
-      //   await updateUserProfileByUserId({
-      //     userId: userProfile?.profile_id,
-      //     updateParams: {
-      //       ...userProfile,
-      //       last_active_dashboard: "owner",
-      //     },
-      //   });
-      // }
-
-      // router.refresh();
     } catch (error) {
       alert("Erreur lors de la mise à jour du dashboard actif");
       console.log(error);

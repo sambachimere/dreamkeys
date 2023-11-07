@@ -93,3 +93,36 @@ export async function updateMandate(params: {
     console.warn(error);
   }
 }
+
+// TODO: move to supabase-admin.ts: should be a server action? --end
+
+export async function validateMandateSignature(params: {
+  userId: string;
+  lastProfileMandateId: Profiles["Update"]["last_mandate_id"];
+}) {
+  if (!params.userId || !params.lastProfileMandateId) {
+    console.warn("Unable to validate mandate signature: missing params");
+    return;
+  }
+
+  console.log("validateMandateSignature -> params:  ", params);
+
+  const updates = {
+    signed: true,
+    updated_at: new Date().toISOString(),
+  };
+
+  // console.log("validateMandateSignature -> updates:  ", updates);
+
+  const { error, status } = await supabase //
+    .from("mandates")
+    // .upsert(updates)
+    .update(updates)
+    .match({ profile_id: params.userId, id: params.lastProfileMandateId });
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+}
+
+// TODO: move to supabase-admin.ts: should be a server action? --end
