@@ -1,3 +1,5 @@
+import "server-only";
+
 import { getCurrentProfile } from "@/services/server/profile-service";
 import { CreatePropertyMandateSignaturePage } from "./create-property-mandate-signature-page";
 import { getSession } from "@/services/server/auth-service";
