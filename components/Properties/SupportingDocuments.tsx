@@ -418,12 +418,12 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
 
     return (
       // <div className={classNames("grid grid-cols-5 gap-4")}>
-      <div className={classNames("flex items-start gap-4 overflow-x-auto")}>
+      <div className={classNames("flex justify-between gap-4 overflow-x-auto")}>
         {_groupedDocumentsStatus.map((group, index) => (
-          <div key={`grouped-document-status-${group.title}`} className="flex flex-col">
+          <div key={`grouped-document-status-${group.title}`} className="flex flex-col w-full">
             <div
               className={classNames(
-                "flex justify-center px-10 py-4 rounded-md cursor-pointer",
+                "flex justify-center px-10 py-4 rounded-md cursor-pointer w-full",
                 // isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
                 selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200"
               )}

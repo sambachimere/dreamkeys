@@ -280,6 +280,9 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
     if (!session?.user || !mandate) return;
 
     try {
+      // const res = await fetch("/api/mandate-signature", {
+      //   method: "POST",
+      // });
       updateUserProfile();
       updateUserMandate();
       updateUserProperties();

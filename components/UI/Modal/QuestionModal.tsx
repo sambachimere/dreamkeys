@@ -1,5 +1,5 @@
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import { Dispatch, SetStateAction, useState } from "react";
+import { Dispatch, FormEvent, SetStateAction, useState } from "react";
 import { Modal } from "./Modal";
 
 type Props = {
@@ -9,11 +9,33 @@ type Props = {
 };
 
 export function QuestionModal({ openModal, setOpenModal, onXMarkIconClick }: Props) {
-  const [question, setQuestion] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
-  function handleSubmit(e) {
-    // // console.log("homeToSellInfos: ", question);
-    onXMarkIconClick(e);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setLoading(true);
+
+    try {
+      const formData = new FormData(event.currentTarget);
+
+      // console.log("QuestionModal -> formData", formData.get("question"));
+
+      const response = await fetch("/api/question", {
+        method: "POST",
+        body: formData,
+      });
+
+      const result = await response.json();
+
+      // console.log(result);
+    } catch (error) {
+      console.error(error);
+      throw new Error(error);
+    } finally {
+      setLoading(false);
+      setSuccess(true);
+    }
   }
 
   return (
@@ -30,29 +52,46 @@ export function QuestionModal({ openModal, setOpenModal, onXMarkIconClick }: Pro
             aria-hidden="true"
           />
         </div>
-        <div className="space-y-5 pb-5 px-5">
-          <div className="text-center text-xl">
-            <p className="text-greenDK">Posez-nous votre question !</p>
-            {/* <p>DreamKeys gère la vente pour vous !</p> */}
-          </div>
-
-          <div className="w-full space-y-2">
-            <label className="font-semibold">Votre question</label>
-            <textarea
-              name="additional_informations"
-              rows={5}
-              value={question}
-              placeholder="Peut-on candidater à plusieurs appartements ?"
-              onChange={(e) => setQuestion(e.target.value)}
-              className="rounded-[8px] w-full border border-grayDK"
-            />
-          </div>
-          <div className="flex justify-center">
-            <button onClick={(e) => handleSubmit(e)} className="bg-greenDK px-10 py-5 text-white rounded-full">
-              Envoyer votre question
+        {success ? (
+          <div className="flex flex-col gap-5 pb-5 px-5">
+            <div className="text-center text-xl">
+              <p className="text-greenDK">Votre question a bien été envoyée !</p>
+            </div>
+            <div className="text-center">
+              <p className="text-grayDK text-lg">Nous vous répondrons par email dans les plus brefs délais.</p>
+            </div>
+            <button onClick={() => setSuccess(false)} className="bg-greenDK px-10 py-5 text-white rounded-full">
+              Envoyer une autre question
             </button>
           </div>
-        </div>
+        ) : (
+          <div className="space-y-5 pb-5 px-5">
+            <div className="text-center text-xl">
+              <p className="text-greenDK">Posez-nous votre question !</p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+              <div className="flex flex-col gap-1">
+                <label className="font-semibold">Votre question</label>
+                <textarea
+                  name="question"
+                  rows={5}
+                  placeholder="Peut-on candidater à plusieurs appartements ?"
+                  className="rounded-[8px] w-full border border-grayDK"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="bg-greenDK px-10 py-5 text-white rounded-full"
+                aria-disabled={loading}
+                disabled={loading}
+              >
+                {loading ? "Envoi en cours..." : "Envoyer votre question"}
+              </button>
+            </form>
+          </div>
+        )}
       </div>
     </Modal>
   );

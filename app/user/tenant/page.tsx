@@ -32,7 +32,7 @@ export default async function Page() {
 
   const profile = await getCurrentProfile({ userId: session.user.id });
 
-  console.log("updatedTenants", updatedTenants);
+  // console.log("updatedTenants", updatedTenants);
 
   return <TenantHomePage tenantFile={tenantFile} tenants={updatedTenants} userProfile={profile} applications={applications} />;
 }
