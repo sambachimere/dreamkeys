@@ -4,41 +4,54 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
-import { useProfilesStore } from "@/stores/ProfilesStore";
 import { updateUserProfileByUserId, verifyUserPassword } from "@/services/client/ProfileService";
 import { useRouter } from "next/navigation";
+import { DeleteAccount } from "./delete-account";
+import { toast } from "@/components/UI/use-toast";
+import { set } from "date-fns";
 
 type ErrorsType = {
-  currentPassword?: string;
+  invalidCurrentPassword?: string;
   confirmationNewPassword?: string;
+  emailUpdate?: string;
 };
 
-export const UserEditProfilePage = ({ session }) => {
+export const TenantEditProfilePage = ({ session, profile }) => {
   const router = useRouter();
   const supabase = createClient();
-  const [openDeleteAccordion, setOpenDeleteAccordion] = useState(false);
-  const [userProfile, setUserProfile, fetchUserProfile] = useProfilesStore((state) => [
-    state.userProfile,
-    state.setUserProfile,
-    state.fetchUserProfile,
-  ]);
+  // const [openDeleteAccordion, setOpenDeleteAccordion] = useState(false);
+
+  const [loading, setLoading] = useState(false);
+  const [userProfile, setUserProfile] = useState(profile);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmNewPassword, setConfirmNewPassword] = useState("");
   const [errors, setErrors] = useState<ErrorsType>({});
+  const [updateEmailSent, setUpdateEmailSent] = useState(false);
+  const [passwordUpdated, setPasswordUpdated] = useState(false);
 
   useEffect(() => {
-    if (!session?.user?.id) {
-      console.log("no session");
-      return;
+    if (!session) {
+      router.push("/");
     }
 
-    initialLoad();
-  }, [session]);
+    const { email } = session?.user;
+    // console.log("email coming from session: ", email);
 
-  async function initialLoad() {
-    await fetchUserProfile({ userId: session?.user?.id });
-  }
+    if (userProfile?.email !== email) {
+      updateUserProfileByUserId({
+        userId: session?.user?.id,
+        updateParams: {
+          email,
+        },
+      });
+
+      setUserProfile({
+        ...userProfile,
+        email,
+      });
+    }
+  }, [session]);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -51,37 +64,80 @@ export const UserEditProfilePage = ({ session }) => {
   }
 
   async function updateProfile() {
-    const isPasswordValid = await checkPassword();
+    setLoading(true);
+    const isPasswordValid = await checkCurrentPassword();
     if (!isPasswordValid) {
-      setErrors({ ...errors, currentPassword: "Mot de passe incorrect" });
+      setLoading(false);
       return;
     }
 
     try {
-      await updateUserProfileByUserId({
+      updateUserProfileByUserId({
         userId: session?.user?.id,
         updateParams: {
-          ...userProfile,
+          first_name: userProfile?.first_name,
+          last_name: userProfile?.last_name,
+          phone_number: userProfile?.phone_number,
         },
       });
 
-      if (newPassword && newPassword === confirmNewPassword) {
-        console.log("newPassword: ", newPassword);
-        await supabase.auth.updateUser({ password: newPassword });
-      } else if (newPassword && newPassword !== confirmNewPassword) {
-        setErrors({ ...errors, confirmationNewPassword: "Les mots de passe ne correspondent pas" });
+      if (userProfile?.email !== session?.user?.email) {
+        const { data, error } = await supabase.auth.updateUser({ email: userProfile?.email });
+        // console.log("TenantEditProfilePage update email data: ", data);
+        if (data) {
+          setUpdateEmailSent(true);
+        } else if (error) {
+          // console.error("error updating user email: ", error);
+          setErrors({ ...errors, emailUpdate: "Erreur lors de la mise à jour de l'email" });
+          setLoading(false);
+        }
       }
 
-      alert("Profile updated!");
+      if (newPassword && newPassword === confirmNewPassword) {
+        // console.log("newPassword: ", newPassword);
+        const { error } = await supabase.auth.updateUser({ password: newPassword });
+        if (error) {
+          // console.error("error updating password: ", error);
+          setErrors({ ...errors, confirmationNewPassword: "Erreur lors de la mise à jour du mot de passe" });
+          setLoading(false);
+        } else {
+          setNewPassword("");
+          setConfirmNewPassword("");
+          setCurrentPassword("");
+          setPasswordUpdated(true);
+        }
+      } else if (newPassword && newPassword !== confirmNewPassword) {
+        setErrors({ ...errors, confirmationNewPassword: "Les mots de passe ne correspondent pas" });
+        setLoading(false);
+      }
+
+      if (errors?.emailUpdate || errors?.confirmationNewPassword) {
+        return;
+      }
+
+      toast({
+        title: "Profil mis à jour",
+      });
+
+      setErrors({});
     } catch (error) {
-      alert("Error updating the profile!");
+      toast({
+        title: "Erreur lors de la mise à jour du profil",
+        variant: "orange",
+      });
+    } finally {
+      setLoading(false);
     }
   }
 
-  async function checkPassword() {
+  async function checkCurrentPassword() {
     try {
       const verifyPassword = await verifyUserPassword({ password: currentPassword });
-      console.log("verifyPassword: ", verifyPassword);
+      // console.log("verifyPassword: ", verifyPassword);
+      if (!verifyPassword) {
+        setErrors({ ...errors, invalidCurrentPassword: "Mot de passe incorrect" });
+      }
+
       return verifyPassword;
     } catch (error) {
       console.log("error: ", error);
@@ -146,6 +202,13 @@ export const UserEditProfilePage = ({ session }) => {
                     onChange={handleChange}
                     className="rounded-full w-full border border-grayDK"
                   />
+                  {errors?.emailUpdate && <p className="text-red-500">{errors?.emailUpdate}</p>}
+                  {updateEmailSent && (
+                    <p className="text-greenDK">
+                      Des emails de confirmations ont été envoyés à <span className="underline">{userProfile?.email}</span>, ainsi
+                      qu'à votre <span className="underline">nouvelle adresse</span>. Merci de la confirmer d'ici 24h.
+                    </p>
+                  )}
                 </div>
                 <div className="w-full space-y-2">
                   <label className="font-semibold">Numéro de téléphone</label>
@@ -172,6 +235,7 @@ export const UserEditProfilePage = ({ session }) => {
                     onChange={(e) => setNewPassword(e.target.value)}
                     className="rounded-full w-full border border-grayDK"
                   />
+                  {passwordUpdated && <p className="text-greenDK">Mot de passe mis à jour</p>}
                 </div>
                 <div className="w-full space-y-2">
                   <label className="font-semibold">Confirmation du nouveau mot de passe</label>
@@ -197,24 +261,25 @@ export const UserEditProfilePage = ({ session }) => {
                   <label className="font-semibold">Mot de passe</label>
                   <input
                     type="password"
-                    name="currentPassword"
+                    name="invalidCurrentPassword"
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
                     className="rounded-full w-full border border-grayDK"
                   />
                 </div>
               </div>
-              {errors?.currentPassword && <p className="text-red-500">{errors?.currentPassword}</p>}
+              {errors?.invalidCurrentPassword && <p className="text-red-500">{errors?.invalidCurrentPassword}</p>}
             </div>
           </div>
           <div className="flex justify-end">
             <button onClick={updateProfile} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
-              Enregistrer les modifications
+              {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
             </button>
           </div>
         </div>
 
-        <div
+        <DeleteAccount session={session} userProfile={userProfile} />
+        {/* <div
           className="border-l-8 border-orange-600 rounded-md shadow-shadowDK cursor-pointer"
           onClick={() => setOpenDeleteAccordion(!openDeleteAccordion)}
         >
@@ -246,7 +311,7 @@ export const UserEditProfilePage = ({ session }) => {
               </button>
             </div>
           ) : null}
-        </div>
+        </div> */}
       </div>
     </>
   );

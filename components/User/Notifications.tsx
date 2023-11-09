@@ -2,10 +2,15 @@ import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 import { Toggler } from "@/components/UI/Toggler";
 import { useEffect, useState } from "react";
+import { updateUserProfileByUserId } from "@/services/client/ProfileService";
+import { toast } from "../UI/use-toast";
 
-type Props = {};
+type Props = {
+  session: any;
+  profile: any;
+};
 
-export function Notifications({}: Props) {
+export function Notifications({ session, profile }: Props) {
   const [housingInformationAlerts, setHousingInformationAlerts] = useState({ show: false, email: false, push: false });
   const [tenantSearchAlerts, setTenantSearchAlerts] = useState({ show: false, email: false, sms: false, push: false });
   const [balanceAndPaymentAlerts, setBalanceAndPaymentAlerts] = useState({ show: false, email: false, sms: false, push: false });
@@ -33,11 +38,36 @@ export function Notifications({}: Props) {
     sms: false,
     push: false,
   });
-  const [phone_number, setTel] = useState("");
+  const [userProfile, setUserProfile] = useState(profile);
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    // // console.log(housingInformationAlerts);
-  }, [housingInformationAlerts]);
+  // useEffect(() => {
+  //   console.log(housingInformationAlerts);
+  // }, [housingInformationAlerts]);
+
+  async function updateProfile() {
+    setLoading(true);
+
+    try {
+      updateUserProfileByUserId({
+        userId: session?.user?.id,
+        updateParams: {
+          ...userProfile,
+        },
+      });
+
+      toast({
+        title: "Profil mis à jour",
+      });
+    } catch (error) {
+      toast({
+        title: "Erreur lors de la mise à jour du profil. Veuillez réessayer ou nous contacter.",
+        variant: "orange",
+      });
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <>
@@ -177,8 +207,8 @@ export function Notifications({}: Props) {
               <input
                 type="tel"
                 name="phone_number"
-                value={phone_number}
-                onChange={(e) => setTel(e.target.value)}
+                value={userProfile?.phone_number}
+                onChange={(e) => setUserProfile({ ...userProfile, phone_number: e.target.value })}
                 className="rounded-full w-full border border-grayDK"
               />
             </div>
@@ -186,8 +216,8 @@ export function Notifications({}: Props) {
         </form>
       </div>
       <div className="flex justify-end">
-        <button onClick={() => {}} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
-          Enregistrer les préférences
+        <button onClick={updateProfile} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+          {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
         </button>
       </div>
     </>

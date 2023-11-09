@@ -1,18 +1,18 @@
 "use client";
 
-import Account from "@/components/User/Account";
+import { Account } from "@/components/User/Account";
 import { Tabs } from "@/components/UI/Tabs";
 import { Notifications } from "@/components/User/Notifications";
 
-export const AccountPage = ({ session }) => {
+export const OwnerEditProfilePage = ({ session, profile }) => {
   const tabsData = [
     {
       label: "Notifications",
-      content: <Notifications />,
+      content: <Notifications session={session} profile={profile} />,
     },
     {
       label: "Mon compte",
-      content: <Account session={session} />,
+      content: <Account session={session} profile={profile} />,
     },
   ];
 

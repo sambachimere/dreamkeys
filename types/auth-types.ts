@@ -3,4 +3,5 @@ export enum AuthenticationErrors {
   SIGN_UP_ERROR = "Could not authenticate user",
   PASSWORDS_DO_NOT_MATCH = "Passwords do not match",
   SUCCESSFUL_SIGN_UP = "Check email to continue sign in process",
+  TO_BE_DELETED = "User is to be deleted",
 }
