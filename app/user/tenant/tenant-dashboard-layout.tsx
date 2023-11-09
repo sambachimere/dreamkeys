@@ -57,7 +57,7 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
 
   function handleOnDashboardSwitchClick() {
     if (!userProfile?.onboarding_completed) {
-      router.push("/user/tenant/onboarding/your-property");
+      router.push(userProfile?.current_create_property_page);
     } else {
       router.push("/user/owner");
     }
