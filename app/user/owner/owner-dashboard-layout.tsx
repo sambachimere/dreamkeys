@@ -568,7 +568,9 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                   </div>
                 </div>
 
-                <button className="hidden sm:block py-2 opacity-40 cursor-not-allowed">Mon dashboard locataire</button>
+                <button onClick={handleOnDashboardSwitchClick} className="hidden sm:block py-2 ">
+                  Mon dashboard locataire
+                </button>
                 <button className="hidden sm:block py-2 opacity-40 cursor-not-allowed">Mettre en vente un logement</button>
                 <button className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 opacity-40 cursor-not-allowed">
                   Ajouter un logement

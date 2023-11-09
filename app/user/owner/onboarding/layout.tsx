@@ -7,5 +7,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
 
   const profile = await getCurrentProfile({ userId: session.user.id });
 
+  // console.log("layout.tsx -> profile", profile);
+
   return <OnboardingLayout profile={profile}>{children}</OnboardingLayout>;
 }

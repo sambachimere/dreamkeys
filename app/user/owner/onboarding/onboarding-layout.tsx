@@ -27,7 +27,7 @@ export function OnboardingLayout({ children, profile }: { children: React.ReactN
   async function redirectAndUpdateUserLastOnboardingPage(route) {
     try {
       await updateUserProfileByUserId({
-        userId: profile.user_id,
+        userId: profile.profile_id,
         updateParams: {
           ...profile,
           last_onboarding_page: route,

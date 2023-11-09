@@ -75,9 +75,9 @@ export async function updateUserProfileByUserId({ userId, updateParams }: { user
     updated_at: new Date().toISOString(),
   };
 
+  console.log("updateUserProfileByUserId -> userId", userId);
+  console.log("updateUserProfileByUserId -> updateParams", updateParams);
   // console.log("updateUserProfileByUserId -> updates", updates);
-
-  // console.log("updates", updates);
 
   const { data, error, status } = await supabase //
     .from("profiles")
