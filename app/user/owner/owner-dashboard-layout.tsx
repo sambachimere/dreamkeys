@@ -103,23 +103,16 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
     router.push("/user/tenant");
   }
 
+  // TODO?
   function handleOnSellingAHomeClick() {
     setOpenModal(true);
     setdisplaySellPropertyModal(true);
     setdisplayCreatePropertyModal(false);
   }
 
-  function handleOnAddAHomeClick() {
-    setOpenModal(true);
-    setdisplayCreatePropertyModal(true);
-    setdisplaySellPropertyModal(false);
-  }
-
   async function handleSignOut() {
-    console.log("updateLastActiveDashboard --> userProfile: ", userProfile);
+    // console.log("updateLastActiveDashboard --> userProfile: ", userProfile);
     try {
-      await supabase.auth.signOut();
-
       const _updateProfile = !userProfile.onboarding_completed
         ? { ...userProfile, last_onboarding_page: pathname, last_active_dashboard: "owner" }
         : { ...userProfile, last_active_dashboard: "owner" };
@@ -130,7 +123,10 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
         },
       });
 
-      router.refresh();
+      await supabase.auth.signOut();
+
+      router.push("/");
+      // router.refresh();
     } catch (error) {
       alert("Erreur lors de la mise à jour du dashboard actif");
       console.log(error);

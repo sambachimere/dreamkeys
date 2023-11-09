@@ -1,11 +1,16 @@
 "use client";
 
-import { Account } from "@/components/User/Account";
 import { Tabs } from "@/components/UI/Tabs";
-import { Notifications } from "@/components/User/Notifications";
+import { BankDetailsAndSubscriptions } from "@/app/user/owner/edit/bank-details-and-subscriptions";
+import { Notifications } from "@/app/user/owner/edit/notifications";
+import { Account } from "@/app/user/owner/edit/account";
 
 export const OwnerEditProfilePage = ({ session, profile }) => {
   const tabsData = [
+    {
+      label: "Rib et offres",
+      content: <BankDetailsAndSubscriptions session={session} profile={profile} />,
+    },
     {
       label: "Notifications",
       content: <Notifications session={session} profile={profile} />,

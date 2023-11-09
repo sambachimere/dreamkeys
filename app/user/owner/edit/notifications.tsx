@@ -3,7 +3,7 @@ import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import { Toggler } from "@/components/UI/Toggler";
 import { useEffect, useState } from "react";
 import { updateUserProfileByUserId } from "@/services/client/ProfileService";
-import { toast } from "../UI/use-toast";
+import { toast } from "../../../../components/UI/use-toast";
 
 type Props = {
   session: any;
@@ -82,7 +82,7 @@ export function Notifications({ session, profile }: Props) {
                 setHousingInformationAlerts({ ...housingInformationAlerts, show: !housingInformationAlerts.show })
               }
               emailEnabled={housingInformationAlerts.email}
-              smsEnabled={false}
+              smsEnabled={null}
               pushEnabled={housingInformationAlerts.push}
               setEmailEnabled={() =>
                 setHousingInformationAlerts({ ...housingInformationAlerts, email: !housingInformationAlerts.email })
@@ -136,7 +136,7 @@ export function Notifications({ session, profile }: Props) {
                 setAlertsAdministrativeDocuments({ ...alertsAdministrativeDocuments, show: !alertsAdministrativeDocuments.show })
               }
               emailEnabled={alertsAdministrativeDocuments.email}
-              smsEnabled={false}
+              smsEnabled={null}
               pushEnabled={alertsAdministrativeDocuments.push}
               setEmailEnabled={() =>
                 setAlertsAdministrativeDocuments({
@@ -172,7 +172,7 @@ export function Notifications({ session, profile }: Props) {
               alerts={alertsBenefits}
               showAlerts={() => setAlertsBenefits({ ...alertsBenefits, show: !alertsBenefits.show })}
               emailEnabled={alertsBenefits.email}
-              smsEnabled={false}
+              smsEnabled={null}
               pushEnabled={alertsBenefits.push}
               setEmailEnabled={() => setAlertsBenefits({ ...alertsBenefits, email: !alertsBenefits.email })}
               setPushEnabled={() => setAlertsBenefits({ ...alertsBenefits, push: !alertsBenefits.push })}
@@ -186,7 +186,7 @@ export function Notifications({ session, profile }: Props) {
               alerts={alertsPreferences}
               showAlerts={() => setAlertsPreferences({ ...alertsPreferences, show: !alertsPreferences.show })}
               emailEnabled={alertsPreferences.email}
-              smsEnabled={false}
+              smsEnabled={null}
               pushEnabled={alertsPreferences.push}
               setEmailEnabled={() => setAlertsPreferences({ ...alertsPreferences, email: !alertsPreferences.email })}
               setPushEnabled={() => setAlertsPreferences({ ...alertsPreferences, push: !alertsPreferences.push })}
@@ -217,7 +217,7 @@ export function Notifications({ session, profile }: Props) {
       </div>
       <div className="flex justify-end">
         <button onClick={updateProfile} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
-          {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
+          {loading ? "Enregistrement en cours..." : "Enregistrer les préférences"}
         </button>
       </div>
     </>
