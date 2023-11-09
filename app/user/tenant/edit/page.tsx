@@ -1,8 +1,11 @@
 import { getSession } from "@/services/server/auth-service";
-import { UserEditProfilePage } from "./UserEditProfilePage";
+import { TenantEditProfilePage } from "./tenant-edit-profile-page";
+import { getCurrentProfile } from "@/services/server/profile-service";
 
 export default async function Page() {
   const session = await getSession();
 
-  return <UserEditProfilePage session={session} />;
+  const userProfile = await getCurrentProfile({ userId: session.user.id });
+
+  return <TenantEditProfilePage session={session} profile={userProfile} />;
 }

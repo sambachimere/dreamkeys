@@ -79,7 +79,9 @@ export async function signUp(prevState: string | undefined, formData: FormData) 
 
 function redirectSignedInUser(user) {
   console.log("actions.ts -> redirectSignedInUser", user);
-  if (user?.first_connection) {
+  if (user?.to_be_deleted) {
+    return AuthenticationErrors.TO_BE_DELETED;
+  } else if (user?.first_connection) {
     return redirect("/user/premiere-connexion");
   } else if (user?.last_active_dashboard === "owner" && !user?.onboarding_completed) {
     return redirect(user.last_onboarding_page);

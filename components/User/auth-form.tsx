@@ -141,6 +141,30 @@ function SignInForm({ showForgetPassword, showSignUp }) {
   const [code, action] = useFormState(signIn, undefined);
   const { pending } = useFormStatus();
 
+  function displayError() {
+    if (code === AuthenticationErrors.SIGN_IN_ERROR) {
+      return (
+        <div className="flex h-8 items-end space-x-1">
+          <ExclamationCircleIcon className="h-5 w-5 text-red-500" />
+          <p aria-live="polite" className="text-sm text-red-500">
+            Email ou mot de passe incorrect
+          </p>
+        </div>
+      );
+    } else if (code === AuthenticationErrors.TO_BE_DELETED) {
+      return (
+        <div className="flex h-8 items-end space-x-1">
+          <ExclamationCircleIcon className="h-5 w-5 text-red-500" />
+          <p aria-live="polite" className="text-sm text-red-500">
+            Votre compte a été supprimé. Veuillez nous contacter pour plus d'informations.
+          </p>
+        </div>
+      );
+    } else {
+      return null;
+    }
+  }
+
   return (
     <div className="flex flex-col gap-5">
       <p className="font-semibold text-lg sm:text-2xl  text-greenDK">Connexion</p>
@@ -168,14 +192,15 @@ function SignInForm({ showForgetPassword, showSignUp }) {
         <button aria-disabled={pending} className="p-4 bg-greenDK text-white rounded-[8px] sm:text-lg disabled:opacity-90">
           {pending ? "Connexion..." : "Accéder à mon compte"}
         </button>
-        {code === AuthenticationErrors.SIGN_IN_ERROR && (
+        {/* {code === AuthenticationErrors.SIGN_IN_ERROR && (
           <div className="flex h-8 items-end space-x-1">
             <ExclamationCircleIcon className="h-5 w-5 text-red-500" />
             <p aria-live="polite" className="text-sm text-red-500">
               Email ou mot de passe incorrect
             </p>
           </div>
-        )}
+        )} */}
+        {displayError()}
       </form>
       <button onClick={showForgetPassword} className="text-greenDK underline text-xs sm:text-sm">
         Mot de passe oublié

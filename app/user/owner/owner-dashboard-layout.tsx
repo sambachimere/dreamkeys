@@ -265,18 +265,18 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                               )}
                             </li>
                             <li className="p-2">
-                              {!userProfile?.onboarding_completed ? (
+                              {/* {!userProfile?.onboarding_completed ? (
                                 <button className="opacity-40 py-2  transition px-5 border border-greenDK text-center text-greenDK text-sm leading-normal font-semibold">
                                   Mon dashboard locataire
                                 </button>
-                              ) : (
-                                <button
-                                  onClick={handleOnDashboardSwitchClick}
-                                  className="py-2 hover:text-greenDK transition px-5 border border-greenDK text-center text-greenDK text-sm leading-normal font-semibold"
-                                >
-                                  Mon dashboard locataire
-                                </button>
-                              )}
+                              ) : ( */}
+                              <button
+                                onClick={handleOnDashboardSwitchClick}
+                                className="py-2 hover:text-greenDK transition px-5 border border-greenDK text-center text-greenDK text-sm leading-normal font-semibold"
+                              >
+                                Mon dashboard locataire
+                              </button>
+                              {/* )} */}
                             </li>
                           </ul>
                         </li>
