@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/client";
 
 import { Database } from "@/types/database/schema";
 import { getCurrentProfile, getProfileByUserId } from "./ProfileService";
+import { Properties } from "./PropertiesService";
 
 export type Mandates = Database["public"]["Tables"]["mandates"];
 export type Profiles = Database["public"]["Tables"]["profiles"];
@@ -85,9 +86,37 @@ export async function updateMandate(params: {
 
   const { error, status } = await supabase //
     .from("mandates")
-    .upsert(updates)
+    .update(updates)
     .eq("profile_id", params.userId)
     .eq("id", params.lastProfileMandateId);
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+}
+
+export async function updateUserMandate(params: {
+  userId: string;
+  mandateId: Properties["Row"]["mandate_id"];
+  updates: Mandates["Update"];
+}) {
+  if (!params.userId || !params.updates || !params.mandateId) {
+    console.warn("Unable to update mandate: missing params");
+    return;
+  }
+
+  const updates = {
+    ...params.updates,
+    updated_at: new Date().toISOString(),
+  };
+
+  // console.log("updateMandate -> updates:  ", updates);
+
+  const { error, status } = await supabase //
+    .from("mandates")
+    .update(updates)
+    .eq("profile_id", params.userId)
+    .eq("id", params.mandateId);
 
   if (error && status !== 406) {
     console.warn(error);

@@ -14,7 +14,7 @@ export default async function Page() {
     profileId: profile.profile_id,
     lastProfileMandateId: profile.last_mandate_id,
   });
-  // console.log("/user/owner/onboarding/your-property -> lastProfileMandate", lastProfileMandate);
+  console.log("/user/owner/onboarding/your-property -> lastProfileMandate", lastProfileMandate);
 
   const properties = await getUserPropertiesByMandateId({
     userId: session.user.id,

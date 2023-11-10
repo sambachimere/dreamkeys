@@ -79,3 +79,24 @@ export async function createMandate(params: { profileId: string }) {
 
   return data as Mandates["Row"];
 }
+
+export async function getUserSignedMandatesWithProperties(params: { userId: string }) {
+  const cookieStore = cookies();
+  const supabase = createClient(cookieStore);
+
+  if (!params.userId) {
+    console.warn("Unable to retrieve mandates: missing params");
+    return;
+  }
+
+  const { data, error, status } = await supabase.rpc("get_signed_mandates_with_properties", {
+    p_profile_id: params.userId,
+  });
+  // .order("created_at", { ascending: false });
+
+  if (error && status !== 406) {
+    console.warn(error);
+  }
+
+  return data as Mandates["Row"][];
+}

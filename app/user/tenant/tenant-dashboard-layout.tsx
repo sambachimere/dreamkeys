@@ -76,21 +76,20 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
   }
 
   async function handleSignOut() {
-    console.log("updateLastActiveDashboard --> userProfile: ", userProfile);
+    // console.log("updateLastActiveDashboard --> userProfile: ", userProfile);
     try {
+      await updateUserProfileByUserId({
+        userId: userProfile?.profile_id,
+        updateParams: {
+          ...userProfile,
+          last_active_dashboard: "tenant",
+        },
+      });
+
       await supabase.auth.signOut();
 
-      if (userProfile) {
-        await updateUserProfileByUserId({
-          userId: userProfile?.profile_id,
-          updateParams: {
-            ...userProfile,
-            last_active_dashboard: "tenant",
-          },
-        });
-      }
-
-      router.refresh();
+      router.push("/");
+      // router.refresh();
     } catch (error) {
       alert("Erreur lors de la mise à jour du dashboard actif");
       console.log(error);

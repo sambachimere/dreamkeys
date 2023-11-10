@@ -163,8 +163,6 @@ export const Account = ({ session, profile }) => {
   return (
     <>
       <div className="m-5 space-y-10">
-        <h1 className="text-3xl sm:text-5xl font-semibold">Mon compte</h1>
-
         <div>
           <div className="shadow-shadowDK rounded-[8px]">
             <div className="p-10 space-y-5">
@@ -277,7 +275,7 @@ export const Account = ({ session, profile }) => {
           </div>
         </div>
 
-        <DeleteAccount session={session} userProfile={userProfile} />
+        {/* <DeleteAccount session={session} userProfile={userProfile} /> */}
       </div>
     </>
   );
