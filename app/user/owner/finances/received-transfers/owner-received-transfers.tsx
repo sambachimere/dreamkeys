@@ -1,15 +1,14 @@
-import { useEffect, useState } from "react";
+"use client";
+
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
-import { getOwnerGains } from "@/services/client/PaymentsService";
 import { formatDate } from "@/lib/utils";
 
 type Props = {
-  user: any;
   gains: any[];
 };
 
-export function OwnerReceivedTransfers({ user, gains }: Props) {
+export function OwnerReceivedTransfers({ gains }: Props) {
   return (
     <div>
       <div className="space-y-3">

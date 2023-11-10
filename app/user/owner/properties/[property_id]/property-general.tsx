@@ -1,13 +1,13 @@
-import { usePropertiesStore } from "@/stores/PropertiesStore";
+"use client";
+
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { formatDate, calculateAge } from "@/lib/utils";
 import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Loader } from "../UI/Loader/Loader";
 import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
-import { InfosStatusBadge } from "./InfosStatusBadge";
+import { InfosStatusBadge } from "../../../../../components/Properties/InfosStatusBadge";
 import {
   DocumentStatus,
   getDocumentStatusCount,
@@ -17,13 +17,8 @@ import {
 import { useRouter } from "next/navigation";
 import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
 
-export function PropertyGeneral({ propertyId, validatedApplication }: { propertyId: number; validatedApplication?: any }) {
+export function PropertyGeneral({ property, validatedApplication }: { property: any; validatedApplication?: any }) {
   // const router = useRouter();
-  const [selectedProperty, isSelectedPropertyLoading, setCurrentPropertyTabIndex] = usePropertiesStore((state) => [
-    state.selectedProperty,
-    state.isSelectedPropertyLoading,
-    state.setCurrentPropertyTabIndex,
-  ]);
 
   const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
   // temp-error-type-fix?
@@ -46,11 +41,11 @@ export function PropertyGeneral({ propertyId, validatedApplication }: { property
   });
 
   useEffect(() => {
-    if (!selectedProperty) return;
+    if (!property) return;
 
-    getCurrentPropertyInfoStatus(selectedProperty);
-    getCurrentPropertyDocumentsStatus(selectedProperty);
-  }, [selectedProperty]);
+    getCurrentPropertyInfoStatus(property);
+    getCurrentPropertyDocumentsStatus(property);
+  }, [property]);
 
   function getCurrentPropertyInfoStatus(property: PropertiesWithAllRelations) {
     const _infosStatus = getPropertyInfosStatus(property);
@@ -110,22 +105,22 @@ export function PropertyGeneral({ propertyId, validatedApplication }: { property
   }
 
   function isTransferInfoComplete() {
-    if (!selectedProperty) return false;
-    if (!selectedProperty.property_manager_type) return false;
+    if (!property) return false;
+    if (!property.property_manager_type) return false;
 
     const _isTransferInfoComplete =
-      selectedProperty.property_manager_type === PropertyManagerTypes.AGENCY
+      property.property_manager_type === PropertyManagerTypes.AGENCY
         ? // agency info
-          selectedProperty.agency_address &&
-          selectedProperty.agency_name &&
-          selectedProperty.agent_fullname &&
-          selectedProperty.agent_email &&
-          selectedProperty.agent_phone_number &&
+          property.agency_address &&
+          property.agency_name &&
+          property.agent_fullname &&
+          property.agent_email &&
+          property.agent_phone_number &&
           // mandate infos
-          selectedProperty.agency_mandate_cancellation_step &&
-          selectedProperty.when_to_contact_previous_agency &&
-          selectedProperty.when_to_terminate_current_mandate &&
-          (selectedProperty.mandate_signature_date || selectedProperty.forget_mandate_signature_date)
+          property.agency_mandate_cancellation_step &&
+          property.when_to_contact_previous_agency &&
+          property.when_to_terminate_current_mandate &&
+          (property.mandate_signature_date || property.forget_mandate_signature_date)
         : true;
 
     return Boolean(_isTransferInfoComplete);
@@ -138,19 +133,11 @@ export function PropertyGeneral({ propertyId, validatedApplication }: { property
     return Object.values(documentStatusCounts).every((count) => count == 0);
   }
 
-  if (isSelectedPropertyLoading) {
-    return (
-      <div className="flex items-center justify-center w-full h-full">
-        <Loader />
-      </div>
-    );
-  }
-
   return (
-    <div>
+    <div className="mt-4">
       <div className="mb-5">
         <p className="text-lg font-semibold mb-2">Statut du logement</p>
-        {selectedProperty.is_rented ? (
+        {property.is_rented ? (
           <>
             <h1 className="text-greenDK text-lg underline mb-2">
               Votre logement est en location depuis le {formatDate(validatedApplication.application_rental_start_date)}
@@ -270,7 +257,7 @@ export function PropertyGeneral({ propertyId, validatedApplication }: { property
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-6">
           {!isTransferComplete() && (
             <Link
-              href={`/user/owner/properties/${propertyId}/transfer`}
+              href={`/user/owner/properties/${property.property_id}/transfer`}
               className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2"
             >
               <div className="flex items-center space-x-3">
@@ -285,10 +272,7 @@ export function PropertyGeneral({ propertyId, validatedApplication }: { property
           )}
 
           {!isTransferInfoComplete() && (
-            <div
-              className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 cursor-pointer"
-              onClick={() => setCurrentPropertyTabIndex(0)}
-            >
+            <div className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 cursor-pointer">
               <div className="flex items-center space-x-3">
                 <p className="text-orangeDK text-4xl">1</p>
                 <p>transfert en attente de justificatifs</p>
@@ -301,10 +285,7 @@ export function PropertyGeneral({ propertyId, validatedApplication }: { property
           )}
 
           {!isPropertyInfoComplete() && (
-            <div
-              className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 cursor-pointer"
-              onClick={() => setCurrentPropertyTabIndex(0)}
-            >
+            <div className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 cursor-pointer">
               <div className="flex items-center space-x-3">
                 <p className="text-orangeDK text-4xl">1</p>
                 <p>lot en attente d'informations</p>
@@ -317,10 +298,7 @@ export function PropertyGeneral({ propertyId, validatedApplication }: { property
           )}
 
           {!isPropertyDocumentProofComplete() && (
-            <div
-              className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 cursor-pointer"
-              onClick={() => setCurrentPropertyTabIndex(1)}
-            >
+            <div className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 cursor-pointer">
               <div className="flex items-center space-x-3">
                 <p className="text-orangeDK text-4xl">1</p>
                 <p>lot en attente de justificatif</p>

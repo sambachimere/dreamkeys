@@ -73,7 +73,7 @@ export const NotificationsPage = () => {
       <div className="m-4 space-y-5">
         <div className="text-3xl">Centre de notifications</div>
 
-        <div className="flex flex-wrap items-centers gap-3">
+        {/* <div className="flex flex-wrap items-centers gap-3">
           <div>
             <div className="relative">
               <button
@@ -151,7 +151,7 @@ export const NotificationsPage = () => {
             />
             <label htmlFor="notRead">Non lues uniquement</label>
           </div>
-        </div>
+        </div> */}
         <div>
           {[1, 2, 3].map((item) => (
             <Link href="#">

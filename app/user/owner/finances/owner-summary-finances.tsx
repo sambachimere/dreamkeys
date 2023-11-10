@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -256,14 +258,16 @@ function PropertySummaryFinances({ property }) {
     }, {});
 
     // Calculate total amount for each group
-    const totals = Object.keys(grouped).map((yearMonth) => {
-      const totalAmount = grouped[yearMonth].reduce((sum, payment) => sum + payment.payment_amount, 0);
-      return {
-        yearMonth,
-        totalAmount,
-        payments: grouped[yearMonth],
-      };
-    });
+    const totals =
+      grouped &&
+      Object.keys(grouped).map((yearMonth) => {
+        const totalAmount = grouped[yearMonth].reduce((sum, payment) => sum + payment.payment_amount, 0);
+        return {
+          yearMonth,
+          totalAmount,
+          payments: grouped[yearMonth],
+        };
+      });
 
     return totals;
   }

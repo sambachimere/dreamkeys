@@ -148,42 +148,44 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
           </div>
         </div>
 
-        <div>
-          {userProperties.length ? <h3 className="text-lg font-semibold">Lot</h3> : null}
-          <div className="flex items-center gap-5 overflow-x-scroll">
-            {userProperties.map((property) => (
-              <Link href={`/user/owner/properties/${property.property_id}`} className="px-1 py-1" key={property.address}>
-                <div className="flex flex-wrap gap-4">
-                  <div
-                    key={property.property_id}
-                    className="flex flex-col items-center p-3  w-[280px] text-center rounded-[8px] shadow-shadowDK space-y-2"
-                  >
-                    {property.property_medias?.length === 0 || !property.property_medias ? (
-                      <div className="flex flex-col items-center text-grayDK text-center">
-                        <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
-                        <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
+        {userProperties.length ? (
+          <div className="space-y-2">
+            <h3 className="text-lg font-semibold">Lot</h3>
+            <div className="flex items-center gap-5 overflow-x-auto">
+              {userProperties.map((property) => (
+                <Link
+                  href={`/user/owner/properties/${property.property_id}`}
+                  className="p-5 h-52 w-[288px] rounded-[8px] border flex flex-col gap-2 items-center justify-around text-center"
+                  key={property.address}
+                >
+                  {property.property_medias?.length === 0 || !property.property_medias ? (
+                    <div className="flex flex-col items-center text-grayDK text-center">
+                      <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
+                      <div>
+                        <h3 className="text-xl whitespace-nowrap">Annonce en cours de</h3>
+                        <h3 className="text-xl whitespace-nowrap">création par DreamKeys</h3>
                       </div>
-                    ) : (
-                      <Image
-                        src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
-                        className="h-full aspect-[4/3] object-cover"
-                        alt={`Property ${property.address} - cover image`}
-                        width={400}
-                        height={300}
-                      />
-                    )}
-                    <div>
-                      <p className="font-semibold">{truncateSentence(property.address, 27)}</p>
-                      <p>
-                        {property.surface} m² - {property.rent} €
-                      </p>
                     </div>
+                  ) : (
+                    <Image
+                      src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
+                      className="h-full aspect-[4/3] object-cover"
+                      alt={`Property ${property.address} - cover image`}
+                      width={400}
+                      height={300}
+                    />
+                  )}
+                  <div>
+                    <p className="font-semibold">{truncateSentence(property.address, 27)}</p>
+                    <p>
+                      {property.surface} m² - {property.rent} €
+                    </p>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
+        ) : null}
 
         <div>
           <h3 className="text-lg font-semibold mb-2">Liens rapides</h3>

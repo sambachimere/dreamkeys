@@ -4,6 +4,9 @@ import "server-only";
 import { cookies } from "next/headers";
 
 import { createClient } from "@/lib/supabase/server";
+import { Database } from "@/types/database/schema";
+
+export type Applications = Database["public"]["Tables"]["applications"];
 
 export async function getOwnerPropertiesWithApplications(params: { ownerId: string }) {
   const cookieStore = cookies();

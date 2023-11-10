@@ -2,12 +2,12 @@ import { format } from "date-fns";
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
-export function PropertyFinances({ session, allPaymentsByProperty }) {
+export function PropertyFinances({ allPaymentsByProperty }) {
   return (
     <div>
       <div className="w-full">
         {allPaymentsByProperty.length === 0 ? (
-          <p>Vous n'avez pas encore reçu de paiement.</p>
+          <p className="mt-4">Vous n'avez pas encore reçu de paiement.</p>
         ) : (
           <Table>
             <TableHeader>

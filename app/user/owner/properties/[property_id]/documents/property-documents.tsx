@@ -1,27 +1,18 @@
-import { format } from "date-fns";
-import { Session } from "@supabase/supabase-js";
+"use client";
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
-import { getPropertyDocumentImageSrc, getUserPropertyDocuments } from "@/services/client/PropertiesDocumentsService";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { ChevronRightIcon } from "@heroicons/react/24/outline";
+import { format } from "date-fns";
+
+import { getPropertyDocumentImageSrc } from "@/services/client/PropertiesDocumentsService";
 import { useMemo } from "react";
-import { Loader } from "../UI/Loader/Loader";
+import { ChevronRightIcon } from "@heroicons/react/24/outline";
+import Link from "next/link";
 
 export type PropertyDocumentsProps = {
-  session: Session;
-  children?: React.ReactNode;
-  propertyId?: string;
+  property: any;
 };
 
-export function PropertyDocuments({ children, propertyId }: PropertyDocumentsProps) {
-  const [selectedProperty, isSelectedPropertyLoading, setCurrentPropertyTabIndex] = usePropertiesStore((state) => [
-    state.selectedProperty,
-    state.isSelectedPropertyLoading,
-    state.setCurrentPropertyTabIndex,
-  ]);
-
-  const selectedPropertyDocuments = useMemo(() => selectedProperty?.properties_documents?.[0] ?? null, [selectedProperty]);
+export function PropertyDocuments({ property }: PropertyDocumentsProps) {
+  const selectedPropertyDocuments = useMemo(() => property?.properties_documents?.[0] ?? null, [property]);
 
   async function downloadPropertyDocument(propertyDocumentPath: string) {
     const blob = await fetch(
@@ -42,15 +33,11 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
     window.URL.revokeObjectURL(url);
   }
 
-  if (isSelectedPropertyLoading) {
-    return <Loader />;
-  }
-
-  if (!selectedProperty || !selectedPropertyDocuments) {
+  if (!property || !selectedPropertyDocuments) {
     return <div>Property not found</div>;
   }
 
-  if (!selectedProperty.properties_documents) {
+  if (!property.properties_documents) {
     return <div>Property documents not found</div>;
   }
 
@@ -60,11 +47,13 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
           <p className="text-lg font-semibold">Documents de gestion</p>
 
-          {/* TODO: */}
-          {/* <div className="text-greenDK flex items-center cursor-pointer" onClick={() => setCurrentPropertyTabIndex(1)}>
+          <Link
+            href={`/user/owner/properties/${property.property_id}/supporting-documents`}
+            className="text-greenDK flex items-center cursor-pointer"
+          >
             <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les diagnostics et justificatifs liés au bien</p>
-          </div> */}
+          </Link>
         </div>
         {/* <Table className="border border-grayDK">
           <TableHeader>
@@ -134,13 +123,6 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
       <div className="p-5 border-b border-grayDK">
         <div className="flex items-center justify-between mb-3">
           <p className="text-lg font-semibold">Documents du logement</p>
-
-          {/*
-              <Link href="#" className="text-greenDK flex items-center">
-                <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
-                <p className="underline">Voir les diagnostics et justificatifs liés au bien</p>
-              </Link>
-            */}
         </div>
         <div className="border border-grayDK">
           <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
@@ -329,10 +311,13 @@ export function PropertyDocuments({ children, propertyId }: PropertyDocumentsPro
           <p className="text-lg font-semibold">Documents de location</p>
 
           {/* TODO: */}
-          {/* <div className="text-greenDK flex items-center cursor-pointer" onClick={() => setCurrentPropertyTabIndex(2)}>
+          <Link
+            href={`/user/owner/properties/${property.property_id}/finances`}
+            className="text-greenDK flex items-center cursor-pointer"
+          >
             <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les paiements</p>
-          </div> */}
+          </Link>
         </div>
         <div className="border border-grayDK">
           <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">

@@ -1,17 +1,10 @@
-import {
-  CheckIcon,
-  ChevronDownIcon,
-  ChevronRightIcon,
-  ChevronUpIcon,
-  Cog6ToothIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+"use client";
 
-import { Toggler } from "@/components/UI/Toggler";
-import { use, useEffect, useState } from "react";
+import { ChevronRightIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
+
+import { useEffect, useState } from "react";
 import { updateUserProfileByUserId, verifyUserPassword } from "@/services/client/ProfileService";
-import { toast } from "../../../../components/UI/use-toast";
-import { Modal } from "@/components/UI/Modal/Modal";
+import { toast } from "../../../../../components/UI/use-toast";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/UI/accordion";
 import { Label } from "@/components/UI/label";
 import { Input } from "@/components/UI/input";
@@ -19,15 +12,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/UI/radio-group";
 import { ScrollArea } from "@/components/UI/scroll-area";
 
 import { Button } from "@/components/UI/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/UI/dialog";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/UI/dialog";
 import Link from "next/link";
 import Image from "next/image";
 import { getPropertyMediaSrc } from "@/services/client/PropertiesService";
@@ -35,9 +20,7 @@ import { ContactModal } from "@/components/UI/Modal/contact-modal";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { classNames } from "@/lib/classNames";
 import { updateUserMandate } from "@/services/client/MandatesService";
-import { set } from "date-fns";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
 import { DreamKeysServicesStates } from "@/types/database/dreamkeys-services-types";
 
 type Props = {
@@ -50,7 +33,6 @@ export function BankDetailsAndSubscriptions({ session, profile, signedMandatesWi
   const [userProfile, setUserProfile] = useState(profile);
   const [userSignedMandatesWithProperties, setUserSignedMandatesWithProperties] = useState(signedMandatesWithProperties || []);
   const [loading, setLoading] = useState(false);
-  const [openUnpaidRentInsuranceModal, setOpenUnpaidRentInsuranceModal] = useState(false);
   const [openContactModal, setOpenContactModal] = useState(false);
 
   useEffect(() => {
