@@ -5,11 +5,17 @@ import { BankDetailsAndSubscriptions } from "@/app/user/owner/edit/bank-details-
 import { Notifications } from "@/app/user/owner/edit/notifications";
 import { Account } from "@/app/user/owner/edit/account";
 
-export const OwnerEditProfilePage = ({ session, profile }) => {
+export const OwnerEditProfilePage = ({ session, profile, signedMandatesWithProperties }) => {
   const tabsData = [
     {
       label: "Rib et offres",
-      content: <BankDetailsAndSubscriptions session={session} profile={profile} />,
+      content: (
+        <BankDetailsAndSubscriptions
+          session={session}
+          profile={profile}
+          signedMandatesWithProperties={signedMandatesWithProperties}
+        />
+      ),
     },
     {
       label: "Notifications",

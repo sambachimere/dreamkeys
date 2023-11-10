@@ -350,6 +350,7 @@ export interface Database {
           housings_availabilities: string | null
           housings_infos: string
           housings_managers: string[] | null
+          iban: string | null
           id: number
           most_important_factor: string | null
           multiple_housings: boolean
@@ -377,6 +378,7 @@ export interface Database {
           housings_availabilities?: string | null
           housings_infos?: string
           housings_managers?: string[] | null
+          iban?: string | null
           id?: number
           most_important_factor?: string | null
           multiple_housings?: boolean
@@ -404,6 +406,7 @@ export interface Database {
           housings_availabilities?: string | null
           housings_infos?: string
           housings_managers?: string[] | null
+          iban?: string | null
           id?: number
           most_important_factor?: string | null
           multiple_housings?: boolean
@@ -1789,6 +1792,7 @@ export interface Database {
           housings_availabilities: string | null
           housings_infos: string
           housings_managers: string[] | null
+          iban: string | null
           id: number
           most_important_factor: string | null
           multiple_housings: boolean
@@ -1887,6 +1891,16 @@ export interface Database {
           pending_count: number
           validated_count: number
           refused_count: number
+        }[]
+      }
+      get_signed_mandates_with_properties: {
+        Args: {
+          p_profile_id: string
+        }
+        Returns: {
+          mandate_id: number
+          mandate_details: Json
+          properties: Json
         }[]
       }
       get_user_annual_profit_by_datetime: {
