@@ -1,6 +1,6 @@
 import { getSession } from "@/services/server/auth-service";
 import { getCurrentProfile } from "@/services/server/profile-service";
-import { OwnerEditProfilePage } from "./owner-edit-profile-page";
+import { BankDetailsAndSubscriptions } from "./bank-details-and-subscriptions";
 import { getUserSignedMandatesWithProperties } from "@/services/server/mandate-service";
 
 export default async function Page() {
@@ -12,7 +12,13 @@ export default async function Page() {
     userId: session.user.id,
   });
 
-  console.log("signedMandatesWithProperties", signedMandatesWithProperties);
+  // console.log("signedMandatesWithProperties", signedMandatesWithProperties);
 
-  return <OwnerEditProfilePage session={session} profile={profile} signedMandatesWithProperties={signedMandatesWithProperties} />;
+  return (
+    <BankDetailsAndSubscriptions
+      session={session}
+      profile={profile}
+      signedMandatesWithProperties={signedMandatesWithProperties}
+    />
+  );
 }

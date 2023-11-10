@@ -1,6 +1,8 @@
 import { createClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
-import { Profiles } from "../client/ProfileService";
+import { Database } from "@/types/database/schema";
+
+export type Profiles = Database["public"]["Tables"]["profiles"];
 
 export async function getCurrentProfile(params: { userId: string }) {
   const cookieStore = cookies();

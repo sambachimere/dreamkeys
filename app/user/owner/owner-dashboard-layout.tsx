@@ -290,11 +290,11 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                           ) : (
                             <div
                               onClick={() => {
-                                router.push("/user/owner/edit");
+                                router.push("/user/owner/edit/notifications");
                                 setSidebarOpen(false);
                               }}
                               className={classNames(
-                                pathname === "/user/owner/edit"
+                                pathname === "/user/owner/edit/notifications"
                                   ? "bg-gray-50 text-greenDK"
                                   : "hover:text-greenDK hover:bg-gray-50",
                                 "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full"
@@ -409,9 +409,11 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                     </button>
                   ) : (
                     <Link
-                      href="/user/owner/edit"
+                      href="/user/owner/edit/notifications/"
                       className={classNames(
-                        pathname === "/user/owner/edit" ? "bg-gray-50 text-greenDK" : "hover:text-greenDK hover:bg-gray-50",
+                        pathname === "/user/owner/edit/notifications"
+                          ? "bg-gray-50 text-greenDK"
+                          : "hover:text-greenDK hover:bg-gray-50",
                         "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
                       )}
                     >
@@ -700,7 +702,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Virement
                 onVirementIconClick={() => {
-                  router.push("/user/owner/finances");
+                  router.push("/user/owner/finances/received-transfers");
                   setIconClick();
                 }}
               />
@@ -708,7 +710,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Prelevement
                 onPrelevementIconClick={() => {
-                  router.push("/user/owner/finances");
+                  router.push("/user/owner/finances/levies");
                   setIconClick();
                 }}
               />
@@ -787,7 +789,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <RIBEtOffre
                 onRIBEtOffreIconClick={() => {
-                  router.push("/user/owner/edit");
+                  router.push("/user/owner/edit/payment-details");
                   setIconClick();
                 }}
               />
@@ -795,7 +797,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <NotificationsSettings
                 onNotificationsSettingsIconClick={() => {
-                  router.push("/user/owner/edit");
+                  router.push("/user/owner/edit/notifications");
                   setIconClick();
                 }}
               />
@@ -803,7 +805,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Compte
                 onCompteIconClick={() => {
-                  router.push("/user/owner/edit");
+                  router.push("/user/owner/edit/account");
                   setIconClick();
                 }}
               />

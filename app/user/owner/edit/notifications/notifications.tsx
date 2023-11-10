@@ -1,9 +1,11 @@
+"use client";
+
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 import { Toggler } from "@/components/UI/Toggler";
 import { useEffect, useState } from "react";
 import { updateUserProfileByUserId } from "@/services/client/ProfileService";
-import { toast } from "../../../../components/UI/use-toast";
+import { toast } from "../../../../../components/UI/use-toast";
 
 type Props = {
   session: any;

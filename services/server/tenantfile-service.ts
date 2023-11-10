@@ -4,6 +4,9 @@ import "server-only";
 import { cookies } from "next/headers";
 
 import { createClient } from "@/lib/supabase/server";
+import { Database } from "@/types/database/schema";
+
+export type TenantFiles = Database["public"]["Tables"]["tenant_files"];
 
 export async function getUserTenantFile(params: { userId: string }) {
   const cookieStore = cookies();

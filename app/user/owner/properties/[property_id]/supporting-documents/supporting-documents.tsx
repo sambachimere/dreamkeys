@@ -1,3 +1,5 @@
+"use client";
+
 import {
   uploadPropertyDocumentMediaFile,
   PropertiesDocuments,
@@ -39,13 +41,14 @@ import FsLightbox from "fslightbox-react";
 import Link from "next/link";
 import { useState, useEffect, useMemo, useRef } from "react";
 import toast from "react-hot-toast";
-import { Loader } from "../UI/Loader/Loader";
-import { UpdatePropertyForm } from "./UpdatePropertyForm";
-import { Modal } from "../UI/Modal/Modal";
+import { Loader } from "../../../../../../components/UI/Loader/Loader";
+import { UpdatePropertyForm } from "../../../../../../components/Properties/UpdatePropertyForm";
+import { Modal } from "../../../../../../components/UI/Modal/Modal";
 // import { useSession, useUser } from "@supabase/auth-helpers-react";
 import { Session } from "@supabase/supabase-js";
-import { useToast } from "../UI/use-toast";
+import { useToast } from "../../../../../../components/UI/use-toast";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
+import { useRouter } from "next/navigation";
 
 type DocumentInfo = {
   status: DocumentStatus;
@@ -63,19 +66,13 @@ type GroupedDocumentsStatus = {
 
 export type SupportingDocumentsProps = {
   session: Session;
-  propertyId: number;
-  children?: React.ReactNode;
+  property: any;
 };
 
-export function SupportingDocuments({ session, propertyId, children }: SupportingDocumentsProps) {
+export function SupportingDocuments({ session, property }: SupportingDocumentsProps) {
   // const user = useUser();
+  const router = useRouter();
   const { toast } = useToast();
-
-  const [selectedProperty, fetchUserPropertyById, isSelectedPropertyLoading] = usePropertiesStore((state) => [
-    state.selectedProperty,
-    state.fetchUserPropertyById,
-    state.isSelectedPropertyLoading,
-  ]);
 
   // temp-error-type-fix?
   // const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<GroupedDocumentsStatus[]>([]);
@@ -103,51 +100,51 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
 
   useEffect(() => {
     console.log("SupportingDocuments", {
-      selectedProperty,
+      property,
     });
 
-    if (!selectedProperty) {
+    if (!property) {
       return;
     }
 
-    if (!selectedProperty.properties_documents?.[0]) {
+    if (!property.properties_documents?.[0]) {
       console.warn("No documents found for this property");
       return;
     }
 
-    const _infosStatus = getPropertyInfosStatus(selectedProperty);
-    const _documentsStatusMap = getPropertyDocumentsStatusMap(selectedProperty.properties_documents[0]);
+    const _infosStatus = getPropertyInfosStatus(property);
+    const _documentsStatusMap = getPropertyDocumentsStatusMap(property.properties_documents[0]);
     const _groupedDocumentsStatus: GroupedDocumentsStatus[] = [
       {
         title: "Diagnotics",
         documents: {
           energy_diagnostic: {
             status: _documentsStatusMap.energy_diagnostic,
-            path: selectedProperty.properties_documents[0].energy_diagnostic_path || "",
+            path: property.properties_documents[0].energy_diagnostic_path || "",
           },
           state_of_risks_and_pollution: {
             status: _documentsStatusMap.state_of_risks_and_pollution,
-            path: selectedProperty.properties_documents[0].state_of_risks_and_pollution_path || "",
+            path: property.properties_documents[0].state_of_risks_and_pollution_path || "",
           },
           certificate_of_actual_living_space: {
             status: _documentsStatusMap.certificate_of_actual_living_space,
-            path: selectedProperty.properties_documents[0].certificate_of_actual_living_space_path || "",
+            path: property.properties_documents[0].certificate_of_actual_living_space_path || "",
           },
           asbestos_diagnosis_private_parts: {
             status: _documentsStatusMap.asbestos_diagnosis_private_parts,
-            path: selectedProperty.properties_documents[0].asbestos_diagnosis_private_parts_path || "",
+            path: property.properties_documents[0].asbestos_diagnosis_private_parts_path || "",
           },
           lead_exposure_risk_report: {
             status: _documentsStatusMap.lead_exposure_risk_report,
-            path: selectedProperty.properties_documents[0].lead_exposure_risk_report_path || "",
+            path: property.properties_documents[0].lead_exposure_risk_report_path || "",
           },
           condition_of_interior_electrical_installations: {
             status: _documentsStatusMap.condition_of_interior_electrical_installations,
-            path: selectedProperty.properties_documents[0].condition_of_interior_electrical_installations_path || "",
+            path: property.properties_documents[0].condition_of_interior_electrical_installations_path || "",
           },
           state_of_interior_gas_installations: {
             status: _documentsStatusMap.state_of_interior_gas_installations,
-            path: selectedProperty.properties_documents[0].state_of_interior_gas_installations_path || "",
+            path: property.properties_documents[0].state_of_interior_gas_installations_path || "",
           },
         },
       },
@@ -156,19 +153,19 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         documents: {
           owner_identity_card: {
             status: _documentsStatusMap.owner_identity_card,
-            path: selectedProperty.properties_documents[0].owner_identity_card_path || "",
+            path: property.properties_documents[0].owner_identity_card_path || "",
           },
           owner_rib: {
             status: _documentsStatusMap.owner_rib,
-            path: selectedProperty.properties_documents[0].owner_rib_path || "",
+            path: property.properties_documents[0].owner_rib_path || "",
           },
           sci: {
             status: _documentsStatusMap.sci,
-            path: selectedProperty.properties_documents[0].sci_path || "",
+            path: property.properties_documents[0].sci_path || "",
           },
           kbis: {
             status: _documentsStatusMap.kbis,
-            path: selectedProperty.properties_documents[0].kbis_path || "",
+            path: property.properties_documents[0].kbis_path || "",
           },
         },
       },
@@ -177,15 +174,15 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         documents: {
           title_deed: {
             status: _documentsStatusMap.title_deed,
-            path: selectedProperty.properties_documents[0].title_deed_path || "",
+            path: property.properties_documents[0].title_deed_path || "",
           },
           housing_insurance: {
             status: _documentsStatusMap.housing_insurance,
-            path: selectedProperty.properties_documents[0].housing_insurance_path || "",
+            path: property.properties_documents[0].housing_insurance_path || "",
           },
           last_statement_of_charges: {
             status: _documentsStatusMap.last_statement_of_charges,
-            path: selectedProperty.properties_documents[0].last_statement_of_charges_path || "",
+            path: property.properties_documents[0].last_statement_of_charges_path || "",
           },
         },
       },
@@ -194,11 +191,11 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         documents: {
           last_call_for_funds: {
             status: _documentsStatusMap.last_call_for_funds,
-            path: selectedProperty.properties_documents[0].last_call_for_funds_path || "",
+            path: property.properties_documents[0].last_call_for_funds_path || "",
           },
           rules_of_co_ownership: {
             status: _documentsStatusMap.rules_of_co_ownership,
-            path: selectedProperty.properties_documents[0].rules_of_co_ownership_path || "",
+            path: property.properties_documents[0].rules_of_co_ownership_path || "",
           },
         },
       },
@@ -207,7 +204,7 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         documents: {
           last_property_tax: {
             status: _documentsStatusMap.last_property_tax,
-            path: selectedProperty.properties_documents[0].last_property_tax_path || "",
+            path: property.properties_documents[0].last_property_tax_path || "",
           },
         },
       },
@@ -216,14 +213,14 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
     setPropertyInfosStatus(_infosStatus);
 
     setGroupedDocumentsStatus(_groupedDocumentsStatus);
-  }, [selectedProperty]);
+  }, [property]);
 
   async function refetch() {
     if (!session.user.id) {
       return console.warn("No active user");
     }
 
-    await fetchUserPropertyById({ userId: session.user.id, propertyId: Number(propertyId) });
+    router.refresh();
   }
 
   async function handleDeleteProperty() {
@@ -233,12 +230,12 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
       return;
     }
 
-    if (!selectedProperty) {
+    if (!property) {
       return console.warn("No selected property");
     }
 
     try {
-      await deleteProperties({ propertyId: selectedProperty?.property_id });
+      await deleteProperties({ propertyId: property?.property_id });
 
       toast({
         title: "Le bien a bien été supprimé",
@@ -257,11 +254,11 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
       return console.warn("No active user");
     }
 
-    if (!selectedProperty || !selectedProperty.property_id) {
+    if (!property || !property.property_id) {
       return console.warn("No selected property");
     }
 
-    if (!selectedProperty.property_medias) {
+    if (!property.property_medias) {
       return console.warn("No property medias");
     }
 
@@ -298,8 +295,8 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
 
     try {
       const _trimmedSelectedProperty: Properties["Update"] = {
-        ...trimPropertiesRelations(selectedProperty),
-        property_medias: [...selectedProperty.property_medias, ..._newPropertyMedias],
+        ...trimPropertiesRelations(property),
+        property_medias: [...property.property_medias, ..._newPropertyMedias],
       };
 
       await updateProperties({
@@ -318,16 +315,16 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
       return console.warn("No active user");
     }
 
-    if (!selectedProperty || !selectedProperty.property_id) {
+    if (!property || !property.property_id) {
       return console.warn("No selected property");
     }
 
-    if (!selectedProperty.property_medias) {
+    if (!property.property_medias) {
       return console.warn("No property medias");
     }
 
     try {
-      const _toDeletePropertyMedia = selectedProperty.property_medias.find(
+      const _toDeletePropertyMedia = property.property_medias.find(
         (media: PropertyMedia) => media.image_filepath === filepath
       ) as PropertyMedia;
 
@@ -340,8 +337,8 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
       await deletePropertyMediaFiles([_toDeletePropertyMedia.image_filepath]);
 
       const _trimmedSelectedProperty: Properties["Update"] = {
-        ...trimPropertiesRelations(selectedProperty),
-        property_medias: selectedProperty.property_medias.filter((media: PropertyMedia) => media.image_filepath !== filepath),
+        ...trimPropertiesRelations(property),
+        property_medias: property.property_medias.filter((media: PropertyMedia) => media.image_filepath !== filepath),
       };
 
       await updateProperties({
@@ -499,11 +496,11 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         return console.warn("No active user");
       }
 
-      if (!selectedProperty || !selectedProperty.property_id) {
+      if (!property || !property.property_id) {
         return console.warn("No selected property");
       }
 
-      if (!selectedProperty.properties_documents) {
+      if (!property.properties_documents) {
         return console.warn("No property documents");
       }
 
@@ -516,16 +513,16 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         const fileExtension = file.name.split(".").pop();
         const _file = new File([file], `${documentName}.${fileExtension}`, { type: file.type });
 
-        const { property_id } = selectedProperty.properties_documents[0];
-        const uploadedFilePath = await uploadPropertyDocumentMediaFile(String(propertyId), documentName, _file);
+        const { property_id } = property.properties_documents[0];
+        const uploadedFilePath = await uploadPropertyDocumentMediaFile(String(property?.property_id), documentName, _file);
 
         const updatedReasons = {
-          ...(selectedProperty?.properties_documents[0]?.rejects_reasons as {}),
+          ...(property?.properties_documents[0]?.rejects_reasons as {}),
           [documentName]: "",
         };
 
         const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
-          ...selectedProperty.properties_documents[0],
+          ...property.properties_documents[0],
           [`${documentName}_path`]: uploadedFilePath,
           [`${documentName}_status`]: null,
           rejects_reasons: updatedReasons,
@@ -553,23 +550,23 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
     //     return console.warn("No active user");
     //   }
 
-    //   if (!selectedProperty || !selectedProperty.property_id) {
+    //   if (!property || !property.property_id) {
     //     return console.warn("No selected property");
     //   }
 
-    //   if (!selectedProperty.properties_documents) {
+    //   if (!property.properties_documents) {
     //     return console.warn("No property documents");
     //   }
 
     //   deletePropertyDocumentMediaFile(documentInfo.path);
 
     //   const updatedReasons = {
-    //     ...(selectedProperty?.properties_documents[0]?.rejects_reasons as {}),
+    //     ...(property?.properties_documents[0]?.rejects_reasons as {}),
     //     [documentName]: "",
     //   };
 
     //   const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
-    //     ...selectedProperty.properties_documents[0],
+    //     ...property.properties_documents[0],
     //     [`${documentName}_path`]: "",
     //     [`${documentName}_status`]: null,
     //     rejects_reasons: updatedReasons,
@@ -592,23 +589,23 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
         return console.warn("No active user");
       }
 
-      if (!selectedProperty || !selectedProperty.property_id) {
+      if (!property || !property.property_id) {
         return console.warn("No selected property");
       }
 
-      if (!selectedProperty.properties_documents) {
+      if (!property.properties_documents) {
         return console.warn("No property documents");
       }
       try {
         deletePropertyDocumentMediaFile(documentInfo.path);
 
         const updatedReasons = {
-          ...(selectedProperty?.properties_documents[0]?.rejects_reasons as {}),
+          ...(property?.properties_documents[0]?.rejects_reasons as {}),
           [documentName]: "",
         };
 
         const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
-          ...selectedProperty.properties_documents[0],
+          ...property.properties_documents[0],
           [`${documentName}_path`]: "",
           [`${documentName}_status`]: null,
           rejects_reasons: updatedReasons,
@@ -703,8 +700,8 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
           {documentInfo.status === DocumentStatus.REJECTED && (
             <p>
               <span className="font-semibold">Raison du rejet:</span>{" "}
-              {/* {selectedProperty?.properties_documents?.[0][`${documentName}_rejection_reason`]} */}
-              {selectedProperty?.properties_documents[0]?.rejects_reasons?.[documentName] || ""}
+              {/* {property?.properties_documents?.[0][`${documentName}_rejection_reason`]} */}
+              {property?.properties_documents[0]?.rejects_reasons?.[documentName] || ""}
             </p>
           )}
         </div>
@@ -797,7 +794,7 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
     );
   };
 
-  if (!selectedProperty && !isSelectedPropertyLoading) {
+  if (!property) {
     return (
       <div className="flex flex-col items-center justify-center h-full">
         <h2 className="text-2xl text-greenDK">Vous n'avez pas encore de bien enregistré</h2>
@@ -810,130 +807,48 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
 
   return (
     <div className="sm:mx-5 mt-5">
-      {/* Document Update Modal */}
-      <Modal
-        showModal={showUpdatePropertyModal}
-        setShowModal={setShowUpdatePropertyModal}
-        className="w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
-      >
-        <UpdatePropertyForm
-          cancelCallback={() => setShowUpdatePropertyModal(false)}
-          confirmCallback={async () => {
-            await refetch();
-            setShowUpdatePropertyModal(false);
-          }}
-          session={session}
-        />
-      </Modal>
+      {/* Alert div if documents are missing or invalid */}
+      {!propertyInfosStatus.documents && (
+        <div className="border-l-8 border-orange-600 rounded-md shadow-shadowDK mb-8 p-4">
+          <h2 className="text-md">
+            Vos documents sont obligatoire pour la mise en lcoation et la gestion de votre bien. Nous ne precedrons pas a la mise
+            en location sans ces documents
+          </h2>
+        </div>
+      )}
 
-      {isSelectedPropertyLoading ? (
-        <Loader />
-      ) : (
-        <>
-          {/* <div className="mb-6">
-              <h2 className="text-3xl text-greenDK">{selectedProperty?.address}</h2>
-              <h3 className="text-xl">
-                {selectedProperty?.surface} m² - {selectedProperty?.rent}€ / mois
-              </h3>
-            </div> */}
+      {/* Documents status */}
+      <div className="mb-8">
+        <_DocumentsStatuses />
+      </div>
 
-          {/* <div className="flex flex-col gap-4 p-6 mb-8 shadow-shadowDK rounded-lg">
-            <header className="text-greenDK">
-              <h3 className="text-2xl">Images de la propriété (fonctionnalité administrateur)</h3>
-            </header>
+      {/* Tips div for documents updloads */}
+      <div className="border-l-8 border-greenDK rounded-md shadow-shadowDK mb-8 p-4">
+        <h2 className="text-lg text-greenDK mb-1">Ajout des documents</h2>
+        <h3 className="text-md">
+          La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la taille de vos
+          documents, vous pouvez utilisez le service{" "}
+          <a rel="noopener" target="_blank" href="https://smallpdf.com/fr/compresser-pdf" className="text-greenDK underline">
+            smallpdf
+          </a>{" "}
+          ou{" "}
+          <a rel="noopener" target="_blank" href="https://www.ilovepdf.com/fr/compresser_pdf" className="text-greenDK underline">
+            ilovepdf
+          </a>
+          .
+        </h3>
+      </div>
 
-            <div className="grid sm:grid-cols-5 gap-2">
-              {selectedProperty?.property_medias?.map((media: PropertyMedia, index: number) => (
-                <div key={`intervention_medias-${media.description}-${media.image_filepath}`} className="relative group">
-                  <img src={getPropertyMediaSrc(media)} alt={media.image_filepath} className="w-full aspect-square" />
-                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                    <button title="zoom" type="button" onClick={() => toggleLightboxOnSlide(index)}>
-                      <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                    </button>
-                    <button title="delete" type="button" onClick={() => handleMediasDelete(media.image_filepath)}>
-                      <TrashIcon className="w-7 text-white hover:text-greenDK" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-
-              <FsLightbox
-                toggler={lightboxController.toggler}
-                sources={[
-                  ...(selectedProperty?.property_medias?.map((media: PropertyMedia) => getPropertyMediaSrc(media) || "") || []),
-                ]}
-                types={[...new Array(selectedProperty?.property_medias?.length).fill("image")]}
-                slide={lightboxController.slide}
-              />
-
-              <div className="relative h-full w-full flex justify-center items-center text-gray-500 hover:text-greenDK border">
-                <label
-                  className="w-full h-full flex flex-col justify-center items-center gap-2 border p-2 text-center cursor-pointer"
-                  htmlFor="type_update_input"
-                >
-                  <PlusIcon className="w-7" />
-                  <span>Ajouter des medias</span>
-                </label>
-                <input
-                  placeholder="Ajouter des medias"
-                  className="z-10 w-full h-full opacity-0 absolute top-0 left-0 cursor-pointer"
-                  type="file"
-                  accept="image/*, application/pdf"
-                  id="update_input"
-                  multiple
-                  onChange={(e) => handleMediasUpload(e)}
-                />
-              </div>
-            </div>
-          </div> */}
-
-          {/* Alert div if documents are missing or invalid */}
-          {!propertyInfosStatus.documents && (
-            <div className="border-l-8 border-orange-600 rounded-md shadow-shadowDK mb-8 p-4">
-              <h2 className="text-md">
-                Vos documents sont obligatoire pour la mise en lcoation et la gestion de votre bien. Nous ne precedrons pas a la
-                mise en location sans ces documents
-              </h2>
-            </div>
-          )}
-
-          {/* Documents status */}
-          <div className="mb-8">
-            <_DocumentsStatuses />
-          </div>
-
-          {/* Tips div for documents updloads */}
-          <div className="border-l-8 border-greenDK rounded-md shadow-shadowDK mb-8 p-4">
-            <h2 className="text-lg text-greenDK mb-1">Ajout des documents</h2>
-            <h3 className="text-md">
-              La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la taille de
-              vos documents, vous pouvez utilisez le service{" "}
-              <a rel="noopener" target="_blank" href="https://smallpdf.com/fr/compresser-pdf" className="text-greenDK underline">
-                smallpdf
-              </a>{" "}
-              ou{" "}
-              <a
-                rel="noopener"
-                target="_blank"
-                href="https://www.ilovepdf.com/fr/compresser_pdf"
-                className="text-greenDK underline"
-              >
-                ilovepdf
-              </a>
-              .
-            </h3>
-          </div>
-
-          <div className="shadow-shadowDK rounded-md">
-            <header className="hidden sm:grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 bg-gray-100 border-b">
-              <h3>Fichier</h3>
-              <h3>Détails</h3>
-              <h3 className="justify-self-center">Modifier</h3>
-              <h3 className="justify-self-center">Supprimer</h3>
-            </header>
-            <div className="flex flex-col">
-              {/* Display all documents with no filter */}
-              {/* {groupedDocumentsStatus.flatMap((group) => {
+      <div className="shadow-shadowDK rounded-md">
+        <header className="hidden sm:grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 bg-gray-100 border-b">
+          <h3>Fichier</h3>
+          <h3>Détails</h3>
+          <h3 className="justify-self-center">Modifier</h3>
+          <h3 className="justify-self-center">Supprimer</h3>
+        </header>
+        <div className="flex flex-col">
+          {/* Display all documents with no filter */}
+          {/* {groupedDocumentsStatus.flatMap((group) => {
                 return Object.entries(group.documents).map(([documentName, documentInfo]) => (
                   <_DocumentRow
                     key={`property-document-${documentName}-${documentInfo.status}`}
@@ -943,22 +858,20 @@ export function SupportingDocuments({ session, propertyId, children }: Supportin
                 ));
               })} */}
 
-              {/* Display only selected group of documents */}
-              {/* temp-error-type-fix? */}
-              {groupedDocumentsStatus[selectedGroupedDocumentsIndex] &&
-                Object.entries(groupedDocumentsStatus[selectedGroupedDocumentsIndex].documents).map(
-                  ([documentName, documentInfo]: any) => (
-                    <_DocumentRow
-                      key={`property-document-${documentName}-${documentInfo.status}`}
-                      documentName={documentName}
-                      documentInfo={documentInfo}
-                    />
-                  )
-                )}
-            </div>
-          </div>
-        </>
-      )}
+          {/* Display only selected group of documents */}
+          {/* temp-error-type-fix? */}
+          {groupedDocumentsStatus[selectedGroupedDocumentsIndex] &&
+            Object.entries(groupedDocumentsStatus[selectedGroupedDocumentsIndex].documents).map(
+              ([documentName, documentInfo]: any) => (
+                <_DocumentRow
+                  key={`property-document-${documentName}-${documentInfo.status}`}
+                  documentName={documentName}
+                  documentInfo={documentInfo}
+                />
+              )
+            )}
+        </div>
+      </div>
     </div>
   );
 }
