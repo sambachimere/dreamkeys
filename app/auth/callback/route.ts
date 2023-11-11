@@ -20,6 +20,12 @@ export async function GET(request: Request) {
 
   // console.log("auth/callback/route.ts -> GET -> requestUrl.origin", requestUrl.origin);
 
+  const next = requestUrl.searchParams.get("next");
+  // console.log("auth/callback/route.ts -> GET -> next", next);
+  if (next) {
+    return NextResponse.redirect(requestUrl.origin + "/user/update-password");
+  }
+
   // URL to redirect to after sign in process completes
   return NextResponse.redirect(requestUrl.origin + "/user/premiere-connexion");
 }
