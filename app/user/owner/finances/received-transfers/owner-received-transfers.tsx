@@ -31,7 +31,7 @@ export function OwnerReceivedTransfers({ gains }: Props) {
                 <TableCell className="font-semibold">{formatDate(gain.date)}</TableCell>
                 <TableCell>{gain.amount}€</TableCell>
                 <TableCell>{gain.type}</TableCell>
-                <TableCell>{gain?.beneficiary_account?.account_owner}</TableCell>
+                <TableCell>{gain?.beneficiary_account?.iban}</TableCell>
                 <TableCell>{gain.note}</TableCell>
               </TableRow>
             ))}

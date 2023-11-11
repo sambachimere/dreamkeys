@@ -17,6 +17,8 @@ import { ChevronDownIcon } from "@heroicons/react/20/solid";
 import Link from "next/link";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
+import { Button } from "@/components/UI/button";
+import { Dialog as ShadcnDialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/UI/dialog";
 
 import Logo from "@/public/logo.png";
 import {
@@ -44,6 +46,7 @@ import { SellPropertyModal } from "@/components/UI/Modal/SellPropertyModal";
 import { useProfilesStore } from "@/stores/ProfilesStore";
 import { updateUserProfileByUserId } from "@/services/client/ProfileService";
 import { Database } from "@/types/database/schema";
+import { UserTypes } from "@/types/database/UserTypes";
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -54,6 +57,7 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
   const pathname = usePathname();
   const supabase = createClient();
   const [userProfile, setUserProfile] = useState(profile);
+  const [firstVisitDialog, setFirstVisitDialog] = useState(false);
 
   // console.log("OwnerDashboardLayout -> pathname: ", pathname);
 
@@ -74,12 +78,24 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
   const [displaySellPropertyModal, setdisplaySellPropertyModal] = useState(false);
   const [displayCreatePropertyModal, setdisplayCreatePropertyModal] = useState(false);
 
-  // useEffect(() => {
-  //   if (!session?.user?.id) {
-  //     console.log("OwnerDashboardLayout -> No session found");
-  //     return;
-  //   }
-  // }, [session]);
+  useEffect(() => {
+    const firstVisit = userProfile?.first_visit_second_dashboard;
+    const userType = userProfile?.type;
+    const firstOwnerDashboardVisit = firstVisit && userType === UserTypes.TENANT && pathname.includes("/user/owner");
+
+    if (firstOwnerDashboardVisit) {
+      setFirstVisitDialog(true);
+      (async () => {
+        await updateUserProfileByUserId({
+          userId: userProfile?.profile_id,
+          updateParams: {
+            ...userProfile,
+            first_visit_second_dashboard: false,
+          },
+        });
+      })();
+    }
+  }, [profile]);
 
   useEffect(() => {
     if (userProfile.first_connection) {
@@ -622,17 +638,6 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
           ) : null}
         </div>
       </div>
-      {displayCreatePropertyModal && (
-        <CreatePropertyModal
-          openModal={openModal}
-          setOpenModal={setOpenModal}
-          onXMarkIconClick={(e) => {
-            setOpenModal(false);
-          }}
-          cancelCallback={() => setOpenModal(false)}
-          session={session}
-        />
-      )}
       {displaySellPropertyModal && (
         <SellPropertyModal
           openModal={openModal}
@@ -642,6 +647,25 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
           }}
         />
       )}
+      <ShadcnDialog open={firstVisitDialog} onOpenChange={() => setFirstVisitDialog(false)}>
+        <DialogContent className="flex flex-col items-center">
+          <DialogHeader className="text-greenDK">
+            <DialogTitle className="text-center text-xl">Bienvenue sur votre dashboard propriétaire</DialogTitle>
+          </DialogHeader>
+          <div className="text-center">
+            {/* <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Adipisci quo necessitatibus voluptates, amet dignissimos
+              cupiditate numquam illo fugit distinctio sint quod, atque animi! Voluptate id repellendus tempora cupiditate
+              voluptatum voluptatibus.
+            </p> */}
+          </div>
+          <DialogFooter>
+            <Button type="submit" onClick={() => setFirstVisitDialog(false)} className="rounded-full">
+              Poursuivre
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </ShadcnDialog>
     </>
   );
 }

@@ -48,7 +48,7 @@ export const PropertyLayout = ({ children, properties, property }) => {
         </div>
       </div>
 
-      <div className="pt-4">
+      <div className="py-4">
         <div className="flex border-b">
           <Link
             href={`/user/owner/properties/${property.property_id}`}

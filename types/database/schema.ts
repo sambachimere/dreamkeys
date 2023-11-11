@@ -738,6 +738,7 @@ export interface Database {
           execute_contract: boolean | null
           first_connection: boolean | null
           first_name: string | null
+          first_visit_second_dashboard: boolean | null
           furnished_housing: string | null
           hear_about_dreamkeys: string | null
           hear_about_dreamkeys_other: string | null
@@ -786,6 +787,7 @@ export interface Database {
           execute_contract?: boolean | null
           first_connection?: boolean | null
           first_name?: string | null
+          first_visit_second_dashboard?: boolean | null
           furnished_housing?: string | null
           hear_about_dreamkeys?: string | null
           hear_about_dreamkeys_other?: string | null
@@ -834,6 +836,7 @@ export interface Database {
           execute_contract?: boolean | null
           first_connection?: boolean | null
           first_name?: string | null
+          first_visit_second_dashboard?: boolean | null
           furnished_housing?: string | null
           hear_about_dreamkeys?: string | null
           hear_about_dreamkeys_other?: string | null

@@ -192,7 +192,11 @@ function PropertySummaryFinances({ property }) {
       ownerId: property.owner_id,
     })) as any;
 
-    // console.log("PropertySummaryFinances -> validated application", _validateApplication);
+    console.log("PropertySummaryFinances -> validated application", _validateApplication);
+
+    if (!_validateApplication) {
+      return console.warn("No validated application retrieved");
+    }
 
     const _paymentsByPeriod = await getPaymentsByApplicationIdByPeriod({
       applicationId: _validateApplication?.application_id,

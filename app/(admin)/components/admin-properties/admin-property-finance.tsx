@@ -20,7 +20,7 @@ const INITIAL_PAYMENT = {
   note: "",
 };
 
-export function AdminPropertyFinances({ session, profile, property, payments, validatedApplication }) {
+export function AdminPropertyFinances({ session, profile, property, payments, validatedApplication, mandate }) {
   const router = useRouter();
   const { toast } = useToast();
 
@@ -53,7 +53,7 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
           receiver: beneficiary === "owner" ? profile.profile_id : null,
           beneficiary_account:
             beneficiary === "owner"
-              ? profile.rib
+              ? { account_owner: `${profile.first_name} ${profile.last_name}`, iban: mandate.iban }
               : { account_owner: "DreamKeys", iban: "FR7630004000031234567890143", bic: "BNPAFRPPXXX" },
         },
       });
@@ -142,9 +142,9 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
     <div>
       <p className="text-md font-semibold mb-1">Statut des paiements mensuel:</p>
       <div className="flex items-center gap-4 text-sm pb-4 mb-4 border-b">
-        {Object.values(PaymentStatus).map((status) => (
+        {Object.values(PaymentStatus).map((status, i) => (
           <button
-            key={status}
+            key={`{status}-${i}`}
             className={classNames(
               "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
               paymentsStatus.status === status ? "border-greenDK text-greenDK" : "border-dashed border-gray-400"
@@ -264,23 +264,25 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
             </TableHeader>
             <TableBody>
               {paymentsData.map((payment) => (
-                <>
-                  <TableRow key={payment.payment_id}>
-                    <TableCell>{formatDate(payment?.date)}</TableCell>
-                    <TableCell>{payment?.amount}€</TableCell>
-                    <TableCell>{payment?.beneficiary_account?.account_owner}</TableCell>
-                    <TableCell>{payment?.type}</TableCell>
-                    <TableCell>{payment?.note}</TableCell>
-                    <TableCell>
-                      <button
-                        onClick={() => handleDeletePayment(payment.payment_id)}
-                        className="text-red-500 font-bold border border-red-500 rounded-full px-4 py-2 hover:bg-red-500 hover:text-white"
-                      >
-                        Supprimer
-                      </button>
-                    </TableCell>
-                  </TableRow>
-                </>
+                <TableRow key={payment.payment_id}>
+                  <TableCell>{formatDate(payment?.date)}</TableCell>
+                  <TableCell>{payment?.amount}€</TableCell>
+                  <TableCell>
+                    {payment?.beneficiary_account?.account_owner === "DreamKeys"
+                      ? "DreamKeys"
+                      : payment?.beneficiary_account?.iban}
+                  </TableCell>
+                  <TableCell>{payment?.type}</TableCell>
+                  <TableCell>{payment?.note}</TableCell>
+                  <TableCell>
+                    <button
+                      onClick={() => handleDeletePayment(payment.payment_id)}
+                      className="text-red-500 font-bold border border-red-500 rounded-full px-4 py-2 hover:bg-red-500 hover:text-white"
+                    >
+                      Supprimer
+                    </button>
+                  </TableCell>
+                </TableRow>
               ))}
             </TableBody>
           </Table>

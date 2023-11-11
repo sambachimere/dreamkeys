@@ -134,7 +134,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
   }
 
   return (
-    <div className="mt-4">
+    <div>
       <div className="mb-5">
         <p className="text-lg font-semibold mb-2">Statut du logement</p>
         {property.is_rented ? (
