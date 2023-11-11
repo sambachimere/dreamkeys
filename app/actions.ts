@@ -6,8 +6,9 @@ import { redirect } from "next/navigation";
 
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentProfile } from "@/services/server/profile-service";
-import { AuthenticationErrors } from "@/types/auth-types";
+import { AuthenticationStatuses } from "@/types/auth-types";
 import { getSession } from "@/services/server/auth-service";
+import { UserTypes } from "@/types/database/UserTypes";
 
 export async function signIn(prevState: string | undefined, formData: FormData) {
   const email = formData.get("email") as string;
@@ -22,7 +23,7 @@ export async function signIn(prevState: string | undefined, formData: FormData) 
 
   if (error) {
     // return redirect("/login?message=Could not authenticate user");
-    return AuthenticationErrors.SIGN_IN_ERROR;
+    return AuthenticationStatuses.SIGN_IN_ERROR;
   }
 
   const session = await getSession();
@@ -43,16 +44,16 @@ export async function signUp(prevState: string | undefined, formData: FormData) 
   const phone_number = formData.get("phone_number") as string;
   const is_owner = formData.get("is_owner") as string;
 
-  console.log("actions.ts -> signUp -> phone_number", phone_number);
+  // console.log("actions.ts -> signUp -> phone_number", phone_number);
 
   const cookieStore = cookies();
   const supabase = createClient(cookieStore);
 
   if (password !== passwordConfirmation) {
-    return AuthenticationErrors.PASSWORDS_DO_NOT_MATCH;
+    return AuthenticationStatuses.PASSWORDS_DO_NOT_MATCH;
   }
 
-  console.log("actions.ts -> signUp -> origin", origin);
+  // console.log("actions.ts -> signUp -> origin", origin);
 
   const { error } = await supabase.auth.signUp({
     email,
@@ -71,16 +72,44 @@ export async function signUp(prevState: string | undefined, formData: FormData) 
 
   if (error) {
     console.log("actions.ts -> signUp -> error", error);
-    return AuthenticationErrors.SIGN_UP_ERROR;
+    return AuthenticationStatuses.SIGN_UP_ERROR;
   }
 
-  return AuthenticationErrors.SUCCESSFUL_SIGN_UP;
+  return AuthenticationStatuses.SUCCESSFUL_SIGN_UP;
+}
+
+export async function forgotPassword(prevState: string | undefined, formData: FormData) {
+  const origin = headers().get("origin");
+  const email = formData.get("email") as string;
+
+  const cookieStore = cookies();
+  const supabase = createClient(cookieStore);
+
+  // console.log("actions.ts -> forgotPassword -> origin", origin);
+
+  const session = await getSession();
+  const userProfile = await getCurrentProfile({ userId: session?.user?.id });
+
+  if (userProfile?.to_be_deleted) {
+    return AuthenticationStatuses.TO_BE_DELETED;
+  }
+
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${origin}/auth/callback?next=/user/update-password`,
+  });
+
+  if (error) {
+    // console.log("actions.ts -> forgotPassword -> error", error);
+    return AuthenticationStatuses.FORGOT_PASSWORD_ERROR;
+  }
+
+  return AuthenticationStatuses.SUCCESSFUL_RESET_PASSWORD;
 }
 
 function redirectSignedInUser(user) {
   console.log("actions.ts -> redirectSignedInUser", user);
   if (user?.to_be_deleted) {
-    return AuthenticationErrors.TO_BE_DELETED;
+    return AuthenticationStatuses.TO_BE_DELETED;
   } else if (user?.first_connection) {
     return redirect("/user/premiere-connexion");
   } else if (user?.last_active_dashboard === "owner" && !user?.onboarding_completed) {
