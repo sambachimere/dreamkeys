@@ -806,7 +806,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
   }
 
   return (
-    <div className="sm:mx-5 mt-5">
+    <div>
       {/* Alert div if documents are missing or invalid */}
       {!propertyInfosStatus.documents && (
         <div className="border-l-8 border-orange-600 rounded-md shadow-shadowDK mb-8 p-4">

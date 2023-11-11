@@ -218,18 +218,22 @@ export async function updateApplicationStatus(params: { applicationId: string; s
 }
 
 export async function getValidatedApplicationForProperty(params: { propertyId: string; ownerId: string }) {
-  const { data, error } = await supabase
-    .rpc("get_validated_application_for_property", {
-      p_property_id: params.propertyId,
-      p_owner_id: params.ownerId,
-    })
-    .single();
+  const { data, error } = await supabase.rpc("get_validated_application_for_property", {
+    p_property_id: params.propertyId,
+    p_owner_id: params.ownerId,
+  });
+
+  // console.log("getValidatedApplicationForProperty -> data", data);
+  // console.log("getValidatedApplicationForProperty -> error", error);
+
+  let application = data[0] || null;
 
   if (error) {
     console.error(error);
   }
 
-  return data;
+  // return data;
+  return application as Applications["Row"];
 }
 
 export async function getLastValidatedApplicationForTenantFile(params: { tenantFileId: number }) {

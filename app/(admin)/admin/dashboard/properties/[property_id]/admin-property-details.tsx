@@ -117,6 +117,7 @@ export const AdminPropertyDetails = ({
           property={property}
           payments={payments}
           validatedApplication={validatedApplication}
+          mandate={mandate}
         />
       ),
     },

@@ -7,7 +7,7 @@ export function PropertyFinances({ allPaymentsByProperty }) {
     <div>
       <div className="w-full">
         {allPaymentsByProperty.length === 0 ? (
-          <p className="mt-4">Vous n'avez pas encore reçu de paiement.</p>
+          <p>Vous n'avez pas encore reçu de paiement.</p>
         ) : (
           <Table>
             <TableHeader>
@@ -24,7 +24,7 @@ export function PropertyFinances({ allPaymentsByProperty }) {
                 <TableRow key={payment.payment_id}>
                   <TableCell>{format(new Date(payment?.date), "yyyy/MM/dd")}</TableCell>
                   <TableCell>{payment?.amount}€</TableCell>
-                  <TableCell>{payment?.beneficiary_account?.account_owner}</TableCell>
+                  <TableCell>{payment?.beneficiary_account?.iban}</TableCell>
                   <TableCell>{payment?.type}</TableCell>
                   <TableCell>{payment?.note}</TableCell>
                 </TableRow>

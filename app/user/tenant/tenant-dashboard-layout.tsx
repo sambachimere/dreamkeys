@@ -15,7 +15,9 @@ import { updateUserProfileByUserId } from "@/services/client/ProfileService";
 import { useProfilesStore } from "@/stores/ProfilesStore";
 import { createClient } from "@/lib/supabase/client";
 import { Database } from "@/types/database/schema";
-
+import { UserTypes } from "@/types/database/UserTypes";
+import { Button } from "@/components/UI/button";
+import { Dialog as ShadcnDialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/UI/dialog";
 const navigation = [
   { name: "Accueil", href: "/user/tenant", icon: SVGTenantHome, current: true },
   { name: "Candidatures", href: "/user/tenant/applications", icon: SVGTenantApplications, current: false },
@@ -42,6 +44,7 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
   const [displayLinkingPerkModal, setDisplayLinkingPerkModal] = useState(false);
   const [displayQuestionModal, setDisplayQuestionModal] = useState(false);
   const [openModal, setOpenModal] = useState(false);
+  const [firstVisitDialog, setFirstVisitDialog] = useState(false);
 
   useEffect(() => {
     if (!session?.user?.id) {
@@ -50,6 +53,25 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
 
     initialLoad();
   }, [session]);
+
+  useEffect(() => {
+    const firstVisit = userProfile?.first_visit_second_dashboard;
+    const userType = userProfile?.type;
+    const firstTenantDashboardVisit = firstVisit && userType === UserTypes.OWNER && pathname.includes("/user/tenant");
+
+    if (firstTenantDashboardVisit) {
+      setFirstVisitDialog(true);
+      (async () => {
+        await updateUserProfileByUserId({
+          userId: userProfile?.profile_id,
+          updateParams: {
+            ...userProfile,
+            first_visit_second_dashboard: false,
+          },
+        });
+      })();
+    }
+  }, [userProfile]);
 
   async function initialLoad() {
     await fetchUserProfile({ userId: session.user.id });
@@ -331,6 +353,25 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
           }}
         />
       )}
+      <ShadcnDialog open={firstVisitDialog} onOpenChange={() => setFirstVisitDialog(false)}>
+        <DialogContent className=" flex flex-col items-center">
+          <DialogHeader className="text-greenDK">
+            <DialogTitle className="text-center text-xl">Bienvenue sur votre dashboard locataire</DialogTitle>
+          </DialogHeader>
+          <div className="text-center">
+            {/* <p>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Adipisci quo necessitatibus voluptates, amet dignissimos
+              cupiditate numquam illo fugit distinctio sint quod, atque animi! Voluptate id repellendus tempora cupiditate
+              voluptatum voluptatibus.
+            </p> */}
+          </div>
+          <DialogFooter>
+            <Button type="submit" onClick={() => setFirstVisitDialog(false)} className="rounded-full">
+              Poursuivre
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </ShadcnDialog>
     </>
   );
 }
