@@ -16,7 +16,7 @@ import {
   SVGRegulariserCharges,
   SVGRendementLocatif,
   SVGRIBEtOffre,
-} from "@/public/SVGIcons";
+} from "@/public/svg-icons";
 
 export const Logement = ({ onLogementIconClick }) => {
   return (

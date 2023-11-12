@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 
-import { SVGLogement } from "@/public/SVGIcons";
+import { SVGLogement } from "@/public/svg-icons";
 
 export function AdminHomePage({ session }) {
   return (

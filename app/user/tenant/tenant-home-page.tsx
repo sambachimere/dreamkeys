@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { SVGTenant } from "@/public/SVGIcons";
+import { SVGTenant } from "@/public/svg-icons";
 import Link from "next/link";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { classNames } from "@/lib/classNames";

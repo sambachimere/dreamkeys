@@ -155,7 +155,7 @@ export function AdminApplicationCard({ application }) {
 
           <div>
             <p className="text-lg font-medium">
-              Date d'emménagement:{" "}
+              Date souhaitée d'emménagement:{" "}
               <span className="text-greenDK underline">{formatDate(application.application_rental_start_date)}</span>
             </p>
           </div>

@@ -17,7 +17,7 @@ export default async function Page() {
 
   const properties = await getUserPropertiesWithAllRelations({ userId: session.user.id });
 
-  console.log("/user/owner/properties", properties);
+  // console.log("/user/owner/properties", properties);
 
   if (!properties) return;
 

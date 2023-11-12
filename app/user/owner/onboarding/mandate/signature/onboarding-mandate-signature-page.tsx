@@ -16,7 +16,7 @@ import Link from "next/link";
 import { TenantSearch } from "@/types/database/OwnerOnboarding/TenantSearch";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
 
-import { Keys, SVGCompleteRentalManagementService, SVGUnpaidRentInsurance } from "@/public/SVGIcons";
+import { Keys, SVGCompleteRentalManagementService, SVGUnpaidRentInsurance } from "@/public/svg-icons";
 import { ModalTenantSearchService } from "@/components/UI/Modal/modal-tenant-search-service";
 import { ModalCompleteRentalManagementService } from "../../../fiscalite/modal-complete-rental-management-service";
 import { Signatories, createSignatories, deleteSignatory, updateSignatory } from "@/services/client/SignatoriesService";

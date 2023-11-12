@@ -12,7 +12,7 @@ import {
   OnboardingTenant,
   PersonnePhysique,
   QuestionMark,
-} from "@/public/SVGIcons";
+} from "@/public/svg-icons";
 import { HomesManagers } from "@/types/database/OwnerOnboarding/HomeManagers";
 import { HousingOrRoomRenting } from "@/types/database/OwnerOnboarding/HousingOrRoomRenting";
 import { NumOfProperties } from "@/types/database/OwnerOnboarding/NumOfProperties";

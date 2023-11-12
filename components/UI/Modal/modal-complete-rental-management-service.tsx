@@ -2,7 +2,7 @@ import { useState } from "react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 import { Modal } from "./Modal";
-import { SVGCompleteRentalManagementService } from "@/public/SVGIcons";
+import { SVGCompleteRentalManagementService } from "@/public/svg-icons";
 
 export function ModalCompleteRentalManagementService({ openServiceModal, setOpenServiceModal }) {
   return (

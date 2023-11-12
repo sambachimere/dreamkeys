@@ -34,6 +34,7 @@ export interface Database {
         Row: {
           application_id: number
           created_at: string | null
+          name: string | null
           property_id: number
           rental_end_date: string | null
           rental_start_date: string | null
@@ -44,6 +45,7 @@ export interface Database {
         Insert: {
           application_id?: number
           created_at?: string | null
+          name?: string | null
           property_id: number
           rental_end_date?: string | null
           rental_start_date?: string | null
@@ -54,6 +56,7 @@ export interface Database {
         Update: {
           application_id?: number
           created_at?: string | null
+          name?: string | null
           property_id?: number
           rental_end_date?: string | null
           rental_start_date?: string | null
@@ -1856,6 +1859,28 @@ export interface Database {
           refused_count: number
         }[]
       }
+      get_owner_properties_with_applications_summaries: {
+        Args: {
+          owner_uuid: string
+        }
+        Returns: {
+          property_id: number
+          created_at: string
+          owner_id: string
+          address: string
+          furnished: string
+          number_of_rooms: string
+          rent: number
+          charges: number
+          webpage_slug: string
+          property_medias: Json[]
+          surface: number
+          pending_count: number
+          validated_count: number
+          refused_count: number
+          applications_summaries: Json
+        }[]
+      }
       get_payments_by_application_id_by_period: {
         Args: {
           p_application_id: number
@@ -1894,6 +1919,19 @@ export interface Database {
           pending_count: number
           validated_count: number
           refused_count: number
+        }[]
+      }
+      get_property_applications_summary: {
+        Args: {
+          p_property_id: number
+        }
+        Returns: {
+          application_name: string
+          number_of_tenants: number
+          total_tenant_salaries: number
+          number_of_guarantors: number
+          total_guarantor_salaries: number
+          application_status: string
         }[]
       }
       get_signed_mandates_with_properties: {

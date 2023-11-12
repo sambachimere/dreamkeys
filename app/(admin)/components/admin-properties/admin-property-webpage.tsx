@@ -70,7 +70,8 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
     console.log("propertyData", { propertyData });
     const fetchFileUrls = async () => {
       // TODO: improve path
-      const { data, error } = await supabase.storage.from("properties").list(propertyData.owner_id);
+      // const { data, error } = await supabase.storage.from("properties").list(propertyData.owner_id);
+      const { data, error } = await supabase.storage.from("properties").list(String(propertyData.property_id));
 
       // console.log("fetchFileImages 0", { data });
 
@@ -93,35 +94,76 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
     fetchFileUrls();
   }, [propertyData]);
 
+  // async function publishProperty() {
+  //   try {
+  //     // setIsLoading(true);
+
+  //     const res = await fetch("/api/admin/publish-property", {
+  //       method: "POST",
+  //       headers: new Headers({ "Content-Type": "application/json" }),
+  //       credentials: "same-origin",
+  //       body: JSON.stringify({
+  //         propertyId: propertyData.property_id,
+  //         publish: !propertyData.published,
+  //       }),
+  //     });
+
+  //     if (!res.ok) {
+  //       console.log("Error in publishProperty", { res });
+  //       throw Error(res.statusText);
+  //     }
+
+  //     const { property } = await res.json();
+
+  //     console.log("publishProperty", { property });
+
+  //     setPropertyData(property);
+  //   } catch (error) {
+  //     return alert((error as Error)?.message);
+  //   } finally {
+  //     // setIsLoading(false);
+  //     // setOpenSuccessfullTransactionModal(true);
+  //   }
+  // }
+
   async function publishProperty() {
     try {
       // setIsLoading(true);
+      const _trimmedProperty: Properties["Update"] = {
+        ...trimPropertiesRelations(propertyData),
+        general_features: generalFeatures,
+        charges_details: chargesDetails,
+        furniture_and_equipment: furnitureAndEquipment,
+        energy_expenses: energyExpenses,
+        measures: measures,
+        nearby_transports: nearbyTransports,
+        published: !propertyData.published,
+      };
 
-      const res = await fetch("/api/admin/publish-property", {
+      // console.log("updateProperty", { _trimmedProperty });
+
+      const res = await fetch("/api/admin/update-property", {
         method: "POST",
         headers: new Headers({ "Content-Type": "application/json" }),
         credentials: "same-origin",
         body: JSON.stringify({
-          propertyId: propertyData.property_id,
-          publish: !propertyData.published,
+          property: _trimmedProperty,
         }),
       });
 
       if (!res.ok) {
-        console.log("Error in publishProperty", { res });
+        console.log("Error in updateProperty", { res });
         throw Error(res.statusText);
       }
 
-      const { property } = await res.json();
+      const { updatedProperty } = await res.json();
 
-      console.log("publishProperty", { property });
+      // console.log("updateDProperty", { updatedProperty });
 
-      setPropertyData(property);
+      setPropertyData(updatedProperty);
     } catch (error) {
+      console.error("updateProperty error: ", error);
       return alert((error as Error)?.message);
-    } finally {
-      // setIsLoading(false);
-      // setOpenSuccessfullTransactionModal(true);
     }
   }
 
@@ -584,7 +626,8 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
             </div>
           </div>
           <p className="text-greenDK text-2xl leading-none">Images de la propriété</p>
-          <UppyUploader bucketName="properties" folder={propertyData?.owner_id} onFilesUploaded={handleFilesUpload} />
+          {/* <UppyUploader bucketName="properties" folder={propertyData?.owner_id} onFilesUploaded={handleFilesUpload} /> */}
+          <UppyUploader bucketName="properties" folder={String(propertyData?.property_id)} onFilesUploaded={handleFilesUpload} />
           <div className="flex flex-col gap-4 p-5 mb-8 border rounded-md">
             <div className="grid sm:grid-cols-5 gap-2">
               {/* {propertyData?.property_medias?.length === 0 ? (
@@ -2067,8 +2110,18 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
             </div>
           </div>
         </div>
-        <div className="hidden lg:block sticky top-0 min-w-[350px]">
-          <Card className="p-5 shadow-shadowDK space-y-5">
+        <div className=" sticky top-0 min-w-[350px]">
+          <Card className="p-5 shadow-shadowDK space-y-5 w-full">
+            {propertyData?.published ? (
+              <a
+                href={`/appartements/${propertyData?.webpage_slug}`}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="bg-greenDK py-3 text-white rounded-full w-full block text-center"
+              >
+                Voir le logement
+              </a>
+            ) : null}
             <button
               className={classNames(
                 "bg-greenDK py-3 text-white rounded-full w-full",

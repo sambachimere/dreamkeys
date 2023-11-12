@@ -155,11 +155,11 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
               {userProperties.map((property) => (
                 <Link
                   href={`/user/owner/properties/${property.property_id}`}
-                  className="p-5 h-52 w-[288px] rounded-[8px] border flex flex-col gap-2 items-center justify-around text-center"
+                  className="p-3 md:h-[220px] w-[288px] rounded-[8px] border flex flex-col gap-2 items-center justify-around text-center"
                   key={property.address}
                 >
                   {property.property_medias?.length === 0 || !property.property_medias ? (
-                    <div className="flex flex-col items-center text-grayDK text-center">
+                    <div className="flex flex-col items-center justify-center text-grayDK text-center">
                       <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
                       <div>
                         <h3 className="text-xl whitespace-nowrap">Annonce en cours de</h3>
@@ -169,10 +169,10 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
                   ) : (
                     <Image
                       src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
-                      className="h-full aspect-[4/3] object-cover"
+                      className="h-[140px] object-cover object-center rounded-[8px]"
                       alt={`Property ${property.address} - cover image`}
                       width={400}
-                      height={300}
+                      height={200}
                     />
                   )}
                   <div>
@@ -192,10 +192,10 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
 
           <div className="flex flex-wrap gap-3">
             <Logement onLogementIconClick={() => router.push("/user/owner/properties")} />
-            <Virement onVirementIconClick={() => router.push("/user/owner/finances")} />
+            <Virement onVirementIconClick={() => router.push("/user/owner/finances/received-transfers")} />
             <Incident onIncidentIconClick={() => router.push("/user/owner/interventions")} />
             <Parrainage onParrainageIconClick={() => router.push("/user/owner/parrainage")} />
-            <Compte onCompteIconClick={() => router.push("/user/owner/edit")} />
+            <Compte onCompteIconClick={() => router.push("/user/owner/edit/account")} />
           </div>
         </div>
       </div>

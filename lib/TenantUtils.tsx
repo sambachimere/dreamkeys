@@ -19,7 +19,7 @@ import {
   SVGPasseport,
   SVGQuittanceLoyer,
   UECountry,
-} from "@/public/SVGIcons";
+} from "@/public/svg-icons";
 import { Tenants } from "@/services/client/TenantService";
 import { TenantDocumentsFolders } from "@/types/database/Tenant/TenantDocumentsFolders";
 

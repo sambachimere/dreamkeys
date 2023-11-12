@@ -66,6 +66,7 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
     { name: "Accueil", href: "/user/owner", icon: HomeIcon, current: true },
     { name: "Logements", href: "/user/owner/properties", icon: HomeModernIcon, current: false },
     { name: "Candidatures", href: "/user/owner/applications", icon: FolderIcon, current: false },
+    { name: "Recherche de locataire", href: "/user/owner/tenant-search", icon: FolderIcon, current: false },
     { name: "Finances", href: "/user/owner/finances", icon: BanknotesIcon, current: false },
   ];
 
