@@ -115,3 +115,7 @@ textarea::placeholder {
   border: none !important;
   box-shadow: none !important;
 }
+
+.a-vendre-a-louer {
+  fill: #26ccc3;
+}

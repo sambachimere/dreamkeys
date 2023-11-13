@@ -51,7 +51,7 @@ export const PropertyLayout = ({ children, properties, property }) => {
       <div className="py-4">
         <div className="flex border-b">
           <Link
-            href={`/user/owner/properties/${property.property_id}`}
+            href={`/user/owner/properties/${property?.property_id}`}
             className={classNames(
               "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
               pathname === `/user/owner/properties/${property.property_id}`

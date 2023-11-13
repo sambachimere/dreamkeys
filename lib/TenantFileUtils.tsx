@@ -11,7 +11,7 @@ import {
   CalendarTwo,
   CalendarThree,
   CalendarFour,
-} from "@/public/SVGIcons";
+} from "@/public/svg-icons";
 import { TenantFiles } from "@/services/client/TenantFilesService";
 import { PreferedMoveInTimescopes } from "@/types/database/TenantFile/PreferedMoveInTimescopes";
 import { PreferedRentalDurations } from "@/types/database/TenantFile/PreferedRentalDurations";

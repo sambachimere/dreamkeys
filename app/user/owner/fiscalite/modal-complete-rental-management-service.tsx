@@ -1,5 +1,5 @@
 import { Modal } from "@/components/UI/Modal/Modal";
-import { SVGCompleteRentalManagementService } from "@/public/SVGIcons";
+import { SVGCompleteRentalManagementService } from "@/public/svg-icons";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 export function ModalCompleteRentalManagementService({ openServiceModal, setOpenServiceModal }) {

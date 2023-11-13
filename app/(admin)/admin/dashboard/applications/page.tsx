@@ -1,18 +1,28 @@
-import { AdminPropertiesWithApplications } from "./admin-properties-with-applications";
-import { getSession } from "@/services/server/auth-service";
-
-import { getPropertiesWithApplications } from "@/app/(admin)/supabase-admin";
+import { AdminPropertyWithApplicationsCard } from "./admin-property-with-applications-card";
+import { getPropertiesWithApplicationsSummaries } from "@/app/(admin)/supabase-admin";
 
 export default async function Page() {
-  const session = await getSession();
+  const propertiesWithApplicationsSummaries = await getPropertiesWithApplicationsSummaries();
+  // console.log("propertiesWithApplicationsSummaries", propertiesWithApplicationsSummaries);
 
-  if (!session?.user?.id) {
-    return;
-  }
+  return (
+    <div className="p-4">
+      <header className="">
+        <h2 className="text-4xl">Candidatures</h2>
+      </header>
 
-  const propertiesWithApplications = await getPropertiesWithApplications();
-
-  // console.log("propertiesWithApplications", propertiesWithApplications);
-
-  return <AdminPropertiesWithApplications propertiesWithApplications={propertiesWithApplications} />;
+      {/* Properties list */}
+      <div className="flex flex-col gap-4 py-8">
+        {propertiesWithApplicationsSummaries.length === 0 ? (
+          <div className="border-l-8 rounded-md shadow-shadowDK mb-8 p-4 border-greenDK">
+            <h2 className="text-md">Aucunes candidatures en cours.</h2>
+          </div>
+        ) : (
+          propertiesWithApplicationsSummaries.map((propertyWithApplication) => (
+            <AdminPropertyWithApplicationsCard key={propertyWithApplication.property_id} property={propertyWithApplication} />
+          ))
+        )}
+      </div>
+    </div>
+  );
 }

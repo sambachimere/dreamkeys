@@ -9,7 +9,7 @@ import {
   RightLeftArrows,
   SVGAutreDocument,
   SVGPasseport,
-} from "@/public/SVGIcons";
+} from "@/public/svg-icons";
 
 export type PropertyManagementTransferForm = {
   property_manager_type: PropertyManagerTypes | null;

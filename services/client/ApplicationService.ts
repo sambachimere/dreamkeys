@@ -127,6 +127,7 @@ export async function createApplication(params: {
   tenantFile: TenantFiles["Row"];
   property: Properties["Row"];
   rentalStartDate;
+  name;
 }) {
   if (!params.tenantFile || !params.property) {
     return console.warn("Unable to create application: Missing params");
@@ -137,6 +138,7 @@ export async function createApplication(params: {
     property_id: params.property.property_id,
     status: ApplicationStatuses.PENDING,
     rental_start_date: params.rentalStartDate,
+    name: params.name,
   };
 
   const { data, error, status } = await supabase //

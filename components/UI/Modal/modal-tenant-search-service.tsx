@@ -2,7 +2,7 @@ import { useState } from "react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 import { Modal } from "./Modal";
-import { Keys } from "@/public/SVGIcons";
+import { Keys } from "@/public/svg-icons";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
 const diagnostics = [

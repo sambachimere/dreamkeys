@@ -9,7 +9,7 @@ import {
   SVGBulletinPaie,
   SVGPasseport,
   SVGQuittanceLoyer,
-} from "@/public/SVGIcons";
+} from "@/public/svg-icons";
 import { Tenants } from "@/services/client/TenantService";
 import { Guarantors } from "@/services/client/GuarantorService";
 import { TenantTypes } from "@/types/database/Tenant/TenantTypes";

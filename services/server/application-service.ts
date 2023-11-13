@@ -12,9 +12,28 @@ export async function getOwnerPropertiesWithApplications(params: { ownerId: stri
   const cookieStore = cookies();
   const supabase = createClient(cookieStore);
 
-  const { data, error } = await supabase.rpc("get_owner_properties_with_applications", {
-    owner_uuid: params.ownerId,
-  });
+  const { data, error } = await supabase
+    .rpc("get_owner_properties_with_applications", {
+      owner_uuid: params.ownerId,
+    })
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
+export async function getOwnerPropertiesWithApplicationsSummaries(params: { ownerId: string }) {
+  const cookieStore = cookies();
+  const supabase = createClient(cookieStore);
+
+  const { data, error } = await supabase
+    .rpc("get_owner_properties_with_applications_summaries", {
+      owner_uuid: params.ownerId,
+    })
+    .order("created_at", { ascending: false });
 
   if (error) {
     throw error;
@@ -31,6 +50,28 @@ export async function getOwnerApplicationsByProperty(params: { webpageSlug; owne
     p_webpage_slug: params.webpageSlug,
     p_owner_id: params.ownerId,
   });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
+export async function getOwnerApplicationByProperty(params: { webpageSlug; ownerId; applicationId }) {
+  const cookieStore = cookies();
+  const supabase = createClient(cookieStore);
+
+  const { data, error } = await supabase
+    .rpc("get_owner_applications_by_property", {
+      p_webpage_slug: params.webpageSlug,
+      p_owner_id: params.ownerId,
+    })
+    .eq("application_id", params.applicationId)
+    .single();
+
+  // console.log("getOwnerApplicationByProperty -> data", data);
+  // console.log("getOwnerApplicationByProperty -> error", error);
 
   if (error) {
     throw error;

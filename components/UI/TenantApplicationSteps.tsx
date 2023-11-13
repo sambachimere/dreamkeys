@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { SVGFicheLocative, SVGDossierLocatif, SVGBail, SVGProprietaire } from "@/public/SVGIcons";
+import { SVGFicheLocative, SVGDossierLocatif, SVGBail, SVGProprietaire } from "@/public/svg-icons";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 export const TenantApplicationSteps = () => {

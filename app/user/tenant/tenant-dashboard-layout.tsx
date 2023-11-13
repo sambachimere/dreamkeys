@@ -8,7 +8,7 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 
 import Logo from "@/public/logo.png";
-import { SVGTenantHome, SVGTenantApplications, SVGTenantApplicants, SVGTenantPartners, NavSVGIncident } from "@/public/SVGIcons";
+import { SVGTenantHome, SVGTenantApplications, SVGTenantApplicants, SVGTenantPartners, NavSVGIncident } from "@/public/svg-icons";
 import { LinkingPerkModal } from "@/components/UI/Modal/LinkingPerkModal";
 import { QuestionModal } from "@/components/UI/Modal/QuestionModal";
 import { updateUserProfileByUserId } from "@/services/client/ProfileService";

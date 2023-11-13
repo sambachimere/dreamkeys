@@ -155,13 +155,14 @@ export function AdminApplicationCard({ application }) {
 
           <div>
             <p className="text-lg font-medium">
-              Date d'emménagement:{" "}
+              Date souhaitée d'emménagement:{" "}
               <span className="text-greenDK underline">{formatDate(application.application_rental_start_date)}</span>
             </p>
           </div>
 
           {applicationButtonOrTextToDisplay()}
         </div>
+
         {/* <div className="flex flex-col gap-3 w-full">
           <p className="text-lg font-semibold">Informations sur le logement</p>
           <div className="flex flex-col gap-3">

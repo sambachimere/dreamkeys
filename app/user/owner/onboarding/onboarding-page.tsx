@@ -27,7 +27,7 @@ import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates"
 import { updateUserProfileByUserId } from "@/services/client/ProfileService";
 import { SpecialNeeds } from "@/types/database/OwnerOnboarding/special-needs";
 import { HearAboutDreamkeys } from "@/types/database/OwnerOnboarding/hear-about-dreamkeys";
-import { Keys, SVGCompleteRentalManagementService, SVGUnpaidRentInsurance } from "@/public/SVGIcons";
+import { Keys, SVGCompleteRentalManagementService, SVGUnpaidRentInsurance } from "@/public/svg-icons";
 
 import { ModalTenantSearchService } from "@/components/UI/Modal/modal-tenant-search-service";
 import { ModalCompleteRentalManagementService } from "@/components/UI/Modal/modal-complete-rental-management-service";

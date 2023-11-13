@@ -96,7 +96,7 @@ export function Appartement({ session, property, tenantFile, application }) {
 
     const fetchFileUrls = async () => {
       // TODO: improve path
-      const { data, error } = await supabase.storage.from("properties").list(propertyData?.owner_id);
+      const { data, error } = await supabase.storage.from("properties").list(propertyData?.property_id);
 
       // console.log("fetchFileImages 0", { data });
 
@@ -106,7 +106,7 @@ export function Appartement({ session, property, tenantFile, application }) {
       }
 
       const images = data.map((file) => {
-        const filePath = `${propertyData?.owner_id}/${file.name}`;
+        const filePath = `${propertyData?.property_id}/${file.name}`;
         const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyData?.owner_id}/${file.name}`;
         return { filePath, url: _url };
       });
@@ -242,12 +242,14 @@ export function Appartement({ session, property, tenantFile, application }) {
     // console.log("handleApplicationCreation -> tenantFile: ", tenantFile);
 
     try {
+      const applicationName = session?.user?.user_metadata?.first_name + " " + session?.user?.user_metadata?.last_name;
       const application = await createApplication({
         tenantFile: tenantFile,
         property: propertyData,
         rentalStartDate: applicationData?.rental_start_date,
+        name: applicationName,
       });
-      console.log("application: ", application);
+      // console.log("application: ", application);
 
       setShowApplicationModal(false);
 
@@ -887,7 +889,7 @@ export function ApplicationModal({
           </p>
 
           <div className="w-full space-y-2">
-            <label className="font-semibold">Date d'emménagement</label>
+            <label className="font-semibold">Date souhaitée d'emménagement</label>
             <input
               type="date"
               name="rental_start_date"
@@ -898,7 +900,7 @@ export function ApplicationModal({
           </div>
 
           <div>
-            {!rentalStartDate ? <p className="text-greenDK">Veuillez indiquer une date d'emméngament</p> : null}
+            {!rentalStartDate ? <p className="text-greenDK">Veuillez indiquer une date souhaitée d'emménagement</p> : null}
             <button
               className="bg-greenDK py-3 text-white rounded-full w-full disabled:bg-greenDK/50 disabled:cursor-not-allowed"
               onClick={apply}

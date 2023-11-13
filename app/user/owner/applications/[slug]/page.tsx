@@ -13,9 +13,9 @@ export default async function Page({ params }) {
   const propertySurface = applicationsByProperty?.[0]?.property_surface;
   const propertyRent = applicationsByProperty?.[0]?.property_rent;
 
-  console.log("applicationsByProperty", applicationsByProperty);
-  console.log("tennants", applicationsByProperty?.[0]?.tenants);
-  console.log("guarantors", applicationsByProperty?.[0]?.guarantors);
+  // console.log("applicationsByProperty", applicationsByProperty);
+  // console.log("tennants", applicationsByProperty?.[0]?.tenants);
+  // console.log("guarantors", applicationsByProperty?.[0]?.guarantors);
 
   return (
     <div className="p-4 flex flex-col gap-10">

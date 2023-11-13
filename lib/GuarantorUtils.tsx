@@ -15,7 +15,7 @@ import {
   SVGQuittanceLoyer,
   UECountry,
   VisaleGarantme,
-} from "@/public/SVGIcons";
+} from "@/public/svg-icons";
 import { Guarantors } from "@/services/client/GuarantorService";
 import { GuarantorDocumentsFolders } from "@/types/database/Guarantor/GuarantorDocumentsFolders";
 import { GuarantorNationalities } from "@/types/database/Guarantor/GuarantorNationalities";
