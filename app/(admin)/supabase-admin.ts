@@ -366,10 +366,38 @@ export async function getPropertiesWithApplications() {
   return data;
 }
 
+export async function getPropertiesWithApplicationsSummaries() {
+  const { data, error } = await supabaseAdmin
+    .rpc("get_properties_with_applications_summaries")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
 export async function getApplicationsByProperty(params: { webpageSlug }) {
+  console.log("getApplicationsByProperty params: ", params);
   const { data, error } = await supabaseAdmin.rpc("get_applications_by_property", {
     p_webpage_slug: params.webpageSlug,
   });
+
+  if (error) {
+    throw error;
+  }
+
+  return data;
+}
+
+export async function getApplicationById(params: { applicationId }) {
+  console.log("getApplicationsByProperty params: ", params);
+  const { data, error } = await supabaseAdmin
+    .rpc("get_application_by_id", {
+      p_application_id: params.applicationId,
+    })
+    .single();
 
   if (error) {
     throw error;
@@ -390,8 +418,8 @@ export async function showApplicationToOwner(params: { applicationId; updates })
     .select()
     .single();
 
-  // console.log("showApplicationToOwner", data);
-  // console.log("showApplicationToOwner error", error);
+  console.log("showApplicationToOwner", data);
+  console.log("showApplicationToOwner error", error);
 
   if (error && status !== 406) {
     console.log("showApplicationToOwner error", error);

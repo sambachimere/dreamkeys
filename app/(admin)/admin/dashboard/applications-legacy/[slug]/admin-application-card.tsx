@@ -162,6 +162,7 @@ export function AdminApplicationCard({ application }) {
 
           {applicationButtonOrTextToDisplay()}
         </div>
+
         {/* <div className="flex flex-col gap-3 w-full">
           <p className="text-lg font-semibold">Informations sur le logement</p>
           <div className="flex flex-col gap-3">

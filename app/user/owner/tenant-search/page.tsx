@@ -15,7 +15,7 @@ export default async function Page() {
   // const propertiesWithApplications = await getOwnerPropertiesWithApplications({ ownerId: session.user.id });
   // console.log("propertiesWithApplications", propertiesWithApplications);
   const propertiesWithApplicationsSummaries = await getOwnerPropertiesWithApplicationsSummaries({ ownerId: session.user.id });
-  console.log("propertiesWithApplicationsSummaries", propertiesWithApplicationsSummaries);
+  // console.log("propertiesWithApplicationsSummaries", propertiesWithApplicationsSummaries);
 
   return (
     <div className="p-4">

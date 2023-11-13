@@ -939,6 +939,7 @@ export interface Database {
           property_manager_type: string | null
           property_medias: Json[] | null
           property_meta: Json | null
+          publication_date: string | null
           published: boolean | null
           reference: string | null
           rent: number
@@ -993,6 +994,7 @@ export interface Database {
           property_manager_type?: string | null
           property_medias?: Json[] | null
           property_meta?: Json | null
+          publication_date?: string | null
           published?: boolean | null
           reference?: string | null
           rent?: number
@@ -1047,6 +1049,7 @@ export interface Database {
           property_manager_type?: string | null
           property_medias?: Json[] | null
           property_meta?: Json | null
+          publication_date?: string | null
           published?: boolean | null
           reference?: string | null
           rent?: number
@@ -1692,6 +1695,27 @@ export interface Database {
           annual_benefit: number
         }[]
       }
+      get_application_by_id: {
+        Args: {
+          p_application_id: number
+        }
+        Returns: {
+          property_id: number
+          property_address: string
+          property_surface: number
+          property_rent: number
+          application_id: number
+          show_to_owner: boolean
+          application_created_at: string
+          application_status: string
+          application_rental_start_date: string
+          tenant_file_id: number
+          tenant_file_created_at: string
+          tenant_file_is_completed: boolean
+          tenants: Json
+          guarantors: Json
+        }[]
+      }
       get_applications_by_property: {
         Args: {
           p_webpage_slug: string
@@ -1875,6 +1899,7 @@ export interface Database {
           webpage_slug: string
           property_medias: Json[]
           surface: number
+          publication_date: string
           pending_count: number
           validated_count: number
           refused_count: number
@@ -1919,6 +1944,27 @@ export interface Database {
           pending_count: number
           validated_count: number
           refused_count: number
+        }[]
+      }
+      get_properties_with_applications_summaries: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          property_id: number
+          created_at: string
+          owner_id: string
+          address: string
+          furnished: string
+          number_of_rooms: string
+          rent: number
+          charges: number
+          webpage_slug: string
+          property_medias: Json[]
+          surface: number
+          publication_date: string
+          pending_count: number
+          validated_count: number
+          refused_count: number
+          applications_summaries: Json
         }[]
       }
       get_property_applications_summary: {

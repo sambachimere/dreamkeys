@@ -16,12 +16,13 @@ import DreamKeysLogo from "@/public/logo.png";
 import FacebookLogo from "@/public/facebook.png";
 import AVendreALouer from "@/public/a-vendre-a-louer-logo.png";
 import { LeBonCoin, LogicImmo, SeLoger } from "@/public/svg-icons";
+import { formatDate } from "@/lib/utils";
 
 export type PropertyCardProps = {
   property: any;
 };
 export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
-  // console.log("applications summaries", property.applications_summaries);
+  console.log("applications summaries", property.applications_summaries);
 
   function displayApplicationsStatus(pendingCount, refusedCount, validatedCount) {
     if (pendingCount > 0) {
@@ -38,13 +39,22 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
         <div>
           <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-greenDK border border-greenDK rounded-full">
             <CheckCircleIcon className="h-6" />
-            <p>Vous avez accepté une candidature</p>
+            <p>En location</p>
           </div>
-          {refusedCount > 0 ? (
+          {/* {refusedCount > 0 ? (
             <p className="text-orangeDK">
               {refusedCount} {refusedCount > 1 ? "candidatures ont été refusées" : "candidature a été refusée"}
             </p>
-          ) : null}
+          ) : null} */}
+        </div>
+      );
+    } else {
+      return (
+        <div>
+          <div className="px-4 py-2 w-fit h-fit flex items-center justify-center gap-1 text-orangeDK border border-orangeDK rounded-full">
+            {/* <ExclamationCircleIcon className="h-6" /> */}
+            <p>Aucune candidature</p>
+          </div>
         </div>
       );
     }
@@ -59,6 +69,8 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
       return <p className="text-orangeDK">Refusée</p>;
     }
   }
+
+  const hasApplications = property.applications_summaries[0].application_id !== null;
 
   return (
     <div className="overflow-hidden rounded-lg bg-white shadow-shadowDK">
@@ -115,9 +127,13 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
         </div>
 
         <div className="sm:w-1/2 flex flex-col sm:border-l-2 border-lightGrayDK">
-          <p className="font-semibold text-lg text-center">
-            Publié le <span className="text-greenDK">10/02/2023</span> sur
-          </p>
+          {property.publication_date ? (
+            <p className="font-semibold text-lg text-center">
+              Publié le <span className="text-greenDK">{formatDate(property.publication_date)}</span> sur
+            </p>
+          ) : (
+            <p className="font-semibold text-lg text-center">Sera bientôt publié sur</p>
+          )}
 
           <div className="flex items-center justify-center h-full">
             <div className="grid grid-cols-2 gap-5 justify-center items-center">
@@ -145,18 +161,17 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
         <div className="sm:w-1/2 flex flex-col justify-between sm:border-l-2 border-lightGrayDK">
           <div className="space-y-2">
             <p className="font-semibold text-lg">Statut du logement </p>
-            <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-greenDK border border-greenDK rounded-full">
-              <CheckCircleIcon className="h-6" />
-              <p>En location</p>
-            </div>
+            {displayApplicationsStatus(property.pending_count, property.refused_count, property.validated_count)}
           </div>
 
-          <Link
-            href={`/user/owner/tenant-search/${property?.webpage_slug}`}
-            className="w-full px-4 py-2 bg-greenDK rounded-full text-white text-center"
-          >
-            Voir toutes les candidatures
-          </Link>
+          {hasApplications ? (
+            <Link
+              href={`/user/owner/tenant-search/${property?.webpage_slug}`}
+              className="w-full px-4 py-2 bg-greenDK rounded-full text-white text-center"
+            >
+              Voir toutes les candidatures
+            </Link>
+          ) : null}
         </div>
       </div>
       <div className="p-4 space-y-4">
@@ -173,21 +188,21 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
             </SelectContent>
           </Select>
         </div> */}
-        <Table className="border">
-          <TableHeader>
-            <TableRow className="bg-grayDK/10">
-              <TableHead>Nom du dossier</TableHead>
-              <TableHead>Locataires</TableHead>
-              <TableHead>Revenus locataires</TableHead>
-              <TableHead>Garants</TableHead>
-              <TableHead>Revenus garants</TableHead>
-              <TableHead>Statut</TableHead>
-              <TableHead></TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {property.applications_summaries &&
-              property.applications_summaries.map((application_summary, i) => (
+        {hasApplications ? (
+          <Table className="border">
+            <TableHeader>
+              <TableRow className="bg-grayDK/10">
+                <TableHead>Nom du dossier</TableHead>
+                <TableHead>Locataires</TableHead>
+                <TableHead>Revenus locataires</TableHead>
+                <TableHead>Garants</TableHead>
+                <TableHead>Revenus garants</TableHead>
+                <TableHead>Statut</TableHead>
+                <TableHead></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {property.applications_summaries.map((application_summary, i) => (
                 <TableRow key={`application_summary-${application_summary?.application_name}-${i}`}>
                   <TableCell className="font-medium">{application_summary?.application_name}</TableCell>
                   <TableCell className="font-medium">{application_summary?.number_of_tenants}</TableCell>
@@ -206,8 +221,11 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
                   </TableCell>
                 </TableRow>
               ))}
-          </TableBody>
-        </Table>
+            </TableBody>
+          </Table>
+        ) : (
+          <p className="text-lg">Aucune candidature pour le moment </p>
+        )}
       </div>
     </div>
   );

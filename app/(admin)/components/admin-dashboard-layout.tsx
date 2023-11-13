@@ -49,6 +49,7 @@ const navigation = [
   { name: "Logements", href: "/admin/dashboard/properties", icon: HomeModernIcon, current: false },
   { name: "Dossiers locatif", href: "/admin/dashboard/rental-files", icon: FolderIcon, current: false },
   { name: "Candidatures", href: "/admin/dashboard/applications", icon: FolderIcon, current: false },
+  // { name: "Recherche de locataire", href: "/admin/dashboard/tenant-search", icon: FolderIcon, current: false },
   { name: "Interventions", href: "/admin/dashboard/interventions", icon: ExclamationCircleIcon, current: false },
 ];
 

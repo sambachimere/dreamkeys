@@ -65,14 +65,19 @@ export function formatDate(date) {
   const formattedDate = `${dateObj.getDate().toString().padStart(2, "0")}/${(dateObj.getMonth() + 1)
     .toString()
     .padStart(2, "0")}/${dateObj.getFullYear()}`;
+
   return formattedDate;
 }
 
 export function formatDateFromDbToInput(dateString) {
+  if (!dateString) return "";
+
+  // Assuming dateString is in ISO 8601 format '2023-11-13T00:00:00+00:00'
   const date = new Date(dateString);
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0"); // months are 0-indexed in JavaScript
   const day = String(date.getDate()).padStart(2, "0");
+
   return `${year}-${month}-${day}`;
 }
 
