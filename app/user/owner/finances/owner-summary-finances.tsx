@@ -448,7 +448,7 @@ function PropertySummaryFinances({ property }) {
               <div
                 // onClick={handleDisplayPaymentsDetailsByProperty}
                 onClick={() => setShowPaymentsDetails(!showPaymentsDetails)}
-                className="flex items-center space-x-1 cursor-pointer justify-center pt-10"
+                className="flex items-center space-x-1 cursor-pointer justify-center py-5"
               >
                 <h3 className="underline">Afficher le détail des versements</h3>
                 {/* {property.displayPaymentsDetails ? ( */}
@@ -461,7 +461,7 @@ function PropertySummaryFinances({ property }) {
 
               {/* {property.displayPaymentsDetails ? ( */}
               {showPaymentsDetails ? (
-                <div className="mt-5">
+                <div className="">
                   <Table>
                     <TableHeader className="bg-gray-200 text-md">
                       <TableRow className="hover:bg-gray-200">

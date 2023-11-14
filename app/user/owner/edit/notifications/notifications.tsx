@@ -166,7 +166,7 @@ export function Notifications({ session, profile }: Props) {
               setPushEnabled={() => setIncidentAlerts({ ...incidentAlerts, push: !incidentAlerts.push })}
             />
           </div>
-          <hr />
+          {/* <hr />
           <div className="pt-5">
             <Notification
               text="Alertes Avantages"
@@ -193,7 +193,7 @@ export function Notifications({ session, profile }: Props) {
               setEmailEnabled={() => setAlertsPreferences({ ...alertsPreferences, email: !alertsPreferences.email })}
               setPushEnabled={() => setAlertsPreferences({ ...alertsPreferences, push: !alertsPreferences.push })}
             />
-          </div>
+          </div> */}
         </div>
         <form className="shadow-shadowDK rounded-[8px] sm:w-3/4">
           <div className="p-5 space-y-5">

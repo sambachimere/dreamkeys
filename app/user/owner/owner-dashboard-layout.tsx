@@ -369,7 +369,7 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                         <li key={item.name}>
                           <button
                             className={classNames(
-                              "opacity-40 cursor-not-allowed hover:bg-transparent hover:text-[#646464] group flex items-center gap-x-4 rounded-md text-sm leading-normal font-semibold p-4"
+                              "opacity-40 cursor-not-allowed hover:bg-transparent hover:text-[#646464] group flex items-center gap-x-4 rounded-md text-sm leading-normal font-semibold p-4 text-left"
                             )}
                           >
                             <item.icon className={classNames("h-6 w-6 shrink-0")} aria-hidden="true" />

@@ -103,7 +103,7 @@ export function AdminPropertyDocumentStatus({ property }: PropertyDocumentStatus
         )}
       </div>
 
-      <Link href={`/admin/dashboard/properties/${property.property_id}`} className="text-sm">
+      <Link href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`} className="text-sm">
         {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
           // STATUS MISSING OR REJECTED
           <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white whitespace-nowrap">

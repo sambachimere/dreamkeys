@@ -161,123 +161,121 @@ export const Account = ({ session, profile }) => {
   }
 
   return (
-    <>
-      <div className="m-5 space-y-10">
-        <div>
-          <div className="shadow-shadowDK rounded-[8px]">
-            <div className="p-10 space-y-5">
-              <p className="text-greenDK text-xl leading-none">Changer mes informations</p>
-              <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Prénom</label>
-                  <input
-                    type="text"
-                    name="first_name"
-                    value={userProfile?.first_name || ""}
-                    onChange={handleChange}
-                    className="rounded-full w-full border border-grayDK"
-                  />
-                </div>
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Nom</label>
-                  <input
-                    type="text"
-                    name="last_name"
-                    value={userProfile?.last_name || ""}
-                    onChange={handleChange}
-                    className="rounded-full w-full border border-grayDK"
-                  />
-                </div>
+    <div className="space-y-10">
+      <div>
+        <div className="shadow-shadowDK rounded-[8px]">
+          <div className="p-10 space-y-5">
+            <p className="text-greenDK text-xl leading-none">Changer mes informations</p>
+            <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+              <div className="w-full space-y-2">
+                <label className="font-semibold">Prénom</label>
+                <input
+                  type="text"
+                  name="first_name"
+                  value={userProfile?.first_name || ""}
+                  onChange={handleChange}
+                  className="rounded-full w-full border border-grayDK"
+                />
               </div>
-              <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Adresse e-mail</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={userProfile?.email || ""}
-                    onChange={handleChange}
-                    className="rounded-full w-full border border-grayDK"
-                  />
-                  {errors?.emailUpdate && <p className="text-red-500">{errors?.emailUpdate}</p>}
-                  {updateEmailSent && (
-                    <p className="text-greenDK">
-                      Des emails de confirmations ont été envoyés à <span className="underline">{userProfile?.email}</span>, ainsi
-                      qu'à votre <span className="underline">nouvelle adresse</span>. Merci de la confirmer d'ici 24h.
-                    </p>
-                  )}
-                </div>
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Numéro de téléphone</label>
-                  <input
-                    type="tel"
-                    name="phone_number"
-                    value={userProfile?.phone_number || ""}
-                    onChange={handleChange}
-                    className="rounded-full w-full border border-grayDK"
-                  />
-                </div>
+              <div className="w-full space-y-2">
+                <label className="font-semibold">Nom</label>
+                <input
+                  type="text"
+                  name="last_name"
+                  value={userProfile?.last_name || ""}
+                  onChange={handleChange}
+                  className="rounded-full w-full border border-grayDK"
+                />
               </div>
             </div>
-            <hr />
-            <div className="p-10 space-y-5">
-              <p className="text-greenDK text-xl leading-none">Changer mon mot de passe</p>
-              <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Nouveau mot de passe</label>
-                  <input
-                    type="password"
-                    name="newPassword"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    className="rounded-full w-full border border-grayDK"
-                  />
-                  {passwordUpdated && <p className="text-greenDK">Mot de passe mis à jour</p>}
-                </div>
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Confirmation du nouveau mot de passe</label>
-                  <input
-                    type="password"
-                    name="confirmNewPassword"
-                    value={confirmNewPassword}
-                    onChange={(e) => setConfirmNewPassword(e.target.value)}
-                    className="rounded-full w-full border border-grayDK"
-                  />
-                  {errors?.confirmationNewPassword && <p className="text-red-500">{errors?.confirmationNewPassword}</p>}
-                </div>
+            <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+              <div className="w-full space-y-2">
+                <label className="font-semibold">Adresse e-mail</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={userProfile?.email || ""}
+                  onChange={handleChange}
+                  className="rounded-full w-full border border-grayDK"
+                />
+                {errors?.emailUpdate && <p className="text-red-500">{errors?.emailUpdate}</p>}
+                {updateEmailSent && (
+                  <p className="text-greenDK">
+                    Des emails de confirmations ont été envoyés à <span className="underline">{userProfile?.email}</span>, ainsi
+                    qu'à votre <span className="underline">nouvelle adresse</span>. Merci de la confirmer d'ici 24h.
+                  </p>
+                )}
               </div>
-            </div>
-            <hr />
-            <div className="p-10 space-y-5">
-              <div className="flex flex-col sm:flex-row item-center gap-2 ">
-                <p className="text-greenDK text-xl leading-none">Mot de passe actuel</p>
-                <p>Obligatoire pour toute modification</p>
+              <div className="w-full space-y-2">
+                <label className="font-semibold">Numéro de téléphone</label>
+                <input
+                  type="tel"
+                  name="phone_number"
+                  value={userProfile?.phone_number || ""}
+                  onChange={handleChange}
+                  className="rounded-full w-full border border-grayDK"
+                />
               </div>
-              <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10 sm:mr-10">
-                <div className="sm:w-1/2 space-y-2">
-                  <label className="font-semibold">Mot de passe</label>
-                  <input
-                    type="password"
-                    name="invalidCurrentPassword"
-                    value={currentPassword}
-                    onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="rounded-full w-full border border-grayDK"
-                  />
-                </div>
-              </div>
-              {errors?.invalidCurrentPassword && <p className="text-red-500">{errors?.invalidCurrentPassword}</p>}
             </div>
           </div>
-          <div className="flex justify-end">
-            <button onClick={updateProfile} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
-              {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
-            </button>
+          <hr />
+          <div className="p-10 space-y-5">
+            <p className="text-greenDK text-xl leading-none">Changer mon mot de passe</p>
+            <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+              <div className="w-full space-y-2">
+                <label className="font-semibold">Nouveau mot de passe</label>
+                <input
+                  type="password"
+                  name="newPassword"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="rounded-full w-full border border-grayDK"
+                />
+                {passwordUpdated && <p className="text-greenDK">Mot de passe mis à jour</p>}
+              </div>
+              <div className="w-full space-y-2">
+                <label className="font-semibold">Confirmation du nouveau mot de passe</label>
+                <input
+                  type="password"
+                  name="confirmNewPassword"
+                  value={confirmNewPassword}
+                  onChange={(e) => setConfirmNewPassword(e.target.value)}
+                  className="rounded-full w-full border border-grayDK"
+                />
+                {errors?.confirmationNewPassword && <p className="text-red-500">{errors?.confirmationNewPassword}</p>}
+              </div>
+            </div>
+          </div>
+          <hr />
+          <div className="p-10 space-y-5">
+            <div className="flex flex-col sm:flex-row item-center gap-2 ">
+              <p className="text-greenDK text-xl leading-none">Mot de passe actuel</p>
+              <p>Obligatoire pour toute modification</p>
+            </div>
+            <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10 sm:mr-10">
+              <div className="sm:w-1/2 space-y-2">
+                <label className="font-semibold">Mot de passe</label>
+                <input
+                  type="password"
+                  name="invalidCurrentPassword"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  className="rounded-full w-full border border-grayDK"
+                />
+              </div>
+            </div>
+            {errors?.invalidCurrentPassword && <p className="text-red-500">{errors?.invalidCurrentPassword}</p>}
           </div>
         </div>
-
-        {/* <DeleteAccount session={session} userProfile={userProfile} /> */}
+        <div className="flex justify-end">
+          <button onClick={updateProfile} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+            {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
+          </button>
+        </div>
       </div>
-    </>
+
+      {/* <DeleteAccount session={session} userProfile={userProfile} /> */}
+    </div>
   );
 };
 

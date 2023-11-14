@@ -21,6 +21,7 @@ import { ModalTenantSearchService } from "@/components/UI/Modal/modal-tenant-sea
 import { ModalCompleteRentalManagementService } from "../../../../fiscalite/modal-complete-rental-management-service";
 import { Signatories, createSignatories, deleteSignatory, updateSignatory } from "@/services/client/SignatoriesService";
 import { ContactModal } from "@/components/UI/Modal/contact-modal";
+import { createEmbeddedSignatureRequest } from "@/app/actions";
 
 export function CreatePropertyMandateSignaturePage({ session, profile, lastProfileMandate, properties, signatories }) {
   const router = useRouter();
@@ -403,6 +404,11 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
         </>
       );
     }
+  }
+
+  async function consultMandate() {
+    const res = await createEmbeddedSignatureRequest();
+    console.log("consultMandate -> createEmbeddedSignatureRequest -> res", res);
   }
 
   return (
@@ -1033,9 +1039,14 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
             >
               Contacter un conseiller DreamKeys
             </button>
-            <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
+            {/* <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
               Consulter le mandat
-            </button>
+            </button> */}
+            <form action={consultMandate}>
+              <button type="submit" className="px-4 py-2 bg-greenDK text-white rounded-full">
+                Consulter le mandat
+              </button>
+            </form>
           </div>
         </div>
       </div>

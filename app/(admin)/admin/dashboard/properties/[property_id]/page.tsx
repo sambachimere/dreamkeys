@@ -7,11 +7,9 @@ import {
   getAllPaymentsByPropertyId,
   getValidatedApplicationForProperty,
 } from "@/app/(admin)/supabase-admin";
-import { AdminPropertyDetails } from "./admin-property-details";
+import { AdminPropertyGeneral } from "./admin-property-general";
 
 export default async function Page({ params }) {
-  const session = await getSession();
-
   const propertyId = params.property_id;
 
   const property = await getPropertiesByIdWithAllRelations({ propertyId });
@@ -33,8 +31,6 @@ export default async function Page({ params }) {
     // console.log("signatories", signatories);
   }
 
-  const payments = await getAllPaymentsByPropertyId({ propertyId });
-
   let validateApplication = await getValidatedApplicationForProperty({
     propertyId: params.property_id,
     ownerId: profile.profile_id,
@@ -42,15 +38,12 @@ export default async function Page({ params }) {
   // console.log("admin property details -> validateApplication", validateApplication);
 
   return (
-    <AdminPropertyDetails
-      propertyId={params.property_id}
-      session={session}
+    <AdminPropertyGeneral
       property={property}
       validatedApplication={validateApplication}
       mandate={mandate}
       profile={profile}
       signatories={signatories}
-      payments={payments}
     />
   );
 }

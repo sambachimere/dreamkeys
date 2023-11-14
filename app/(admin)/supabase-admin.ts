@@ -160,14 +160,18 @@ export async function getPropertyImagePublicUrl(filePath: string) {
 }
 
 export async function deletePropertyMediaFiles(filePath: string) {
-  const { error: uploadError } = await supabaseAdmin.storage //
+  console.log("deletePropertyMediaFiles filePath", filePath);
+  const { data, error: deleteError } = await supabaseAdmin.storage //
     .from("properties")
     .remove([filePath]);
   // .remove([...filePath]);
 
-  if (uploadError) {
-    console.warn(uploadError);
-    throw uploadError;
+  console.log("deletePropertyMediaFiles data", data);
+  console.log("deletePropertyMediaFiles deleteError", deleteError);
+
+  if (deleteError) {
+    console.warn(deleteError);
+    throw deleteError;
   }
 }
 
