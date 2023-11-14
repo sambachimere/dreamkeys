@@ -11,6 +11,9 @@ const nextConfig = {
       },
     ],
   },
+  experimental: {
+    serverComponentsExternalPackages: ["@dropbox/sign"],
+  },
   // webpack: (config) => {
   //   let modularizeImports = null;
   //   config.module.rules.some((rule) =>

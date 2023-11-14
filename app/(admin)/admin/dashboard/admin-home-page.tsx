@@ -50,13 +50,34 @@ export function AdminHomePage({ session }) {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/admin/dashboard/properties"
-              className="p-5 rounded-[8px] shadow-shadowDK flex flex-row items-center gap-5 justify-between cursor-pointer"
+              className="p-5 rounded-[8px] shadow-shadowDK flex flex-row items-center gap-5 justify-between cursor-pointer border border-greenDK"
             >
-              <div className="w-10 text-greenDK">
-                <SVGLogement />
-              </div>
               <div>
                 <p className="flex flex-col leading-tight text-xl">Logements</p>
+              </div>
+            </Link>
+            <Link
+              href="/admin/dashboard/rental-files"
+              className="p-5 rounded-[8px] shadow-shadowDK flex flex-row items-center gap-5 justify-between cursor-pointer border border-greenDK"
+            >
+              <div>
+                <p className="flex flex-col leading-tight text-xl">Dossiers locatifs</p>
+              </div>
+            </Link>
+            <Link
+              href="/admin/dashboard/applications"
+              className="p-5 rounded-[8px] shadow-shadowDK flex flex-row items-center gap-5 justify-between cursor-pointer border border-greenDK"
+            >
+              <div>
+                <p className="flex flex-col leading-tight text-xl">Candidatures</p>
+              </div>
+            </Link>
+            <Link
+              href="/admin/dashboard/interventions"
+              className="p-5 rounded-[8px] shadow-shadowDK flex flex-row items-center gap-5 justify-between cursor-pointer border border-greenDK"
+            >
+              <div>
+                <p className="flex flex-col leading-tight text-xl">Interventions</p>
               </div>
             </Link>
             {/* <Virement onVirementIconClick={() => router.push("/user/owner/finances")} />

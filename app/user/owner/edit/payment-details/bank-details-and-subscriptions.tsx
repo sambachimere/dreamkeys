@@ -555,7 +555,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                               réseaux partenaires (expatriés, entreprises, universités)
                             </p>
                             <p>
-                              Flatlooker dispose d’emplacements premium sur SeLoger, Leboncoin, Logic-Immo, Bien ici,
+                              DreamKeys dispose d’emplacements premium sur SeLoger, Leboncoin, Logic-Immo, Bien ici,
                               AvendreAlouer, Lacartedescolocs,…
                             </p>
                           </div>
@@ -585,8 +585,8 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                               en état (travaux et ameublement) avant votre première location
                             </p>
                             <p>
-                              Des devis d’ameublement et/ou de travaux vous seront soumis, et Flatlooker suivra et réceptionnera
-                              le chantier sans frais additionnels. Les travaux resteront à vos frais.
+                              Des devis d’ameublement et/ou de travaux vous seront soumis, et DreamKeys suivra et réceptionnera le
+                              chantier sans frais additionnels. Les travaux resteront à vos frais.
                             </p>
                           </div>
                         </div>
@@ -627,7 +627,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <strong>Annonce sur Flatlooker.com (~ 200 000 visites en ligne / mois)</strong>
+                              <strong>Annonce sur DreamKeys.com (~ 200 000 visites en ligne / mois)</strong>
                             </p>
                           </div>
                         </div>
@@ -665,7 +665,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                             <p className="leading-relaxed">
                               <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
                               <strong>
-                                Mise en avant de votre annonce sur nos emplacements les plus premiums sur flatlooker.com
+                                Mise en avant de votre annonce sur nos emplacements les plus premiums sur DreamKeys.com
                               </strong>
                             </p>
                           </div>
@@ -909,7 +909,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <strong>Mise en place d’une relation de confiance</strong> avec un interlocuteur Flatlooker dédié
+                              <strong>Mise en place d’une relation de confiance</strong> avec un interlocuteur DreamKeys dédié
                               pour votre locataire
                             </p>
                             <p>Contact par téléphone, WhatsApp et mail (temps médian de réponse par mail : 24h)</p>
@@ -979,7 +979,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                             </p>
                             <p>
                               La taxe d’habitation est à la charge du locataire s’il occupe le logement au 1er janvier de l’année
-                              concernée. Si le logement était loué à cette période, Flatlooker enverra une attestation de location
+                              concernée. Si le logement était loué à cette période, DreamKeys enverra une attestation de location
                               pour que vous puissiez être exonéré.e de cette taxe.
                             </p>
                           </div>
@@ -1120,7 +1120,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
               </Accordion>
               <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="item-1">
-                  <AccordionTrigger>Membre du Club Flatlooker</AccordionTrigger>
+                  <AccordionTrigger>Membre du Club DreamKeys</AccordionTrigger>
                   <AccordionContent>
                     <ScrollArea className="h-[300px]">
                       <div className="flex flex-col gap-5">

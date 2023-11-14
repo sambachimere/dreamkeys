@@ -107,7 +107,7 @@ export function Appartement({ session, property, tenantFile, application }) {
 
       const images = data.map((file) => {
         const filePath = `${propertyData?.property_id}/${file.name}`;
-        const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyData?.owner_id}/${file.name}`;
+        const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyData?.property_id}/${file.name}`;
         return { filePath, url: _url };
       });
 
@@ -322,9 +322,11 @@ export function Appartement({ session, property, tenantFile, application }) {
           <p className="text-primary text-xl bg-white px-4 py-2 rounded-sm w-fit absolute bottom-5 right-10 sm:right-11 md:hidden">
             1 / {fileImages?.length}
           </p>
-          <p className="text-primary text-lg bg-white px-4 py-2 rounded-sm w-fit absolute bottom-5 lg:bottom-6 right-10 lg:right-14  hidden md:block">
-            +{fileImages?.length - 5} photos
-          </p>
+          {fileImages?.length > 5 ? (
+            <p className="text-primary text-lg bg-white px-4 py-2 rounded-sm w-fit absolute bottom-5 lg:bottom-6 right-10 lg:right-14  hidden md:block">
+              +{fileImages?.length - 5} photos
+            </p>
+          ) : null}
           <div className="hidden md:grid sm:grid-cols-2 gap-5">
             {fileImages.slice(0, 4).map((propertyImage, index) => (
               <Image
@@ -351,7 +353,7 @@ export function Appartement({ session, property, tenantFile, application }) {
         </div>
       </div>
       <div className="mx-auto max-w-6xl px-5 2xl:px-0 py-5 sm:py-10 flex gap-10">
-        <div className="">
+        <div className="w-full">
           <div className="lg:hidden">
             <div className="space-y-3">
               <div className="flex gap-2">
@@ -384,7 +386,9 @@ export function Appartement({ session, property, tenantFile, application }) {
           <p>{propertyData?.reference}</p>
           <Separator className="my-5" />
           <h3 className="text-xl text-greenDK">Description de l'appartement</h3>
-          <p className="text-sm lg:text-base mt-5">{propertyData?.webpage_description}</p>
+          <p className="text-sm lg:text-base mt-5">
+            {propertyData?.webpage_description ? propertyData?.webpage_description : "Description à venir"}
+          </p>
           <Separator className="my-5" />
           <div className="flex items-center gap-3">
             <Avatar>
