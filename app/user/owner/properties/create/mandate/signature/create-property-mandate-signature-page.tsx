@@ -7,9 +7,9 @@ import { CheckIcon, MinusCircleIcon, PencilSquareIcon, PlusCircleIcon, TrashIcon
 
 import { Profile } from "@/lib/ProfileUtils";
 
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
-import { Properties, createProperties, deleteProperties, updateProperties } from "@/services/client/PropertiesService";
-import { createMandate, updateMandate } from "@/services/client/MandatesService";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { Properties, createProperties, deleteProperties, updateProperties } from "@/services/client/properties-service";
+import { createMandate, updateMandate } from "@/services/client/mandates-service";
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/Properties/CreatePropertyForm";
 import { CreatePropertyRoutes } from "@/app/user/owner/properties/create/create-property-layout";
 import Link from "next/link";
@@ -19,7 +19,7 @@ import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates"
 import { Keys, SVGCompleteRentalManagementService, SVGUnpaidRentInsurance } from "@/public/svg-icons";
 import { ModalTenantSearchService } from "@/components/UI/Modal/modal-tenant-search-service";
 import { ModalCompleteRentalManagementService } from "../../../../fiscalite/modal-complete-rental-management-service";
-import { Signatories, createSignatories, deleteSignatory, updateSignatory } from "@/services/client/SignatoriesService";
+import { Signatories, createSignatories, deleteSignatory, updateSignatory } from "@/services/client/signatories-service";
 import { ContactModal } from "@/components/UI/Modal/contact-modal";
 import { createEmbeddedSignatureRequest } from "@/app/actions";
 

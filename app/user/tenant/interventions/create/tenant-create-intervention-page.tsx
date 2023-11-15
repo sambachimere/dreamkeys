@@ -13,7 +13,7 @@ import {
   createInterventionByPropertyId,
   updateInterventionById,
   uploadInterventionFiles,
-} from "@/services/client/InterventionService";
+} from "@/services/client/intervention-service";
 import { IncidentTypes } from "@/types/database/IncidentTypes";
 import { MediaWithDescription } from "@/types/database/MediaWithDescription";
 import { getIncidentIconByType } from "@/lib/InterventionUtils";

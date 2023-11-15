@@ -1,7 +1,7 @@
 import { useState } from "react";
 // import { useSession, useUser } from "@supabase/auth-helpers-react";
 
-import { Payments, createPaymentAdmin, deletePaymentAdmin } from "@/services/client/PaymentsService";
+import { Payments, createPaymentAdmin, deletePaymentAdmin } from "@/services/client/payments-service";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/UI/select";
 import { PaymentTypes, PaymentStatus } from "@/types/database/Payment";
@@ -10,7 +10,7 @@ import { useToast } from "@/components/UI/use-toast";
 import { formatDate } from "@/lib/utils";
 import { useRouter } from "next/navigation";
 import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
-import { Properties } from "@/services/client/PropertiesService";
+import { Properties } from "@/services/client/properties-service";
 
 const INITIAL_PAYMENT = {
   date: new Date().toISOString(),

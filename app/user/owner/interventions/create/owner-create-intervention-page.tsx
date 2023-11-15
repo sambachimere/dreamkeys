@@ -1,12 +1,18 @@
 "use client";
 
+import Link from "next/link";
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useRouter } from "next/navigation";
+
 import { fromIncidentTypeToText } from "@/lib/utils";
 import {
   Intervention,
   createInterventionByPropertyId,
   updateInterventionById,
   uploadInterventionFiles,
-} from "@/services/client/InterventionService";
+} from "@/services/client/intervention-service";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { IncidentTypes } from "@/types/database/IncidentTypes";
 import { MediaWithDescription } from "@/types/database/MediaWithDescription";
@@ -15,10 +21,6 @@ import { classNames } from "@/lib/classNames";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { ChevronLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import { Cog6ToothIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { useUser } from "@supabase/auth-helpers-react";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 
 // temp-error-type-fix?
 // const INITIAL_INTERVENTION_FORM: Intervention["Insert"] = {
@@ -34,12 +36,13 @@ const INITIAL_INTERVENTION_FORM: Intervention["Insert"] = {
 
 type TmpMediaWithDescription = { file: File; description: string };
 
-export const CreateInterventionPage = ({ session }) => {
-  const user = useUser();
+export const CreateInterventionPage = ({ session, propertiesImages }) => {
+  const router = useRouter();
 
   const { t } = useTranslation();
 
   const [userProperties, fetchUserProperties] = usePropertiesStore((state) => [state.userProperties, state.fetchUserProperties]);
+  const [propertiesCoverImages, setPropertiesCoverImages] = useState([]);
   const [createInterventionForm, setCreateInterventionForm] = useState<Intervention["Insert"]>({
     ...INITIAL_INTERVENTION_FORM,
   });
@@ -56,6 +59,17 @@ export const CreateInterventionPage = ({ session }) => {
   function initialFetches() {
     fetchUserProperties({ userId: session.user.id });
   }
+
+  // async function fetchPropertiesCoverImages() {
+  //   const _propertiesCoverImages = await Promise.all(
+  //     userProperties.map(async (property) => {
+  //       const _propertyCoverImage = await getPropertyMediaSrc(property.property_medias);
+  //       return _propertyCoverImage;
+  //     })
+  //   );
+
+  //   setPropertiesCoverImages(_propertiesCoverImages);
+  // }
 
   function handleLoadTmpInterventionMedias(e: React.ChangeEvent<HTMLInputElement>) {
     if (!e.target.files || e.target.files.length === 0) {
@@ -128,6 +142,8 @@ export const CreateInterventionPage = ({ session }) => {
       initialFetches();
       setCreateInterventionForm({ ...INITIAL_INTERVENTION_FORM });
       setTmpInterventionMedias([]);
+
+      router.push("/user/owner/interventions");
     });
   }
 
@@ -193,16 +209,20 @@ export const CreateInterventionPage = ({ session }) => {
                 });
               }}
             >
-              {property.property_medias?.[0]?.["image_filepath"] ? (
+              {/* {property.property_medias?.[0]?.["image_filepath"] ? ( */}
+              {propertiesImages[property.property_id][0].url ? (
                 <div className="aspect-video h-[10rem] overflow-hidden flex justify-center">
-                  <img
-                    className="h-full w-full object-cover"
-                    src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias?.[0]?.["image_filepath"]}`}
+                  <Image
+                    // src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias?.[0]?.["image_filepath"]}`}
+                    src={propertiesImages[property.property_id][0].url}
                     alt={property.address}
+                    width={400}
+                    height={300}
+                    className="h-full w-full object-cover"
                   />
                 </div>
               ) : (
-                <div className="w-full sm:w-1/4 border p-7 flex flex-col items-center text-grayDK text-center">
+                <div className="w-full sm:w-1/5 border p-7 flex flex-col items-center text-grayDK text-center">
                   <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
                   <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
                 </div>

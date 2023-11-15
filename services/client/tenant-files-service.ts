@@ -1,7 +1,7 @@
-import { Tenants } from "@/services/client/TenantService";
+import { Tenants } from "@/services/client/tenant-service";
 import { Database } from "@/types/database/schema";
 import { createClient } from "@/lib/supabase/client";
-import { Guarantors } from "./GuarantorService";
+import { Guarantors } from "./guarantor-service";
 
 export type TenantFiles = Database["public"]["Tables"]["tenant_files"];
 export type TenantFile = {

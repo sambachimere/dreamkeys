@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import { toast } from "@/components/UI/use-toast";
 import { DeleteModal } from "@/components/UI/Modal/DeleteModal";

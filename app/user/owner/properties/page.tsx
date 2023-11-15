@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { PropertiesPage } from "./properties-page";
 import { getSession } from "@/services/server/auth-service";
 
-import { getUserPropertiesWithAllRelations } from "@/services/client/PropertiesService";
+import { getUserPropertiesWithAllRelations } from "@/services/client/properties-service";
 import { getCurrentProfile } from "@/services/server/profile-service";
 
 export default async function Page() {

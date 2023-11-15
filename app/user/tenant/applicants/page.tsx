@@ -1,8 +1,12 @@
 import { TenantApplicantsPage } from "./tenant-applicants-page";
 import { getSession } from "@/services/server/auth-service";
-import { getGuarantorsByTenant, getGuarantorsByTenantFileId, getGuarantorsByTenantIds } from "@/services/client/GuarantorService";
-import { getTenantFilesByUserId, getUserTenantFile } from "@/services/client/TenantFilesService";
-import { getTenantsByTenantFileId } from "@/services/client/TenantService";
+import {
+  getGuarantorsByTenant,
+  getGuarantorsByTenantFileId,
+  getGuarantorsByTenantIds,
+} from "@/services/client/guarantor-service";
+import { getTenantFilesByUserId, getUserTenantFile } from "@/services/client/tenant-files-service";
+import { getTenantsByTenantFileId } from "@/services/client/tenant-service";
 
 export default async function Page() {
   const session = await getSession();

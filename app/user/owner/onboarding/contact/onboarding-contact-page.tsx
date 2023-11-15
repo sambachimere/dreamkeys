@@ -7,9 +7,9 @@ import toast from "react-hot-toast";
 
 import { Profile } from "@/lib/ProfileUtils";
 
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
-import { Properties, createProperties, updateProperties } from "@/services/client/PropertiesService";
-import { updateMandate } from "@/services/client/MandatesService";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { Properties, createProperties, updateProperties } from "@/services/client/properties-service";
+import { updateMandate } from "@/services/client/mandates-service";
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/Properties/CreatePropertyForm";
 import { OnboardingRoutes } from "../onboarding-layout";
 

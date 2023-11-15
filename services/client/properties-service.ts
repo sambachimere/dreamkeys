@@ -2,12 +2,12 @@ import { UserTypes } from "../../types/database/UserTypes";
 import { Database } from "@/types/database/schema";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { createClient } from "@/lib/supabase/client";
-import { Profiles, getCurrentProfile, getProfileByUserId } from "./ProfileService";
-import { Applications } from "./ApplicationService";
-import { TenantFiles } from "./TenantFilesService";
-import { Tenants } from "./TenantService";
+import { Profiles, getCurrentProfile, getProfileByUserId } from "./profile-service";
+import { Applications } from "./application-service";
+import { TenantFiles } from "./tenant-files-service";
+import { Tenants } from "./tenant-service";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
-import { PropertiesDocuments } from "./PropertiesDocumentsService";
+import { PropertiesDocuments } from "./properties-documents-service";
 import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
 
 const supabase = createClient();
@@ -50,6 +50,8 @@ export async function getAvailablePropertiesByCoordinates(params: { mapBounds: L
     .eq("published", true)
     .neq("webpage_slug", null)
     .neq("webpage_slug", "");
+
+  // console.log("getAvailablePropertiesByCoordinates -> properties", properties);
 
   return properties.data as Properties["Row"][];
 }
@@ -290,6 +292,27 @@ export function getPropertyMediaSrc(propertyMedia: PropertyMedia) {
   if (!propertyMedia) return;
 
   return `${SUPABASE_PUBLIC_STORAGE_URL}/properties/${propertyMedia.image_filepath}`;
+}
+
+export async function getPropertyImagesUrlsFromStorage(propertyId) {
+  if (!propertyId) return;
+
+  const { data, error } = await supabase.storage.from("properties").list(String(propertyId));
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images = data.map((file) => {
+    const filePath = `${propertyId}/${file.name}`;
+    const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyId}/${file.name}`;
+    return { filePath, url: _url };
+  });
+
+  // console.log("getPropertyImagesUrlsFromStorage -> images", images);
+
+  return images;
 }
 
 // TODO: move to supabase-admin.ts

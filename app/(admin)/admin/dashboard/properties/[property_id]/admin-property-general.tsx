@@ -16,9 +16,9 @@ import {
 } from "@/lib/PropertiesDocumentsUtils";
 import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
 import { classNames } from "@/lib/classNames";
-import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
-import { validateMandateSignature } from "@/services/client/MandatesService";
-import { updateUserProfileByUserId, validateOnboarding } from "@/services/client/ProfileService";
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
+import { validateMandateSignature } from "@/services/client/mandates-service";
+import { updateUserProfileByUserId, validateOnboarding } from "@/services/client/profile-service";
 import { InfosStatusBadge } from "@/components/Properties/InfosStatusBadge";
 import { useToast } from "@/components/UI/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";

@@ -4,7 +4,7 @@ import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 import { Toggler } from "@/components/UI/Toggler";
 import { useEffect, useState } from "react";
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { toast } from "../../../../../components/UI/use-toast";
 
 type Props = {

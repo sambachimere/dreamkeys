@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
-import { GetUserMonthlyProfitByPeriod, getUserMonthlyProfitsByPeriod } from "@/services/client/PaymentsService";
+import { GetUserMonthlyProfitByPeriod, getUserMonthlyProfitsByPeriod } from "@/services/client/payments-service";
 
 export type PaymentsState = {
   userMonthlyProfitsByPeriod: GetUserMonthlyProfitByPeriod[];

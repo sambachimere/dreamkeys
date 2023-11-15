@@ -1,6 +1,6 @@
 import { Database } from "@/types/database/schema";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
-import { TenantFiles } from "./TenantFilesService";
+import { TenantFiles } from "./tenant-files-service";
 import { createClient } from "@/lib/supabase/client";
 
 export type Tenants = Database["public"]["Tables"]["tenants"];

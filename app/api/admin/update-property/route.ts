@@ -37,7 +37,7 @@ export async function POST(req: Request) {
       property: property,
     });
 
-    // console.log("/api/admin/update-property property: ", property);
+    console.log("/api/admin/update-property property: ", property);
 
     if (updatedProperty) {
       return new NextResponse(JSON.stringify({ updatedProperty: updatedProperty }), {

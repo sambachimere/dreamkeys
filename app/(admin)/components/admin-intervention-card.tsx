@@ -1,4 +1,4 @@
-import { InterventionWithAllRelations } from "@/services/client/InterventionService";
+import { InterventionWithAllRelations } from "@/services/client/intervention-service";
 import { classNames } from "@/lib/classNames";
 import {
   ArrowPathIcon,

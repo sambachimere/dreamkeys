@@ -2,15 +2,15 @@ import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database/schema";
-import { Properties, PropertiesWithAllRelations } from "@/services/client/PropertiesService";
-import { Mandates } from "@/services/client/MandatesService";
-import { Profiles } from "@/services/client/ProfileService";
-import { Signatories } from "@/services/client/SignatoriesService";
-import { Payments } from "@/services/client/PaymentsService";
-import { InterventionWithAllRelations } from "@/services/client/InterventionService";
-import { Tenants } from "@/services/client/TenantService";
-import { Guarantors } from "@/services/client/GuarantorService";
-import { ApplicationWithAllRelations } from "@/services/client/ApplicationService";
+import { Properties, PropertiesWithAllRelations } from "@/services/client/properties-service";
+import { Mandates } from "@/services/client/mandates-service";
+import { Profiles } from "@/services/client/profile-service";
+import { Signatories } from "@/services/client/signatories-service";
+import { Payments } from "@/services/client/payments-service";
+import { InterventionWithAllRelations } from "@/services/client/intervention-service";
+import { Tenants } from "@/services/client/tenant-service";
+import { Guarantors } from "@/services/client/guarantor-service";
+import { ApplicationWithAllRelations } from "@/services/client/application-service";
 
 // Note: supabaseAdmin uses the SERVICE_ROLE_KEY which you must only use in a secure server-side context
 // as it has admin privileges and overwrites RLS policies!
@@ -81,6 +81,29 @@ export async function getPropertiesByIdWithAllRelations(params: { propertyId: Pr
   return data as PropertiesWithAllRelations;
 }
 
+export async function getPropertyById(params: { propertyId: Properties["Row"]["property_id"] }) {
+  if (!params.propertyId) {
+    return console.warn("Unable to retrieve property: Missing params");
+  }
+
+  const { data, error, status } = await supabaseAdmin //
+    .from("properties")
+    .select("*")
+    .match({
+      property_id: params.propertyId,
+    })
+    .single();
+
+  // console.log("getPropertiesByIdWithAllRelations", data);
+
+  if (error && status !== 406) {
+    console.log("getPropertiesByIdWithAllRelations error", error);
+    throw error;
+  }
+
+  return data as PropertiesWithAllRelations;
+}
+
 export async function publishProperty(params: { propertyId: Properties["Row"]["property_id"]; publish: boolean }) {
   if (!params.propertyId) {
     return console.warn("Unable to publish property: Missing params");
@@ -120,8 +143,8 @@ export async function updateProperty(params: { property: Properties["Row"] }) {
     .select()
     .single();
 
-  // console.log("updateProperty", data);
-  // console.log("updateProperty error", error);
+  console.log("updateProperty", data);
+  console.log("updateProperty error", error);
 
   if (error && status !== 406) {
     console.log("updateProperty error", error);
@@ -373,6 +396,7 @@ export async function getPropertiesWithApplications() {
 export async function getPropertiesWithApplicationsSummaries() {
   const { data, error } = await supabaseAdmin
     .rpc("get_properties_with_applications_summaries")
+    .eq("published", true)
     .order("created_at", { ascending: false });
 
   if (error) {

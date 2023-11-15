@@ -1,10 +1,10 @@
-import { getUserTenantFile } from "@/services/client/TenantFilesService";
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
 import { TenantHomePage } from "./tenant-home-page";
 import { getSession } from "@/services/server/auth-service";
-import { getTenantsByTenantFileId } from "@/services/client/TenantService";
-import { getGuarantorsByTenant } from "@/services/client/GuarantorService";
-import { getCurrentProfile } from "@/services/client/ProfileService";
-import { getApplicationsByTenantFileId } from "@/services/client/ApplicationService";
+import { getTenantsByTenantFileId } from "@/services/client/tenant-service";
+import { getGuarantorsByTenant } from "@/services/client/guarantor-service";
+import { getCurrentProfile } from "@/services/client/profile-service";
+import { getApplicationsByTenantFileId } from "@/services/client/application-service";
 
 export default async function Page() {
   const session = await getSession();

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Squares2X2Icon, XCircleIcon } from "@heroicons/react/20/solid";
 import { AppartmentList } from "@/components/Appartments/AppartmentList";
-import { GeoSearch } from "@/components/UI/GeoSearch";
+import { GeoSearch } from "@/components/UI/geo-search";
 import { Button } from "@/components/UI/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/UI/popover";
 import { RangeForm } from "@/components/UI/Forms/RangeForm";

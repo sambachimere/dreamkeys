@@ -1,7 +1,7 @@
 import { getSession } from "@/services/server/auth-service";
 import { AdminApplicationsPage } from "./admin-applications-page";
-import { getUserTenantFile } from "@/services/client/TenantFilesService";
-import { getApplicationsByTenantFileId } from "@/services/client/ApplicationService";
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
+import { getApplicationsByTenantFileId } from "@/services/client/application-service";
 import { getApplicationsByProperty } from "@/app/(admin)/supabase-admin";
 
 export default async function Page({ params }) {

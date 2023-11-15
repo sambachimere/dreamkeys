@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { getPropertyMediaSrc } from "@/services/client/PropertiesService";
+import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 import DreamKeysLogo from "@/public/logo.png";
@@ -17,12 +17,30 @@ import FacebookLogo from "@/public/facebook.png";
 import AVendreALouer from "@/public/a-vendre-a-louer-logo.png";
 import { LeBonCoin, LogicImmo, SeLoger } from "@/public/svg-icons";
 import { formatDate } from "@/lib/utils";
+import { createClient } from "@/lib/supabase/client";
+import { useEffect, useState } from "react";
 
 export type PropertyCardProps = {
   property: any;
 };
 export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
-  console.log("applications summaries", property.applications_summaries);
+  // console.log("applications summaries", property.applications_summaries);
+  const supabase = createClient();
+  const [propertyImage, setPropertyImage] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      const { data, error } = await supabase.storage.from("properties").list(String(property.property_id));
+      // console.log("fetchFileImages 0", { data });
+      if (error) {
+        console.error(error.message);
+        return;
+      }
+      const _propertyImage = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${property.property_id}/${data[0].name}`;
+      // console.log("propertyImage", _propertyImage);
+      setPropertyImage(_propertyImage);
+    })();
+  }, [property]);
 
   function displayApplicationsStatus(pendingCount, refusedCount, validatedCount) {
     if (pendingCount > 0) {
@@ -80,7 +98,7 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
             <div className="sm:w-64 aspect-[4/3] flex border overflow-hidden">
               <div className="h-full aspect-[4/3] flex items-center justify-center">
                 <Image
-                  src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
+                  src={propertyImage}
                   width={400}
                   height={300}
                   className="h-full aspect-[4/3] object-cover"

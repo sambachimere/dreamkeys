@@ -2,8 +2,8 @@ import { redirect } from "next/navigation";
 
 import { getSession } from "@/services/server/auth-service";
 import { TenantDashboardLayout } from "./tenant-dashboard-layout";
-import { getApplicationsByTenantFileId, getLastValidatedApplicationForTenantFile } from "@/services/client/ApplicationService";
-import { getUserTenantFile } from "@/services/client/TenantFilesService";
+import { getApplicationsByTenantFileId, getLastValidatedApplicationForTenantFile } from "@/services/client/application-service";
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
 
 export default async function Layout({ children }) {
   const session = await getSession();

@@ -73,7 +73,7 @@ export async function signUp(prevState: string | undefined, formData: FormData) 
   });
 
   if (error) {
-    console.log("actions.ts -> signUp -> error", error);
+    // console.log("actions.ts -> signUp -> error", error);
     return AuthenticationStatuses.SIGN_UP_ERROR;
   }
 
@@ -109,7 +109,7 @@ export async function forgotPassword(prevState: string | undefined, formData: Fo
 }
 
 function redirectSignedInUser(user) {
-  console.log("actions.ts -> redirectSignedInUser", user);
+  // console.log("actions.ts -> redirectSignedInUser", user);
   if (user?.to_be_deleted) {
     return AuthenticationStatuses.TO_BE_DELETED;
   } else if (user?.first_connection) {
@@ -167,7 +167,7 @@ export async function createEmbeddedSignatureRequest() {
   // console.log("result: ", result);
   result
     .then((response) => {
-      console.log(response.body);
+      // console.log(response.body);
       return response.body;
     })
     .catch((error) => {

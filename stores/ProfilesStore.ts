@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { Profiles, createUserProfile, getCurrentProfile } from "@/services/client/ProfileService";
+import { Profiles, createUserProfile, getCurrentProfile } from "@/services/client/profile-service";
 import { Profile, INITIAL_PROFILE_FORM_DATA } from "@/lib/ProfileUtils";
 import { devtools } from "zustand/middleware";
 

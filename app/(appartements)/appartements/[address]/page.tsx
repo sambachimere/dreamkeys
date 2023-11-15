@@ -1,8 +1,8 @@
 import { getSession } from "@/services/server/auth-service";
 import { Appartement } from "./appartement";
-import { getPropertyBySlug } from "@/services/client/PropertiesService";
-import { getUserTenantFile } from "@/services/client/TenantFilesService";
-import { getUserApplicationForProperty } from "@/services/client/ApplicationService";
+import { getPropertyBySlug } from "@/services/client/properties-service";
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
+import { getUserApplicationForProperty } from "@/services/client/application-service";
 import { getCurrentProfile } from "@/services/server/profile-service";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +11,8 @@ export default async function Page({ params }) {
   const session = await getSession();
 
   const property = await getPropertyBySlug(params.address);
+  console.log("/app/appartements/[address] property", property);
+
   const tenantFile = session?.user?.id ? await getUserTenantFile({ userId: session.user.id }) : null;
 
   // if (!tenantFile) return;

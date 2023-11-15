@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
-import { Profiles } from "../client/ProfileService";
+import { Profiles } from "../client/profile-service";
 
 export async function getOwnerGains(params: { ownerId }) {
   const cookieStore = cookies();

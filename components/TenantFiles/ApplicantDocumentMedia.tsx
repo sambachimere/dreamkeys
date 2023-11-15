@@ -17,14 +17,14 @@ import {
   deleteTenantDocumentMediaFile,
   updateTenant,
   updateTenantColumns,
-} from "@/services/client/TenantService";
+} from "@/services/client/tenant-service";
 import { useToast } from "@/components/UI/use-toast";
 import { useRouter } from "next/navigation";
 import {
   deleteGuarantorDocumentMediaFile,
   downloadGuarantorDocumentMediasFiles,
   updateGuarantorColumns,
-} from "@/services/client/GuarantorService";
+} from "@/services/client/guarantor-service";
 
 export function ApplicantDocumentMediaFile({
   staticData,

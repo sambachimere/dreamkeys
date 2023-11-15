@@ -8,7 +8,7 @@ import {
   downloadInterventionFile,
   updateInterventionById,
   uploadInterventionFiles,
-} from "@/services/client/InterventionService";
+} from "@/services/client/intervention-service";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
 import { IncidentTypes } from "@/types/database/IncidentTypes";
 import { MediaWithDescription } from "@/types/database/MediaWithDescription";

@@ -96,7 +96,8 @@ export async function getUserPropertiesWithAllRelations(params: { userId: Proper
           )
       `
     )
-    .match({ owner_id: params.userId });
+    .match({ owner_id: params.userId })
+    .order("created_at", { ascending: false });
 
   if (error && status !== 406) {
     throw error;
@@ -143,4 +144,28 @@ export async function getUserPropertyByIdWithAllRelations(params: {
   }
 
   return data as PropertiesWithAllRelations;
+}
+
+export async function getPropertyImagesUrlsFromStorage(propertyId) {
+  const cookiesStore = cookies();
+  const supabase = createClient(cookiesStore);
+
+  if (!propertyId) return;
+
+  const { data, error } = await supabase.storage.from("properties").list(String(propertyId));
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images = data.map((file) => {
+    const filePath = `${propertyId}/${file.name}`;
+    const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyId}/${file.name}`;
+    return { filePath, url: _url };
+  });
+
+  console.log("getPropertyImagesUrlsFromStorage -> images", images);
+
+  return images;
 }

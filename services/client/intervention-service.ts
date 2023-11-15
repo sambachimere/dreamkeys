@@ -1,9 +1,9 @@
 import { Database } from "@/types/database/schema";
 import { createClient } from "@/lib/supabase/client";
-import { Profiles } from "./ProfileService";
-import { Properties } from "./PropertiesService";
-import { TenantFiles } from "./TenantFilesService";
-import { Payments } from "./PaymentsService";
+import { Profiles } from "./profile-service";
+import { Properties } from "./properties-service";
+import { TenantFiles } from "./tenant-files-service";
+import { Payments } from "./payments-service";
 
 export type Intervention = Database["public"]["Tables"]["interventions"];
 export type InterventionWithAllRelations = Intervention["Row"] & {

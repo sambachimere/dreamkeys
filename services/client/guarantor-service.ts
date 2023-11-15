@@ -1,6 +1,6 @@
 import { Database } from "@/types/database/schema";
 import { createClient } from "@/lib/supabase/client";
-import { Tenants } from "./TenantService";
+import { Tenants } from "./tenant-service";
 
 export type Guarantors = Database["public"]["Tables"]["guarantors"];
 

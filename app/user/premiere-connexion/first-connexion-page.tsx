@@ -9,12 +9,12 @@ import { SelectableCard } from "@/components/UI/SelectableCard";
 import { userTypesData, numOfPropertiesData } from "@/lib/OwnerOnboardingUtils";
 import { UserTypes } from "@/types/database/UserTypes";
 import { NumOfProperties } from "@/types/database/OwnerOnboarding/NumOfProperties";
-import { createProperties } from "@/services/client/PropertiesService";
+import { createProperties } from "@/services/client/properties-service";
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/Properties/CreatePropertyForm";
-import { Properties } from "@/services/client/PropertiesService";
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
+import { Properties } from "@/services/client/properties-service";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { useToast } from "@/components/UI/use-toast";
-import { GeoSearch } from "@/components/UI/GeoSearch";
+import { GeoSearch } from "@/components/UI/geo-search";
 import { Lookup } from "@/types/lib/HERE/lookup";
 
 type FirstConnexionPageProps = {

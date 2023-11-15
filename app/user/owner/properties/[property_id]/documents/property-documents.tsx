@@ -2,7 +2,7 @@
 
 import { format } from "date-fns";
 
-import { getPropertyDocumentImageSrc } from "@/services/client/PropertiesDocumentsService";
+import { getPropertyDocumentImageSrc } from "@/services/client/properties-documents-service";
 import { useMemo } from "react";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";

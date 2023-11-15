@@ -19,8 +19,8 @@ import {
   deleteTenantDocumentMediaFile,
   updateTenant,
   updateTenantColumns,
-} from "@/services/client/TenantService";
-import { downloadGuarantorDocumentMediasFiles, updateGuarantorColumns } from "@/services/client/GuarantorService";
+} from "@/services/client/tenant-service";
+import { downloadGuarantorDocumentMediasFiles, updateGuarantorColumns } from "@/services/client/guarantor-service";
 import { useToast } from "@/components/UI/use-toast";
 import { useRouter } from "next/navigation";
 import { classNames } from "@/lib/classNames";

@@ -20,7 +20,7 @@ import { Footer } from "@/components/UI/footer";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
 import { chargesDetailsKeyMapping, equipementKeyMapping, bedding, kitchen, furnishings } from "@/lib/utils";
 import { classNames } from "@/lib/classNames";
-import { createApplication } from "@/services/client/ApplicationService";
+import { createApplication } from "@/services/client/application-service";
 import { toast } from "@/components/UI/use-toast";
 import Link from "next/link";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
@@ -307,18 +307,20 @@ export function Appartement({ session, property, tenantFile, application }) {
     <div className="">
       <div className="px-4 sm:px-6  mt-5 lg:mt-10 relative max-w-7xl mx-auto">
         <div className="md:grid grid-cols-2 gap-5">
-          <Image
-            alt={`${propertyData?.address} property image 1`}
-            src={fileImages[0]?.url}
-            className="rounded-sm cursor-pointer"
-            width={1200}
-            height={945}
-            style={{
-              maxWidth: "100%",
-              height: "auto",
-            }}
-            onClick={() => toggleLightboxOnSlide(1)}
-          />
+          {fileImages?.length > 1 ? (
+            <Image
+              alt={`${propertyData?.address} property image 1`}
+              src={`${fileImages[0]?.url}`}
+              className="rounded-sm cursor-pointer"
+              width={1200}
+              height={945}
+              style={{
+                maxWidth: "100%",
+                height: "auto",
+              }}
+              onClick={() => toggleLightboxOnSlide(1)}
+            />
+          ) : null}
           <p className="text-primary text-xl bg-white px-4 py-2 rounded-sm w-fit absolute bottom-5 right-10 sm:right-11 md:hidden">
             1 / {fileImages?.length}
           </p>
@@ -332,7 +334,7 @@ export function Appartement({ session, property, tenantFile, application }) {
               <Image
                 key={`${propertyData?.address}-image-${index}`}
                 alt={`${propertyData?.address} image ${index}`}
-                src={propertyImage?.url}
+                src={`${propertyImage?.url}`}
                 className="rounded-sm cursor-pointer"
                 style={{
                   maxWidth: "100%",
@@ -341,6 +343,7 @@ export function Appartement({ session, property, tenantFile, application }) {
                 width={1200}
                 height={550}
                 onClick={() => toggleLightboxOnSlide(index)}
+                priority
               />
             ))}
           </div>

@@ -5,7 +5,7 @@ import {
   deletePropertyDocumentMediaFile,
   getPropertyDocumentImageSrc,
   updatePropertyDocumentsAdmin,
-} from "@/services/client/PropertiesDocumentsService";
+} from "@/services/client/properties-documents-service";
 import {
   deleteProperties,
   uploadPropertyMediaFiles,
@@ -15,7 +15,7 @@ import {
   getPropertyMediaSrc,
   PropertiesWithAllRelations,
   getUserPropertiesByIdWithAllRelationsAdmin,
-} from "@/services/client/PropertiesService";
+} from "@/services/client/properties-service";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import {

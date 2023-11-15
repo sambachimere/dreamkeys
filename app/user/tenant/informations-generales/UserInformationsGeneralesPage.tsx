@@ -14,7 +14,7 @@ import {
   rentalCompositionsData,
   trimTenantFile,
 } from "@/lib/TenantFileUtils";
-import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/client/TenantFilesService";
+import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/client/tenant-files-service";
 import { useUser } from "@supabase/auth-helpers-react";
 // import toast from "react-hot-toast";
 

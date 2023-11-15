@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect } from "react";
 
 import { HomeIcon, CurrencyEuroIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
 import { ClockIcon, CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
@@ -9,7 +10,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { Properties, getPropertyMediaSrc } from "@/services/client/PropertiesService";
+import { Properties, getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 import DreamKeysLogo from "@/public/logo.png";
@@ -20,13 +21,30 @@ import { useState } from "react";
 import { formatDateFromDbToInput } from "@/lib/utils";
 import { toast } from "@/components/UI/use-toast";
 import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 
 export type PropertyCardProps = {
   property: any;
 };
 export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProps) {
+  const supabase = createClient();
   const router = useRouter();
   const [publicationDate, setPublicationDate] = useState(property.publication_date);
+  const [propertyImage, setPropertyImage] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      const { data, error } = await supabase.storage.from("properties").list(String(property.property_id));
+      // console.log("fetchFileImages 0", { data });
+      if (error) {
+        console.error(error.message);
+        return;
+      }
+      const _propertyImage = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${property.property_id}/${data[0].name}`;
+      // console.log("propertyImage", _propertyImage);
+      setPropertyImage(_propertyImage);
+    })();
+  }, [property]);
 
   function displayApplicationsStatus(pendingCount, refusedCount, validatedCount) {
     if (pendingCount > 0) {
@@ -125,7 +143,8 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
             <div className="sm:w-64 aspect-[4/3] flex border overflow-hidden">
               <div className="h-full aspect-[4/3] flex items-center justify-center">
                 <Image
-                  src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
+                  // src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
+                  src={propertyImage}
                   width={400}
                   height={300}
                   className="h-full aspect-[4/3] object-cover"

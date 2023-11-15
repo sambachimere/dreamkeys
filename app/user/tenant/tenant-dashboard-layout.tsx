@@ -11,7 +11,7 @@ import Logo from "@/public/logo.png";
 import { SVGTenantHome, SVGTenantApplications, SVGTenantApplicants, SVGTenantPartners, NavSVGIncident } from "@/public/svg-icons";
 import { LinkingPerkModal } from "@/components/UI/Modal/LinkingPerkModal";
 import { QuestionModal } from "@/components/UI/Modal/QuestionModal";
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { useProfilesStore } from "@/stores/ProfilesStore";
 import { createClient } from "@/lib/supabase/client";
 import { Database } from "@/types/database/schema";

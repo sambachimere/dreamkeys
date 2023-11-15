@@ -12,7 +12,7 @@ import {
   getTenant,
   updateTenant,
   uploadTenantDocumentMediaFiles,
-} from "@/services/client/TenantService";
+} from "@/services/client/tenant-service";
 import { TenantInfosForm } from "@/components/TenantFiles/TenantForms/TenantInfosForm";
 import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 import { TenantSituations } from "@/types/database/Tenant/TenantSituations";
@@ -26,7 +26,7 @@ import {
   getGuarantor,
   updateGuarantor,
   uploadGuarantorDocumentMediaFiles,
-} from "@/services/client/GuarantorService";
+} from "@/services/client/guarantor-service";
 import {
   INITIAL_TENANT_FORM,
   TENANT_DOCUMENTS_MEDIAS_STATIC_DATA,

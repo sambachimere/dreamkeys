@@ -4,7 +4,7 @@ import Link from "next/link";
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
 import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
-import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { InfosStatusBadge } from "./InfosStatusBadge";
 import {
   DocumentStatus,
@@ -14,9 +14,9 @@ import {
 } from "@/lib/PropertiesDocumentsUtils";
 import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
 import { classNames } from "@/lib/classNames";
-import { Mandates, validateMandateSignature } from "@/services/client/MandatesService";
-import { Profiles, updateUserProfileByUserId, validateOnboarding } from "@/services/client/ProfileService";
-import { Signatories } from "@/services/client/SignatoriesService";
+import { Mandates, validateMandateSignature } from "@/services/client/mandates-service";
+import { Profiles, updateUserProfileByUserId, validateOnboarding } from "@/services/client/profile-service";
+import { Signatories } from "@/services/client/signatories-service";
 import { useToast } from "@/components/UI/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { formatDate, calculateAge } from "@/lib/utils";

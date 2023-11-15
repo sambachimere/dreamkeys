@@ -1,7 +1,7 @@
 import { UserTypes } from "../../types/database/UserTypes";
 import { Database } from "@/types/database/schema";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
-import { getProfileByUserId } from "./ProfileService";
+import { getProfileByUserId } from "./profile-service";
 import { createClient } from "@/lib/supabase/client";
 
 export type PropertiesDocuments = Database["public"]["Tables"]["properties_documents"];

@@ -1,4 +1,4 @@
-import { PropertiesDocuments } from "@/services/client/PropertiesDocumentsService";
+import { PropertiesDocuments } from "@/services/client/properties-documents-service";
 
 export enum DocumentStatus {
   MISSING = "missing",

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { classNames } from "@/lib/classNames";
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 

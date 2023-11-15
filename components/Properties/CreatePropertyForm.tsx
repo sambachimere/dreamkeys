@@ -1,6 +1,6 @@
 "use client";
 
-import { Properties, createProperties, uploadPropertyMediaFiles } from "@/services/client/PropertiesService";
+import { Properties, createProperties, uploadPropertyMediaFiles } from "@/services/client/properties-service";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { classNames } from "@/lib/classNames";

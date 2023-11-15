@@ -18,11 +18,11 @@ import { TenantSearch } from "@/types/database/OwnerOnboarding/TenantSearch";
 import { HousingOrRoomRenting } from "@/types/database/OwnerOnboarding/HousingOrRoomRenting";
 import { Toggler } from "@/components/UI/Toggler";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
-import { Properties, updateProperties } from "@/services/client/PropertiesService";
-import { updateMandate } from "@/services/client/MandatesService";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { Properties, updateProperties } from "@/services/client/properties-service";
+import { updateMandate } from "@/services/client/mandates-service";
 import { Lookup } from "@/types/lib/HERE/lookup";
-import { GeoSearch } from "@/components/UI/GeoSearch";
+import { GeoSearch } from "@/components/UI/geo-search";
 import { OnboardingRoutes } from "../onboarding-layout";
 
 export function OnboardingYourPropertyPage({ session, profile, lastProfileMandate, properties }) {

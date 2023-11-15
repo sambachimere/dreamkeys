@@ -12,7 +12,7 @@ import {
   CalendarThree,
   CalendarFour,
 } from "@/public/svg-icons";
-import { TenantFiles } from "@/services/client/TenantFilesService";
+import { TenantFiles } from "@/services/client/tenant-files-service";
 import { PreferedMoveInTimescopes } from "@/types/database/TenantFile/PreferedMoveInTimescopes";
 import { PreferedRentalDurations } from "@/types/database/TenantFile/PreferedRentalDurations";
 import { PreviousLessorTypes } from "@/types/database/TenantFile/PreviousLessorTypes";

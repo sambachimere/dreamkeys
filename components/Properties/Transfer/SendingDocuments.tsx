@@ -6,8 +6,8 @@ import { DOCUMENTS_MEDIAS_STATIC_DATA } from "@/lib/PropertyManagementTransferUt
 import { MediaWithDescription, MediaWithDescriptionAndFile } from "@/types/database/MediaWithDescription";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { Loader } from "@/components/UI/Loader/Loader";
-import { getPropertyDocumentImageSrc } from "@/services/client/PropertiesDocumentsService";
-import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
+import { getPropertyDocumentImageSrc } from "@/services/client/properties-documents-service";
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 
 type SendingDocumentsProps = {};
 export function SendingDocuments({}: SendingDocumentsProps) {

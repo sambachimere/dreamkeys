@@ -1,4 +1,4 @@
-import { getUserTenantFile } from "@/services/client/TenantFilesService";
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
 import { UserInformationsGeneralesPage } from "./UserInformationsGeneralesPage";
 import { getSession } from "@/services/server/auth-service";
 

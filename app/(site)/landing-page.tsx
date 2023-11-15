@@ -10,7 +10,7 @@ import { AuthModal } from "@/components/UI/Modal/auth-modal";
 import { Session } from "@supabase/supabase-js";
 import { redirectSignedInUser } from "@/lib/utils";
 import { useRouter } from "next/navigation";
-import { getCurrentProfile } from "@/services/client/ProfileService";
+import { getCurrentProfile } from "@/services/client/profile-service";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LandingPage({ session }: { session: Session | null }) {

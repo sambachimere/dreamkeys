@@ -8,14 +8,14 @@ import { startOfYear, addDays, format } from "date-fns";
 
 import { ChevronDownIcon, ChevronUpIcon, Cog6ToothIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
-import { getOwnerMonthlyGainsByProperty, getOwnerMonthlySpendingsByProperty } from "@/services/client/PaymentsService";
+import { getOwnerMonthlyGainsByProperty, getOwnerMonthlySpendingsByProperty } from "@/services/client/payments-service";
 import { usePaymentsStore } from "@/stores/PaymentsStore";
-import { getUserProperties, Properties } from "@/services/client/PropertiesService";
+import { getUserProperties, Properties } from "@/services/client/properties-service";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { Linechart } from "@/components/UI/line-chart";
 import { PaymentStatus, PaymentTypes } from "@/types/database/Payment";
-import { getValidatedApplicationForProperty, getPaymentsByApplicationIdByPeriod } from "@/services/client/ApplicationService";
+import { getValidatedApplicationForProperty, getPaymentsByApplicationIdByPeriod } from "@/services/client/application-service";
 
 import { DatePickerWithRange } from "@/components/UI/DatePickerWithRange";
 import { Comboboxes } from "../../../../components/UI/comboboxes";

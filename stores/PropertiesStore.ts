@@ -5,14 +5,14 @@ import {
   WhenToContactPreviousAgency,
   WhenToTerminateCurrentMandate,
 } from "../lib/PropertyManagementTransferUtils";
-import { Profiles } from "@/services/client/ProfileService";
+import { Profiles } from "@/services/client/profile-service";
 import {
   Properties,
   PropertiesWithAllRelations,
   getUserPropertiesByIdWithAllRelations,
   getUserPropertiesByMandateId,
   getUserPropertiesWithAllRelations,
-} from "@/services/client/PropertiesService";
+} from "@/services/client/properties-service";
 import { INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA } from "@/lib/PropertyManagementTransferUtils";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";

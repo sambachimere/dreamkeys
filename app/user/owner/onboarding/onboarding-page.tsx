@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { MinusCircleIcon, PlusCircleIcon, CheckIcon, XMarkIcon, PencilSquareIcon, TrashIcon } from "@heroicons/react/24/outline";
 
-import { Signatories, createSignatories, deleteSignatory, updateSignatory } from "@/services/client/SignatoriesService";
+import { Signatories, createSignatories, deleteSignatory, updateSignatory } from "@/services/client/signatories-service";
 
 import { useProfilesStore } from "@/stores/ProfilesStore";
 import { Profile } from "@/lib/ProfileUtils";
@@ -24,16 +24,16 @@ import { TenantSearch } from "@/types/database/OwnerOnboarding/TenantSearch";
 import { HousingOrRoomRenting } from "@/types/database/OwnerOnboarding/HousingOrRoomRenting";
 import { Toggler } from "@/components/UI/Toggler";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { SpecialNeeds } from "@/types/database/OwnerOnboarding/special-needs";
 import { HearAboutDreamkeys } from "@/types/database/OwnerOnboarding/hear-about-dreamkeys";
 import { Keys, SVGCompleteRentalManagementService, SVGUnpaidRentInsurance } from "@/public/svg-icons";
 
 import { ModalTenantSearchService } from "@/components/UI/Modal/modal-tenant-search-service";
 import { ModalCompleteRentalManagementService } from "@/components/UI/Modal/modal-complete-rental-management-service";
-import { Properties, createProperties, deleteProperties, updateProperties } from "@/services/client/PropertiesService";
+import { Properties, createProperties, deleteProperties, updateProperties } from "@/services/client/properties-service";
 import toast from "react-hot-toast";
-import { updateMandate } from "@/services/client/MandatesService";
+import { updateMandate } from "@/services/client/mandates-service";
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/Properties/CreatePropertyForm";
 import { ContactModal } from "@/components/UI/Modal/contact-modal";
 

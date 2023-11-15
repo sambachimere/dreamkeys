@@ -1,4 +1,4 @@
-import { TenantFiles, deleteTenantFilesById, updateTenantFile } from "@/services/client/TenantFilesService";
+import { TenantFiles, deleteTenantFilesById, updateTenantFile } from "@/services/client/tenant-files-service";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";

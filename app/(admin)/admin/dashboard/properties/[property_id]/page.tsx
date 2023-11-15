@@ -19,7 +19,7 @@ export default async function Page({ params }) {
   }
 
   const profile = await getProfileByUserId({ userId: property?.owner_id });
-  // console.log("profile", profile);
+  console.log("/admin/dashboard/properties/[property_id] profile", profile);
 
   const mandate = await getMandateByPropertyId({ propertyId });
   // console.log("mandate", mandate);

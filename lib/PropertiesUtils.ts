@@ -1,4 +1,4 @@
-import { Properties, PropertiesWithAllRelations } from "@/services/client/PropertiesService";
+import { Properties, PropertiesWithAllRelations } from "@/services/client/properties-service";
 
 export interface InfosStatus {
   documents: boolean;

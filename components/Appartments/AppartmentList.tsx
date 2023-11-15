@@ -1,6 +1,6 @@
 "use client";
 
-import { getPropertyMediaSrc, Properties } from "@/services/client/PropertiesService";
+import { getPropertyMediaSrc, Properties } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { CustomSwiper } from "../UI/CustomSwiper";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/UI/select";
