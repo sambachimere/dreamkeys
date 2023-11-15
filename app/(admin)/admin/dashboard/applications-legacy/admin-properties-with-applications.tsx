@@ -7,7 +7,7 @@ import { HomeIcon, CurrencyEuroIcon, ArrowsPointingOutIcon } from "@heroicons/re
 import { ClockIcon, CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
 
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { getPropertyMediaSrc } from "@/services/client/PropertiesService";
+import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 

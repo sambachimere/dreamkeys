@@ -1,10 +1,10 @@
 import { Database } from "@/types/database/schema";
-import { Profiles } from "./ProfileService";
+import { Profiles } from "./profile-service";
 import { createClient } from "@/lib/supabase/client";
-import { TenantFiles } from "./TenantFilesService";
-import { Properties } from "./PropertiesService";
-import { Tenants } from "./TenantService";
-import { Guarantors } from "./GuarantorService";
+import { TenantFiles } from "./tenant-files-service";
+import { Properties } from "./properties-service";
+import { Tenants } from "./tenant-service";
+import { Guarantors } from "./guarantor-service";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 
 export type Applications = Database["public"]["Tables"]["applications"];

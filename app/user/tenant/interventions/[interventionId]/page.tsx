@@ -1,6 +1,6 @@
 import { TenantInterventionDetailsPage } from "./tenant-intervention-details-page";
 import { getSession } from "@/services/server/auth-service";
-import { getInterventionById } from "@/services/client/InterventionService";
+import { getInterventionById } from "@/services/client/intervention-service";
 
 export default async function Page({ params }: { params: { interventionId: string } }) {
   const session = await getSession();

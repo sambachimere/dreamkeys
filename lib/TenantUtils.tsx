@@ -20,7 +20,7 @@ import {
   SVGQuittanceLoyer,
   UECountry,
 } from "@/public/svg-icons";
-import { Tenants } from "@/services/client/TenantService";
+import { Tenants } from "@/services/client/tenant-service";
 import { TenantDocumentsFolders } from "@/types/database/Tenant/TenantDocumentsFolders";
 
 export const INITIAL_TENANT_FORM: Tenants["Insert"] = {

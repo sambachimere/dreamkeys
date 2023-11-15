@@ -7,14 +7,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { HomeModernIcon, ChevronRightIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
 
-import { getUserCurrentApplicationCount } from "@/services/client/ApplicationService";
-import { getUserCurrentInterventionCount } from "@/services/client/InterventionService";
-import { Profiles } from "@/services/client/ProfileService";
+import { getUserCurrentApplicationCount } from "@/services/client/application-service";
+import { getUserCurrentInterventionCount } from "@/services/client/intervention-service";
+import { Profiles } from "@/services/client/profile-service";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { Compte, Incident, Logement, Parrainage, Virement } from "@/components/UI/LiensRapides";
 import { useProfilesStore } from "@/stores/ProfilesStore";
 import { displayCurrentOrPreviousMonth, truncateSentence } from "@/lib/utils";
-import { getPropertyMediaSrc } from "@/services/client/PropertiesService";
+import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 
 export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, currentYearBenefit }) {

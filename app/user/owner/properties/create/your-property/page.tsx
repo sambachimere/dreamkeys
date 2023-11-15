@@ -5,7 +5,7 @@ import { getProfileLastUnsignedMandate } from "@/services/server/mandate-service
 import { createProperty, getUserPropertiesByMandateId } from "@/services/server/properties-service";
 import { createMandate } from "@/services/server/mandate-service";
 import { updateUserProfileByUserId } from "@/services/server/profile-service";
-import { Properties } from "@/services/client/PropertiesService";
+import { Properties } from "@/services/client/properties-service";
 
 export default async function Page() {
   const session = await getSession();

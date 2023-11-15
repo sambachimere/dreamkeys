@@ -1,4 +1,4 @@
-import { getAutoCompleteSuggestions, getLookupDetails } from "@/services/client/GeoEncoderService";
+import { getAutoCompleteSuggestions, getLookupDetails } from "@/services/client/geo-encoder-service";
 import { Autocomplete } from "@/types/lib/HERE/autocomplete";
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { classNames } from "@/lib/classNames";

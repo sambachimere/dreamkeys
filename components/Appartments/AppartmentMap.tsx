@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer } from "react-leaflet";
 import { Loader } from "../UI/Loader/Loader";
 import L from "leaflet";
-import { Properties } from "@/services/client/PropertiesService";
+import { Properties } from "@/services/client/properties-service";
 import { Position } from "@/types/lib/HERE/lookup";
 import { CustomMarker } from "../UI/Map/CustomMarker";
 

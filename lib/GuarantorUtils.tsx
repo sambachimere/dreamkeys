@@ -16,7 +16,7 @@ import {
   UECountry,
   VisaleGarantme,
 } from "@/public/svg-icons";
-import { Guarantors } from "@/services/client/GuarantorService";
+import { Guarantors } from "@/services/client/guarantor-service";
 import { GuarantorDocumentsFolders } from "@/types/database/Guarantor/GuarantorDocumentsFolders";
 import { GuarantorNationalities } from "@/types/database/Guarantor/GuarantorNationalities";
 import { GuarantorResidencePermitDurations } from "@/types/database/Guarantor/GuarantorResidencePermitDurations";

@@ -2,25 +2,14 @@
 
 import { useEffect, useState } from "react";
 
-import {
-  ChevronRightIcon,
-  ClockIcon,
-  ExclamationCircleIcon,
-  HomeModernIcon,
-  MagnifyingGlassIcon,
-  MinusCircleIcon,
-  PlusCircleIcon,
-  PlusIcon,
-  TrashIcon,
-  XCircleIcon,
-} from "@heroicons/react/24/outline";
+import { MagnifyingGlassIcon, MinusCircleIcon, PlusCircleIcon, TrashIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import FsLightbox from "fslightbox-react";
 
 import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
-import { Properties, PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/PropertiesService";
+import { Properties, PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyFeatures } from "@/types/database/Properties/PropertyFeatures";
 import { PropertyChargesDetails } from "@/types/database/Properties/PropertyChargesDetails";
 import { PropertyFurnitureAndEquipment } from "@/types/database/Properties/PropertyFurnitureAndEquipment";
@@ -37,10 +26,9 @@ import { PropertyMedia } from "@/types/database/PropertyMedia";
 
 import { UppyUploader } from "@/components/uppy";
 import { Lookup } from "@/types/lib/HERE/lookup";
-import { GeoSearch } from "@/components/UI/GeoSearch";
-import { deletePropertyImage } from "@/app/(admin)/actions";
+import { GeoSearch } from "@/components/UI/geo-search";
 
-export function AdminPropertyWebpage({ propertyId, property }: { propertyId: number; property: PropertiesWithAllRelations }) {
+export function AdminPropertyWebpage({ property }: { property: PropertiesWithAllRelations }) {
   const supabase = createClient();
   const router = useRouter();
   const [propertyData, setPropertyData] = useState<PropertiesWithAllRelations>(property);
@@ -71,10 +59,7 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
   useEffect(() => {
     console.log("propertyData", { propertyData });
     const fetchFileUrls = async () => {
-      // TODO: improve path
-      // const { data, error } = await supabase.storage.from("properties").list(propertyData.owner_id);
       const { data, error } = await supabase.storage.from("properties").list(String(propertyData.property_id));
-
       // console.log("fetchFileImages 0", { data });
 
       if (error) {
@@ -83,13 +68,12 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
       }
 
       const images = data.map((file) => {
-        // const filePath = `${propertyData.owner_id}/${file.name}`;
         const filePath = `${propertyData.property_id}/${file.name}`;
         const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyData.property_id}/${file.name}`;
         return { filePath, url: _url };
       });
 
-      console.log("fetchFileImages images", { images });
+      // console.log("fetchFileImages images", { images });
 
       setFileImages(images);
     };
@@ -98,13 +82,12 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
   }, [propertyData]);
 
   useEffect(() => {
-    console.log("property medias: ", propertyData?.property_medias);
-  }, [propertyData?.property_medias]);
+    console.log("chargesDetails: ", chargesDetails);
+  }, [chargesDetails]);
 
-  async function publishProperty() {
+  async function updatePropertyData(overrides = {}) {
     try {
-      // setIsLoading(true);
-      const _trimmedProperty: Properties["Update"] = {
+      const updatedData = {
         ...trimPropertiesRelations(propertyData),
         general_features: generalFeatures,
         charges_details: chargesDetails,
@@ -112,78 +95,34 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
         energy_expenses: energyExpenses,
         measures: measures,
         nearby_transports: nearbyTransports,
-        published: !propertyData.published,
+        ...overrides,
       };
 
-      // console.log("updateProperty", { _trimmedProperty });
-
-      const res = await fetch("/api/admin/update-property", {
+      const response = await fetch("/api/admin/update-property", {
         method: "POST",
-        headers: new Headers({ "Content-Type": "application/json" }),
-        credentials: "same-origin",
-        body: JSON.stringify({
-          property: _trimmedProperty,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ property: updatedData }),
       });
 
-      if (!res.ok) {
-        console.log("Error in updateProperty", { res });
-        throw Error(res.statusText);
+      if (!response.ok) {
+        throw new Error("Failed to update property");
       }
 
-      const { updatedProperty } = await res.json();
-
-      // console.log("updateDProperty", { updatedProperty });
-
-      setPropertyData(updatedProperty);
-    } catch (error) {
-      console.error("updateProperty error: ", error);
-      return alert((error as Error)?.message);
-    }
-  }
-
-  async function updateProperty() {
-    try {
-      // setIsLoading(true);
-      const _trimmedProperty: Properties["Update"] = {
-        ...trimPropertiesRelations(propertyData),
-        general_features: generalFeatures,
-        charges_details: chargesDetails,
-        furniture_and_equipment: furnitureAndEquipment,
-        energy_expenses: energyExpenses,
-        measures: measures,
-        nearby_transports: nearbyTransports,
-      };
-
-      console.log("updateProperty", { _trimmedProperty });
-
-      const res = await fetch("/api/admin/update-property", {
-        method: "POST",
-        headers: new Headers({ "Content-Type": "application/json" }),
-        credentials: "same-origin",
-        body: JSON.stringify({
-          property: _trimmedProperty,
-        }),
-      });
-
-      if (!res.ok) {
-        console.log("Error in updateProperty", { res });
-        throw Error(res.statusText);
-      }
-
-      const { updatedProperty } = await res.json();
-
-      console.log("updateDProperty", { updatedProperty });
-
+      const { updatedProperty } = await response.json();
       setPropertyData(updatedProperty);
       alert("Property updated");
     } catch (error) {
-      console.error("updateProperty error: ", error);
-      return alert((error as Error)?.message);
-    } finally {
-      // setIsLoading(false);
-      // setOpenSuccessfullTransactionModal(true);
+      console.error("Error updating property: ", error);
+      alert("Error updating property");
     }
+  }
+
+  async function publishProperty() {
+    await updatePropertyData({ published: !propertyData.published });
+  }
+
+  async function updateProperty() {
+    await updatePropertyData();
   }
 
   function toggleLightboxOnSlide(index: number) {
@@ -195,110 +134,37 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
 
   async function handleMediasDelete(filePath: string) {
     if (!fileImages) {
-      return console.warn("No property medias");
+      console.warn("No property medias");
+      return;
     }
 
     try {
-      // await deletePropertyImage(filePath);
-      // /api/admin/delete-property-medi
-      const res = await fetch("/api/admin/delete-property-media-file", {
+      const response = await fetch("/api/admin/delete-property-media-file", {
         method: "POST",
-        headers: new Headers({ "Content-Type": "application/json" }),
-        credentials: "same-origin",
-        body: JSON.stringify({
-          filePath: filePath,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ filePath }),
       });
 
-      if (!res.ok) {
-        console.log("Error in handleMediasDelete", { res });
-        throw Error(res.statusText);
+      if (!response.ok) {
+        throw new Error("Failed to delete media");
       }
 
-      const { deletedFilePath } = await res.json();
-
-      // console.log("handleMediasDelete", { file });
-
-      const _property_medias = propertyData.property_medias.filter(
-        (media: PropertyMedia) => media.image_filepath !== filePath
-      ) as PropertyMedia[];
-      console.log("handleMediasDelete _property_medias: ", _property_medias);
-
-      setPropertyData((curr) => ({ ...curr, property_medias: _property_medias }));
-
-      updateProperty();
-      router.refresh();
+      const updatedMedias = propertyData.property_medias.filter((media: PropertyMedia) => media.image_filepath !== filePath);
+      await updatePropertyData({ property_medias: updatedMedias });
     } catch (error) {
-      console.error("handleMediasDelete error: ", error);
+      console.error("Error deleting media: ", error);
+      alert("Error deleting media");
     }
   }
 
-  async function handleFilesUpload(filePaths: string[]) {
-    console.log("handleFilesUpload", { filePaths });
+  async function handleFilesUpload(filePaths) {
+    const newMedias = filePaths.map((filePath) => ({
+      image_filepath: filePath,
+      description: "",
+    }));
 
-    const _newPropertyMedias: PropertyMedia[] = filePaths.map((filePath) => {
-      const _propertyMedia: PropertyMedia = {
-        image_filepath: filePath,
-        description: "",
-      };
-
-      return _propertyMedia;
-    });
-
-    console.log("handleFilesUpload _newPropertyMedias: ", _newPropertyMedias);
-
-    const _property_medias = [...(propertyData.property_medias || []), ..._newPropertyMedias] as PropertyMedia[];
-
-    console.log("handleFilesUpload _property_medias: ", _property_medias);
-
-    // setPropertyData((curr) => ({ ...curr, property_medias: _property_medias }));
-
-    try {
-      // setIsLoading(true);
-      const _trimmedProperty: Properties["Update"] = {
-        ...trimPropertiesRelations(propertyData),
-        general_features: generalFeatures,
-        charges_details: chargesDetails,
-        furniture_and_equipment: furnitureAndEquipment,
-        energy_expenses: energyExpenses,
-        measures: measures,
-        nearby_transports: nearbyTransports,
-        property_medias: _property_medias,
-      };
-
-      console.log("updateProperty", { _trimmedProperty });
-
-      const res = await fetch("/api/admin/update-property", {
-        method: "POST",
-        headers: new Headers({ "Content-Type": "application/json" }),
-        credentials: "same-origin",
-        body: JSON.stringify({
-          property: _trimmedProperty,
-        }),
-      });
-
-      if (!res.ok) {
-        console.log("Error in updateProperty", { res });
-        throw Error(res.statusText);
-      }
-
-      const { updatedProperty } = await res.json();
-
-      console.log("updateDProperty", { updatedProperty });
-
-      setPropertyData(updatedProperty);
-      alert("Property updated");
-    } catch (error) {
-      console.error("updateProperty error: ", error);
-      return alert((error as Error)?.message);
-    }
-
-    // try {
-    //   // updateProperty(_property_medias);
-    //   updateProperty();
-    // } catch (error) {
-    //   console.error("handleMediasUpload error: ", error);
-    // }
+    const updatedMedias = [...propertyData.property_medias, ...newMedias];
+    await updatePropertyData({ property_medias: updatedMedias });
   }
 
   function handleLookupResult(lookupResult: Lookup) {
@@ -312,6 +178,223 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
       geo_coords: { ...lookupResult.position },
     }));
   }
+
+  // async function publishProperty() {
+  //   try {
+  //     // setIsLoading(true);
+  //     const _trimmedProperty: Properties["Update"] = {
+  //       ...trimPropertiesRelations(propertyData),
+  //       general_features: generalFeatures,
+  //       charges_details: chargesDetails,
+  //       furniture_and_equipment: furnitureAndEquipment,
+  //       energy_expenses: energyExpenses,
+  //       measures: measures,
+  //       nearby_transports: nearbyTransports,
+  //       published: !propertyData.published,
+  //     };
+
+  //     // console.log("updateProperty", { _trimmedProperty });
+
+  //     const res = await fetch("/api/admin/update-property", {
+  //       method: "POST",
+  //       headers: new Headers({ "Content-Type": "application/json" }),
+  //       credentials: "same-origin",
+  //       body: JSON.stringify({
+  //         property: _trimmedProperty,
+  //       }),
+  //     });
+
+  //     if (!res.ok) {
+  //       console.log("Error in updateProperty", { res });
+  //       throw Error(res.statusText);
+  //     }
+
+  //     const { updatedProperty } = await res.json();
+
+  //     // console.log("updateDProperty", { updatedProperty });
+
+  //     setPropertyData(updatedProperty);
+  //   } catch (error) {
+  //     console.error("updateProperty error: ", error);
+  //     return alert((error as Error)?.message);
+  //   }
+  // }
+
+  // async function updateProperty() {
+  //   try {
+  //     // setIsLoading(true);
+  //     const _trimmedProperty: Properties["Update"] = {
+  //       ...trimPropertiesRelations(propertyData),
+  //       general_features: generalFeatures,
+  //       charges_details: chargesDetails,
+  //       furniture_and_equipment: furnitureAndEquipment,
+  //       energy_expenses: energyExpenses,
+  //       measures: measures,
+  //       nearby_transports: nearbyTransports,
+  //     };
+
+  //     console.log("updateProperty", { _trimmedProperty });
+
+  //     const res = await fetch("/api/admin/update-property", {
+  //       method: "POST",
+  //       headers: new Headers({ "Content-Type": "application/json" }),
+  //       credentials: "same-origin",
+  //       body: JSON.stringify({
+  //         property: _trimmedProperty,
+  //       }),
+  //     });
+
+  //     if (!res.ok) {
+  //       console.log("Error in updateProperty", { res });
+  //       throw Error(res.statusText);
+  //     }
+
+  //     const { updatedProperty } = await res.json();
+
+  //     console.log("updateDProperty", { updatedProperty });
+
+  //     setPropertyData(updatedProperty);
+  //     alert("Property updated");
+  //   } catch (error) {
+  //     console.error("updateProperty error: ", error);
+  //     return alert((error as Error)?.message);
+  //   } finally {
+  //     // setIsLoading(false);
+  //     // setOpenSuccessfullTransactionModal(true);
+  //   }
+  // }
+
+  // async function handleMediasDelete(filePath: string) {
+  //   if (!fileImages) {
+  //     return console.warn("No property medias");
+  //   }
+
+  //   try {
+  //     // await deletePropertyImage(filePath);
+  //     // /api/admin/delete-property-medi
+  //     const res = await fetch("/api/admin/delete-property-media-file", {
+  //       method: "POST",
+  //       headers: new Headers({ "Content-Type": "application/json" }),
+  //       credentials: "same-origin",
+  //       body: JSON.stringify({
+  //         filePath: filePath,
+  //       }),
+  //     });
+
+  //     if (!res.ok) {
+  //       console.log("Error in handleMediasDelete", { res });
+  //       throw Error(res.statusText);
+  //     }
+
+  //     const { deletedFilePath } = await res.json();
+
+  //     // console.log("handleMediasDelete", { file });
+
+  //     const _property_medias = propertyData.property_medias.filter(
+  //       (media: PropertyMedia) => media.image_filepath !== filePath
+  //     ) as PropertyMedia[];
+  //     console.log("handleMediasDelete _property_medias: ", _property_medias);
+
+  //     // setPropertyData((curr) => ({ ...curr, property_medias: _property_medias }));
+  //     // updateProperty();
+  //     // router.refresh();
+
+  //     const _trimmedProperty: Properties["Update"] = {
+  //       ...trimPropertiesRelations(propertyData),
+  //       general_features: generalFeatures,
+  //       charges_details: chargesDetails,
+  //       furniture_and_equipment: furnitureAndEquipment,
+  //       energy_expenses: energyExpenses,
+  //       measures: measures,
+  //       nearby_transports: nearbyTransports,
+  //       property_medias: _property_medias,
+  //     };
+
+  //     const response = await fetch("/api/admin/update-property", {
+  //       method: "POST",
+  //       headers: new Headers({ "Content-Type": "application/json" }),
+  //       credentials: "same-origin",
+  //       body: JSON.stringify({
+  //         property: _trimmedProperty,
+  //       }),
+  //     });
+
+  //     if (!response.ok) {
+  //       console.log("Error in updateProperty", { response });
+  //       throw Error(response.statusText);
+  //     }
+
+  //     const { updatedProperty } = await response.json();
+
+  //     // console.log("updateDProperty", { updatedProperty });
+
+  //     setPropertyData(updatedProperty);
+  //     alert("Property updated");
+  //   } catch (error) {
+  //     console.error("handleMediasDelete error: ", error);
+  //   }
+  // }
+
+  // async function handleFilesUpload(filePaths: string[]) {
+  //   // console.log("handleFilesUpload", { filePaths });
+
+  //   const _newPropertyMedias: PropertyMedia[] = filePaths.map((filePath) => {
+  //     const _propertyMedia: PropertyMedia = {
+  //       image_filepath: filePath,
+  //       description: "",
+  //     };
+
+  //     return _propertyMedia;
+  //   });
+
+  //   // console.log("handleFilesUpload _newPropertyMedias: ", _newPropertyMedias);
+
+  //   const _property_medias = [...(propertyData.property_medias || []), ..._newPropertyMedias] as PropertyMedia[];
+
+  //   // console.log("handleFilesUpload _property_medias: ", _property_medias);
+
+  //   // setPropertyData((curr) => ({ ...curr, property_medias: _property_medias }));
+
+  //   try {
+  //     // setIsLoading(true);
+  //     const _trimmedProperty: Properties["Update"] = {
+  //       ...trimPropertiesRelations(propertyData),
+  //       general_features: generalFeatures,
+  //       charges_details: chargesDetails,
+  //       furniture_and_equipment: furnitureAndEquipment,
+  //       energy_expenses: energyExpenses,
+  //       measures: measures,
+  //       nearby_transports: nearbyTransports,
+  //       property_medias: _property_medias,
+  //     };
+
+  //     // console.log("updateProperty", { _trimmedProperty });
+
+  //     const res = await fetch("/api/admin/update-property", {
+  //       method: "POST",
+  //       headers: new Headers({ "Content-Type": "application/json" }),
+  //       credentials: "same-origin",
+  //       body: JSON.stringify({
+  //         property: _trimmedProperty,
+  //       }),
+  //     });
+
+  //     if (!res.ok) {
+  //       console.log("Error in updateProperty", { res });
+  //       throw Error(res.statusText);
+  //     }
+
+  //     const { updatedProperty } = await res.json();
+
+  //     // console.log("updateDProperty", { updatedProperty });
+
+  //     setPropertyData(updatedProperty);
+  //     alert("Property updated");
+  //   } catch (error) {
+  //     console.error("updateProperty error: ", error);
+  //     return alert((error as Error)?.message);
+  //   }
+  // }
 
   return (
     <div className="my-5 space-y-5">

@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
-import { Profiles } from "../client/ProfileService";
-import { Mandates } from "../client/MandatesService";
+import { Profiles } from "../client/profile-service";
+import { Mandates } from "../client/mandates-service";
 
 export async function getProfileLastMandate(params: {
   profileId: Profiles["Row"]["profile_id"];

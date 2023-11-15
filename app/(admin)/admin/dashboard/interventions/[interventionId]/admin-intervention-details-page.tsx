@@ -28,7 +28,7 @@ import {
   uploadRealisationMediasFiles,
   uploadBillFile,
   getInterventionPaymentById,
-} from "@/services/client/InterventionService";
+} from "@/services/client/intervention-service";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
 import { IncidentTypes } from "@/types/database/IncidentTypes";
 import { MediaWithDescription } from "@/types/database/MediaWithDescription";
@@ -38,7 +38,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Loader } from "@/components/UI/Loader/Loader";
 import { formatDate, formatDateTimeFromDbToInput, fromIncidentTypeToText } from "@/lib/utils";
 import { PaymentTypes } from "@/types/database/Payment";
-import { Payments, createPaymentAdmin, deletePaymentAdmin } from "@/services/client/PaymentsService";
+import { Payments, createPaymentAdmin, deletePaymentAdmin } from "@/services/client/payments-service";
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {

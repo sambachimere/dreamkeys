@@ -10,8 +10,8 @@ import {
   SVGPasseport,
   SVGQuittanceLoyer,
 } from "@/public/svg-icons";
-import { Tenants } from "@/services/client/TenantService";
-import { Guarantors } from "@/services/client/GuarantorService";
+import { Tenants } from "@/services/client/tenant-service";
+import { Guarantors } from "@/services/client/guarantor-service";
 import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 import { GuarantorTypes } from "@/types/database/Guarantor/GuarantorTypes";
 import { useParams } from "next/navigation";

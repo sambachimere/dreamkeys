@@ -1,7 +1,7 @@
-import { getUserTenantFile } from "@/services/client/TenantFilesService";
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
 import { TenantCreateInterventionPage } from "./tenant-create-intervention-page";
 import { getSession } from "@/services/server/auth-service";
-import { getLastValidatedApplicationForTenantFile } from "@/services/client/ApplicationService";
+import { getLastValidatedApplicationForTenantFile } from "@/services/client/application-service";
 
 type Props = {};
 

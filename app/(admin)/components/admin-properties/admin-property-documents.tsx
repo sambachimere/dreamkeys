@@ -1,7 +1,7 @@
 import { format } from "date-fns";
 
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
-import { getPropertyDocumentImageSrc, getUserPropertyDocuments } from "@/services/client/PropertiesDocumentsService";
+import { getPropertyDocumentImageSrc, getUserPropertyDocuments } from "@/services/client/properties-documents-service";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { useMemo } from "react";

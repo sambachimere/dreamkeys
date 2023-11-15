@@ -1,4 +1,4 @@
-import { getAvailablePropertiesByCoordinates, Properties } from "@/services/client/PropertiesService";
+import { getAvailablePropertiesByCoordinates, Properties } from "@/services/client/properties-service";
 import { Position } from "@/types/lib/HERE/lookup";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";

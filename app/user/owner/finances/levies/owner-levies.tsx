@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-import { getOwnerSpendings } from "@/services/client/PaymentsService";
+import { getOwnerSpendings } from "@/services/client/payments-service";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { formatDate } from "@/lib/utils";
 

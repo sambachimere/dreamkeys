@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
-import { updateUserProfileByUserId, verifyUserPassword } from "@/services/client/ProfileService";
+import { updateUserProfileByUserId, verifyUserPassword } from "@/services/client/profile-service";
 import { useRouter } from "next/navigation";
 import { DeleteAccount } from "./delete-account";
 import { toast } from "@/components/UI/use-toast";

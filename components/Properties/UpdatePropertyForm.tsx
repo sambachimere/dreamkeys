@@ -5,14 +5,14 @@ import { PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outli
 import { useUser } from "@supabase/auth-helpers-react";
 import { Session } from "@supabase/supabase-js";
 
-import { getPropertyDocumentImageSrc } from "@/services/client/PropertiesDocumentsService";
+import { getPropertyDocumentImageSrc } from "@/services/client/properties-documents-service";
 import {
   Properties,
   deletePropertyMediaFiles,
   getPropertyMediaSrc,
   updateProperties,
   uploadPropertyMediaFiles,
-} from "@/services/client/PropertiesService";
+} from "@/services/client/properties-service";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { classNames } from "@/lib/classNames";

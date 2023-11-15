@@ -2,7 +2,7 @@
 
 import { AdminInterventionCard } from "@/app/(admin)/components/admin-intervention-card";
 import { Loader } from "@/components/UI/Loader/Loader";
-import { InterventionWithAllRelations } from "@/services/client/InterventionService";
+import { InterventionWithAllRelations } from "@/services/client/intervention-service";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
 import { classNames } from "@/lib/classNames";
 import { PlusIcon } from "@heroicons/react/24/outline";

@@ -1,7 +1,7 @@
 import { getSession } from "@/services/server/auth-service";
 import { UserTenantApplicationsPage } from "./UserTenantApplicationsPage";
-import { getUserTenantFile } from "@/services/client/TenantFilesService";
-import { getApplicationsByTenantFileId, getLastValidatedApplicationForTenantFile } from "@/services/client/ApplicationService";
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
+import { getApplicationsByTenantFileId, getLastValidatedApplicationForTenantFile } from "@/services/client/application-service";
 
 export default async function Page() {
   const session = await getSession();

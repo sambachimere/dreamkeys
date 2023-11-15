@@ -1,8 +1,8 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
-import { Profiles } from "@/services/client/ProfileService";
-import { Mandates, getLastProfileMandate } from "@/services/client/MandatesService";
+import { Profiles } from "@/services/client/profile-service";
+import { Mandates, getLastProfileMandate } from "@/services/client/mandates-service";
 import { Mandate, INITIAL_MANDATE_FORM_DATA } from "@/lib/MandateUtils";
 
 export type MandateState = {

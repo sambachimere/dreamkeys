@@ -3,7 +3,7 @@
 import { ChevronRightIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
 
 import { useEffect, useState } from "react";
-import { updateUserProfileByUserId, verifyUserPassword } from "@/services/client/ProfileService";
+import { updateUserProfileByUserId, verifyUserPassword } from "@/services/client/profile-service";
 import { toast } from "../../../../../components/UI/use-toast";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/UI/accordion";
 import { Label } from "@/components/UI/label";
@@ -15,11 +15,11 @@ import { Button } from "@/components/UI/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/UI/dialog";
 import Link from "next/link";
 import Image from "next/image";
-import { getPropertyMediaSrc } from "@/services/client/PropertiesService";
+import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { ContactModal } from "@/components/UI/Modal/contact-modal";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { classNames } from "@/lib/classNames";
-import { updateUserMandate } from "@/services/client/MandatesService";
+import { updateUserMandate } from "@/services/client/mandates-service";
 import { useRouter } from "next/navigation";
 import { DreamKeysServicesStates } from "@/types/database/dreamkeys-services-types";
 

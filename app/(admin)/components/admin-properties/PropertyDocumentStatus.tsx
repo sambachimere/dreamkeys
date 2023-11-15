@@ -1,4 +1,4 @@
-import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import {
   DocumentStatus,
   getPropertyDocumentsStatusMap,

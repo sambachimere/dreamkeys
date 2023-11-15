@@ -10,8 +10,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatDate, calculateAge } from "@/lib/utils";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 import { ConfirmationModal } from "@/components/UI/Modal/confirmation-modal";
-import { updateApplicationStatus } from "@/services/client/ApplicationService";
-import { getPropertyBySlug, updateProperties } from "@/services/client/PropertiesService";
+import { updateApplicationStatus } from "@/services/client/application-service";
+import { getPropertyBySlug, updateProperties } from "@/services/client/properties-service";
 import { toast } from "@/components/UI/use-toast";
 import { useRouter, useParams } from "next/navigation";
 

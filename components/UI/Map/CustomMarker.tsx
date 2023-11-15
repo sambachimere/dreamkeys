@@ -1,6 +1,6 @@
 "use client";
 
-import { getPropertyMediaSrc, Properties } from "@/services/client/PropertiesService";
+import { getPropertyMediaSrc, Properties } from "@/services/client/properties-service";
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { classNames } from "@/lib/classNames";

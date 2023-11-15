@@ -33,7 +33,10 @@ export async function getOwnerPropertiesWithApplicationsSummaries(params: { owne
     .rpc("get_owner_properties_with_applications_summaries", {
       owner_uuid: params.ownerId,
     })
+    .not("publication_date", "is", null)
     .order("created_at", { ascending: false });
+
+  console.log("getOwnerPropertiesWithApplicationsSummaries -> data", data);
 
   if (error) {
     throw error;

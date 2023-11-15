@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
-import { Mandates, Signatories } from "../client/SignatoriesService";
+import { Mandates, Signatories } from "../client/signatories-service";
 
 export async function getSignatoriesByMandateId(params: { userId: string; mandateId }) {
   const cookiesStore = cookies();

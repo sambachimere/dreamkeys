@@ -9,7 +9,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { IncidentTypes } from "@/types/database/IncidentTypes";
-import { Intervention, InterventionWithAllRelations } from "@/services/client/InterventionService";
+import { Intervention, InterventionWithAllRelations } from "@/services/client/intervention-service";
 
 export function getIncidentIconByType(params: { incidentType: IncidentTypes }) {
   switch (params.incidentType) {

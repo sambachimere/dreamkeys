@@ -22,7 +22,7 @@ import { formatDate } from "@/lib/utils";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
 import { DeleteModal } from "@/components/UI/Modal/DeleteModal";
 import { toast } from "@/components/UI/use-toast";
-import { deleteApplication } from "@/services/client/ApplicationService";
+import { deleteApplication } from "@/services/client/application-service";
 
 export function UserTenantApplicationsPage({ tenantFile, applications, lastValidatedApplication }) {
   const router = useRouter();

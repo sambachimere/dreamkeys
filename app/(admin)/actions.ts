@@ -4,7 +4,7 @@ import { deletePropertyMediaFiles } from "@/app/(admin)/supabase-admin";
 import { revalidatePath } from "next/cache";
 
 export async function deletePropertyImage(imageFilePath) {
-  console.log("admin actions deletePropertyImage -> imageFilePath", imageFilePath);
+  // console.log("admin actions deletePropertyImage -> imageFilePath", imageFilePath);
 
   try {
     // TODO: check if user is admin : @dreamkeys.com && role

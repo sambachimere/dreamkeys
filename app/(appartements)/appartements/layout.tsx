@@ -1,6 +1,6 @@
 import { getSession } from "@/services/server/auth-service";
 import { AppartmentsMap } from "./appartments-map";
-import { getCurrentProfile } from "@/services/client/ProfileService";
+import { getCurrentProfile } from "@/services/client/profile-service";
 
 export default async function AppartmentLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();

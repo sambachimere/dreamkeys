@@ -10,8 +10,8 @@ import { PropertyManagerInfosForm } from "@/components/Properties/Transfer/Prope
 import { MandatesTermination } from "@/components/Properties/Transfer/MandatesTermination";
 import { SendingDocuments } from "@/components/Properties/Transfer/SendingDocuments";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { updatePropertyDocuments, uploadPropertyDocumentMediaFile } from "@/services/client/PropertiesDocumentsService";
-import { PropertiesWithAllRelations, updateProperties } from "@/services/client/PropertiesService";
+import { updatePropertyDocuments, uploadPropertyDocumentMediaFile } from "@/services/client/properties-documents-service";
+import { PropertiesWithAllRelations, updateProperties } from "@/services/client/properties-service";
 import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
 
 export const TransferPage = ({ propertyId, session }) => {

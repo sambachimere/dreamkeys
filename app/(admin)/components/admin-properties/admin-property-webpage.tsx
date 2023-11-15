@@ -19,7 +19,7 @@ import { useRouter } from "next/navigation";
 import FsLightbox from "fslightbox-react";
 
 import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
-import { Properties, PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/PropertiesService";
+import { Properties, PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyFeatures } from "@/types/database/Properties/PropertyFeatures";
 import { PropertyChargesDetails } from "@/types/database/Properties/PropertyChargesDetails";
 import { PropertyFurnitureAndEquipment } from "@/types/database/Properties/PropertyFurnitureAndEquipment";
@@ -36,7 +36,7 @@ import { PropertyMedia } from "@/types/database/PropertyMedia";
 
 import { UppyUploader } from "@/components/uppy";
 import { Lookup } from "@/types/lib/HERE/lookup";
-import { GeoSearch } from "@/components/UI/GeoSearch";
+import { GeoSearch } from "@/components/UI/geo-search";
 
 export function AdminPropertyWebpage({ propertyId, property }: { propertyId: number; property: PropertiesWithAllRelations }) {
   const supabase = createClient();

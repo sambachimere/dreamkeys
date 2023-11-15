@@ -11,7 +11,7 @@ import {
   getTenant,
   updateTenant,
   uploadTenantDocumentMediaFiles,
-} from "@/services/client/TenantService";
+} from "@/services/client/tenant-service";
 import { AdminTenantInfosForm } from "@/app/(admin)/components/admin-tenant-infos-form";
 import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 import { TenantNationalities } from "@/types/database/Tenant/TenantNationalities";
@@ -22,7 +22,7 @@ import {
   uploadGuarantorDocumentMediaFiles,
   deleteGuarantorDocumentMediaFile,
   downloadGuarantorDocumentMediaFile,
-} from "@/services/client/GuarantorService";
+} from "@/services/client/guarantor-service";
 import {
   INITIAL_TENANT_FORM,
   TENANT_DOCUMENTS_MEDIAS_STATIC_DATA,

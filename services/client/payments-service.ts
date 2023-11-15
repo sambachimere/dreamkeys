@@ -1,9 +1,9 @@
 import { Database } from "@/types/database/schema";
 import { createClient } from "@/lib/supabase/client";
 
-import { Profiles } from "./ProfileService";
-import { Properties } from "./PropertiesService";
-import { TenantFiles } from "./TenantFilesService";
+import { Profiles } from "./profile-service";
+import { Properties } from "./properties-service";
+import { TenantFiles } from "./tenant-files-service";
 
 export type Payments = Database["public"]["Tables"]["payments"];
 export type PaymentsWithAllRelations = Payments["Row"] & {

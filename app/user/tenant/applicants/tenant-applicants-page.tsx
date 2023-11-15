@@ -8,9 +8,9 @@ import { TenantApplicationSteps } from "@/components/UI/TenantApplicationSteps";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
 import { DossierLocatifCard } from "@/components/UI/DossierLocatifCard";
 import { useUser } from "@supabase/auth-helpers-react";
-import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/client/TenantFilesService";
-import { Tenants, deleteTenantById, getTenantsByTenantFileId } from "@/services/client/TenantService";
-import { Guarantors, deleteGuarantorById, getGuarantorsByTenantFileId } from "@/services/client/GuarantorService";
+import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/client/tenant-files-service";
+import { Tenants, deleteTenantById, getTenantsByTenantFileId } from "@/services/client/tenant-service";
+import { Guarantors, deleteGuarantorById, getGuarantorsByTenantFileId } from "@/services/client/guarantor-service";
 import { DeleteModal } from "@/components/UI/Modal/DeleteModal";
 import { trimTenantFile } from "@/lib/TenantFileUtils";
 

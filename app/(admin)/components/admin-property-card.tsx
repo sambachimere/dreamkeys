@@ -1,4 +1,4 @@
-import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/PropertiesService";
+import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
 import {

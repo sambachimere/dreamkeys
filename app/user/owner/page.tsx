@@ -6,7 +6,7 @@ import {
   getOwnerMonthlyProfitByDatetime,
 } from "@/services/server/payments-service";
 import { subMonths } from "date-fns";
-import { getCurrentProfile } from "@/services/client/ProfileService";
+import { getCurrentProfile } from "@/services/client/profile-service";
 
 export default async function Page() {
   const session = await getSession();

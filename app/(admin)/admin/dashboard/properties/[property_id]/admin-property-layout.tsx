@@ -8,7 +8,7 @@ import { ChevronRightIcon } from "@heroicons/react/20/solid";
 import { ArchiveBoxIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
 
 import { classNames } from "@/lib/classNames";
-import { deleteProperties } from "@/services/client/PropertiesService";
+import { deleteProperties } from "@/services/client/properties-service";
 
 export const AdminPropertyLayout = ({ children, property }) => {
   const pathname = usePathname();

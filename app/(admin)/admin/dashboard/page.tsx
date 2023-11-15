@@ -1,4 +1,4 @@
-import { getCurrentProfile } from "@/services/client/ProfileService";
+import { getCurrentProfile } from "@/services/client/profile-service";
 import { AdminHomePage } from "./admin-home-page";
 import { getSession } from "@/services/server/auth-service";
 import { redirect } from "next/navigation";

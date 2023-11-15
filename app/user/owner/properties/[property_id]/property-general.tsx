@@ -6,7 +6,7 @@ import { formatDate, calculateAge } from "@/lib/utils";
 import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PropertiesWithAllRelations } from "@/services/client/PropertiesService";
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { InfosStatusBadge } from "../../../../../components/Properties/InfosStatusBadge";
 import {
   DocumentStatus,

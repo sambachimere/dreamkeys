@@ -3,8 +3,8 @@ import {
   InterventionWithAllRelations,
   getInterventionById,
   getInterventionsByUserId,
-} from "@/services/client/InterventionService";
-import { Profiles } from "@/services/client/ProfileService";
+} from "@/services/client/intervention-service";
+import { Profiles } from "@/services/client/profile-service";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 

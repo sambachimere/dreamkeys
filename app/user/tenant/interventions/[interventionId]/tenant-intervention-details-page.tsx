@@ -14,7 +14,7 @@ import {
   updateInterventionById,
   uploadInterventionFiles,
   uploadRealisationMediasFiles,
-} from "@/services/client/InterventionService";
+} from "@/services/client/intervention-service";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
 import { IncidentTypes } from "@/types/database/IncidentTypes";
 import { MediaWithDescription } from "@/types/database/MediaWithDescription";
@@ -35,7 +35,7 @@ import { formatDate, formatDateTimeFromDbToInput, fromIncidentTypeToText } from 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
 import { classNames } from "@/lib/classNames";
 import { useToast } from "@/components/UI/use-toast";
-import { Payments } from "@/services/client/PaymentsService";
+import { Payments } from "@/services/client/payments-service";
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {

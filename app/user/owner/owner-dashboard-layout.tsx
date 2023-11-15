@@ -44,7 +44,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { CreatePropertyModal } from "@/components/UI/Modal/CreatePropertyModal";
 import { SellPropertyModal } from "@/components/UI/Modal/SellPropertyModal";
 import { useProfilesStore } from "@/stores/ProfilesStore";
-import { updateUserProfileByUserId } from "@/services/client/ProfileService";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { Database } from "@/types/database/schema";
 import { UserTypes } from "@/types/database/UserTypes";
 
