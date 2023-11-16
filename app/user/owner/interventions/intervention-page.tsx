@@ -1,6 +1,6 @@
 "use client";
 
-import { InterventionCard } from "@/components/Interventions/InterventionCard";
+import { InterventionCard } from "@/components/Interventions/intervention-card";
 import { Loader } from "@/components/UI/Loader/Loader";
 import { InterventionWithAllRelations } from "@/services/client/intervention-service";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
