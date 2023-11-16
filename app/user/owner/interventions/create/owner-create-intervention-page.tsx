@@ -210,7 +210,7 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
               }}
             >
               {/* {property.property_medias?.[0]?.["image_filepath"] ? ( */}
-              {propertiesImages[property.property_id][0].url ? (
+              {propertiesImages[property.property_id][0]?.url ? (
                 <div className="aspect-video h-[10rem] overflow-hidden flex justify-center">
                   <Image
                     // src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias?.[0]?.["image_filepath"]}`}
