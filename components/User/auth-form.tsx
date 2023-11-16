@@ -59,7 +59,7 @@ function SignInForm({ showForgetPassword, showSignUp }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="font-semibold text-lg sm:text-2xl  text-greenDK">Connexion</p>
+      <p className="font-semibold text-lg sm:text-2xl text-greenDK text-center">Connexion</p>
 
       <form action={action} className="flex flex-col gap-5">
         <input

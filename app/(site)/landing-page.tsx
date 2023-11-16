@@ -5,7 +5,7 @@ import Image from "next/image";
 
 import { NewsletterForm } from "@/components/UI/NewsletterForm";
 import Logo from "@/public/logo.png";
-import { CodeAccesModal } from "@/components/UI/Modal/CodeAccesModal";
+import { CodeAccesModal } from "@/components/UI/Modal/code-acces-modal";
 import { AuthModal } from "@/components/UI/Modal/auth-modal";
 import { Session } from "@supabase/supabase-js";
 import { redirectSignedInUser } from "@/lib/utils";
@@ -47,7 +47,8 @@ export default function LandingPage({ session }: { session: Session | null }) {
 
   function handleSubmitCode() {
     if (code === "DreamKeys2023") {
-      setShowModalSignInAcces(true);
+      // setShowModalSignInAcces(true);
+      router.push("/appartements");
     }
     setShowModalCodeAcces(false);
   }

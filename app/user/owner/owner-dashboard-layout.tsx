@@ -52,7 +52,13 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export default function OwnerDashboardLayout({ session, children, profile }) {
+export default function OwnerDashboardLayout({
+  session,
+  children,
+  profile,
+  userPublishedPropertiesIds,
+  userRentedPropertiesIds,
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const supabase = createClient();
@@ -502,7 +508,8 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                 >
                   <Menu.Items className="absolute -left-8 z-10 mt-2.5 w-[375px] origin-top-right bg-white shadow-lg ring-1 ring-gray-900/5 focus:outline-none">
                     <Menu.Item>
-                      <div className="flex items-center space-x-5 px-7 py-3 text-sm leading-6 border-l-4 border-t border-greenDK">
+                      <CommercialExpert userPublishedPropertiesIds={userPublishedPropertiesIds} />
+                      {/* <div className="flex items-center space-x-5 px-7 py-3 text-sm leading-6 border-l-4 border-t border-greenDK">
                         <img
                           className="h-14 w-14 rounded-full bg-gray-50"
                           src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
@@ -532,10 +539,14 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                             </a>
                           </div>
                         </div>
-                      </div>
+                      </div> */}
                     </Menu.Item>
                     <Menu.Item>
-                      <div className="flex items-center space-x-5 px-7 py-3 text-sm leading-6 border-t border-l border-grayDK">
+                      <RentalExpert
+                        userPublishedPropertiesIds={userPublishedPropertiesIds}
+                        userRentedPropertiesIds={userRentedPropertiesIds}
+                      />
+                      {/* <div className="flex items-center space-x-5 px-7 py-3 text-sm leading-6 border-t border-l border-grayDK">
                         <img
                           className="h-14 w-14 rounded-full bg-gray-50"
                           src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
@@ -545,10 +556,11 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                           <p className="text-lg leading-tight">Expert(e) en location</p>
                           <p className="text-grayDK text-sm">S'occupe de trouver vos futurs locataires</p>
                         </div>
-                      </div>
+                      </div> */}
                     </Menu.Item>
                     <Menu.Item>
-                      <div className="flex items-center space-x-5 px-7 py-3 text-sm leading-6 border-t border-l border-grayDK">
+                      <RentalManagementExpert userRentedPropertiesIds={userRentedPropertiesIds} />
+                      {/* <div className="flex items-center space-x-5 px-7 py-3 text-sm leading-6 border-t border-l border-grayDK">
                         <img
                           className="h-14 w-14 rounded-full bg-gray-50"
                           src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
@@ -560,7 +572,7 @@ export default function OwnerDashboardLayout({ session, children, profile }) {
                             Attribué après la mise en location, pour gérer votre bien au quotidien
                           </p>
                         </div>
-                      </div>
+                      </div> */}
                     </Menu.Item>
                   </Menu.Items>
                 </Transition>
@@ -841,3 +853,172 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
     </div>
   );
 };
+
+function CommercialExpert({ userPublishedPropertiesIds }) {
+  const [copySuccess, setCopySuccess] = useState("");
+
+  const handleCopyClick = async (textToCopy) => {
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      setCopySuccess("Copied!");
+    } catch (err) {
+      setCopySuccess("Failed to copy!");
+    }
+  };
+
+  const userHasPublishedProperties = userPublishedPropertiesIds.length > 0;
+  // const userHasPublishedProperties = false;
+
+  return (
+    <div
+      className={classNames(
+        "flex items-center space-x-5 px-7 py-3 text-sm leading-6 ",
+        userHasPublishedProperties ? "border-t border-l border-grayDK" : "border-l-4 border-t border-greenDK"
+      )}
+    >
+      <img
+        className="h-14 w-14 rounded-full bg-gray-50"
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        alt=""
+      />
+      <div className="space-y-2">
+        <div className="">
+          {userHasPublishedProperties ? null : <h3 className="text-xl leading-tight">William Luthi</h3>}
+          <p className="text-lg leading-tight">Expert commercial</p>
+          {userHasPublishedProperties ? null : <p className="text-lg leading-tight">+33 6 26 34 60 92</p>}
+        </div>
+        <p className="text-grayDK text-sm">Vous accompagne lorsque vous nous confiez un logement</p>
+        {userHasPublishedProperties ? null : (
+          <div className="flex items-center justify-between text-greenDK font-semibold text-center">
+            <button
+              onClick={() => handleCopyClick("william@dreamkeys.com")}
+              className="px-3 py-1 border-2 border-greenDK rounded-full"
+            >
+              {copySuccess ? "Copié!" : "Copier l'email"}
+            </button>
+            <a
+              href="https://calendly.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1 border-2 border-greenDK rounded-full"
+            >
+              Prendre RDV
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
+  const [copySuccess, setCopySuccess] = useState("");
+
+  const handleCopyClick = async (textToCopy) => {
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      setCopySuccess("Copied!");
+    } catch (err) {
+      setCopySuccess("Failed to copy!");
+    }
+  };
+
+  const userHasPublishedAndNoRentedProperties = userPublishedPropertiesIds.length > 0 && userRentedPropertiesIds.length === 0;
+
+  return (
+    <div
+      className={classNames(
+        "flex items-center space-x-5 px-7 py-3 text-sm leading-6 ",
+        userHasPublishedAndNoRentedProperties ? "border-l-4 border-t border-greenDK" : "border-t border-l border-grayDK"
+      )}
+    >
+      <img
+        className="h-14 w-14 rounded-full bg-gray-50"
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        alt=""
+      />
+      <div className="space-y-2">
+        <div className="">
+          {userHasPublishedAndNoRentedProperties ? <h3 className="text-xl leading-tight">William Luthi</h3> : null}
+          <p className="text-lg leading-tight">Expert en location</p>
+          {userHasPublishedAndNoRentedProperties ? <p className="text-lg leading-tight">+33 6 26 34 60 92</p> : null}
+        </div>
+        <p className="text-grayDK text-sm">S'occupe de trouver vos futurs locataires</p>
+        {userHasPublishedAndNoRentedProperties ? (
+          <div className="flex items-center justify-between text-greenDK font-semibold text-center">
+            <button
+              onClick={() => handleCopyClick("william@dreamkeys.com")}
+              className="px-3 py-1 border-2 border-greenDK rounded-full"
+            >
+              {copySuccess ? "Copié!" : "Copier l'email"}
+            </button>
+            <a
+              href="https://calendly.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1 border-2 border-greenDK rounded-full"
+            >
+              Prendre RDV
+            </a>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
+function RentalManagementExpert({ userRentedPropertiesIds }) {
+  const [copySuccess, setCopySuccess] = useState("");
+
+  const handleCopyClick = async (textToCopy) => {
+    try {
+      await navigator.clipboard.writeText(textToCopy);
+      setCopySuccess("Copied!");
+    } catch (err) {
+      setCopySuccess("Failed to copy!");
+    }
+  };
+
+  const userHasRentedProperties = userRentedPropertiesIds.length > 0;
+
+  return (
+    <div
+      className={classNames(
+        "flex items-center space-x-5 px-7 py-3 text-sm leading-6 ",
+        userHasRentedProperties ? "border-l-4 border-t border-greenDK" : "border-t border-l border-grayDK"
+      )}
+    >
+      <img
+        className="h-14 w-14 rounded-full bg-gray-50"
+        src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+        alt=""
+      />
+      <div className="space-y-2">
+        <div className="">
+          {userHasRentedProperties ? <h3 className="text-xl leading-tight">William Luthi</h3> : null}
+          <p className="text-lg leading-tight">Gestionnaire</p>
+          {userHasRentedProperties ? <p className="text-lg leading-tight">+33 6 26 34 60 92</p> : null}
+        </div>
+        <p className="text-grayDK text-sm">Attribué après la mise en location, pour gérer votre bien au quotidien</p>
+        {userHasRentedProperties ? (
+          <div className="flex items-center justify-between text-greenDK font-semibold text-center">
+            <button
+              onClick={() => handleCopyClick("william@dreamkeys.com")}
+              className="px-3 py-1 border-2 border-greenDK rounded-full"
+            >
+              {copySuccess ? "Copié!" : "Copier l'email"}
+            </button>
+            <a
+              href="https://calendly.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3 py-1 border-2 border-greenDK rounded-full"
+            >
+              Prendre RDV
+            </a>
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}

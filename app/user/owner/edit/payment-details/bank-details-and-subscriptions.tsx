@@ -496,6 +496,25 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
     }
   }
 
+  function notChosenIsNotSelectable() {
+    if (mandateWithProperties.mandate_details.quote_tenant_search_service === DreamKeysServicesStates.NOT_CHOSEN) {
+      return false;
+    }
+
+    return true;
+  }
+
+  function standardIsNotSelectable() {
+    if (
+      mandateWithProperties.mandate_details.quote_tenant_search_service === DreamKeysServicesStates.NOT_CHOSEN ||
+      mandateWithProperties.mandate_details.quote_tenant_search_service === DreamKeysServicesStates.STANDARD
+    ) {
+      return false;
+    }
+
+    return true;
+  }
+
   return (
     <div className="w-full h-full">
       <div className="text-center">
@@ -766,6 +785,11 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
           <div className="flex flex-col gap-5">
             <div>
               <h3 className="text-xl font-semibold">Choix de l'offre</h3>
+              {/* {tenantSearchService === DreamKeysServicesStates.PREMIUM ? (
+                <p className="text-orangeDK text-sm mt-2">
+                  Engagement jusqu’au 24/04/24 Vous pouvez sélectionner un service supérieur, mais pas inférieur.
+                </p>
+              ) : null} */}
               <RadioGroup
                 defaultValue={tenantSearchService}
                 onValueChange={(value) => {
@@ -774,7 +798,12 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                 className="flex flex-col gap-5 mt-5"
               >
                 <div className="flex items-center space-x-4">
-                  <RadioGroupItem value={DreamKeysServicesStates.NOT_CHOSEN} id="r1" className="w-5 h-5 border-grayDK" />
+                  <RadioGroupItem
+                    value={DreamKeysServicesStates.NOT_CHOSEN}
+                    id="r1"
+                    className="w-5 h-5 border-grayDK"
+                    disabled={notChosenIsNotSelectable()}
+                  />
                   <Label
                     htmlFor="r1"
                     className={classNames(
@@ -814,7 +843,12 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                 </div>
                 <hr />
                 <div className="flex items-center space-x-4">
-                  <RadioGroupItem value={DreamKeysServicesStates.PREMIUM} id="r3" className="w-5 h-5 border-greenDK" />
+                  <RadioGroupItem
+                    value={DreamKeysServicesStates.PREMIUM}
+                    id="r3"
+                    className="w-5 h-5 border-greenDK"
+                    disabled={standardIsNotSelectable()}
+                  />
                   <div className="flex flex-col gap-1">
                     <Label
                       htmlFor="r3"
@@ -838,6 +872,12 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                   </div>
                 </div>
               </RadioGroup>
+              {/* {tenantSearchService !== DreamKeysServicesStates.PREMIUM ? ( */}
+              <p className="text-sm pt-5 mt-4 border-t">
+                En optant pour une offre premium, vous vous engagez sur cette nouvelle offre
+                <strong>pour un minimum de 12 mois</strong>
+              </p>
+              {/* ) : null} */}
             </div>
           </div>
         </div>
@@ -886,6 +926,25 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
     } finally {
       setLoading(false);
     }
+  }
+
+  function notChosenIsNotSelectable() {
+    if (mandateWithProperties.mandate_details.quote_complete_rental_management_service === DreamKeysServicesStates.NOT_CHOSEN) {
+      return false;
+    }
+
+    return true;
+  }
+
+  function standardIsNotSelectable() {
+    if (
+      mandateWithProperties.mandate_details.quote_complete_rental_management_service === DreamKeysServicesStates.NOT_CHOSEN ||
+      mandateWithProperties.mandate_details.quote_complete_rental_management_service === DreamKeysServicesStates.STANDARD
+    ) {
+      return false;
+    }
+
+    return true;
   }
 
   return (
@@ -1200,7 +1259,12 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                 className="flex flex-col gap-5 mt-5"
               >
                 <div className="flex items-center space-x-4">
-                  <RadioGroupItem value={DreamKeysServicesStates.NOT_CHOSEN} id="r1" className="w-5 h-5 border-grayDK" />
+                  <RadioGroupItem
+                    value={DreamKeysServicesStates.NOT_CHOSEN}
+                    id="r1"
+                    className="w-5 h-5 border-grayDK"
+                    disabled={notChosenIsNotSelectable()}
+                  />
                   <Label
                     htmlFor="r1"
                     className={classNames(
@@ -1215,7 +1279,12 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                 </div>
                 <hr />
                 <div className="flex items-center space-x-4">
-                  <RadioGroupItem value={DreamKeysServicesStates.STANDARD} id="r2" className="w-5 h-5 border-greenDK" />
+                  <RadioGroupItem
+                    value={DreamKeysServicesStates.STANDARD}
+                    id="r2"
+                    className="w-5 h-5 border-greenDK"
+                    disabled={standardIsNotSelectable()}
+                  />
                   <div className="flex flex-col gap-1">
                     <Label
                       htmlFor="r2"
@@ -1312,6 +1381,14 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
     } finally {
       setLoading(false);
     }
+  }
+
+  function notChosenIsNotSelectable() {
+    if (mandateWithProperties.mandate_details.quote_unpaid_rent_insurance_service === DreamKeysServicesStates.NOT_CHOSEN) {
+      return false;
+    }
+
+    return true;
   }
 
   return (
@@ -1419,7 +1496,12 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                 className="flex flex-col gap-5 mt-5"
               >
                 <div className="flex items-center space-x-4">
-                  <RadioGroupItem value={DreamKeysServicesStates.NOT_CHOSEN} id="r1" className="w-5 h-5 border-grayDK" />
+                  <RadioGroupItem
+                    value={DreamKeysServicesStates.NOT_CHOSEN}
+                    id="r1"
+                    className="w-5 h-5 border-grayDK"
+                    disabled={notChosenIsNotSelectable()}
+                  />
                   <Label
                     htmlFor="r1"
                     className={classNames(
