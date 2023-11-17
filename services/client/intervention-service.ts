@@ -44,7 +44,9 @@ export async function getInterventionsByUserId(params: { userId: string }) {
     return;
   }
 
-  const { data, error, status } = await supabase.rpc("get_user_interventions", { p_user_id: params.userId });
+  const { data, error, status } = await supabase
+    .rpc("get_user_interventions", { p_user_id: params.userId })
+    .order("intervention_created_at", { ascending: false });
   // const { data, error, status } = await supabase //
   //   .from("interventions")
   //   .select(`*, properties(*), tenant_files(*), payments(*)`)
@@ -180,6 +182,8 @@ export async function downloadInterventionFile(filepath: string | null) {
   const { data, error } = await supabase.storage //
     .from("interventions")
     .download(filepath);
+
+  // console.log("downloadInterventionFile -> data", data);
 
   if (error) {
     console.warn(error, filepath);

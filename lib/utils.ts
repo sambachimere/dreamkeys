@@ -81,8 +81,20 @@ export function formatDateFromDbToInput(dateString) {
   return `${year}-${month}-${day}`;
 }
 
+// export function formatDateTimeFromDbToInput(datetime) {
+//   const date = new Date(datetime);
+//   const year = date.getFullYear();
+//   const month = String(date.getMonth() + 1).padStart(2, "0");
+//   const day = String(date.getDate()).padStart(2, "0");
+//   const hours = String(date.getHours()).padStart(2, "0");
+//   const minutes = String(date.getMinutes()).padStart(2, "0");
+
+//   return `${year}-${month}-${day}T${hours}:${minutes}`;
+// }
 export function formatDateTimeFromDbToInput(datetime) {
-  const date = new Date(datetime);
+  // console.log("formatDateTimeFromDbToInput -> datetime", datetime);
+  // Assuming 'datetime' is in UTC format
+  const date = new Date(datetime + "Z"); // Add 'Z' to indicate UTC time
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
@@ -187,4 +199,8 @@ export function truncateSentence(sentence, maxLength) {
   if (sentence?.length <= maxLength) return sentence;
 
   return sentence?.substring(0, maxLength) + "…";
+}
+
+export function isPdf(file) {
+  return file.toLowerCase().endsWith(".pdf");
 }

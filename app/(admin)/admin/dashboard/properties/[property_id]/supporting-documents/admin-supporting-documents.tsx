@@ -48,6 +48,7 @@ import toast from "react-hot-toast";
 import { Session } from "@supabase/supabase-js";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
 import { useToast } from "@/components/UI/use-toast";
+import { isPdf } from "@/lib/utils";
 
 type DocumentInfo = {
   status: DocumentStatus;
@@ -500,7 +501,26 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
           </>
         ) : (
           <div className="relative border h-full flex justify-center items-center overflow-hidden group">
-            {documentInfo.path && (
+            {documentInfo.path && isPdf(documentInfo.path) ? (
+              <>
+                <iframe src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} title="PDF Viewer" />
+
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer">
+                      <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
+                    </div>
+                  </DialogTrigger>
+                  <DialogContent className="md:max-w-fit flex flex-col items-center">
+                    <iframe
+                      src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })}
+                      title="PDF Viewer"
+                      className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                    />
+                  </DialogContent>
+                </Dialog>
+              </>
+            ) : (
               <>
                 <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
                 <div
@@ -511,6 +531,17 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
                 </div>
               </>
             )}
+            {/* {documentInfo.path && (
+              <>
+                <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
+                <div
+                  className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer"
+                  onClick={() => toggleLightboxOnSlide(0)}
+                >
+                  <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
+                </div>
+              </>
+            )} */}
 
             <FsLightbox
               toggler={lightboxController.toggler}

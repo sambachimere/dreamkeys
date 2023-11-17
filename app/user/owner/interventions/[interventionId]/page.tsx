@@ -1,4 +1,4 @@
-import { InterventionDetailsPage } from "./InterventionDetailsPage";
+import { InterventionDetailsPage } from "./owner-intervention-details-page";
 import { getSession } from "@/services/server/auth-service";
 import { getInterventionById } from "@/services/client/intervention-service";
 
