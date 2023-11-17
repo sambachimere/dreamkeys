@@ -13,6 +13,8 @@ import { format } from "date-fns";
 import { t } from "i18next";
 import Link from "next/link";
 import { Loader } from "../../../../components/UI/Loader/Loader";
+import { IncidentTypes } from "@/types/database/IncidentTypes";
+import { getIncidentIconByType } from "@/lib/InterventionUtils";
 
 type InterventionCardProps = {
   intervention;
@@ -135,6 +137,11 @@ export function TenantInterventionCard({ intervention, isFirst }: InterventionCa
     return <_StepLabelAndIcon {...stepLabelAndIcon} />;
   };
 
+  function _IncidentIconByType(props: { incidentType: IncidentTypes }) {
+    const _IncidentIcon = getIncidentIconByType({ incidentType: props.incidentType });
+    return <_IncidentIcon className="h-full w-6" />;
+  }
+
   // if (!intervention || !intervention.properties) {
   //   return <Loader />;
   // }
@@ -173,12 +180,15 @@ export function TenantInterventionCard({ intervention, isFirst }: InterventionCa
         <div className="h-full border-b-2 border-gray-200">
           {/* temp-error-type-fix? */}
           {intervention.intervention_created_at && (
-            <p className="text-md">
-              Incident <span className="text-greenDK font-semibold">{t(intervention.intervention_type)}</span> déclaré le{" "}
-              <span className="text-greenDK font-semibold">
-                {format(new Date(intervention.intervention_created_at), "dd/MM/yyyy 'à' HH:mm")}
-              </span>{" "}
-            </p>
+            <div className="flex items-center gap-2">
+              <_IncidentIconByType incidentType={intervention.intervention_type} />
+              <p className="text-md">
+                Incident <span className="text-greenDK font-semibold">{t(intervention.intervention_type)}</span> déclaré le{" "}
+                <span className="text-greenDK font-semibold">
+                  {format(new Date(intervention.intervention_created_at), "dd/MM/yyyy 'à' HH:mm")}
+                </span>{" "}
+              </p>
+            </div>
           )}
         </div>
 

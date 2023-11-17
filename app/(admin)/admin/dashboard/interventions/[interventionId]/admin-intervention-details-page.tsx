@@ -3,7 +3,7 @@
 import { format, set } from "date-fns";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next";
 import FsLightbox from "fslightbox-react";
@@ -36,9 +36,10 @@ import { getIncidentIconByType, trimInterventionRelations } from "@/lib/Interven
 import { DocumentStatus } from "@/lib/PropertiesDocumentsUtils";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { Loader } from "@/components/UI/Loader/Loader";
-import { formatDate, formatDateTimeFromDbToInput, fromIncidentTypeToText } from "@/lib/utils";
+import { formatDate, formatDateTimeFromDbToInput, fromIncidentTypeToText, isPdf } from "@/lib/utils";
 import { PaymentTypes } from "@/types/database/Payment";
 import { Payments, createPaymentAdmin, deletePaymentAdmin } from "@/services/client/payments-service";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {
@@ -127,6 +128,9 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
   const [payment, setPayment] = useState<Payments["Row"]>(INITIAL_PAYMENT as Payments["Row"]);
   // const [interventionPayment, setInterventionPayment] = useState<Payments["Row"] | null>(null);
   const [interventionPayment, setInterventionPayment] = useState(null);
+  const [openQuotationDialog, setOpenQuotationDialog] = useState(null);
+  const [openRealisationMediaDialog, setOpenRealisationMediaDialog] = useState(null);
+  const [openBillDialog, setOpenBillDialog] = useState(null);
 
   // Lightbox Image Viewer controller
   const [lightboxController, setLightboxController] = useState({
@@ -153,6 +157,10 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
     toggler: false,
     slide: 1,
   });
+
+  // useEffect(() => {
+  //   console.log("selectedIntervention?.intervention_datetime", selectedIntervention?.intervention_datetime);
+  // }, [selectedIntervention?.intervention_datetime]);
 
   function toggleLightboxOnSlide(index: number) {
     setLightboxController({
@@ -1290,7 +1298,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
         </div>
       )}
 
-      {selectedIntervention.intervention_bill_owner_validation === false && (
+      {selectedIntervention.intervention_bill_owner_validation === false ? (
         <div className="flex flex-col justify-start text-center gap-6 shadow-shadowDK rounded-lg p-4 border-l-4 border-orangeDK mb-8">
           <header className="border-b pb-5">
             <h3 className="text-2xl text-orangeDK">La facture a été refusé par le propriétaire</h3>
@@ -1347,6 +1355,80 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
             Envoyer la nouvelle facture
           </button>
         </div>
+      ) : (
+        <div className="flex flex-col gap-4 p-6 shadow-shadowDK rounded-lg w-fit mb-7">
+          <header className="text-greenDK">
+            <h3 className="text-2xl">Facture</h3>
+          </header>
+
+          <div className="w-fit">
+            <div className="flex flex-col items-center">
+              {isPdf(selectedIntervention.intervention_bill_path) ? (
+                <>
+                  <div className="relative group">
+                    <iframe
+                      src={selectedIntervention.intervention_bill_path && billSrcMap}
+                      title="PDF Viewer"
+                      className="w-full max-h-52 aspect-square"
+                    />
+                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                      <Dialog open={openBillDialog} onOpenChange={setOpenBillDialog}>
+                        <button onClick={() => setOpenBillDialog(!openBillDialog)}>
+                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK cursor-pointer" />
+                        </button>
+                        <DialogContent className="md:max-w-fit flex flex-col items-center">
+                          <iframe
+                            src={selectedIntervention.intervention_bill_path && billSrcMap}
+                            title="PDF Viewer"
+                            className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                          />
+                        </DialogContent>
+                      </Dialog>
+                    </div>
+                  </div>
+                  <button
+                    className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
+                    onClick={() => setOpenBillDialog(!openBillDialog)}
+                  >
+                    Voir la facture
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className="relative group">
+                    <img
+                      src={selectedIntervention.intervention_bill_path && billSrcMap}
+                      alt={selectedIntervention.intervention_bill_path}
+                      className="w-full max-h-52 aspect-square"
+                    />
+                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                      <button
+                        type="button"
+                        onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
+                      >
+                        <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <FsLightbox
+                    toggler={billLightboxController.toggler}
+                    sources={[selectedIntervention.intervention_bill_path && billSrcMap]}
+                    types={[...new Array(1).fill("image")]}
+                    slide={billLightboxController.slide}
+                  />
+
+                  <button
+                    className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
+                    onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
+                  >
+                    Voir la facture
+                  </button>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
       )}
 
       <div>
@@ -1376,25 +1458,72 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
             <h3 className="text-2xl text-greenDK">Le propriétaire est en attente de la facture</h3>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-            {selectedIntervention.intervention_bill_path && (
-              <div className="relative group">
-                <img
-                  src={selectedIntervention.intervention_bill_path && billSrcMap}
-                  alt={selectedIntervention.intervention_bill_path}
-                  className="w-full max-h-52 aspect-square"
-                />
-                <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                  <button type="button" onClick={() => toggleLightboxOnSlide(0)}>
-                    <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                  </button>
+            {selectedIntervention.intervention_bill_path &&
+              (isPdf(selectedIntervention.intervention_bill_path) ? (
+                <div>
+                  <div className="relative group">
+                    <iframe
+                      src={selectedIntervention.intervention_bill_path && billSrcMap}
+                      title="PDF Viewer"
+                      className="w-full max-h-52 aspect-square"
+                    />
+                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                      <Dialog open={openBillDialog} onOpenChange={setOpenBillDialog}>
+                        {/* <DialogTrigger asChild> */}
+                        <button onClick={() => setOpenBillDialog(!openBillDialog)}>
+                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK cursor-pointer" />
+                        </button>
+                        {/* </DialogTrigger> */}
+                        <DialogContent className="md:max-w-fit flex flex-col items-center">
+                          <iframe
+                            src={selectedIntervention.intervention_bill_path && billSrcMap}
+                            title="PDF Viewer"
+                            className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                          />
+                          <div className="flex items-center justify-center gap-10 mt-2">
+                            <button
+                              onClick={() => setOpenBillDialog(false)}
+                              className="px-5 py-2 border border-orangeDK rounded-full text-orangeDK"
+                            >
+                              Fermer
+                            </button>
+                            <button
+                              className="px-10 py-2 bg-red-500 rounded-full text-white"
+                              onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}
+                            >
+                              Supprimer
+                            </button>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+                      {/* <button type="button" onClick={() => toggleLightboxOnSlide(index)}> */}
 
-                  {/* // temp-error-type-fix? */}
-                  <button type="button" onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}>
-                    <TrashIcon className="w-7 text-white hover:text-greenDK" />
-                  </button>
+                      {/* // temp-error-type-fix? */}
+                      <button type="button" onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}>
+                        <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            )}
+              ) : (
+                <div className="relative group">
+                  <img
+                    src={selectedIntervention.intervention_bill_path && billSrcMap}
+                    alt={selectedIntervention.intervention_bill_path}
+                    className="w-full max-h-52 aspect-square"
+                  />
+                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                    <button type="button" onClick={() => toggleLightboxOnSlide(0)}>
+                      <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                    </button>
+
+                    {/* // temp-error-type-fix? */}
+                    <button type="button" onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}>
+                      <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                    </button>
+                  </div>
+                </div>
+              ))}
 
             {selectedIntervention.intervention_bill_path && (
               <FsLightbox
@@ -1469,31 +1598,89 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {/* // temp-error-type-fix? */}
             {selectedIntervention.realisation_medias &&
-              selectedIntervention.realisation_medias.map((media: MediaWithDescription, index: number) => (
-                <div key={`realisation_medias-${media.description}-${media.filepath}`} className="relative group">
-                  {/* // temp-error-type-fix? */}
-                  <img
-                    src={media.filepath && realisationMediaSrcMap[media.filepath]}
-                    alt={media.filepath}
-                    className="w-full max-h-52 aspect-square"
-                  />
-                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                    <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
-                      <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                    </button>
+              selectedIntervention.realisation_medias.map((media: MediaWithDescription, index: number) =>
+                isPdf(media.filepath) ? (
+                  <div>
+                    <div key={`realisation_medias-${media.description}-${media.filepath}`} className="relative group">
+                      <iframe
+                        src={media.filepath && realisationMediaSrcMap[media.filepath]}
+                        title="PDF Viewer"
+                        className="w-full max-h-52 aspect-square"
+                      />
+                      <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                        <Dialog
+                          open={openRealisationMediaDialog === index}
+                          onOpenChange={() => setOpenRealisationMediaDialog(null)}
+                        >
+                          {/* <DialogTrigger asChild> */}
+                          <button onClick={() => setOpenRealisationMediaDialog(index)}>
+                            <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK cursor-pointer" />
+                          </button>
+                          {/* </DialogTrigger> */}
+                          <DialogContent className="md:max-w-fit flex flex-col items-center">
+                            <iframe
+                              src={media.filepath && realisationMediaSrcMap[media.filepath]}
+                              title="PDF Viewer"
+                              className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                            />
+                            <div className="flex items-center justify-center gap-10 mt-2">
+                              <button
+                                onClick={() => setOpenRealisationMediaDialog(null)}
+                                className="px-5 py-2 border border-orangeDK rounded-full text-orangeDK"
+                              >
+                                Fermer
+                              </button>
+                              <button
+                                className="px-10 py-2 bg-red-500 rounded-full text-white"
+                                onClick={() => {
+                                  media.filepath ? handleRealisationMediasDelete(media.filepath) : null;
+                                }}
+                              >
+                                Supprimer
+                              </button>
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                        {/* <button type="button" onClick={() => toggleLightboxOnSlide(index)}> */}
 
-                    {/* // temp-error-type-fix? */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        media.filepath ? handleRealisationMediasDelete(media.filepath) : null;
-                      }}
-                    >
-                      <TrashIcon className="w-7 text-white hover:text-greenDK" />
-                    </button>
+                        {/* // temp-error-type-fix? */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            media.filepath ? handleRealisationMediasDelete(media.filepath) : null;
+                          }}
+                        >
+                          <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ) : (
+                  <div key={`realisation_medias-${media.description}-${media.filepath}`} className="relative group">
+                    {/* // temp-error-type-fix? */}
+                    <img
+                      src={media.filepath && realisationMediaSrcMap[media.filepath]}
+                      alt={media.filepath}
+                      className="w-full max-h-52 aspect-square"
+                    />
+                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                      <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
+                        <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                      </button>
+
+                      {/* // temp-error-type-fix? */}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          media.filepath ? handleRealisationMediasDelete(media.filepath) : null;
+                        }}
+                      >
+                        <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                      </button>
+                    </div>
+                  </div>
+                )
+              )}
 
             {/* // temp-error-type-fix? */}
             {selectedIntervention.realisation_medias && (
@@ -1626,19 +1813,116 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {/* // temp-error-type-fix? */}
             {selectedIntervention.quotations &&
-              selectedIntervention.quotations.map((quotation, index: number) => (
-                <div>
-                  <div key={`intervention_quotations-${quotation.description}-${quotation.filepath}`} className="relative group">
-                    {/* // temp-error-type-fix? */}
-                    <img
-                      src={quotation.filepath && quotationsSrcMap[quotation.filepath]}
-                      alt={quotation.filepath}
-                      className="w-full max-h-52 aspect-square"
-                    />
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                      {/* <button type="button" onClick={() => toggleLightboxOnSlide(index)}> */}
+              selectedIntervention.quotations.map((quotation, index: number) =>
+                isPdf(quotation.filepath) ? (
+                  <div>
+                    <div
+                      key={`intervention_quotations-${quotation.description}-${quotation.filepath}`}
+                      className="relative group"
+                    >
+                      {/* // temp-error-type-fix? */}
+                      <iframe
+                        src={quotation.filepath && quotationsSrcMap[quotation.filepath]}
+                        title="PDF Viewer"
+                        className="w-full max-h-52 aspect-square"
+                      />
+                      <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                        <Dialog open={openQuotationDialog === index} onOpenChange={() => setOpenQuotationDialog(null)}>
+                          {/* <DialogTrigger asChild> */}
+                          <button onClick={() => setOpenQuotationDialog(index)}>
+                            <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK cursor-pointer" />
+                          </button>
+                          {/* </DialogTrigger> */}
+                          <DialogContent className="md:max-w-fit flex flex-col items-center">
+                            <iframe
+                              src={quotation.filepath && quotationsSrcMap[quotation.filepath]}
+                              title="PDF Viewer"
+                              className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                            />
+                            <div className="flex items-center justify-center gap-10 mt-2">
+                              <button
+                                onClick={() => setOpenQuotationDialog(null)}
+                                className="px-5 py-2 border border-orangeDK rounded-full text-orangeDK"
+                              >
+                                Fermer
+                              </button>
+                              <button
+                                className="px-10 py-2 bg-red-500 rounded-full text-white"
+                                onClick={() => handleQuotationsDelete(quotation.filepath)}
+                              >
+                                Supprimer
+                              </button>
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                        {/* <button type="button" onClick={() => toggleLightboxOnSlide(index)}> */}
+
+                        {/* // temp-error-type-fix? */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            quotation.filepath ? handleQuotationsDelete(quotation.filepath) : null;
+                          }}
+                        >
+                          <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="flex justify-between gap-4 flex-wrap mt-4">
                       <button
-                        type="button"
+                        onClick={() => setOpenQuotationDialog(index)}
+                        className="px-5 py-2 border border-greenDK rounded-full text-greenDK"
+                      >
+                        Voir
+                      </button>
+                      <button
+                        className="px-10 py-2 bg-red-500 rounded-full text-white"
+                        onClick={() => handleQuotationsDelete(quotation.filepath)}
+                      >
+                        Supprimer
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <div
+                      key={`intervention_quotations-${quotation.description}-${quotation.filepath}`}
+                      className="relative group"
+                    >
+                      {/* // temp-error-type-fix? */}
+                      <img
+                        src={quotation.filepath && quotationsSrcMap[quotation.filepath]}
+                        alt={quotation.filepath}
+                        className="w-full max-h-52 aspect-square"
+                      />
+                      <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                        {/* <button type="button" onClick={() => toggleLightboxOnSlide(index)}> */}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setQuotationLightboxController({
+                              toggler: !quotationLightboxController.toggler,
+                              slide: index + 1,
+                            })
+                          }
+                        >
+                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                        </button>
+
+                        {/* // temp-error-type-fix? */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            quotation.filepath ? handleQuotationsDelete(quotation.filepath) : null;
+                          }}
+                        >
+                          <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                        </button>
+                      </div>
+                    </div>
+                    <div className="flex justify-between gap-4 flex-wrap mt-4">
+                      <button
+                        className="px-5 py-2 border border-greenDK rounded-full text-greenDK"
                         onClick={() =>
                           setQuotationLightboxController({
                             toggler: !quotationLightboxController.toggler,
@@ -1646,41 +1930,18 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
                           })
                         }
                       >
-                        <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                        Voir
                       </button>
-
-                      {/* // temp-error-type-fix? */}
                       <button
-                        type="button"
-                        onClick={() => {
-                          quotation.filepath ? handleQuotationsDelete(quotation.filepath) : null;
-                        }}
+                        className="px-10 py-2 bg-red-500 rounded-full text-white"
+                        onClick={() => handleQuotationsDelete(quotation.filepath)}
                       >
-                        <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                        Supprimer
                       </button>
                     </div>
                   </div>
-                  <div className="flex justify-between gap-4 flex-wrap mt-4">
-                    <button
-                      className="px-5 py-2 border border-greenDK rounded-full text-greenDK"
-                      onClick={() =>
-                        setQuotationLightboxController({
-                          toggler: !quotationLightboxController.toggler,
-                          slide: index + 1,
-                        })
-                      }
-                    >
-                      Voir
-                    </button>
-                    <button
-                      className="px-10 py-2 bg-red-500 rounded-full text-white"
-                      onClick={() => handleQuotationsDelete(quotation.filepath)}
-                    >
-                      Supprimer
-                    </button>
-                  </div>
-                </div>
-              ))}
+                )
+              )}
 
             {/* // temp-error-type-fix? */}
             {selectedIntervention.quotations && (
@@ -1794,25 +2055,72 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
           </header>
 
           <div className="w-fit grid grid-cols-2 gap-4">
-            {selectedIntervention.intervention_bill_path && (
-              <div className="relative group">
-                <img
-                  src={selectedIntervention.intervention_bill_path && billSrcMap}
-                  alt={selectedIntervention.intervention_bill_path}
-                  className="w-full max-h-52 aspect-square"
-                />
-                <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                  <button type="button" onClick={() => toggleLightboxOnSlide(0)}>
-                    <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                  </button>
+            {selectedIntervention.intervention_bill_path &&
+              (isPdf(selectedIntervention.intervention_bill_path) ? (
+                <div>
+                  <div className="relative group">
+                    <iframe
+                      src={selectedIntervention.intervention_bill_path && billSrcMap}
+                      title="PDF Viewer"
+                      className="w-full max-h-52 aspect-square"
+                    />
+                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                      <Dialog open={openBillDialog} onOpenChange={setOpenBillDialog}>
+                        {/* <DialogTrigger asChild> */}
+                        <button onClick={() => setOpenBillDialog(!openBillDialog)}>
+                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK cursor-pointer" />
+                        </button>
+                        {/* </DialogTrigger> */}
+                        <DialogContent className="md:max-w-fit flex flex-col items-center">
+                          <iframe
+                            src={selectedIntervention.intervention_bill_path && billSrcMap}
+                            title="PDF Viewer"
+                            className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                          />
+                          <div className="flex items-center justify-center gap-10 mt-2">
+                            <button
+                              onClick={() => setOpenBillDialog(false)}
+                              className="px-5 py-2 border border-orangeDK rounded-full text-orangeDK"
+                            >
+                              Fermer
+                            </button>
+                            <button
+                              className="px-10 py-2 bg-red-500 rounded-full text-white"
+                              onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}
+                            >
+                              Supprimer
+                            </button>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+                      {/* <button type="button" onClick={() => toggleLightboxOnSlide(index)}> */}
 
-                  {/* // temp-error-type-fix? */}
-                  <button type="button" onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}>
-                    <TrashIcon className="w-7 text-white hover:text-greenDK" />
-                  </button>
+                      {/* // temp-error-type-fix? */}
+                      <button type="button" onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}>
+                        <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            )}
+              ) : (
+                <div className="relative group">
+                  <img
+                    src={selectedIntervention.intervention_bill_path && billSrcMap}
+                    alt={selectedIntervention.intervention_bill_path}
+                    className="w-full max-h-52 aspect-square"
+                  />
+                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                    <button type="button" onClick={() => toggleLightboxOnSlide(0)}>
+                      <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                    </button>
+
+                    {/* // temp-error-type-fix? */}
+                    <button type="button" onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}>
+                      <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                    </button>
+                  </div>
+                </div>
+              ))}
 
             {selectedIntervention.intervention_bill_path && (
               <FsLightbox
@@ -1853,31 +2161,87 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
             {/* // temp-error-type-fix? */}
             {selectedIntervention.realisation_medias &&
-              selectedIntervention.realisation_medias.map((media: MediaWithDescription, index: number) => (
-                <div key={`realisation_medias-${media.description}-${media.filepath}`} className="relative group">
-                  {/* // temp-error-type-fix? */}
-                  <img
-                    src={media.filepath && realisationMediaSrcMap[media.filepath]}
-                    alt={media.filepath}
-                    className="w-full max-h-52 aspect-square"
-                  />
-                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                    <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
-                      <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                    </button>
+              selectedIntervention.realisation_medias.map((media: MediaWithDescription, index: number) =>
+                isPdf(media.filepath) ? (
+                  <div>
+                    <div key={`realisation_medias-${media.description}-${media.filepath}`} className="relative group">
+                      <iframe
+                        src={media.filepath && realisationMediaSrcMap[media.filepath]}
+                        title="PDF Viewer"
+                        className="w-full max-h-52 aspect-square"
+                      />
+                      <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                        <Dialog
+                          open={openRealisationMediaDialog === index}
+                          onOpenChange={() => setOpenRealisationMediaDialog(null)}
+                        >
+                          {/* <DialogTrigger asChild> */}
+                          <button onClick={() => setOpenRealisationMediaDialog(index)}>
+                            <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK cursor-pointer" />
+                          </button>
+                          {/* </DialogTrigger> */}
+                          <DialogContent className="md:max-w-fit flex flex-col items-center">
+                            <iframe
+                              src={media.filepath && realisationMediaSrcMap[media.filepath]}
+                              title="PDF Viewer"
+                              className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                            />
+                            <div className="flex items-center justify-center gap-10 mt-2">
+                              <button
+                                onClick={() => setOpenRealisationMediaDialog(null)}
+                                className="px-5 py-2 border border-orangeDK rounded-full text-orangeDK"
+                              >
+                                Fermer
+                              </button>
+                              <button
+                                className="px-10 py-2 bg-red-500 rounded-full text-white"
+                                onClick={() => {
+                                  media.filepath ? handleRealisationMediasDelete(media.filepath) : null;
+                                }}
+                              >
+                                Supprimer
+                              </button>
+                            </div>
+                          </DialogContent>
+                        </Dialog>
+                        {/* <button type="button" onClick={() => toggleLightboxOnSlide(index)}> */}
 
-                    {/* // temp-error-type-fix? */}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        media.filepath ? handleRealisationMediasDelete(media.filepath) : null;
-                      }}
-                    >
-                      <TrashIcon className="w-7 text-white hover:text-greenDK" />
-                    </button>
+                        {/* // temp-error-type-fix? */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            media.filepath ? handleRealisationMediasDelete(media.filepath) : null;
+                          }}
+                        >
+                          <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ) : (
+                  <div key={`realisation_medias-${media.description}-${media.filepath}`} className="relative group">
+                    {/* // temp-error-type-fix? */}
+                    <img
+                      src={media.filepath && realisationMediaSrcMap[media.filepath]}
+                      alt={media.filepath}
+                      className="w-full max-h-52 aspect-square"
+                    />
+                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                      <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
+                        <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          media.filepath ? handleRealisationMediasDelete(media.filepath) : null;
+                        }}
+                      >
+                        <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                      </button>
+                    </div>
+                  </div>
+                )
+              )}
 
             {/* // temp-error-type-fix? */}
             {selectedIntervention.realisation_medias && (
@@ -1923,39 +2287,83 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
           <div className="w-fit">
             {selectedIntervention.quotations
               .filter((quotation) => quotation.status === true)
-              .map((quotation, index) => (
-                <div key={`intervention_quotations-${quotation.description}-${quotation.filepath}`}>
-                  <div className="relative group">
-                    <img
-                      src={quotation.filepath && quotationsSrcMap[quotation.filepath]}
-                      alt={quotation.filepath}
-                      className="w-full max-h-52 aspect-square"
-                    />
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setSelectedQuotationLightboxController({
-                            toggler: !selectedQuotationLightboxController.toggler,
-                            slide: index + 1,
-                          })
-                        }
-                      >
-                        <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                      </button>
-                    </div>
-                  </div>
-
-                  <button
-                    className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
-                    onClick={() =>
-                      setSelectedQuotationLightboxController({ toggler: !selectedQuotationLightboxController.toggler, slide: 1 })
-                    }
+              .map((quotation, index) =>
+                isPdf(quotation.filepath) ? (
+                  <div
+                    key={`intervention_quotations-${quotation.description}-${quotation.filepath}`}
+                    className="flex flex-col items-center justify-center"
                   >
-                    Voir le devis sélectionné
-                  </button>
-                </div>
-              ))}
+                    <div className="relative group">
+                      <iframe
+                        src={quotation.filepath && quotationsSrcMap[quotation.filepath]}
+                        title="PDF Viewer"
+                        className="w-full max-h-52 aspect-square"
+                      />
+                      <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                        <Dialog open={openQuotationDialog} onOpenChange={setOpenQuotationDialog}>
+                          <button onClick={() => setOpenQuotationDialog(index)}>
+                            <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK cursor-pointer" />
+                          </button>
+                          <DialogContent className="md:max-w-fit flex flex-col items-center">
+                            <iframe
+                              src={quotation.filepath && quotationsSrcMap[quotation.filepath]}
+                              title="PDF Viewer"
+                              className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                            />
+                          </DialogContent>
+                        </Dialog>
+                      </div>
+                      <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                        <button onClick={() => setOpenQuotationDialog(true)}>
+                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <button
+                      className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
+                      onClick={() => setOpenQuotationDialog(true)}
+                    >
+                      Voir le devis sélectionné
+                    </button>
+                  </div>
+                ) : (
+                  <div key={`intervention_quotations-${quotation.description}-${quotation.filepath}`}>
+                    <div className="relative group">
+                      <img
+                        src={quotation.filepath && quotationsSrcMap[quotation.filepath]}
+                        alt={quotation.filepath}
+                        className="w-full max-h-52 aspect-square"
+                      />
+                      <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setSelectedQuotationLightboxController({
+                              toggler: !selectedQuotationLightboxController.toggler,
+                              slide: index + 1,
+                            })
+                          }
+                        >
+                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <button
+                      className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
+                      onClick={() =>
+                        setSelectedQuotationLightboxController({
+                          toggler: !selectedQuotationLightboxController.toggler,
+                          slide: 1,
+                        })
+                      }
+                    >
+                      Voir le devis sélectionné
+                    </button>
+                  </div>
+                )
+              )}
 
             {/* // temp-error-type-fix? */}
             {selectedIntervention.quotations && (

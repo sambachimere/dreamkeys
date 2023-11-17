@@ -49,6 +49,8 @@ import { Session } from "@supabase/supabase-js";
 import { useToast } from "../../../../../../components/UI/use-toast";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
 import { useRouter } from "next/navigation";
+import { PdfViewer } from "@/components/pdf-viewer";
+import { isPdf } from "@/lib/utils";
 
 type DocumentInfo = {
   status: DocumentStatus;
@@ -667,7 +669,26 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           </div>
         ) : (
           <div className="relative border h-full flex justify-center items-center overflow-hidden group">
-            {documentInfo.path && (
+            {documentInfo.path && isPdf(documentInfo.path) ? (
+              <>
+                <iframe src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} title="PDF Viewer" />
+
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer">
+                      <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
+                    </div>
+                  </DialogTrigger>
+                  <DialogContent className="md:max-w-fit flex flex-col items-center">
+                    <iframe
+                      src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })}
+                      title="PDF Viewer"
+                      className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                    />
+                  </DialogContent>
+                </Dialog>
+              </>
+            ) : (
               <>
                 <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
                 <div

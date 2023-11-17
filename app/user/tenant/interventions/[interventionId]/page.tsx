@@ -1,6 +1,8 @@
 import { TenantInterventionDetailsPage } from "./tenant-intervention-details-page";
 import { getSession } from "@/services/server/auth-service";
-import { getInterventionById } from "@/services/client/intervention-service";
+import { downloadInterventionFile, getInterventionById } from "@/services/client/intervention-service";
+import { addBlurredDataUrls } from "@/lib/getBase64";
+import { MediaWithDescription } from "@/types/database/MediaWithDescription";
 
 export default async function Page({ params }: { params: { interventionId: string } }) {
   const session = await getSession();
