@@ -43,6 +43,9 @@ import { Toaster } from "@/components/UI/toaster";
 export const metadata: Metadata = {
   title: "DreamKeys",
   description: "Site internet DreamKeys",
+  icons: {
+    icon: "/favicon.png",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
