@@ -202,5 +202,5 @@ export function truncateSentence(sentence, maxLength) {
 }
 
 export function isPdf(file) {
-  return file.toLowerCase().endsWith(".pdf");
+  return file?.toLowerCase().endsWith(".pdf");
 }

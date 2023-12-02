@@ -1356,79 +1356,81 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
           </button>
         </div>
       ) : (
-        <div className="flex flex-col gap-4 p-6 shadow-shadowDK rounded-lg w-fit mb-7">
-          <header className="text-greenDK">
-            <h3 className="text-2xl">Facture</h3>
-          </header>
+        selectedIntervention.intervention_bill_path && (
+          <div className="flex flex-col gap-4 p-6 shadow-shadowDK rounded-lg w-fit mb-7">
+            <header className="text-greenDK">
+              <h3 className="text-2xl">Facture</h3>
+            </header>
 
-          <div className="w-fit">
-            <div className="flex flex-col items-center">
-              {isPdf(selectedIntervention.intervention_bill_path) ? (
-                <>
-                  <div className="relative group">
-                    <iframe
-                      src={selectedIntervention.intervention_bill_path && billSrcMap}
-                      title="PDF Viewer"
-                      className="w-full max-h-52 aspect-square"
-                    />
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                      <Dialog open={openBillDialog} onOpenChange={setOpenBillDialog}>
-                        <button onClick={() => setOpenBillDialog(!openBillDialog)}>
-                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK cursor-pointer" />
+            <div className="w-fit">
+              <div className="flex flex-col items-center">
+                {isPdf(selectedIntervention.intervention_bill_path) ? (
+                  <>
+                    <div className="relative group">
+                      <iframe
+                        src={selectedIntervention.intervention_bill_path && billSrcMap}
+                        title="PDF Viewer"
+                        className="w-full max-h-52 aspect-square"
+                      />
+                      <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                        <Dialog open={openBillDialog} onOpenChange={setOpenBillDialog}>
+                          <button onClick={() => setOpenBillDialog(!openBillDialog)}>
+                            <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK cursor-pointer" />
+                          </button>
+                          <DialogContent className="md:max-w-fit flex flex-col items-center">
+                            <iframe
+                              src={selectedIntervention.intervention_bill_path && billSrcMap}
+                              title="PDF Viewer"
+                              className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                            />
+                          </DialogContent>
+                        </Dialog>
+                      </div>
+                    </div>
+                    <button
+                      className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
+                      onClick={() => setOpenBillDialog(!openBillDialog)}
+                    >
+                      Voir la facture
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <div className="relative group">
+                      <img
+                        src={selectedIntervention.intervention_bill_path && billSrcMap}
+                        alt={selectedIntervention.intervention_bill_path}
+                        className="w-full max-h-52 aspect-square"
+                      />
+                      <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                        <button
+                          type="button"
+                          onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
+                        >
+                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
                         </button>
-                        <DialogContent className="md:max-w-fit flex flex-col items-center">
-                          <iframe
-                            src={selectedIntervention.intervention_bill_path && billSrcMap}
-                            title="PDF Viewer"
-                            className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
-                          />
-                        </DialogContent>
-                      </Dialog>
+                      </div>
                     </div>
-                  </div>
-                  <button
-                    className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
-                    onClick={() => setOpenBillDialog(!openBillDialog)}
-                  >
-                    Voir la facture
-                  </button>
-                </>
-              ) : (
-                <>
-                  <div className="relative group">
-                    <img
-                      src={selectedIntervention.intervention_bill_path && billSrcMap}
-                      alt={selectedIntervention.intervention_bill_path}
-                      className="w-full max-h-52 aspect-square"
+
+                    <FsLightbox
+                      toggler={billLightboxController.toggler}
+                      sources={[selectedIntervention.intervention_bill_path && billSrcMap]}
+                      types={[...new Array(1).fill("image")]}
+                      slide={billLightboxController.slide}
                     />
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                      <button
-                        type="button"
-                        onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
-                      >
-                        <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                      </button>
-                    </div>
-                  </div>
 
-                  <FsLightbox
-                    toggler={billLightboxController.toggler}
-                    sources={[selectedIntervention.intervention_bill_path && billSrcMap]}
-                    types={[...new Array(1).fill("image")]}
-                    slide={billLightboxController.slide}
-                  />
-
-                  <button
-                    className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
-                    onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
-                  >
-                    Voir la facture
-                  </button>
-                </>
-              )}
+                    <button
+                      className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
+                      onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
+                    >
+                      Voir la facture
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
           </div>
-        </div>
+        )
       )}
 
       <div>
