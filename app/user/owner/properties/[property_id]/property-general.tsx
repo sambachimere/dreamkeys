@@ -225,11 +225,19 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
                 )}
               </div>
 
-              <div onClick={() => {}} className="flex items-center text-greenDK">
-                <ChevronRightIcon className="w-5 h-5 text-[#24b47e]" />
-                <a href="" target="_blank" rel="noopener noreferrer">
-                  Voir le mandat
-                </a>
+              <div className="flex items-center justify-between">
+                <div onClick={() => {}} className="flex items-center text-greenDK">
+                  <ChevronRightIcon className="w-5 h-5 text-[#24b47e]" />
+                  <a href="" target="_blank" rel="noopener noreferrer">
+                    Voir le mandat
+                  </a>
+                </div>
+                <Link
+                  href={`/user/owner/properties/${property.property_id}/supporting-documents`}
+                  className="text-white p-3 bg-greenDK rounded-full text-center"
+                >
+                  Voir les justificatifs
+                </Link>
               </div>
             </div>
             <div className="p-5 rounded-[8px] shadow-shadowDK sm:w-[500px] flex flex-col gap-3 justify-between">
@@ -238,20 +246,21 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
                 <InfosStatusBadge infosStatus={infosStatus} />
               </div>
 
-              {!infosStatus.documents && (
+              {/* TODO */}
+              {/* {!infosStatus.documents && (
                 <div>
                   <p className="text-sm">Veuillez compléter vos informations pour permettre la mise en location.</p>
                   <button className="text-white p-3 bg-orangeDK rounded-full w-full text-center">
                     Compléter les informations
                   </button>
                 </div>
-              )}
+              )} */}
             </div>
           </div>
         )}
       </div>
-
-      <div className="mb-5">
+      {/* TODO */}
+      {/* <div className="mb-5">
         <h3 className="text-lg font-semibold mb-2">Actions requises</h3>
 
         <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-6">
@@ -310,8 +319,9 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
             </div>
           )}
         </div>
-      </div>
-      <div>
+      </div> */}
+      {/* TODO */}
+      {/* <div>
         <div className="flex items-center mb-2 space-x-2">
           <h3 className="text-lg font-semibold">Derniers événements</h3>
           <Link href="#" className="text-greenDK">
@@ -336,7 +346,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
             <hr />
           </Link>
         ))}
-      </div>
+      </div> */}
     </div>
   );
 }

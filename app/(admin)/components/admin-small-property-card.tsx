@@ -47,7 +47,7 @@ export function AdminSmallPropertyCard({ property }: PropertyCardProps) {
                 </div>
               ))} */}
             <div className="h-full w-full flex items-center justify-center">
-              <Link href={`/user/owner/properties/${property.property_id}`}>
+              <div>
                 {property.property_medias?.length === 0 ? (
                   <div className="flex flex-col items-center text-grayDK text-center">
                     <Cog6ToothIcon className="h-5 w-5 shrink-0 text-grayDK" aria-hidden="true" />
@@ -61,16 +61,15 @@ export function AdminSmallPropertyCard({ property }: PropertyCardProps) {
                     alt=""
                   />
                 )}
-              </Link>
+              </div>
             </div>
           </div>
 
           <div className="flex flex-col justify-between">
             {/* Properties details */}
             <div>
-              <Link href={`/user/owner/properties/${property.property_id}`}>
-                <p className="text-greenDK text-md">{property.address}</p>
-              </Link>
+              <p className="text-greenDK text-md">{property.address}</p>
+
               <p className="text-sm">
                 {property.surface?.toLocaleString("fr")} m² - {property.rent?.toLocaleString("fr")} €{" "}
               </p>

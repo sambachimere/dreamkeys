@@ -118,39 +118,6 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     const _documentsStatusMap = getPropertyDocumentsStatusMap(property.properties_documents[0]);
     const _groupedDocumentsStatus: GroupedDocumentsStatus[] = [
       {
-        title: "Diagnotics",
-        documents: {
-          energy_diagnostic: {
-            status: _documentsStatusMap.energy_diagnostic,
-            path: property.properties_documents[0].energy_diagnostic_path || "",
-          },
-          state_of_risks_and_pollution: {
-            status: _documentsStatusMap.state_of_risks_and_pollution,
-            path: property.properties_documents[0].state_of_risks_and_pollution_path || "",
-          },
-          certificate_of_actual_living_space: {
-            status: _documentsStatusMap.certificate_of_actual_living_space,
-            path: property.properties_documents[0].certificate_of_actual_living_space_path || "",
-          },
-          asbestos_diagnosis_private_parts: {
-            status: _documentsStatusMap.asbestos_diagnosis_private_parts,
-            path: property.properties_documents[0].asbestos_diagnosis_private_parts_path || "",
-          },
-          lead_exposure_risk_report: {
-            status: _documentsStatusMap.lead_exposure_risk_report,
-            path: property.properties_documents[0].lead_exposure_risk_report_path || "",
-          },
-          condition_of_interior_electrical_installations: {
-            status: _documentsStatusMap.condition_of_interior_electrical_installations,
-            path: property.properties_documents[0].condition_of_interior_electrical_installations_path || "",
-          },
-          state_of_interior_gas_installations: {
-            status: _documentsStatusMap.state_of_interior_gas_installations,
-            path: property.properties_documents[0].state_of_interior_gas_installations_path || "",
-          },
-        },
-      },
-      {
         title: "Identité",
         documents: {
           owner_identity_card: {
@@ -185,6 +152,39 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           last_statement_of_charges: {
             status: _documentsStatusMap.last_statement_of_charges,
             path: property.properties_documents[0].last_statement_of_charges_path || "",
+          },
+        },
+      },
+      {
+        title: "Diagnotics",
+        documents: {
+          energy_diagnostic: {
+            status: _documentsStatusMap.energy_diagnostic,
+            path: property.properties_documents[0].energy_diagnostic_path || "",
+          },
+          state_of_risks_and_pollution: {
+            status: _documentsStatusMap.state_of_risks_and_pollution,
+            path: property.properties_documents[0].state_of_risks_and_pollution_path || "",
+          },
+          certificate_of_actual_living_space: {
+            status: _documentsStatusMap.certificate_of_actual_living_space,
+            path: property.properties_documents[0].certificate_of_actual_living_space_path || "",
+          },
+          asbestos_diagnosis_private_parts: {
+            status: _documentsStatusMap.asbestos_diagnosis_private_parts,
+            path: property.properties_documents[0].asbestos_diagnosis_private_parts_path || "",
+          },
+          lead_exposure_risk_report: {
+            status: _documentsStatusMap.lead_exposure_risk_report,
+            path: property.properties_documents[0].lead_exposure_risk_report_path || "",
+          },
+          condition_of_interior_electrical_installations: {
+            status: _documentsStatusMap.condition_of_interior_electrical_installations,
+            path: property.properties_documents[0].condition_of_interior_electrical_installations_path || "",
+          },
+          state_of_interior_gas_installations: {
+            status: _documentsStatusMap.state_of_interior_gas_installations,
+            path: property.properties_documents[0].state_of_interior_gas_installations_path || "",
           },
         },
       },
