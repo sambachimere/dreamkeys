@@ -56,6 +56,19 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
     initialFetches();
   }, [session?.user?.id]);
 
+  useEffect(() => {
+    if (userProperties.length === 1) {
+      setCreateInterventionForm((curr) => {
+        const _propertyId = userProperties[0].property_id;
+        return { ...curr, property_id: _propertyId };
+      });
+    }
+  }, [userProperties]);
+
+  useEffect(() => {
+    console.log("createInterventionForm: ", createInterventionForm);
+  }, [createInterventionForm]);
+
   function initialFetches() {
     fetchUserProperties({ userId: session.user.id });
   }
@@ -163,19 +176,20 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
         </Link>
       </header>
 
-      <div className="flex flex-col gap-4 mb-8">
-        <h2 className="text-2xl">Quel est le logement concerné ?</h2>
-        <div className="w-full grid sm:grid-cols-2 gap-8 items-center">
-          {/* Search filter */}
-          {/* <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
+      {userProperties.length > 1 ? (
+        <div className="flex flex-col gap-4 mb-8">
+          <h2 className="text-2xl">Quel est le logement concerné ?</h2>
+          <div className="w-full grid sm:grid-cols-2 gap-8 items-center">
+            {/* Search filter */}
+            {/* <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
             <input className="w-full border-none outline-none focus:outline-none" type="text" placeholder="Rechercher..." />
             <button className="p-2 h-full">
               <MagnifyingGlassIcon className="w-6" />
             </button>
           </div> */}
 
-          {/* Filter */}
-          {/* <div className="flex items-center gap-2">
+            {/* Filter */}
+            {/* <div className="flex items-center gap-2">
             <label>Filtrer</label>
 
             <select className="border-none outline-none focus:outline-none cursor-pointer text-greenDK [&>*]:text-black [&>*]:p-4">
@@ -185,63 +199,64 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
               <option value="all-user-properties">Tous mes biens</option>
             </select>
           </div> */}
-        </div>
+          </div>
 
-        <div className="flex flex-col gap-4">
-          {/* LIST OF OWNER PROPERTIES */}
-          {userProperties.map((property) => (
-            <div
-              key={`property-${property.property_id}`}
-              className={classNames(
-                "overflow-hidden rounded-lg bg-white shadow-shadowDK",
-                "flex gap-4 p-4 border hover:border-greenDK cursor-pointer",
-                createInterventionForm?.property_id === property.property_id ? "border-2 border-greenDK" : "",
-                createInterventionForm?.property_id > 0 && createInterventionForm?.property_id !== property.property_id
-                  ? "opacity-50"
-                  : ""
-              )}
-              onClick={() => {
-                setCreateInterventionForm((curr) => {
-                  // temp-error-type-fix?
-                  // const _propertyId = curr.property_id === property.property_id ? null : property.property_id;
-                  const _propertyId = property.property_id;
-                  return { ...curr, property_id: _propertyId };
-                });
-              }}
-            >
-              {/* {property.property_medias?.[0]?.["image_filepath"] ? ( */}
-              {propertiesImages[property.property_id][0]?.url ? (
-                <div className="aspect-video h-[10rem] overflow-hidden flex justify-center">
-                  <Image
-                    // src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias?.[0]?.["image_filepath"]}`}
-                    src={propertiesImages[property.property_id][0].url}
-                    alt={property.address}
-                    width={400}
-                    height={300}
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              ) : (
-                <div className="w-full sm:w-1/5 border p-7 flex flex-col items-center text-grayDK text-center">
-                  <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
-                  <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
-                </div>
-              )}
+          <div className="flex flex-col gap-4">
+            {/* LIST OF OWNER PROPERTIES */}
+            {userProperties.map((property) => (
+              <div
+                key={`property-${property.property_id}`}
+                className={classNames(
+                  "overflow-hidden rounded-lg bg-white shadow-shadowDK",
+                  "flex gap-4 p-4 border hover:border-greenDK cursor-pointer",
+                  createInterventionForm?.property_id === property.property_id ? "border-2 border-greenDK" : "",
+                  createInterventionForm?.property_id > 0 && createInterventionForm?.property_id !== property.property_id
+                    ? "opacity-50"
+                    : ""
+                )}
+                onClick={() => {
+                  setCreateInterventionForm((curr) => {
+                    // temp-error-type-fix?
+                    // const _propertyId = curr.property_id === property.property_id ? null : property.property_id;
+                    const _propertyId = property.property_id;
+                    return { ...curr, property_id: _propertyId };
+                  });
+                }}
+              >
+                {/* {property.property_medias?.[0]?.["image_filepath"] ? ( */}
+                {propertiesImages[property.property_id][0]?.url ? (
+                  <div className="aspect-video h-[10rem] overflow-hidden flex justify-center">
+                    <Image
+                      // src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias?.[0]?.["image_filepath"]}`}
+                      src={propertiesImages[property.property_id][0].url}
+                      alt={property.address}
+                      width={400}
+                      height={300}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full sm:w-1/5 border p-7 flex flex-col items-center text-grayDK text-center">
+                    <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
+                    <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
+                  </div>
+                )}
 
-              <div className="flex flex-col gap-1">
-                <p className="text-greenDK text-xl">{property.address}</p>
-                <p className="text-lg">
-                  {/* temp-error-type-fix? */}
-                  {property.surface.toLocaleString("fr")} m² - {property.rent && property.rent.toLocaleString("fr")} €{" "}
-                </p>
-                <p className="text-lg text-grayDK">
-                  {property.floor_nb}e {property.floor_nb ? "étage" : ""}
-                </p>
+                <div className="flex flex-col gap-1">
+                  <p className="text-greenDK text-xl">{property.address}</p>
+                  <p className="text-lg">
+                    {/* temp-error-type-fix? */}
+                    {property.surface.toLocaleString("fr")} m² - {property.rent && property.rent.toLocaleString("fr")} €{" "}
+                  </p>
+                  <p className="text-lg text-grayDK">
+                    {property.floor_nb}e {property.floor_nb ? "étage" : ""}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
 
       <div className="flex flex-col gap-4 mb-8">
         <h2 className="text-2xl">Quel est la nature de votre incident ?</h2>

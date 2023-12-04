@@ -103,15 +103,23 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
         )}
       </div>
 
-      <Link href={`/user/owner/properties/${property.property_id}`}>
-        {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
-          // STATUS MISSING OR REJECTED
-          <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white">Uploader justificatifs</button>
-        ) : (
-          // STATUS APPROVED OR PENDING
-          <button className="w-full px-4 py-2 bg-greenDK rounded-full text-white">Voir les justificatifs</button>
-        )}
-      </Link>
+      <div className="w-full">
+        {/* <Link
+          href={`/user/owner/properties/${property.property_id}`}
+          className="w-full px-4 py-2 bg-greenDK rounded-full text-white text-center"
+        >
+          Voir le logement
+        </Link> */}
+        <Link href={`/user/owner/properties/${property.property_id}/supporting-documents`}>
+          {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
+            // STATUS MISSING OR REJECTED
+            <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white">Uploader justificatifs</button>
+          ) : (
+            // STATUS APPROVED OR PENDING
+            <button className="w-full px-4 py-2 bg-greenDK rounded-full text-white">Voir les justificatifs</button>
+          )}
+        </Link>
+      </div>
     </div>
   );
 }

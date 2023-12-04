@@ -128,7 +128,8 @@ export function PropertyCard({ property }: PropertyCardProps) {
           </div>
         ) : (
           <>
-            <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
+            {/* TODO */}
+            {/* <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
               <div className="flex justify-between items-center">
                 <p className="font-semibold">Information sur le logement</p>
                 <InfosStatusBadge infosStatus={infosStatus} />
@@ -149,7 +150,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
                   <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white">Completer les informations</button>
                 )}
               </Link>
-            </div>
+            </div> */}
             <PropertyDocumentStatus property={property} />
           </>
         )}
