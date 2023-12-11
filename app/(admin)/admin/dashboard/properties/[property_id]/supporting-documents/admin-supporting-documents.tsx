@@ -51,7 +51,7 @@ import { useToast } from "@/components/UI/use-toast";
 import { isPdf } from "@/lib/utils";
 
 type DocumentInfo = {
-  status: DocumentStatus;
+  status?: DocumentStatus;
   path: string;
 };
 
@@ -106,6 +106,10 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
           owner_identity_card: {
             status: _documentsStatusMap.owner_identity_card,
             path: propertyData.properties_documents[0].owner_identity_card_path || "",
+          },
+          owner_identity_card_verso: {
+            status: _documentsStatusMap.owner_identity_card_verso,
+            path: property.properties_documents[0].owner_identity_card_verso_path || "",
           },
           owner_rib: {
             status: _documentsStatusMap.owner_rib,
@@ -286,15 +290,19 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
               <h2 className="">{group.title}</h2>
             </div>
             <div className="flex flex-col p-2">
-              {/* temp-error-type-fix? */}
-              {Object.entries(group.documents).map(([documentName, documentInfo]: any) => (
-                <div key={`document-status-${documentName}`} className="flex items-center gap-2">
-                  <div className="min-w-6">
-                    <_IconByDocumentStatus documentStatus={documentInfo.status} />
+              {Object.entries(group.documents)
+                .filter(
+                  ([documentName]) =>
+                    documentName !== "owner_identity_card_verso" && documentName !== "sci" && documentName !== "kbis"
+                )
+                .map(([documentName, documentInfo]: any) => (
+                  <div key={`document-status-${documentName}`} className="flex items-center gap-2">
+                    <div className="min-w-6">
+                      <_IconByDocumentStatus documentStatus={documentInfo.status} />
+                    </div>
+                    <p className="text-sm">{DOCUMENT_FIELD_LABEL_MAP[documentName].short}</p>
                   </div>
-                  <p className="text-sm">{DOCUMENT_FIELD_LABEL_MAP[documentName].short}</p>
-                </div>
-              ))}
+                ))}
             </div>
           </div>
         ))}

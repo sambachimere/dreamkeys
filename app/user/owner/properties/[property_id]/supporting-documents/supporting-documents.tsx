@@ -51,6 +51,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { useRouter } from "next/navigation";
 import { PdfViewer } from "@/components/pdf-viewer";
 import { isPdf } from "@/lib/utils";
+import { Label } from "@/components/UI/label";
+import { Switch } from "@/components/UI/switch";
 
 type DocumentInfo = {
   status: DocumentStatus;
@@ -123,6 +125,10 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           owner_identity_card: {
             status: _documentsStatusMap.owner_identity_card,
             path: property.properties_documents[0].owner_identity_card_path || "",
+          },
+          owner_identity_card_verso: {
+            status: _documentsStatusMap.owner_identity_card_verso,
+            path: property.properties_documents[0].owner_identity_card_verso_path || "",
           },
           owner_rib: {
             status: _documentsStatusMap.owner_rib,
@@ -432,14 +438,19 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
             </div>
             <div className="flex flex-col p-2">
               {/* temp-error-type-fix? */}
-              {Object.entries(group.documents).map(([documentName, documentInfo]: any) => (
-                <div key={`document-status-${documentName}`} className="flex items-center gap-2">
-                  <div className="min-w-6">
-                    <_IconByDocumentStatus documentStatus={documentInfo.status} />
+              {Object.entries(group.documents)
+                .filter(
+                  ([documentName]) =>
+                    documentName !== "owner_identity_card_verso" && documentName !== "sci" && documentName !== "kbis"
+                )
+                .map(([documentName, documentInfo]: any) => (
+                  <div key={`document-status-${documentName}`} className="flex items-center gap-2">
+                    <div className="min-w-6">
+                      <_IconByDocumentStatus documentStatus={documentInfo.status} />
+                    </div>
+                    <p className="text-sm">{DOCUMENT_FIELD_LABEL_MAP[documentName].short}</p>
                   </div>
-                  <p className="text-sm">{DOCUMENT_FIELD_LABEL_MAP[documentName].short}</p>
-                </div>
-              ))}
+                ))}
             </div>
           </div>
         ))}
@@ -458,6 +469,10 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     const [lightboxController, setLightboxController] = useState({
       toggler: false,
       slide: 1,
+    });
+    const [dontHaveThisDocument, setDontHaveThisDocument] = useState({
+      sci: property?.properties_documents[0]?.no_sci || false,
+      kbis: property?.properties_documents[0]?.no_kbis || false,
     });
 
     function toggleLightboxOnSlide(index: number) {
@@ -513,7 +528,8 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
 
         const file: File = e.target.files[0];
         const fileExtension = file.name.split(".").pop();
-        const _file = new File([file], `${documentName}.${fileExtension}`, { type: file.type });
+        // const _file = new File([file], `${documentName}.${fileExtension}`, { type: file.type });
+        const _file = new File([file], file.name, { type: file.type });
 
         const { property_id } = property.properties_documents[0];
         const uploadedFilePath = await uploadPropertyDocumentMediaFile(String(property?.property_id), documentName, _file);
@@ -523,6 +539,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           [documentName]: "",
         };
 
+        console.log("uploadedFilePath", uploadedFilePath);
         const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
           ...property.properties_documents[0],
           [`${documentName}_path`]: uploadedFilePath,
@@ -530,6 +547,8 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           rejects_reasons: updatedReasons,
           [`${documentName}_updated_at`]: new Date().toISOString(),
           [`${documentName}_details`]: "/",
+          no_sci: documentName === "sci" ? null : property?.properties_documents[0]?.no_sci,
+          no_kbis: documentName === "kbis" ? null : property?.properties_documents[0]?.no_kbis,
         };
 
         await updatePropertyDocuments({
@@ -611,6 +630,10 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           [`${documentName}_path`]: "",
           [`${documentName}_status`]: null,
           rejects_reasons: updatedReasons,
+          [`${documentName}_updated_at`]: new Date().toISOString(),
+          [`${documentName}_details`]: "/",
+          no_sci: documentName === "sci" ? null : property?.properties_documents[0]?.no_sci,
+          no_kbis: documentName === "kbis" ? null : property?.properties_documents[0]?.no_kbis,
         };
 
         await updatePropertyDocuments({
@@ -652,18 +675,51 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
       ref.current?.click();
     }
 
+    function displayOptionnalDocumentSwitch() {
+      const noSci = property?.properties_documents[0]?.sci_path === "" || property?.properties_documents[0]?.sci_path === null;
+      const noKbis = property?.properties_documents[0]?.kbis_path === "" || property?.properties_documents[0]?.kbis_path === null;
+      if ((documentName === "sci" && noSci) || (documentName === "kbis" && noKbis)) {
+        return true;
+      }
+      return false;
+    }
+
+    async function handleOptionnalDocumentSwitch() {
+      setDontHaveThisDocument({ ...dontHaveThisDocument, [documentName]: !dontHaveThisDocument[documentName] });
+
+      try {
+        const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
+          ...property.properties_documents[0],
+          [`${documentName}_path`]: "",
+          [`${documentName}_status`]: null,
+          [`${documentName}_updated_at`]: new Date().toISOString(),
+          [`${documentName}_details`]: "/",
+          [`no_${documentName}`]: !dontHaveThisDocument[documentName],
+        };
+
+        await updatePropertyDocuments({
+          userId: session.user.id,
+          propertyDocuments: _updatedPropertyDocument,
+        });
+
+        refetch();
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
-        className="grid sm:grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b sm:h-42"
+        className="grid sm:grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b sm:h-38"
       >
         {/* File image */}
         {displayDocumentUploader() ? (
           <div
             onClick={handleClick}
-            className="p-4 flex flex-col items-center justify-center gap-2  rounded-md border-2 border-dashed hover:border-grayDK cursor-pointer"
+            className="p-2 flex flex-col items-center text-center justify-center gap-1 rounded-md border-2 border-dashed hover:border-grayDK cursor-pointer"
           >
-            <CloudArrowUpIcon className="w-10 h-10" />
+            <CloudArrowUpIcon className="w-8 h-8" />
             <span>Choisir un fichier à uploader</span>
             <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
           </div>
@@ -710,14 +766,17 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         {/* File Details */}
         <div className="flex flex-col">
           <h2 className="text-lg mb-2">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
-          <div className={classNames("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
-            <div className="min-w-6">
-              <_IconByDocumentStatus documentStatus={documentInfo.status} />
+          {(documentName === "sci" && property?.properties_documents[0]?.no_sci) ||
+          (documentName === "kbis" && property?.properties_documents[0]?.no_kbis) ? null : (
+            <div className={classNames("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
+              <div className="min-w-4">
+                <_IconByDocumentStatus documentStatus={documentInfo.status} />
+              </div>
+              <p className="text-sm font-semibold">
+                Votre {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)}
+              </p>
             </div>
-            <p className="text-sm font-semibold">
-              Votre {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)}
-            </p>
-          </div>
+          )}
           {documentInfo.status === DocumentStatus.REJECTED && (
             <p>
               <span className="font-semibold">Raison du rejet:</span>{" "}
@@ -725,6 +784,16 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
               {property?.properties_documents[0]?.rejects_reasons?.[documentName] || ""}
             </p>
           )}
+          {displayOptionnalDocumentSwitch() ? (
+            <div className="flex items-center space-x-2 mt-2">
+              <Switch
+                id="airplane-mode"
+                checked={dontHaveThisDocument[documentName]}
+                onCheckedChange={handleOptionnalDocumentSwitch}
+              />
+              <Label htmlFor="airplane-mode">Je ne possède pas ce document </Label>
+            </div>
+          ) : null}
         </div>
 
         {/* Edit Button */}
@@ -880,7 +949,6 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
               })} */}
 
           {/* Display only selected group of documents */}
-          {/* temp-error-type-fix? */}
           {groupedDocumentsStatus[selectedGroupedDocumentsIndex] &&
             Object.entries(groupedDocumentsStatus[selectedGroupedDocumentsIndex].documents).map(
               ([documentName, documentInfo]: any) => (

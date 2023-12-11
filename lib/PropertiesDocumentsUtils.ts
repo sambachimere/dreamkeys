@@ -33,7 +33,7 @@ export const DOCUMENT_STATUS_CRITICITY_MAP = {
 
 export const DOCUMENT_FIELD_LABEL_MAP: {
   [key in keyof MandatoryPropertyDocumentMap]: {
-    short: string;
+    short?: string;
     long: string;
   };
 } = {
@@ -88,8 +88,12 @@ export const DOCUMENT_FIELD_LABEL_MAP: {
     long: "Dernier relevé de charges",
   },
   owner_identity_card: {
-    short: "Carte d'identité",
-    long: "Carte d'identité du propriétaire",
+    short: "Pièce d'identité",
+    long: "Pièce d'identité : Recto",
+  },
+  owner_identity_card_verso: {
+    short: "Pièce d'identité",
+    long: "Pièce d'identité : Verso",
   },
   owner_rib: {
     short: "RIB",
@@ -161,6 +165,10 @@ export const MANDATORY_PROPERTIES_DOCUMENT_MAP: MandatoryPropertyDocumentMap = {
   owner_identity_card: {
     path: "owner_identity_card_path",
     status: "owner_identity_card_status",
+  },
+  owner_identity_card_verso: {
+    path: "owner_identity_card_verso_path",
+    status: "owner_identity_card_verso_status",
   },
   owner_rib: {
     path: "owner_rib_path",

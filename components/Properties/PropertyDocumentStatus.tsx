@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { useState, useEffect } from "react";
+
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import {
   DocumentStatus,
@@ -7,8 +10,6 @@ import {
   DOCUMENT_STATUS_CRITICITY_MAP,
 } from "@/lib/PropertiesDocumentsUtils";
 import { ExclamationCircleIcon, ClockIcon, XCircleIcon } from "@heroicons/react/24/outline";
-import Link from "next/link";
-import { useState, useEffect } from "react";
 
 export type PropertyDocumentStatusProps = {
   property: PropertiesWithAllRelations;
