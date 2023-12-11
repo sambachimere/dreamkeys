@@ -386,7 +386,7 @@ export function Appartement({ session, property, tenantFile, application }) {
             <Separator className="my-5" />
           </div>
           <h1 className="text-xl lg:text-3xl text-greenDK mb-3">{propertyData?.webpage_title}</h1>
-          <p>{propertyData?.reference}</p>
+          <p>DK{propertyData?.reference}</p>
           <Separator className="my-5" />
           <h3 className="text-xl text-greenDK">Description de l'appartement</h3>
           <p className="text-sm lg:text-base mt-5">

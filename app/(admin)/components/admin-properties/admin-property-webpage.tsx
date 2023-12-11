@@ -610,7 +610,7 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
                     </div>
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Référence</label>
-                      <input
+                      {/* <input
                         type="text"
                         name="last_name"
                         value={propertyData?.reference || ""}
@@ -618,7 +618,7 @@ export function AdminPropertyWebpage({ propertyId, property }: { propertyId: num
                           setPropertyData((curr) => ({ ...curr, reference: e.target.value }));
                         }}
                         className="rounded-full w-full border border-grayDK"
-                      />
+                      /> */}
                     </div>
                   </div>
                 </div>

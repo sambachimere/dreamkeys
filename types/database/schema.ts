@@ -941,7 +941,7 @@ export interface Database {
           property_meta: Json | null
           publication_date: string | null
           published: boolean | null
-          reference: string | null
+          reference: number
           rent: number
           surface: number
           tenant_search: string | null
@@ -996,7 +996,7 @@ export interface Database {
           property_meta?: Json | null
           publication_date?: string | null
           published?: boolean | null
-          reference?: string | null
+          reference: number
           rent?: number
           surface?: number
           tenant_search?: string | null
@@ -1051,7 +1051,7 @@ export interface Database {
           property_meta?: Json | null
           publication_date?: string | null
           published?: boolean | null
-          reference?: string | null
+          reference?: number
           rent?: number
           surface?: number
           tenant_search?: string | null

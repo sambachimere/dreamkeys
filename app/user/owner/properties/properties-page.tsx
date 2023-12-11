@@ -138,7 +138,7 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
       {/* Properties list */}
       <div className="flex flex-col gap-4 py-8">
         {userProperties?.map((property) => (
-          <PropertyCard key={property.property_id} property={property} />
+          <PropertyCard key={property.property_id} property={property} profile={profile} />
         ))}
       </div>
     </div>

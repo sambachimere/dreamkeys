@@ -5,6 +5,8 @@ import { getSession } from "@/services/server/auth-service";
 
 import { getUserPropertiesWithAllRelations } from "@/services/client/properties-service";
 import { getCurrentProfile } from "@/services/server/profile-service";
+import { getProfileLastUnsignedMandate } from "@/services/server/mandate-service";
+import { getLastCreatedPropertyReference } from "@/services/server/properties-service";
 
 export default async function Page() {
   const session = await getSession();
@@ -15,9 +17,16 @@ export default async function Page() {
     return;
   }
 
+  // const lastUnsignedMandate = await getProfileLastUnsignedMandate({
+  //   profileId: profile.profile_id,
+  //   lastProfileMandateId: profile.last_mandate_id,
+  // });
+
+  // console.log("/user/owner/properties -> lastUnsignedMandate", lastUnsignedMandate);
+
   const properties = await getUserPropertiesWithAllRelations({ userId: session.user.id });
 
-  // console.log("/user/owner/properties", properties);
+  // console.log("/user/owner/properties -> properties", properties);
 
   if (!properties) return;
 

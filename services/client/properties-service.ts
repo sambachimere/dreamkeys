@@ -198,10 +198,24 @@ export async function createProperties(params: { userId: string; properties: Pro
     return console.warn(`Cannot create properties for current user type: ${userProfile.type}`);
   }
 
-  const properties = params.properties.map((property) => ({
-    ...property,
-    owner_id: params.userId, // * to make sure correct owner_id is passed
-  }));
+  const lastReferenceNumber = await getLastCreatedPropertyReference();
+  let referenceNumber = lastReferenceNumber ? lastReferenceNumber + 1 : 1;
+
+  // const properties = params.properties.map((property) => ({
+  //   ...property,
+  //   owner_id: params.userId, // * to make sure correct owner_id is passed
+  // }));
+
+  const properties = params.properties.map((property) => {
+    const newReference = referenceNumber;
+    referenceNumber++;
+
+    return {
+      ...property,
+      reference: newReference,
+      owner_id: params.userId,
+    };
+  });
 
   console.log("createProperties -> properties", properties);
 
@@ -214,6 +228,30 @@ export async function createProperties(params: { userId: string; properties: Pro
 
   if (error && status !== 406) {
     throw error;
+  }
+}
+
+export async function getLastCreatedPropertyReference() {
+  try {
+    const { data, error } = await supabase
+      .from("properties")
+      .select("reference")
+      .order("created_at", { ascending: false })
+      .limit(1);
+
+    if (error) {
+      throw error;
+    }
+
+    if (data && data.length > 0) {
+      const lastPropertyReference = data[0].reference;
+      return lastPropertyReference;
+    } else {
+      return null; // No properties found
+    }
+  } catch (error) {
+    console.error("Error fetching last property reference:", error);
+    return null;
   }
 }
 

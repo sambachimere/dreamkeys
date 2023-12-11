@@ -29,6 +29,7 @@ export const INITIAL_CREATE_PROPERTY_FORM_VALUE: Properties["Insert"] = {
   has_garage: false,
   has_terrace: false,
   property_medias: [],
+  reference: null,
 };
 
 export function CreatePropertyForm({ children, confirmCallback, cancelCallback, session }: CreatePropertyFormProps) {

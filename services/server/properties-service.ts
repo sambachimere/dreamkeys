@@ -53,11 +53,15 @@ export async function createProperty(params: { userId: string; mandateId: number
     return console.warn("Unable to create property");
   }
 
+  const lastReferenceNumber = await getLastCreatedPropertyReference();
+  const referenceNumber = lastReferenceNumber ? lastReferenceNumber + 1 : 1;
+
   const { data, error, status } = await supabase //
     .from("properties")
     .insert({
       owner_id: params.userId,
       mandate_id: params.mandateId,
+      reference: referenceNumber,
     })
     .select("*")
     .single();
@@ -70,6 +74,33 @@ export async function createProperty(params: { userId: string; mandateId: number
   }
 
   return data as Properties["Row"];
+}
+
+export async function getLastCreatedPropertyReference() {
+  const cookiesStore = cookies();
+  const supabase = createClient(cookiesStore);
+
+  try {
+    const { data, error } = await supabase
+      .from("properties")
+      .select("reference")
+      .order("created_at", { ascending: false })
+      .limit(1);
+
+    if (error) {
+      throw error;
+    }
+
+    if (data && data.length > 0) {
+      const lastPropertyReference = data[0].reference;
+      return lastPropertyReference;
+    } else {
+      return null; // No properties found
+    }
+  } catch (error) {
+    console.error("Error fetching last property reference:", error);
+    return null;
+  }
 }
 
 export async function getUserPropertiesWithAllRelations(params: { userId: Properties["Row"]["owner_id"] }) {

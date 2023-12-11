@@ -1,6 +1,12 @@
+import Link from "next/link";
+import { useState, useEffect } from "react";
+
 import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
+import { getProfileLastUnsignedMandate } from "@/services/client/mandates-service";
+
+import { PropertyDocumentStatus } from "./PropertyDocumentStatus";
+import { InfosStatusBadge } from "./InfosStatusBadge";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,
@@ -9,28 +15,54 @@ import {
   ChevronRightIcon,
   Cog6ToothIcon,
 } from "@heroicons/react/24/outline";
-import Link from "next/link";
-import { useState, useEffect } from "react";
-import { PropertyDocumentStatus } from "./PropertyDocumentStatus";
-import { InfosStatusBadge } from "./InfosStatusBadge";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
 import { formatDate } from "@/lib/utils";
+import { set } from "date-fns";
 
 export type PropertyCardProps = {
   property: PropertiesWithAllRelations;
+  profile: any;
 };
-export function PropertyCard({ property }: PropertyCardProps) {
+export function PropertyCard({ property, profile }: PropertyCardProps) {
   const [infosStatus, setInfosStatus] = useState<InfosStatus>({
     documents: false,
     medias: false,
   });
   const [validatedApplication, setValidatedApplication] = useState(null);
+  const [mandateHasBeenSigned, setMandateHasBeenSigned] = useState(null);
 
   useEffect(() => {
     // console.log("property", property);
     getCurrentPropertyInfoStatus(property);
     getValidatedApplication();
+
+    const fetchLastUnsignedMandate = async () => {
+      const lastUnsignedMandate = await getProfileLastUnsignedMandate({
+        profileId: profile.profile_id,
+        lastProfileMandateId: profile.last_mandate_id,
+      });
+      console.log("PropertyCard -> lastUnsignedMandate", lastUnsignedMandate);
+
+      if (!lastUnsignedMandate) return;
+
+      console.log("Property id : ", property.mandate_id);
+      console.log("lastUnsignedMandate.id : ", lastUnsignedMandate.id);
+      if (lastUnsignedMandate.id === property.mandate_id) {
+        setMandateHasBeenSigned(false);
+        return;
+      }
+      setMandateHasBeenSigned(true);
+      return;
+    };
+
+    fetchLastUnsignedMandate();
   }, [property]);
+
+  // const lastUnsignedMandate = await getProfileLastUnsignedMandate({
+  //   profileId: profile.profile_id,
+  //   lastProfileMandateId: profile.last_mandate_id,
+  // });
 
   useEffect(() => {
     console.log("validatedApplication", validatedApplication);
@@ -48,6 +80,14 @@ export function PropertyCard({ property }: PropertyCardProps) {
     setValidatedApplication(_validatedApplication);
   }
 
+  function linkRedirection() {
+    if (mandateHasBeenSigned === true) {
+      return `/user/owner/properties/${property.property_id}`;
+    } else {
+      return profile.current_create_property_page;
+    }
+  }
+
   return (
     <div className="overflow-hidden rounded-lg bg-white shadow-shadowDK">
       <div className="flex flex-col sm:flex-row [&>*]:p-4">
@@ -62,7 +102,12 @@ export function PropertyCard({ property }: PropertyCardProps) {
                 </div>
               ))} */}
               <div className="h-full aspect-[4/3] flex items-center justify-center">
-                <Link href={`/user/owner/properties/${property.property_id}`}>
+                {/* <Link href={`/user/owner/properties/${property.property_id}`}> */}
+                <Link
+                  href={`${
+                    mandateHasBeenSigned ? `/user/owner/properties/${property.property_id}` : profile.current_create_property_page
+                  }`}
+                >
                   {property.property_medias?.length === 0 || !property.property_medias ? (
                     <div className="flex flex-col items-center text-grayDK text-center">
                       <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
@@ -83,7 +128,11 @@ export function PropertyCard({ property }: PropertyCardProps) {
             <div className="flex flex-col justify-between">
               {/* Properties details */}
               <div>
-                <Link href={`/user/owner/properties/${property.property_id}`}>
+                <Link
+                  href={`${
+                    mandateHasBeenSigned ? `/user/owner/properties/${property.property_id}` : profile.current_create_property_page
+                  }`}
+                >
                   <p className="text-greenDK text-xl">{property.address}</p>
                 </Link>
                 <p className="text-lg">
@@ -103,12 +152,15 @@ export function PropertyCard({ property }: PropertyCardProps) {
               )}
             </div>
           </div>
-          <div>
-            <button className="flex items-end text-greenDK" onClick={() => alert("Show Mandat")}>
-              <ChevronRightIcon className="h-6" />
-              <p className="underline">Voir le mandat</p>
-            </button>
-          </div>
+
+          {mandateHasBeenSigned === true ? (
+            <div>
+              <button className="flex items-end text-greenDK" onClick={() => alert("Show Mandat")}>
+                <ChevronRightIcon className="h-6" />
+                <p className="underline">Voir le mandat</p>
+              </button>
+            </div>
+          ) : null}
         </div>
 
         {property.is_rented ? (
@@ -151,7 +203,21 @@ export function PropertyCard({ property }: PropertyCardProps) {
                 )}
               </Link>
             </div> */}
-            <PropertyDocumentStatus property={property} />
+            {mandateHasBeenSigned === true ? (
+              <PropertyDocumentStatus property={property} />
+            ) : (
+              <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
+                <div className="flex justify-center items-center h-full">
+                  <p className="font-semibold underline">Propriété en cours de création</p>
+                </div>
+
+                <div className="w-full">
+                  <Link href={profile.current_create_property_page}>
+                    <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white">Terminer la création </button>
+                  </Link>
+                </div>
+              </div>
+            )}
           </>
         )}
       </div>

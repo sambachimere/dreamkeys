@@ -667,15 +667,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                     </div>
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Référence</label>
-                      <input
-                        type="text"
-                        name="last_name"
-                        value={propertyData?.reference || ""}
-                        onChange={(e) => {
-                          setPropertyData((curr) => ({ ...curr, reference: e.target.value }));
-                        }}
-                        className="rounded-full w-full border border-grayDK"
-                      />
+                      <p>DK{propertyData?.reference}</p>
                     </div>
                   </div>
                 </div>

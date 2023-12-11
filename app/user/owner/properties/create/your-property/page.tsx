@@ -17,7 +17,7 @@ export default async function Page() {
     profileId: profile.profile_id,
     lastProfileMandateId: profile.last_mandate_id,
   });
-  console.log("/user/owner/properties/create/your-property -> lastProfileUnsignedMandate", lastProfileUnsignedMandate);
+  // console.log("/user/owner/properties/create/your-property -> lastProfileUnsignedMandate", lastProfileUnsignedMandate);
   if (lastProfileUnsignedMandate === null) {
     lastProfileUnsignedMandate = await createMandate({
       profileId: profile.profile_id,
@@ -28,7 +28,7 @@ export default async function Page() {
       updateParams: { last_mandate_id: lastProfileUnsignedMandate.id },
     });
   }
-  console.log("/user/owner/properties/create/your-property -> lastProfileUnsignedMandate", lastProfileUnsignedMandate);
+  // console.log("/user/owner/properties/create/your-property -> lastProfileUnsignedMandate", lastProfileUnsignedMandate);
 
   // let properties = [];
   const properties =
