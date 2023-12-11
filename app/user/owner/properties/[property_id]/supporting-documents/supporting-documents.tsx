@@ -421,6 +421,16 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
       return _groupedDocumentsStatus;
     });
 
+    function filterDocumentStatus(documentName) {
+      return (
+        documentName !== "owner_identity_card_verso" &&
+        documentName !== "sci" &&
+        documentName !== "kbis" &&
+        documentName !== "last_call_for_funds" &&
+        documentName !== "rules_of_co_ownership"
+      );
+    }
+
     return (
       // <div className={classNames("grid grid-cols-5 gap-4")}>
       <div className={classNames("flex justify-between gap-4 overflow-x-auto")}>
@@ -439,10 +449,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
             <div className="flex flex-col p-2">
               {/* temp-error-type-fix? */}
               {Object.entries(group.documents)
-                .filter(
-                  ([documentName]) =>
-                    documentName !== "owner_identity_card_verso" && documentName !== "sci" && documentName !== "kbis"
-                )
+                .filter(([documentName]) => filterDocumentStatus(documentName))
                 .map(([documentName, documentInfo]: any) => (
                   <div key={`document-status-${documentName}`} className="flex items-center gap-2">
                     <div className="min-w-6">
@@ -473,6 +480,8 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     const [dontHaveThisDocument, setDontHaveThisDocument] = useState({
       sci: property?.properties_documents[0]?.no_sci || false,
       kbis: property?.properties_documents[0]?.no_kbis || false,
+      last_call_for_funds: property?.properties_documents[0]?.no_last_call_for_funds || false,
+      rules_of_co_ownership: property?.properties_documents[0]?.no_rules_of_co_ownership || false,
     });
 
     function toggleLightboxOnSlide(index: number) {
@@ -540,6 +549,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         };
 
         console.log("uploadedFilePath", uploadedFilePath);
+        const propertyDocuments = property?.properties_documents[0];
         const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
           ...property.properties_documents[0],
           [`${documentName}_path`]: uploadedFilePath,
@@ -547,8 +557,10 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           rejects_reasons: updatedReasons,
           [`${documentName}_updated_at`]: new Date().toISOString(),
           [`${documentName}_details`]: "/",
-          no_sci: documentName === "sci" ? null : property?.properties_documents[0]?.no_sci,
-          no_kbis: documentName === "kbis" ? null : property?.properties_documents[0]?.no_kbis,
+          no_sci: documentName === "sci" ? null : propertyDocuments?.no_sci,
+          no_kbis: documentName === "kbis" ? null : propertyDocuments?.no_kbis,
+          no_last_call_for_funds: documentName === "last_call_for_funds" ? null : propertyDocuments?.no_last_call_for_funds,
+          no_rules_of_co_ownership: documentName === "rules_of_co_ownership" ? null : propertyDocuments?.no_rules_of_co_ownership,
         };
 
         await updatePropertyDocuments({
@@ -625,6 +637,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           [documentName]: "",
         };
 
+        const propertyDocuments = property?.properties_documents[0];
         const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
           ...property.properties_documents[0],
           [`${documentName}_path`]: "",
@@ -632,8 +645,10 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           rejects_reasons: updatedReasons,
           [`${documentName}_updated_at`]: new Date().toISOString(),
           [`${documentName}_details`]: "/",
-          no_sci: documentName === "sci" ? null : property?.properties_documents[0]?.no_sci,
-          no_kbis: documentName === "kbis" ? null : property?.properties_documents[0]?.no_kbis,
+          no_sci: documentName === "sci" ? null : propertyDocuments?.no_sci,
+          no_kbis: documentName === "kbis" ? null : propertyDocuments?.no_kbis,
+          no_last_call_for_funds: documentName === "last_call_for_funds" ? null : propertyDocuments?.no_last_call_for_funds,
+          no_rules_of_co_ownership: documentName === "rules_of_co_ownership" ? null : propertyDocuments?.no_rules_of_co_ownership,
         };
 
         await updatePropertyDocuments({
@@ -676,12 +691,38 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     }
 
     function displayOptionnalDocumentSwitch() {
-      const noSci = property?.properties_documents[0]?.sci_path === "" || property?.properties_documents[0]?.sci_path === null;
-      const noKbis = property?.properties_documents[0]?.kbis_path === "" || property?.properties_documents[0]?.kbis_path === null;
-      if ((documentName === "sci" && noSci) || (documentName === "kbis" && noKbis)) {
+      const propertyDocuments = property?.properties_documents[0];
+      const optionnalSciIsEmpty =
+        documentName === "sci" && (propertyDocuments?.sci_path === "" || propertyDocuments?.sci_path === null);
+      const optionnalKbisIsEmpty =
+        documentName === "kbis" && (propertyDocuments?.kbis_path === "" || propertyDocuments?.kbis_path === null);
+      const optionnalLastCallForFundsIsEmpty =
+        documentName === "last_call_for_funds" &&
+        (propertyDocuments?.last_call_for_funds_path === "" || propertyDocuments?.last_call_for_funds_path === null);
+      const optionnalRulesOfCoOwnershipIsEmpty =
+        documentName === "rules_of_co_ownership" &&
+        (propertyDocuments?.rules_of_co_ownership_path === "" || propertyDocuments?.rules_of_co_ownership_path === null);
+
+      if (optionnalSciIsEmpty || optionnalKbisIsEmpty || optionnalLastCallForFundsIsEmpty || optionnalRulesOfCoOwnershipIsEmpty) {
         return true;
       }
+
       return false;
+    }
+
+    function displayDocumentStatus() {
+      const propertyDocuments = property?.properties_documents[0];
+
+      const noSci = documentName === "sci" && propertyDocuments?.no_sci;
+      const noKbis = documentName === "kbis" && propertyDocuments?.no_kbis;
+      const noLastCallForFunds = documentName === "last_call_for_funds" && propertyDocuments?.no_last_call_for_funds;
+      const noRulesOfCoOwnership = documentName === "rules_of_co_ownership" && propertyDocuments?.no_rules_of_co_ownership;
+
+      if (noSci || noKbis || noLastCallForFunds || noRulesOfCoOwnership) {
+        return false;
+      }
+
+      return true;
     }
 
     async function handleOptionnalDocumentSwitch() {
@@ -766,8 +807,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         {/* File Details */}
         <div className="flex flex-col">
           <h2 className="text-lg mb-2">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
-          {(documentName === "sci" && property?.properties_documents[0]?.no_sci) ||
-          (documentName === "kbis" && property?.properties_documents[0]?.no_kbis) ? null : (
+          {displayDocumentStatus() ? (
             <div className={classNames("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
               <div className="min-w-4">
                 <_IconByDocumentStatus documentStatus={documentInfo.status} />
@@ -776,7 +816,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
                 Votre {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)}
               </p>
             </div>
-          )}
+          ) : null}
           {documentInfo.status === DocumentStatus.REJECTED && (
             <p>
               <span className="font-semibold">Raison du rejet:</span>{" "}

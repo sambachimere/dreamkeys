@@ -1136,6 +1136,8 @@ export interface Database {
           management_mandate_status: boolean | null
           management_mandate_updated_at: string | null
           no_kbis: boolean | null
+          no_last_call_for_funds: boolean | null
+          no_rules_of_co_ownership: boolean | null
           no_sci: boolean | null
           other_document_mandate_details: string | null
           other_document_mandate_path: string | null
@@ -1238,6 +1240,8 @@ export interface Database {
           management_mandate_status?: boolean | null
           management_mandate_updated_at?: string | null
           no_kbis?: boolean | null
+          no_last_call_for_funds?: boolean | null
+          no_rules_of_co_ownership?: boolean | null
           no_sci?: boolean | null
           other_document_mandate_details?: string | null
           other_document_mandate_path?: string | null
@@ -1340,6 +1344,8 @@ export interface Database {
           management_mandate_status?: boolean | null
           management_mandate_updated_at?: string | null
           no_kbis?: boolean | null
+          no_last_call_for_funds?: boolean | null
+          no_rules_of_co_ownership?: boolean | null
           no_sci?: boolean | null
           other_document_mandate_details?: string | null
           other_document_mandate_path?: string | null
