@@ -95,9 +95,9 @@ export function CreatePropertyProjectPage({ session, profile, lastProfileMandate
     );
   }, [userPropertiesByMandateId]);
 
-  useEffect(() => {
-    console.log("housing availability: ", mandate?.housings_availabilities);
-  }, [mandate]);
+  // useEffect(() => {
+  //   console.log("housing availability: ", mandate?.housings_availabilities);
+  // }, [mandate]);
 
   function handleOnSelectableCardClick(cardType, cardId) {
     switch (cardType) {

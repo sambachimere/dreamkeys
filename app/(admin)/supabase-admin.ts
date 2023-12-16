@@ -1,6 +1,8 @@
 import "server-only";
 
 import { createClient } from "@supabase/supabase-js";
+import { unstable_noStore as noStore } from "next/cache";
+
 import type { Database } from "@/types/database/schema";
 import { Properties, PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { Mandates } from "@/services/client/mandates-service";
@@ -14,10 +16,16 @@ import { ApplicationWithAllRelations } from "@/services/client/application-servi
 
 // Note: supabaseAdmin uses the SERVICE_ROLE_KEY which you must only use in a secure server-side context
 // as it has admin privileges and overwrites RLS policies!
-const supabaseAdmin = createClient<Database>(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "",
-  process.env.SUPABASE_SERVICE_ROLE_KEY || ""
-);
+const supabaseAdmin = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
+  auth: {
+    autoRefreshToken: false,
+    persistSession: false,
+  },
+});
+// const supabaseAdmin = createClient<Database>(
+//   process.env.NEXT_PUBLIC_SUPABASE_URL || "",
+//   process.env.SUPABASE_SERVICE_ROLE_KEY || ""
+// );
 
 export async function getPropertiesWithAllRelations() {
   const { data, error, status } = await supabaseAdmin //
@@ -82,6 +90,8 @@ export async function getPropertiesByIdWithAllRelations(params: { propertyId: Pr
 }
 
 export async function getPropertyById(params: { propertyId: Properties["Row"]["property_id"] }) {
+  noStore();
+
   if (!params.propertyId) {
     return console.warn("Unable to retrieve property: Missing params");
   }
@@ -94,14 +104,14 @@ export async function getPropertyById(params: { propertyId: Properties["Row"]["p
     })
     .single();
 
-  // console.log("getPropertiesByIdWithAllRelations", data);
+  console.log("getPropertyById", data);
 
   if (error && status !== 406) {
-    console.log("getPropertiesByIdWithAllRelations error", error);
+    console.log("getPropertyById error", error);
     throw error;
   }
 
-  return data as PropertiesWithAllRelations;
+  return data as Properties["Row"];
 }
 
 export async function publishProperty(params: { propertyId: Properties["Row"]["property_id"]; publish: boolean }) {

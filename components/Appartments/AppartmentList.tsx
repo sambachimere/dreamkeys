@@ -84,7 +84,7 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
               <div className="w-full aspect-[5/3]">
                 <CustomSwiper
                   className="w-full h-full aspect-[5/3]"
-                  imagesPath={property.property_medias.map((media: PropertyMedia) => getPropertyMediaSrc(media))}
+                  imagesPath={property?.property_medias?.map((media: PropertyMedia) => getPropertyMediaSrc(media))}
                 />
               </div>
 

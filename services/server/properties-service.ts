@@ -46,7 +46,7 @@ export async function getUserPropertiesByMandateId(params: { userId: string; man
   return data as Properties["Row"][];
 }
 
-export async function createProperty(params: { userId: string; mandateId: number }) {
+export async function initMandateProperty(params: { userId: string; mandateId: number }) {
   const cookiesStore = cookies();
   const supabase = createClient(cookiesStore);
   if (!params.userId || !params.mandateId) {
@@ -199,4 +199,30 @@ export async function getPropertyImagesUrlsFromStorage(propertyId) {
   console.log("getPropertyImagesUrlsFromStorage -> images", images);
 
   return images;
+}
+
+export async function getPropertyById(params: { propertyId: Properties["Row"]["property_id"] }) {
+  const cookiesStore = cookies();
+  const supabase = createClient(cookiesStore);
+
+  if (!params.propertyId) {
+    return console.warn("Unable to retrieve property: Missing params");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select("*")
+    .match({
+      property_id: params.propertyId,
+    })
+    .single();
+
+  console.log("getPropertyById", data);
+
+  if (error && status !== 406) {
+    console.log("getPropertyById error", error);
+    throw error;
+  }
+
+  return data as Properties["Row"];
 }

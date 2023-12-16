@@ -12,6 +12,8 @@ import { AdminPropertyGeneral } from "./admin-property-general";
 export default async function Page({ params }) {
   const propertyId = params.property_id;
 
+  console.log("propertyId", propertyId);
+
   const property = await getPropertiesByIdWithAllRelations({ propertyId });
 
   if (!property) {

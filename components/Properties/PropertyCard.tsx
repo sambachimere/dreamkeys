@@ -64,9 +64,9 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
   //   lastProfileMandateId: profile.last_mandate_id,
   // });
 
-  useEffect(() => {
-    console.log("validatedApplication", validatedApplication);
-  }, [validatedApplication]);
+  // useEffect(() => {
+  //   console.log("validatedApplication", validatedApplication);
+  // }, [validatedApplication]);
 
   function getCurrentPropertyInfoStatus(property: PropertiesWithAllRelations) {
     const _infosStatus = getPropertyInfosStatus(property);

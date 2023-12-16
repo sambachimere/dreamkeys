@@ -9,6 +9,7 @@ import { Tenants } from "./tenant-service";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { PropertiesDocuments } from "./properties-documents-service";
 import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
+import { generatePropertySlug } from "@/lib/utils";
 
 const supabase = createClient();
 
@@ -175,6 +176,8 @@ export async function getPropertyBySlug(slug: string) {
   try {
     let { data, error } = await supabase.from("properties").select("*").eq("webpage_slug", slug).single();
 
+    console.log("getPropertyBySlug -> data", data);
+
     if (error) {
       console.log("error getting property by slug", error);
       throw error;
@@ -213,6 +216,7 @@ export async function createProperties(params: { userId: string; properties: Pro
     return {
       ...property,
       reference: newReference,
+      webpage_slug: generatePropertySlug(property.address, property.furnished),
       owner_id: params.userId,
     };
   });
@@ -271,9 +275,17 @@ export async function updateProperties(params: { userId: string; property: Prope
     return console.warn(`Cannot create properties for current user type: ${UserTypes.TENANT}`);
   }
 
+  const _webpage_slug =
+    params.property.webpage_slug === null || params.property.webpage_slug.trim() === ""
+      ? generatePropertySlug(params.property.address, params.property.furnished)
+      : params.property.webpage_slug;
+
+  console.log("updateProperties -> _webpage_slug", _webpage_slug);
+
   const property = {
     ...params.property,
     owner_id: params.userId, // * to make sure correct owner_id is passed
+    webpage_slug: _webpage_slug,
   };
 
   const { error, status } = await supabase.from("properties").update(property).eq("property_id", property.property_id);

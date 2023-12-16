@@ -2,7 +2,7 @@ import { getCurrentProfile } from "@/services/server/profile-service";
 import { CreateYourPropertyPage } from "./create-your-property-page";
 import { getSession } from "@/services/server/auth-service";
 import { getProfileLastUnsignedMandate } from "@/services/server/mandate-service";
-import { createProperty, getUserPropertiesByMandateId } from "@/services/server/properties-service";
+import { initMandateProperty, getUserPropertiesByMandateId } from "@/services/server/properties-service";
 import { createMandate } from "@/services/server/mandate-service";
 import { updateUserProfileByUserId } from "@/services/server/profile-service";
 import { Properties } from "@/services/client/properties-service";
@@ -39,7 +39,7 @@ export default async function Page() {
   // console.log("/user/owner/properties/create/your-property -> properties", properties);
 
   if (properties.length === 0) {
-    let property = (await createProperty({
+    let property = (await initMandateProperty({
       userId: session.user.id,
       mandateId: profile.last_mandate_id,
     })) as Properties["Row"];

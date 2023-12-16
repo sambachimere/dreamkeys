@@ -1,4 +1,5 @@
 import { IncidentTypes } from "@/types/database/IncidentTypes";
+import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 
@@ -203,4 +204,30 @@ export function truncateSentence(sentence, maxLength) {
 
 export function isPdf(file) {
   return file?.toLowerCase().endsWith(".pdf");
+}
+
+export function generatePropertySlug(address, furnished) {
+  const slug =
+    "location-" +
+    address
+      // Convert to lowercase
+      .toLowerCase()
+      // Replace any sequence of spaces and/or commas with a single hyphen
+      // Normalize string - removes accents
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[\s,]+/g, "-")
+      // Remove country names (assuming they're always one word at the end)
+      .replace(/-\w+$/, "")
+      // Trim leading and trailing hyphens
+      .replace(/^-|-$/g, "");
+
+  switch (furnished) {
+    case PropertyStates.FURNISHED:
+      return `${slug}-meublee`;
+    case PropertyStates.NOT_FURNISHED:
+      return `${slug}-non-meublee`;
+    default:
+      return slug;
+  }
 }

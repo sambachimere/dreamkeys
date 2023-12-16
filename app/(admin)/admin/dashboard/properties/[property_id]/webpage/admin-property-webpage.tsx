@@ -27,11 +27,12 @@ import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { UppyUploader } from "@/components/uppy";
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { GeoSearch } from "@/components/UI/geo-search";
+import { generatePropertySlug } from "@/lib/utils";
 
-export function AdminPropertyWebpage({ property }: { property: PropertiesWithAllRelations }) {
+export function AdminPropertyWebpage({ property }: { property: any }) {
   const supabase = createClient();
   const router = useRouter();
-  const [propertyData, setPropertyData] = useState<PropertiesWithAllRelations>(property);
+  const [propertyData, setPropertyData] = useState(property);
   const [fileImages, setFileImages] = useState([]);
   const [generalFeatures, setGeneralFeatures] = useState<PropertyFeatures>(property.general_features as PropertyFeatures);
   const [chargesDetails, setChargesDetails] = useState<PropertyChargesDetails>(
@@ -87,6 +88,11 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
 
   async function updatePropertyData(overrides = {}) {
     try {
+      const _webpage_slug =
+        propertyData.webpage_slug === null || propertyData.webpage_slug.trim() === ""
+          ? generatePropertySlug(propertyData.address, propertyData.furnished)
+          : propertyData.webpage_slug;
+
       const updatedData = {
         ...trimPropertiesRelations(propertyData),
         general_features: generalFeatures,
@@ -95,6 +101,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
         energy_expenses: energyExpenses,
         measures: measures,
         nearby_transports: nearbyTransports,
+        webpage_slug: _webpage_slug,
         ...overrides,
       };
 
@@ -405,7 +412,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
             <div>
               <form className="">
                 <div className="space-y-5">
-                  <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">
+                  <div className="flex flex-col  item-center gap-2 sm:gap-10">
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Titre</label>
                       <input
@@ -419,8 +426,8 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       />
                     </div>
                     <div className="w-full space-y-2">
-                      <label className="font-semibold">Slug</label>
-                      <input
+                      <label className="font-semibold">Slug (url de la propriété)</label>
+                      {/* <input
                         type="text"
                         name="webpage_slug"
                         value={propertyData?.webpage_slug || ""}
@@ -430,7 +437,8 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         }}
                         required
                         className="rounded-full w-full border border-grayDK"
-                      />
+                      /> */}
+                      <p>{propertyData?.webpage_slug}</p>
                     </div>
                   </div>
                   <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">

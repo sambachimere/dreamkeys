@@ -8,7 +8,7 @@ export default async function Page({ params }) {
 
   // const applicationsByProperty = await getApplicationsByProperty({ webpageSlug: params.slug });
 
-  const application = await getApplicationById({ applicationId: Number(params.id) });
+  const application = (await getApplicationById({ applicationId: Number(params.id) })) as any;
 
   console.log("/admin/dashboard/applications/[slug]/application/[id] -> application: ", application);
 
