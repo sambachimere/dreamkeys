@@ -15,7 +15,7 @@ import { IncidentTypes } from "@/types/database/IncidentTypes";
 import { InterventionWithAllRelations } from "@/services/client/intervention-service";
 import { classNames } from "@/lib/classNames";
 import { getIncidentIconByType } from "@/lib/InterventionUtils";
-import { Loader } from "../UI/Loader/Loader";
+import { Loader } from "../../UI/Loader/Loader";
 import { truncateSentence } from "@/lib/utils";
 
 type InterventionCardProps = {

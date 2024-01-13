@@ -1,4 +1,4 @@
-import { QuestionEmailTemplate } from "@/components/question-email-template";
+import { QuestionEmailTemplate } from "@/components/views/question-email-template";
 import { getSession } from "@/services/server/auth-service";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";

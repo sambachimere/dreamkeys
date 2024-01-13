@@ -34,7 +34,7 @@ import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates"
 import { Switch } from "@/components/UI/switch";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
 
-import { UppyUploader } from "@/components/uppy";
+import { UppyUploader } from "@/components/views/uppy";
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { GeoSearch } from "@/components/UI/geo-search";
 

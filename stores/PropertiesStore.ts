@@ -29,8 +29,8 @@ export type PropertiesState = {
   userProperties: PropertiesWithAllRelations[];
   userPropertiesByMandateId: Properties["Row"][];
   // temp-error-type-fix?
-  // selectedProperty: PropertiesWithAllRelations | null;
-  selectedProperty: any;
+  selectedProperty: PropertiesWithAllRelations | null;
+  // selectedProperty: any;
   isUserPropertiesLoading: boolean;
   isUserPropertiesByMandateIdLoading: boolean;
   isSelectedPropertyLoading: boolean;
@@ -68,7 +68,9 @@ const initialPropertiesState: PropertiesState = {
   currentSearchProperties: [],
   userProperties: [],
   userPropertiesByMandateId: [],
+
   selectedProperty: null,
+
   isUserPropertiesLoading: true,
   isUserPropertiesByMandateIdLoading: true,
   isSelectedPropertyLoading: true,
@@ -124,6 +126,10 @@ export const usePropertiesStore = create<PropertiesStore>()(
       // SIDE-EFFECTS - Use for async logic/logic while setting/altering state
       fetchPropertiesByCoords: async (params: { lat: number; lon: number }) => {
         // TODO - Fetch properties by coords (bounds)
+      },
+
+      fetchPropertyByWebpageSlug: async (params: { webpageSlug: string }) => {
+        // TODO - Fetch property by webpage slug
       },
 
       fetchUserProperties: async (params: { userId: Profiles["Row"]["profile_id"] }) => {

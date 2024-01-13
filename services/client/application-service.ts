@@ -102,7 +102,7 @@ export async function getUserApplicationForProperty(params: { propertyId: Proper
     console.warn("error", error);
   }
 
-  return data;
+  return data as Applications["Row"];
 }
 
 export async function getApplicationsByTenantFileId(params: { tenantFileId: TenantFiles["Row"]["tenant_file_id"] }) {

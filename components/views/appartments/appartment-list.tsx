@@ -2,7 +2,6 @@
 
 import { getPropertyMediaSrc, Properties } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/PropertyMedia";
-import { CustomSwiper } from "../UI/CustomSwiper";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/UI/select";
 import { PropertiesSortBy } from "@/types/core/Properties/PropertiesSortBy";
 import { useState } from "react";
@@ -10,6 +9,7 @@ import { initI18n } from "@/lib/i18n";
 import { useTranslation } from "react-i18next";
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
 import Link from "next/link";
+import { CustomSwiper } from "@/components/UI/CustomSwiper";
 
 initI18n();
 
@@ -80,7 +80,10 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {properties?.sort(_propertiesCompareFn).map((property) => {
           return (
-            <div key={property.property_id} className="flex flex-col border rounded-xl overflow-hidden shadow-shadowDK bg-white">
+            <div
+              key={property.property_id}
+              className="flex flex-col border rounded-xl overflow-hidden shadow-shadowDK bg-white transition-all duration-100 hover:scale-[102%]"
+            >
               <div className="w-full aspect-[5/3]">
                 <CustomSwiper
                   className="w-full h-full aspect-[5/3]"

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { MapContainer, TileLayer } from "react-leaflet";
-import { Loader } from "../UI/Loader/Loader";
 import L from "leaflet";
 import { Properties } from "@/services/client/properties-service";
 import { Position } from "@/types/lib/HERE/lookup";
-import { CustomMarker } from "../UI/Map/CustomMarker";
+import { Loader } from "@/components/UI/Loader/Loader";
+import { CustomMarker } from "@/components/UI/Map/CustomMarker";
 
 export type AppartmentMapProps = {
   children?: React.ReactNode;

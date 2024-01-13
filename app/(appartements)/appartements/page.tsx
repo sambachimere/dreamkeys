@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Squares2X2Icon, XCircleIcon } from "@heroicons/react/20/solid";
-import { AppartmentList } from "@/components/Appartments/AppartmentList";
 import { GeoSearch } from "@/components/UI/geo-search";
 import { Button } from "@/components/UI/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/UI/popover";
@@ -15,10 +14,11 @@ import { Lookup } from "@/types/lib/HERE/lookup";
 import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
 import { classNames } from "@/lib/classNames";
 import { initI18n } from "@/lib/i18n";
+import { AppartmentList } from "@/components/views/appartments/appartment-list";
 
 // FOR PRODUCTION BUILDS
 import dynamic from "next/dynamic";
-const AppartmentMap = dynamic(() => import("../../../components/Appartments/AppartmentMap"), { ssr: false });
+const AppartmentMap = dynamic(() => import("@/components/views/appartments/appartment-map"), { ssr: false });
 
 // FOR DEV - To prevent MapContainer is already initialized error on hot reload
 // import AppartmentMap from "@/components/Appartments/AppartmentMap";
@@ -361,7 +361,7 @@ export default function AppartmentPage() {
               <div>TODO</div>
             </PopoverContent>
           </Popover> */}
-          {/* 
+          {/*
           <button className="border-2 border-greenDK bg-white hover:bg-greenDK text-greenDK hover:text-white px-4 py-2 rounded-full">
             Créer une alerte
           </button> */}

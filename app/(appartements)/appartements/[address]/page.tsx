@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export default async function Page({ params }) {
   const session = await getSession();
-
   const property = await getPropertyBySlug(params.address);
+
   console.log("/app/appartements/[address] property", property);
 
   const tenantFile = session?.user?.id ? await getUserTenantFile({ userId: session.user.id }) : null;

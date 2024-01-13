@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import { Metadata } from "next";
 import { Toaster as ReactHotToast } from "react-hot-toast";
 import { Toaster } from "@/components/UI/toaster";
+import { ReactQueryProvider } from "@/lib/react-query/react-query-provider";
 
 // TODO: Customize
 // const meta = {
@@ -51,9 +52,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
-      <Toaster />
-      <ReactHotToast />
+      <body>
+        <ReactQueryProvider>{children}</ReactQueryProvider>
+        <Toaster />
+        <ReactHotToast />
+      </body>
     </html>
   );
 }

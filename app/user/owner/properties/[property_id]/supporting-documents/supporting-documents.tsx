@@ -49,7 +49,7 @@ import { Session } from "@supabase/supabase-js";
 import { useToast } from "../../../../../../components/UI/use-toast";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
 import { useRouter } from "next/navigation";
-import { PdfViewer } from "@/components/pdf-viewer";
+import { PdfViewer } from "@/components/views/pdf-viewer";
 import { isPdf } from "@/lib/utils";
 import { Label } from "@/components/UI/label";
 import { Switch } from "@/components/UI/switch";

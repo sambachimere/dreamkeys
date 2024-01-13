@@ -1,6 +1,5 @@
 "use client";
 
-import { InterventionCard } from "@/components/Interventions/InterventionCardLegacy";
 import { Loader } from "@/components/UI/Loader/Loader";
 import { InterventionWithAllRelations } from "@/services/client/intervention-service";
 import { useInterventionsStore } from "@/stores/InterventionsStore";
@@ -9,6 +8,7 @@ import { PlusIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { InterventionCard } from "@/components/views/interventions/intervention-card-legacy";
 
 export const InterventionPage = ({ session }) => {
   const t = useTranslation();

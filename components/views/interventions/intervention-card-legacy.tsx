@@ -12,7 +12,7 @@ import {
 import { format } from "date-fns";
 import { t } from "i18next";
 import Link from "next/link";
-import { Loader } from "../UI/Loader/Loader";
+import { Loader } from "../../UI/Loader/Loader";
 
 type InterventionCardProps = {
   intervention: InterventionWithAllRelations;

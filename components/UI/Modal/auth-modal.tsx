@@ -2,7 +2,7 @@ import { XMarkIcon } from "@heroicons/react/24/outline";
 import { Dispatch, SetStateAction } from "react";
 
 import { Modal } from "./Modal";
-import AuthForm from "@/components/User/auth-form";
+import AuthForm from "@/components/views/user/auth-form";
 
 type Props = {
   openModal: boolean;
@@ -16,13 +16,13 @@ export function AuthModal({ openModal, setOpenModal, noRedirection }: Props) {
       showModal={openModal}
       setShowModal={setOpenModal}
       backdropClassnames="overflow-y-auto"
-      className="w-full sm:w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+      className="flex w-full flex-col gap-8 rounded-md border bg-white p-4 shadow-shadowDK sm:w-1/2"
     >
       <div className="w-full">
         <div className="flex justify-end px-5">
           <XMarkIcon
             onClick={setOpenModal}
-            className="cursor-pointer h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
+            className="h-6 w-6 shrink-0 cursor-pointer text-gray-400 group-hover:text-greenDK"
             aria-hidden="true"
           />
         </div>

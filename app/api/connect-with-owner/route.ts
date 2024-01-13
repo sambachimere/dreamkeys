@@ -1,4 +1,4 @@
-import { ConnectEmailTemplate } from "@/components/connect-email-template";
+import { ConnectEmailTemplate } from "@/components/views/connect-email-template";
 import { getSession } from "@/services/server/auth-service";
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
