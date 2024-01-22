@@ -173,6 +173,11 @@ export const usePropertiesStore = create<PropertiesStore>()(
         set({ userPropertiesByMandateId: _propertiesByMandateId, isUserPropertiesByMandateIdLoading: false });
       },
 
+      // fetchPropertyByReference: async (params: {
+      //   userId: Profiles["Row"]["profile_id"];
+      //   propertyId: PropertiesWithAllRelations["property_id"];
+      // }) => {},
+
       fetchUserPropertyById: async (params: {
         userId: Profiles["Row"]["profile_id"];
         propertyId: PropertiesWithAllRelations["property_id"];

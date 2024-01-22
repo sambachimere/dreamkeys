@@ -10,6 +10,7 @@ import { PropertyMedia } from "@/types/database/PropertyMedia";
 import { PropertiesDocuments } from "./properties-documents-service";
 import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
 import { generatePropertySlug } from "@/lib/utils";
+import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 
 const supabase = createClient();
 
@@ -30,6 +31,20 @@ export async function getAllProperties() {
   const { data, error, status } = await supabase //
     .from("properties")
     .select("*");
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as Properties["Row"][];
+}
+
+export async function getFeaturedProperties() {
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select("*")
+    .match({featured: true, published: true})
+
 
   if (error && status !== 406) {
     throw error;
@@ -363,6 +378,46 @@ export async function getPropertyImagesUrlsFromStorage(propertyId) {
   // console.log("getPropertyImagesUrlsFromStorage -> images", images);
 
   return images;
+}
+
+export async function getPublicPropertyPhotosFromStorage(propertyId: Properties["Row"]["property_id"]) {
+  if (!propertyId) return;
+  // console.log('getPublicPropertyPhotosFromStorage -> propertyId: ', propertyId);
+
+  const { data, error } = await supabase.storage.from("properties").list(`${propertyId}/photos`);
+  // console.log('getPublicPropertyPhotosFromStorage -> data: ', data);
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images: PublicMediaFile[] = data.map((file) => {
+    const filePath = `${propertyId}/${file.name}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyId}/photos/${file.name}`;
+    return { filePath, url: url };
+  });
+
+  console.log(`${propertyId} -> getPublicPropertyPhotosFromStorage -> images: `, images)
+
+  return images;
+}
+
+export async function getPropertyByReference(reference: string) {
+  try {
+    let { data, error } = await supabase.from("properties").select("*").match({ reference: reference, published: true });
+    // console.log("get property by reference -> data", data);
+
+    if (error) {
+      // console.log("error getting property by reference", error);
+      throw error;
+    }
+
+    return data as Properties["Row"][];
+  } catch (error) {
+    console.log("error getting property by reference", error);
+    throw error;
+  }
 }
 
 // TODO: move to supabase-admin.ts

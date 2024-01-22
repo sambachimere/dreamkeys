@@ -912,6 +912,7 @@ export interface Database {
           created_at: string | null
           details: string | null
           energy_expenses: Json | null
+          featured: boolean | null
           floor: string | null
           floor_count: number | null
           floor_nb: number | null
@@ -967,6 +968,7 @@ export interface Database {
           created_at?: string | null
           details?: string | null
           energy_expenses?: Json | null
+          featured?: boolean | null
           floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null
@@ -1022,6 +1024,7 @@ export interface Database {
           created_at?: string | null
           details?: string | null
           energy_expenses?: Json | null
+          featured?: boolean | null
           floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null

@@ -48,7 +48,8 @@ export default function LandingPage({ session }: { session: Session | null }) {
   function handleSubmitCode() {
     if (code === "DreamKeys2023") {
       // setShowModalSignInAcces(true);
-      router.push("/appartements");
+      // router.push("/appartements");
+      router.push("/home");
     }
     setShowModalCodeAcces(false);
   }

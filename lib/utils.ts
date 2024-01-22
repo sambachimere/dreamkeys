@@ -231,3 +231,10 @@ export function generatePropertySlug(address, furnished) {
       return slug;
   }
 }
+
+export function formatNumber(num) {
+  if (Math.floor(num) !== num) {
+    return parseFloat(num.toFixed(2));
+  }
+  return num;
+}

@@ -7,7 +7,7 @@ export default async function AppartmentLayout({ children }: { children: React.R
   // console.log("AppartmentLayout -> session", session);
 
   const userProfile = await getCurrentProfile({ userId: session?.user?.id });
-  console.log("AppartmentLayout -> userProfile", userProfile);
+  // console.log("AppartmentLayout -> userProfile", userProfile);
 
   return (
     <div>
