@@ -11,7 +11,7 @@ import { classNames } from "@/lib/classNames";
 import { useToast } from "@/components/UI/use-toast";
 import { formatDate } from "@/lib/utils";
 import { useRouter } from "next/navigation";
-import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
+import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { Properties } from "@/services/client/properties-service";
 
 const INITIAL_PAYMENT = {

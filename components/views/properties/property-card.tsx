@@ -16,7 +16,7 @@ import {
   Cog6ToothIcon,
 } from "@heroicons/react/24/outline";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
 import { formatDate } from "@/lib/utils";
 import { set } from "date-fns";
 

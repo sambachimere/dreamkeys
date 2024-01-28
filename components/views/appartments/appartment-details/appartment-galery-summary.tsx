@@ -60,8 +60,6 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
     setShowGalery(true);
   }
 
-  console.log("[AppartmentGalerySummary] selectedProperty", selectedProperty);
-
   if (!selectedProperty) {
     return null;
   }
@@ -105,7 +103,7 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
         </div>
 
         <Button
-          className="absolute bottom-5 left-10 w-fit rounded-sm bg-greenDK px-4 py-2 text-md font-semibold text-primary text-white hover:bg-white hover:text-greenDK lg:bottom-6 lg:right-14"
+          className="text-md absolute bottom-5 left-10 w-fit rounded-sm bg-greenDK px-4 py-2 font-semibold text-primary text-white hover:bg-white hover:text-greenDK lg:bottom-6 lg:right-14"
           onClick={handleVirtualVisitClick}
         >
           Visite Virtuelle

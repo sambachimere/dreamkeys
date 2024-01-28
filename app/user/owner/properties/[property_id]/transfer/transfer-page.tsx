@@ -12,7 +12,7 @@ import { SendingDocuments } from "@/components/views/properties/transfer/sending
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { updatePropertyDocuments, uploadPropertyDocumentMediaFile } from "@/services/client/properties-documents-service";
 import { PropertiesWithAllRelations, updateProperties } from "@/services/client/properties-service";
-import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
+import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 
 export const TransferPage = ({ propertyId, session }) => {
   // const [fetchUserPropertyById, propertyManagementTransferForm, setPropertyManagementTransferForm] = usePropertiesStore(

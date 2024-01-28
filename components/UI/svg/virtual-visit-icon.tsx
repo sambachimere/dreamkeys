@@ -1,9 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export type VirtualVisitIconProps = {
-  className?: string;
-};
-export function VirtualVisitIcon({ className }: VirtualVisitIconProps) {
+export function VirtualVisitIcon({ className }: { className?: string }) {
   return (
     <svg className={cn("", className)} xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 40 40">
       <g id="_visite-virtuelle" transform="translate(4079 7653)">

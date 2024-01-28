@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import FsLightbox from "fslightbox-react";
 
-import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
+import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { Properties, PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { PropertyFeatures } from "@/types/database/Properties/PropertyFeatures";
 import { PropertyChargesDetails } from "@/types/database/Properties/PropertyChargesDetails";

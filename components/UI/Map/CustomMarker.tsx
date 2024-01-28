@@ -4,7 +4,7 @@ import { getPropertyMediaSrc, Properties } from "@/services/client/properties-se
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
 import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 import { classNames } from "@/lib/classNames";
-import { initI18n } from "@/lib/i18n";
+import { initI18n } from "@/i18n/i18n";
 import { LatLngExpression } from "leaflet";
 import { useTranslation } from "react-i18next";
 import { CustomSwiper } from "../CustomSwiper";

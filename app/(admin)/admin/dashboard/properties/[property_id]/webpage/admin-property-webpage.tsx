@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { MinusCircleIcon, PlusCircleIcon } from "@heroicons/react/24/outline";
-import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
+import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { PropertyFeatures } from "@/types/database/Properties/PropertyFeatures";
 import { PropertyChargesDetails } from "@/types/database/Properties/PropertyChargesDetails";
 import { PropertyFurnitureAndEquipment } from "@/types/database/Properties/PropertyFurnitureAndEquipment";

@@ -101,7 +101,7 @@ export function AppartementGaleryViewer({
     return navigationItems.map((navItem) => (
       <button
         className={cn(
-          "flex w-fit items-center justify-center gap-2",
+          "grid w-full grid-cols-[1fr_4fr] items-center justify-items-center gap-2 text-center lg:grid-cols-1",
           isSelectedTab(navItem.value) ? "fill-greenDK text-greenDK" : "",
           navItem.disabled ? "cursor-default fill-gray-500 text-gray-500" : "",
         )}
@@ -113,8 +113,8 @@ export function AppartementGaleryViewer({
           }
         }}
       >
-        <div className="h-12 w-12">{navItem.icon}</div>
-        <p className="text-left">{navItem.label}</p>
+        <div className="h-6 w-6 lg:h-12 lg:w-12">{navItem.icon}</div>
+        <p className="w-full text-center">{navItem.label}</p>
       </button>
     ));
   }, [navigationItems, selectedTab]);
@@ -127,10 +127,13 @@ export function AppartementGaleryViewer({
             <XIcon />
           </button>
 
-          <div className="galery-viewer-mobile-navigation-toggler flex items-center justify-center gap-2 lg:hidden">
-            <button className="flex items-center justify-center gap-2" onClick={() => setShowMobileNavigation(true)}>
-              <span className="h-6">{currentNavigationItem.icon}</span>
-              <p>{currentNavigationItem.label}</p>
+          <div className="galery-viewer-mobile-navigation-toggler flex w-36 items-center justify-start gap-2 lg:hidden">
+            <button
+              className="grid w-full grid-cols-[1fr_4fr] items-center justify-items-center gap-2 text-center lg:grid-cols-1"
+              onClick={() => setShowMobileNavigation(true)}
+            >
+              <div className="h-6 w-6 lg:h-12 lg:w-12">{currentNavigationItem.icon}</div>
+              <p className="w-full text-left">{currentNavigationItem.label}</p>
             </button>
           </div>
         </header>
@@ -140,7 +143,7 @@ export function AppartementGaleryViewer({
             className="galery-viewer-mobile-navigation absolute z-20 flex h-full w-full flex-col items-center justify-center bg-black bg-opacity-50"
             onClick={() => setShowMobileNavigation(false)}
           >
-            <div className="flex h-full max-w-max flex-col items-start justify-center gap-8">
+            <div className="mt-20 flex h-full w-36 flex-col items-start justify-start gap-8">
               <NavigationItems />
             </div>
           </div>

@@ -23,7 +23,7 @@ import {
   DOCUMENT_STATUS_CRITICITY_MAP,
   DOCUMENT_FIELD_LABEL_MAP,
 } from "@/lib/PropertiesDocumentsUtils";
-import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/lib/PropertiesUtils";
+import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { classNames } from "@/lib/classNames";
 import { Input } from "@/components/UI/input";
 import {

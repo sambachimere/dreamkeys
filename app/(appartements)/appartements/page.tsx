@@ -13,7 +13,7 @@ import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitur
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
 import { classNames } from "@/lib/classNames";
-import { initI18n } from "@/lib/i18n";
+import { initI18n } from "@/i18n/i18n";
 import { AppartmentList } from "@/components/views/appartments/appartment-list";
 
 // FOR PRODUCTION BUILDS

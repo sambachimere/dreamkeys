@@ -7,7 +7,7 @@ import Link from "next/link";
 import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
 
 import { formatDate, calculateAge } from "@/lib/utils";
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
 import {
   DocumentStatus,
   getDocumentStatusCount,

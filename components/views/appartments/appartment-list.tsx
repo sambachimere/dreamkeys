@@ -5,7 +5,7 @@ import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/UI/select";
 import { PropertiesSortBy } from "@/types/core/Properties/PropertiesSortBy";
 import { useState } from "react";
-import { initI18n } from "@/lib/i18n";
+import { initI18n } from "@/i18n/i18n";
 import { useTranslation } from "react-i18next";
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
 import Link from "next/link";

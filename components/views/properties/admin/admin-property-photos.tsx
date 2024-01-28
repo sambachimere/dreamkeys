@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import FsLightbox from "fslightbox-react";
 import { TrashIcon } from "lucide-react";
-import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
+import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { AttributesOfProperties, Properties } from "@/services/client/properties-service";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { UppyUploader } from "../../uppy-uploader";

@@ -1,9 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export type PlansIconProps = {
-  className?: string;
-};
-export function PlansIcon({ className }: PlansIconProps) {
+export function PlansIcon({ className }: { className?: string }) {
   return (
     <svg className={cn("", className)} xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 40 40">
       <g id="_plan" transform="translate(4016 7653)">

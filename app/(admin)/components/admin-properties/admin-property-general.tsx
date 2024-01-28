@@ -1,7 +1,7 @@
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
 import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";

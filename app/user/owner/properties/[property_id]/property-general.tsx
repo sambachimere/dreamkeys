@@ -1,6 +1,6 @@
 "use client";
 
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/PropertiesUtils";
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { formatDate, calculateAge } from "@/lib/utils";
 import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
