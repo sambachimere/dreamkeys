@@ -12,12 +12,14 @@ type CustomCarouselProps = {
     description: string;
   }[];
   options?: EmblaOptionsType;
+  optionsThumbnails?: EmblaOptionsType;
 };
 
 export function CustomCarousel({ slides, options }: CustomCarouselProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [emblaMainRef, emblaMainApi] = useEmblaCarousel(options);
   const [emblaThumbsRef, emblaThumbsApi] = useEmblaCarousel({
+    axis: "x",
     containScroll: "keepSnaps",
     dragFree: true,
   });
@@ -36,11 +38,40 @@ export function CustomCarousel({ slides, options }: CustomCarouselProps) {
     emblaThumbsApi.scrollTo(emblaMainApi.selectedScrollSnap());
   }, [emblaMainApi, emblaThumbsApi, setSelectedIndex]);
 
+  const onResize = useCallback(() => {
+    if (!emblaThumbsApi) return;
+
+    if (window.matchMedia("(min-width: 1024px)").matches) {
+      emblaThumbsApi.reInit({
+        axis: "y",
+        containScroll: "keepSnaps",
+        dragFree: true,
+      });
+    } else {
+      emblaThumbsApi.reInit({
+        axis: "x",
+        containScroll: "keepSnaps",
+        dragFree: true,
+      });
+    }
+  }, [emblaMainApi, emblaThumbsApi]);
+
   useEffect(() => {
     if (!emblaMainApi) return;
+
+    onResize();
+    window.addEventListener("resize", onResize);
+
     onSelect();
     emblaMainApi.on("select", onSelect);
     emblaMainApi.on("reInit", onSelect);
+
+    return () => {
+      if (!emblaMainApi) return;
+      window.removeEventListener("resize", onResize);
+      emblaMainApi.off("select", onSelect);
+      emblaMainApi.off("reInit", onSelect);
+    };
   }, [emblaMainApi, onSelect]);
 
   function scrollNext() {
@@ -78,7 +109,7 @@ export function CustomCarousel({ slides, options }: CustomCarouselProps) {
             <div className="embla-thumbs__container flex-row lg:w-[calc(100dvw/8-1rem)] lg:flex-col">
               {slides.map((slide, index) => (
                 <Thumb
-                  key={`custom-thum-${slide.imageSrc}`}
+                  key={`custom-thumb-${slide.imageSrc}`}
                   onClick={() => onThumbClick(index)}
                   selected={index === selectedIndex}
                   index={index}
