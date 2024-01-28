@@ -147,7 +147,7 @@ export function AppartementGaleryViewer({
             className="galery-viewer-mobile-navigation absolute z-20 flex h-full w-full flex-col items-center justify-center bg-black bg-opacity-50"
             onClick={() => setShowMobileNavigation(false)}
           >
-            <div className="mt-20 flex h-full w-36 flex-col items-start justify-start gap-8">
+            <div className="mt-16 flex h-full w-36 flex-col items-start justify-start gap-8">
               <NavigationItems />
             </div>
           </div>
