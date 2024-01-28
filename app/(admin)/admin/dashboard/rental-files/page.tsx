@@ -1,6 +1,6 @@
 import { AdminRentalFiles } from "@/app/(admin)/admin/dashboard/rental-files/admin-rental-files";
+import { getTenantFilesWithAllRelations } from "@/services/admin/tenant-files-service";
 import { getSession } from "@/services/server/auth-service";
-import { getTenantFilesWithAllRelations } from "@/app/(admin)/supabase-admin";
 
 export default async function Page() {
   const session = await getSession();

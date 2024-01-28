@@ -50,6 +50,7 @@ export const useProfilesStore = create<ProfilesStore>()(
     }),
     {
       name: "ProfilesStore",
-    }
-  )
+      store: "ProfilesStore",
+    },
+  ),
 );

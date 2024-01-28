@@ -1,12 +1,7 @@
-import { getSession } from "@/services/server/auth-service";
-import {
-  getPropertiesByIdWithAllRelations,
-  getMandateByPropertyId,
-  getProfileByUserId,
-  getSignatoriesByMandateId,
-  getAllPaymentsByPropertyId,
-  getValidatedApplicationForProperty,
-} from "@/app/(admin)/supabase-admin";
+import { getValidatedApplicationForProperty } from "@/services/admin/application-service";
+import { getProfileByUserId } from "@/services/admin/profile-service";
+import { getMandateByPropertyId, getPropertiesByIdWithAllRelations } from "@/services/admin/properties-service";
+import { getSignatoriesByMandateId } from "@/services/admin/signatories-service";
 import { AdminPropertyGeneral } from "./admin-property-general";
 
 export default async function Page({ params }) {

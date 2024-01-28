@@ -222,6 +222,7 @@ export const usePropertiesStore = create<PropertiesStore>()(
     }),
     {
       name: "PropertiesStore",
-    }
-  )
+      store: "PropertiesStore",
+    },
+  ),
 );

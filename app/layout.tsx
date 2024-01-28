@@ -3,7 +3,7 @@ import "@/styles/globals.css";
 import { Metadata } from "next";
 import { Toaster as ReactHotToast } from "react-hot-toast";
 import { Toaster } from "@/components/UI/toaster";
-import { ReactQueryProvider } from "@/lib/react-query/react-query-provider";
+import { ReactQueryProvider } from "@/components/providers/react-query-provider";
 
 // TODO: Customize
 // const meta = {

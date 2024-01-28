@@ -15,7 +15,7 @@ import { Compte, Incident, Logement, Parrainage, Virement } from "@/components/U
 import { useProfilesStore } from "@/stores/ProfilesStore";
 import { displayCurrentOrPreviousMonth, truncateSentence } from "@/lib/utils";
 import { getPropertyMediaSrc } from "@/services/client/properties-service";
-import { PropertyMedia } from "@/types/database/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 
 export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, currentYearBenefit }) {
   const router = useRouter();

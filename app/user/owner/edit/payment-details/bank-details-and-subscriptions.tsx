@@ -17,7 +17,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { ContactModal } from "@/components/UI/Modal/contact-modal";
-import { PropertyMedia } from "@/types/database/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 import { classNames } from "@/lib/classNames";
 import { updateUserMandate } from "@/services/client/mandates-service";
 import { useRouter } from "next/navigation";

@@ -1,7 +1,6 @@
 import { AdminPropertiesWithApplications } from "./admin-properties-with-applications";
 import { getSession } from "@/services/server/auth-service";
-
-import { getPropertiesWithApplications } from "@/app/(admin)/supabase-admin";
+import { getPropertiesWithApplications } from "@/services/admin/application-service";
 
 export default async function Page() {
   const session = await getSession();

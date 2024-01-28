@@ -58,6 +58,7 @@ export const useSignatoriesStore = create<SignatoriesStore>()(
     }),
     {
       name: "SignatoriesStore",
-    }
-  )
+      store: "SignatoriesStore",
+    },
+  ),
 );

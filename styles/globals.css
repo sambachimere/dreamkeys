@@ -87,6 +87,10 @@
   }
 }
 
+* {
+  min-width: 0;
+}
+
 html {
   font-family: "Roboto", sans-serif;
   color: #646464;

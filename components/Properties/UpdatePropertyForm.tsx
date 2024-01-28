@@ -14,7 +14,7 @@ import {
   uploadPropertyMediaFiles,
 } from "@/services/client/properties-service";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { PropertyMedia } from "@/types/database/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 import { classNames } from "@/lib/classNames";
 import { Switch } from "@/components/UI/switch";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";

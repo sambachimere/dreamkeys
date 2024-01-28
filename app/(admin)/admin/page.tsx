@@ -4,14 +4,15 @@ import Image from "next/image";
 import Messages from "./messages";
 
 import Logo from "@/public/logo.png";
+import { Suspense } from "react";
 
 export default function Page() {
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center">
-      <div className="flex-1 flex flex-col w-full px-8 sm:max-w-xl justify-center gap-5">
+    <div className="flex min-h-screen flex-col items-center bg-background">
+      <div className="flex w-full flex-1 flex-col justify-center gap-5 px-8 sm:max-w-xl">
         <Link
           href="/"
-          className="absolute left-8 top-8 py-2 px-4 rounded-md no-underline text-white bg-orangeDK hover:bg-btn-background-hover flex items-center group text-sm"
+          className="hover:bg-btn-background-hover group absolute left-8 top-8 flex items-center rounded-md bg-orangeDK px-4 py-2 text-sm text-white no-underline"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -36,7 +37,7 @@ export default function Page() {
 
         <div>
           <form
-            className="flex-1 flex flex-col w-full justify-center gap-2 text-foreground shadow-shadowDK p-10"
+            className="flex w-full flex-1 flex-col justify-center gap-2 p-10 text-foreground shadow-shadowDK"
             action="/auth/admin-sign-in"
             method="post"
           >
@@ -44,7 +45,7 @@ export default function Page() {
               Email
             </label>
             <input
-              className="rounded-md px-4 py-2 bg-inherit border mb-6"
+              className="mb-6 rounded-md border bg-inherit px-4 py-2"
               name="email"
               placeholder="prenom.nom@dreamkeys.com"
               required
@@ -53,14 +54,17 @@ export default function Page() {
               Mot de passe
             </label>
             <input
-              className="rounded-md px-4 py-2 bg-inherit border mb-6"
+              className="mb-6 rounded-md border bg-inherit px-4 py-2"
               type="password"
               name="password"
               placeholder="••••••••"
               required
             />
-            <button className="bg-greenDK rounded px-4 py-2 text-white mb-2">Connexion</button>
-            <Messages />
+            <button className="mb-2 rounded bg-greenDK px-4 py-2 text-white">Connexion</button>
+
+            <Suspense>
+              <Messages />
+            </Suspense>
           </form>
         </div>
       </div>

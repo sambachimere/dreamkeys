@@ -1,11 +1,12 @@
-import { useEffect, useRef } from "react";
-import { useUpdate } from "react-use";
+import { useEffect } from "react";
 import { create } from "zustand";
 
-const useMountedStore = create<{
+type MountedStore = {
   mounted: boolean;
   setMounted: (value: boolean) => void;
-}>((set) => ({
+};
+
+const useMountedStore = create<MountedStore>((set) => ({
   mounted: false,
   setMounted: (value: boolean) => set({ mounted: value }),
 }));

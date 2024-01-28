@@ -37,6 +37,7 @@ export const useTenantFilesStore = create<TenantFilesStore>()(
     }),
     {
       name: "TenantFilesStore",
-    }
-  )
+      store: "TenantFilesStore",
+    },
+  ),
 );

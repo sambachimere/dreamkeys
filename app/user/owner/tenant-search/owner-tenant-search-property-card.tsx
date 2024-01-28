@@ -4,48 +4,40 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { HomeIcon, CurrencyEuroIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
-import { ClockIcon, CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/UI/select";
+import { ClockIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { getPropertyMediaSrc } from "@/services/client/properties-service";
-import { PropertyMedia } from "@/types/database/PropertyMedia";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { getPropertyImagesUrlsFromStorage } from "@/services/client/properties-service";
 import DreamKeysLogo from "@/public/logo.png";
 import FacebookLogo from "@/public/facebook.png";
 import AVendreALouer from "@/public/a-vendre-a-louer-logo.png";
 import { LeBonCoin, LogicImmo, SeLoger } from "@/public/svg-icons";
 import { formatDate } from "@/lib/utils";
-import { createClient } from "@/lib/supabase/client";
 import { useEffect, useState } from "react";
+import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 
 export type PropertyCardProps = {
   property: any;
 };
 export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
   // console.log("applications summaries", property.applications_summaries);
-  const supabase = createClient();
   const [propertyImage, setPropertyImage] = useState("");
 
   useEffect(() => {
-    (async () => {
-      const { data, error } = await supabase.storage.from("properties").list(String(property.property_id));
-      // console.log("fetchFileImages 0", { data });
-      if (error) {
-        console.error(error.message);
-        return;
-      }
-      const _propertyImage = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${property.property_id}/${data[0].name}`;
-      // console.log("propertyImage", _propertyImage);
-      setPropertyImage(_propertyImage);
-    })();
+    setPropertyCardImage();
   }, [property]);
+
+  async function setPropertyCardImage() {
+    const _propertyImages = await getPropertyImagesUrlsFromStorage(property.property_id);
+    const _firstImageUrl = _propertyImages[0].url;
+    setPropertyImage(_firstImageUrl);
+  }
 
   function displayApplicationsStatus(pendingCount, refusedCount, validatedCount) {
     if (pendingCount > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-blue-500 border border-blue-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-blue-500 px-2 py-2 text-blue-500">
           <ClockIcon className="h-6" />
           <p>
             {pendingCount} candidature{pendingCount > 1 ? "s" : ""} en attente
@@ -55,7 +47,7 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
     } else if (pendingCount === 0 && validatedCount === 1) {
       return (
         <div>
-          <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-greenDK border border-greenDK rounded-full">
+          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
             <CheckCircleIcon className="h-6" />
             <p>En location</p>
           </div>
@@ -69,7 +61,7 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
     } else {
       return (
         <div>
-          <div className="px-4 py-2 w-fit h-fit flex items-center justify-center gap-1 text-orangeDK border border-orangeDK rounded-full">
+          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-orangeDK px-4 py-2 text-orangeDK">
             {/* <ExclamationCircleIcon className="h-6" /> */}
             <p>Aucune candidature</p>
           </div>
@@ -92,23 +84,23 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
 
   return (
     <div className="overflow-hidden rounded-lg bg-white shadow-shadowDK">
-      <div className="flex flex-col sm:flex-row [&>*]:p-4 border-b">
-        <div className="w-full flex flex-col justify-between gap-4">
-          <div className="sm:flex gap-4">
-            <div className="sm:w-64 aspect-[4/3] flex border overflow-hidden">
-              <div className="h-full aspect-[4/3] flex items-center justify-center">
+      <div className="flex flex-col border-b sm:flex-row [&>*]:p-4">
+        <div className="flex w-full flex-col justify-between gap-4">
+          <div className="gap-4 sm:flex">
+            <div className="flex aspect-[4/3] overflow-hidden border sm:w-64">
+              <div className="flex aspect-[4/3] h-full items-center justify-center">
                 <Image
                   src={propertyImage}
                   width={400}
                   height={300}
-                  className="h-full aspect-[4/3] object-cover"
+                  className="aspect-[4/3] h-full object-cover"
                   alt={`Property ${property.address} image`}
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-3 ">
-              <p className="text-greenDK font-semibold text-xl">{property.address}</p>
+              <p className="text-xl font-semibold text-greenDK">{property.address}</p>
 
               <div className="flex flex-col gap-3">
                 <div className="flex gap-2">
@@ -136,7 +128,7 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
                 href={`/appartements/${property?.webpage_slug}`}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="border border-greenDK px-5 py-2 text-greenDK rounded-full w-52 text-center"
+                className="w-52 rounded-full border border-greenDK px-5 py-2 text-center text-greenDK"
               >
                 Voir le logement
               </a>
@@ -144,55 +136,55 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
           </div>
         </div>
 
-        <div className="sm:w-1/2 flex flex-col sm:border-l-2 border-lightGrayDK">
+        <div className="flex flex-col border-lightGrayDK sm:w-1/2 sm:border-l-2">
           {property.publication_date ? (
-            <p className="font-semibold text-lg text-center">
+            <p className="text-center text-lg font-semibold">
               Publié le <span className="text-greenDK">{formatDate(property.publication_date)}</span> sur
             </p>
           ) : (
-            <p className="font-semibold text-lg text-center">Sera bientôt publié sur</p>
+            <p className="text-center text-lg font-semibold">Sera bientôt publié sur</p>
           )}
 
-          <div className="flex items-center justify-center h-full">
-            <div className="grid grid-cols-2 gap-5 justify-center items-center">
-              <div className="w-32 mx-auto">
+          <div className="flex h-full items-center justify-center">
+            <div className="grid grid-cols-2 items-center justify-center gap-5">
+              <div className="mx-auto w-32">
                 <Image src={DreamKeysLogo} alt="Logo DreamKeys" />
               </div>
-              <div className="w-24 mx-auto">
+              <div className="mx-auto w-24">
                 <LeBonCoin />
               </div>
-              <div className="w-16 mx-auto">
+              <div className="mx-auto w-16">
                 <LogicImmo />
               </div>
-              <div className="w-24 mx-auto">
+              <div className="mx-auto w-24">
                 <SeLoger />
               </div>
-              <div className="w-20 mx-auto">
+              <div className="mx-auto w-20">
                 <Image src={AVendreALouer} alt="Logo DreamKeys" />
               </div>
-              <div className="w-24 mx-auto">
+              <div className="mx-auto w-24">
                 <Image src={FacebookLogo} alt="Logo DreamKeys" />
               </div>
             </div>
           </div>
         </div>
-        <div className="sm:w-1/2 flex flex-col justify-between sm:border-l-2 border-lightGrayDK">
+        <div className="flex flex-col justify-between border-lightGrayDK sm:w-1/2 sm:border-l-2">
           <div className="space-y-2">
-            <p className="font-semibold text-lg">Statut du logement </p>
+            <p className="text-lg font-semibold">Statut du logement </p>
             {displayApplicationsStatus(property.pending_count, property.refused_count, property.validated_count)}
           </div>
 
           {hasApplications ? (
             <Link
               href={`/user/owner/tenant-search/${property?.webpage_slug}`}
-              className="w-full px-4 py-2 bg-greenDK rounded-full text-white text-center"
+              className="w-full rounded-full bg-greenDK px-4 py-2 text-center text-white"
             >
               Voir toutes les candidatures
             </Link>
           ) : null}
         </div>
       </div>
-      <div className="p-4 space-y-4">
+      <div className="space-y-4 p-4">
         {/* <div className="flex items-center gap-3">
           <h2 className="text-xl">Cycle de location</h2>
           <Select defaultValue="juin-2023">
@@ -230,7 +222,7 @@ export function OwnerTenantSearchPropertyCard({ property }: PropertyCardProps) {
                   <TableCell className="font-medium">
                     {textApplicationStatusColumn(application_summary?.application_status)}
                   </TableCell>
-                  <TableCell className="font-medium underline text-greenDK">
+                  <TableCell className="font-medium text-greenDK underline">
                     <Link
                       href={`/user/owner/tenant-search/${property?.webpage_slug}/application/${application_summary?.application_id}`}
                     >

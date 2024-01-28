@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { uploadPropertyMediaFiles } from "@/app/(admin)/supabase-admin";
 import { createClient } from "@/lib/supabase/server";
-import { Database } from "@/types/database/schema";
 import { cookies } from "next/headers";
+import { uploadPropertyMediaFiles } from "@/services/admin/properties-service";
 
 export async function POST(req: Request) {
   if (req.method !== "POST") {

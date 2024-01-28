@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { updateProperty } from "@/app/(admin)/supabase-admin";
 import { createClient } from "@/lib/supabase/server";
-import { Database } from "@/types/database/schema";
 import { cookies } from "next/headers";
+import { updateProperty } from "@/services/admin/properties-service";
 
 export async function POST(req: Request) {
   if (req.method !== "POST") {
@@ -50,7 +49,7 @@ export async function POST(req: Request) {
         }),
         {
           status: 500,
-        }
+        },
       );
     }
   } catch (err: any) {

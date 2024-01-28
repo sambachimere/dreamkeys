@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 
-import { getPropertiesByIdWithAllRelations } from "@/app/(admin)/supabase-admin";
 import { createClient } from "@/lib/supabase/server";
-import { Database } from "@/types/database/schema";
 import { cookies } from "next/headers";
+import { getPropertiesByIdWithAllRelations } from "@/services/admin/properties-service";
 
 export async function GET(req: Request) {
   if (req.method !== "GET") {

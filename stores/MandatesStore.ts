@@ -64,6 +64,7 @@ export const useMandateStore = create<MandateStore>()(
     }),
     {
       name: "MandateStore",
-    }
-  )
+      store: "MandateStore",
+    },
+  ),
 );

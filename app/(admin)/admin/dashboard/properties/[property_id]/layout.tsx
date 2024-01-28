@@ -1,7 +1,5 @@
-import { getSession } from "@/services/server/auth-service";
 import { AdminPropertyLayout } from "./admin-property-layout";
-import { getUserPropertiesWithAllRelations, getUserPropertyByIdWithAllRelations } from "@/services/server/properties-service";
-import { getPropertiesByIdWithAllRelations } from "@/app/(admin)/supabase-admin";
+import { getPropertiesByIdWithAllRelations } from "@/services/admin/properties-service";
 
 export default async function Layout({ children, params }: { children: React.ReactNode; params: any }) {
   const propertyId = Number(params.property_id);

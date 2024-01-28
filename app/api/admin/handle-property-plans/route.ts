@@ -1,0 +1,70 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getPublicPropertyPlansFromStorage } from "@/services/admin/properties-service";
+import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
+
+export type HandlePropertyPlansGETParams = {
+  propertyId: string;
+};
+export type HandlePropertyPlansGET = PublicMediaFile[];
+/**
+ * GET /api/admin/handle-property-plans
+ * @params HandlePropertyPlansGETParams
+ * @returns HandlePropertyPlansGET
+ */
+export async function GET(request: NextRequest) {
+  console.log(`/api/admin/handle-property-plans GET request`, request);
+  try {
+    const { searchParams } = new URL(request.url);
+    const propertyId = searchParams.get("propertyId");
+
+    const storageVirtualVisitMedias = await getPublicPropertyPlansFromStorage(Number(propertyId));
+
+    return NextResponse.json(storageVirtualVisitMedias);
+  } catch (error) {
+    console.error(`/api/admin/handle-property-plans GET error: `, error);
+    return new NextResponse(JSON.stringify(error), { status: 500 });
+  }
+}
+
+/**
+ * POST /api/admin/handle-property-plans
+ * TODO implement POST if needed
+ */
+export async function POST(request: NextRequest) {
+  console.log(`/api/admin/handle-property-plans POST request`, request);
+}
+
+/**
+ * DELETE /api/admin/handle-property-plans
+ * TODO implement DELETE if needed
+ */
+// export type handlePropertyPlansDELETEParams = {
+//   filePath: string;
+// };
+// export type handlePropertyPlansDELETE = {
+//   deletedFilePath: string;
+// };
+// export async function DELETE(request: NextRequest) {
+//   console.log(`/api/admin/handle-property-plans DELETE request`, request);
+//   try {
+//     const { filePath }: handlePropertyPlansDELETEParams = await request.json();
+
+//     // const uploadedFilePath = await uploadPropertyMediaFiles(ownerId, file);
+//     await deletePropertyMediaFiles(filePath);
+//     // console.log("/api/admin/delete-property-media property: ", file);
+
+//     const response: handlePropertyPlansDELETE = {
+//       deletedFilePath: filePath,
+//     };
+
+//     return new NextResponse(
+//       JSON.stringify(response), //
+//       {
+//         status: 200,
+//       },
+//     );
+//   } catch (err: any) {
+//     console.error(`/api/admin/handle-property-plans DELETE error: `, err);
+//     return new NextResponse(JSON.stringify(err), { status: 500 });
+//   }
+// }

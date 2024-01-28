@@ -171,8 +171,6 @@ export async function createEmbeddedSignatureRequest() {
       return response.body;
     })
     .catch((error) => {
-      console.log("Exception when calling Dropbox Sign API:");
-      // console.log(error.body);
-      console.log(error);
+      console.warn("Exception when calling Dropbox Sign API:", error);
     });
 }

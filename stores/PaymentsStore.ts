@@ -46,6 +46,7 @@ export const usePaymentsStore = create<PaymentsStore>()(
     }),
     {
       name: "PaymentsStore",
-    }
-  )
+      store: "PaymentsStore",
+    },
+  ),
 );

@@ -83,6 +83,7 @@ export const useInterventionsStore = create<InterventionsStore>()(
     }),
     {
       name: "InterventionsStore",
-    }
-  )
+      store: "InterventionsStore",
+    },
+  ),
 );

@@ -1,0 +1,163 @@
+import { useState, useCallback, useEffect, useMemo } from "react";
+import { XIcon } from "lucide-react";
+import { ImageCarousel, ImageCarouselProps } from "@/components/UI/image-carousel/image-carousel";
+import { PhotosIcon } from "@/components/UI/svg/photos-icon";
+import { PlansIcon } from "@/components/UI/svg/plans-icon";
+import { cn } from "@/lib/utils";
+import { VirtualVisitIcon } from "@/components/UI/svg/virtual-visit-icon";
+import { VirtualVisitProps, VirtualVisit } from "@/components/UI/virtual-visit/virtual-visit";
+
+export type AppartmentGalerySummaryTabs = "photos" | "virtual-visits" | "plans" | "videos";
+export type GaleryViewerNavigationItem = {
+  label: string;
+  value: AppartmentGalerySummaryTabs;
+  icon: JSX.Element;
+  disabled: boolean;
+};
+
+export type AppartementGaleryViewerProps = {
+  // root features
+  show?: boolean;
+  setShow?: (show: boolean) => void;
+  defaultTab?: AppartmentGalerySummaryTabs;
+
+  // images carousel features
+  photosCarouselProps?: ImageCarouselProps;
+
+  // virtual visit features
+  virtualVisitCarouselProps?: VirtualVisitProps;
+
+  // plans carousel features
+  plansCarouselProps?: ImageCarouselProps;
+};
+export function AppartementGaleryViewer({
+  show = false,
+  setShow = () => {},
+  defaultTab = "photos",
+  photosCarouselProps,
+  virtualVisitCarouselProps,
+  plansCarouselProps,
+}: AppartementGaleryViewerProps) {
+  const [selectedTab, setSelectedTab] = useState(defaultTab);
+  const [showMobileNavigation, setShowMobileNavigation] = useState(false);
+
+  const hasPhotos = useMemo(() => photosCarouselProps?.images?.length > 0, [photosCarouselProps]);
+  const hasVirtualVisits = useMemo(() => virtualVisitCarouselProps?.images?.length > 0, [virtualVisitCarouselProps]);
+  const hasPlans = useMemo(() => plansCarouselProps?.images?.length > 0, [plansCarouselProps]);
+
+  const navigationItems: GaleryViewerNavigationItem[] = useMemo(() => {
+    return [
+      {
+        label: "Photos",
+        value: "photos",
+        icon: <PhotosIcon />,
+        disabled: !hasPhotos,
+      },
+      {
+        label: "Visite virtuelle",
+        value: "virtual-visits",
+        icon: <VirtualVisitIcon />,
+        disabled: !hasVirtualVisits,
+      },
+      {
+        label: "Plans",
+        value: "plans",
+        icon: <PlansIcon />,
+        disabled: !hasPlans,
+      },
+    ];
+  }, [hasPhotos, hasVirtualVisits, hasPlans]);
+
+  const currentNavigationItem = useMemo(() => {
+    if (!navigationItems) return null;
+    if (!selectedTab) return navigationItems[0];
+
+    return navigationItems.find((navItem) => navItem.value === selectedTab);
+  }, [selectedTab, navigationItems]);
+
+  useEffect(() => {
+    setSelectedTab(defaultTab);
+  }, [defaultTab]);
+
+  function isSelectedTab(tab: AppartmentGalerySummaryTabs) {
+    return selectedTab === tab;
+  }
+
+  const ViewerComponent = useCallback(() => {
+    switch (selectedTab) {
+      case "photos":
+        return <ImageCarousel {...photosCarouselProps} />;
+      case "virtual-visits":
+        return <VirtualVisit {...virtualVisitCarouselProps} />;
+      case "plans":
+        return <ImageCarousel {...plansCarouselProps} />;
+      default:
+        setSelectedTab("photos");
+        return null;
+    }
+  }, [photosCarouselProps, selectedTab]);
+
+  const NavigationItems = useCallback(() => {
+    return navigationItems.map((navItem) => (
+      <button
+        className={cn(
+          "flex w-fit items-center justify-center gap-2",
+          isSelectedTab(navItem.value) ? "fill-greenDK text-greenDK" : "",
+          navItem.disabled ? "cursor-default fill-gray-500 text-gray-500" : "",
+        )}
+        title={navItem.disabled ? `Indisponible pour ce bien` : ""}
+        onClick={() => {
+          if (!navItem.disabled) {
+            setSelectedTab(navItem.value);
+            setShowMobileNavigation(false);
+          }
+        }}
+      >
+        <div className="h-12 w-12">{navItem.icon}</div>
+        <p className="text-left">{navItem.label}</p>
+      </button>
+    ));
+  }, [navigationItems, selectedTab]);
+
+  return (
+    show && (
+      <div className="fixed left-0 top-0 z-10 h-100dvh w-100dvw bg-black bg-opacity-80 fill-white text-white">
+        <header className="fixed top-0 z-10 flex h-12 w-full items-end justify-center">
+          <button className="absolute right-0 top-0 p-2 hover:text-greenDK" onClick={() => setShow(false)}>
+            <XIcon />
+          </button>
+
+          <div className="galery-viewer-mobile-navigation-toggler flex items-center justify-center gap-2 lg:hidden">
+            <button className="flex items-center justify-center gap-2" onClick={() => setShowMobileNavigation(true)}>
+              <span className="h-6">{currentNavigationItem.icon}</span>
+              <p>{currentNavigationItem.label}</p>
+            </button>
+          </div>
+        </header>
+
+        {showMobileNavigation && (
+          <div
+            className="galery-viewer-mobile-navigation absolute z-20 flex h-full w-full flex-col items-center justify-center bg-black bg-opacity-50"
+            onClick={() => setShowMobileNavigation(false)}
+          >
+            <div className="flex h-full max-w-max flex-col items-start justify-center gap-8">
+              <NavigationItems />
+            </div>
+          </div>
+        )}
+
+        <div className="flex h-full items-center justify-center">
+          <nav className="galery-viewer-desktop-navigation fixed left-0 top-0 hidden h-full w-[calc(100%/8)] flex-col items-center justify-center gap-8 lg:flex">
+            <div className="flex h-full max-w-max flex-col items-start justify-center gap-8 pl-4">
+              <NavigationItems />
+            </div>
+          </nav>
+
+          <div className="content-container h-full w-full lg:w-3/4">
+            <ViewerComponent />
+          </div>
+        </div>
+      </div>
+    )
+  );
+}

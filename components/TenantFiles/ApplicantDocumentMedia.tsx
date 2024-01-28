@@ -111,7 +111,7 @@ export function ApplicantDocumentMediaFile({
         description: "Le document a été supprimé avec succès.",
       });
     } catch (error) {
-      console.log(error);
+      console.warn(error);
 
       toast({
         title: "Erreur",
@@ -161,7 +161,7 @@ export function ApplicantDocumentMediaFile({
         description: "Le document a été supprimé avec succès.",
       });
     } catch (error) {
-      console.log(error);
+      console.warn(error);
 
       toast({
         title: "Erreur",

@@ -150,7 +150,7 @@ export function AdminApplicantDocumentMediaFile({
         description: "Le document a été validé avec succès.",
       });
     } catch (error) {
-      console.log(error);
+      console.warn(error);
 
       toast({
         title: "Erreur",
@@ -181,7 +181,7 @@ export function AdminApplicantDocumentMediaFile({
         description: "Le document a été validé avec succès.",
       });
     } catch (error) {
-      console.log(error);
+      console.warn(error);
 
       toast({
         title: "Erreur",

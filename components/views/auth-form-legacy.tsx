@@ -79,7 +79,7 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
       setSignUpSuccessMessage(true);
       // router.push("/user/premiere-connexion");
     } catch (error) {
-      console.log(error);
+      console.warn(error);
       setErrors({
         signUp:
           "Une erreure est survenue lors de la création de votre compte. Veuillez réessayer, ou nous contacter si celle-ci persiste.",

@@ -2,11 +2,11 @@
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
-export type Store = {};
+export type TenantStore = {};
 
-const initialTenantState: Store = {};
+const initialTenantState: TenantStore = {};
 
-export const useStore = create<Store>()(
+export const useTenantStore = create<TenantStore>()(
   devtools(
     (set) => ({
       // STATES/GETTERS - Use for generic get logic
@@ -14,7 +14,8 @@ export const useStore = create<Store>()(
       // SIDE-EFFECTS - Use for async logic/logic while setting/altering state
     }),
     {
-      name: "Store",
-    }
-  )
+      name: "TenantStore",
+      store: "TenantStore",
+    },
+  ),
 );

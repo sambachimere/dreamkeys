@@ -2,85 +2,58 @@
 
 import { useEffect, useState } from "react";
 
-import { MagnifyingGlassIcon, MinusCircleIcon, PlusCircleIcon, TrashIcon, XCircleIcon } from "@heroicons/react/24/outline";
-import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
-import { useRouter } from "next/navigation";
-import FsLightbox from "fslightbox-react";
-
+import { MinusCircleIcon, PlusCircleIcon } from "@heroicons/react/24/outline";
 import { trimPropertiesRelations } from "@/lib/PropertiesUtils";
-import { Properties, PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyFeatures } from "@/types/database/Properties/PropertyFeatures";
 import { PropertyChargesDetails } from "@/types/database/Properties/PropertyChargesDetails";
 import { PropertyFurnitureAndEquipment } from "@/types/database/Properties/PropertyFurnitureAndEquipment";
 import { PropertyEnergyExpenses } from "@/types/database/Properties/PropertyEnergyExpenses";
 import { PropertyMeasures } from "@/types/database/Properties/PropertyMeasures";
 import { PropertyNearbyTransports, PropertyTransportTypes } from "@/types/database/Properties/PropertyNearbyTransports";
-
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
+import { Table, TableBody, TableCell, TableRow } from "@/components/UI/table";
 import { Card } from "@/components/UI/card";
 import { classNames } from "@/lib/classNames";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
 import { Switch } from "@/components/UI/switch";
-import { PropertyMedia } from "@/types/database/PropertyMedia";
-
-import { UppyUploader } from "@/components/views/uppy";
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { GeoSearch } from "@/components/UI/geo-search";
 import { generatePropertySlug } from "@/lib/utils";
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
+import { AdminPropertyPhotos } from "@/components/views/properties/admin/admin-property-photos";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { AdminPropertyVirtualVisit } from "@/components/views/properties/admin/admin-property-virtual-visit";
+import { AdminPropertyPlans } from "@/components/views/properties/admin/admin-property-plans";
 
-export function AdminPropertyWebpage({ property }: { property: any }) {
-  const supabase = createClient();
-  const router = useRouter();
+export function AdminPropertyWebpage({ property }: { property: PropertiesWithAllRelations }) {
+  const [selectedProperty, setSelectedProperty] = usePropertiesStore((state) => [
+    state.selectedProperty,
+    state.setSelectedProperty,
+  ]);
   const [propertyData, setPropertyData] = useState(property);
-  const [fileImages, setFileImages] = useState([]);
   const [generalFeatures, setGeneralFeatures] = useState<PropertyFeatures>(property.general_features as PropertyFeatures);
   const [chargesDetails, setChargesDetails] = useState<PropertyChargesDetails>(
-    property.charges_details as PropertyChargesDetails
+    property.charges_details as PropertyChargesDetails,
   );
   const [furnitureAndEquipment, setFurnitureAndEquipment] = useState<PropertyFurnitureAndEquipment>(
-    property.furniture_and_equipment as PropertyFurnitureAndEquipment
+    property.furniture_and_equipment as PropertyFurnitureAndEquipment,
   );
   const [energyExpenses, setEnergyExpenses] = useState<PropertyEnergyExpenses>(
-    property.energy_expenses as PropertyEnergyExpenses
+    property.energy_expenses as PropertyEnergyExpenses,
   );
   const [measures, setMeasures] = useState<PropertyMeasures>(property.measures as PropertyMeasures);
   const [metro, setMetro] = useState<PropertyNearbyTransports>({} as PropertyNearbyTransports);
   const [bus, setBus] = useState<PropertyNearbyTransports>({} as PropertyNearbyTransports);
   const [train, setTrain] = useState<PropertyNearbyTransports>({} as PropertyNearbyTransports);
   const [nearbyTransports, setNearbyTransports] = useState<PropertyNearbyTransports[]>(
-    property.nearby_transports as PropertyNearbyTransports[]
+    property.nearby_transports as PropertyNearbyTransports[],
   );
 
-  const [lightboxController, setLightboxController] = useState({
-    toggler: false,
-    slide: 1,
-  });
-
   useEffect(() => {
-    console.log("propertyData", { propertyData });
-    const fetchFileUrls = async () => {
-      const { data, error } = await supabase.storage.from("properties").list(String(propertyData.property_id));
-      // console.log("fetchFileImages 0", { data });
+    if (!property) return;
 
-      if (error) {
-        console.error(error.message);
-        return;
-      }
-
-      const images = data.map((file) => {
-        const filePath = `${propertyData.property_id}/${file.name}`;
-        const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyData.property_id}/${file.name}`;
-        return { filePath, url: _url };
-      });
-
-      // console.log("fetchFileImages images", { images });
-
-      setFileImages(images);
-    };
-
-    fetchFileUrls();
-  }, [propertyData]);
+    console.log("[AdminPropertyWebpage] INIT selectedProperty", { property });
+    setSelectedProperty(property);
+  }, [property]);
 
   useEffect(() => {
     console.log("chargesDetails: ", chargesDetails);
@@ -132,48 +105,6 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
     await updatePropertyData();
   }
 
-  function toggleLightboxOnSlide(index: number) {
-    setLightboxController({
-      toggler: !lightboxController.toggler,
-      slide: index + 1,
-    });
-  }
-
-  async function handleMediasDelete(filePath: string) {
-    if (!fileImages) {
-      console.warn("No property medias");
-      return;
-    }
-
-    try {
-      const response = await fetch("/api/admin/delete-property-media-file", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ filePath }),
-      });
-
-      if (!response.ok) {
-        throw new Error("Failed to delete media");
-      }
-
-      const updatedMedias = propertyData.property_medias.filter((media: PropertyMedia) => media.image_filepath !== filePath);
-      await updatePropertyData({ property_medias: updatedMedias });
-    } catch (error) {
-      console.error("Error deleting media: ", error);
-      alert("Error deleting media");
-    }
-  }
-
-  async function handleFilesUpload(filePaths) {
-    const newMedias = filePaths.map((filePath) => ({
-      image_filepath: filePath,
-      description: "",
-    }));
-
-    const updatedMedias = [...propertyData.property_medias, ...newMedias];
-    await updatePropertyData({ property_medias: updatedMedias });
-  }
-
   function handleLookupResult(lookupResult: Lookup) {
     if (!lookupResult?.position) return;
 
@@ -186,233 +117,20 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
     }));
   }
 
-  // async function publishProperty() {
-  //   try {
-  //     // setIsLoading(true);
-  //     const _trimmedProperty: Properties["Update"] = {
-  //       ...trimPropertiesRelations(propertyData),
-  //       general_features: generalFeatures,
-  //       charges_details: chargesDetails,
-  //       furniture_and_equipment: furnitureAndEquipment,
-  //       energy_expenses: energyExpenses,
-  //       measures: measures,
-  //       nearby_transports: nearbyTransports,
-  //       published: !propertyData.published,
-  //     };
-
-  //     // console.log("updateProperty", { _trimmedProperty });
-
-  //     const res = await fetch("/api/admin/update-property", {
-  //       method: "POST",
-  //       headers: new Headers({ "Content-Type": "application/json" }),
-  //       credentials: "same-origin",
-  //       body: JSON.stringify({
-  //         property: _trimmedProperty,
-  //       }),
-  //     });
-
-  //     if (!res.ok) {
-  //       console.log("Error in updateProperty", { res });
-  //       throw Error(res.statusText);
-  //     }
-
-  //     const { updatedProperty } = await res.json();
-
-  //     // console.log("updateDProperty", { updatedProperty });
-
-  //     setPropertyData(updatedProperty);
-  //   } catch (error) {
-  //     console.error("updateProperty error: ", error);
-  //     return alert((error as Error)?.message);
-  //   }
-  // }
-
-  // async function updateProperty() {
-  //   try {
-  //     // setIsLoading(true);
-  //     const _trimmedProperty: Properties["Update"] = {
-  //       ...trimPropertiesRelations(propertyData),
-  //       general_features: generalFeatures,
-  //       charges_details: chargesDetails,
-  //       furniture_and_equipment: furnitureAndEquipment,
-  //       energy_expenses: energyExpenses,
-  //       measures: measures,
-  //       nearby_transports: nearbyTransports,
-  //     };
-
-  //     console.log("updateProperty", { _trimmedProperty });
-
-  //     const res = await fetch("/api/admin/update-property", {
-  //       method: "POST",
-  //       headers: new Headers({ "Content-Type": "application/json" }),
-  //       credentials: "same-origin",
-  //       body: JSON.stringify({
-  //         property: _trimmedProperty,
-  //       }),
-  //     });
-
-  //     if (!res.ok) {
-  //       console.log("Error in updateProperty", { res });
-  //       throw Error(res.statusText);
-  //     }
-
-  //     const { updatedProperty } = await res.json();
-
-  //     console.log("updateDProperty", { updatedProperty });
-
-  //     setPropertyData(updatedProperty);
-  //     alert("Property updated");
-  //   } catch (error) {
-  //     console.error("updateProperty error: ", error);
-  //     return alert((error as Error)?.message);
-  //   } finally {
-  //     // setIsLoading(false);
-  //     // setOpenSuccessfullTransactionModal(true);
-  //   }
-  // }
-
-  // async function handleMediasDelete(filePath: string) {
-  //   if (!fileImages) {
-  //     return console.warn("No property medias");
-  //   }
-
-  //   try {
-  //     // await deletePropertyImage(filePath);
-  //     // /api/admin/delete-property-medi
-  //     const res = await fetch("/api/admin/delete-property-media-file", {
-  //       method: "POST",
-  //       headers: new Headers({ "Content-Type": "application/json" }),
-  //       credentials: "same-origin",
-  //       body: JSON.stringify({
-  //         filePath: filePath,
-  //       }),
-  //     });
-
-  //     if (!res.ok) {
-  //       console.log("Error in handleMediasDelete", { res });
-  //       throw Error(res.statusText);
-  //     }
-
-  //     const { deletedFilePath } = await res.json();
-
-  //     // console.log("handleMediasDelete", { file });
-
-  //     const _property_medias = propertyData.property_medias.filter(
-  //       (media: PropertyMedia) => media.image_filepath !== filePath
-  //     ) as PropertyMedia[];
-  //     console.log("handleMediasDelete _property_medias: ", _property_medias);
-
-  //     // setPropertyData((curr) => ({ ...curr, property_medias: _property_medias }));
-  //     // updateProperty();
-  //     // router.refresh();
-
-  //     const _trimmedProperty: Properties["Update"] = {
-  //       ...trimPropertiesRelations(propertyData),
-  //       general_features: generalFeatures,
-  //       charges_details: chargesDetails,
-  //       furniture_and_equipment: furnitureAndEquipment,
-  //       energy_expenses: energyExpenses,
-  //       measures: measures,
-  //       nearby_transports: nearbyTransports,
-  //       property_medias: _property_medias,
-  //     };
-
-  //     const response = await fetch("/api/admin/update-property", {
-  //       method: "POST",
-  //       headers: new Headers({ "Content-Type": "application/json" }),
-  //       credentials: "same-origin",
-  //       body: JSON.stringify({
-  //         property: _trimmedProperty,
-  //       }),
-  //     });
-
-  //     if (!response.ok) {
-  //       console.log("Error in updateProperty", { response });
-  //       throw Error(response.statusText);
-  //     }
-
-  //     const { updatedProperty } = await response.json();
-
-  //     // console.log("updateDProperty", { updatedProperty });
-
-  //     setPropertyData(updatedProperty);
-  //     alert("Property updated");
-  //   } catch (error) {
-  //     console.error("handleMediasDelete error: ", error);
-  //   }
-  // }
-
-  // async function handleFilesUpload(filePaths: string[]) {
-  //   // console.log("handleFilesUpload", { filePaths });
-
-  //   const _newPropertyMedias: PropertyMedia[] = filePaths.map((filePath) => {
-  //     const _propertyMedia: PropertyMedia = {
-  //       image_filepath: filePath,
-  //       description: "",
-  //     };
-
-  //     return _propertyMedia;
-  //   });
-
-  //   // console.log("handleFilesUpload _newPropertyMedias: ", _newPropertyMedias);
-
-  //   const _property_medias = [...(propertyData.property_medias || []), ..._newPropertyMedias] as PropertyMedia[];
-
-  //   // console.log("handleFilesUpload _property_medias: ", _property_medias);
-
-  //   // setPropertyData((curr) => ({ ...curr, property_medias: _property_medias }));
-
-  //   try {
-  //     // setIsLoading(true);
-  //     const _trimmedProperty: Properties["Update"] = {
-  //       ...trimPropertiesRelations(propertyData),
-  //       general_features: generalFeatures,
-  //       charges_details: chargesDetails,
-  //       furniture_and_equipment: furnitureAndEquipment,
-  //       energy_expenses: energyExpenses,
-  //       measures: measures,
-  //       nearby_transports: nearbyTransports,
-  //       property_medias: _property_medias,
-  //     };
-
-  //     // console.log("updateProperty", { _trimmedProperty });
-
-  //     const res = await fetch("/api/admin/update-property", {
-  //       method: "POST",
-  //       headers: new Headers({ "Content-Type": "application/json" }),
-  //       credentials: "same-origin",
-  //       body: JSON.stringify({
-  //         property: _trimmedProperty,
-  //       }),
-  //     });
-
-  //     if (!res.ok) {
-  //       console.log("Error in updateProperty", { res });
-  //       throw Error(res.statusText);
-  //     }
-
-  //     const { updatedProperty } = await res.json();
-
-  //     // console.log("updateDProperty", { updatedProperty });
-
-  //     setPropertyData(updatedProperty);
-  //     alert("Property updated");
-  //   } catch (error) {
-  //     console.error("updateProperty error: ", error);
-  //     return alert((error as Error)?.message);
-  //   }
-  // }
+  if (!selectedProperty) {
+    return <p>Loading...</p>;
+  }
 
   return (
     <div className="my-5 space-y-5">
       <div className="flex gap-20">
-        <div className="space-y-10 w-2/3">
-          <div className="space-y-5">
-            <p className="text-greenDK text-2xl leading-none">Informations générales</p>
+        <div className="w-2/3 space-y-10">
+          <section className="general-informations space-y-5">
+            <p className="text-2xl leading-none text-greenDK">Informations générales</p>
             <div>
               <form className="">
                 <div className="space-y-5">
-                  <div className="flex flex-col  item-center gap-2 sm:gap-10">
+                  <div className="item-center flex  flex-col gap-2 sm:gap-10">
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Titre</label>
                       <input
@@ -422,26 +140,15 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         onChange={(e) => {
                           setPropertyData((curr) => ({ ...curr, webpage_title: e.target.value }));
                         }}
-                        className="rounded-full w-full border border-grayDK"
+                        className="w-full rounded-full border border-grayDK"
                       />
                     </div>
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Slug (url de la propriété)</label>
-                      {/* <input
-                        type="text"
-                        name="webpage_slug"
-                        value={propertyData?.webpage_slug || ""}
-                        placeholder="location-rue-du-ruisseau-75018-paris-paris-meublee-110"
-                        onChange={(e) => {
-                          setPropertyData((curr) => ({ ...curr, webpage_slug: e.target.value }));
-                        }}
-                        required
-                        className="rounded-full w-full border border-grayDK"
-                      /> */}
                       <p>{propertyData?.webpage_slug}</p>
                     </div>
                   </div>
-                  <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">
+                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Description</label>
                       <textarea
@@ -450,22 +157,22 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         onChange={(e) => {
                           setPropertyData((curr) => ({ ...curr, webpage_description: e.target.value }));
                         }}
-                        className="rounded-sm w-full border border-grayDK"
+                        className="w-full rounded-sm border border-grayDK"
                         rows={7}
                       />
                     </div>
                   </div>
-                  <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">
+                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Nombre de pièces</label>
 
                       <div className="flex gap-2">
                         <button
                           className={classNames(
-                            "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "1"
                               ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400"
+                              : "border-dashed border-gray-400",
                           )}
                           onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "1" }))}
                           type="button"
@@ -474,10 +181,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         </button>
                         <button
                           className={classNames(
-                            "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "2"
                               ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400"
+                              : "border-dashed border-gray-400",
                           )}
                           onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "2" }))}
                           type="button"
@@ -486,10 +193,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         </button>
                         <button
                           className={classNames(
-                            "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "3"
                               ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400"
+                              : "border-dashed border-gray-400",
                           )}
                           onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "3" }))}
                           type="button"
@@ -498,10 +205,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         </button>
                         <button
                           className={classNames(
-                            "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "4"
                               ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400"
+                              : "border-dashed border-gray-400",
                           )}
                           onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "4" }))}
                           type="button"
@@ -510,10 +217,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         </button>
                         <button
                           className={classNames(
-                            "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "5+"
                               ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400"
+                              : "border-dashed border-gray-400",
                           )}
                           onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "5+" }))}
                           type="button"
@@ -527,25 +234,24 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       <div className="flex gap-2">
                         <button
                           className={classNames(
-                            "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData.furnished === PropertyStates.FURNISHED
                               ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400"
+                              : "border-dashed border-gray-400",
                           )}
                           onClick={() => {
                             setPropertyData({ ...propertyData, furnished: PropertyStates.FURNISHED });
                           }}
                           type="button"
                         >
-                          {/* <p>{choice.label ?? choice.value}</p> */}
                           <p>Meublé</p>
                         </button>
                         <button
                           className={classNames(
-                            "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData.furnished === PropertyStates.NOT_FURNISHED
                               ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400"
+                              : "border-dashed border-gray-400",
                           )}
                           onClick={() => {
                             setPropertyData({ ...propertyData, furnished: PropertyStates.NOT_FURNISHED });
@@ -557,19 +263,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">
+                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Adresse</label>
                       <GeoSearch onLookupResult={handleLookupResult} propertyAddres={propertyData?.address} />
-                      {/* <input
-                        type="text"
-                        name="address"
-                        value={propertyData?.address || ""}
-                        onChange={(e) => {
-                          setPropertyData((curr) => ({ ...curr, address: e.target.value }));
-                        }}
-                        className="rounded-full w-full border border-grayDK"
-                      /> */}
                     </div>
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Surface</label>
@@ -578,10 +275,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                           onClick={() => {
                             setPropertyData((curr) => ({ ...curr, surface: Number(curr.surface) - 1 }));
                           }}
-                          className="text-greenDK h-10 w-10 cursor-pointer"
+                          className="h-10 w-10 cursor-pointer text-greenDK"
                           aria-hidden="true"
                         />
-                        <div className="w-[120px] relative flex items-center">
+                        <div className="relative flex w-[120px] items-center">
                           <input
                             className="w-full rounded-full border-grayDK px-5 font-bold"
                             min="0"
@@ -596,22 +293,22 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         </div>
                         <PlusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, surface: Number(curr.surface) + 1 }))}
-                          className="text-greenDK h-10 w-10 cursor-pointer"
+                          className="h-10 w-10 cursor-pointer text-greenDK"
                           aria-hidden="true"
                         />
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">
+                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Loyer avec charges</label>
                       <div className="flex items-center space-x-2">
                         <MinusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, rent: Number(curr.rent) - 1 }))}
-                          className="text-greenDK h-10 w-10 cursor-pointer"
+                          className="h-10 w-10 cursor-pointer text-greenDK"
                           aria-hidden="true"
                         />
-                        <div className="w-[120px] relative flex items-center">
+                        <div className="relative flex w-[120px] items-center">
                           <input
                             className="w-full rounded-full border-grayDK px-5 font-bold"
                             min="0"
@@ -626,7 +323,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         </div>
                         <PlusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, rent: Number(curr.rent) + 1 }))}
-                          className="text-greenDK h-10 w-10 cursor-pointer"
+                          className="h-10 w-10 cursor-pointer text-greenDK"
                           aria-hidden="true"
                         />
                       </div>
@@ -636,10 +333,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       <div className="flex items-center space-x-2">
                         <MinusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, charges: Number(curr.charges) - 1 }))}
-                          className="text-greenDK h-10 w-10 cursor-pointer"
+                          className="h-10 w-10 cursor-pointer text-greenDK"
                           aria-hidden="true"
                         />
-                        <div className="w-[120px] relative flex items-center">
+                        <div className="relative flex w-[120px] items-center">
                           <input
                             className="w-full rounded-full border-grayDK px-5 font-bold"
                             min="0"
@@ -654,13 +351,13 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         </div>
                         <PlusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, charges: Number(curr.charges) + 1 }))}
-                          className="text-greenDK h-10 w-10 cursor-pointer"
+                          className="h-10 w-10 cursor-pointer text-greenDK"
                           aria-hidden="true"
                         />
                       </div>
                     </div>
                   </div>
-                  <div className="flex flex-col sm:flex-row item-center gap-2 sm:gap-10">
+                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
                     <div className="w-full space-y-2">
                       <label className="font-semibold">Disponibilité</label>
                       <input
@@ -670,7 +367,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         onChange={(e) => {
                           setPropertyData((curr) => ({ ...curr, availability: e.target.value }));
                         }}
-                        className="rounded-full w-full border border-grayDK"
+                        className="w-full rounded-full border border-grayDK"
                       />
                     </div>
                     <div className="w-full space-y-2">
@@ -681,82 +378,22 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                 </div>
               </form>
             </div>
-          </div>
-          <p className="text-greenDK text-2xl leading-none">Images de la propriété</p>
-          {/* <UppyUploader bucketName="properties" folder={propertyData?.owner_id} onFilesUploaded={handleFilesUpload} /> */}
-          <UppyUploader bucketName="properties" folder={String(propertyData?.property_id)} onFilesUploaded={handleFilesUpload} />
-          <div className="flex flex-col gap-4 p-5 mb-8 border rounded-md">
-            <div className="grid sm:grid-cols-5 gap-2">
-              {/* {propertyData?.property_medias?.length === 0 ? (
-                <p className="text-gray-500 text-2xl">Aucunes images</p>
-              ) : (
-                propertyData?.property_medias?.map((media: PropertyMedia, index: number) => (
-                  <div key={`property_medias-${media.description}-${media.image_filepath}`} className="relative group">
-                    <img src={getPropertyMediaSrc(media)} alt={media.image_filepath} className="w-full aspect-square" />
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                      <button title="zoom" type="button" onClick={() => toggleLightboxOnSlide(index)}>
-                        <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                      </button>
-                      <button title="delete" type="button" onClick={() => handleMediasDelete(media.image_filepath)}>
-                        <TrashIcon className="w-7 text-white hover:text-greenDK" />
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )} */}
-              {fileImages?.length === 0 ? (
-                <p className="text-gray-500 text-2xl">Aucunes images</p>
-              ) : (
-                fileImages?.map((image, index: number) => (
-                  <div key={`property-image-${image.url}`} className="relative group">
-                    <img src={image.url} alt={`Property image ${image.url}`} className="w-full aspect-square" />
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                      <button title="zoom" type="button" onClick={() => toggleLightboxOnSlide(index)}>
-                        <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                      </button>
-                      <button title="delete" type="button" onClick={() => handleMediasDelete(image.filePath)}>
-                        <TrashIcon className="w-7 text-white hover:text-greenDK" />
-                      </button>
-                    </div>
-                  </div>
-                ))
-              )}
+          </section>
 
-              <FsLightbox
-                toggler={lightboxController.toggler}
-                sources={[...fileImages?.map((image) => image.url)]}
-                types={[...new Array(fileImages?.length).fill("image")]}
-                slide={lightboxController.slide}
-              />
+          <section className="property-images">
+            <AdminPropertyPhotos />
+            <AdminPropertyVirtualVisit />
+            <AdminPropertyPlans />
+          </section>
 
-              {/* <div className="relative h-full w-full flex justify-center items-center text-gray-500 hover:text-greenDK border">
-                <label
-                  className="w-full h-full flex flex-col justify-center items-center gap-2 border p-2 text-center cursor-pointer"
-                  htmlFor="type_update_input"
-                >
-                  <PlusIcon className="w-7" />
-                  <span>Ajouter des medias</span>
-                </label>
-                <input
-                  placeholder="Ajouter des medias"
-                  className="z-10 w-full h-full opacity-0 absolute top-0 left-0 cursor-pointer"
-                  type="file"
-                  accept="image/*, application/pdf"
-                  id="update_input"
-                  multiple
-                  onChange={(e) => handleMediasUpload(e)}
-                />
-              </div> */}
-            </div>
-          </div>
-          <div className="space-y-5">
-            <p className="text-greenDK text-2xl leading-none">Caractéristiques du bien</p>
+          <section className="property-caracteristics space-y-5">
+            <p className="text-2xl leading-none text-greenDK">Caractéristiques du bien</p>
             <div className="space-y-3">
               <p className="text-lg leading-none">Générales</p>
               <Table>
                 <TableBody className="border">
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Parking</p>
 
                       <Switch
@@ -764,7 +401,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         onCheckedChange={() => setGeneralFeatures((curr) => ({ ...curr, parking: !curr.parking }))}
                       />
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Colocation acceptée</p>
                       <Switch
                         checked={generalFeatures?.roommate_accepted}
@@ -774,15 +411,15 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       />
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Box / garage</p>
                       <Switch
                         checked={generalFeatures?.garage}
                         onCheckedChange={() => setGeneralFeatures((curr) => ({ ...curr, garage: !curr.garage }))}
                       />
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Étage</p>
                       <input
                         className="w-[100px] rounded-full border-grayDK px-5 text-center"
@@ -794,15 +431,15 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       />
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Cave</p>
                       <Switch
                         checked={generalFeatures?.cellar}
                         onCheckedChange={() => setGeneralFeatures((curr) => ({ ...curr, cellar: !curr.cellar }))}
                       />
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Gardiennage</p>
                       <Switch
                         checked={generalFeatures?.security}
@@ -810,10 +447,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       />
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Honoraires de location</p>
-                      <div className="w-[100px] relative flex items-center font-bold">
+                      <div className="relative flex w-[100px] items-center font-bold">
                         <input
                           className="w-full rounded-full border-grayDK px-5"
                           min="0"
@@ -824,19 +461,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         />
                         <p className="absolute left-[70px]">€</p>
                       </div>
-                      {/* <p className="font-semibold">750 €</p>
-                      <input
-                        className="w-24 rounded-full border-grayDK px-5 font-bold"
-                        min="0"
-                        type="number"
-                        name="charges"
-                        value={propertyData?.charges || ""}
-                        onChange={(e) => {
-                          setPropertyData((curr) => ({ ...curr, charges: Number(e.target.value) }));
-                        }}
-                      /> */}
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Ascenseur</p>
                       <Switch
                         checked={generalFeatures?.elevator}
@@ -844,10 +470,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       />
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Durée du bail</p>
-                      <div className="w-[100px] relative flex items-center font-bold">
+                      <div className="relative flex w-[100px] items-center font-bold">
                         <input
                           className="w-full rounded-full border-grayDK px-5"
                           min="0"
@@ -859,10 +485,9 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         <p className="absolute left-[45px]">mois</p>
                       </div>
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Dépôt de garantie</p>
-                      {/* <p className="font-semibold">2590 €</p> */}
-                      <div className="w-[100px] relative flex items-center font-bold">
+                      <div className="relative flex w-[100px] items-center font-bold">
                         <input
                           className="w-full rounded-full border-grayDK px-5"
                           min="0"
@@ -875,15 +500,15 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between font-medium sm:border-r">
                       <p>Accessible PMR</p>
                       <Switch
                         checked={generalFeatures?.PMR_accessible}
                         onCheckedChange={() => setGeneralFeatures((curr) => ({ ...curr, PMR_accessible: !curr.PMR_accessible }))}
                       />
                     </TableCell>
-                    <TableCell className="hidden font-medium sm:flex items-center justify-between w-full"></TableCell>
+                    <TableCell className="hidden w-full items-center justify-between font-medium sm:flex"></TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
@@ -893,8 +518,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
               <p className="text-lg leading-none">Détail des charges</p>
               <Table>
                 <TableBody className="border">
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Type de charges</p>
                       <input
                         className="w-fit rounded-full border-grayDK px-5 text-center"
@@ -906,8 +531,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       />
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Ordures</p>
 
                       <div className="flex items-center gap-2">
@@ -918,7 +543,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         />
                       </div>
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Entretien parties communes</p>
 
                       <div className="flex items-center gap-2">
@@ -935,8 +560,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Gardien</p>
 
                       <div className="flex items-center gap-2">
@@ -947,7 +572,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         />
                       </div>
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Ascenseur</p>
 
                       <div className="flex items-center gap-2">
@@ -964,8 +589,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Chauffage</p>
 
                       <div className="flex items-center gap-2">
@@ -976,7 +601,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         />
                       </div>
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Eau courante</p>
 
                       <div className="flex items-center gap-2">
@@ -993,8 +618,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Ménage</p>
 
                       <div className="flex items-center gap-2">
@@ -1005,7 +630,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         />
                       </div>
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Eau chaude</p>
 
                       <div className="flex items-center gap-2">
@@ -1022,8 +647,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Gaz</p>
 
                       <div className="flex items-center gap-2">
@@ -1034,7 +659,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         />
                       </div>
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Internet</p>
 
                       <div className="flex items-center gap-2">
@@ -1051,8 +676,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Électricité</p>
 
                       <div className="flex items-center gap-2">
@@ -1064,7 +689,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
 
-                    <TableCell className="font-medium flex items-center justify-between w-full"></TableCell>
+                    <TableCell className="flex w-full items-center justify-between font-medium"></TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
@@ -1075,12 +700,12 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
               <Table>
                 <TableBody className="border">
                   <TableRow className="">
-                    <TableCell className="font-medium w-full border-b space-y-3">
+                    <TableCell className="w-full space-y-3 border-b font-medium">
                       <p>Équipement</p>
 
                       <div className="border">
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Boîte aux lettres</p>
 
                             <div className="flex items-center gap-2">
@@ -1099,7 +724,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>Raccordement machine</p>
 
                             <div className="flex items-center gap-2">
@@ -1119,8 +744,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             </div>
                           </TableCell>
                         </TableRow>
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Interphone</p>
 
                             <div className="flex items-center gap-2">
@@ -1139,7 +764,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>Machine à laver</p>
 
                             <div className="flex items-center gap-2">
@@ -1159,8 +784,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             </div>
                           </TableCell>
                         </TableRow>
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between font-medium sm:border-r">
                             <p>Toilettes séparées</p>
 
                             <div className="flex items-center gap-2">
@@ -1179,18 +804,18 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="hidden font-medium sm:flex items-center justify-between w-full"></TableCell>
+                          <TableCell className="hidden w-full items-center justify-between font-medium sm:flex"></TableCell>
                         </TableRow>
                       </div>
                     </TableCell>
                   </TableRow>
 
                   <TableRow className="">
-                    <TableCell className="font-medium w-full border-b space-y-3">
+                    <TableCell className="w-full space-y-3 border-b font-medium">
                       <p>Couchage</p>
                       <div className="border">
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Lit double</p>
 
                             <div className="flex items-center gap-2">
@@ -1209,7 +834,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>Canapé lit</p>
 
                             <div className="flex items-center gap-2">
@@ -1229,8 +854,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             </div>
                           </TableCell>
                         </TableRow>
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between font-medium sm:border-r">
                             <p>Lit simple</p>
 
                             <div className="flex items-center gap-2">
@@ -1249,18 +874,18 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="hidden font-medium sm:flex items-center justify-between w-full"></TableCell>
+                          <TableCell className="hidden w-full items-center justify-between font-medium sm:flex"></TableCell>
                         </TableRow>
                       </div>
                     </TableCell>
                   </TableRow>
 
                   <TableRow className="">
-                    <TableCell className="font-medium w-full border-b space-y-3">
+                    <TableCell className="w-full space-y-3 border-b font-medium">
                       <p>Cuisine</p>
                       <div className="border">
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Congélateur</p>
 
                             <div className="flex items-center gap-2">
@@ -1279,7 +904,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>Réfrigérateur</p>
 
                             <div className="flex items-center gap-2">
@@ -1299,8 +924,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             </div>
                           </TableCell>
                         </TableRow>
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Lave vaisselle</p>
 
                             <div className="flex items-center gap-2">
@@ -1319,7 +944,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>Plaques</p>
 
                             <div className="flex items-center gap-2">
@@ -1339,8 +964,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             </div>
                           </TableCell>
                         </TableRow>
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Four</p>
 
                             <div className="flex items-center gap-2">
@@ -1356,7 +981,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>Micro-ondes</p>
 
                             <div className="flex items-center gap-2">
@@ -1380,11 +1005,11 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                     </TableCell>
                   </TableRow>
                   <TableRow className="">
-                    <TableCell className="font-medium w-full border-b space-y-3">
+                    <TableCell className="w-full space-y-3 border-b font-medium">
                       <p>Ameublement</p>
                       <div className="border">
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Chaises</p>
 
                             <div className="flex items-center gap-2">
@@ -1403,7 +1028,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>Dressing</p>
 
                             <div className="flex items-center gap-2">
@@ -1423,8 +1048,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             </div>
                           </TableCell>
                         </TableRow>
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Bureau</p>
 
                             <div className="flex items-center gap-2">
@@ -1440,7 +1065,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>TV</p>
 
                             <div className="flex items-center gap-2">
@@ -1457,8 +1082,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             </div>
                           </TableCell>
                         </TableRow>
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Table</p>
 
                             <div className="flex items-center gap-2">
@@ -1474,7 +1099,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               />
                             </div>
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>Canapé</p>
 
                             <div className="flex items-center gap-2">
@@ -1502,8 +1127,8 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
               <p className="text-lg leading-none">Dépenses énergétiques</p>
               <Table>
                 <TableBody className="border">
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Nature du chauffage</p>
                       <input
                         className="w-fit rounded-full border-grayDK px-5 text-center"
@@ -1514,7 +1139,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         onChange={(e) => setEnergyExpenses((curr) => ({ ...curr, heating_system: e.target.value }))}
                       />
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Type de chauffage</p>
                       <input
                         className="w-fit rounded-full border-grayDK px-5 text-center"
@@ -1527,11 +1152,11 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                     </TableCell>
                   </TableRow>
                   <TableRow className="">
-                    <TableCell className="font-medium w-full border-b space-y-3">
+                    <TableCell className="w-full space-y-3 border-b font-medium">
                       <p>Consommation</p>
                       <div className="border">
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Lettre</p>
 
                             <input
@@ -1548,7 +1173,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               }
                             />
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>kWh/m2.an</p>
 
                             <input
@@ -1570,11 +1195,11 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                     </TableCell>
                   </TableRow>
                   <TableRow className="">
-                    <TableCell className="font-medium w-full border-b space-y-3">
+                    <TableCell className="w-full space-y-3 border-b font-medium">
                       <p>Emission</p>
                       <div className="border">
-                        <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                          <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                          <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Lettre</p>
 
                             <input
@@ -1591,7 +1216,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                               }
                             />
                           </TableCell>
-                          <TableCell className="font-medium flex items-center justify-between w-full">
+                          <TableCell className="flex w-full items-center justify-between font-medium">
                             <p>kg CO2/m2.an</p>
 
                             <input
@@ -1612,94 +1237,6 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-
-                  {/* <TableRow className="">
-                    <TableCell className="font-medium w-full flex flex-col  justify-between">
-                      <p>Diagnostic performance énergétique </p>
-                      <TableCell className="font-medium w-full space-y-3">
-                        <p>Consommation</p>
-                        <div className="border">
-                          <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                            <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
-                              <p>Lettre</p>
-
-                              <input
-                                className="w-fit rounded-full border-grayDK px-5 text-center"
-                                type="text"
-                                name="consumption_letter"
-                                placeholder="C"
-                                value={energyExpenses?.consumption?.letter || ""}
-                                onChange={(e) =>
-                                  setEnergyExpenses((curr) => ({
-                                    ...curr,
-                                    consumption: { ...curr.consumption, letter: e.target.value },
-                                  }))
-                                }
-                              />
-                            </TableCell>
-                            <TableCell className="font-medium flex items-center justify-between w-full">
-                              <p>kWh/m2.an</p>
-
-                              <input
-                                className="w-fit rounded-full border-grayDK px-5 text-center"
-                                type="number"
-                                name="consumption_number"
-                                placeholder="230"
-                                value={energyExpenses?.consumption?.number || ""}
-                                onChange={(e) =>
-                                  setEnergyExpenses((curr) => ({
-                                    ...curr,
-                                    consumption: { ...curr?.consumption, number: Number(e.target.value) },
-                                  }))
-                                }
-                              />
-                            </TableCell>
-                          </TableRow>
-                        </div>
-                      </TableCell>
-                      <TableCell className="font-medium w-full space-y-3">
-                        <p>Emission</p>
-                        <div className="border">
-                          <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                            <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
-                              <p>Lettre</p>
-
-                              <input
-                                className="w-fit rounded-full border-grayDK px-5 text-center"
-                                type="text"
-                                name="emission_letter"
-                                placeholder="D"
-                                value={energyExpenses?.emission?.letter || ""}
-                                onChange={(e) =>
-                                  setEnergyExpenses((curr) => ({
-                                    ...curr,
-                                    emission: { ...curr.emission, letter: e.target.value },
-                                  }))
-                                }
-                              />
-                            </TableCell>
-                            <TableCell className="font-medium flex items-center justify-between w-full">
-                              <p>kg CO2/m2.an</p>
-
-                              <input
-                                className="w-fit rounded-full border-grayDK px-5 text-center"
-                                type="number"
-                                name="emission_number"
-                                placeholder="38"
-                                value={energyExpenses?.emission?.number || ""}
-                                onChange={(e) =>
-                                  setEnergyExpenses((curr) => ({
-                                    ...curr,
-                                    emission: { ...curr?.emission, number: Number(e.target.value) },
-                                  }))
-                                }
-                              />
-                            </TableCell>
-                          </TableRow>
-                        </div>
-                      </TableCell>
-                    </TableCell>
-                  </TableRow> */}
                 </TableBody>
               </Table>
             </div>
@@ -1709,19 +1246,19 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
               <Table>
                 <TableBody className="border">
                   <TableRow className="bg-gray-50">
-                    <TableCell className="w-full border-b space-y-3 font-semibold">Son</TableCell>
+                    <TableCell className="w-full space-y-3 border-b font-semibold">Son</TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Double Vitrage</p>
                       <Switch
                         checked={measures?.double_glazing}
                         onCheckedChange={() => setMeasures((curr) => ({ ...curr, double_glazing: !curr.double_glazing }))}
                       />
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Intensité sonore fenêtres ouvertes</p>
-                      <div className="w-[100px] relative flex items-center font-bold">
+                      <div className="relative flex w-[100px] items-center font-bold">
                         <input
                           className="w-full rounded-full border-grayDK px-5"
                           min="0"
@@ -1737,10 +1274,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between font-medium sm:border-r">
                       <p>Intensité sonore fenêtres fermées</p>
-                      <div className="w-[100px] relative flex items-center font-bold">
+                      <div className="relative flex w-[100px] items-center font-bold">
                         <input
                           className="w-full rounded-full border-grayDK px-5"
                           min="0"
@@ -1755,17 +1292,17 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         <p className="absolute left-[50px]">dB</p>
                       </div>
                     </TableCell>
-                    <TableCell className="hidden font-medium sm:flex items-center justify-between w-full"></TableCell>
+                    <TableCell className="hidden w-full items-center justify-between font-medium sm:flex"></TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
               <Table>
                 <TableBody className="border">
                   <TableRow className="bg-gray-50">
-                    <TableCell className="w-full border-b space-y-3 font-semibold">Luminosité</TableCell>
+                    <TableCell className="w-full space-y-3 border-b font-semibold">Luminosité</TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Orientation principale</p>
                       <input
                         className="w-fit rounded-full border-grayDK px-5 text-center"
@@ -1776,9 +1313,9 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         onChange={(e) => setMeasures((curr) => ({ ...curr, main_orientation: e.target.value }))}
                       />
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Nombre de fenêtres</p>
-                      <div className="w-[80px] relative flex items-center font-bold">
+                      <div className="relative flex w-[80px] items-center font-bold">
                         <input
                           className="w-full rounded-full border-grayDK px-5 text-center"
                           min="0"
@@ -1791,25 +1328,25 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between font-medium sm:border-r">
                       <p>Appartement traversant</p>
                       <Switch
                         checked={measures?.openplan_apartment}
                         onCheckedChange={() => setMeasures((curr) => ({ ...curr, openplan_apartment: !curr.openplan_apartment }))}
                       />
                     </TableCell>
-                    <TableCell className="hidden font-medium sm:flex items-center justify-between w-full"></TableCell>
+                    <TableCell className="hidden w-full items-center justify-between font-medium sm:flex"></TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
               <Table>
                 <TableBody className="border">
                   <TableRow className="bg-gray-50">
-                    <TableCell className="w-full border-b space-y-3 font-semibold">Caractéristiques</TableCell>
+                    <TableCell className="w-full space-y-3 border-b font-semibold">Caractéristiques</TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Nature du vis-à-vis</p>
                       <input
                         className="w-fit rounded-full border-grayDK px-5 text-center"
@@ -1820,9 +1357,9 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         onChange={(e) => setMeasures((curr) => ({ ...curr, opposite_side_nature: e.target.value }))}
                       />
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Hauteur sous plafond</p>
-                      <div className="w-[100px] relative flex items-center">
+                      <div className="relative flex w-[100px] items-center">
                         <input
                           className="w-full rounded-full border-grayDK px-5"
                           min="0"
@@ -1836,10 +1373,10 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Distance au vis-à-vis</p>
-                      <div className="w-[100px] relative flex items-center">
+                      <div className="relative flex w-[100px] items-center">
                         <input
                           className="w-full rounded-full border-grayDK px-5"
                           min="0"
@@ -1854,7 +1391,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         <p className="absolute left-[60px]">m</p>
                       </div>
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Étage</p>
                       <input
                         className="w-[100px] rounded-full border-grayDK px-5 text-center"
@@ -1871,12 +1408,12 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
               <Table>
                 <TableBody className="border">
                   <TableRow className="bg-gray-50">
-                    <TableCell className="w-full border-b space-y-3 font-semibold">Caractéristiques</TableCell>
+                    <TableCell className="w-full space-y-3 border-b font-semibold">Caractéristiques</TableCell>
                   </TableRow>
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Taux d'humidité</p>
-                      <div className="w-[100px] relative flex items-center">
+                      <div className="relative flex w-[100px] items-center">
                         <input
                           className="w-full rounded-full border-grayDK px-5"
                           min="0"
@@ -1889,7 +1426,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                         <p className="absolute left-[60px]">%</p>
                       </div>
                     </TableCell>
-                    <TableCell className="font-medium flex items-center justify-between w-full"></TableCell>
+                    <TableCell className="flex w-full items-center justify-between font-medium"></TableCell>
                   </TableRow>
                 </TableBody>
               </Table>
@@ -1901,16 +1438,16 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
               <Table>
                 <TableBody className="border">
                   <TableRow className="bg-gray-50">
-                    <TableCell className="w-full border-b space-y-3 font-semibold">Metro</TableCell>
+                    <TableCell className="w-full space-y-3 border-b font-semibold">Metro</TableCell>
                   </TableRow>
 
                   {nearbyTransports?.map((transport, i) =>
                     transport?.type === PropertyTransportTypes.METRO ? (
                       <TableRow
-                        className="flex flex-col sm:flex-row items-center justify-between"
+                        className="flex flex-col items-center justify-between sm:flex-row"
                         key={`$metro-${transport?.line}-${i}`}
                       >
-                        <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                           <div className="space-y-2">
                             <p className="font-semibold">Ligne</p>
                             <p>{transport?.line}</p>
@@ -1924,18 +1461,18 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             <p>{transport?.distance}m</p>
                           </div>
                           <button
-                            className="text-red-500 font-bold mr-5"
+                            className="mr-5 font-bold text-red-500"
                             onClick={() => setNearbyTransports((curr) => curr.filter((_, index) => index !== i))}
                           >
                             Supprimer
                           </button>
                         </TableCell>
                       </TableRow>
-                    ) : null
+                    ) : null,
                   )}
 
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <div className="space-y-2">
                         <p>Ligne</p>
                         <input
@@ -1961,7 +1498,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                       <div className="space-y-2">
                         <p>Distance</p>
-                        <div className="w-[100px] relative flex items-center">
+                        <div className="relative flex w-[100px] items-center">
                           <input
                             className="w-full rounded-full border-grayDK px-5"
                             min="0"
@@ -1977,22 +1514,22 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
 
                       <button
                         onClick={() => setNearbyTransports((curr) => [...curr, { type: PropertyTransportTypes.METRO, ...metro }])}
-                        className="text-greenDK font-bold mr-5"
+                        className="mr-5 font-bold text-greenDK"
                       >
                         Ajouter
                       </button>
                     </TableCell>
                   </TableRow>
                   <TableRow className="bg-gray-50">
-                    <TableCell className="w-full border-b space-y-3 font-semibold">Bus</TableCell>
+                    <TableCell className="w-full space-y-3 border-b font-semibold">Bus</TableCell>
                   </TableRow>
                   {nearbyTransports?.map((transport, i) =>
                     transport?.type === PropertyTransportTypes.BUS ? (
                       <TableRow
-                        className="flex flex-col sm:flex-row items-center justify-between"
+                        className="flex flex-col items-center justify-between sm:flex-row"
                         key={`$bus-${transport?.line}-${i}`}
                       >
-                        <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                           <div className="space-y-2">
                             <p className="font-semibold">Ligne</p>
                             <p>{transport?.line}</p>
@@ -2006,18 +1543,18 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             <p>{transport?.distance}m</p>
                           </div>
                           <button
-                            className="text-red-500 font-bold mr-5"
+                            className="mr-5 font-bold text-red-500"
                             onClick={() => setNearbyTransports((curr) => curr.filter((_, index) => index !== i))}
                           >
                             Supprimer
                           </button>
                         </TableCell>
                       </TableRow>
-                    ) : null
+                    ) : null,
                   )}
 
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <div className="space-y-2">
                         <p>Ligne</p>
                         <input
@@ -2043,7 +1580,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                       <div className="space-y-2">
                         <p>Distance</p>
-                        <div className="w-[100px] relative flex items-center">
+                        <div className="relative flex w-[100px] items-center">
                           <input
                             className="w-full rounded-full border-grayDK px-5"
                             min="0"
@@ -2059,22 +1596,22 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
 
                       <button
                         onClick={() => setNearbyTransports((curr) => [...curr, { type: PropertyTransportTypes.BUS, ...bus }])}
-                        className="text-greenDK font-bold mr-5"
+                        className="mr-5 font-bold text-greenDK"
                       >
                         Ajouter
                       </button>
                     </TableCell>
                   </TableRow>
                   <TableRow className="bg-gray-50">
-                    <TableCell className="w-full border-b space-y-3 font-semibold">Train</TableCell>
+                    <TableCell className="w-full space-y-3 border-b font-semibold">Train</TableCell>
                   </TableRow>
                   {nearbyTransports?.map((transport, i) =>
                     transport?.type === PropertyTransportTypes.TRAIN ? (
                       <TableRow
-                        className="flex flex-col sm:flex-row items-center justify-between"
+                        className="flex flex-col items-center justify-between sm:flex-row"
                         key={`$train-${transport?.line}-${i}`}
                       >
-                        <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                        <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                           <div className="space-y-2">
                             <p className="font-semibold">Type</p>
                             <p>{transport?.train_type}</p>
@@ -2092,18 +1629,18 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                             <p>{transport?.distance}m</p>
                           </div>
                           <button
-                            className="text-red-500 font-bold mr-5"
+                            className="mr-5 font-bold text-red-500"
                             onClick={() => setNearbyTransports((curr) => curr.filter((_, index) => index !== i))}
                           >
                             Supprimer
                           </button>
                         </TableCell>
                       </TableRow>
-                    ) : null
+                    ) : null,
                   )}
 
-                  <TableRow className="flex flex-col sm:flex-row items-center justify-between">
-                    <TableCell className="font-medium flex items-center justify-between w-full border-b sm:border-b-0 sm:border-r">
+                  <TableRow className="flex flex-col items-center justify-between sm:flex-row">
+                    <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <div className="space-y-2">
                         <p>Type</p>
                         <input
@@ -2140,7 +1677,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                       </div>
                       <div className="space-y-2">
                         <p>Distance</p>
-                        <div className="w-[100px] relative flex items-center">
+                        <div className="relative flex w-[100px] items-center">
                           <input
                             className="w-full rounded-full border-grayDK px-5"
                             min="0"
@@ -2156,7 +1693,7 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
 
                       <button
                         onClick={() => setNearbyTransports((curr) => [...curr, { type: PropertyTransportTypes.TRAIN, ...train }])}
-                        className="text-greenDK font-bold mr-5"
+                        className="mr-5 font-bold text-greenDK"
                       >
                         Ajouter
                       </button>
@@ -2165,30 +1702,30 @@ export function AdminPropertyWebpage({ property }: { property: any }) {
                 </TableBody>
               </Table>
             </div>
-          </div>
+          </section>
         </div>
         <div className=" sticky top-0 min-w-[350px]">
-          <Card className="p-5 shadow-shadowDK space-y-5 w-full">
+          <Card className="w-full space-y-5 p-5 shadow-shadowDK">
             {propertyData?.published ? (
               <a
                 href={`/appartements/${propertyData?.webpage_slug}`}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="bg-greenDK py-3 text-white rounded-full w-full block text-center"
+                className="block w-full rounded-full bg-greenDK py-3 text-center text-white"
               >
                 Voir le logement
               </a>
             ) : null}
             <button
               className={classNames(
-                "bg-greenDK py-3 text-white rounded-full w-full",
-                propertyData?.published ? "bg-orangeDK text-white" : "bg-greenDK text-white"
+                "w-full rounded-full bg-greenDK py-3 text-white",
+                propertyData?.published ? "bg-orangeDK text-white" : "bg-greenDK text-white",
               )}
               onClick={publishProperty}
             >
               {propertyData?.published ? "Dépublier" : "Publier"}
             </button>
-            <button className={classNames("bg-greenDK py-3 text-white rounded-full w-full")} onClick={updateProperty}>
+            <button className={classNames("w-full rounded-full bg-greenDK py-3 text-white")} onClick={updateProperty}>
               Mettre à jour
             </button>
           </Card>

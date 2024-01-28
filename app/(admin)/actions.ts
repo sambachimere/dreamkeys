@@ -1,6 +1,6 @@
 "use server";
 
-import { deletePropertyMediaFiles } from "@/app/(admin)/supabase-admin";
+import { deletePropertyMediaFiles } from "@/services/admin/properties-service";
 import { revalidatePath } from "next/cache";
 
 export async function deletePropertyImage(imageFilePath) {

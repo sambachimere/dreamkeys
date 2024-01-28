@@ -92,7 +92,7 @@ export function AdminDashboardLayout({ session, children }) {
       router.push("/admin");
     } catch (error) {
       alert("Erreur lors de la mise à jour du dashboard actif");
-      console.log(error);
+      console.warn(error);
     }
   }
 

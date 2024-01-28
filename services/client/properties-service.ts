@@ -6,13 +6,16 @@ import { Profiles, getCurrentProfile, getProfileByUserId } from "./profile-servi
 import { Applications } from "./application-service";
 import { TenantFiles } from "./tenant-files-service";
 import { Tenants } from "./tenant-service";
-import { PropertyMedia } from "@/types/database/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 import { PropertiesDocuments } from "./properties-documents-service";
 import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
 import { generatePropertySlug } from "@/lib/utils";
+import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 
 const supabase = createClient();
 
+export type KeyOfProperties = keyof Properties["Row"];
+export type AttributesOfProperties = { [key in KeyOfProperties]?: Properties["Row"][key] };
 export type Properties = Database["public"]["Tables"]["properties"];
 export type PropertiesWithAllRelations = Properties["Row"] & {
   properties_documents?: PropertiesDocuments["Row"][];
@@ -123,7 +126,7 @@ export async function getUserPropertiesWithAllRelations(params: { userId: string
               )
             )
           )
-      `
+      `,
     )
     .eq("owner_id", params.userId)
     .order("created_at", { ascending: false });
@@ -157,7 +160,7 @@ export async function getUserPropertiesByIdWithAllRelations(params: {
               )
             )
           )
-      `
+      `,
     )
     .match({
       owner_id: params.userId,
@@ -344,7 +347,7 @@ export function getPropertyMediaSrc(propertyMedia: PropertyMedia) {
   return `${SUPABASE_PUBLIC_STORAGE_URL}/properties/${propertyMedia.image_filepath}`;
 }
 
-export async function getPropertyImagesUrlsFromStorage(propertyId) {
+export async function getPropertyImagesUrlsFromStorage(propertyId: Properties["Row"]["property_id"]) {
   if (!propertyId) return;
 
   const { data, error } = await supabase.storage.from("properties").list(String(propertyId));
@@ -354,17 +357,94 @@ export async function getPropertyImagesUrlsFromStorage(propertyId) {
     return;
   }
 
-  const images = data.map((file) => {
+  const images: PublicMediaFile[] = data.map((file) => {
     const filePath = `${propertyId}/${file.name}`;
-    const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyId}/${file.name}`;
-    return { filePath, url: _url };
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyId}/${file.name}`;
+    return { filePath, url: url };
   });
-
-  // console.log("getPropertyImagesUrlsFromStorage -> images", images);
 
   return images;
 }
 
+export async function getPublicPropertyPhotosFromStorage(propertyId: Properties["Row"]["property_id"]) {
+  if (!propertyId) return;
+
+  const folderPath = `${propertyId}/photos`;
+  const { data, error } = await supabase.storage.from("properties").list(folderPath);
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images: PublicMediaFile[] = data.map((file) => {
+    const filePath = `${folderPath}/${file.name}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${folderPath}/${file.name}`;
+    return { filePath, url: url };
+  });
+
+  return images;
+}
+
+export async function getPublicPropertyVirtualVisitsFromStorage(propertyId: Properties["Row"]["property_id"]) {
+  if (!propertyId) return;
+
+  const folderPath = `${propertyId}/virtual-visits`;
+  const { data, error } = await supabase.storage.from("properties").list(`${folderPath}`);
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images: PublicMediaFile[] = data.map((file) => {
+    const filePath = `${folderPath}/${file.name}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${folderPath}/${file.name}`;
+    return { filePath, url: url };
+  });
+
+  return images;
+}
+
+export async function getPublicPropertyVideosFromStorage(propertyId: Properties["Row"]["property_id"]) {
+  if (!propertyId) return;
+
+  const folderPath = `${propertyId}/videos`;
+  const { data, error } = await supabase.storage.from("properties").list(`${folderPath}`);
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images: PublicMediaFile[] = data.map((file) => {
+    const filePath = `${folderPath}/${file.name}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${folderPath}/${file.name}`;
+    return { filePath, url: url };
+  });
+
+  return images;
+}
+
+export async function getPublicPropertyPlansFromStorage(propertyId: Properties["Row"]["property_id"]) {
+  if (!propertyId) return;
+
+  const folderPath = `${propertyId}/plans`;
+  const { data, error } = await supabase.storage.from("properties").list(`${folderPath}`);
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images: PublicMediaFile[] = data.map((file) => {
+    const filePath = `${folderPath}/${file.name}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${folderPath}/${file.name}`;
+    return { filePath, url: url };
+  });
+
+  return images;
+}
 // TODO: move to supabase-admin.ts
 
 export async function getUserPropertiesByIdWithAllRelationsAdmin(params: { propertyId: Properties["Row"]["property_id"] }) {
@@ -382,7 +462,7 @@ export async function getUserPropertiesByIdWithAllRelationsAdmin(params: { prope
               )
             )
           )
-      `
+      `,
     )
     .eq("property_id", params.propertyId)
     .single();

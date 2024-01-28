@@ -1,12 +1,6 @@
+import { getMandateByPropertyId, getPropertiesByIdWithAllRelations } from "@/services/admin/properties-service";
+import { getSignatoriesByMandateId } from "@/services/admin/signatories-service";
 import { getSession } from "@/services/server/auth-service";
-import {
-  getPropertiesByIdWithAllRelations,
-  getMandateByPropertyId,
-  getProfileByUserId,
-  getSignatoriesByMandateId,
-  getAllPaymentsByPropertyId,
-  getValidatedApplicationForProperty,
-} from "@/app/(admin)/supabase-admin";
 import { AdminPropertyDocuments } from "./admin-property-documents";
 
 export default async function Page({ params }) {

@@ -912,6 +912,7 @@ export interface Database {
           created_at: string | null
           details: string | null
           energy_expenses: Json | null
+          featured: boolean | null
           floor: string | null
           floor_count: number | null
           floor_nb: number | null
@@ -939,6 +940,10 @@ export interface Database {
           property_manager_type: string | null
           property_medias: Json[] | null
           property_meta: Json | null
+          property_photos: Json[] | null
+          property_plans: Json[] | null
+          property_videos: Json[] | null
+          property_virtual_visits: Json[] | null
           publication_date: string | null
           published: boolean | null
           reference: number
@@ -967,6 +972,7 @@ export interface Database {
           created_at?: string | null
           details?: string | null
           energy_expenses?: Json | null
+          featured?: boolean | null
           floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null
@@ -994,6 +1000,10 @@ export interface Database {
           property_manager_type?: string | null
           property_medias?: Json[] | null
           property_meta?: Json | null
+          property_photos?: Json[] | null
+          property_plans?: Json[] | null
+          property_videos?: Json[] | null
+          property_virtual_visits?: Json[] | null
           publication_date?: string | null
           published?: boolean | null
           reference: number
@@ -1022,6 +1032,7 @@ export interface Database {
           created_at?: string | null
           details?: string | null
           energy_expenses?: Json | null
+          featured?: boolean | null
           floor?: string | null
           floor_count?: number | null
           floor_nb?: number | null
@@ -1049,6 +1060,10 @@ export interface Database {
           property_manager_type?: string | null
           property_medias?: Json[] | null
           property_meta?: Json | null
+          property_photos?: Json[] | null
+          property_plans?: Json[] | null
+          property_videos?: Json[] | null
+          property_virtual_visits?: Json[] | null
           publication_date?: string | null
           published?: boolean | null
           reference?: number

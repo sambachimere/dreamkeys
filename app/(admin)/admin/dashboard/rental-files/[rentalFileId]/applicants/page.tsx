@@ -1,6 +1,8 @@
 import { AdminTenantApplicantsPage } from "./admin-applicants";
 import { getSession } from "@/services/server/auth-service";
-import { getTenantFileById, getTenantsByTenantFileId, getGuarantorsByTenant } from "@/app/(admin)/supabase-admin";
+import { getGuarantorsByTenant } from "@/services/admin/guarantor-service";
+import { getTenantsByTenantFileId } from "@/services/admin/tenant-service";
+import { getTenantFileById } from "@/services/admin/tenant-files-service";
 
 export default async function Page({ params }) {
   const session = await getSession();
@@ -24,7 +26,7 @@ export default async function Page({ params }) {
           ...tenant,
           guarantors,
         };
-      })
+      }),
     );
   } catch (error) {
     console.error("An error occurred:", error);

@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Uppy from "@uppy/core";
 import { Dashboard } from "@uppy/react";
 import Tus from "@uppy/tus";
@@ -11,27 +9,42 @@ import "@uppy/dashboard/dist/style.min.css";
 const supabaseStorageURL = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/upload/resumable`;
 
 // Keep the Uppy instance outside of your component
-const uppy = new Uppy().use(Tus, {
-  endpoint: supabaseStorageURL,
-  headers: {
-    authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
-    apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  },
-  uploadDataDuringCreation: true,
-  chunkSize: 6 * 1024 * 1024,
-  allowedMetaFields: ["bucketName", "objectName", "contentType", "cacheControl"],
-});
+// const uppy = new Uppy().use(Tus, {
+//   endpoint: supabaseStorageURL,
+//   headers: {
+//     authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
+//     apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+//   },
+//   uploadDataDuringCreation: true,
+//   chunkSize: 6 * 1024 * 1024,
+//   allowedMetaFields: ["bucketName", "objectName", "contentType", "cacheControl"],
+// });
 
-export const UppyUploader = ({
-  bucketName,
-  folder,
-  onFilesUploaded,
-}: {
+export type UppyUploaderProps = {
+  id: string;
   bucketName: string;
   folder?: string;
-  onFilesUploaded: (filePaths: string[]) => void;
-}) => {
+  onFilesUploaded?: (filePaths: string[]) => void;
+};
+export function UppyUploader({ id, bucketName, folder, onFilesUploaded }: UppyUploaderProps) {
+  const [uppy] = useState(() =>
+    new Uppy().use(Tus, {
+      endpoint: supabaseStorageURL,
+      headers: {
+        authorization: `Bearer ${process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY}`,
+        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+      },
+      uploadDataDuringCreation: true,
+      chunkSize: 6 * 1024 * 1024,
+      allowedMetaFields: ["bucketName", "objectName", "contentType", "cacheControl"],
+    }),
+  );
+
   useEffect(() => {
+    uppy.setOptions({
+      id: id,
+    });
+
     uppy.on("file-added", (file) => {
       const supabaseMetadata = {
         bucketName: bucketName,
@@ -71,7 +84,7 @@ export const UppyUploader = ({
         }
       });
     });
-  }, []);
+  }, [id, bucketName, folder, onFilesUploaded]);
 
-  return <Dashboard uppy={uppy} height={275} showProgressDetails={true} />;
-};
+  return <Dashboard key={id} id={id} uppy={uppy} height={275} showProgressDetails={true} />;
+}

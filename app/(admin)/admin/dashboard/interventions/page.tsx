@@ -1,6 +1,6 @@
 import { AdminInterventionPage } from "./admin-intervention-page";
 import { getSession } from "@/services/server/auth-service";
-import { getInterventions } from "@/app/(admin)/supabase-admin";
+import { getInterventions } from "@/services/admin/intervention-service";
 
 export default async function Page() {
   const session = await getSession();

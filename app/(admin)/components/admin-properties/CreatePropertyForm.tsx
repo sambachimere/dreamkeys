@@ -2,7 +2,7 @@
 
 import { Properties, createProperties, uploadPropertyMediaFiles } from "@/services/client/properties-service";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { PropertyMedia } from "@/types/database/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 import { classNames } from "@/lib/classNames";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { useUser } from "@supabase/auth-helpers-react";

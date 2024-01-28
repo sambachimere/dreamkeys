@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
 import { HomeIcon, MapPinIcon, CurrencyEuroIcon, ArrowsPointingOutIcon, CalendarIcon } from "@heroicons/react/24/outline";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
@@ -25,6 +24,7 @@ import { Session } from "@supabase/supabase-js";
 import { Properties } from "@/services/client/properties-service";
 import { TenantFiles } from "@/services/client/tenant-files-service";
 import { AppartmentGalerySummary } from "@/components/views/appartments/appartment-details/appartment-galery-summary";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
 
 export type AppartementProps = {
   children?: React.ReactNode;
@@ -34,12 +34,14 @@ export type AppartementProps = {
   application: Applications["Row"];
 };
 export function Appartement({ session, property, tenantFile, application }: AppartementProps) {
-  const supabase = createClient();
+  const [selectedProperty, setSelectedProperty] = usePropertiesStore((state) => [
+    state.selectedProperty,
+    state.setSelectedProperty,
+  ]);
 
   const [propertyData, setPropertyData] = useState(property);
   const [applicationData, setApplicationData] = useState(application);
 
-  const [fileImages, setFileImages] = useState([]);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showApplicationModal, setShowApplicationModal] = useState(false);
 
@@ -63,6 +65,16 @@ export function Appartement({ session, property, tenantFile, application }: Appa
   });
 
   useEffect(() => {
+    if (!property) return;
+
+    setSelectedProperty(property);
+  }, [property]);
+
+  useEffect(() => {
+    _initIncludedEquipement();
+  }, [propertyData]);
+
+  async function _initIncludedEquipement() {
     const _includedEquipement = propertyData?.furniture_and_equipment?.["equipement"]
       ? Object.entries(propertyData?.furniture_and_equipment?.["equipement"]).filter(([key, value]) => value === true)
       : [];
@@ -104,31 +116,7 @@ export function Appartement({ session, property, tenantFile, application }: Appa
     setNonIncludedKitchen(_nonIncludedKitchen);
     setIncludedFurnishings(_includedFurnishings);
     setNonIncludedFurnishings(_nonIncludedFurnishings);
-
-    const fetchFileUrls = async () => {
-      // TODO: improve path
-      const { data, error } = await supabase.storage.from("properties").list(String(propertyData?.property_id));
-
-      // console.log("fetchFileImages 0", { data });
-
-      if (error) {
-        console.error(error.message);
-        return;
-      }
-
-      const images = data.map((file) => {
-        const filePath = `${propertyData?.property_id}/${file.name}`;
-        const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyData?.property_id}/${file.name}`;
-        return { filePath, url: _url };
-      });
-
-      // console.log("fetchFileImages images", { images });
-
-      setFileImages(images);
-    };
-
-    fetchFileUrls();
-  }, [propertyData]);
+  }
 
   function displayConsumption() {
     const consumption = propertyData?.energy_expenses?.["consumption"];
@@ -314,9 +302,13 @@ export function Appartement({ session, property, tenantFile, application }: Appa
     }
   }
 
+  if (!selectedProperty) {
+    return <p className="text-xl text-greenDK">Bien en cours de chargement...</p>;
+  }
+
   return (
     <div className="">
-      <AppartmentGalerySummary propertyData={propertyData} fileImages={fileImages} />
+      <AppartmentGalerySummary />
 
       <div className="mx-auto flex max-w-6xl gap-10 px-5 py-5 sm:py-10 2xl:px-0">
         <div className="w-full">

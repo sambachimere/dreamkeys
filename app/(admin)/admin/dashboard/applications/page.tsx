@@ -1,5 +1,5 @@
+import { getPropertiesWithApplicationsSummaries } from "@/services/admin/application-service";
 import { AdminPropertyWithApplicationsCard } from "./admin-property-with-applications-card";
-import { getPropertiesWithApplicationsSummaries } from "@/app/(admin)/supabase-admin";
 
 export default async function Page() {
   const propertiesWithApplicationsSummaries = await getPropertiesWithApplicationsSummaries();
@@ -14,7 +14,7 @@ export default async function Page() {
       {/* Properties list */}
       <div className="flex flex-col gap-4 py-8">
         {propertiesWithApplicationsSummaries.length === 0 ? (
-          <div className="border-l-8 rounded-md shadow-shadowDK mb-8 p-4 border-greenDK">
+          <div className="mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK">
             <h2 className="text-md">Aucunes candidatures en cours.</h2>
           </div>
         ) : (

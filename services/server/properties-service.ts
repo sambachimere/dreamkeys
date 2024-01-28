@@ -125,7 +125,7 @@ export async function getUserPropertiesWithAllRelations(params: { userId: Proper
               )
             )
           )
-      `
+      `,
     )
     .match({ owner_id: params.userId })
     .order("created_at", { ascending: false });
@@ -162,7 +162,7 @@ export async function getUserPropertyByIdWithAllRelations(params: {
               )
             )
           )
-      `
+      `,
     )
     .match({
       owner_id: params.userId,
@@ -177,7 +177,7 @@ export async function getUserPropertyByIdWithAllRelations(params: {
   return data as PropertiesWithAllRelations;
 }
 
-export async function getPropertyImagesUrlsFromStorage(propertyId) {
+export async function getPropertyImagesUrlsFromStorage(propertyId: Properties["Row"]["property_id"]) {
   const cookiesStore = cookies();
   const supabase = createClient(cookiesStore);
 
@@ -192,11 +192,103 @@ export async function getPropertyImagesUrlsFromStorage(propertyId) {
 
   const images = data.map((file) => {
     const filePath = `${propertyId}/${file.name}`;
-    const _url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyId}/${file.name}`;
-    return { filePath, url: _url };
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${propertyId}/${file.name}`;
+    return { filePath, url: url };
   });
 
   console.log("getPropertyImagesUrlsFromStorage -> images", images);
+
+  return images;
+}
+
+export async function getPublicPropertyPhotosFromStorage(propertyId: Properties["Row"]["property_id"]) {
+  const cookiesStore = cookies();
+  const supabase = createClient(cookiesStore);
+
+  if (!propertyId) return;
+
+  const folderPath = `${propertyId}/photos`;
+  const { data, error } = await supabase.storage.from("properties").list(`${folderPath}`);
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images = data.map((file) => {
+    const filePath = `${folderPath}/${file.name}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${folderPath}/${file.name}`;
+    return { filePath, url: url };
+  });
+
+  return images;
+}
+
+export async function getPublicPropertyVirtualVisitsFromStorage(propertyId: Properties["Row"]["property_id"]) {
+  const cookiesStore = cookies();
+  const supabase = createClient(cookiesStore);
+
+  if (!propertyId) return;
+
+  const folderPath = `${propertyId}/virtual-visits`;
+  const { data, error } = await supabase.storage.from("properties").list(`${folderPath}`);
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images = data.map((file) => {
+    const filePath = `${folderPath}/${file.name}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${folderPath}/${file.name}`;
+    return { filePath, url: url };
+  });
+
+  return images;
+}
+
+export async function getPublicPropertyVideosFromStorage(propertyId: Properties["Row"]["property_id"]) {
+  const cookiesStore = cookies();
+  const supabase = createClient(cookiesStore);
+
+  if (!propertyId) return;
+
+  const folderPath = `${propertyId}/videos`;
+  const { data, error } = await supabase.storage.from("properties").list(`${folderPath}`);
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images = data.map((file) => {
+    const filePath = `${folderPath}/${file.name}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${folderPath}/${file.name}`;
+    return { filePath, url: url };
+  });
+
+  return images;
+}
+
+export async function getPublicPropertyPlansFromStorage(propertyId: Properties["Row"]["property_id"]) {
+  const cookiesStore = cookies();
+  const supabase = createClient(cookiesStore);
+
+  if (!propertyId) return;
+
+  const folderPath = `${propertyId}/plans`;
+  const { data, error } = await supabase.storage.from("properties").list(`${folderPath}`);
+
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+
+  const images = data.map((file) => {
+    const filePath = `${folderPath}/${file.name}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${folderPath}/${file.name}`;
+    return { filePath, url: url };
+  });
 
   return images;
 }

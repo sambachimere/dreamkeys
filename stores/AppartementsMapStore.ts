@@ -138,6 +138,7 @@ export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
     }),
     {
       name: "AppartmentsMapStore",
-    }
-  )
+      store: "AppartmentsMapStore",
+    },
+  ),
 );

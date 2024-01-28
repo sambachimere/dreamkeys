@@ -125,9 +125,10 @@ module.exports = {
       },
       height: {
         header: "4rem",
+        "100dvh": "100dvh",
       },
-      height: {
-        header: "4rem",
+      width: {
+        "100dvw": "100dvw",
       },
     },
   },
