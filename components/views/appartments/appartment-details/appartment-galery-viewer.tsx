@@ -6,6 +6,7 @@ import { PlansIcon } from "@/components/UI/svg/plans-icon";
 import { cn } from "@/lib/utils";
 import { VirtualVisitIcon } from "@/components/UI/svg/virtual-visit-icon";
 import { VirtualVisitProps, VirtualVisit } from "@/components/UI/virtual-visit/virtual-visit";
+import { ArrowDownIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
 
 export type AppartmentGalerySummaryTabs = "photos" | "virtual-visits" | "plans" | "videos";
 export type GaleryViewerNavigationItem = {
@@ -122,18 +123,21 @@ export function AppartementGaleryViewer({
   return (
     show && (
       <div className="fixed left-0 top-0 z-10 h-100dvh w-100dvw bg-black bg-opacity-80 fill-white text-white">
-        <header className="fixed top-0 z-10 flex h-12 w-full items-end justify-center">
-          <button className="absolute right-0 top-0 p-2 hover:text-greenDK" onClick={() => setShow(false)}>
+        <header className="fixed top-0 z-10 flex h-12 w-full items-center justify-center">
+          <button className="absolute right-0 top-0 h-12 px-4 hover:text-greenDK" onClick={() => setShow(false)}>
             <XIcon />
           </button>
 
-          <div className="galery-viewer-mobile-navigation-toggler flex w-36 items-center justify-start gap-2 lg:hidden">
+          <div className="galery-viewer-mobile-navigation-toggler flex w-36 items-center justify-center gap-2 lg:hidden">
             <button
-              className="grid w-full grid-cols-[1fr_4fr] items-center justify-items-center gap-2 text-center lg:grid-cols-1"
+              className="relative grid w-full grid-cols-[1fr_4fr] items-center justify-items-center gap-2 text-center lg:grid-cols-1"
               onClick={() => setShowMobileNavigation(true)}
             >
-              <div className="h-6 w-6 lg:h-12 lg:w-12">{currentNavigationItem.icon}</div>
-              <p className="w-full text-left">{currentNavigationItem.label}</p>
+              <div className="h-6 w-6">{currentNavigationItem.icon}</div>
+              <p className="w-full">{currentNavigationItem.label}</p>
+              <div className="absolute -right-6">
+                <ChevronDownIcon className="h-4 w-4" />
+              </div>
             </button>
           </div>
         </header>

@@ -4,6 +4,7 @@ import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyVirtualVisit } from "@/types/database/Properties/PropertyVirtualVisit";
 import { RoomType } from "@/types/database/Properties/RoomType";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
+import { ChevronUpIcon } from "@heroicons/react/24/solid";
 import { useCallback, useMemo, useState } from "react";
 import { ReactPhotoSphereViewer } from "react-photo-sphere-viewer";
 import PulseLoader from "react-spinners/PulseLoader";
@@ -121,6 +122,9 @@ export function VirtualVisit({ images = [], isError = false, isLoading = false }
         <button className="flex w-full items-center justify-center gap-2" onClick={() => setShowMobileNavigation(true)}>
           <div className="h-6 w-6">{RoomIconMap[currentNavigationItem.type] || RoomIconMap[RoomType.Other]}</div>
           <p className="w-full">{currentNavigationItem.description || currentNavigationItem.filePath}</p>
+          <div className="absolute -right-6">
+            <ChevronUpIcon className="h-4 w-4" />
+          </div>
         </button>
       </div>
 

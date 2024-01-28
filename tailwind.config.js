@@ -133,6 +133,11 @@ module.exports = {
       width: {
         "100dvw": "100dvw",
       },
+      spacing: {
+        header: "4rem",
+        "100dvh": "100dvh",
+        "100dvw": "100dvw",
+      },
     },
   },
   safelist: [

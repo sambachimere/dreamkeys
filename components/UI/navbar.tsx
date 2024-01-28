@@ -57,7 +57,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
 
   return (
     <>
-      <Disclosure as="nav" className="fixed top-0 z-10 w-full bg-white drop-shadow-sm">
+      <Disclosure as="nav" className="fixed top-0 z-10 h-header w-full bg-white drop-shadow-sm">
         {({ open }) => (
           <>
             <div className={`mx-auto px-2 ${fullWidth ? "w-full px-10 sm:px-5" : "max-w-7xl px-5 2xl:px-0"}`}>

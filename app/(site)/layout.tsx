@@ -32,7 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={dmSans.className}>
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-      <body>
+      <body className="pt-header">
         <ReactQueryProvider>
           <Navbar userProfile={userProfile} />
           {children}

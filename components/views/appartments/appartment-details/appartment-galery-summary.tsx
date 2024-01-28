@@ -78,7 +78,7 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
           />
         ) : null}
 
-        <p className="absolute bottom-5 right-10 w-fit rounded-sm bg-white px-4 py-2 text-xl text-primary sm:right-11 md:hidden">
+        <p className="absolute bottom-5 right-10 aspect-video w-fit rounded-sm bg-white px-4 py-2 text-xl text-primary sm:right-11 md:hidden">
           1 / {fetchStoragePhotosQuery.data?.length}
         </p>
 

@@ -1,5 +1,5 @@
 import { getSession } from "@/services/server/auth-service";
-import { AppartmentsMap } from "./appartments-map";
+import { AppartmentsLayout } from "./appartments-layout";
 import { getCurrentProfile } from "@/services/client/profile-service";
 
 export default async function AppartmentLayout({ children }: { children: React.ReactNode }) {
@@ -13,7 +13,7 @@ export default async function AppartmentLayout({ children }: { children: React.R
     <div>
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-      <AppartmentsMap children={children} userProfile={userProfile} />
+      <AppartmentsLayout children={children} userProfile={userProfile} />
     </div>
   );
 }

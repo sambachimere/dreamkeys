@@ -3,9 +3,9 @@
 import { Navbar } from "@/components/UI/navbar";
 import { ClientSideWrapper } from "@/components/utils/ClientSideWrapper";
 
-export function AppartmentsMap({ children, userProfile }: { children: React.ReactNode; userProfile: any }) {
+export function AppartmentsLayout({ children, userProfile }: { children: React.ReactNode; userProfile: any }) {
   return (
-    <div>
+    <div className="pt-header">
       <Navbar fullWidth userProfile={userProfile} />
 
       <div className="relative h-[calc(100vh-4rem)]">
