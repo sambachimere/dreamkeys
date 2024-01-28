@@ -45,6 +45,7 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
     },
   });
 
+  // TODO maybe create a computed value automatically recalculated when selectedProperty changes
   /** Map of virtual visits filepath to description, used to sync storage with DB */
   const virtualVisitsFilepathToDataMap: { [filepath: string]: PropertyVirtualVisit } = useMemo(() => {
     if (!selectedProperty.property_virtual_visits) {

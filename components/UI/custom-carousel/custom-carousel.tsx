@@ -20,7 +20,6 @@ export function CustomCarousel({ slides, options }: CustomCarouselProps) {
   const [emblaThumbsRef, emblaThumbsApi] = useEmblaCarousel({
     containScroll: "keepSnaps",
     dragFree: true,
-
   });
 
   const onThumbClick = useCallback(
@@ -59,8 +58,8 @@ export function CustomCarousel({ slides, options }: CustomCarouselProps) {
           <div className="embla__container relative">
             {slides.map((slide) => (
               <div className="embla__slide" key={`custom-slide-${slide.imageSrc}`}>
-                <div className="embla__slide__number">
-                  <span>{slide.description}</span>
+                <div className="absolute right-0 top-0 m-2 rounded-sm bg-white px-4 py-2 font-semibold text-greenDK">
+                  {slide.description || "Autre"}
                 </div>
                 <img className="embla__slide__img" src={slide.imageSrc} alt="Your alt text" />
               </div>
@@ -76,7 +75,7 @@ export function CustomCarousel({ slides, options }: CustomCarouselProps) {
 
         <div className="embla-thumbs z-20 lg:absolute lg:-right-[calc(100dvw/8-2rem)] lg:top-1/2 lg:max-h-[500px] lg:-translate-y-1/2">
           <div className="embla-thumbs__viewport overflow-scroll lg:max-h-[500px]" ref={emblaThumbsRef}>
-            <div className="embla-thumbs__container lg:w-[calc(100dvw/8-1rem)] flex-row lg:flex-col">
+            <div className="embla-thumbs__container flex-row lg:w-[calc(100dvw/8-1rem)] lg:flex-col">
               {slides.map((slide, index) => (
                 <Thumb
                   key={`custom-thum-${slide.imageSrc}`}

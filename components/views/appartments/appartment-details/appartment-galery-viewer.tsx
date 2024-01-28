@@ -8,6 +8,8 @@ import { VirtualVisitIcon } from "@/components/UI/svg/virtual-visit-icon";
 import { VirtualVisitProps, VirtualVisit } from "@/components/UI/virtual-visit/virtual-visit";
 import { ArrowDownIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
 import { CustomCarousel } from "@/components/UI/custom-carousel/custom-carousel";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { PropertyPhoto } from "@/types/database/Properties/PropertyPhoto";
 
 export type AppartmentGalerySummaryTabs = "photos" | "virtual-visits" | "plans" | "videos";
 export type GaleryViewerNavigationItem = {
@@ -40,6 +42,7 @@ export function AppartementGaleryViewer({
   virtualVisitCarouselProps,
   plansCarouselProps,
 }: AppartementGaleryViewerProps) {
+  const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
   const [selectedTab, setSelectedTab] = useState(defaultTab);
   const [showMobileNavigation, setShowMobileNavigation] = useState(false);
 
@@ -70,6 +73,23 @@ export function AppartementGaleryViewer({
     ];
   }, [hasPhotos, hasVirtualVisits, hasPlans]);
 
+  // TODO maybe create a computed value automatically recalculated when selectedProperty changes
+  const propertyPhotosFilepathToDataMap = useMemo(() => {
+    const propertyPhotos = (selectedProperty?.property_photos || []) as PropertyPhoto[];
+
+    const propertyPhotosMap = propertyPhotos.reduce(
+      (acc, photo: PropertyPhoto) => {
+        return {
+          ...acc,
+          [photo.image_filepath]: photo,
+        };
+      },
+      {} as { [filepath: string]: PropertyPhoto },
+    );
+
+    return propertyPhotosMap;
+  }, [selectedProperty]);
+
   const currentNavigationItem = useMemo(() => {
     if (!navigationItems) return null;
     if (!selectedTab) return navigationItems[0];
@@ -94,7 +114,7 @@ export function AppartementGaleryViewer({
             slides={photosCarouselProps.images.map((image) => {
               return {
                 imageSrc: image.url,
-                description: image.filePath,
+                description: propertyPhotosFilepathToDataMap[image.filePath]?.description || "Autre",
               };
             })}
           />
@@ -107,7 +127,7 @@ export function AppartementGaleryViewer({
         setSelectedTab("photos");
         return null;
     }
-  }, [photosCarouselProps, selectedTab]);
+  }, [photosCarouselProps, selectedTab, propertyPhotosFilepathToDataMap]);
 
   const NavigationItems = useCallback(() => {
     return navigationItems.map((navItem) => (
