@@ -10,6 +10,7 @@ import { ArrowDownIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
 import { CustomCarousel } from "@/components/UI/custom-carousel/custom-carousel";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { PropertyPhoto } from "@/types/database/Properties/PropertyPhoto";
+import { PropertyPlan } from "@/types/database/Properties/PropertyPlan";
 
 export type AppartmentGalerySummaryTabs = "photos" | "virtual-visits" | "plans" | "videos";
 export type GaleryViewerNavigationItem = {
@@ -90,6 +91,23 @@ export function AppartementGaleryViewer({
     return propertyPhotosMap;
   }, [selectedProperty]);
 
+  // TODO maybe create a computed value automatically recalculated when selectedProperty changes
+  const propertyPlansFilepathToDataMap = useMemo(() => {
+    const propertyPlans = (selectedProperty?.property_plans || []) as PropertyPlan[];
+
+    const propertyPlansMap = propertyPlans.reduce(
+      (acc, plan: PropertyPlan) => {
+        return {
+          ...acc,
+          [plan.image_filepath]: plan,
+        };
+      },
+      {} as { [filepath: string]: PropertyPlan },
+    );
+
+    return propertyPlansMap;
+  }, [selectedProperty]);
+
   const currentNavigationItem = useMemo(() => {
     if (!navigationItems) return null;
     if (!selectedTab) return navigationItems[0];
@@ -108,21 +126,26 @@ export function AppartementGaleryViewer({
   const ViewerComponent = useCallback(() => {
     switch (selectedTab) {
       case "photos":
-        // return <ImageCarousel {...photosCarouselProps} />;
-        return (
-          <CustomCarousel
-            slides={photosCarouselProps.images.map((image) => {
-              return {
-                imageSrc: image.url,
-                description: propertyPhotosFilepathToDataMap[image.filePath]?.description || "Autre",
-              };
-            })}
-          />
-        );
+        const photosSlides = photosCarouselProps.images.map((image) => {
+          return {
+            imageSrc: image.url,
+            description: propertyPhotosFilepathToDataMap[image.filePath]?.description || "Autre",
+          };
+        });
+        return <CustomCarousel slides={photosSlides} />;
+
       case "virtual-visits":
         return <VirtualVisit {...virtualVisitCarouselProps} />;
+
       case "plans":
-        return <ImageCarousel {...plansCarouselProps} />;
+        const plansSlides = plansCarouselProps.images.map((image) => {
+          return {
+            imageSrc: image.url,
+            description: propertyPlansFilepathToDataMap[image.filePath]?.description || "Autre",
+          };
+        });
+        return <CustomCarousel slides={plansSlides} />;
+
       default:
         setSelectedTab("photos");
         return null;
