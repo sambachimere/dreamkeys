@@ -65,7 +65,7 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
   }
 
   return (
-    <div className="relative mx-auto mt-5 max-w-7xl px-4 sm:px-6 lg:mt-10">
+    <div className="relative mx-auto mt-5 aspect-[6/3] max-w-7xl px-4 sm:px-6 lg:mt-10">
       <div className="grid-cols-2 gap-5 md:grid">
         {fetchStoragePhotosQuery.data?.length > 0 ? (
           <img
@@ -78,7 +78,7 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
           />
         ) : null}
 
-        <p className="absolute bottom-5 right-10 aspect-video w-fit rounded-sm bg-white px-4 py-2 text-xl text-primary sm:right-11 md:hidden">
+        <p className="absolute bottom-5 right-10 w-fit rounded-sm bg-white px-4 py-2 text-xl text-primary sm:right-11 md:hidden">
           1 / {fetchStoragePhotosQuery.data?.length}
         </p>
 
@@ -91,7 +91,7 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
         <div className="hidden gap-5 sm:grid-cols-2 md:grid">
           {fetchStoragePhotosQuery.data.slice(1, 5).map((propertyImage, index) => (
             <img
-              className="h-full cursor-pointer rounded-sm object-cover"
+              className="h-full w-full cursor-pointer rounded-sm object-cover"
               key={`${selectedProperty?.address}-image-${index}`}
               alt={`${selectedProperty?.address} image ${index}`}
               src={`${propertyImage?.url}`}
