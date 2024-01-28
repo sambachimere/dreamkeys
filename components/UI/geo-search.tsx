@@ -2,16 +2,20 @@ import { getAutoCompleteSuggestions, getLookupDetails } from "@/services/client/
 import { Autocomplete } from "@/types/lib/HERE/autocomplete";
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { classNames } from "@/lib/classNames";
-import { use, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { Input } from "./input";
 
 export type GeoSearchProps = {
   onLookupResult?: (lookupResult: Lookup) => void;
   propertyAddres?: string;
+  className?: string;
+  inputClassname?: string;
+  placeholder?: string;
 };
 
 let _searchDebouncer: NodeJS.Timeout;
 
-export function GeoSearch({ onLookupResult, propertyAddres }: GeoSearchProps) {
+export function GeoSearch({ onLookupResult, propertyAddres, className, inputClassname, placeholder }: GeoSearchProps) {
   const currentAutocompleteController = useRef<AbortController | null>(null);
   const currentLookupController = useRef<AbortController | null>(null);
 
@@ -78,11 +82,11 @@ export function GeoSearch({ onLookupResult, propertyAddres }: GeoSearchProps) {
   }
 
   return (
-    <div className="relative w-full sm:w-96">
-      <input //
-        className="rounded-full w-full"
+    <div className={`relative w-full sm:w-96 ${className}`}>
+      <Input //
+        className={`rounded-full w-full border-[2px] border-[#172D45] focus-visible:ring-offset-0 focus-visible:ring-pinkDK/20 focus:border-pinkDK ${inputClassname}`}
         type="text"
-        placeholder="Rechercher une adresse, un lieu, ..."
+        placeholder={placeholder || "Rechercher une adresse, un lieu, ..."}
         value={searchText}
         onChange={(e) => handleSearch(e.target.value)}
       />
@@ -103,7 +107,7 @@ export function GeoSearch({ onLookupResult, propertyAddres }: GeoSearchProps) {
               key={result.id}
               className={classNames(
                 "flex flex-row justify-between items-center w-full py-3 px-4 cursor-pointer",
-                " hover:bg-greenDK hover:text-white"
+                " hover:bg-pinkDK hover:text-white"
               )}
               onClick={() => handleSelect(result)}
             >

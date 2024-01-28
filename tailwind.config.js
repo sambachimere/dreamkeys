@@ -21,9 +21,12 @@ module.exports = {
     },
     extend: {
       colors: {
-        darkBlueDK: "#1C2E41",
+        // darkBlueDK: "#1C2E41",
+        blackDK: "#222222",
+        darkBlueDK: "#172D45",
         orangeDK: "#D96051",
         greenDK: "#00b28e",
+        pinkDK: "#FF385D",
         grayDK: "#BCBCBC",
         lightGrayDK: "#E5E7EB",
         border: "hsl(var(--border))",

@@ -1,7 +1,9 @@
 import "@/styles/globals.css";
 
 import { Metadata } from "next";
+import { DM_Sans } from "next/font/google";
 import { Toaster as ReactHotToast } from "react-hot-toast";
+
 import { Toaster } from "@/components/UI/toaster";
 import { ReactQueryProvider } from "@/components/providers/react-query-provider";
 
@@ -49,9 +51,14 @@ export const metadata: Metadata = {
   },
 };
 
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  display: "swap",
+});
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={dmSans.className}>
       <body>
         <ReactQueryProvider>{children}</ReactQueryProvider>
         <Toaster />

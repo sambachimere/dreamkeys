@@ -41,6 +41,19 @@ export async function getAllProperties() {
   return data as Properties["Row"][];
 }
 
+export async function getFeaturedProperties() {
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select("*")
+    .match({ featured: true, published: true });
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as Properties["Row"][];
+}
+
 export async function getAvailablePropertiesByCoordinates(params: { mapBounds: LatLngBounds }) {
   const { mapBounds } = params;
 
@@ -445,6 +458,24 @@ export async function getPublicPropertyPlansFromStorage(propertyId: Properties["
 
   return images;
 }
+
+export async function getPropertyByReference(reference: string) {
+  try {
+    let { data, error } = await supabase.from("properties").select("*").match({ reference: reference, published: true });
+    // console.log("get property by reference -> data", data);
+
+    if (error) {
+      // console.log("error getting property by reference", error);
+      throw error;
+    }
+
+    return data as Properties["Row"][];
+  } catch (error) {
+    console.log("error getting property by reference", error);
+    throw error;
+  }
+}
+
 // TODO: move to supabase-admin.ts
 
 export async function getUserPropertiesByIdWithAllRelationsAdmin(params: { propertyId: Properties["Row"]["property_id"] }) {
