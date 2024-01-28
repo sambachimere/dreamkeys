@@ -9,6 +9,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AppartementGaleryViewer, AppartmentGalerySummaryTabs } from "./appartment-galery-viewer";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { Button } from "@/components/UI/button";
+import Image from "next/image";
 
 export type AppartmentGalerySummaryProps = {};
 export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
@@ -68,13 +69,17 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
     <div className="relative mx-auto mt-5 aspect-[6/3] max-w-7xl px-4 sm:px-6 lg:mt-10">
       <div className="grid-cols-2 gap-5 md:grid">
         {fetchStoragePhotosQuery.data?.length > 0 ? (
-          <img
+          <Image
             className="h-full cursor-pointer rounded-sm object-cover"
             alt={`${selectedProperty?.address} property image 1`}
             src={`${fetchStoragePhotosQuery.data[0]?.url}`}
+            width={1200}
+            height={720}
             onClick={() => {
               handleGaleryPhotoClick(1);
             }}
+            loading="eager"
+            priority
           />
         ) : null}
 
