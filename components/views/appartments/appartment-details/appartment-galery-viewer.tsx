@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { VirtualVisitIcon } from "@/components/UI/svg/virtual-visit-icon";
 import { VirtualVisitProps, VirtualVisit } from "@/components/UI/virtual-visit/virtual-visit";
 import { ArrowDownIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
+import { CustomCarousel } from "@/components/UI/custom-carousel/custom-carousel";
 
 export type AppartmentGalerySummaryTabs = "photos" | "virtual-visits" | "plans" | "videos";
 export type GaleryViewerNavigationItem = {
@@ -87,7 +88,17 @@ export function AppartementGaleryViewer({
   const ViewerComponent = useCallback(() => {
     switch (selectedTab) {
       case "photos":
-        return <ImageCarousel {...photosCarouselProps} />;
+        // return <ImageCarousel {...photosCarouselProps} />;
+        return (
+          <CustomCarousel
+            slides={photosCarouselProps.images.map((image) => {
+              return {
+                imageSrc: image.url,
+                description: image.filePath,
+              };
+            })}
+          />
+        );
       case "virtual-visits":
         return <VirtualVisit {...virtualVisitCarouselProps} />;
       case "plans":

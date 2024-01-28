@@ -1,4 +1,4 @@
-export type PropertyMedia = {
-  image_filepath: string;
-  description: string;
-}
+import { PropertyPhoto } from "./PropertyPhoto";
+import { PropertyPlan } from "./PropertyPlan";
+
+export type PropertyMedia = PropertyPhoto | PropertyPlan;

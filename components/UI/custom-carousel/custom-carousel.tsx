@@ -1,0 +1,95 @@
+"use client";
+
+import { useState, useEffect, useCallback } from "react";
+import { EmblaOptionsType } from "embla-carousel";
+import useEmblaCarousel from "embla-carousel-react";
+import { Thumb } from "./custom-carousel-button";
+import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/solid";
+
+type CustomCarouselProps = {
+  slides: {
+    imageSrc: string;
+    description: string;
+  }[];
+  options?: EmblaOptionsType;
+};
+
+export function CustomCarousel({ slides, options }: CustomCarouselProps) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [emblaMainRef, emblaMainApi] = useEmblaCarousel(options);
+  const [emblaThumbsRef, emblaThumbsApi] = useEmblaCarousel({
+    containScroll: "keepSnaps",
+    dragFree: true,
+
+  });
+
+  const onThumbClick = useCallback(
+    (index: number) => {
+      if (!emblaMainApi || !emblaThumbsApi) return;
+      emblaMainApi.scrollTo(index);
+    },
+    [emblaMainApi, emblaThumbsApi],
+  );
+
+  const onSelect = useCallback(() => {
+    if (!emblaMainApi || !emblaThumbsApi) return;
+    setSelectedIndex(emblaMainApi.selectedScrollSnap());
+    emblaThumbsApi.scrollTo(emblaMainApi.selectedScrollSnap());
+  }, [emblaMainApi, emblaThumbsApi, setSelectedIndex]);
+
+  useEffect(() => {
+    if (!emblaMainApi) return;
+    onSelect();
+    emblaMainApi.on("select", onSelect);
+    emblaMainApi.on("reInit", onSelect);
+  }, [emblaMainApi, onSelect]);
+
+  function scrollNext() {
+    emblaMainApi.scrollNext();
+  }
+
+  function scrollPrev() {
+    emblaMainApi.scrollPrev();
+  }
+
+  return (
+    <div className="relative flex h-full w-full items-center justify-center">
+      <div className="embla p-4">
+        <div className="embla__viewport" ref={emblaMainRef}>
+          <div className="embla__container relative">
+            {slides.map((slide) => (
+              <div className="embla__slide" key={`custom-slide-${slide.imageSrc}`}>
+                <div className="embla__slide__number">
+                  <span>{slide.description}</span>
+                </div>
+                <img className="embla__slide__img" src={slide.imageSrc} alt="Your alt text" />
+              </div>
+            ))}
+          </div>
+          <button className="absolute left-0 top-1/2 -translate-y-1/2 p-4 hover:text-greenDK" onClick={scrollPrev}>
+            <ChevronLeftIcon className="h-12" />
+          </button>
+          <button className="absolute right-0 top-1/2 -translate-y-1/2 p-4 hover:text-greenDK" onClick={scrollNext}>
+            <ChevronRightIcon className="h-12" />
+          </button>
+        </div>
+
+        <div className="embla-thumbs z-20 lg:absolute lg:-right-[calc(100dvw/8-2rem)] lg:top-1/2 lg:max-h-[500px] lg:-translate-y-1/2">
+          <div className="embla-thumbs__viewport overflow-scroll lg:max-h-[500px]" ref={emblaThumbsRef}>
+            <div className="embla-thumbs__container lg:w-[calc(100dvw/8-1rem)] flex-row lg:flex-col">
+              {slides.map((slide, index) => (
+                <Thumb
+                  key={`custom-thum-${slide.imageSrc}`}
+                  onClick={() => onThumbClick(index)}
+                  selected={index === selectedIndex}
+                  index={index}
+                  imgSrc={slide.imageSrc}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
