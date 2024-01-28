@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import { EmblaOptionsType } from "embla-carousel";
 import useEmblaCarousel from "embla-carousel-react";
 import { Thumb } from "./custom-carousel-button";
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/solid";
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "@heroicons/react/24/solid";
 
 type CustomCarouselProps = {
   slides: {
@@ -96,16 +96,16 @@ export function CustomCarousel({ slides, options }: CustomCarouselProps) {
               </div>
             ))}
           </div>
-          <button className="absolute left-0 top-1/2 -translate-y-1/2 p-4 hover:text-greenDK" onClick={scrollPrev}>
+          <button className="absolute left-0 top-1/2 -translate-y-1/2 p-4 hover:text-greenDK lg:hidden" onClick={scrollPrev}>
             <ChevronLeftIcon className="h-12" />
           </button>
-          <button className="absolute right-0 top-1/2 -translate-y-1/2 p-4 hover:text-greenDK" onClick={scrollNext}>
+          <button className="absolute right-0 top-1/2 -translate-y-1/2 p-4 hover:text-greenDK lg:hidden" onClick={scrollNext}>
             <ChevronRightIcon className="h-12" />
           </button>
         </div>
 
-        <div className="embla-thumbs z-20 lg:absolute lg:-right-[calc(100dvw/8-2rem)] lg:top-1/2 lg:max-h-[500px] lg:-translate-y-1/2">
-          <div className="embla-thumbs__viewport overflow-scroll lg:max-h-[500px]" ref={emblaThumbsRef}>
+        <div className="embla-thumbs relative z-20 lg:absolute lg:-right-[calc(100dvw/8-2rem)] lg:top-1/2 lg:max-h-[70dvh] lg:-translate-y-1/2">
+          <div className="embla-thumbs__viewport overflow-scroll lg:max-h-[70dvh]" ref={emblaThumbsRef}>
             <div className="embla-thumbs__container flex-row lg:w-[calc(100dvw/8-1rem)] lg:flex-col">
               {slides.map((slide, index) => (
                 <Thumb
@@ -118,6 +118,18 @@ export function CustomCarousel({ slides, options }: CustomCarouselProps) {
               ))}
             </div>
           </div>
+          <button
+            className="absolute -top-16 left-1/2 hidden -translate-x-1/2 p-4 hover:text-greenDK lg:block"
+            onClick={scrollPrev}
+          >
+            <ChevronUpIcon className="h-12" />
+          </button>
+          <button
+            className="absolute -bottom-16 left-1/2 hidden -translate-x-1/2 p-4 hover:text-greenDK lg:block"
+            onClick={scrollNext}
+          >
+            <ChevronDownIcon className="h-12" />
+          </button>
         </div>
       </div>
     </div>
