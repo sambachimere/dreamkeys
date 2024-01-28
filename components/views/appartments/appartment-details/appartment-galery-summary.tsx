@@ -66,7 +66,7 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
   }
 
   return (
-    <div className="relative mx-auto mt-5 aspect-[6/3] max-w-7xl px-4 sm:px-6 lg:mt-10">
+    <div className="relative mx-auto mt-5 max-w-7xl px-4 sm:px-6 lg:mt-10">
       <div className="grid-cols-2 gap-5 md:grid">
         {fetchStoragePhotosQuery.data?.length > 0 ? (
           <Image
