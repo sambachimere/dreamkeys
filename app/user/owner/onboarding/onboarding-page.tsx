@@ -34,7 +34,7 @@ import { ModalCompleteRentalManagementService } from "@/components/UI/Modal/moda
 import { Properties, createProperties, deleteProperties, updateProperties } from "@/services/client/properties-service";
 import toast from "react-hot-toast";
 import { updateMandate } from "@/services/client/mandates-service";
-import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/Properties/CreatePropertyForm";
+import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/views/properties/create-property-form";
 import { ContactModal } from "@/components/UI/Modal/contact-modal";
 
 export function OnboardingPage({ session, profile }) {

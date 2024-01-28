@@ -1,6 +1,6 @@
 import { SelectableCard } from "@/components/UI/SelectableCard";
-import { PhysicalPersonTenantForm } from "./PhysicalPersonTenantForm";
-import { CompanyTenantForm } from "./CompanyTenantForm";
+import { PhysicalPersonTenantForm } from "./physical-person-tenant-form";
+import { CompanyTenantForm } from "./company-tenant-form";
 import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 
 export function TenantInfosForm({

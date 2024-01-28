@@ -5,10 +5,10 @@ import { ReactElement, useEffect, useState } from "react";
 import Link from "next/link";
 import { toast } from "react-hot-toast";
 
-import { PropertyManagerInfosForm } from "@/components/Properties/Transfer/PropertyManagerInfosForm";
+import { PropertyManagerInfosForm } from "@/components/views/properties/transfer/property-manager-infos-form";
 
-import { MandatesTermination } from "@/components/Properties/Transfer/MandatesTermination";
-import { SendingDocuments } from "@/components/Properties/Transfer/SendingDocuments";
+import { MandatesTermination } from "@/components/views/properties/transfer/mandates-termination";
+import { SendingDocuments } from "@/components/views/properties/transfer/sending-documents";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { updatePropertyDocuments, uploadPropertyDocumentMediaFile } from "@/services/client/properties-documents-service";
 import { PropertiesWithAllRelations, updateProperties } from "@/services/client/properties-service";

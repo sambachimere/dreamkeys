@@ -1,12 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MagnifyingGlassIcon, PlusIcon } from "@heroicons/react/24/outline";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/20/solid";
+import {  PlusIcon } from "@heroicons/react/24/outline";
 
-import { CreatePropertyModal } from "@/components/UI/Modal/CreatePropertyModal";
-import { PropertyCard } from "@/components/Properties/PropertyCard";
-import { Loader } from "@/components/UI/Loader/Loader";
+import { PropertyCard } from "@/components/views/properties/property-card";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import Link from "next/link";
 

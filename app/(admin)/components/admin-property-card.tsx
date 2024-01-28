@@ -11,8 +11,8 @@ import {
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { PropertyDocumentStatus } from "@/components/Properties/PropertyDocumentStatus";
-import { InfosStatusBadge } from "@/components/Properties/InfosStatusBadge";
+import { PropertyDocumentStatus } from "@/components/views/properties/property-document-status";
+import { InfosStatusBadge } from "@/components/views/properties/infos-status-badge";
 
 export type PropertyCardProps = {
   property: PropertiesWithAllRelations;

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
-import { DocumentData, UploadDocumentMediaFile } from "./UploadDocumentMediaFile";
+import { DocumentData, UploadDocumentMediaFile } from "./upload-document-media-file";
 import { DOCUMENTS_MEDIAS_STATIC_DATA } from "@/lib/PropertyManagementTransferUtils";
 import { MediaWithDescription, MediaWithDescriptionAndFile } from "@/types/database/MediaWithDescription";
 import { usePropertiesStore } from "@/stores/PropertiesStore";

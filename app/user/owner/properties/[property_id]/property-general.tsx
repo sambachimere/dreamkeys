@@ -7,7 +7,7 @@ import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCi
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
-import { InfosStatusBadge } from "../../../../../components/Properties/InfosStatusBadge";
+import { InfosStatusBadge } from "../../../../../components/views/properties/infos-status-badge";
 import {
   DocumentStatus,
   getDocumentStatusCount,

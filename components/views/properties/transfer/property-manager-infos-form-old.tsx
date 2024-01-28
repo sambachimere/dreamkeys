@@ -1,6 +1,6 @@
 import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
-import { SelectableCard } from "../../UI/SelectableCard";
-import { AgencyForm } from "./AgencyForm";
+import { SelectableCard } from "../../../UI/SelectableCard";
+import { AgencyForm } from "./agency-form";
 
 export function PropertyManagerInfosForm({
   propertyManagerTypes,

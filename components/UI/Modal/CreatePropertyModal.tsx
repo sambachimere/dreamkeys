@@ -1,7 +1,7 @@
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { Dispatch, SetStateAction } from "react";
 import { Modal } from "./Modal";
-import { CreatePropertyForm } from "@/components/Properties/CreatePropertyForm";
+import { CreatePropertyForm } from "@/components/views/properties/create-property-form";
 
 type Props = {
   onXMarkIconClick: (e) => void;

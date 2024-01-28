@@ -39,7 +39,7 @@ import {
   guarantorSituationsData,
   guarantorTypesData,
 } from "@/lib/GuarantorUtils";
-import { GuarantorInfosForm } from "@/components/TenantFiles/GuarantorForms/GuarantorInfosForm";
+import { GuarantorInfosForm } from "@/components/views/tenant-files/guarantor-forms/guarantor-infos-form";
 import { GuarantorNationalities } from "@/types/database/Guarantor/GuarantorNationalities";
 import { GuarantorTypes } from "@/types/database/Guarantor/GuarantorTypes";
 

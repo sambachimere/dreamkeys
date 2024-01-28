@@ -1,9 +1,9 @@
 import { SelectableCard } from "@/components/UI/SelectableCard";
-import { PhysicalPersonGuarantorForm } from "../../../components/TenantFiles/GuarantorForms/PhysicalPersonGuarantorForm";
-import { CompanyGuarantorForm } from "../../../components/TenantFiles/GuarantorForms/CompanyGuarantorForm";
+import { PhysicalPersonGuarantorForm } from "../../../components/views/tenant-files/guarantor-forms/physical-person-guarantor-form";
+import { CompanyGuarantorForm } from "../../../components/views/tenant-files/guarantor-forms/company-guarantor-form";
 import { GuarantorTypes } from "@/types/database/Guarantor/GuarantorTypes";
 import { useEffect } from "react";
-import { ThirdPartyGuarantorForm } from "../../../components/TenantFiles/GuarantorForms/ThirdPartyGuarantorForm";
+import { ThirdPartyGuarantorForm } from "../../../components/views/tenant-files/guarantor-forms/third-party-guarantor-form";
 import { AdminPhysicalPersonGuarantorForm } from "./admin-physical-person-guarantor-form";
 import { AdminCompanyGuarantorForm } from "./admin-company-guarantor-form";
 import { AdminThirdPartyGuarantorForm } from "./admin-third-party-guarantor-form";

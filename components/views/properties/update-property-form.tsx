@@ -18,7 +18,7 @@ import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 import { classNames } from "@/lib/classNames";
 import { Switch } from "@/components/UI/switch";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { Loader } from "../UI/Loader/Loader";
+import { Loader } from "../../UI/Loader/Loader";
 
 type UpdatePropertyFormProps = {
   children?: React.ReactNode;

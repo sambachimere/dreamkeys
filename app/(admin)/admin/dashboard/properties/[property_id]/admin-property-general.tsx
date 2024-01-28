@@ -19,7 +19,7 @@ import { classNames } from "@/lib/classNames";
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { validateMandateSignature } from "@/services/client/mandates-service";
 import { updateUserProfileByUserId, validateOnboarding } from "@/services/client/profile-service";
-import { InfosStatusBadge } from "@/components/Properties/InfosStatusBadge";
+import { InfosStatusBadge } from "@/components/views/properties/infos-status-badge";
 import { useToast } from "@/components/UI/use-toast";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { CreatePropertyRoutes } from "@/app/user/owner/properties/create/create-property-layout";

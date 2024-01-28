@@ -1,9 +1,8 @@
 import { SelectableCard } from "@/components/UI/SelectableCard";
-import { PhysicalPersonGuarantorForm } from "../GuarantorForms/PhysicalPersonGuarantorForm";
-import { CompanyGuarantorForm } from "../GuarantorForms/CompanyGuarantorForm";
 import { GuarantorTypes } from "@/types/database/Guarantor/GuarantorTypes";
-import { useEffect } from "react";
-import { ThirdPartyGuarantorForm } from "./ThirdPartyGuarantorForm";
+import { ThirdPartyGuarantorForm } from "./third-party-guarantor-form";
+import { CompanyGuarantorForm } from "./company-guarantor-form";
+import { PhysicalPersonGuarantorForm } from "./physical-person-guarantor-form";
 
 export function GuarantorInfosForm({
   currentGuarantorForm,
@@ -16,10 +15,10 @@ export function GuarantorInfosForm({
   handleSubmit,
 }) {
   return (
-    <form onSubmit={handleSubmit} className="shadow-shadowDK rounded-[8px]">
-      <div className="p-10 space-y-5">
+    <form onSubmit={handleSubmit} className="rounded-[8px] shadow-shadowDK">
+      <div className="space-y-5 p-10">
         <p className="font-semibold sm:leading-none">Quelle est la nature de ce garant ?</p>
-        <div className="grid sm:grid-cols-3 gap-5 sm:gap-10">
+        <div className="grid gap-5 sm:grid-cols-3 sm:gap-10">
           {guarantorTypes.map((guarantorType) => (
             <SelectableCard
               key={guarantorType.id}

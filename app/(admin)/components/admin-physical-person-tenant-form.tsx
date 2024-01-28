@@ -1,5 +1,5 @@
 import { SelectableCard } from "../../../components/UI/SelectableCard";
-import { ProfessionalSituationForm } from "../../../components/TenantFiles/TenantForms/ProfessionalSituationForm";
+import { ProfessionalSituationForm } from "../../../components/views/tenant-files/tenant-forms/professional-situation-form";
 import { AdminProfessionalSituationForm } from "./admin-professional-situation-form";
 import { TenantNationalities } from "@/types/database/Tenant/TenantNationalities";
 import { formatDate } from "@/lib/utils";

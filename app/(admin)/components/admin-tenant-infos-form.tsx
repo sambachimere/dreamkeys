@@ -1,8 +1,8 @@
 import { SelectableCard } from "@/components/UI/SelectableCard";
-import { PhysicalPersonTenantForm } from "../../../components/TenantFiles/TenantForms/PhysicalPersonTenantForm";
+import { PhysicalPersonTenantForm } from "../../../components/views/tenant-files/tenant-forms/physical-person-tenant-form";
 import { AdminPhysicalPersonTenantForm } from "@/app/(admin)/components/admin-physical-person-tenant-form";
 import { AdminCompanyTenantForm } from "@/app/(admin)/components/admin-company-tenant-form";
-import { CompanyTenantForm } from "../../../components/TenantFiles/TenantForms/CompanyTenantForm";
+import { CompanyTenantForm } from "../../../components/views/tenant-files/tenant-forms/company-tenant-form";
 import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 
 export function AdminTenantInfosForm({

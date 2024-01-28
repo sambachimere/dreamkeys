@@ -10,7 +10,7 @@ import { userTypesData, numOfPropertiesData } from "@/lib/OwnerOnboardingUtils";
 import { UserTypes } from "@/types/database/UserTypes";
 import { NumOfProperties } from "@/types/database/OwnerOnboarding/NumOfProperties";
 import { createProperties } from "@/services/client/properties-service";
-import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/Properties/CreatePropertyForm";
+import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/views/properties/create-property-form";
 import { Properties } from "@/services/client/properties-service";
 import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { useToast } from "@/components/UI/use-toast";

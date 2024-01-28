@@ -22,9 +22,10 @@ export function NewsletterForm() {
         email: "",
       });
     } else {
-      setStatus({
+      setStatus((curr) => ({
+        ...curr,
         info: { error: true, msg: msg },
-      });
+      }));
     }
   };
   const handleOnChange = (e) => {
@@ -57,7 +58,7 @@ export function NewsletterForm() {
 
   return (
     <main className="w-full">
-      <form onSubmit={handleOnSubmit} className="flex flex-col sm:flex-row text-2xl text-[#D96051] mx-5">
+      <form onSubmit={handleOnSubmit} className="mx-5 flex flex-col text-2xl text-[#D96051] sm:flex-row">
         <input
           id="email"
           type="email"
@@ -66,13 +67,13 @@ export function NewsletterForm() {
           onChange={handleOnChange}
           required
           value={inputs.email}
-          className="w-full border border-[#D96051] bg-white px-4 py-2 text-center xl:text-start text-[#D96051] focus:text-[#D96051] focus:outline-none focus:ring-2 focus:ring-[#D96051] focus:border-transparent"
+          className="w-full border border-[#D96051] bg-white px-4 py-2 text-center text-[#D96051] focus:border-transparent focus:text-[#D96051] focus:outline-none focus:ring-2 focus:ring-[#D96051] xl:text-start"
         />
 
         <button
           type="submit"
           disabled={status.submitting}
-          className="w-full sm:w-fit cursor-pointer border border-[#D96051] bg-[#D96051] px-4 py-2 text-white hover:text-white hover:bg-[#D96051] focus:outline-none focus:ring-2 focus:ring-[#D96051] focus:border-transparent"
+          className="w-full cursor-pointer border border-[#D96051] bg-[#D96051] px-4 py-2 text-white hover:bg-[#D96051] hover:text-white focus:border-transparent focus:outline-none focus:ring-2 focus:ring-[#D96051] sm:w-fit"
         >
           {!status.submitting ? (!status.submitted ? "Envoyer" : "Envoyé") : "En cours d'envoi..."}
         </button>

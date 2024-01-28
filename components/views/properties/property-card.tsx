@@ -4,8 +4,8 @@ import { useState, useEffect } from "react";
 import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
 import { getProfileLastUnsignedMandate } from "@/services/client/mandates-service";
 
-import { PropertyDocumentStatus } from "./PropertyDocumentStatus";
-import { InfosStatusBadge } from "./InfosStatusBadge";
+import { PropertyDocumentStatus } from "./property-document-status";
+import { InfosStatusBadge } from "./infos-status-badge";
 import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 import {
   CheckCircleIcon,

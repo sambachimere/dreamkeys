@@ -42,7 +42,7 @@ import Link from "next/link";
 import { useState, useEffect, useMemo, useRef } from "react";
 import toast from "react-hot-toast";
 import { Loader } from "../../../../../../components/UI/Loader/Loader";
-import { UpdatePropertyForm } from "../../../../../../components/Properties/UpdatePropertyForm";
+import { UpdatePropertyForm } from "../../../../../../components/views/properties/update-property-form";
 import { Modal } from "../../../../../../components/UI/Modal/Modal";
 // import { useSession, useUser } from "@supabase/auth-helpers-react";
 import { Session } from "@supabase/supabase-js";

@@ -12,7 +12,7 @@ import {
   updateTenant,
   uploadTenantDocumentMediaFiles,
 } from "@/services/client/tenant-service";
-import { TenantInfosForm } from "@/components/TenantFiles/TenantForms/TenantInfosForm";
+import { TenantInfosForm } from "@/components/views/tenant-files/tenant-forms/tenant-infos-form";
 import { TenantTypes } from "@/types/database/Tenant/TenantTypes";
 import { TenantNationalities } from "@/types/database/Tenant/TenantNationalities";
 import {
@@ -39,12 +39,12 @@ import {
   guarantorSituationsData,
   guarantorTypesData,
 } from "@/lib/GuarantorUtils";
-import { GuarantorInfosForm } from "@/components/TenantFiles/GuarantorForms/GuarantorInfosForm";
+import { GuarantorInfosForm } from "@/components/views/tenant-files/guarantor-forms/guarantor-infos-form";
 import { GuarantorNationalities } from "@/types/database/Guarantor/GuarantorNationalities";
 import { GuarantorTypes } from "@/types/database/Guarantor/GuarantorTypes";
 
 import { MediaWithDescription } from "@/types/database/MediaWithDescription";
-import { ApplicantDocumentMediaFile } from "@/components/TenantFiles/ApplicantDocumentMedia";
+import { ApplicantDocumentMediaFile } from "@/components/views/tenant-files/applicant-document-media";
 import { TenantDocumentsFolders } from "@/types/database/Tenant/TenantDocumentsFolders";
 import { GuarantorDocumentsFolders } from "@/types/database/Guarantor/GuarantorDocumentsFolders";
 import { LeaveCurrentPageModal } from "@/components/UI/Modal/LeaveCurrentPageModal";

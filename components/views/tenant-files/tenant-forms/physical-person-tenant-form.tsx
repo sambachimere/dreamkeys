@@ -1,32 +1,29 @@
+import { SelectableCard } from "../../../UI/SelectableCard";
+import { ProfessionalSituationForm } from "./professional-situation-form";
+
 import { formatDateFromDbToInput } from "@/lib/utils";
-import { SelectableCard } from "../../UI/SelectableCard";
-import { ProfessionalSituationForm } from "../TenantForms/ProfessionalSituationForm";
 
 type Props = {
   formData: any;
-  guarantorSituations: any;
-  guarantorNationalities: any;
-  guarantorResidencePermitDurations: any;
-  handleGuarantorChange: any;
-  handleOnSelectableGuarantorCardClick: any;
+  tenantSituations: any;
+  tenantNationalities: any;
+  tenantResidencePermitDurations: any;
+  handleTenantChange: any;
+  handleOnSelectableTenantCardClick: any;
 };
 
-export function PhysicalPersonGuarantorForm({
+export function PhysicalPersonTenantForm({
   formData,
-  guarantorSituations,
-  guarantorNationalities,
-  guarantorResidencePermitDurations,
-  handleGuarantorChange,
-  handleOnSelectableGuarantorCardClick,
+  tenantSituations,
+  tenantNationalities,
+  tenantResidencePermitDurations,
+  handleTenantChange,
+  handleOnSelectableTenantCardClick,
 }: Props) {
-  // useEffect(() => {
-  //   // console.log("formData", formData);
-  // }, [formData]);
-
   return (
     <>
       <div className="px-10 pb-10 space-y-5">
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Prénom</label>
             <input
@@ -34,7 +31,7 @@ export function PhysicalPersonGuarantorForm({
               name="firstname"
               placeholder="Paul"
               value={formData?.firstname}
-              onChange={handleGuarantorChange}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
@@ -45,12 +42,12 @@ export function PhysicalPersonGuarantorForm({
               name="lastname"
               placeholder="Dupont"
               value={formData?.lastname}
-              onChange={handleGuarantorChange}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Adresse e-mail</label>
             <input
@@ -58,7 +55,7 @@ export function PhysicalPersonGuarantorForm({
               name="email"
               placeholder="paul.dupont@mail.com"
               value={formData?.email}
-              onChange={handleGuarantorChange}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
@@ -69,19 +66,19 @@ export function PhysicalPersonGuarantorForm({
               name="phone_number"
               placeholder="0605040302"
               value={formData?.phone_number}
-              onChange={handleGuarantorChange}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex item-center space-x-10">
+        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Lieu de naissance</label>
             <input
               type="text"
               name="place_of_birth"
               value={formData?.place_of_birth}
-              onChange={handleGuarantorChange}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
@@ -91,7 +88,7 @@ export function PhysicalPersonGuarantorForm({
               type="date"
               name="date_of_birth"
               value={formData?.date_of_birth ? formatDateFromDbToInput(formData.date_of_birth) : ""}
-              onChange={handleGuarantorChange}
+              onChange={handleTenantChange}
               className="rounded-full w-full border border-grayDK"
             />
           </div>
@@ -100,7 +97,7 @@ export function PhysicalPersonGuarantorForm({
 
       <hr />
       <div className="p-10 space-y-5">
-        <ProfessionalSituationForm formData={formData} handleChange={handleGuarantorChange} />
+        <ProfessionalSituationForm formData={formData} handleChange={handleTenantChange} />
       </div>
       <hr />
       <div className="p-10 space-y-5">
@@ -111,7 +108,7 @@ export function PhysicalPersonGuarantorForm({
               name="additional_informations"
               rows={5}
               value={formData?.additional_informations}
-              onChange={handleGuarantorChange}
+              onChange={handleTenantChange}
               className="rounded-[8px] w-full border border-grayDK"
               placeholder="Présentez-nous ce locataire et son projet de location ! (activité professionnelle, raisons de l’emménagement, etc.) DreamKeys accorde une grande importance au projet de vie de ses locataires."
             />
@@ -120,54 +117,54 @@ export function PhysicalPersonGuarantorForm({
       </div>
       <hr />
       <div className="p-10 space-y-5">
-        <p className="font-semibold leading-none">Quelle est la situation du garant ?</p>
-        <div className="grid grid-cols-3 gap-10 pb-5">
-          {guarantorSituations.map((guarantorSituation) => (
+        <p className="font-semibold sm:leading-none">Quelle est la situation du locataire ?</p>
+        <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+          {tenantSituations.map((flatTenantSituation) => (
             <SelectableCard
-              key={guarantorSituation?.id}
-              handleOnCardClick={() => handleOnSelectableGuarantorCardClick("guarantorSituation", guarantorSituation.id)}
-              name={guarantorSituation?.name}
-              selected={guarantorSituation?.selected}
-              SVGWidth={guarantorSituation?.SVGWidth}
-              useTailwind={guarantorSituation.useTailwind}
+              key={flatTenantSituation?.id}
+              handleOnCardClick={() => handleOnSelectableTenantCardClick("tenantSituation", flatTenantSituation.id)}
+              name={flatTenantSituation?.name}
+              selected={flatTenantSituation?.selected}
+              SVGWidth={flatTenantSituation?.SVGWidth}
+              useTailwind={flatTenantSituation.useTailwind}
             >
-              {guarantorSituation?.selected ? guarantorSituation?.selectedSVG : guarantorSituation?.SVG}
+              {flatTenantSituation?.selected ? flatTenantSituation?.selectedSVG : flatTenantSituation?.SVG}
             </SelectableCard>
           ))}
         </div>
-        <p className="font-semibold leading-none">Quelle est la nationalité du garant ?</p>
-        <div className="grid grid-cols-3 gap-10 pb-5">
-          {guarantorNationalities.map((guarantorNationality) => (
+        <p className="font-semibold sm:leading-none">Quelle est la nationalité du locataire ?</p>
+        <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+          {tenantNationalities.map((flatTenantNationality) => (
             <SelectableCard
-              key={guarantorNationality.id}
-              handleOnCardClick={() => handleOnSelectableGuarantorCardClick("guarantorNationality", guarantorNationality.id)}
-              name={guarantorNationality.name}
-              selected={guarantorNationality.selected}
-              SVGWidth={guarantorNationality.SVGWidth}
+              key={flatTenantNationality.id}
+              handleOnCardClick={() => handleOnSelectableTenantCardClick("tenantNationality", flatTenantNationality.id)}
+              name={flatTenantNationality.name}
+              selected={flatTenantNationality.selected}
+              SVGWidth={flatTenantNationality.SVGWidth}
             >
-              {guarantorNationality.selected ? guarantorNationality.selectedSVG : guarantorNationality.SVG}
+              {flatTenantNationality.selected ? flatTenantNationality.selectedSVG : flatTenantNationality.SVG}
             </SelectableCard>
           ))}
         </div>
-        {guarantorNationalities[1].selected === true ? (
+        {tenantNationalities[1].selected === true ? (
           <>
-            <p className="font-semibold leading-none">
+            <p className="font-semibold sm:leading-none">
               Quelle est la durée de validité restante du titre de séjour du locataire ?
             </p>
-            <div className="grid grid-cols-3 gap-10 pb-5">
-              {guarantorResidencePermitDurations.map((guarantorResidencePermitDuration) => (
+            <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+              {tenantResidencePermitDurations.map((tenantResidencePermitDuration) => (
                 <SelectableCard
-                  key={guarantorResidencePermitDuration.id}
+                  key={tenantResidencePermitDuration.id}
                   handleOnCardClick={() =>
-                    handleOnSelectableGuarantorCardClick("guarantorResidencePermitDuration", guarantorResidencePermitDuration.id)
+                    handleOnSelectableTenantCardClick("tenantResidencePermitDuration", tenantResidencePermitDuration.id)
                   }
-                  name={guarantorResidencePermitDuration.name}
-                  selected={guarantorResidencePermitDuration.selected}
-                  SVGWidth={guarantorResidencePermitDuration.SVGWidth}
+                  name={tenantResidencePermitDuration.name}
+                  selected={tenantResidencePermitDuration.selected}
+                  SVGWidth={tenantResidencePermitDuration.SVGWidth}
                 >
-                  {guarantorResidencePermitDuration.selected
-                    ? guarantorResidencePermitDuration.selectedSVG
-                    : guarantorResidencePermitDuration.SVG}
+                  {tenantResidencePermitDuration.selected
+                    ? tenantResidencePermitDuration.selectedSVG
+                    : tenantResidencePermitDuration.SVG}
                 </SelectableCard>
               ))}
             </div>
