@@ -118,7 +118,7 @@ export function VirtualVisit({ images = [], isError = false, isLoading = false }
         </div>
       </nav>
 
-      <div className="virtual-visit-mobile-navigation-toggler absolute bottom-16 w-36 lg:hidden">
+      <div className="virtual-visit-mobile-navigation-toggler absolute bottom-0 h-8 w-36 z-[100] lg:hidden">
         <button className="flex w-full items-center justify-center gap-2" onClick={() => setShowMobileNavigation(true)}>
           <div className="h-6 w-6">{RoomIconMap[currentNavigationItem.type] || RoomIconMap[RoomType.Other]}</div>
           <p className="w-full">{currentNavigationItem.description || currentNavigationItem.filePath}</p>
@@ -133,7 +133,7 @@ export function VirtualVisit({ images = [], isError = false, isLoading = false }
           className="virtual-visit-mobile-navigation absolute z-20 flex h-full w-full flex-col items-center justify-center bg-black bg-opacity-50"
           onClick={() => setShowMobileNavigation(false)}
         >
-          <div className="mb-28 flex h-full w-36 flex-col items-start justify-end gap-5">
+          <div className="mb-12 flex h-full w-36 flex-col items-start justify-end gap-5">
             <ImagesNavigation />
           </div>
         </div>
