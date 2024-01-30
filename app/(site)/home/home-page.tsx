@@ -31,7 +31,8 @@ import Clock from "@/public/icons/clock.webp";
 import Suitcase from "@/public/icons/suitcase.webp";
 import Character from "@/public/character.webp";
 import TrustpilotStars from "@/public/logos/trustpilot-stars.svg";
-import DreamKeysGreyLogo from "@/public/grey-logo.png";
+// import DreamKeysGreyLogo from "@/public/grey-logo.png";
+import DreamKeysGreyLogo from "@/public/logos/grey-dreamkeys.svg";
 import TenantTestimonial from "@/public/tenant-testimonial.png";
 import { truncateSentence } from "@/lib/utils";
 import { Button } from "@/components/UI/button";
@@ -63,7 +64,7 @@ export function HomePage({ userProfile }) {
 
           <div className="flex flex-col items-center">
             <Image src={HeroHouse} alt="Hero House Image" className="md:w-[600px] md:-mb-14 -mt-1 md:-mt-5" />
-            <div className="w-full z-30">
+            <div className="w-full z-10">
               <HeroCard />
             </div>
           </div>
@@ -419,7 +420,7 @@ function SpotlightProperty({ property, numOfVisitors }) {
   //   console.log(`fetched spotlight property file photos: ${property.property_id}`, fetchedSpotlightPropertyFilePhotos[0]?.url);
   // }, [fetchedSpotlightPropertyFilePhotos]);
 
-  const coverImageUrl = fetchedSpotlightPropertyFilePhotos[0]?.url || "/placeholder-image-url.jpg"; // Placeholder image URL
+  const coverImageUrl = fetchedSpotlightPropertyFilePhotos[1]?.url || "/placeholder-image-url.jpg"; // Placeholder image URL
 
   return (
     <div className="flex flex-col items-center">

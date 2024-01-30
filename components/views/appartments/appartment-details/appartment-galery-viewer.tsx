@@ -236,8 +236,8 @@ export function AppartementGaleryViewer({
 
   return (
     show && (
-      <div className="fixed left-0 top-0 z-10 h-100dvh w-100dvw bg-black bg-opacity-80 fill-white text-white">
-        <header className="fixed top-0 z-10 flex h-12 w-full items-center justify-center">
+      <div className="fixed left-0 top-0 z-50 h-100dvh w-100dvw bg-black bg-opacity-80 fill-white text-white">
+        <header className="fixed top-0 z-50 flex h-12 w-full items-center justify-center">
           <button className="absolute right-0 top-0 h-12 px-4 hover:text-greenDK" onClick={() => setShow(false)}>
             <XIcon />
           </button>
