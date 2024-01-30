@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 
-import MobileApp from "@/public/mobile-app.png";
 import { Button } from "../UI/button";
 
 export function OwnerApplicationFeatures() {
@@ -28,15 +27,17 @@ export function OwnerApplicationFeatures() {
 
   function displayFeatureImage() {
     if (applicationFeatures.rentTracking) {
-      return <Image src={MobileApp} alt="DreamKeys mobile app image" className="" />;
+      return <Image src="/owner/rent-tracking.svg" width="500" height="300" alt="Owner feature - rent tracking" className="lg:max-h-[550px] object-contain" />;
     } else if (applicationFeatures.idealTenant) {
-      return <Image src={MobileApp} alt="DreamKeys mobile app image" className="lg:max-h-[550px] object-contain" />;
+      return (
+        <Image src="/owner/choose-your-tenant.svg" width="500" height="300" alt="Owner feature - choose your tenant" className="lg:max-h-[550px] object-contain" />
+      );
     } else if (applicationFeatures.realTimeNotifications) {
-      return <Image src={MobileApp} alt="DreamKeys mobile app image" className="" />;
+      return <Image src="/owner/notifications.svg" width="500" height="300" alt="Owner feature - notifications" className="lg:max-h-[550px] object-contain" />;
     } else if (applicationFeatures.onlineWorkTracking) {
-      return <Image src={MobileApp} alt="DreamKeys mobile app image" className="" />;
+      return <Image src="/owner/works.svg" width="500" height="300" alt="Owner feature - works" className="lg:max-h-[550px] object-contain" />;
     } else if (applicationFeatures.assistance) {
-      return <Image src={MobileApp} alt="DreamKeys mobile app image" className="" />;
+      return <Image src="/owner/assistance.svg" width="500" height="300" alt="Owner feature - assistance" className="lg:max-h-[550px] object-contain" />;
     }
   }
 

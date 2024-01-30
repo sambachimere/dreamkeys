@@ -15,7 +15,8 @@ import { GeoSearch } from "@/components/UI/geo-search";
 
 import Phone from "@/public/phone.webp";
 import TrustpilotStars from "@/public/logos/trustpilot-stars.svg";
-import DreamKeysGreyLogo from "@/public/grey-logo.png";
+// import DreamKeysGreyLogo from "@/public/grey-logo.png";
+import DreamKeysGreyLogo from "@/public/logos/grey-dreamkeys.svg";
 import TenantTestimonial from "@/public/tenant-testimonial.png";
 import HouseInMountain from "@/public/house-in-mountain.png";
 
