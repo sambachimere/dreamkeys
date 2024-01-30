@@ -65,7 +65,34 @@ export function VideoViewer({ videos = [], isError = false, isLoading = false }:
   const DynamicReactPlayer = useCallback(() => {
     return (
       <div className="aspect-video w-full">
-        <ReactPlayer url={currentVideo} controls={true} width={"100%"} height={"100%"} />
+        <ReactPlayer
+          url={currentVideo}
+          controls={true}
+          config={{
+            vimeo: {
+              playerOptions: {
+                byline: true,
+                controls: true,
+                cc: true,
+                chapters: true,
+                chromecast: true,
+                interactive_markers: true,
+                keyboard: true,
+                playsinline: true,
+                progress_bar: true,
+                quality_selector: true,
+                responsive: true,
+                speed: true,
+                title: true,
+                transcript: true,
+                vimeo_logo: true,
+                volume: true,
+              },
+            },
+          }}
+          width={"100%"}
+          height={"100%"}
+        />
       </div>
     );
   }, [currentVideo]);
