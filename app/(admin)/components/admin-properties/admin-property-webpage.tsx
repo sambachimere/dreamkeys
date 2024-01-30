@@ -20,7 +20,7 @@ import { Card } from "@/components/UI/card";
 import { classNames } from "@/lib/classNames";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
 import { Switch } from "@/components/UI/switch";
-import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 
 import { UppyUploader } from "@/components/views/uppy-uploader";
 import { Lookup } from "@/types/lib/HERE/lookup";

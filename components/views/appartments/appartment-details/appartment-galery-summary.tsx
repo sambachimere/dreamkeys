@@ -1,10 +1,5 @@
 import { useState } from "react";
-import {
-  Properties,
-  getPublicPropertyPhotosFromStorage,
-  getPublicPropertyPlansFromStorage,
-  getPublicPropertyVirtualVisitsFromStorage,
-} from "@/services/client/properties-service";
+import { getPublicPropertyPhotosFromStorage } from "@/services/client/properties-service";
 import { useQuery } from "@tanstack/react-query";
 import { AppartementGaleryViewer, AppartmentGalerySummaryTabs } from "./appartment-galery-viewer";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
@@ -24,29 +19,8 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
     staleTime: 0,
   });
 
-  const fetchStorageVirtualVisitsQuery = useQuery({
-    queryKey: [`fetchStorageVirtualVisitsQuery${selectedProperty.property_id}`],
-    queryFn: fetchPropertyVirtualVisit,
-    initialData: [],
-    staleTime: 0,
-  });
-  const fetchStoragePlansQuery = useQuery({
-    queryKey: [`fetchStoragePlansQuery${selectedProperty.property_id}`],
-    queryFn: fetchPropertyPlans,
-    initialData: [],
-    staleTime: 0,
-  });
-
   async function fetchPropertyPhotos() {
     return await getPublicPropertyPhotosFromStorage(selectedProperty.property_id);
-  }
-
-  async function fetchPropertyVirtualVisit() {
-    return await getPublicPropertyVirtualVisitsFromStorage(selectedProperty.property_id);
-  }
-
-  async function fetchPropertyPlans() {
-    return await getPublicPropertyPlansFromStorage(selectedProperty.property_id);
   }
 
   function handleGaleryPhotoClick(index: number) {
@@ -56,7 +30,6 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
   }
 
   function handleVirtualVisitClick() {
-    // TODO : handle virtual visit click
     setDefaultTab("virtual-visits");
     setShowGalery(true);
   }
@@ -114,26 +87,7 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
           Visite Virtuelle
         </Button>
 
-        <AppartementGaleryViewer
-          show={showGalery}
-          setShow={setShowGalery}
-          defaultTab={defaultTab}
-          photosCarouselProps={{
-            images: fetchStoragePhotosQuery.data,
-            isError: fetchStoragePhotosQuery.isError,
-            isLoading: fetchStoragePhotosQuery.isLoading,
-          }}
-          virtualVisitCarouselProps={{
-            images: fetchStorageVirtualVisitsQuery.data,
-            isError: fetchStorageVirtualVisitsQuery.isError,
-            isLoading: fetchStorageVirtualVisitsQuery.isLoading,
-          }}
-          plansCarouselProps={{
-            images: fetchStoragePlansQuery.data,
-            isError: fetchStoragePlansQuery.isError,
-            isLoading: fetchStoragePlansQuery.isLoading,
-          }}
-        />
+        <AppartementGaleryViewer show={showGalery} setShow={setShowGalery} defaultTab={defaultTab} />
       </div>
     </div>
   );

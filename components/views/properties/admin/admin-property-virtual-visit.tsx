@@ -1,18 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import FsLightbox from "fslightbox-react";
 import { TrashIcon } from "lucide-react";
 import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { AttributesOfProperties, KeyOfProperties, Properties } from "@/services/client/properties-service";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { UppyUploader } from "../../uppy-uploader";
-import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import { HandlePropertyVirtualVisitsGET } from "@/app/api/admin/handle-property-virtual-visits/route";
-import { PropertyVirtualVisit } from "@/types/database/Properties/PropertyVirtualVisit";
+import { PropertyVirtualVisit } from "@/types/database/Properties/property-medias/PropertyVirtualVisit";
 import { Button } from "@/components/UI/button";
 import { RoomType } from "@/types/database/Properties/RoomType";
 
@@ -55,15 +54,9 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
     const _virtualVisits = selectedProperty.property_virtual_visits as PropertyVirtualVisit[];
     const _virtualVisitsMap = _virtualVisits.reduce(
       (cumul, current) => {
-        const _propertyVirtualVisit: PropertyVirtualVisit = {
-          image_filepath: current.image_filepath,
-          description: current.description,
-          type: current.type,
-        };
-
         return {
           ...cumul, //
-          [current.image_filepath]: _propertyVirtualVisit,
+          [current.image_filepath]: current,
         };
       },
       {} as { [filepath: string]: PropertyVirtualVisit },
@@ -100,8 +93,8 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
       const mergedVirtualVisits = storageImages.map((storageImage) => {
         const propertyVirtualVisit: PropertyVirtualVisit = {
           image_filepath: storageImage.filePath,
-          description: virtualVisitsFilepathToDataMap[storageImage.filePath].description || "",
-          type: virtualVisitsFilepathToDataMap[storageImage.filePath].type,
+          description: virtualVisitsFilepathToDataMap[storageImage.filePath]?.description || "",
+          type: virtualVisitsFilepathToDataMap[storageImage.filePath]?.type,
         };
 
         return propertyVirtualVisit;
@@ -220,7 +213,7 @@ export function FileImagesForm({
       }
 
       const updatedMedias = selectedProperty.property_virtual_visits?.filter(
-        (media: PropertyMedia) => media.image_filepath !== filePath,
+        (media: PropertyVirtualVisit) => media.image_filepath !== filePath,
       );
       updatePropertyVirtualVisitMutation.mutate({ property_virtual_visits: updatedMedias });
     } catch (error) {
@@ -252,7 +245,7 @@ export function FileImagesForm({
   }
 
   if (fetchPropertyVirtualVisitsQuery.data?.length === 0) {
-    return <p className="text-2xl text-gray-500">Aucunes images</p>;
+    return <p className="text-2xl text-gray-500">Aucunes visites virtuelles</p>;
   }
 
   return (

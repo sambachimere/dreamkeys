@@ -1,4 +1,4 @@
-import { RoomType } from "./RoomType";
+import { RoomType } from "../RoomType";
 
 export type PropertyVirtualVisit = {
   image_filepath: string;

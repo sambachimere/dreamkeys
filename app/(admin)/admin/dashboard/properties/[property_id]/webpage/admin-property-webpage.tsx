@@ -23,6 +23,7 @@ import { AdminPropertyPhotos } from "@/components/views/properties/admin/admin-p
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { AdminPropertyVirtualVisit } from "@/components/views/properties/admin/admin-property-virtual-visit";
 import { AdminPropertyPlans } from "@/components/views/properties/admin/admin-property-plans";
+import { AdminPropertyVideo } from "@/components/views/properties/admin/admin-property-videos";
 
 export function AdminPropertyWebpage({ property }: { property: PropertiesWithAllRelations }) {
   const [selectedProperty, setSelectedProperty] = usePropertiesStore((state) => [
@@ -383,6 +384,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
           <section className="property-images">
             <AdminPropertyPhotos />
             <AdminPropertyVirtualVisit />
+            <AdminPropertyVideo />
             <AdminPropertyPlans />
           </section>
 

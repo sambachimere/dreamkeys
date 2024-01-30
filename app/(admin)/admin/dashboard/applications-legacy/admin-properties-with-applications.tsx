@@ -8,7 +8,7 @@ import { ClockIcon, CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/re
 
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
 import { getPropertyMediaSrc } from "@/services/client/properties-service";
-import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 
 export const AdminPropertiesWithApplications = ({ propertiesWithApplications }) => {

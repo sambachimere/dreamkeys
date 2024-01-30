@@ -1,7 +1,7 @@
 "use client";
 
 import { getPropertyMediaSrc, Properties } from "@/services/client/properties-service";
-import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/UI/select";
 import { PropertiesSortBy } from "@/types/core/Properties/PropertiesSortBy";
 import { useState } from "react";

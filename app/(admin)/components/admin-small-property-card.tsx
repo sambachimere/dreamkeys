@@ -1,5 +1,5 @@
 import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
-import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
 import {
   CheckCircleIcon,

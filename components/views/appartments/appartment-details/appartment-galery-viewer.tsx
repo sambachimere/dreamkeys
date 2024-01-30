@@ -1,16 +1,24 @@
 import { useState, useCallback, useEffect, useMemo } from "react";
 import { XIcon } from "lucide-react";
-import { ImageCarousel, ImageCarouselProps } from "@/components/UI/image-carousel/image-carousel";
 import { PhotosIcon } from "@/components/UI/svg/photos-icon";
 import { PlansIcon } from "@/components/UI/svg/plans-icon";
 import { cn } from "@/lib/utils";
 import { VirtualVisitIcon } from "@/components/UI/svg/virtual-visit-icon";
-import { VirtualVisitProps, VirtualVisit } from "@/components/UI/virtual-visit/virtual-visit";
-import { ArrowDownIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
-import { CustomCarousel } from "@/components/UI/custom-carousel/custom-carousel";
+import { VirtualVisit } from "@/components/UI/virtual-visit/virtual-visit";
+import { ChevronDownIcon } from "@heroicons/react/24/solid";
+import { CustomCarousel, CustomCarouselSlide } from "@/components/UI/custom-carousel/custom-carousel";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { PropertyPhoto } from "@/types/database/Properties/PropertyPhoto";
-import { PropertyPlan } from "@/types/database/Properties/PropertyPlan";
+import { PropertyPhoto } from "@/types/database/Properties/property-medias/PropertyPhoto";
+import { PropertyPlan } from "@/types/database/Properties/property-medias/PropertyPlan";
+import { VideoViewer } from "./video-viewer";
+import {
+  getPublicPropertyPhotosFromStorage,
+  getPublicPropertyPlansFromStorage,
+  getPublicPropertyVideosFromStorage,
+  getPublicPropertyVirtualVisitsFromStorage,
+} from "@/services/client/properties-service";
+import { useQuery } from "@tanstack/react-query";
+import { VideosIcon } from "@/components/UI/svg/videos-icon";
 
 export type AppartmentGalerySummaryTabs = "photos" | "virtual-visits" | "plans" | "videos";
 export type GaleryViewerNavigationItem = {
@@ -21,35 +29,54 @@ export type GaleryViewerNavigationItem = {
 };
 
 export type AppartementGaleryViewerProps = {
-  // root features
   show?: boolean;
   setShow?: (show: boolean) => void;
   defaultTab?: AppartmentGalerySummaryTabs;
-
-  // images carousel features
-  photosCarouselProps?: ImageCarouselProps;
-
-  // virtual visit features
-  virtualVisitCarouselProps?: VirtualVisitProps;
-
-  // plans carousel features
-  plansCarouselProps?: ImageCarouselProps;
 };
 export function AppartementGaleryViewer({
   show = false,
   setShow = () => {},
   defaultTab = "photos",
-  photosCarouselProps,
-  virtualVisitCarouselProps,
-  plansCarouselProps,
 }: AppartementGaleryViewerProps) {
   const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
   const [selectedTab, setSelectedTab] = useState(defaultTab);
   const [showMobileNavigation, setShowMobileNavigation] = useState(false);
 
-  const hasPhotos = useMemo(() => photosCarouselProps?.images?.length > 0, [photosCarouselProps]);
-  const hasVirtualVisits = useMemo(() => virtualVisitCarouselProps?.images?.length > 0, [virtualVisitCarouselProps]);
-  const hasPlans = useMemo(() => plansCarouselProps?.images?.length > 0, [plansCarouselProps]);
+  const fetchStoragePhotosQuery = useQuery({
+    queryKey: [`fetchStoragePhotosQuery${selectedProperty.property_id}`],
+    queryFn: fetchPropertyPhotos,
+    initialData: [],
+    staleTime: 0,
+  });
+
+  const fetchStorageVirtualVisitsQuery = useQuery({
+    queryKey: [`fetchStorageVirtualVisitsQuery${selectedProperty.property_id}`],
+    queryFn: fetchPropertyVirtualVisits,
+    initialData: [],
+    staleTime: 0,
+  });
+
+  const fetchStorageVideosQuery = useQuery({
+    queryKey: [`fetchStorageVideosQuery${selectedProperty.property_id}`],
+    queryFn: fetchPropertyVideos,
+    initialData: [],
+    staleTime: 0,
+  });
+
+  const fetchStoragePlansQuery = useQuery({
+    queryKey: [`fetchStoragePlansQuery${selectedProperty.property_id}`],
+    queryFn: fetchPropertyPlans,
+    initialData: [],
+    staleTime: 0,
+  });
+
+  const hasPhotos = useMemo(() => fetchStoragePhotosQuery.data?.length > 0, [fetchStoragePhotosQuery.data]);
+  const hasVirtualVisits = useMemo(() => fetchStorageVirtualVisitsQuery.data?.length > 0, [fetchStorageVirtualVisitsQuery.data]);
+  const hasVideos = useMemo(
+    () => fetchStorageVideosQuery.data?.length > 0 || selectedProperty.property_videos?.length > 0,
+    [fetchStorageVideosQuery.data, selectedProperty.property_videos],
+  );
+  const hasPlans = useMemo(() => fetchStoragePlansQuery.data?.length > 0, [fetchStoragePlansQuery.data]);
 
   const navigationItems: GaleryViewerNavigationItem[] = useMemo(() => {
     return [
@@ -64,6 +91,12 @@ export function AppartementGaleryViewer({
         value: "virtual-visits",
         icon: <VirtualVisitIcon />,
         disabled: !hasVirtualVisits,
+      },
+      {
+        label: "Videos",
+        value: "videos",
+        icon: <VideosIcon />,
+        disabled: !hasVideos,
       },
       {
         label: "Plans",
@@ -119,6 +152,22 @@ export function AppartementGaleryViewer({
     setSelectedTab(defaultTab);
   }, [defaultTab]);
 
+  async function fetchPropertyPhotos() {
+    return await getPublicPropertyPhotosFromStorage(selectedProperty.property_id);
+  }
+
+  async function fetchPropertyVirtualVisits() {
+    return await getPublicPropertyVirtualVisitsFromStorage(selectedProperty.property_id);
+  }
+
+  async function fetchPropertyVideos() {
+    return await getPublicPropertyVideosFromStorage(selectedProperty.property_id);
+  }
+
+  async function fetchPropertyPlans() {
+    return await getPublicPropertyPlansFromStorage(selectedProperty.property_id);
+  }
+
   function isSelectedTab(tab: AppartmentGalerySummaryTabs) {
     return selectedTab === tab;
   }
@@ -126,7 +175,7 @@ export function AppartementGaleryViewer({
   const ViewerComponent = useCallback(() => {
     switch (selectedTab) {
       case "photos":
-        const photosSlides = photosCarouselProps.images.map((image) => {
+        const photosSlides: CustomCarouselSlide[] = fetchStoragePhotosQuery.data?.map((image) => {
           return {
             imageSrc: image.url,
             description: propertyPhotosFilepathToDataMap[image.filePath]?.description || "Autre",
@@ -135,10 +184,13 @@ export function AppartementGaleryViewer({
         return <CustomCarousel slides={photosSlides} />;
 
       case "virtual-visits":
-        return <VirtualVisit {...virtualVisitCarouselProps} />;
+        return <VirtualVisit images={fetchStorageVirtualVisitsQuery.data} />;
+
+      case "videos":
+        return <VideoViewer videos={fetchStorageVideosQuery.data} />;
 
       case "plans":
-        const plansSlides = plansCarouselProps.images.map((image) => {
+        const plansSlides: CustomCarouselSlide[] = fetchStoragePlansQuery.data?.map((image) => {
           return {
             imageSrc: image.url,
             description: propertyPlansFilepathToDataMap[image.filePath]?.description || "Autre",
@@ -150,11 +202,19 @@ export function AppartementGaleryViewer({
         setSelectedTab("photos");
         return null;
     }
-  }, [photosCarouselProps, selectedTab, propertyPhotosFilepathToDataMap]);
+  }, [
+    fetchStoragePhotosQuery.data,
+    fetchStorageVirtualVisitsQuery.data,
+    fetchStorageVideosQuery.data,
+    fetchStoragePlansQuery.data,
+    selectedTab,
+    propertyPhotosFilepathToDataMap,
+  ]);
 
   const NavigationItems = useCallback(() => {
     return navigationItems.map((navItem) => (
       <button
+        key={`appatment-galary-navigation-item-${navItem.value}`}
         className={cn(
           "grid w-full grid-cols-[1fr_4fr] items-center justify-items-center gap-2 text-center lg:grid-cols-1",
           isSelectedTab(navItem.value) ? "fill-greenDK text-greenDK" : "",

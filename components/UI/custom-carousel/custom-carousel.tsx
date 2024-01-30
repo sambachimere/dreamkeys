@@ -6,15 +6,16 @@ import useEmblaCarousel from "embla-carousel-react";
 import { Thumb } from "./custom-carousel-button";
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon, ChevronUpIcon } from "@heroicons/react/24/solid";
 
-type CustomCarouselProps = {
-  slides: {
-    imageSrc: string;
-    description: string;
-  }[];
+export type CustomCarouselSlide = {
+  imageSrc: string;
+  description: string;
+};
+
+export type CustomCarouselProps = {
+  slides: CustomCarouselSlide[];
   options?: EmblaOptionsType;
   optionsThumbnails?: EmblaOptionsType;
 };
-
 export function CustomCarousel({ slides, options }: CustomCarouselProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [emblaMainRef, emblaMainApi] = useEmblaCarousel(options);

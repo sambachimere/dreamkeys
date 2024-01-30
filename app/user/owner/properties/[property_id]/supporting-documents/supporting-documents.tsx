@@ -16,7 +16,7 @@ import {
   getPropertyMediaSrc,
 } from "@/services/client/properties-service";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import {
   DocumentStatus,
   getPropertyDocumentsStatusMap,

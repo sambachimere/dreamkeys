@@ -75,6 +75,7 @@
     "react-leaflet-marker": "^2.1.0",
     "react-loader-spinner": "^6.1.6",
     "react-photo-sphere-viewer": "^4.0.2-psv5.4.4",
+    "react-player": "^2.14.1",
     "react-spinners": "^0.13.8",
     "react-use": "^17.4.0",
     "recharts": "^2.8.0",

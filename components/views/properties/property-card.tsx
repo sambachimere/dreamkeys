@@ -6,7 +6,7 @@ import { getProfileLastUnsignedMandate } from "@/services/client/mandates-servic
 
 import { PropertyDocumentStatus } from "./property-document-status";
 import { InfosStatusBadge } from "./infos-status-badge";
-import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,

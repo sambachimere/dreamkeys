@@ -6,7 +6,7 @@ import { Profiles, getCurrentProfile, getProfileByUserId } from "./profile-servi
 import { Applications } from "./application-service";
 import { TenantFiles } from "./tenant-files-service";
 import { Tenants } from "./tenant-service";
-import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { PropertiesDocuments } from "./properties-documents-service";
 import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
 import { generatePropertySlug } from "@/lib/utils";

@@ -1,7 +1,7 @@
 import { RoomIconMap } from "@/lib/properties/room-icons/room-icon";
 import { cn } from "@/lib/utils";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { PropertyVirtualVisit } from "@/types/database/Properties/PropertyVirtualVisit";
+import { PropertyVirtualVisit } from "@/types/database/Properties/property-medias/PropertyVirtualVisit";
 import { RoomType } from "@/types/database/Properties/RoomType";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 import { ChevronUpIcon } from "@heroicons/react/24/solid";

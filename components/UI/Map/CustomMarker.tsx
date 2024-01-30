@@ -2,7 +2,7 @@
 
 import { getPropertyMediaSrc, Properties } from "@/services/client/properties-service";
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
-import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { classNames } from "@/lib/classNames";
 import { initI18n } from "@/i18n/i18n";
 import { LatLngExpression } from "leaflet";
