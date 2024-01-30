@@ -1,23 +1,20 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import FsLightbox from "fslightbox-react";
 import { TrashIcon, Video } from "lucide-react";
 import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { AttributesOfProperties, KeyOfProperties, Properties } from "@/services/client/properties-service";
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { UppyUploader } from "../../uppy-uploader";
-import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
-import { PropertyVideo } from "@/types/database/Properties/property-medias/PropertyVideo";
 import { Button } from "@/components/UI/button";
 import { RoomType } from "@/types/database/Properties/RoomType";
-import { HandlePropertyVideosGET } from "@/app/api/admin/handle-property-videos/route";
-import { VideoOrigin } from "@/types/database/Properties/property-medias/VideoOrigin";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 import ReactPlayer from "react-player";
+import { PropertyVideo } from "@/types/database/Properties/property-medias/PropertyVideo";
+import { HandlePropertyVideosGET } from "@/app/api/admin/handle-property-videos/route";
+import { VideoOrigin } from "@/types/database/Properties/property-medias/VideoOrigin";
 
 export type AdminPropertyVideoProps = {};
 export function AdminPropertyVideo({}: AdminPropertyVideoProps) {
