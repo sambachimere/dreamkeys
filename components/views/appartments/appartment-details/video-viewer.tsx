@@ -76,6 +76,7 @@ export function VideoViewer({ videos = [], isError = false, isLoading = false }:
                 cc: true,
                 chapters: true,
                 chromecast: true,
+                fullscreen: true,
                 interactive_markers: true,
                 keyboard: true,
                 playsinline: true,
