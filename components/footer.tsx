@@ -104,12 +104,12 @@ const navigation = {
 
 export default function Footer() {
   return (
-    <footer className="mx-auto max-w-7xl px-5 border-t pb-10" aria-labelledby="footer-heading">
+    <footer className="mx-auto max-w-7xl border-t px-5 pb-10" aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
         Footer
       </h2>
 
-      <div className="lg:hidden space-y-8 mt-10">
+      <div className="mt-10 space-y-8 lg:hidden">
         <Link href="/" className="flex h-8 shrink-0 items-center">
           <Image src={LogoNoBG} alt="Logo DreamKeys" className="w-52" />
         </Link>
@@ -126,8 +126,8 @@ export default function Footer() {
           ))}
         </div>
       </div>
-      <div className="grid grid-cols-2 lg:flex justify-between gap-4 lg:mt-16">
-        <div className="hidden lg:block space-y-8">
+      <div className="grid grid-cols-2 justify-between gap-4 lg:mt-16 lg:flex">
+        <div className="hidden space-y-8 lg:block">
           <Link href="/" className="flex h-8 shrink-0 items-center">
             <Image src={LogoNoBG} alt="Logo DreamKeys" className="w-52" />
           </Link>
@@ -150,7 +150,7 @@ export default function Footer() {
           <ul role="list" className="mt-6 space-y-2 sm:space-y-4">
             {navigation.dreamkeys.map((item) => (
               <li key={item.name}>
-                <a href={item.href} className="text-sm sm:text-md leading-6 text-gray-600 hover:text-gray-900">
+                <a href={item.href} className="sm:text-md text-sm leading-6 text-gray-600 hover:text-gray-900">
                   {item.name}
                 </a>
               </li>
@@ -162,7 +162,7 @@ export default function Footer() {
           <ul role="list" className="mt-6 space-y-2 sm:space-y-4">
             {navigation.tenant.map((item) => (
               <li key={item.name}>
-                <a href={item.href} className="text-sm sm:text-md leading-6 text-gray-600 hover:text-gray-900">
+                <a href={item.href} className="sm:text-md text-sm leading-6 text-gray-600 hover:text-gray-900">
                   {item.name}
                 </a>
               </li>
@@ -175,7 +175,7 @@ export default function Footer() {
             {" "}
             {navigation.owner.map((item) => (
               <li key={item.name}>
-                <a href={item.href} className="text-sm sm:text-md leading-6 text-gray-600 hover:text-gray-900">
+                <a href={item.href} className="sm:text-md text-sm leading-6 text-gray-600 hover:text-gray-900">
                   {item.name}
                 </a>
               </li>
@@ -188,7 +188,7 @@ export default function Footer() {
             {" "}
             {navigation.cities.map((item) => (
               <li key={item.name}>
-                <a href={item.href} className="text-sm sm:text-md leading-6 text-gray-600 hover:text-gray-900">
+                <a href={item.href} className="sm:text-md text-sm leading-6 text-gray-600 hover:text-gray-900">
                   {item.name}
                 </a>
               </li>
@@ -197,40 +197,40 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-10 mt-10">
+      <div className="mt-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
         <div>
           <div className="space-y-4">
-            <div className="bg-blackDK rounded-2xl p-6 flex items-center justify-between gap-14 md:w-80">
-              <h3 className="font-semibold text-white text-lg sm:text-xl">TrustPilot</h3>
+            <div className="flex items-center justify-between gap-14 rounded-2xl bg-blackDK p-6 md:w-80">
+              <h3 className="text-lg font-semibold text-white sm:text-xl">TrustPilot</h3>
               <div className="flex flex-col items-center">
-                <p className="text-white text-md sm:text-lg mb-1">983 avis</p>
+                <p className="text-md mb-1 text-white sm:text-lg">983 avis</p>
                 <div>
                   <Image src={TrustpilotStars} alt="Trustpilot star" className="w-28 sm:w-32" />
                 </div>
               </div>
             </div>
-            <div className="bg-blackDK rounded-2xl p-6 flex items-center justify-between gap-14 md:w-80 ">
+            <div className="flex items-center justify-between gap-14 rounded-2xl bg-blackDK p-6 md:w-80 ">
               <Image src={Google} alt="Google logo" className="w-24" />
               <div className="flex flex-col items-center">
-                <p className="text-white text-md sm:text-lg mb-1">1900 avis</p>
+                <p className="text-md mb-1 text-white sm:text-lg">1900 avis</p>
 
                 <Stars />
               </div>
             </div>
           </div>
         </div>
-        <div className="flex flex-col items-center justify-between space-y-4 max-w-lg">
+        <div className="flex max-w-lg flex-col items-center justify-between space-y-4">
           <div className="flex items-center justify-between space-x-4">
-            <Avatar className="w-20 h-20">
+            <Avatar className="h-20 w-20">
               <AvatarImage alt="Stéphanie" src="/stephanie.webp" className="object-cover" />
               <AvatarFallback>S</AvatarFallback>
             </Avatar>
             <div>
-              <h2 className="text-md sm:text-lg font-semibold text-blackDK">Stéphanie est là pour vous aider</h2>
+              <h2 className="text-md font-semibold text-blackDK sm:text-lg">Stéphanie est là pour vous aider</h2>
               <p className="text-base">Nous vous mettons en contact avec Stéphanie qui répondra à toutes vos questions</p>
             </div>
           </div>
-          <Button className="bg-pinkDK text-white font-semibold h-14 px-6 rounded-full hover:bg-pinkDK w-full text-md md:text-lg">
+          <Button className="text-md h-14 w-full rounded-full bg-pinkDK px-6 font-semibold text-white hover:bg-pinkDK md:text-lg">
             Envoyer un message à Stéphanie
           </Button>
         </div>
@@ -238,7 +238,7 @@ export default function Footer() {
 
       <div className="mt-10 border-t border-gray-900/10 pt-8 sm:mt-20 lg:mt-24">
         {/* <p className="text-xs leading-5 text-gray-500">&copy; 2024 DreamKeys, Inc. All rights reserved.</p> */}
-        <p className="text-xs leading-5 text-gray-500 md:order-1 lg:mt-0 md:w-1/2">
+        <p className="text-xs leading-5 text-gray-500 md:order-1 md:w-1/2 lg:mt-0">
           &copy; DreamKeys, professionnel de l'immobilier titulaire de la carte professionnelle n°xxxxxxx portant les mentions
           'Transaction sur Immeubles et fonds de commerce' et 'Gestion Immobilière' délivrée par la CCI de Paris Île-de-France.
         </p>
@@ -250,11 +250,11 @@ export default function Footer() {
 export function Stars() {
   return (
     <div className="flex items-center gap-1">
-      <StarIcon className="w-5 h-5 fill-[#F2BA6C]" />
-      <StarIcon className="w-5 h-5 fill-[#F2BA6C]" />
-      <StarIcon className="w-5 h-5 fill-[#F2BA6C]" />
-      <StarIcon className="w-5 h-5 fill-[#F2BA6C]" />
-      <StarHalfIcon className="w-5 h-5" />
+      <StarIcon className="h-5 w-5 fill-[#F2BA6C]" />
+      <StarIcon className="h-5 w-5 fill-[#F2BA6C]" />
+      <StarIcon className="h-5 w-5 fill-[#F2BA6C]" />
+      <StarIcon className="h-5 w-5 fill-[#F2BA6C]" />
+      <StarHalfIcon className="h-5 w-5" />
     </div>
   );
 }
