@@ -23,6 +23,22 @@ export type PropertiesWithAllRelations = Properties["Row"] & {
   })[];
 };
 
+export async function getFeaturedProperties() {
+  const cookiesStore = cookies();
+  const supabase = createClient(cookiesStore);
+
+  const { data, error, status } = await supabase //
+    .from("properties")
+    .select("*")
+    .match({ featured: true, published: true });
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as Properties["Row"][];
+}
+
 export async function getUserPropertiesByMandateId(params: { userId: string; mandateId: number }) {
   const cookiesStore = cookies();
   const supabase = createClient(cookiesStore);

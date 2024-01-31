@@ -41,7 +41,7 @@ import { truncateSentence } from "@/lib/utils";
 
 const numOfVisitors = [14, 30, 9, 23];
 
-export function HomePage({ userProfile }) {
+export function HomePage({ userProfile, featuredProperties }) {
   const [showModalSignInAccess, setShowModalSignInAcces] = useState(false);
   const [openContactModal, setOpenContactModal] = useState(false);
   const [ownerTabIsActive, setOwnerTabIsActive] = useState(false);
@@ -50,7 +50,12 @@ export function HomePage({ userProfile }) {
     isLoading,
     isError,
     data: fetchedFeaturedProperties,
-  } = useQuery({ queryKey: ["featuredProperties"], queryFn: getFeaturedProperties, initialData: [], staleTime: 0 });
+  } = useQuery({
+    queryKey: ["featuredProperties"],
+    queryFn: getFeaturedProperties,
+    initialData: featuredProperties,
+    staleTime: 0,
+  });
 
   useEffect(() => {
     console.log("fetchedFeaturedProperties: ", fetchedFeaturedProperties);
