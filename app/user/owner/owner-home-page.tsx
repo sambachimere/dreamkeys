@@ -6,6 +6,7 @@ import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
 import { HomeModernIcon, ChevronRightIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
+import { PlusCircleIcon } from "@heroicons/react/24/solid";
 
 import { getUserCurrentApplicationCount } from "@/services/client/application-service";
 import { getUserCurrentInterventionCount } from "@/services/client/intervention-service";
@@ -16,6 +17,11 @@ import { useProfilesStore } from "@/stores/ProfilesStore";
 import { displayCurrentOrPreviousMonth, truncateSentence } from "@/lib/utils";
 import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
+
+import GreenCoins from "@/public/icons/green-coins.png";
+import ProprietyCreationInProgress from "@/public/propriety-creation-in-progress.png";
+import { PropertyWithManagerCard } from "@/components/UI/properties/property-with-manager-card";
+import { OwnerFooterNavigation } from "./owner-footer-navigation";
 
 export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, currentYearBenefit }) {
   const router = useRouter();
@@ -51,31 +57,43 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
 
   return (
     <>
-      <div className="m-5 space-y-10">
-        <h1 className="text-4xl sm:text-5xl font-semibold">Bonjour {userProfile?.first_name}</h1>
+      <div className="m-5 space-y-10 text-blackDK">
+        <h1 className="text-4xl font-semibold sm:text-5xl">
+          Bonjour <span className="text-pinkDK">{userProfile?.first_name}</span>
+        </h1>
 
-        <div className="sm:flex items-center space-y-6 sm:space-y-0 sm:space-x-6">
-          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-full sm:w-[343px]">
-            <p>Montant viré sur votre compte ce mois-ci</p>
-            <div className="text-greenDK flex items-center justify-between">
-              <HomeModernIcon className="h-9 w-9 shrink-0 text-greenDK" aria-hidden="true" />
+        <div className="items-center space-y-20 sm:flex sm:space-x-6 sm:space-y-0">
+          <div className="relative w-full space-y-5 rounded-[24px] border-[3px] border-blackDK p-5 text-center sm:w-[343px]">
+            <p>Montant viré sur votre compte</p>
+            <div className="flex items-center justify-between text-greenDK">
+              <Image src={GreenCoins} alt="Green coins icon" className="w-8" />
               {/* <p className="text-4xl font-bold">{currentMonthlyProfit}€</p> */}
-              <p className="text-4xl font-bold">{currentMonthlyBenefit ? currentMonthlyBenefit : 0}€</p>
-              <Link href="owner/finances" className="border border-greenDK px-4 py-2 rounded-full">
-                Détail
-              </Link>
+              <p className="text-4xl font-semibold text-[#04A357] lg:text-5xl">
+                {currentMonthlyBenefit ? currentMonthlyBenefit : 0} €
+              </p>
+              <div className="w-4" />
             </div>
+            <Link
+              href="owner/finances"
+              className="absolute -bottom-14 left-1/2 flex -translate-x-1/2 items-center justify-between gap-2 rounded-full bg-[#EFEFF2] px-4 py-2 font-semibold text-blackDK"
+            >
+              <span>Détails</span>
+              <PlusCircleIcon className="w-6 text-[#04A357]" />
+            </Link>
+
             {/* TODO: */}
             {/* <p className="text-grayDK">
               Pas d'intervention en {displayCurrentOrPreviousMonth(0)} {getCurrentYear}
             </p> */}
           </div>
-          <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-full sm:w-[343px]">
+          <div className="w-full space-y-5 rounded-[24px] border-[3px] border-blackDK p-5 text-center sm:w-[343px]">
             <p>Total depuis le début de {format(new Date(), "yyyy")}</p>
-            <div className="text-greenDK flex items-center justify-between">
-              <HomeModernIcon className="h-9 w-9 shrink-0 text-greenDK" aria-hidden="true" />
+            <div className="flex items-center justify-between text-greenDK">
+              <Image src={GreenCoins} alt="Green coins icon" className="w-8" />
               {/* <p className="text-4xl font-bold">{currentYearProfit}€</p> */}
-              <p className="text-4xl font-bold">{currentYearBenefit?.annual_benefit ? currentYearBenefit.annual_benefit : 0}€</p>
+              <p className="text-4xl font-semibold text-blackDK lg:text-5xl">
+                {currentYearBenefit?.annual_benefit ? currentYearBenefit.annual_benefit : 0}€
+              </p>
               <div className="w-4" />
             </div>
             {/* TODO: */}
@@ -121,13 +139,14 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
           </div> */}
         </div>
 
-        <div>
-          <h3 className="text-lg font-semibold mb-2">Notifications</h3>
+        {/* TODO: to delete if not needed anymore */}
+        {/* <div>
+          <h3 className="mb-2 text-lg font-semibold">Notifications</h3>
 
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-            <div className="p-5 border-l-[5px] border-greenDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <div className="space-y-2 rounded-[8px] border-l-[5px] border-greenDK p-5 shadow-[0_10px_20px_#0066511a]">
               <div className="flex items-center space-x-3">
-                <p className="text-greenDK text-4xl">0</p>
+                <p className="text-4xl text-greenDK">0</p>
                 <p>nouvelle notifications</p>
               </div>
               <div className="flex items-center space-x-2 text-greenDK">
@@ -135,9 +154,9 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
                 <p>Anciennes notifications</p>
               </div>
             </div>
-            <div className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2">
+            <div className="space-y-2 rounded-[8px] border-l-[5px] border-orangeDK p-5 shadow-[0_10px_20px_#0066511a]">
               <div className="flex items-center space-x-3">
-                <p className="text-orangeDK text-4xl">1</p>
+                <p className="text-4xl text-orangeDK">1</p>
                 <p>transfert en cours</p>
               </div>
               <div className="flex items-center space-x-2 text-orangeDK">
@@ -146,57 +165,70 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {userProperties.length ? (
           <div className="space-y-2">
-            <h3 className="text-lg font-semibold">Lot</h3>
-            <div className="flex items-center gap-5 overflow-x-auto">
+            <div className="flex items-center gap-5 overflow-x-scroll border-t pt-10 sm:mt-20">
               {userProperties.map((property) => (
-                <Link
-                  href={`/user/owner/properties/${property.property_id}`}
-                  className="p-3 md:h-[220px] w-[288px] rounded-[8px] border flex flex-col gap-2 items-center justify-around text-center"
-                  key={property.address}
-                >
+                <>
                   {property.property_medias?.length === 0 || !property.property_medias ? (
-                    <div className="flex flex-col items-center justify-center text-grayDK text-center">
-                      <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
-                      <div>
-                        <h3 className="text-xl whitespace-nowrap">Annonce en cours de</h3>
-                        <h3 className="text-xl whitespace-nowrap">création par DreamKeys</h3>
+                    <Link
+                      href={`/user/owner/properties/${property.property_id}`}
+                      className="flex h-[298px] min-w-[300px] max-w-[600px] flex-col items-center rounded-[16px] bg-[#EFEFF2] p-5 px-5 text-blackDK 2xl:min-w-[600px] 2xl:flex-row 2xl:p-0 2xl:px-10"
+                      key={property.address}
+                    >
+                      <div className="flex h-2/3 flex-col justify-around gap-2">
+                        <p className="text-md font-semibold 2xl:text-lg">Votre logement est en cours de création</p>
+                        <p className="2xl:text-md text-sm">{property.address}</p>
+                        <p className="2xl:text-md text-sm font-medium text-[#04A357]">
+                          {property.surface} m² - {property.rent} €
+                        </p>
                       </div>
-                    </div>
+                      <Image
+                        src={ProprietyCreationInProgress}
+                        alt="Image logement en cours de création"
+                        className="w-40 2xl:w-96"
+                      />
+                    </Link>
                   ) : (
-                    <Image
-                      src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
-                      className="h-[140px] object-cover object-center rounded-[8px]"
-                      alt={`Property ${property.address} - cover image`}
-                      width={400}
-                      height={200}
-                    />
+                    <Link
+                      href={`/user/owner/properties/${property.property_id}`}
+                      // className="flex w-[288px] flex-col items-center justify-around gap-2 rounded-[8px] border p-3 text-center md:h-[220px]"
+                      className="min-w-[300px] md:h-[298px]"
+                      key={property.address}
+                    >
+                      <PropertyWithManagerCard property={property} />
+                      {/* <Image
+                        src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
+                        className="h-[140px] rounded-[8px] object-cover object-center"
+                        alt={`Property ${property.address} - cover image`}
+                        width={400}
+                        height={200}
+                      />
+                      <div>
+                        <p className="font-semibold">{truncateSentence(property.address, 27)}</p>
+                        <p>
+                          {property.surface} m² - {property.rent} €
+                        </p>
+                      </div> */}
+                    </Link>
                   )}
-                  <div>
-                    <p className="font-semibold">{truncateSentence(property.address, 27)}</p>
-                    <p>
-                      {property.surface} m² - {property.rent} €
-                    </p>
-                  </div>
-                </Link>
+                </>
               ))}
             </div>
           </div>
         ) : null}
 
-        <div>
-          <h3 className="text-lg font-semibold mb-2">Liens rapides</h3>
-
-          <div className="flex flex-wrap gap-3">
+        <div className="border-t pt-10">
+          <OwnerFooterNavigation />
+          {/* <div className="flex flex-wrap gap-3">
             <Logement onLogementIconClick={() => router.push("/user/owner/properties")} />
             <Virement onVirementIconClick={() => router.push("/user/owner/finances/received-transfers")} />
             <Incident onIncidentIconClick={() => router.push("/user/owner/interventions")} />
             <Parrainage onParrainageIconClick={() => router.push("/user/owner/parrainage")} />
             <Compte onCompteIconClick={() => router.push("/user/owner/edit/account")} />
-          </div>
+          </div> */}
         </div>
       </div>
     </>

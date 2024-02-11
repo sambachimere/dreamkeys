@@ -268,15 +268,13 @@ export const Compte = ({ onCompteIconClick }) => {
   return (
     <div
       onClick={onCompteIconClick}
-      className="flex h-[105px] w-[105px] cursor-pointer flex-col justify-between space-y-2 rounded-[8px] p-4 shadow-[0_10px_20px_#0066511a]"
+      className="flex h-[90px] cursor-pointer flex-col items-center justify-between space-y-2 rounded-[8px] border border-blackDK p-4 hover:bg-[#F6F6F7]"
     >
       <div className="w-7 text-blackDK">
         <SVGCompte />
       </div>
       <div>
-        <p className="flex flex-col text-sm leading-tight">
-          Mon <span>compte</span>
-        </p>
+        <p className="flex flex-col text-sm font-medium leading-tight">Mon compte</p>
       </div>
     </div>
   );

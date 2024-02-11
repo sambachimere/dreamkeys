@@ -63,7 +63,7 @@ export function HomePage({ userProfile, featuredProperties }) {
 
   return (
     <div className="">
-      <div className="bg-[#EAE7E3] pt-[64px]">
+      <div className="bg-[#EAE7E3]">
         <div className="flex flex-col items-center bg-[#EAE7E3] px-5 py-20">
           <h1 className="text-center text-3xl font-semibold leading-tight text-darkBlueDK md:text-5xl lg:text-6xl">
             Visitez et louez votre <br /> logement depuis chez vous.
@@ -536,22 +536,6 @@ function SpotlightProperty({ property, numOfVisitors }) {
           <div className="text-2xl font-bold text-gray-900">{property.rent}€ cc</div>
         </div>
       </Card>
-    </div>
-  );
-}
-
-function SpotlightPropertySkeleton() {
-  return (
-    <div className="flex animate-pulse flex-col items-center">
-      <div className="mb-2 h-4 w-4 rounded-full bg-gray-300"></div>
-      <div className="mt-4 rounded-lg shadow-lg">
-        <div className="h-48 w-96 rounded-t-lg bg-gray-200"></div>
-        <div className="flex flex-col items-center justify-center gap-3 p-4">
-          <div className="h-4 w-3/4 rounded bg-gray-300"></div>
-          <div className="h-4 w-1/2 rounded bg-gray-300"></div>
-          <div className="h-4 w-1/4 rounded bg-gray-300"></div>
-        </div>
-      </div>
     </div>
   );
 }
