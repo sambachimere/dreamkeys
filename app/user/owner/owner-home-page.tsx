@@ -194,24 +194,10 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
                   ) : (
                     <Link
                       href={`/user/owner/properties/${property.property_id}`}
-                      // className="flex w-[288px] flex-col items-center justify-around gap-2 rounded-[8px] border p-3 text-center md:h-[220px]"
                       className="min-w-[300px] md:h-[298px]"
                       key={property.address}
                     >
                       <PropertyWithManagerCard property={property} />
-                      {/* <Image
-                        src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
-                        className="h-[140px] rounded-[8px] object-cover object-center"
-                        alt={`Property ${property.address} - cover image`}
-                        width={400}
-                        height={200}
-                      />
-                      <div>
-                        <p className="font-semibold">{truncateSentence(property.address, 27)}</p>
-                        <p>
-                          {property.surface} m² - {property.rent} €
-                        </p>
-                      </div> */}
                     </Link>
                   )}
                 </>
@@ -222,13 +208,6 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
 
         <div className="border-t pt-10">
           <OwnerFooterNavigation />
-          {/* <div className="flex flex-wrap gap-3">
-            <Logement onLogementIconClick={() => router.push("/user/owner/properties")} />
-            <Virement onVirementIconClick={() => router.push("/user/owner/finances/received-transfers")} />
-            <Incident onIncidentIconClick={() => router.push("/user/owner/interventions")} />
-            <Parrainage onParrainageIconClick={() => router.push("/user/owner/parrainage")} />
-            <Compte onCompteIconClick={() => router.push("/user/owner/edit/account")} />
-          </div> */}
         </div>
       </div>
     </>

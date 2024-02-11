@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
 
 import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
 import { getProfileLastUnsignedMandate } from "@/services/client/mandates-service";
@@ -13,12 +14,16 @@ import {
   ClockIcon,
   XMarkIcon,
   ChevronRightIcon,
+  HomeIcon,
   Cog6ToothIcon,
+  CreditCardIcon,
+  ArrowsPointingOutIcon,
 } from "@heroicons/react/24/outline";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
 import { formatDate } from "@/lib/utils";
-import { set } from "date-fns";
+
+import ProprietyCreationInProgress from "@/public/propriety-creation-in-progress.png";
 
 export type PropertyCardProps = {
   property: PropertiesWithAllRelations;
@@ -75,7 +80,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
 
   function getValidatedApplication() {
     const _validatedApplication = property.applications?.find(
-      (application) => application.status === ApplicationStatuses.VALIDATED
+      (application) => application.status === ApplicationStatuses.VALIDATED,
     );
     setValidatedApplication(_validatedApplication);
   }
@@ -89,19 +94,19 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
   }
 
   return (
-    <div className="overflow-hidden rounded-lg bg-white shadow-shadowDK">
-      <div className="flex flex-col sm:flex-row [&>*]:p-4">
+    <div className="overflow-hidden rounded-[16px] bg-[#EFEFF2] xl:h-[275px]">
+      <div className="flex h-full flex-col items-center gap-6 p-6 sm:flex-row">
         {/* Properties details */}
-        <div className="w-full flex flex-col justify-between gap-4 border-b-2">
-          <div className="sm:flex gap-4">
-            <div className="sm:w-64 aspect-[4/3] flex border overflow-hidden">
+        <div className="flex h-full w-full flex-col justify-center gap-4 border-b border-blackDK pb-5 sm:border-b-0 sm:pb-0">
+          <div className="flex flex-col gap-5 sm:flex-row lg:gap-10">
+            <div className="flex aspect-[4/3] overflow-hidden sm:w-64">
               {/* Properties photos */}
               {/* {property.property_medias.map((propertyMedia: PropertyMedia) => (
                 <div key={propertyMedia.image_filepath} className="h-full aspect-[4/3] flex items-center justify-center">
                   <img src={getPropertyMediaSrc(propertyMedia)} className="h-full aspect-[4/3] object-cover" alt="" />
                 </div>
               ))} */}
-              <div className="h-full aspect-[4/3] flex items-center justify-center">
+              <div className="aspect-[4/3] h-full">
                 {/* <Link href={`/user/owner/properties/${property.property_id}`}> */}
                 <Link
                   href={`${
@@ -109,15 +114,15 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                   }`}
                 >
                   {property.property_medias?.length === 0 || !property.property_medias ? (
-                    <div className="flex flex-col items-center text-grayDK text-center">
-                      <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
-                      <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
-                      {/* <p>Revenez dans quelques instants</p> */}
-                    </div>
+                    <Image
+                      src={ProprietyCreationInProgress}
+                      alt="Image logement en cours de création"
+                      className="h-full w-full object-contain"
+                    />
                   ) : (
                     <img
                       src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
-                      className="h-full aspect-[4/3] object-cover"
+                      className="aspect-[4/3] h-full rounded-[16px] object-cover"
                       alt=""
                     />
                   )}
@@ -125,63 +130,85 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between">
-              {/* Properties details */}
-              <div>
-                <Link
-                  href={`${
-                    mandateHasBeenSigned ? `/user/owner/properties/${property.property_id}` : profile.current_create_property_page
-                  }`}
-                >
-                  <p className="text-greenDK text-xl">{property.address}</p>
-                </Link>
-                <p className="text-lg">
-                  {property.surface?.toLocaleString("fr")} m² - {property.rent?.toLocaleString("fr")} €{" "}
-                </p>
-                <p className="text-lg text-grayDK">
-                  {property.floor_nb}e {property.floor_nb ? "étage" : ""}
+            {/* Properties details */}
+            <div className="flex h-full flex-col justify-around gap-3">
+              <Link
+                href={`${
+                  mandateHasBeenSigned ? `/user/owner/properties/${property.property_id}` : profile.current_create_property_page
+                }`}
+              >
+                <p className="text-lg font-semibold text-blackDK xl:text-xl">{property.address}</p>
+              </Link>
+              <div className="flex items-center gap-6">
+                <HomeIcon className="w-5" />
+                <p className="text-md">
+                  T{property.number_of_rooms} - {property.furnished}
                 </p>
               </div>
+              <div className="flex items-start gap-6">
+                <CreditCardIcon className="mt-1 w-5" />
+                <div>
+                  <p className="text-md">{property.rent}€/mois</p>
+                  <p className="text-sm text-[#A8A8A8]">Dont {property.charges}€ de charges</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-6">
+                <ArrowsPointingOutIcon className="w-5" />
+                <p className="text-md">{property.surface?.toLocaleString("fr")} m²</p>
+              </div>
+              {mandateHasBeenSigned && (
+                // <div className="mt-2 w-full">
+                <Link
+                  href={`/user/owner/properties/${property.property_id}`}
+                  className="mt-2 inline-block w-full rounded-md bg-blackDK px-4 py-2 text-center text-lg font-semibold text-white sm:w-fit lg:text-xl"
+                >
+                  Voir mon logement
+                </Link>
+                // </div>
+              )}
+            </div>
 
-              {/* Properties notif/alerts ("missing information/documents") */}
-              {!infosStatus.documents && (
+            {/* TODO: */}
+            {/* {!infosStatus.documents && (
                 <div className="flex items-center text-red-500">
                   <XMarkIcon className="h-4" />
                   <p className="text-sm font-semibold">En attente d'informations manquantes</p>
                 </div>
-              )}
-            </div>
+              )} */}
           </div>
 
-          {mandateHasBeenSigned === true ? (
+          {/* TODO: delete if not needed */}
+          {/* {mandateHasBeenSigned === true ? (
             <div>
               <button className="flex items-end text-greenDK" onClick={() => alert("Show Mandat")}>
                 <ChevronRightIcon className="h-6" />
                 <p className="underline">Voir le mandat</p>
               </button>
             </div>
-          ) : null}
+          ) : null} */}
         </div>
 
-        {property.is_rented ? (
-          <div className=" flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
-            <p className="font-semibold text-greenDK underline">
-              Votre logement est en location depuis le {formatDate(validatedApplication?.rental_start_date)}
-            </p>
+        <div className="flex flex-col justify-between gap-4 border-blackDK text-blackDK sm:w-1/2 sm:border-l sm:pl-6 md:h-[200px]">
+          <h2 className="text-center text-xl font-semibold lg:text-2xl">Statut du logement</h2>
+          {property.is_rented ? (
+            <>
+              <div className="text-center">
+                <div className="flex h-full items-center justify-center gap-2">
+                  <div className="h-4 w-4 rounded-full bg-[#21B86E]" />
+                  <p className="font-semibold">Loué depuis le {formatDate(validatedApplication?.rental_start_date)}</p>
+                </div>
+                {/* <p className="font-semibold">Nombre de locataires: {validatedApplication?.tenant_files?.tenants?.length}</p> */}
+              </div>
 
-            <p className="font-semibold">Nombre de locataires: {validatedApplication?.tenant_files?.tenants?.length}</p>
-
-            <Link
-              href={`/user/owner/properties/${property.property_id}`}
-              className="w-full px-4 py-2 bg-greenDK rounded-full text-white text-center"
-            >
-              Voir le logement
-            </Link>
-          </div>
-        ) : (
-          <>
-            {/* TODO */}
-            {/* <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
+              <div className="mx-auto w-full space-y-2 rounded-md bg-white px-6 py-4 text-center font-semibold text-blackDK sm:w-fit">
+                <p className="text-lg">Revenus générés</p>
+                <p className="text-3xl lg:text-4xl">26 493 €</p>
+              </div>
+            </>
+          ) : (
+            <>
+              {/* TODO: */}
+              {/* <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
               <div className="flex justify-between items-center">
                 <p className="font-semibold">Information sur le logement</p>
                 <InfosStatusBadge infosStatus={infosStatus} />
@@ -203,23 +230,26 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                 )}
               </Link>
             </div> */}
-            {mandateHasBeenSigned === true ? (
-              <PropertyDocumentStatus property={property} />
-            ) : (
-              <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
-                <div className="flex justify-center items-center h-full">
-                  <p className="font-semibold underline">Propriété en cours de création</p>
-                </div>
-
-                <div className="w-full">
-                  <Link href={profile.current_create_property_page}>
-                    <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white">Terminer la création </button>
-                  </Link>
-                </div>
-              </div>
-            )}
-          </>
-        )}
+              {mandateHasBeenSigned === true ? (
+                <PropertyDocumentStatus property={property} />
+              ) : (
+                <>
+                  <div className="flex h-full items-center justify-center gap-2">
+                    <div className="h-4 w-4 rounded-full bg-[#D11212]" />
+                    <p className="font-semibold">Propriété en cours de création</p>
+                  </div>
+                  <div className="w-full">
+                    <Link href={profile.current_create_property_page}>
+                      <button className="w-full rounded-md bg-[#FF385D] px-4 py-2 text-lg font-semibold text-white lg:text-xl">
+                        Terminer la création{" "}
+                      </button>
+                    </Link>
+                  </div>
+                </>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {  PlusIcon } from "@heroicons/react/24/outline";
+import Link from "next/link";
+import Image from "next/image";
+
+import { PlusIcon } from "@heroicons/react/24/outline";
+import { PlusCircleIcon } from "@heroicons/react/24/solid";
 
 import { PropertyCard } from "@/components/views/properties/property-card";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import Link from "next/link";
+
+import PinkKey from "@/public/icons/pink-key.png";
+import { OwnerFooterNavigation } from "../owner-footer-navigation";
 
 export const PropertiesPage = ({ session, profile, userProperties }) => {
   const [fetchUserProperties, isUserPropertiesLoading] = usePropertiesStore((state) => [
@@ -58,21 +64,20 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
   }
 
   return (
-    <div className="p-4">
-      <header className="mb-8">
-        <h2 className="text-4xl">Information sur mes logements</h2>
+    <div className="p-4 text-blackDK">
+      <header className="mb-8 flex items-center gap-2 font-semibold md:gap-4">
+        <h2 className="text-2xl md:text-3xl lg:text-4xl">Information sur mes logements</h2>
+        <Image src={PinkKey} alt="Clef rose icon" className="w-8" />
       </header>
 
       <div className="mb-6">
         <Link className="flex items-center gap-2" href={profile.current_create_property_page}>
-          <div className="w-fit p-1 bg-orange-500 rounded-full text-white">
-            <PlusIcon className="w-6" />
-          </div>
-          <p className="text-left">Confier un logement en location ou gestion a Dreamkeys</p>
+          <PlusCircleIcon className="w-12 text-pinkDK" />
+          <p className="text-left text-xl font-semibold">Confier un logement en location ou gestion à Dreamkeys</p>
         </Link>
       </div>
 
-      <div className="w-full grid sm:grid-cols-2 gap-3 sm:gap-8 items-center">
+      <div className="grid w-full items-center gap-3 sm:grid-cols-2 sm:gap-8">
         {/* TODO: Search filter */}
         {/* <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
               <input
@@ -101,7 +106,7 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
                 )}
               </button> */}
           {displayStatus && (
-            <div className="p-4 rounded-[8px] shadow-shadowDK space-y-2 absolute bg-white ">
+            <div className="absolute space-y-2 rounded-[8px] bg-white p-4 shadow-shadowDK ">
               {status.map((flat) => (
                 <div className="flex items-center space-x-2">
                   <input
@@ -110,7 +115,7 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
                     checked={flat.checked}
                     onChange={(e) => handleStatusChange(e)}
                     style={{ appearance: "none" }}
-                    className="p-1 text-greenDK border-2 border-greenDK outline-none cursor-pointer"
+                    className="cursor-pointer border-2 border-greenDK p-1 text-greenDK outline-none"
                   />
                   <label htmlFor={flat.id}>{flat.name}</label>
                 </div>
@@ -134,9 +139,11 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
 
       {/* Properties list */}
       <div className="flex flex-col gap-4 py-8">
-        {userProperties?.map((property) => (
-          <PropertyCard key={property.property_id} property={property} profile={profile} />
-        ))}
+        {userProperties?.map((property) => <PropertyCard key={property.property_id} property={property} profile={profile} />)}
+      </div>
+
+      <div className="border-t py-10">
+        <OwnerFooterNavigation />
       </div>
     </div>
   );
