@@ -10,7 +10,6 @@ import { AuthModal } from "@/components/UI/Modal/auth-modal";
 import { Input } from "@/components/UI/input";
 import { Button } from "@/components/UI/button";
 import { AvatarImage, AvatarFallback, Avatar } from "@/components/UI/avatar";
-import { AvatarMenu } from "@/components/avatar-menu";
 import { useToast } from "@/components/UI/use-toast";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/UI/popover";
 

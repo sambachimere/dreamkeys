@@ -1,0 +1,75 @@
+import Link from "next/link";
+import Image from "next/image";
+import { Bars3Icon, BellIcon } from "@heroicons/react/24/outline";
+
+import { AvatarImage, AvatarFallback, Avatar } from "@/components/UI/avatar";
+
+import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
+
+import Logo from "@/public/logo.png";
+import HelpIcon from "@/public/icons/help.png";
+import { cn } from "@/lib/utils";
+
+export function OwnerHeader({ userProfile, setSidebarOpen, openNotificationsTab, openHelpTab, openProfileTab }) {
+  const { tab } = useLayoutSlideOverStore();
+
+  return (
+    <div className="fixed z-50 flex w-full items-center justify-between border-b bg-white px-5">
+      <button type="button" className="-m-2.5 p-2.5 text-gray-700 lg:hidden" onClick={setSidebarOpen}>
+        <span className="sr-only">Open sidebar</span>
+        <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+      </button>
+      <Link
+        href={userProfile.current_create_property_page}
+        className="hidden rounded-full bg-pinkDK px-4 py-2 font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:block"
+      >
+        Ajouter un logement
+      </Link>
+
+      <Link href="/" className="flex h-16 shrink-0 items-center">
+        <Image src={Logo} alt="Logo DreamKeys" className="w-44 lg:w-52" />
+      </Link>
+
+      <div className="flex items-center gap-4">
+        <div
+          className={cn(
+            "h-[65px] cursor-pointer border-b-4 border-transparent pt-4 text-black hover:border-blackDK",
+            tab === LayoutSlideOverTabs.NOTIFICATIONS && "border-blackDK",
+          )}
+          onClick={openNotificationsTab}
+        >
+          <span className="sr-only">Voir les notifications</span>
+          <BellIcon className="h-7 w-7 sm:h-8 sm:w-8 lg:h-9 lg:w-9" aria-hidden="true" />
+        </div>
+        <div
+          className={cn(
+            "h-[65px] cursor-pointer border-b-4 border-transparent pt-[18px] text-black hover:border-blackDK",
+            tab === LayoutSlideOverTabs.HELP && "border-blackDK",
+          )}
+          onClick={openHelpTab}
+        >
+          <span className="sr-only">Voir le centre d'aide</span>
+          <Image src={HelpIcon} alt="Help Icon" className="w-6 cursor-pointer sm:w-7 lg:w-8" aria-hidden="true" />
+        </div>
+        <div
+          className={cn(
+            "h-[65px] cursor-pointer border-b-4 border-transparent pt-[16px] text-black hover:border-blackDK",
+            tab === LayoutSlideOverTabs.PROFILE && "border-blackDK",
+          )}
+          onClick={openProfileTab}
+        >
+          <span className="sr-only">Voir le profile</span>
+          <div
+            className="flex cursor-pointer items-center justify-between gap-2 rounded-full border border-darkBlueDK bg-white p-[3px]"
+            aria-hidden="true"
+          >
+            <Avatar className="h-5 w-5 border border-darkBlueDK sm:h-6 sm:w-6 lg:h-7 lg:w-7">
+              <AvatarImage alt="User avatar" src="" />
+              <AvatarFallback>U</AvatarFallback>
+            </Avatar>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

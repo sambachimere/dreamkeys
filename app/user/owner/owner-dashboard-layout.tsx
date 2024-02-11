@@ -2,25 +2,33 @@
 
 import { Fragment, useEffect, useState } from "react";
 import { Dialog, Menu, Transition } from "@headlessui/react";
-import {
-  Bars3Icon,
-  BellIcon,
-  Cog6ToothIcon,
-  AdjustmentsHorizontalIcon,
-  HomeIcon,
-  XMarkIcon,
-  HomeModernIcon,
-  BanknotesIcon,
-  FolderIcon,
-} from "@heroicons/react/24/outline";
-import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { createClient } from "@/lib/supabase/client";
-import { Button } from "@/components/UI/button";
-import { Dialog as ShadcnDialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/UI/dialog";
+import { Bars3Icon, AdjustmentsHorizontalIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import {
+  HomeIcon,
+  KeyIcon,
+  UserIcon,
+  CircleStackIcon,
+  WrenchScrewdriverIcon,
+  ChevronRightIcon,
+  Cog6ToothIcon,
+} from "@heroicons/react/24/solid";
+import { ChevronDownIcon } from "@heroicons/react/24/solid";
 
-import Logo from "@/public/logo.png";
+import { OwnerHeader } from "./owner-header";
+import { Button } from "@/components/UI/button";
+import {
+  Dialog as ShadcnDialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogTrigger,
+} from "@/components/UI/dialog";
+import { AvatarImage, AvatarFallback, Avatar } from "@/components/UI/avatar";
 import {
   Logement,
   Notification,
@@ -39,14 +47,20 @@ import {
   NotificationsSettings,
   Compte,
 } from "@/components/UI/LiensRapides";
-import { usePathname, useRouter } from "next/navigation";
-
 import { CreatePropertyModal } from "@/components/UI/Modal/CreatePropertyModal";
 import { SellPropertyModal } from "@/components/UI/Modal/SellPropertyModal";
+
 import { useProfilesStore } from "@/stores/ProfilesStore";
+import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
 import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { createClient } from "@/lib/supabase/client";
+
 import { Database } from "@/types/database/schema";
 import { UserTypes } from "@/types/database/UserTypes";
+
+import Logo from "@/public/logo.png";
+import GiftIcon from "@/public/icons/gift.webp";
+import { SlideOver } from "./slide-over";
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -62,18 +76,21 @@ export default function OwnerDashboardLayout({
   const router = useRouter();
   const pathname = usePathname();
   const supabase = createClient();
+  const [fetchUserProfile] = useProfilesStore((state) => [state.fetchUserProfile]);
+
   const [userProfile, setUserProfile] = useState(profile);
   const [firstVisitDialog, setFirstVisitDialog] = useState(false);
+  const { toggleTab } = useLayoutSlideOverStore();
 
   // console.log("OwnerDashboardLayout -> pathname: ", pathname);
 
   const navigation = [
     { name: "Inscription", href: userProfile.last_onboarding_page, icon: AdjustmentsHorizontalIcon, current: true },
     { name: "Accueil", href: "/user/owner", icon: HomeIcon, current: true },
-    { name: "Logements", href: "/user/owner/properties", icon: HomeModernIcon, current: false },
-    // { name: "Candidatures", href: "/user/owner/applications", icon: FolderIcon, current: false },
-    { name: "Recherche de locataire", href: "/user/owner/tenant-search", icon: FolderIcon, current: false },
-    { name: "Finances", href: "/user/owner/finances", icon: BanknotesIcon, current: false },
+    { name: "Mes logements", href: "/user/owner/properties", icon: KeyIcon, current: false },
+    { name: "Recherche locataire", href: "/user/owner/tenant-search", icon: UserIcon, current: false },
+    { name: "Mes finances", href: "/user/owner/finances", icon: CircleStackIcon, current: false },
+    { name: "Mes incidents", href: "/user/owner/interventions", icon: WrenchScrewdriverIcon, current: false },
   ];
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -84,6 +101,18 @@ export default function OwnerDashboardLayout({
   const [openModal, setOpenModal] = useState(false);
   const [displaySellPropertyModal, setdisplaySellPropertyModal] = useState(false);
   const [displayCreatePropertyModal, setdisplayCreatePropertyModal] = useState(false);
+
+  useEffect(() => {
+    if (!session?.user?.id) {
+      return;
+    }
+
+    initialLoad();
+  }, [session]);
+
+  async function initialLoad() {
+    await fetchUserProfile({ userId: session?.user?.id });
+  }
 
   useEffect(() => {
     const firstVisit = userProfile?.first_visit_second_dashboard;
@@ -158,694 +187,613 @@ export default function OwnerDashboardLayout({
 
   return (
     <>
-      <div>
-        <Transition.Root show={sidebarOpen} as={Fragment}>
-          <Dialog as="div" className="relative z-50 lg:hidden" onClose={setSidebarOpen}>
-            <Transition.Child
-              as={Fragment}
-              enter="transition-opacity ease-linear duration-300"
-              enterFrom="opacity-0"
-              enterTo="opacity-100"
-              leave="transition-opacity ease-linear duration-300"
-              leaveFrom="opacity-100"
-              leaveTo="opacity-0"
-            >
-              <div className="fixed inset-0 bg-gray-900/80" />
-            </Transition.Child>
+      <OwnerHeader
+        userProfile={userProfile}
+        setSidebarOpen={() => setSidebarOpen(true)}
+        openNotificationsTab={() => toggleTab(LayoutSlideOverTabs.NOTIFICATIONS)}
+        openHelpTab={() => toggleTab(LayoutSlideOverTabs.HELP)}
+        openProfileTab={() => toggleTab(LayoutSlideOverTabs.PROFILE)}
+      />
 
-            <div className="fixed inset-0 flex">
+      <SlideOver />
+
+      <div>
+        <div>
+          <Transition.Root show={sidebarOpen} as={Fragment}>
+            <Dialog as="div" className="relative z-50 lg:hidden" onClose={setSidebarOpen}>
               <Transition.Child
                 as={Fragment}
-                enter="transition ease-in-out duration-300 transform"
-                enterFrom="-translate-x-full"
-                enterTo="translate-x-0"
-                leave="transition ease-in-out duration-300 transform"
-                leaveFrom="translate-x-0"
-                leaveTo="-translate-x-full"
+                enter="transition-opacity ease-linear duration-300"
+                enterFrom="opacity-0"
+                enterTo="opacity-100"
+                leave="transition-opacity ease-linear duration-300"
+                leaveFrom="opacity-100"
+                leaveTo="opacity-0"
               >
-                <Dialog.Panel className="relative mr-16 flex w-full max-w-xs flex-1">
-                  <Transition.Child
-                    as={Fragment}
-                    enter="ease-in-out duration-300"
-                    enterFrom="opacity-0"
-                    enterTo="opacity-100"
-                    leave="ease-in-out duration-300"
-                    leaveFrom="opacity-100"
-                    leaveTo="opacity-0"
-                  >
-                    <div className="absolute left-full top-0 flex w-16 justify-center pt-5">
-                      <button type="button" className="-m-2.5 p-2.5" onClick={() => setSidebarOpen(false)}>
-                        <span className="sr-only">Close sidebar</span>
-                        <XMarkIcon className="h-6 w-6 text-white" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </Transition.Child>
-                  {/* Sidebar component, swap this element with another sidebar if you like */}
-                  <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white pt-5 px-6 pb-4">
-                    <Link href="/" className="flex h-16 shrink-0 items-center">
-                      <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
-                    </Link>
-                    <nav className="flex flex-1 flex-col">
-                      <ul role="list" className="flex flex-1 flex-col gap-y-7">
-                        <li>
-                          <ul role="list" className="-mx-2 space-y-1">
-                            {navigation.map((item) =>
-                              !userProfile?.onboarding_completed && item.name === "Inscription" ? (
-                                <li key={item.name}>
-                                  <button
+                <div className="fixed inset-0 bg-gray-900/80" />
+              </Transition.Child>
+
+              <div className="fixed inset-0 flex">
+                <Transition.Child
+                  as={Fragment}
+                  enter="transition ease-in-out duration-300 transform"
+                  enterFrom="-translate-x-full"
+                  enterTo="translate-x-0"
+                  leave="transition ease-in-out duration-300 transform"
+                  leaveFrom="translate-x-0"
+                  leaveTo="-translate-x-full"
+                >
+                  <Dialog.Panel className="relative mr-16 flex w-full max-w-xs flex-1">
+                    <Transition.Child
+                      as={Fragment}
+                      enter="ease-in-out duration-300"
+                      enterFrom="opacity-0"
+                      enterTo="opacity-100"
+                      leave="ease-in-out duration-300"
+                      leaveFrom="opacity-100"
+                      leaveTo="opacity-0"
+                    >
+                      <div className="absolute left-full top-0 flex w-16 justify-center pt-5">
+                        <button type="button" className="-m-2.5 p-2.5" onClick={() => setSidebarOpen(false)}>
+                          <span className="sr-only">Close sidebar</span>
+                          <XMarkIcon className="h-6 w-6 text-white" aria-hidden="true" />
+                        </button>
+                      </div>
+                    </Transition.Child>
+                    {/* Sidebar component, swap this element with another sidebar if you like */}
+                    <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-[#F7F7F7] px-6 pb-4 pt-5">
+                      <Link href="/" className="flex h-16 shrink-0 items-center">
+                        <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
+                      </Link>
+                      <nav className="flex flex-1 flex-col">
+                        <ul role="list" className="flex flex-1 flex-col gap-y-7">
+                          <li>
+                            <ul role="list" className="-mx-2 space-y-1">
+                              {navigation.map((item) =>
+                                !userProfile?.onboarding_completed && item.name === "Inscription" ? (
+                                  <li key={item.name}>
+                                    <button
+                                      onClick={() => {
+                                        router.push(item.href);
+                                        setSidebarOpen(false);
+                                      }}
+                                      className={classNames(
+                                        "group flex w-full items-center gap-x-4 rounded-md bg-gray-50 p-4 text-sm font-semibold leading-normal text-greenDK",
+                                      )}
+                                    >
+                                      <item.icon className={classNames("h-6 w-6 shrink-0 text-greenDK")} aria-hidden="true" />
+                                      {item.name}
+                                    </button>
+                                  </li>
+                                ) : !userProfile?.onboarding_completed ? (
+                                  <li key={item.name}>
+                                    <button
+                                      className={classNames(
+                                        "group flex w-full cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40 hover:bg-transparent hover:text-[#646464]",
+                                      )}
+                                    >
+                                      <item.icon className={classNames("h-6 w-6 shrink-0")} aria-hidden="true" />
+                                      {item.name}
+                                    </button>
+                                  </li>
+                                ) : (
+                                  <li key={item.name}>
+                                    <button
+                                      onClick={() => {
+                                        router.push(item.href);
+                                        setSidebarOpen(false);
+                                      }}
+                                      className={classNames(
+                                        item.href === pathname && "bg-white",
+                                        item.name === "Inscription" && "hidden",
+                                        "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
+                                      )}
+                                    >
+                                      <item.icon
+                                        className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
+                                        aria-hidden="true"
+                                      />
+                                      {item.name}
+                                    </button>
+                                  </li>
+                                ),
+                              )}
+                              <li className="border-t-[0.5px] border-blackDK">
+                                {" "}
+                                {!userProfile?.onboarding_completed ? (
+                                  <button className="pacity-50 group flex w-full cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40 hover:bg-transparent">
+                                    <Bars3Icon className="h-6 w-6 shrink-0 " aria-hidden="true" />
+                                    Menu
+                                  </button>
+                                ) : (
+                                  <div
                                     onClick={() => {
-                                      router.push(item.href);
+                                      setMenuOpen(!menuOpen);
                                       setSidebarOpen(false);
                                     }}
-                                    className={classNames(
-                                      "w-full bg-gray-50 text-greenDK group flex items-center gap-x-4 rounded-md text-sm leading-normal font-semibold p-4"
-                                    )}
+                                    className="flex cursor-pointer items-center justify-between p-4 hover:bg-white"
                                   >
-                                    <item.icon className={classNames("h-6 w-6 shrink-0 text-greenDK")} aria-hidden="true" />
-                                    {item.name}
-                                  </button>
-                                </li>
-                              ) : !userProfile?.onboarding_completed ? (
-                                <li key={item.name}>
-                                  <button
-                                    className={classNames(
-                                      "w-full opacity-40 cursor-not-allowed hover:bg-transparent hover:text-[#646464] group flex items-center gap-x-4 rounded-md text-sm leading-normal font-semibold p-4"
-                                    )}
-                                  >
-                                    <item.icon className={classNames("h-6 w-6 shrink-0")} aria-hidden="true" />
-                                    {item.name}
-                                  </button>
-                                </li>
-                              ) : (
-                                <li key={item.name}>
-                                  <button
-                                    onClick={() => {
-                                      router.push(item.href);
-                                      setSidebarOpen(false);
-                                    }}
-                                    className={classNames(
-                                      item.href === pathname && "bg-gray-50 text-greenDK",
-                                      item.name === "Inscription" && "hidden",
-                                      "w-full hover:text-greenDK hover:bg-gray-50 group flex items-center gap-x-4 rounded-md text-sm leading-normal font-semibold p-4"
-                                    )}
-                                  >
-                                    <item.icon
-                                      className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-greenDK")}
+                                    <div
+                                      className={classNames(
+                                        "group flex w-full items-center gap-x-4 rounded-md text-sm font-semibold leading-normal text-blackDK",
+                                      )}
+                                    >
+                                      <Bars3Icon
+                                        className="h-6 w-6 shrink-0 text-blackDK group-hover:text-blackDK"
+                                        aria-hidden="true"
+                                      />
+                                      Menu
+                                    </div>
+                                    <ChevronRightIcon
+                                      className="h-4 w-4 shrink-0 text-[#C2C2C2] group-hover:text-[#C2C2C2]"
                                       aria-hidden="true"
                                     />
-                                    {item.name}
-                                  </button>
-                                </li>
-                              )
-                            )}
-                            <li>
-                              {!userProfile?.onboarding_completed ? (
-                                <button className="group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full pacity-50 cursor-not-allowed hover:bg-transparent opacity-40">
-                                  <Bars3Icon className="h-6 w-6 shrink-0 " aria-hidden="true" />
-                                  Menu
-                                </button>
-                              ) : (
+                                  </div>
+                                )}
+                              </li>
+                              {/* TODO: delete if we don't want the owner to also have access to a dashboard admin */}
+                              {/* <li className="p-2">
                                 <button
-                                  onClick={() => {
-                                    setMenuOpen(!menuOpen);
-                                    setSidebarOpen(false);
-                                  }}
-                                  className={classNames(
-                                    "hover:text-greenDK hover:bg-gray-50",
-                                    "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full"
-                                  )}
+                                  onClick={handleOnDashboardSwitchClick}
+                                  className="border border-greenDK px-5 py-2 text-center text-sm font-semibold leading-normal text-greenDK transition hover:text-greenDK"
                                 >
-                                  <Bars3Icon
-                                    className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
-                                    aria-hidden="true"
-                                  />
-                                  Menu
-                                </button>
-                              )}
-                            </li>
-                            <li className="p-2">
-                              {/* {!userProfile?.onboarding_completed ? (
-                                <button className="opacity-40 py-2  transition px-5 border border-greenDK text-center text-greenDK text-sm leading-normal font-semibold">
                                   Mon dashboard locataire
                                 </button>
-                              ) : ( */}
-                              <button
-                                onClick={handleOnDashboardSwitchClick}
-                                className="py-2 hover:text-greenDK transition px-5 border border-greenDK text-center text-greenDK text-sm leading-normal font-semibold"
-                              >
-                                Mon dashboard locataire
-                              </button>
-                              {/* )} */}
-                            </li>
-                          </ul>
-                        </li>
+                              </li> */}
+                            </ul>
+                          </li>
 
-                        <li className="mt-auto border-t border-gray-200 pt-4">
-                          {!userProfile?.onboarding_completed ? (
-                            <button
+                          <li className="mt-auto border-t-[0.5px] border-blackDK pt-4">
+                            {!userProfile?.onboarding_completed ? (
+                              <button
+                                className={classNames(
+                                  "group -mx-2 flex cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40",
+                                )}
+                              >
+                                <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK " aria-hidden="true" />
+                                Mes préférences
+                              </button>
+                            ) : (
+                              <div
+                                onClick={() => {
+                                  router.push("/user/owner/edit/notifications");
+                                  setSidebarOpen(false);
+                                }}
+                                className={classNames(
+                                  pathname === "/user/owner/edit/notifications" ? "bg-white" : "hover:bg-white",
+                                  "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
+                                )}
+                              >
+                                <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
+                                Mes préférences
+                              </div>
+                            )}
+
+                            {/* TODO: delete after new logout button has been implement in the v2 sidebar */}
+                            {/* <button
+                              onClick={handleSignOut}
+                              className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
+                            >
+                              Se déconnecter
+                            </button> */}
+                          </li>
+                        </ul>
+                      </nav>
+                    </div>
+                  </Dialog.Panel>
+                </Transition.Child>
+              </div>
+            </Dialog>
+          </Transition.Root>
+
+          {/* Static sidebar for desktop */}
+          <div className="hidden lg:fixed lg:inset-y-0 lg:z-30 lg:flex lg:w-60 lg:flex-col">
+            {/* Sidebar component, swap this element with another sidebar if you like */}
+            <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-[#F7F7F7] px-6 pb-4 pt-2">
+              <Link href="/" className="flex h-16 shrink-0 items-center">
+                <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
+              </Link>
+              <nav className="flex flex-1 flex-col">
+                <ul role="list" className="flex flex-1 flex-col gap-y-7">
+                  <li>
+                    <ul role="list" className="-mx-2 space-y-2">
+                      {navigation.map((item) =>
+                        !userProfile?.onboarding_completed && item.name === "Inscription" ? (
+                          <li key={item.name}>
+                            <Link
+                              href={item.href}
                               className={classNames(
-                                "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold cursor-not-allowed opacity-40"
+                                "group flex items-center gap-x-4 rounded-md bg-gray-50 p-4 text-sm font-semibold leading-normal text-blackDK",
                               )}
                             >
-                              <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 " aria-hidden="true" />
-                              Mes préférences
-                            </button>
-                          ) : (
-                            <div
-                              onClick={() => {
-                                router.push("/user/owner/edit/notifications");
-                                setSidebarOpen(false);
-                              }}
-                              className={classNames(
-                                pathname === "/user/owner/edit/notifications"
-                                  ? "bg-gray-50 text-greenDK"
-                                  : "hover:text-greenDK hover:bg-gray-50",
-                                "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full"
-                              )}
-                            >
-                              <Cog6ToothIcon
-                                className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
+                              <item.icon
+                                className={classNames("h-6 w-6 shrink-0 font-semibold text-blackDK")}
                                 aria-hidden="true"
                               />
-                              Mes préférences
+                              {item.name}
+                            </Link>
+                          </li>
+                        ) : !userProfile?.onboarding_completed ? (
+                          <li key={item.name}>
+                            <button
+                              className={classNames(
+                                "group flex cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-left text-sm font-semibold leading-normal opacity-40 hover:bg-transparent hover:text-[#646464]",
+                              )}
+                            >
+                              <item.icon className={classNames("h-6 w-6 shrink-0")} aria-hidden="true" />
+                              {item.name}
+                            </button>
+                          </li>
+                        ) : (
+                          <li key={item.name}>
+                            <Link
+                              href={item.href}
+                              className={classNames(
+                                item.href === pathname && "bg-white font-semibold text-blackDK",
+                                item.name === "Inscription" && "hidden",
+                                "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
+                              )}
+                            >
+                              <item.icon
+                                className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
+                                aria-hidden="true"
+                              />
+                              {item.name}
+                            </Link>
+                          </li>
+                        ),
+                      )}
+                      <li className="border-t-[0.5px] border-blackDK">
+                        {!userProfile?.onboarding_completed ? (
+                          <button className="group flex w-full cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40 hover:bg-transparent">
+                            <Bars3Icon className="h-6 w-6 shrink-0 " aria-hidden="true" />
+                            Menu
+                          </button>
+                        ) : (
+                          <div
+                            className="flex cursor-pointer items-center justify-between p-4 hover:bg-white"
+                            onClick={() => setMenuOpen(!menuOpen)}
+                          >
+                            <div className="group flex w-full items-center gap-x-4 rounded-md text-sm font-semibold leading-normal text-blackDK hover:bg-white hover:text-blackDK">
+                              <Bars3Icon className="h-6 w-6 shrink-0 text-blackDK group-hover:text-blackDK" aria-hidden="true" />
+                              Menu
                             </div>
-                          )}
-
-                          <button
-                            onClick={handleSignOut}
-                            className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
-                          >
-                            Se déconnecter
-                          </button>
-                        </li>
-                      </ul>
-                    </nav>
-                  </div>
-                </Dialog.Panel>
-              </Transition.Child>
-            </div>
-          </Dialog>
-        </Transition.Root>
-
-        {/* Static sidebar for desktop */}
-        <div className="hidden lg:fixed lg:inset-y-0 lg:z-50 lg:flex lg:w-60 lg:flex-col">
-          {/* Sidebar component, swap this element with another sidebar if you like */}
-          <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white pt-2 px-6 pb-4">
-            <Link href="/" className="flex h-16 shrink-0 items-center">
-              <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
-            </Link>
-            <nav className="flex flex-1 flex-col">
-              <ul role="list" className="flex flex-1 flex-col gap-y-7">
-                <li>
-                  <ul role="list" className="-mx-2 space-y-2">
-                    {navigation.map((item) =>
-                      !userProfile?.onboarding_completed && item.name === "Inscription" ? (
-                        <li key={item.name}>
-                          <Link
-                            href={item.href}
-                            className={classNames(
-                              "bg-gray-50 text-greenDK group flex items-center gap-x-4 rounded-md text-sm leading-normal font-semibold p-4"
-                            )}
-                          >
-                            <item.icon className={classNames("h-6 w-6 shrink-0 text-greenDK")} aria-hidden="true" />
-                            {item.name}
-                          </Link>
-                        </li>
-                      ) : !userProfile?.onboarding_completed ? (
-                        <li key={item.name}>
-                          <button
-                            className={classNames(
-                              "opacity-40 cursor-not-allowed hover:bg-transparent hover:text-[#646464] group flex items-center gap-x-4 rounded-md text-sm leading-normal font-semibold p-4 text-left"
-                            )}
-                          >
-                            <item.icon className={classNames("h-6 w-6 shrink-0")} aria-hidden="true" />
-                            {item.name}
-                          </button>
-                        </li>
-                      ) : (
-                        <li key={item.name}>
-                          <Link
-                            href={item.href}
-                            className={classNames(
-                              item.href === pathname && "bg-gray-50 text-greenDK",
-                              item.name === "Inscription" && "hidden",
-                              "hover:text-greenDK hover:bg-gray-50 group flex items-center gap-x-4 rounded-md text-sm leading-normal font-semibold p-4"
-                            )}
-                          >
-                            <item.icon
-                              className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-greenDK")}
+                            <ChevronRightIcon
+                              className="h-4 w-4 shrink-0 text-[#C2C2C2] group-hover:text-[#C2C2C2]"
                               aria-hidden="true"
                             />
-                            {item.name}
-                          </Link>
-                        </li>
-                      )
+                          </div>
+                        )}
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li className="mt-auto border-t border-gray-200 pt-4">
+                    {!userProfile?.onboarding_completed ? (
+                      <button
+                        className={classNames(
+                          "group -mx-2 flex cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40",
+                        )}
+                      >
+                        <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 " aria-hidden="true" />
+                        Mes préférences
+                      </button>
+                    ) : (
+                      <Link
+                        href="/user/owner/edit/notifications/"
+                        className={classNames(
+                          pathname === "/user/owner/edit/notifications" ? "bg-white text-blackDK" : "hover:bg-white",
+                          "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
+                        )}
+                      >
+                        <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
+                        Mes préférences
+                      </Link>
                     )}
-                    <li>
-                      {!userProfile?.onboarding_completed ? (
-                        <button className="group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full pacity-50 cursor-not-allowed hover:bg-transparent opacity-40">
-                          <Bars3Icon className="h-6 w-6 shrink-0 " aria-hidden="true" />
-                          Menu
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() => setMenuOpen(!menuOpen)}
-                          className="hover:text-greenDK hover:bg-gray-50 group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full"
-                        >
-                          <Bars3Icon className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK" aria-hidden="true" />
-                          Menu
-                        </button>
-                      )}
-                    </li>
-                  </ul>
-                </li>
-
-                <li className="mt-auto border-t border-gray-200 pt-4">
-                  {!userProfile?.onboarding_completed ? (
-                    <button
-                      className={classNames(
-                        "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold cursor-not-allowed opacity-40"
-                      )}
+                    {/* <button
+                      onClick={handleSignOut}
+                      className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
                     >
-                      <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 " aria-hidden="true" />
-                      Mes préférences
-                    </button>
-                  ) : (
-                    <Link
-                      href="/user/owner/edit/notifications/"
-                      className={classNames(
-                        pathname === "/user/owner/edit/notifications"
-                          ? "bg-gray-50 text-greenDK"
-                          : "hover:text-greenDK hover:bg-gray-50",
-                        "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
-                      )}
-                    >
-                      <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK" aria-hidden="true" />
-                      Mes préférences
-                    </Link>
-                  )}
-                  <button
-                    onClick={handleSignOut}
-                    className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
-                  >
-                    Se déconnecter
-                  </button>
-                </li>
-              </ul>
-            </nav>
+                      Se déconnecter
+                    </button> */}
+                  </li>
+                </ul>
+              </nav>
+            </div>
           </div>
-        </div>
 
-        <div className="lg:pl-60">
-          <div className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-gray-200 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8">
-            <button type="button" className="-m-2.5 p-2.5 text-gray-700 lg:hidden" onClick={() => setSidebarOpen(true)}>
-              <span className="sr-only">Open sidebar</span>
-              <Bars3Icon className="h-6 w-6" aria-hidden="true" />
-            </button>
+          <div className="lg:pl-60">
+            {/* TODO: delete after 'Mes interlocuteurs' v2 has been implemented in the menu sidebar */}
 
-            {/* Profile dropdown */}
-            {!userProfile?.onboarding_completed ? (
-              <Menu as="div" className="hidden sm:block sm:relative opacity-40 cursor-not-allowed">
-                <Menu.Button className="flex items-center p-1.5 cursor-not-allowed">
-                  <span className="sr-only">Open user menu</span>
-                  <img
-                    className="h-8 w-8 rounded-full bg-gray-50"
-                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                    alt=""
-                  />
-                  <span className="hidden lg:flex lg:items-center">
-                    <span className="ml-4 text-sm leading-6 " aria-hidden="true">
-                      Mes interlocuteurs dédiés
+            {/* <div className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-gray-200 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8">
+
+              {!userProfile?.onboarding_completed ? (
+                <Menu as="div" className="hidden cursor-not-allowed opacity-40 sm:relative sm:block">
+                  <Menu.Button className="flex cursor-not-allowed items-center p-1.5">
+                    <span className="sr-only">Open user menu</span>
+                    <img
+                      className="h-8 w-8 rounded-full bg-gray-50"
+                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                      alt=""
+                    />
+                    <span className="hidden lg:flex lg:items-center">
+                      <span className="ml-4 text-sm leading-6 " aria-hidden="true">
+                        Mes interlocuteurs dédiés
+                      </span>
+                      <ChevronDownIcon className="ml-2 h-5 w-5 text-gray-400" aria-hidden="true" />
                     </span>
-                    <ChevronDownIcon className="ml-2 h-5 w-5 text-gray-400" aria-hidden="true" />
-                  </span>
-                </Menu.Button>
-              </Menu>
-            ) : (
-              <Menu as="div" className="hidden sm:block sm:relative">
-                <Menu.Button className="flex items-center p-1.5">
-                  <span className="sr-only">Open user menu</span>
-                  <img
-                    className="h-8 w-8 rounded-full bg-gray-50"
-                    src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                    alt=""
-                  />
-                  <span className="hidden lg:flex lg:items-center">
-                    <span className="ml-4 text-sm leading-6 " aria-hidden="true">
-                      Mes interlocuteurs dédiés
+                  </Menu.Button>
+                </Menu>
+              ) : (
+                <Menu as="div" className="hidden sm:relative sm:block">
+                  <Menu.Button className="flex items-center p-1.5">
+                    <span className="sr-only">Open user menu</span>
+                    <img
+                      className="h-8 w-8 rounded-full bg-gray-50"
+                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+                      alt=""
+                    />
+                    <span className="hidden lg:flex lg:items-center">
+                      <span className="ml-4 text-sm leading-6 " aria-hidden="true">
+                        Mes interlocuteurs dédiés
+                      </span>
+                      <ChevronDownIcon className="ml-2 h-5 w-5 text-gray-400" aria-hidden="true" />
                     </span>
-                    <ChevronDownIcon className="ml-2 h-5 w-5 text-gray-400" aria-hidden="true" />
-                  </span>
-                </Menu.Button>
-                <Transition
-                  as={Fragment}
-                  enter="transition ease-out duration-100"
-                  enterFrom="transform opacity-0 scale-95"
-                  enterTo="transform opacity-100 scale-100"
-                  leave="transition ease-in duration-75"
-                  leaveFrom="transform opacity-100 scale-100"
-                  leaveTo="transform opacity-0 scale-95"
-                >
-                  <Menu.Items className="absolute -left-8 z-10 mt-2.5 w-[375px] origin-top-right bg-white shadow-lg ring-1 ring-gray-900/5 focus:outline-none">
-                    <Menu.Item>
-                      <CommercialExpert userPublishedPropertiesIds={userPublishedPropertiesIds} />
-                      {/* <div className="flex items-center space-x-5 px-7 py-3 text-sm leading-6 border-l-4 border-t border-greenDK">
-                        <img
-                          className="h-14 w-14 rounded-full bg-gray-50"
-                          src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                          alt=""
+                  </Menu.Button>
+                  <Transition
+                    as={Fragment}
+                    enter="transition ease-out duration-100"
+                    enterFrom="transform opacity-0 scale-95"
+                    enterTo="transform opacity-100 scale-100"
+                    leave="transition ease-in duration-75"
+                    leaveFrom="transform opacity-100 scale-100"
+                    leaveTo="transform opacity-0 scale-95"
+                  >
+                    <Menu.Items className="absolute -left-8 z-10 mt-2.5 w-[375px] origin-top-right bg-white shadow-lg ring-1 ring-gray-900/5 focus:outline-none">
+                      <Menu.Item>
+                        <CommercialExpert userPublishedPropertiesIds={userPublishedPropertiesIds} />
+                      </Menu.Item>
+                      <Menu.Item>
+                        <RentalExpert
+                          userPublishedPropertiesIds={userPublishedPropertiesIds}
+                          userRentedPropertiesIds={userRentedPropertiesIds}
                         />
-                        <div className="space-y-2">
-                          <div className="">
-                            <h3 className="text-xl leading-tight">William Luthi</h3>
-                            <p className="text-lg leading-tight">Expert commercial</p>
-                            <p className="text-lg leading-tight">+33 6 26 34 60 92</p>
-                          </div>
-                          <p className="text-grayDK text-sm">Vous accompagne lorsque vous nous confiez un logement</p>
-                          <div className="flex items-center justify-between text-greenDK font-semibold text-center">
-                            <button
-                              onClick={() => copyTextToClipboard("william@dreamkeys.com")}
-                              className="px-3 py-1 border-2 border-greenDK rounded-full"
-                            >
-                              {isCopied ? "Copié!" : "Copier l'email"}
-                            </button>
-                            <a
-                              href="https://calendly.com/"
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-3 py-1 border-2 border-greenDK rounded-full"
-                            >
-                              Prendre RDV
-                            </a>
-                          </div>
-                        </div>
-                      </div> */}
-                    </Menu.Item>
-                    <Menu.Item>
-                      <RentalExpert
-                        userPublishedPropertiesIds={userPublishedPropertiesIds}
-                        userRentedPropertiesIds={userRentedPropertiesIds}
-                      />
-                      {/* <div className="flex items-center space-x-5 px-7 py-3 text-sm leading-6 border-t border-l border-grayDK">
-                        <img
-                          className="h-14 w-14 rounded-full bg-gray-50"
-                          src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                          alt=""
-                        />
-                        <div className="space-y-2">
-                          <p className="text-lg leading-tight">Expert(e) en location</p>
-                          <p className="text-grayDK text-sm">S'occupe de trouver vos futurs locataires</p>
-                        </div>
-                      </div> */}
-                    </Menu.Item>
-                    <Menu.Item>
-                      <RentalManagementExpert userRentedPropertiesIds={userRentedPropertiesIds} />
-                      {/* <div className="flex items-center space-x-5 px-7 py-3 text-sm leading-6 border-t border-l border-grayDK">
-                        <img
-                          className="h-14 w-14 rounded-full bg-gray-50"
-                          src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                          alt=""
-                        />
-                        <div className="space-y-2">
-                          <p className="text-lg leading-tight">Gestionnaire</p>
-                          <p className="text-grayDK text-sm">
-                            Attribué après la mise en location, pour gérer votre bien au quotidien
-                          </p>
-                        </div>
-                      </div> */}
-                    </Menu.Item>
-                  </Menu.Items>
-                </Transition>
-              </Menu>
-            )}
+                      </Menu.Item>
+                      <Menu.Item>
+                        <RentalManagementExpert userRentedPropertiesIds={userRentedPropertiesIds} />
+                      </Menu.Item>
+                    </Menu.Items>
+                  </Transition>
+                </Menu>
+              )}
 
-            {!userProfile?.onboarding_completed ? (
-              <>
-                {/* Separator */}
-                <div className="h-6 w-px bg-gray-200 lg:hidden opacity-40" aria-hidden="true" />
+              {!userProfile?.onboarding_completed ? (
+                <>
+                  <div className="h-6 w-px bg-gray-200 opacity-40 lg:hidden" aria-hidden="true" />
 
-                <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6 opacity-40">
-                  <div className="flex items-center gap-x-4 lg:gap-x-6">
-                    {/* Separator */}
-                    <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
-                    <div className="-m-2.5 p-2.5 text-gray-400 cursor-not-allowed">
-                      <span className="sr-only">Voir les notifications</span>
-                      <BellIcon className="h-6 w-6" aria-hidden="true" />
+                  <div className="flex flex-1 gap-x-4 self-stretch opacity-40 lg:gap-x-6">
+                    <div className="flex items-center gap-x-4 lg:gap-x-6">
+                      <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
+                      <div className="-m-2.5 cursor-not-allowed p-2.5 text-gray-400">
+                        <span className="sr-only">Voir les notifications</span>
+                        <BellIcon className="h-6 w-6" aria-hidden="true" />
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <button onClick={handleOnDashboardSwitchClick} className="hidden sm:block py-2 ">
-                  Mon dashboard locataire
-                </button>
-                <button className="hidden sm:block py-2 opacity-40 cursor-not-allowed">Mettre en vente un logement</button>
-                <button className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 opacity-40 cursor-not-allowed">
-                  Ajouter un logement
-                </button>
-              </>
-            ) : (
-              <>
-                {/* Separator */}
-                <div className="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true" />
+                  <button onClick={handleOnDashboardSwitchClick} className="hidden py-2 sm:block ">
+                    Mon dashboard locataire
+                  </button>
+                  <button className="hidden cursor-not-allowed py-2 opacity-40 sm:block">Mettre en vente un logement</button>
+                  <button className="cursor-not-allowed rounded-full border-2 border-greenDK px-4 py-2 font-semibold text-greenDK opacity-40">
+                    Ajouter un logement
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div className="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true" />
 
-                <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
-                  <div className="flex items-center gap-x-4 lg:gap-x-6">
-                    {/* Separator */}
-                    <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
-                    <Link href="/user/owner/notifications" className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500">
-                      <span className="sr-only">Voir les notifications</span>
-                      <BellIcon className="h-6 w-6" aria-hidden="true" />
-                    </Link>
+                  <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
+                    <div className="flex items-center gap-x-4 lg:gap-x-6">
+                      <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
+                      <Link href="/user/owner/notifications" className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500">
+                        <span className="sr-only">Voir les notifications</span>
+                        <BellIcon className="h-6 w-6" aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
-                </div>
 
-                <button onClick={handleOnDashboardSwitchClick} className="hidden sm:block py-2 hover:text-greenDK transition">
-                  Mon dashboard locataire
-                </button>
-                {/* <button onClick={handleOnSellingAHomeClick} className="hidden sm:block py-2 hover:text-greenDK transition">
-                  Mettre en vente un logement
-                </button> */}
-                <Link
-                  href={userProfile.current_create_property_page}
-                  className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white transition"
-                >
-                  Ajouter un logement
-                </Link>
-              </>
-            )}
+                  <button onClick={handleOnDashboardSwitchClick} className="hidden py-2 transition hover:text-greenDK sm:block">
+                    Mon dashboard locataire
+                  </button>
+                  <Link
+                    href={userProfile.current_create_property_page}
+                    className="rounded-full border-2 border-greenDK px-4 py-2 font-semibold text-greenDK transition hover:bg-greenDK hover:text-white"
+                  >
+                    Ajouter un logement
+                  </Link>
+                </>
+              )}
+            </div> */}
+
+            <main className={` ${menuOpen ? "blur-sm" : ""}`}>
+              <div className="pt-[65px] 2xl:px-3">{children}</div>
+            </main>
+
+            {menuOpen ? (
+              <MenuItems
+                setMenuOpen={() => setMenuOpen(!menuOpen)}
+                setIconClick={() => {
+                  setMenuOpen(false);
+                }}
+                router={router}
+                userPublishedPropertiesIds={userPublishedPropertiesIds}
+                userRentedPropertiesIds={userRentedPropertiesIds}
+              />
+            ) : null}
           </div>
-
-          {/* <main className={`py-4 ${menuOpen ? "blur-sm" : ""}`}> */}
-          <main className={` ${menuOpen ? "blur-sm" : ""}`}>
-            <div className="2xl:px-3">{children}</div>
-          </main>
-
-          {menuOpen ? (
-            <MenuItems
-              setMenuOpen={() => setMenuOpen(!menuOpen)}
-              setIconClick={() => {
-                setMenuOpen(false);
-              }}
-              router={router}
-            />
-          ) : null}
         </div>
-      </div>
-      {displaySellPropertyModal && (
-        <SellPropertyModal
-          openModal={openModal}
-          setOpenModal={setOpenModal}
-          onXMarkIconClick={(e) => {
-            setOpenModal(false);
-          }}
-        />
-      )}
-      <ShadcnDialog open={firstVisitDialog} onOpenChange={() => setFirstVisitDialog(false)}>
-        <DialogContent className="flex flex-col items-center">
-          <DialogHeader className="text-greenDK">
-            <DialogTitle className="text-center text-xl">Bienvenue sur votre dashboard propriétaire</DialogTitle>
-          </DialogHeader>
-          <div className="text-center">
-            {/* <p>
+        {displaySellPropertyModal && (
+          <SellPropertyModal
+            openModal={openModal}
+            setOpenModal={setOpenModal}
+            onXMarkIconClick={(e) => {
+              setOpenModal(false);
+            }}
+          />
+        )}
+        <ShadcnDialog open={firstVisitDialog} onOpenChange={() => setFirstVisitDialog(false)}>
+          <DialogContent className="flex flex-col items-center">
+            <DialogHeader className="text-greenDK">
+              <DialogTitle className="text-center text-xl">Bienvenue sur votre dashboard propriétaire</DialogTitle>
+            </DialogHeader>
+            <div className="text-center">
+              {/* <p>
               Lorem ipsum dolor sit amet consectetur adipisicing elit. Adipisci quo necessitatibus voluptates, amet dignissimos
               cupiditate numquam illo fugit distinctio sint quod, atque animi! Voluptate id repellendus tempora cupiditate
               voluptatum voluptatibus.
             </p> */}
-          </div>
-          <DialogFooter>
-            <Button type="submit" onClick={() => setFirstVisitDialog(false)} className="rounded-full">
-              Poursuivre
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </ShadcnDialog>
+            </div>
+            <DialogFooter>
+              <Button type="submit" onClick={() => setFirstVisitDialog(false)} className="rounded-full">
+                Poursuivre
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </ShadcnDialog>
+      </div>
     </>
   );
 }
 
-const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
+const MenuItems = ({ setMenuOpen, setIconClick, router, userPublishedPropertiesIds, userRentedPropertiesIds }) => {
   return (
     <div onClick={setMenuOpen} className="fixed inset-0 h-full">
       <div
         onClick={(e) => {
           e.stopPropagation();
         }}
-        className="z-50 bg-white shadow-[0_10px_20px_#0066511a] pt-20 p-4 h-full w-full sm:w-[375px] sm:left-60 bottom-0 fixed space-y-2 overflow-auto menu"
+        className="fixed bottom-0 z-50 h-full w-full overflow-auto bg-white pb-5 pt-20 text-blackDK shadow-[0_10px_20px_#0066511a] sm:w-[375px] lg:left-60"
       >
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-2xl font-semibold">Menu</h3>
+        <div className="mb-4 flex items-center justify-between border-b px-4 pb-4 lg:hidden">
+          <h3 className="text-xl font-semibold lg:text-2xl">Menu</h3>
           <XMarkIcon onClick={setMenuOpen} className="h-6 w-6 cursor-pointer" aria-hidden="true" />
         </div>
-        <div className="space-y-2">
-          <h1 className="font-semibold">Logements</h1>
-          <div className="flex flex-wrap">
-            <div className="mr-2">
-              <Logement
-                onLogementIconClick={() => {
-                  router.push("/user/owner/properties");
-                  setIconClick();
-                }}
+        <div className="border-b px-4 pb-4">
+          <DialogMyDedicatedContacts>
+            <div>
+              <CommercialExpert userPublishedPropertiesIds={userPublishedPropertiesIds} />
+              <RentalExpert
+                userPublishedPropertiesIds={userPublishedPropertiesIds}
+                userRentedPropertiesIds={userRentedPropertiesIds}
               />
+              <RentalManagementExpert userRentedPropertiesIds={userRentedPropertiesIds} />
             </div>
-            <div className="mr-2">
-              <Notification
-                onNotificationIconClick={() => {
-                  router.push("/user/owner/notifications");
-                  setIconClick();
-                }}
-              />
-            </div>
-            <div className="mr-2">
-              <Incident
-                onIncidentIconClick={() => {
-                  router.push("/user/owner/interventions");
-                  setIconClick();
-                }}
-              />
-            </div>
-            <div className="mt-2">
-              <Fiscalite
-                onFiscaliteIconClick={() => {
-                  router.push("/user/owner/fiscalite");
-                  setIconClick();
-                }}
-              />
+          </DialogMyDedicatedContacts>
+        </div>
+        <div className="mt-4 space-y-4 lg:mt-6 lg:space-y-6">
+          <div className="space-y-2 px-4">
+            <h1 className="text-lg font-semibold lg:text-xl">Logements</h1>
+            <div className="flex gap-2">
+              <div className="w-full">
+                <Logement
+                  onLogementIconClick={() => {
+                    router.push("/user/owner/properties");
+                    setIconClick();
+                  }}
+                />
+              </div>
+              <div className="w-full">
+                <Incident
+                  onIncidentIconClick={() => {
+                    router.push("/user/owner/interventions");
+                    setIconClick();
+                  }}
+                />
+              </div>
             </div>
           </div>
-        </div>
-        <div className="space-y-2">
-          <h1 className="font-semibold">Mes finances</h1>
-          <div className="flex flex-wrap">
-            <div className="mr-2">
-              <Virement
-                onVirementIconClick={() => {
-                  router.push("/user/owner/finances/received-transfers");
-                  setIconClick();
-                }}
-              />
+          <div className="space-y-2 px-4">
+            <h1 className="text-lg font-semibold lg:text-xl">Mes finances</h1>
+            <div className="flex gap-2">
+              <div className="w-full">
+                <Virement
+                  onVirementIconClick={() => {
+                    router.push("/user/owner/finances/received-transfers");
+                    setIconClick();
+                  }}
+                />
+              </div>
+              <div className="w-full">
+                <Prelevement
+                  onPrelevementIconClick={() => {
+                    router.push("/user/owner/finances/levies");
+                    setIconClick();
+                  }}
+                />
+              </div>
             </div>
-            <div className="mr-2">
-              <Prelevement
-                onPrelevementIconClick={() => {
-                  router.push("/user/owner/finances/levies");
-                  setIconClick();
-                }}
-              />
+            <div className="flex gap-2">
+              <div className="w-full">
+                <Parrainage
+                  onParrainageIconClick={() => {
+                    router.push("/user/owner/parrainage");
+                    setIconClick();
+                  }}
+                />
+              </div>
+              <div className="w-full">
+                <Partenaires
+                  onPartenairesIconClick={() => {
+                    router.push("/user/owner/partners");
+                    setIconClick();
+                  }}
+                />
+              </div>
+            </div>
+            <DialogGetMyGift />
+          </div>
+
+          <div className="space-y-2 px-4">
+            <h1 className="text-lg font-semibold lg:text-xl">Mes outils</h1>
+            <div className="flex gap-2">
+              <div className="w-full">
+                <Support
+                  onSupportIconClick={() => {
+                    // router.push("");
+                    setIconClick();
+                  }}
+                />
+              </div>
+              <div className="w-full">
+                <Ressources
+                  onRessourcesIconClick={() => {
+                    // router.push("");
+                    setIconClick();
+                  }}
+                />
+              </div>
             </div>
           </div>
-        </div>
-        <div className="space-y-2">
-          <h1 className="font-semibold">Mes avantages</h1>
-          <div className="flex flex-wrap">
-            <div className="mr-2">
-              <Parrainage
-                onParrainageIconClick={() => {
-                  router.push("/user/owner/parrainage");
-                  setIconClick();
-                }}
-              />
-            </div>
-            <div className="mr-2">
-              <Partenaires
-                onPartenairesIconClick={() => {
-                  router.push("/user/owner/partners");
-                  setIconClick();
-                }}
-              />
-            </div>
-          </div>
-        </div>
-        <div className="space-y-2">
-          <h1 className="font-semibold">Mes outils</h1>
-          <div className="flex flex-wrap">
-            <div className="mr-2">
-              <Support
-                onSupportIconClick={() => {
-                  // router.push("");
-                  setIconClick();
-                }}
-              />
-            </div>
-            <div className="mr-2">
-              <Ressources
-                onRessourcesIconClick={() => {
-                  // router.push("");
-                  setIconClick();
-                }}
-              />
-            </div>
-            <div className="mr-2">
-              <EstimateurDeLoyer
-                onEstimateurDeLoyerIconClick={() => {
-                  // router.push("");
-                  setIconClick();
-                }}
-              />
-            </div>
-            <div className="mt-2 mr-2">
-              <RegulariserLesCharges
-                onRegulariserLesChargesIconClick={() => {
-                  // router.push("");
-                  setIconClick();
-                }}
-              />
-            </div>
-            <div className="mt-2">
-              <RendementLocatif
-                onRendementLocatifIconClick={() => {
-                  // router.push("");
-                  setIconClick();
-                }}
-              />
-            </div>
-          </div>
-        </div>
-        <div className="space-y-2">
-          <h1 className="font-semibold">Mes préférences</h1>
-          <div className="flex flex-wrap">
-            <div className="mr-2">
-              <RIBEtOffre
-                onRIBEtOffreIconClick={() => {
-                  router.push("/user/owner/edit/payment-details");
-                  setIconClick();
-                }}
-              />
-            </div>
-            <div className="mr-2">
-              <NotificationsSettings
-                onNotificationsSettingsIconClick={() => {
-                  router.push("/user/owner/edit/notifications");
-                  setIconClick();
-                }}
-              />
-            </div>
-            <div className="mr-2">
-              <Compte
-                onCompteIconClick={() => {
-                  router.push("/user/owner/edit/account");
-                  setIconClick();
-                }}
-              />
+          <div className="space-y-2 px-4">
+            <h1 className="text-lg font-semibold lg:text-xl">Mes préférences</h1>
+            <div className="flex gap-2">
+              <div className="w-full">
+                <RIBEtOffre
+                  onRIBEtOffreIconClick={() => {
+                    router.push("/user/owner/edit/payment-details");
+                    setIconClick();
+                  }}
+                />
+              </div>
+              <div className="w-full">
+                <NotificationsSettings
+                  onNotificationsSettingsIconClick={() => {
+                    router.push("/user/owner/edit/notifications");
+                    setIconClick();
+                  }}
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -853,6 +801,68 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
     </div>
   );
 };
+
+function DialogMyDedicatedContacts({ children }) {
+  return (
+    <ShadcnDialog>
+      <DialogTrigger asChild className="cursor-pointer">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <div className="flex cursor-pointer items-center justify-between gap-2 rounded-full border border-darkBlueDK bg-white p-1">
+              <Avatar className="h-8 w-8 border border-darkBlueDK">
+                <AvatarImage alt="User avatar" src="" />
+                <AvatarFallback>U</AvatarFallback>
+              </Avatar>
+            </div>
+            <p className="text-lg font-semibold lg:text-xl">Mes interlocuteurs dédiés</p>
+          </div>
+          <ChevronDownIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
+        </div>
+      </DialogTrigger>
+      <DialogContent className="">{children}</DialogContent>
+    </ShadcnDialog>
+  );
+}
+
+function DialogGetMyGift() {
+  return (
+    <ShadcnDialog>
+      <DialogTrigger asChild>
+        <div className="flex cursor-pointer flex-col items-center justify-between space-y-2 rounded-[8px] border-2 border-blackDK bg-[#FFF8FA] p-4">
+          <Image src={GiftIcon} alt="Get My Gift Icon" className="w-10" />
+
+          <div className="flex flex-col text-center text-sm font-medium leading-tight">
+            <p>Récupérer mon cadeau</p>
+            <p className="text-xs font-light">Expire dans 6 jours</p>
+          </div>
+        </div>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogTitle className="text-center text-blackDK">Coming Soon</DialogTitle>
+        {/* <DialogHeader>
+          <DialogDescription>Make changes to your profile here. Click save when you're done.</DialogDescription>
+        </DialogHeader>
+        <div className="grid gap-4 py-4">
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="name" className="text-right">
+              Name
+            </Label>
+            <Input id="name" defaultValue="Pedro Duarte" className="col-span-3" />
+          </div>
+          <div className="grid grid-cols-4 items-center gap-4">
+            <Label htmlFor="username" className="text-right">
+              Username
+            </Label>
+            <Input id="username" defaultValue="@peduarte" className="col-span-3" />
+          </div>
+        </div>
+        <DialogFooter>
+          <Button type="submit">Save changes</Button>
+        </DialogFooter> */}
+      </DialogContent>
+    </ShadcnDialog>
+  );
+}
 
 function CommercialExpert({ userPublishedPropertiesIds }) {
   const [copySuccess, setCopySuccess] = useState("");
@@ -872,8 +882,8 @@ function CommercialExpert({ userPublishedPropertiesIds }) {
   return (
     <div
       className={classNames(
-        "flex items-center space-x-5 px-7 py-3 text-sm leading-6 ",
-        userHasPublishedProperties ? "border-t border-l border-grayDK" : "border-l-4 border-t border-greenDK"
+        "flex items-center space-x-5 py-3 text-sm leading-6 ",
+        userHasPublishedProperties ? "border-grayDK" : "border-l-4 border-t border-greenDK",
       )}
     >
       <img
@@ -882,17 +892,17 @@ function CommercialExpert({ userPublishedPropertiesIds }) {
         alt=""
       />
       <div className="space-y-2">
-        <div className="">
+        <div className="text-blackDK">
           {userHasPublishedProperties ? null : <h3 className="text-xl leading-tight">William Luthi</h3>}
           <p className="text-lg leading-tight">Expert commercial</p>
           {userHasPublishedProperties ? null : <p className="text-lg leading-tight">+33 6 26 34 60 92</p>}
         </div>
-        <p className="text-grayDK text-sm">Vous accompagne lorsque vous nous confiez un logement</p>
+        <p className="text-sm text-grayDK">Vous accompagne lorsque vous nous confiez un logement</p>
         {userHasPublishedProperties ? null : (
-          <div className="flex items-center justify-between text-greenDK font-semibold text-center">
+          <div className="flex items-center justify-between text-center font-semibold text-greenDK">
             <button
               onClick={() => handleCopyClick("william@dreamkeys.com")}
-              className="px-3 py-1 border-2 border-greenDK rounded-full"
+              className="rounded-full border-2 border-greenDK px-3 py-1"
             >
               {copySuccess ? "Copié!" : "Copier l'email"}
             </button>
@@ -900,7 +910,7 @@ function CommercialExpert({ userPublishedPropertiesIds }) {
               href="https://calendly.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1 border-2 border-greenDK rounded-full"
+              className="rounded-full border-2 border-greenDK px-3 py-1"
             >
               Prendre RDV
             </a>
@@ -928,8 +938,8 @@ function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
   return (
     <div
       className={classNames(
-        "flex items-center space-x-5 px-7 py-3 text-sm leading-6 ",
-        userHasPublishedAndNoRentedProperties ? "border-l-4 border-t border-greenDK" : "border-t border-l border-grayDK"
+        "flex items-center space-x-5 py-3 text-sm leading-6 ",
+        userHasPublishedAndNoRentedProperties ? "border-2 border-pinkDK" : "border-t border-grayDK",
       )}
     >
       <img
@@ -938,17 +948,17 @@ function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
         alt=""
       />
       <div className="space-y-2">
-        <div className="">
+        <div className="text-blackDK">
           {userHasPublishedAndNoRentedProperties ? <h3 className="text-xl leading-tight">William Luthi</h3> : null}
           <p className="text-lg leading-tight">Expert en location</p>
           {userHasPublishedAndNoRentedProperties ? <p className="text-lg leading-tight">+33 6 26 34 60 92</p> : null}
         </div>
-        <p className="text-grayDK text-sm">S'occupe de trouver vos futurs locataires</p>
+        <p className="text-sm text-grayDK">S'occupe de trouver vos futurs locataires</p>
         {userHasPublishedAndNoRentedProperties ? (
-          <div className="flex items-center justify-between text-greenDK font-semibold text-center">
+          <div className="flex items-center justify-between text-center font-semibold text-greenDK">
             <button
               onClick={() => handleCopyClick("william@dreamkeys.com")}
-              className="px-3 py-1 border-2 border-greenDK rounded-full"
+              className="rounded-full border-2 border-greenDK px-3 py-1"
             >
               {copySuccess ? "Copié!" : "Copier l'email"}
             </button>
@@ -956,7 +966,7 @@ function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
               href="https://calendly.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1 border-2 border-greenDK rounded-full"
+              className="rounded-full border-2 border-greenDK px-3 py-1"
             >
               Prendre RDV
             </a>
@@ -984,27 +994,28 @@ function RentalManagementExpert({ userRentedPropertiesIds }) {
   return (
     <div
       className={classNames(
-        "flex items-center space-x-5 px-7 py-3 text-sm leading-6 ",
-        userHasRentedProperties ? "border-l-4 border-t border-greenDK" : "border-t border-l border-grayDK"
+        "flex items-center gap-5 p-4 text-sm leading-6",
+        userHasRentedProperties ? "border-2 border-pinkDK" : "border-t border-grayDK",
       )}
     >
       <img
-        className="h-14 w-14 rounded-full bg-gray-50"
+        className="h-14 min-w-[56px] rounded-full bg-gray-50"
         src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
         alt=""
       />
-      <div className="space-y-2">
-        <div className="">
+
+      <div className="w-full space-y-2">
+        <div className="text-blackDK">
           {userHasRentedProperties ? <h3 className="text-xl leading-tight">William Luthi</h3> : null}
           <p className="text-lg leading-tight">Gestionnaire</p>
           {userHasRentedProperties ? <p className="text-lg leading-tight">+33 6 26 34 60 92</p> : null}
         </div>
-        <p className="text-grayDK text-sm">Attribué après la mise en location, pour gérer votre bien au quotidien</p>
+        <p className="text-sm text-grayDK">Attribué après la mise en location, pour gérer votre bien au quotidien</p>
         {userHasRentedProperties ? (
-          <div className="flex items-center justify-between text-greenDK font-semibold text-center">
+          <div className="flex items-center justify-between gap-4 text-center font-semibold text-greenDK">
             <button
               onClick={() => handleCopyClick("william@dreamkeys.com")}
-              className="px-3 py-1 border-2 border-greenDK rounded-full"
+              className="w-full rounded-full bg-pinkDK px-3 py-2 text-white"
             >
               {copySuccess ? "Copié!" : "Copier l'email"}
             </button>
@@ -1012,7 +1023,7 @@ function RentalManagementExpert({ userRentedPropertiesIds }) {
               href="https://calendly.com/"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1 border-2 border-greenDK rounded-full"
+              className="w-full rounded-full bg-pinkDK px-3 py-2 text-white"
             >
               Prendre RDV
             </a>
