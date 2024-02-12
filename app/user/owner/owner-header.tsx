@@ -2,7 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Bars3Icon, BellIcon } from "@heroicons/react/24/outline";
 
-import { AvatarImage, AvatarFallback, Avatar } from "@/components/UI/avatar";
+import { AvatarComp } from "@/components/UI/avatar-comp";
 
 import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
 
@@ -63,10 +63,11 @@ export function OwnerHeader({ userProfile, setSidebarOpen, openNotificationsTab,
             className="flex cursor-pointer items-center justify-between gap-2 rounded-full border border-darkBlueDK bg-white p-[3px]"
             aria-hidden="true"
           >
-            <Avatar className="h-5 w-5 border border-darkBlueDK sm:h-6 sm:w-6 lg:h-7 lg:w-7">
-              <AvatarImage alt="User avatar" src="" />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
+            <AvatarComp
+              classnames="h-5 w-5 border border-darkBlueDK sm:h-6 sm:w-6 lg:h-[29px] lg:w-[29px] text-xs text-white"
+              avatarFallbackClassnames="bg-pinkDK"
+              initials={`${userProfile?.first_name.charAt(0)}${userProfile?.last_name.charAt(0)}`}
+            />
           </div>
         </div>
       </div>

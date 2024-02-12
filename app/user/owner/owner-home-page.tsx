@@ -57,7 +57,7 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
 
   return (
     <>
-      <div className="m-5 space-y-10 text-blackDK">
+      <div className="space-y-10 p-5 text-blackDK lg:p-10">
         <h1 className="text-4xl font-semibold sm:text-5xl">
           Bonjour <span className="text-pinkDK">{userProfile?.first_name}</span>
         </h1>

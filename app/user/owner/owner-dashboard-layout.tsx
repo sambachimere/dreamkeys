@@ -28,7 +28,6 @@ import {
   DialogDescription,
   DialogTrigger,
 } from "@/components/UI/dialog";
-import { AvatarImage, AvatarFallback, Avatar } from "@/components/UI/avatar";
 import {
   Logement,
   Notification,
@@ -51,7 +50,7 @@ import { CreatePropertyModal } from "@/components/UI/Modal/CreatePropertyModal";
 import { SellPropertyModal } from "@/components/UI/Modal/SellPropertyModal";
 
 import { useProfilesStore } from "@/stores/ProfilesStore";
-import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
+import { LayoutSlideOverTabs, LayoutSlideOverSections, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
 import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { createClient } from "@/lib/supabase/client";
 
@@ -61,6 +60,7 @@ import { UserTypes } from "@/types/database/UserTypes";
 import Logo from "@/public/logo.png";
 import GiftIcon from "@/public/icons/gift.webp";
 import { SlideOver } from "./slide-over";
+import { AvatarComp } from "@/components/UI/avatar-comp";
 
 function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
@@ -667,6 +667,7 @@ export default function OwnerDashboardLayout({
 }
 
 const MenuItems = ({ setMenuOpen, setIconClick, router, userPublishedPropertiesIds, userRentedPropertiesIds }) => {
+  const { toggleTab } = useLayoutSlideOverStore();
   return (
     <div onClick={setMenuOpen} className="fixed inset-0 h-full">
       <div
@@ -737,7 +738,8 @@ const MenuItems = ({ setMenuOpen, setIconClick, router, userPublishedPropertiesI
               <div className="w-full">
                 <Parrainage
                   onParrainageIconClick={() => {
-                    router.push("/user/owner/parrainage");
+                    // router.push("/user/owner/parrainage");
+                    toggleTab(LayoutSlideOverTabs.PROFILE, LayoutSlideOverSections.SPONSORSHIP);
                     setIconClick();
                   }}
                 />
@@ -789,7 +791,8 @@ const MenuItems = ({ setMenuOpen, setIconClick, router, userPublishedPropertiesI
               <div className="w-full">
                 <NotificationsSettings
                   onNotificationsSettingsIconClick={() => {
-                    router.push("/user/owner/edit/notifications");
+                    // router.push("/user/owner/edit/notifications");
+                    toggleTab(LayoutSlideOverTabs.NOTIFICATIONS);
                     setIconClick();
                   }}
                 />
@@ -808,12 +811,13 @@ function DialogMyDedicatedContacts({ children }) {
       <DialogTrigger asChild className="cursor-pointer">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <div className="flex cursor-pointer items-center justify-between gap-2 rounded-full border border-darkBlueDK bg-white p-1">
-              <Avatar className="h-8 w-8 border border-darkBlueDK">
-                <AvatarImage alt="User avatar" src="" />
-                <AvatarFallback>U</AvatarFallback>
-              </Avatar>
-            </div>
+            <AvatarComp
+              classnames="h-9 w-9 border border-darkBlueDK text-white text-sm"
+              avatarFallbackClassnames="bg-pinkDK"
+              // TODO:
+              // initials={`${dedicatedContact?.first_name.charAt(0)}${dedicatedContact?.last_name.charAt(0)}`}
+              initials="WL"
+            />
             <p className="text-lg font-semibold lg:text-xl">Mes interlocuteurs dédiés</p>
           </div>
           <ChevronDownIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />

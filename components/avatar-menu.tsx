@@ -15,29 +15,29 @@ export function AvatarMenu({ onConnexionClick }) {
   return (
     <div className="relative">
       <div
-        className="flex items-center justify-between bg-white p-1 rounded-full cursor-pointer gap-2 border-[2px] border-darkBlueDK hover:shadow-md"
+        className="flex cursor-pointer items-center justify-between gap-2 rounded-full border-[2px] border-darkBlueDK bg-white p-1 hover:shadow-md"
         onClick={() => {
           setShowMenu(!showMenu);
         }}
       >
-        <MenuIcon className="text-darkBlueDk w-4 h-4 mx-2" />
-        <Avatar className="w-8 h-8">
+        <MenuIcon className="text-darkBlueDk mx-2 h-4 w-4" />
+        <Avatar className="h-8 w-8">
           <AvatarImage alt="User avatar" src="" />
           <AvatarFallback>U</AvatarFallback>
         </Avatar>
       </div>
       {showMenu ? (
-        <div className="absolute top-full right-0 mt-2 w-72 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 overflow-hidden transition-all duration-500">
+        <div className="absolute right-0 top-full mt-2 w-72 overflow-hidden rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 transition-all duration-500">
           <div aria-labelledby="options-menu" aria-orientation="vertical" className="py-1" role="menu">
             <button
-              className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 text-start w-full"
+              className="block w-full px-4 py-2 text-start text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
               // onClick={() => setShowModalSignInAcces(true)}
               onClick={onConnexionClick}
             >
               Connexion
             </button>
             <Link
-              className="sm:hidden block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+              className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 sm:hidden"
               href="#"
               role="menuitem"
             >

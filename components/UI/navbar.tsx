@@ -18,6 +18,7 @@ import MagnifyingGlassDark from "@/public/icons/magnifying-glass-dark.png";
 import { MenuIcon } from "./svgs";
 
 import { getPropertyByReference } from "@/services/client/properties-service";
+import { AvatarComp } from "./avatar-comp";
 
 const navigation = [
   { name: "Vous êtes propriétaire ?", href: "#", current: false },
@@ -97,10 +98,11 @@ export function Navbar({ fullWidth = false, userProfile }) {
                       <PopoverTrigger asChild>
                         <div className="flex cursor-pointer items-center justify-between gap-2 rounded-full border-[2px] border-darkBlueDK bg-white p-1 hover:shadow-md">
                           <MenuIcon className="text-darkBlueDk mx-2 h-4 w-4" />
-                          <Avatar className="h-8 w-8">
-                            <AvatarImage alt="User avatar" src="" />
-                            <AvatarFallback>U</AvatarFallback>
-                          </Avatar>
+                          <AvatarComp
+                            classnames="h-8 w-8 text-white text-xs"
+                            avatarFallbackClassnames="bg-pinkDK"
+                            initials={`${userProfile ? userProfile?.first_name.charAt(0) + userProfile?.last_name.charAt(0) : "U"}`}
+                          />
                         </div>
                       </PopoverTrigger>
                       <PopoverContent

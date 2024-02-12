@@ -9,18 +9,22 @@ import { ChatBubbleOvalLeftEllipsisIcon, CheckCircleIcon, ChevronDownIcon } from
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/UI/Tabs";
 
-import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
+import { LayoutSlideOverTabs, LayoutSlideOverSections, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
 
 import Sponsor from "@/public/icons/sponsor.png";
 import Clipboard from "@/public/icons/clipboard.webp";
 import GreenLink from "@/public/icons/green-link.webp";
 import GreenFb from "@/public/logos/green-fb.webp";
 import GreenTwitter from "@/public/logos/green-twitter.webp";
+import MenuIcon from "@/public/icons/menu.webp";
+import SponsorshipIcon from "@/public/icons/sponsorship.webp";
+import ProfilIcon from "@/public/icons/profil.webp";
 
 import { useProfilesStore } from "@/stores/ProfilesStore";
 import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
+import { formatDate } from "@/lib/utils";
 
 export function SlideOver() {
   const { isOpen, closeSlideOver, tab } = useLayoutSlideOverStore();
@@ -164,10 +168,13 @@ function HelpTab() {
 }
 
 function ProfileTab() {
+  const { section } = useLayoutSlideOverStore();
   const [showSponsorshipPage, setShowSponsorshipPage] = useState(false);
 
+  console.log("ProfileTab section: ", section);
+
   function pageToShow() {
-    if (showSponsorshipPage) {
+    if (showSponsorshipPage || section === LayoutSlideOverSections.SPONSORSHIP) {
       return <Sponsorship goBack={() => setShowSponsorshipPage(false)} />;
     }
 
@@ -207,38 +214,43 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
 
   return (
     <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
-      <div className="border-b py-4">
-        <div className="flex items-center gap-4 px-4">
-          <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[#FA8388]">
-            <span className="text-xl font-medium leading-none text-white lg:text-2xl">WL</span>
+      <div className="border-b py-8">
+        <div className="space-y-4 px-8">
+          <span className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-[#CBFDFF]">
+            <span className="text-xl font-semibold leading-none text-blackDK sm:text-2xl md:text-3xl lg:text-4xl">
+              {userProfile?.first_name.charAt(0)}
+              {userProfile?.last_name.charAt(0)}
+            </span>
           </span>
           <div className="text-blackDK">
-            <p className="text-lg font-semibold lg:text-xl">William Luthi</p>
-            <p className="lg:text-md">Membre depuis 2 mois</p>
+            <p className="text-lg font-semibold md:text-xl lg:text-2xl">
+              {userProfile?.first_name} {userProfile?.last_name}
+            </p>
+            <p className="lg:text-md">Membre depuis le {formatDate(userProfile?.created_at)}</p>
           </div>
         </div>
       </div>
-      <div className="relative mt-4 flex h-full flex-col justify-between">
+      <div className="relative flex h-full flex-col justify-between">
         <div className="font-semibold text-blackDK">
-          <div className="border-b">
-            <div className="text-md space-y-4 px-4 pb-4 sm:px-6  lg:text-lg">
+          <div className="text-md lg:text-lg">
+            <div className="flex items-center justify-between border-b px-8 py-6">
               <p className="">Mon gestionnaire</p>
-              <div className="w-full">
-                <Link href="/user/owner/edit/payment-details" className="inline-block w-full">
-                  Mon offre
-                </Link>
-              </div>
-              <button className="w-full text-start" onClick={onShowSponsorshipPageClick}>
-                Parrainer un ami
-              </button>
-              <div className="w-full">
-                <Link href="/user/owner/edit/account" className="inline-block w-full">
-                  Profil
-                </Link>
-              </div>
+              <ChatBubbleOvalLeftEllipsisIcon className="w-9 text-pinkDK lg:w-10" />
             </div>
+            <Link href="/user/owner/edit/payment-details" className="flex w-full items-center justify-between border-b px-8 py-6">
+              <p>Mon offre</p>
+              <Image src={MenuIcon} alt="Menu Icon" className="w-[30px]" />
+            </Link>
+            {/* </div> */}
+            <button className="flex w-full items-center justify-between border-b px-8 py-6" onClick={onShowSponsorshipPageClick}>
+              <p>Parrainer un ami</p>
+              <Image src={SponsorshipIcon} alt="Sponsorship Icon" className="w-[40px]" />
+            </button>
+            <Link href="/user/owner/edit/account" className="flex w-full items-center justify-between border-b px-8 py-6">
+              <p>Profil</p>
+              <Image src={ProfilIcon} alt="Profil Icon" className="w-[33px]" />
+            </Link>
           </div>
-          <p className="text-md mt-4 px-4 sm:px-6 lg:text-lg">Aide</p>
         </div>
 
         <div className="mx-auto">
@@ -246,7 +258,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
             // TODO:
             // href={userProfile.current_create_property_page}
             href=""
-            className=" w-60 rounded-full bg-pinkDK px-4 py-2 text-center text-xl font-semibold text-white lg:text-2xl"
+            className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
           >
             Ajouter un logement
           </Link>
@@ -254,9 +266,9 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
 
         <button
           onClick={handleSignOut}
-          className="cursor-pointer gap-4 border-t px-4 py-6 text-center text-lg font-semibold text-blackDK sm:px-6 lg:text-xl"
+          className="cursor-pointer gap-4 border-t px-4 py-6 text-center text-lg font-normal uppercase text-blackDK sm:px-6 lg:text-xl"
         >
-          <p>Déconnexion</p>
+          <p>Me Déconnecter</p>
         </button>
       </div>
     </div>

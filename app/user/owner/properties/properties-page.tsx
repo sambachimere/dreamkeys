@@ -64,7 +64,7 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
   }
 
   return (
-    <div className="p-4 text-blackDK">
+    <div className="p-5 text-blackDK lg:p-10">
       <header className="mb-8 flex items-center gap-2 font-semibold md:gap-4">
         <h2 className="text-2xl md:text-3xl lg:text-4xl">Information sur mes logements</h2>
         <Image src={PinkKey} alt="Clef rose icon" className="w-8" />
