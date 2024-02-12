@@ -80,7 +80,7 @@ export function HomePage({ userProfile, featuredProperties }) {
       <div className="space-y-10 bg-[#F7F7F7] px-5 py-10 md:py-20">
         <div className="mx-auto grid w-fit gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {fetchedFeaturedProperties.map((fetchedFeaturedProperty, index) => (
-            <Link href={`/appartements/${fetchedFeaturedProperty.webpage_slug}`}>
+            <Link href={`/appartements/${fetchedFeaturedProperty.webpage_slug}`} key={fetchedFeaturedProperty.property_id}>
               <SpotlightProperty property={fetchedFeaturedProperty} numOfVisitors={numOfVisitors[index]} />
             </Link>
           ))}
@@ -491,7 +491,7 @@ function SpotlightProperty({ property, numOfVisitors }) {
   //   console.log(`fetched spotlight property file photos: ${property.property_id}`, fetchedSpotlightPropertyFilePhotos[0]?.url);
   // }, [fetchedSpotlightPropertyFilePhotos]);
 
-  const coverImageUrl = fetchedSpotlightPropertyFilePhotos[1]?.url || "/placeholder-image-url.jpg"; // Placeholder image URL
+  const coverImageUrl = fetchedSpotlightPropertyFilePhotos[1]?.url || ""; // Placeholder image URL
 
   return (
     <div className="flex flex-col items-center">

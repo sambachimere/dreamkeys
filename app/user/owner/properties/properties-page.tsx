@@ -108,7 +108,7 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
           {displayStatus && (
             <div className="absolute space-y-2 rounded-[8px] bg-white p-4 shadow-shadowDK ">
               {status.map((flat) => (
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-2" key={flat.id}>
                   <input
                     id={flat.id}
                     type="checkbox"
