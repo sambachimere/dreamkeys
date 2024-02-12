@@ -21,7 +21,7 @@ export function PropertyWithManagerCard({ property }) {
     initialData: [],
   });
 
-  const coverImageUrl = fetchedSpotlightPropertyFilePhotos[1]?.url || "/placeholder-image-url.jpg"; // Placeholder image URL
+  const coverImageUrl = fetchedSpotlightPropertyFilePhotos[1]?.url || ""; // Placeholder image URL
 
   return (
     <Card className="relative border border-blackDK">

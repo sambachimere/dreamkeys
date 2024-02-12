@@ -188,7 +188,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
           ) : null} */}
         </div>
 
-        <div className="flex flex-col justify-between gap-4 border-blackDK text-blackDK sm:w-1/2 sm:border-l sm:pl-6 md:h-[200px]">
+        <div className="flex h-full flex-col justify-between gap-4 border-blackDK text-blackDK sm:w-2/3 sm:border-l sm:pl-6 md:pl-10 xl:w-2/3">
           <h2 className="text-center text-xl font-semibold lg:text-2xl">Statut du logement</h2>
           {property.is_rented ? (
             <>

@@ -617,7 +617,7 @@ export default function OwnerDashboardLayout({
             </div> */}
 
             <main className={` ${menuOpen ? "blur-sm" : ""}`}>
-              <div className="pt-[65px] 2xl:px-3">{children}</div>
+              <div className="pt-[65px]">{children}</div>
             </main>
 
             {menuOpen ? (
