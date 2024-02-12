@@ -50,7 +50,7 @@ export function HomeNavbar({ fullWidth = false, userProfile }) {
                     </Link>
                   </div>
                 </div>
-                <div className="absolute inset-y-0 right-0 flex items-center sm:static sm:inset-auto sm:ml-6 pr-0">
+                <div className="absolute inset-y-0 right-0 flex items-center pr-0 sm:static sm:inset-auto sm:ml-6">
                   <div className="flex items-center space-x-4">
                     {/* <a
                     href="#"
@@ -68,16 +68,16 @@ export function HomeNavbar({ fullWidth = false, userProfile }) {
                       <Image
                         src={MagnifyingGlassDark}
                         alt="Magnifying glass icon"
-                        className="w-5 h-5 absolute z-50 top-1/2 -translate-y-1/2 right-4"
+                        className="absolute right-4 top-1/2 z-50 h-5 w-5 -translate-y-1/2"
                       />
                       <Input
                         placeholder="Reference"
-                        className="hidden md:block rounded-full border-[2px] border-[#172D45] focus-visible:ring-offset-0 focus-visible:ring-pinkDK/20 focus:border-pinkDK"
+                        className="hidden rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 md:block"
                       />
                     </div>
                     <Button
                       className={classNames(
-                        "hidden sm:block bg-pinkDK text-white font-semibold hover:bg-pinkDK hover:text-white rounded-full px-4 py-2 text-sm whitespace-nowrap"
+                        "hidden whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:block",
                       )}
                     >
                       Proposer mon logement
@@ -110,7 +110,7 @@ export function HomeNavbar({ fullWidth = false, userProfile }) {
             </div>
 
             <Disclosure.Panel className="sm:hidden">
-              <div className="space-y-1 px-2 pb-3 pt-2 border-t">
+              <div className="space-y-1 border-t px-2 pb-3 pt-2">
                 {navigation.map((item) => (
                   <Disclosure.Button
                     key={item.name}
@@ -118,7 +118,7 @@ export function HomeNavbar({ fullWidth = false, userProfile }) {
                     href={item.href}
                     className={classNames(
                       item.current ? "bg-greenDK text-white" : "hover:bg-greenDK hover:text-white",
-                      "block rounded-md px-3 py-2 text-base font-medium"
+                      "block rounded-md px-3 py-2 text-base font-medium",
                     )}
                     aria-current={item.current ? "page" : undefined}
                   >

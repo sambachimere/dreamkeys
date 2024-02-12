@@ -29,10 +29,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const userProfile = await getCurrentProfile({ userId: session?.user?.id });
 
   return (
-    <html lang="en" className={dmSans.className}>
+    <div className={dmSans.className}>
       <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
-      <body className="pt-header">
+      <div className="pt-header">
         <ReactQueryProvider>
           <Navbar userProfile={userProfile} />
           {children}
@@ -40,7 +40,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </ReactQueryProvider>
         <Toaster />
         <ReactHotToast />
-      </body>
-    </html>
+      </div>
+    </div>
   );
 }

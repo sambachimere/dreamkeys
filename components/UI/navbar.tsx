@@ -111,19 +111,34 @@ export function Navbar({ fullWidth = false, userProfile }) {
                         align="end"
                       >
                         <div className="py-1">
-                          <Button
-                            className="w-full justify-start rounded-none border-0 bg-white px-4 py-2 text-start text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                            onClick={() => setShowModalSignInAcces(true)}
-                          >
-                            Connexion
-                          </Button>
-                          <Link
-                            className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 sm:hidden"
-                            href="#"
-                            role="menuitem"
-                          >
-                            Confier mon logement à DreamKeys
-                          </Link>
+                          {userProfile ? (
+                            <>
+                              <Link
+                                className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 "
+                                // TODO: there is more scenarios
+                                href={`${userProfile?.last_active_dashboard === "owner" ? "/user/owner" : "/user/tenant"}`}
+                                role="menuitem"
+                              >
+                                Voir mon profil
+                              </Link>
+                            </>
+                          ) : (
+                            <>
+                              <Button
+                                className="w-full justify-start rounded-none border-0 bg-white px-4 py-2 text-start text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                                onClick={() => setShowModalSignInAcces(true)}
+                              >
+                                Connexion
+                              </Button>
+                              <Link
+                                className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 sm:hidden"
+                                href="#"
+                                role="menuitem"
+                              >
+                                Confier mon logement à DreamKeys
+                              </Link>
+                            </>
+                          )}
                         </div>
                       </PopoverContent>
                     </Popover>
