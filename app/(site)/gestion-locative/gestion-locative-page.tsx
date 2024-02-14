@@ -10,8 +10,8 @@ import { ChevronRightIcon } from "@heroicons/react/20/solid";
 import { SavingsSimulation } from "./savings-simulation";
 import { Button } from "@/components/UI/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/UI/carousel";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/UI/accordion";
 import { GeoSearch } from "@/components/UI/geo-search";
+import { ProvenSuccess } from "@/components/views/proven-success";
 
 import Phone from "@/public/phone.webp";
 import TrustpilotStars from "@/public/logos/trustpilot-stars.svg";
@@ -19,6 +19,7 @@ import TrustpilotStars from "@/public/logos/trustpilot-stars.svg";
 import DreamKeysGreyLogo from "@/public/logos/grey-dreamkeys.svg";
 import TenantTestimonial from "@/public/tenant-testimonial.png";
 import HouseInMountain from "@/public/house-in-mountain.png";
+import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
 
 import { useWebsiteStore } from "@/stores/website-store";
 import { classNames } from "@/lib/classNames";
@@ -30,6 +31,7 @@ import { Lookup } from "@/types/lib/HERE/lookup";
 import { VerticalOwnerList } from "@/components/views/vertical-owner-list";
 import { OwnerApplicationFeatures } from "@/components/views/owner-application-features";
 import { AuthModal } from "@/components/UI/Modal/auth-modal";
+import { Faq } from "@/components/views/website/faq";
 import { Check } from "lucide-react";
 
 export function GestionLocativePage() {
@@ -201,10 +203,19 @@ export function GestionLocativePage() {
         <SavingsSimulation />
       </div>
       <div className="py-10 md:py-20">
-        <h1 className="text-center text-2xl font-semibold leading-tight text-darkBlueDK md:text-4xl lg:text-5xl">
-          Choisissez la formule
-          <br className="hidden sm:block" /> qui vous convient.
-        </h1>
+        <div>
+          <div className="flex flex-1 items-stretch justify-center">
+            <div className="mb-8 flex flex-shrink-0 items-center">
+              <Link href="/" className="flex h-8 shrink-0 items-center">
+                <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-20" />
+              </Link>
+            </div>
+          </div>
+          <h1 className="text-center text-2xl font-semibold leading-tight text-darkBlueDK md:text-4xl lg:text-5xl">
+            Choisissez la formule
+            <br className="hidden sm:block" /> qui vous convient.
+          </h1>
+        </div>
 
         <div className="mx-auto mt-10 max-w-7xl space-y-10 px-5">
           <div>
@@ -434,44 +445,7 @@ export function GestionLocativePage() {
           Des questions ? Voici des réponses.
         </h2>
 
-        <Accordion type="multiple" className="mx-auto w-full max-w-7xl">
-          <AccordionItem value="faq-1" className="mr-2 text-lg text-blackDK md:text-2xl">
-            <AccordionTrigger className="text-start hover:no-underline">
-              Quels sont les honoraires en tant que locataire ?
-            </AccordionTrigger>
-            <AccordionContent className="text-sm font-light md:text-lg">
-              Les honoraires pour nos locataires sont définis par un prix au mètre carré selon la zone du logement, définis par le
-              décret n°2014-890. L'état des lieux est facturé 3€ TTC / m2 de surface habitable.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="faq-2" className="mr-2 text-lg text-blackDK md:text-2xl">
-            <AccordionTrigger className="text-start hover:no-underline">
-              Est-ce qu'il est possible de faire des visites de logements en physique ?
-            </AccordionTrigger>
-            <AccordionContent className="text-sm font-light md:text-lg">
-              Les honoraires pour nos locataires sont définis par un prix au mètre carré selon la zone du logement, définis par le
-              décret n°2014-890. L'état des lieux est facturé 3€ TTC / m2 de surface habitable.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="faq-3" className="mr-2 text-lg text-blackDK md:text-2xl">
-            <AccordionTrigger className="text-start hover:no-underline">
-              Comment déposer mon dossier pour candidater à un logement ?
-            </AccordionTrigger>
-            <AccordionContent className="text-sm font-light md:text-lg">
-              Les honoraires pour nos locataires sont définis par un prix au mètre carré selon la zone du logement, définis par le
-              décret n°2014-890. L'état des lieux est facturé 3€ TTC / m2 de surface habitable.
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="faq-4" className="mr-2 border-b-0 text-lg text-blackDK md:text-2xl">
-            <AccordionTrigger className="text-start hover:no-underline">
-              Quels sont les honoraires en tant que propriétaire bailleur ?
-            </AccordionTrigger>
-            <AccordionContent className="text-sm font-light md:text-lg">
-              Les honoraires pour nos locataires sont définis par un prix au mètre carré selon la zone du logement, définis par le
-              décret n°2014-890. L'état des lieux est facturé 3€ TTC / m2 de surface habitable.
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+        <Faq />
       </div>
       <div className="flex items-center justify-center pb-10 lg:pb-20">
         <Button
@@ -482,6 +456,7 @@ export function GestionLocativePage() {
         >
           Commencer
         </Button>
+        {/* TODO: delete if not needed */}
         {/* <StyledLink
           href=""
           className={classNames(
@@ -490,6 +465,7 @@ export function GestionLocativePage() {
           name="Commencer"
         /> */}
       </div>
+      <ProvenSuccess />
       <AuthModal openModal={showModalSignInAccess} setOpenModal={setShowModalSignInAcces} noRedirection />
     </div>
   );

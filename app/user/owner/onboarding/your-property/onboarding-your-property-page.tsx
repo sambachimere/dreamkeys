@@ -39,7 +39,7 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
   const [propertyStates, setPropertyStates] = useState(propertyStatesData);
   const [housingOrRoomRenting, setHousingOrRoomRenting] = useState(housingOrRoomRentingData);
   const [housingsEntirelyOrPartiallyRented, setHousingsEntirelyOrPartiallyRented] = useState(
-    housingsEntirelyOrPartiallyRentedData
+    housingsEntirelyOrPartiallyRentedData,
   );
   const [tenantSearch, setTenantSearch] = useState(tenantSearchData);
   const [homesManagers, setHomesManagers] = useState(homesManagersData);
@@ -49,13 +49,13 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
       prevState.map((homesManager) => ({
         ...homesManager,
         selected: mandate?.housings_managers?.includes(homesManager.name) ? true : false,
-      }))
+      })),
     );
     setHousingsEntirelyOrPartiallyRented((prevState) =>
       prevState.map((item) => ({
         ...item,
         selected: item.name === mandate?.entirely_or_partially_rented,
-      }))
+      })),
     );
   }, [mandate]);
 
@@ -64,21 +64,21 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
       prevState.map((propertyState) => ({
         ...propertyState,
         selected: propertyState.name === userPropertiesByMandateId[0]?.furnished,
-      }))
+      })),
     );
 
     setHousingOrRoomRenting((prevState) =>
       prevState.map((housingOrRoomRenting) => ({
         ...housingOrRoomRenting,
         selected: housingOrRoomRenting.name === userPropertiesByMandateId[0]?.housing_or_room_renting,
-      }))
+      })),
     );
 
     setTenantSearch((prevState) =>
       prevState.map((tenantSearch) => ({
         ...tenantSearch,
         selected: tenantSearch.name === userPropertiesByMandateId[0]?.tenant_search,
-      }))
+      })),
     );
   }, [userPropertiesByMandateId]);
 
@@ -307,7 +307,7 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
     } catch (error) {
       console.error(error);
       toast.error(
-        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`
+        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`,
       );
     }
   }
@@ -318,9 +318,9 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
 
   return (
     <div className="flex flex-col">
-      <div className="pb-20 2xl:border-l mt-16 2xl:mt-0 2xl:ml-[200px]">
-        <div className="flex flex-col gap-5 md:gap-10 p-5 2xl:p-0 2xl:pl-7 2xl:pt-5 2xl:pb-10 2xl:min-h-screen">
-          <p className="text-2xl 2xl:text-4xl text-greenDK">Votre logement</p>
+      <div className="mt-16 pb-20 2xl:ml-[200px] 2xl:mt-0 2xl:border-l">
+        <div className="flex flex-col gap-5 p-5 md:gap-10 2xl:min-h-screen 2xl:p-0 2xl:pb-10 2xl:pl-7 2xl:pt-5">
+          <p className="text-2xl text-greenDK 2xl:text-4xl">Votre logement</p>
 
           {/* {userProfile?.multiple_housings ? ( */}
           {mandate?.multiple_housings ? (
@@ -334,10 +334,10 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                       onClick={() =>
                         setMandate({ ...mandate, num_of_housings: Math.min(Math.max(mandate?.num_of_housings, 1), 100) - 1 })
                       }
-                      className="text-greenDK h-10 w-10 cursor-pointer"
+                      className="h-10 w-10 cursor-pointer text-greenDK"
                       aria-hidden="true"
                     />
-                    <div className="w-[150px] relative flex items-center">
+                    <div className="relative flex w-[150px] items-center">
                       <input
                         className="w-full rounded-full border-grayDK px-5 font-bold"
                         min="2"
@@ -351,11 +351,11 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                     </div>
                     <PlusCircleIcon
                       onClick={() => setMandate({ ...mandate, num_of_housings: mandate.num_of_housings + 1 })}
-                      className="text-greenDK h-10 w-10 cursor-pointer"
+                      className="h-10 w-10 cursor-pointer text-greenDK"
                       aria-hidden="true"
                     />
                   </div>
-                  <button className="underline text-greenDK" onClick={() => setMandate({ ...mandate, multiple_housings: false })}>
+                  <button className="text-greenDK underline" onClick={() => setMandate({ ...mandate, multiple_housings: false })}>
                     J'ai un logement à confier à DreamKeys
                   </button>
                 </div>
@@ -364,7 +364,7 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                 <p className="font-semibold sm:leading-none">
                   Qui gère vos logements actuellement ? <span className="text-grayDK">(plusieurs choix possibles)</span>
                 </p>
-                <div className="grid sm:grid-cols-3 gap-5 sm:gap-10">
+                <div className="grid gap-5 sm:grid-cols-3 sm:gap-10">
                   {homesManagers.map((homeManager) => (
                     <SelectableCard
                       key={homeManager.id}
@@ -381,7 +381,7 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
               </div>
               <div className="space-y-5">
                 <p className="font-semibold sm:leading-none">Possédez-vous des logements avec location à la chambre ?</p>
-                <div className="grid sm:grid-cols-3 gap-5 sm:gap-10">
+                <div className="grid gap-5 sm:grid-cols-3 sm:gap-10">
                   {housingsEntirelyOrPartiallyRented.map((item) => (
                     <SelectableCard
                       key={item.id}
@@ -406,7 +406,7 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                   <GeoSearch onLookupResult={handleLookupResult} propertyAddres={userPropertiesByMandateId[0]?.address} />
                   {mandate && (
                     <button
-                      className="underline text-greenDK"
+                      className="text-greenDK underline"
                       onClick={() => setMandate({ ...mandate, multiple_housings: true, num_of_housings: 2 })}
                     >
                       J'ai plusieurs logements à confier à DreamKeys
@@ -422,10 +422,10 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                     <button
                       key={`num-of-rooms-${index}`}
                       onClick={() => handleChangePropertyNumberOfRooms(userPropertiesByMandateId[0].property_id, index + 1)}
-                      className={`flex items-center py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
+                      className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
                         userPropertiesByMandateId[0]
                           ? Number(userPropertiesByMandateId[0].number_of_rooms) === index + 1
-                            ? "bg-[#f0faf8] text-greenDK border-greenDK"
+                            ? "border-greenDK bg-[#f0faf8] text-greenDK"
                             : ""
                           : ""
                       }`}
@@ -439,7 +439,7 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                 ? Number(userPropertiesByMandateId[0].number_of_rooms) > 2 && (
                     <div className="space-y-5">
                       <p className="font-semibold sm:leading-none">Souhaitez-vous louer les chambres indi­vi­duellement ?</p>
-                      <div className="grid sm:grid-cols-3 gap-5 sm:gap-10">
+                      <div className="grid gap-5 sm:grid-cols-3 sm:gap-10">
                         {housingOrRoomRenting.map((item) => (
                           <SelectableCard
                             key={item.id}
@@ -458,7 +458,7 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                 : null}
               <div className="space-y-5">
                 <p className="font-semibold sm:leading-none">Le logement sera-t-il loué meublé ?</p>
-                <div className="grid sm:grid-cols-3 gap-5 sm:gap-10">
+                <div className="grid gap-5 sm:grid-cols-3 sm:gap-10">
                   {propertyStates.map((propertyState) => (
                     <SelectableCard
                       key={propertyState.id}
@@ -494,7 +494,7 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
               {hideTenantSearch ? null : (
                 <div className="space-y-5">
                   <p className="font-semibold sm:leading-none">Recherchez-vous un nouveau locataire ?</p>
-                  <div className="grid sm:grid-cols-2 gap-5 sm:gap-10">
+                  <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
                     {tenantSearch.map((tenantSearch) => (
                       <SelectableCard
                         key={tenantSearch.id}
@@ -534,10 +534,10 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                           });
                           setUserPropertiesByMandateId(_userPropertiesByMandateId);
                         }}
-                        className={`border-l border-greenDK rounded-l-full w-52 text-2xl`}
+                        className={`w-52 rounded-l-full border-l border-greenDK text-2xl`}
                       />
 
-                      <p className="border border-l-0 border-greenDK rounded-r-full flex items-center pl-3 pr-4 text-2xl">m²</p>
+                      <p className="flex items-center rounded-r-full border border-l-0 border-greenDK pl-3 pr-4 text-2xl">m²</p>
                     </div>
                   </div>
                   <div className="space-y-5">
@@ -561,10 +561,10 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                           });
                           setUserPropertiesByMandateId(_userPropertiesByMandateId);
                         }}
-                        className="border-l border-greenDK rounded-l-full w-52 text-2xl"
+                        className="w-52 rounded-l-full border-l border-greenDK text-2xl"
                       />
 
-                      <p className="border border-l-0 border-greenDK rounded-r-full flex items-center pl-3 pr-4 text-2xl"> € </p>
+                      <p className="flex items-center rounded-r-full border border-l-0 border-greenDK pl-3 pr-4 text-2xl"> € </p>
                     </div>
                     <p className="text-lg text-greenDK">
                       Un conseiller dédié vous accompagnera dans la fixation de votre loyer à partir de notre connaissance du
@@ -594,18 +594,18 @@ export function OnboardingYourPropertyPage({ session, profile, lastProfileMandat
                         });
                         setUserPropertiesByMandateId(_userPropertiesByMandateId);
                       }}
-                      className="border-l border-greenDK rounded-l-full w-52 text-2xl"
+                      className="w-52 rounded-l-full border-l border-greenDK text-2xl"
                     />
 
-                    <p className="border border-l-0 border-greenDK rounded-r-full flex items-center pl-3 pr-4 text-2xl"> € </p>
+                    <p className="flex items-center rounded-r-full border border-l-0 border-greenDK pl-3 pr-4 text-2xl"> € </p>
                   </div>
                 </div>
               )}
             </div>
           )}
 
-          <div className="z-40 fixed bottom-0 left-0 lg:left-60 2xl:left-[473px] bg-white border-t w-full h-20  flex items-center pl-5 gap-5">
-            <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
+          <div className="fixed bottom-0 left-0 z-40 flex h-20 w-full items-center gap-5 border-t  bg-white pl-5 lg:left-60 2xl:left-[473px]">
+            <button onClick={handleSubmit} className="rounded-full bg-greenDK px-4 py-2 text-white">
               Valider les informations
             </button>
           </div>

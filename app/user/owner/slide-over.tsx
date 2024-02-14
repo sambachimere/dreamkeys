@@ -216,7 +216,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
     <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
       <div className="border-b py-8">
         <div className="space-y-4 px-8">
-          <span className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-[#CBFDFF]">
+          <span className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-[#FFD6E4]">
             <span className="text-xl font-semibold leading-none text-blackDK sm:text-2xl md:text-3xl lg:text-4xl">
               {userProfile?.first_name.charAt(0)}
               {userProfile?.last_name.charAt(0)}
@@ -316,7 +316,7 @@ function Sponsorship({ goBack }) {
               <div className="flex items-center justify-center gap-5 border-b px-4 py-10 lg:gap-10">
                 <div className="relative">
                   <Image src={Sponsor} alt="Sponsor Icon" className="w-20" />
-                  <span className="absolute -right-3 top-0 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E4E3E3]">
+                  <span className="absolute -right-2 -top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E4E3E3]">
                     <span className="text-[10px] font-medium leading-none text-white">80€</span>
                   </span>
                 </div>

@@ -812,7 +812,7 @@ function DialogMyDedicatedContacts({ children }) {
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <AvatarComp
-              classnames="h-9 w-9 border border-darkBlueDK text-white text-sm"
+              classnames="h-9 w-9 text-white text-sm"
               avatarFallbackClassnames="bg-pinkDK"
               // TODO:
               // initials={`${dedicatedContact?.first_name.charAt(0)}${dedicatedContact?.last_name.charAt(0)}`}
