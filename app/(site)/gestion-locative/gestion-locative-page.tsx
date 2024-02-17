@@ -250,7 +250,7 @@ export function GestionLocativePage() {
               services={
                 <>
                   <Service
-                    classNames="text-md md:text-lg py-4 border-b-[1.5px] border-blackDK"
+                    classNames="text-md md:text-lg py-4 border-b-[1.5px] border-blackDK xl:mt-[18px]"
                     text="Reportage photo détaillé avec une visite virtuelle 360°"
                   />
                   <Service
@@ -266,7 +266,7 @@ export function GestionLocativePage() {
               premiumServices={
                 <>
                   <Service
-                    classNames="font-semibold text-md md:text-lg py-4 border-b-[1.5px] border-blackDK opacity-2"
+                    classNames="font-semibold text-md md:text-lg py-4 border-b-[1.5px] border-blackDK opacity-2 xl:pt-[30px]"
                     text="Récupération de vos clés où vous le souhaitez"
                     premium
                   />
@@ -276,7 +276,7 @@ export function GestionLocativePage() {
                     premium
                   />
                   <Service
-                    classNames="font-semibold text-md md:text-lg py-4"
+                    classNames="font-semibold text-md md:text-lg py-4 xl:pb-[30px]"
                     text="Mise en avant via des publicités. 
                 Donc plus de choix entre les candidatures."
                     premium

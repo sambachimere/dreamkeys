@@ -762,7 +762,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router, userPublishedPropertiesI
               <div className="w-full">
                 <Support
                   onSupportIconClick={() => {
-                    // router.push("");
+                    toggleTab(LayoutSlideOverTabs.HELP);
                     setIconClick();
                   }}
                 />
