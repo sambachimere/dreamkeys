@@ -32,8 +32,8 @@ export function MandatesTermination({}: MandatesTerminationProps) {
 
   return (
     <div className="pb-20">
-      <div className="pb-5 space-y-5">
-        <p className="text-xl sm:text-2xl text-greenDK mt-5 md:hidden underline">Résiliation du mandat</p>
+      <div className="space-y-5 pb-5">
+        <p className="mt-5 text-xl text-greenDK underline sm:text-2xl md:hidden">Résiliation du mandat</p>
 
         {propertyManagementTransferForm.property_manager_type === PropertyManagerTypes.PERSON ? (
           <>
@@ -41,12 +41,12 @@ export function MandatesTermination({}: MandatesTerminationProps) {
           </>
         ) : (
           <div>
-            <div className="pb-5 md:pt-5 space-y-5">
+            <div className="space-y-5 pb-5 md:pt-5">
               <p className="font-semibold sm:leading-none">
-                Avez-vous déjà résilié votre mandat avec l’agence{" "}
-                <span className="text-greenDK">Samba DIAW – 5, Rue D'es Coures, 25600, Vieux-Charmont</span> ?
+                Avez-vous déjà résilié votre mandat avec l'agence{" "}
+                <span className="text-greenDK">Samba DIAW - 5, Rue D'es Coures, 25600, Vieux-Charmont</span> ?
               </p>
-              <div className="grid sm:grid-cols-3 gap-5">
+              <div className="grid gap-5 sm:grid-cols-3">
                 {agencyMandateCancellationStepsData.map((agencyMandateCancellationStep) => (
                   <SelectableCard
                     key={agencyMandateCancellationStep.id}
@@ -71,9 +71,9 @@ export function MandatesTermination({}: MandatesTerminationProps) {
               </div>
             </div>
 
-            <div className="py-5 space-y-5">
+            <div className="space-y-5 py-5">
               <p className="font-semibold sm:leading-none">Est-ce que nous pouvons contacter votre agence actuelle ?</p>
-              <div className="grid sm:grid-cols-3 gap-5">
+              <div className="grid gap-5 sm:grid-cols-3">
                 {whenToContactPreviousAgencyData.map((whenToContact) => (
                   <SelectableCard
                     key={whenToContact.id}
@@ -95,9 +95,9 @@ export function MandatesTermination({}: MandatesTerminationProps) {
               </div>
             </div>
 
-            <div className="py-5 space-y-5">
+            <div className="space-y-5 py-5">
               <p className="font-semibold leading-none">Quand souhaitez-vous résilier votre mandat ?</p>
-              <div className="grid sm:grid-cols-3 gap-5">
+              <div className="grid gap-5 sm:grid-cols-3">
                 {whenToTerminateCurrentMandateData.map((whenToTerminate) => (
                   <SelectableCard
                     key={whenToTerminate.id}
@@ -119,7 +119,7 @@ export function MandatesTermination({}: MandatesTerminationProps) {
               </div>
             </div>
 
-            <div className="py-5 space-y-5">
+            <div className="space-y-5 py-5">
               <p className="font-semibold sm:leading-none">Quelle est la date de signature de votre mandat ?</p>
               <div className="flex items-center space-x-10">
                 <input
@@ -152,13 +152,13 @@ export function MandatesTermination({}: MandatesTerminationProps) {
                       });
                     }}
                     style={{ appearance: "none" }}
-                    className="p-3 text-greenDK border-2 border-greenDK outline-none cursor-pointer"
+                    className="cursor-pointer border-2 border-greenDK p-3 text-greenDK outline-none"
                   />
                   <label htmlFor="forget_mandate_signature_date">Je ne sais plus</label>
                 </div>
               </div>
 
-              <div className="shadow-shadowDK p-5 rounded-[8px] space-y-2">
+              <div className="space-y-2 rounded-[8px] p-5 shadow-shadowDK">
                 <p>
                   La loi Chatel permet de résilier votre mandat de gestion si votre agence vous a pas prévenu de sa tacite
                   reconduction.

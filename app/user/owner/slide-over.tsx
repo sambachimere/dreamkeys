@@ -297,7 +297,7 @@ function Sponsorship({ goBack }) {
       </div>
       <div className="mt-1 h-full">
         <Tabs defaultValue="sponsorship" className="h-full w-full">
-          <TabsList className="w-full border-b bg-white p-0 px-10">
+          <TabsList className="w-full rounded-none border-b bg-white p-0 px-10">
             <TabsTrigger
               value="sponsorship"
               className="lg:text-md w-full rounded-none border-b-[3px] border-transparent text-sm font-semibold uppercase text-blackDK data-[state=active]:border-b-[3px] data-[state=active]:border-blackDK data-[state=active]:text-blackDK"

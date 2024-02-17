@@ -61,12 +61,12 @@ export function OnboardingOwnerNavbar({ fullWidth = false }) {
       <Disclosure as="nav" className="h-onboarding-header fixed top-0 z-50 w-full bg-white">
         {({ open }) => (
           <>
-            <div className={`mx-auto  px-2 ${fullWidth ? "w-full px-10 sm:px-5 " : "max-w-[1500px] px-5 2xl:px-0"}`}>
+            <div className={`mx-auto px-2 ${fullWidth ? "w-full px-10 sm:px-5 " : "max-w-[1500px] px-5 2xl:px-0"}`}>
               <div className="h-onboarding-header relative flex items-center justify-between">
                 <div className="flex flex-1 items-stretch justify-start">
                   <div className="flex flex-shrink-0 items-center">
                     <Link href="/" className="flex h-8 shrink-0 items-center">
-                      <Image src={MapPinIcon} alt="Map Pin Logo DreamKeys" className="w-16" />
+                      <Image src={MapPinIcon} alt="Map Pin Logo DreamKeys" className="w-14 sm:w-16" />
                     </Link>
                   </div>
                 </div>
@@ -74,7 +74,7 @@ export function OnboardingOwnerNavbar({ fullWidth = false }) {
                   <div className="flex items-center space-x-4">
                     <Button
                       className={classNames(
-                        "flex items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 text-lg font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B]",
+                        "text-md hidden items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B] sm:flex sm:text-lg",
                       )}
                     >
                       <AvatarComp
@@ -89,7 +89,7 @@ export function OnboardingOwnerNavbar({ fullWidth = false }) {
                   <div className="flex items-center space-x-4">
                     <Button
                       className={classNames(
-                        "flex items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 text-lg font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B]",
+                        "text-md flex items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B] sm:text-lg",
                       )}
                     >
                       Enregistrer et quitter

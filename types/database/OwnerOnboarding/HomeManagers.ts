@@ -1,5 +1,5 @@
 export enum HomesManagers {
-  AGENCY = "Une autre agence",
-  SOMEONE = "Moi ou une connaissance",
+  AGENCY = "Une agence",
+  SOMEONE = "Moi ou un proche",
   NOBODY = "Personne",
 }

@@ -4,122 +4,152 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { StyledLink } from "@/components/UI/styled-link";
+import { useOwnerOnboardingStore } from "@/stores/owner-onboarding-store";
+import { HomesManagers } from "@/types/database/OwnerOnboarding/HomeManagers";
 
-export enum OnboardingOwnerPathnames {
-  ROOT = "/owner/onboarding",
-  YOUR_PROPERTY = "/owner/onboarding/your-property",
-  YOUR_PROPERTY_STEP_ONE = "/owner/onboarding/your-property/step-1",
-  YOUR_PROPERTY_STEP_TWO = "/owner/onboarding/your-property/step-2",
-  YOUR_PROPERTY_STEP_THREE = "/owner/onboarding/your-property/step-3",
-}
+const steps = [
+  { path: "/owner/onboarding", label: "Commencer", message: null },
+  { path: "/owner/onboarding/your-property", label: "Suivant", message: null },
+  {
+    path: "/owner/onboarding/your-property/step-1",
+    label: "Suivant",
+    message: "<p><span>Bonne nouvelle:</span> Sur 11 biens loués dans cette zone, nous avons reçu 297 candidatures</p>",
+  },
+  {
+    path: "/owner/onboarding/your-property/step-2",
+    label: "Suivant",
+    message: "<p><span>Bonne nouvelle:</span> Louez meublé et percevez un loyer plus élevé</p>",
+  },
+  { path: "/owner/onboarding/your-property/step-3", label: "Suivant", message: null },
+  { path: "/owner/onboarding/your-property/step-4", label: "Suivant", message: null },
+  {
+    path: "/owner/onboarding/your-property/step-5",
+    label: "Suivant",
+    message: "<p><span>Bonne nouvelle:</span> Nous avons loué 102 biens dans votre zone, en moins de 10 jours.</p>",
+  },
+  { path: "/owner/onboarding/project", label: "Suivant", message: null },
+  { path: "/owner/onboarding/project/step-1", label: "Suivant", message: null },
+  {
+    path: "/owner/onboarding/project/step-2",
+    label: "Suivant",
+    message: "<p><span>Bonne nouvelle:</span> Tous nos frais sont déductibles des impôts.</p>",
+  },
+  { path: "/owner/onboarding/project/step-3", label: "Suivant", message: null },
+  { path: "/owner/onboarding/project/step-4", label: "Suivant", message: null },
+  { path: "/owner/onboarding/project/step-5", label: "Suivant", message: null },
+  { path: "/owner/onboarding/mandate", label: "Suivant", message: null },
+  { path: "/owner/onboarding/mandate/step-1", label: "Suivant", message: null },
+  { path: "/owner/onboarding/mandate/step-2", label: "Suivant", message: null },
+  { path: "/owner/onboarding/mandate/step-3", label: "Suivant", message: null },
+];
+
+const stepsWithTransfer = [
+  { path: "/owner/onboarding", label: "Commencer", message: null },
+  { path: "/owner/onboarding/your-property", label: "Suivant", message: null },
+  {
+    path: "/owner/onboarding/your-property/step-1",
+    label: "Suivant",
+    message: "<p><span>Bonne nouvelle:</span> Sur 11 biens loués dans cette zone, nous avons reçu 297 candidatures</p>",
+  },
+  {
+    path: "/owner/onboarding/your-property/step-2",
+    label: "Suivant",
+    message: "<p><span>Bonne nouvelle:</span> Louez meublé et percevez un loyer plus élevé</p>",
+  },
+  { path: "/owner/onboarding/your-property/step-3", label: "Suivant", message: null },
+  { path: "/owner/onboarding/your-property/transfer/step-1", label: "Suivant", message: null },
+  { path: "/owner/onboarding/your-property/transfer/step-2", label: "Suivant", message: null },
+  { path: "/owner/onboarding/your-property/transfer/step-3", label: "Suivant", message: null },
+  { path: "/owner/onboarding/your-property/transfer/step-4", label: "Suivant", message: null },
+  { path: "/owner/onboarding/your-property/step-4", label: "Suivant", message: null },
+  {
+    path: "/owner/onboarding/your-property/step-5",
+    label: "Suivant",
+    message: "<p><span>Bonne nouvelle:</span> Nous avons loué 102 biens dans votre zone, en moins de 10 jours.</p>",
+  },
+  { path: "/owner/onboarding/project", label: "Suivant", message: null },
+  { path: "/owner/onboarding/project/step-1", label: "Suivant", message: null },
+  {
+    path: "/owner/onboarding/project/step-2",
+    label: "Suivant",
+    message: "<p><span>Bonne nouvelle:</span> Tous nos frais sont déductibles des impôts.</p>",
+  },
+  { path: "/owner/onboarding/project/step-3", label: "Suivant", message: null },
+  { path: "/owner/onboarding/project/step-4", label: "Suivant", message: null },
+  { path: "/owner/onboarding/project/step-5", label: "Suivant", message: null },
+  { path: "/owner/onboarding/mandate", label: "Suivant", message: null },
+  { path: "/owner/onboarding/mandate/step-1", label: "Suivant", message: null },
+  { path: "/owner/onboarding/mandate/step-2", label: "Suivant", message: null },
+  { path: "/owner/onboarding/mandate/step-3", label: "Suivant", message: null },
+];
 
 export function OnboardingOwnerFooter() {
   const pathname = usePathname();
+  const [ownerOnboardingPropertyInfos] = useOwnerOnboardingStore((state) => [state.ownerOnboardingPropertyInfos]);
+
+  const _steps =
+    ownerOnboardingPropertyInfos.housings_managers === HomesManagers.AGENCY || pathname.includes("transfer")
+      ? stepsWithTransfer
+      : steps;
+
+  const currentStepIndex = _steps.findIndex((step) => step.path === pathname);
+  const currentStep = _steps[currentStepIndex];
+  const previousStep = _steps[currentStepIndex - 1];
+  const nextStep = _steps[currentStepIndex + 1];
+
+  function nextButtonToDisplay() {
+    switch (pathname) {
+      case "/owner/onboarding/mandate/step-2":
+        return (
+          <div className="flex items-center gap-4">
+            <StyledLink
+              href=""
+              name="Contacter un conseiller"
+              className="hidden rounded-full bg-blackDK px-6 py-3 text-lg font-semibold text-white md:block md:text-xl lg:text-2xl"
+            />{" "}
+            <StyledLink
+              href=""
+              name="Consulter le mandat"
+              className="rounded-full bg-pinkDK px-6 py-3 text-lg font-semibold text-white md:text-xl lg:text-2xl"
+            />
+          </div>
+        );
+      default:
+        return (
+          nextStep && (
+            <StyledLink
+              href={nextStep.path}
+              name={nextStep.label}
+              className="rounded-full bg-pinkDK px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
+            />
+          )
+        );
+    }
+  }
+
   return (
-    <footer className="fixed bottom-0 left-1/2 z-50 mx-auto w-full max-w-[1500px] -translate-x-1/2 bg-white px-5 py-2 text-blackDK drop-shadow-sm lg:px-0 lg:py-10">
+    <footer className="fixed bottom-0 left-1/2 z-50 mx-auto w-full max-w-[1500px] -translate-x-1/2 bg-white px-5 py-2 text-blackDK drop-shadow-sm lg:py-7 2xl:px-0">
       <div className="flex w-full items-center justify-between gap-5">
-        <BackLink pathname={pathname} />
-        <GoodNewsMessage pathname={pathname} />
-        <NextLink pathname={pathname} />
+        {previousStep && (
+          <Link href={previousStep.path} className="text-lg font-semibold underline sm:text-xl md:text-2xl">
+            Retour
+          </Link>
+        )}
+        {currentStep?.message && (
+          <p
+            className="hidden text-center text-xl lg:block [&>p>span]:font-semibold"
+            dangerouslySetInnerHTML={{ __html: currentStep.message }}
+          />
+        )}
+
+        {nextButtonToDisplay()}
       </div>
-      <GoodNewsMessageForMobile pathname={pathname} />
+      {currentStep?.message && (
+        <p
+          className="text-md mt-3 text-center sm:text-lg md:text-xl lg:hidden [&>p>span]:font-semibold"
+          dangerouslySetInnerHTML={{ __html: currentStep.message }}
+        />
+      )}
     </footer>
   );
-}
-
-function BackLink({ pathname }) {
-  function backLinkToDisplay() {
-    switch (pathname) {
-      case OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_ONE:
-        return (
-          <Link href={OnboardingOwnerPathnames.YOUR_PROPERTY} className="text-xl font-semibold underline md:text-2xl">
-            Retour
-          </Link>
-        );
-      case OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_TWO:
-        return (
-          <Link href={OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_ONE} className="text-xl font-semibold underline md:text-2xl">
-            Retour
-          </Link>
-        );
-      default:
-        return <div />;
-    }
-  }
-  return backLinkToDisplay();
-}
-
-function GoodNewsMessage({ pathname }) {
-  function goodNewsMessageToDisplay() {
-    switch (pathname) {
-      case OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_ONE:
-        return (
-          <p className="hidden text-center text-xl lg:block">
-            <span className="font-semibold">Bonne nouvelle :</span> Sur 11 biens loués dans cette zone, nous avons reçu 297
-            candidatures
-          </p>
-        );
-      default:
-        return <div />;
-    }
-  }
-  return goodNewsMessageToDisplay();
-}
-function GoodNewsMessageForMobile({ pathname }) {
-  function goodNewsMessageToDisplay() {
-    switch (pathname) {
-      case OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_ONE:
-        return (
-          <p className="text-md mt-3 text-center sm:text-lg md:text-xl lg:hidden">
-            <span className="font-semibold">Bonne nouvelle :</span> Sur 11 biens loués dans cette zone, nous avons reçu 297
-            candidatures
-          </p>
-        );
-      default:
-        return <div />;
-    }
-  }
-  return goodNewsMessageToDisplay();
-}
-
-function NextLink({ pathname }) {
-  function nextLinkToDisplay() {
-    switch (pathname) {
-      case OnboardingOwnerPathnames.ROOT:
-        return (
-          <StyledLink
-            href={OnboardingOwnerPathnames.YOUR_PROPERTY}
-            className="rounded-full bg-pinkDK px-6 py-3 text-xl font-semibold text-white md:text-2xl"
-            name="Commencer"
-          />
-        );
-      case OnboardingOwnerPathnames.YOUR_PROPERTY:
-        return (
-          <StyledLink
-            href={OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_ONE}
-            className="rounded-full bg-pinkDK px-6 py-3 text-xl font-semibold text-white md:text-2xl"
-            name="Suivant"
-          />
-        );
-      case OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_ONE:
-        return (
-          <StyledLink
-            href={OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_TWO}
-            className="rounded-full bg-pinkDK px-6 py-3 text-xl font-semibold text-white md:text-2xl"
-            name="Suivant"
-          />
-        );
-      case OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_TWO:
-        return (
-          <StyledLink
-            href={OnboardingOwnerPathnames.YOUR_PROPERTY_STEP_THREE}
-            className="rounded-full bg-pinkDK px-6 py-3 text-xl font-semibold text-white md:text-2xl"
-            name="Suivant"
-          />
-        );
-      default:
-        return <div />;
-    }
-  }
-  return nextLinkToDisplay();
 }

@@ -47,7 +47,7 @@ export default async function Page() {
     properties.push(property);
   }
 
-  console.log("/user/owner/properties/create/your-property -> properties", properties);
+  // console.log("/user/owner/properties/create/your-property -> properties", properties);
 
   return (
     <CreateYourPropertyPage
