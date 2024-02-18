@@ -350,7 +350,7 @@ export default function OwnerDashboardLayout({
                                   "group -mx-2 flex cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40",
                                 )}
                               >
-                                <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK " aria-hidden="true" />
+                                <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
                                 Mes préférences
                               </button>
                             ) : (
@@ -490,6 +490,7 @@ export default function OwnerDashboardLayout({
                         Mes préférences
                       </Link>
                     )}
+                    {/* TODO: delete if not needed anymore */}
                     {/* <button
                       onClick={handleSignOut}
                       className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
