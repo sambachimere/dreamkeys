@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { StyledLink } from "@/components/UI/styled-link";
 import { useOwnerOnboardingStore } from "@/stores/owner-onboarding-store";
 import { HomesManagers } from "@/types/database/OwnerOnboarding/HomeManagers";
+import { cn } from "@/lib/utils";
 
 const steps = [
   { path: "/owner/onboarding", label: "Commencer", message: null },
@@ -40,7 +41,7 @@ const steps = [
   { path: "/owner/onboarding/mandate", label: "Suivant", message: null },
   { path: "/owner/onboarding/mandate/step-1", label: "Suivant", message: null },
   { path: "/owner/onboarding/mandate/step-2", label: "Suivant", message: null },
-  { path: "/owner/onboarding/mandate/step-3", label: "Suivant", message: null },
+  { path: "/owner/onboarding/congratulations", label: "Commencer", message: null },
 ];
 
 const stepsWithTransfer = [
@@ -80,10 +81,10 @@ const stepsWithTransfer = [
   { path: "/owner/onboarding/mandate", label: "Suivant", message: null },
   { path: "/owner/onboarding/mandate/step-1", label: "Suivant", message: null },
   { path: "/owner/onboarding/mandate/step-2", label: "Suivant", message: null },
-  { path: "/owner/onboarding/mandate/step-3", label: "Suivant", message: null },
+  { path: "/owner/onboarding/congratulations", label: "Suivant", message: null },
 ];
 
-export function OnboardingOwnerFooter() {
+export function OnboardingOwnerFooter({ display = true }) {
   const pathname = usePathname();
   const [ownerOnboardingPropertyInfos] = useOwnerOnboardingStore((state) => [state.ownerOnboardingPropertyInfos]);
 
@@ -99,6 +100,16 @@ export function OnboardingOwnerFooter() {
 
   function nextButtonToDisplay() {
     switch (pathname) {
+      case "/owner/onboarding":
+        return (
+          nextStep && (
+            <StyledLink
+              href={nextStep.path}
+              name="Commencer"
+              className="rounded-full bg-pinkDK px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
+            />
+          )
+        );
       case "/owner/onboarding/mandate/step-2":
         return (
           <div className="flex items-center gap-4">
@@ -108,7 +119,7 @@ export function OnboardingOwnerFooter() {
               className="hidden rounded-full bg-blackDK px-6 py-3 text-lg font-semibold text-white md:block md:text-xl lg:text-2xl"
             />{" "}
             <StyledLink
-              href=""
+              href={nextStep.path}
               name="Consulter le mandat"
               className="rounded-full bg-pinkDK px-6 py-3 text-lg font-semibold text-white md:text-xl lg:text-2xl"
             />
@@ -128,12 +139,19 @@ export function OnboardingOwnerFooter() {
   }
 
   return (
-    <footer className="fixed bottom-0 left-1/2 z-50 mx-auto w-full max-w-[1500px] -translate-x-1/2 bg-white px-5 py-2 text-blackDK drop-shadow-sm lg:py-7 2xl:px-0">
+    <footer
+      className={cn(
+        "fixed bottom-0 left-1/2 z-50 mx-auto w-full max-w-[1500px] -translate-x-1/2 bg-white px-5 py-2 text-blackDK drop-shadow-sm lg:py-7 2xl:px-0",
+        !display && "hidden",
+      )}
+    >
       <div className="flex w-full items-center justify-between gap-5">
-        {previousStep && (
+        {previousStep ? (
           <Link href={previousStep.path} className="text-lg font-semibold underline sm:text-xl md:text-2xl">
             Retour
           </Link>
+        ) : (
+          <div />
         )}
         {currentStep?.message && (
           <p

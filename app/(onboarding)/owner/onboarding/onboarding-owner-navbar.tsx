@@ -20,6 +20,7 @@ import { MenuIcon } from "@/components/UI/svgs";
 
 import { getPropertyByReference } from "@/services/client/properties-service";
 import { AvatarComp } from "@/components/UI/avatar-comp";
+import { cn } from "@/lib/utils";
 
 const navigation = [
   { name: "Vous êtes propriétaire ?", href: "#", current: false },
@@ -30,7 +31,7 @@ function classNames(...classes) {
   return classes.filter(Boolean).join(" ");
 }
 
-export function OnboardingOwnerNavbar({ fullWidth = false }) {
+export function OnboardingOwnerNavbar({ fullWidth = false, display = true }) {
   const router = useRouter();
   const { toast } = useToast();
 
@@ -58,7 +59,7 @@ export function OnboardingOwnerNavbar({ fullWidth = false }) {
 
   return (
     <>
-      <Disclosure as="nav" className="h-onboarding-header fixed top-0 z-50 w-full bg-white">
+      <Disclosure as="nav" className={cn("h-onboarding-header fixed top-0 z-50 w-full bg-white", !display && "hidden")}>
         {({ open }) => (
           <>
             <div className={`mx-auto px-2 ${fullWidth ? "w-full px-10 sm:px-5 " : "max-w-[1500px] px-5 2xl:px-0"}`}>
