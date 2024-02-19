@@ -19,6 +19,7 @@ import GreenTwitter from "@/public/logos/green-twitter.webp";
 import MenuIcon from "@/public/icons/menu.webp";
 import SponsorshipIcon from "@/public/icons/sponsorship.webp";
 import ProfilIcon from "@/public/icons/profil.webp";
+import Filleuls from "@/public/filleuls.webp";
 
 import { useProfilesStore } from "@/stores/ProfilesStore";
 import { updateUserProfileByUserId } from "@/services/client/profile-service";
@@ -363,7 +364,25 @@ function Sponsorship({ goBack }) {
               </p>
             </div>
           </TabsContent>
-          <TabsContent value="referrals">Coming soon.</TabsContent>
+          <TabsContent value="referrals">
+            {" "}
+            <div className="flex flex-col items-center space-y-10 px-2 py-10 text-blackDK">
+              <div className="rounded-full bg-[#E1E1E1] p-5">
+                <Image src={Filleuls} alt="Filleuls Image" className="m-2 mx-auto w-20" />
+              </div>
+
+              <p className="text-center text-xl font-semibold lg:text-2xl">Vous n'avez pas encore de filleuls.</p>
+
+              <div className="mx-auto">
+                <Link
+                  href=""
+                  className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
+                >
+                  Je veux changer les choses
+                </Link>
+              </div>
+            </div>
+          </TabsContent>
         </Tabs>
       </div>
     </div>
