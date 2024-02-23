@@ -257,9 +257,8 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                                 router.push("/user/tenant/edit");
                                 setSidebarOpen(false);
                               }}
-                              className={`${
-                                pathname === "/user/tenant/edit" ? "bg-white" : ""
-                              } border-top group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK`}
+                              className={`${pathname === "/user/tenant/edit" ? "bg-white" : ""
+                                } border-top group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK`}
                             >
                               <Cog6ToothIcon
                                 // className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"

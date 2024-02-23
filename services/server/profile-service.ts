@@ -6,8 +6,7 @@ import { Properties } from "./properties-service";
 export type Profiles = Database["public"]["Tables"]["profiles"];
 
 export async function getCurrentProfile(params: { userId: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   if (!params.userId) {
     console.warn("Unabled to retrieve user profile: Missing params");
@@ -30,8 +29,7 @@ export async function getCurrentProfile(params: { userId: string }) {
 }
 
 export async function updateUserProfileByUserId({ userId, updateParams }: { userId: string; updateParams: Profiles["Update"] }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const updates = {
     ...updateParams,
@@ -53,8 +51,7 @@ export async function updateUserProfileByUserId({ userId, updateParams }: { user
 }
 
 export async function getUserPublishedProperties({ userId }: { userId: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase //
     .from("properties")
@@ -71,8 +68,7 @@ export async function getUserPublishedProperties({ userId }: { userId: string })
 }
 
 export async function getUserPublishedPropertiesIds({ userId }: { userId: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase //
     .from("properties")
@@ -89,8 +85,7 @@ export async function getUserPublishedPropertiesIds({ userId }: { userId: string
 }
 
 export async function getUserRentedPropertiesIds({ userId }: { userId: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase //
     .from("properties")

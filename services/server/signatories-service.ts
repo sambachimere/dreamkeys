@@ -3,8 +3,7 @@ import { cookies } from "next/headers";
 import { Mandates, Signatories } from "../client/signatories-service";
 
 export async function getSignatoriesByMandateId(params: { userId: string; mandateId }) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!params.userId) {
     return console.warn("Unable to retrieve signatories by mandate id: missing params");
@@ -24,8 +23,7 @@ export async function getSignatoriesByMandateId(params: { userId: string; mandat
 }
 
 export async function createSignatories(params: { mandateId: Mandates["Row"]["id"]; signatory: Signatories["Insert"] }) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!params.mandateId || !params.signatory) {
     console.warn("Unable to create signatory: missing params");

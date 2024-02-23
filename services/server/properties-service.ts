@@ -24,8 +24,7 @@ export type PropertiesWithAllRelations = Properties["Row"] & {
 };
 
 export async function getFeaturedProperties() {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase //
     .from("properties")
@@ -40,8 +39,7 @@ export async function getFeaturedProperties() {
 }
 
 export async function getUserPropertiesByMandateId(params: { userId: string; mandateId: number }) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!params.userId || !params.mandateId) {
     return console.warn("Unable to retrieve user properties by mandate id: missing params");
@@ -63,8 +61,7 @@ export async function getUserPropertiesByMandateId(params: { userId: string; man
 }
 
 export async function initMandateProperty(params: { userId: string; mandateId: number }) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
   if (!params.userId || !params.mandateId) {
     return console.warn("Unable to create property");
   }
@@ -93,8 +90,7 @@ export async function initMandateProperty(params: { userId: string; mandateId: n
 }
 
 export async function getLastCreatedPropertyReference() {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   try {
     const { data, error } = await supabase
@@ -120,8 +116,7 @@ export async function getLastCreatedPropertyReference() {
 }
 
 export async function getUserPropertiesWithAllRelations(params: { userId: Properties["Row"]["owner_id"] }) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!params.userId) {
     return console.warn("Unable to retrieve user properties: Missing params");
@@ -157,8 +152,7 @@ export async function getUserPropertyByIdWithAllRelations(params: {
   userId: Properties["Row"]["owner_id"];
   propertyId: Properties["Row"]["property_id"];
 }) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!params.userId) {
     return console.warn("Unable to retrieve user properties: Missing params");
@@ -194,8 +188,7 @@ export async function getUserPropertyByIdWithAllRelations(params: {
 }
 
 export async function getPropertyImagesUrlsFromStorage(propertyId: Properties["Row"]["property_id"]) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!propertyId) return;
 
@@ -218,8 +211,7 @@ export async function getPropertyImagesUrlsFromStorage(propertyId: Properties["R
 }
 
 export async function getPublicPropertyPhotosFromStorage(propertyId: Properties["Row"]["property_id"]) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!propertyId) return;
 
@@ -241,8 +233,7 @@ export async function getPublicPropertyPhotosFromStorage(propertyId: Properties[
 }
 
 export async function getPublicPropertyVirtualVisitsFromStorage(propertyId: Properties["Row"]["property_id"]) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!propertyId) return;
 
@@ -264,8 +255,7 @@ export async function getPublicPropertyVirtualVisitsFromStorage(propertyId: Prop
 }
 
 export async function getPublicPropertyVideosFromStorage(propertyId: Properties["Row"]["property_id"]) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!propertyId) return;
 
@@ -287,8 +277,7 @@ export async function getPublicPropertyVideosFromStorage(propertyId: Properties[
 }
 
 export async function getPublicPropertyPlansFromStorage(propertyId: Properties["Row"]["property_id"]) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!propertyId) return;
 
@@ -310,8 +299,7 @@ export async function getPublicPropertyPlansFromStorage(propertyId: Properties["
 }
 
 export async function getPropertyById(params: { propertyId: Properties["Row"]["property_id"] }) {
-  const cookiesStore = cookies();
-  const supabase = createClient(cookiesStore);
+  const supabase = createClient();
 
   if (!params.propertyId) {
     return console.warn("Unable to retrieve property: Missing params");

@@ -4,18 +4,15 @@ import { useState } from "react";
 import Link from "next/link";
 
 import { AvatarImage, AvatarFallback, Avatar } from "@/components/UI/avatar";
-import { AuthModal } from "@/components/UI/Modal/auth-modal";
-import { Input } from "./UI/input";
 import { MenuIcon } from "./UI/svgs";
 
 export function AvatarMenu({ onConnexionClick }) {
   const [showMenu, setShowMenu] = useState(false);
-  const [showModalSignInAccess, setShowModalSignInAcces] = useState(false);
 
   return (
     <div className="relative">
       <div
-        className="flex cursor-pointer items-center justify-between gap-2 rounded-full border-[2px] border-darkBlueDK bg-white p-1 hover:shadow-md"
+        className="border-darkBlueDK flex cursor-pointer items-center justify-between gap-2 rounded-full border-[2px] bg-white p-1 hover:shadow-md"
         onClick={() => {
           setShowMenu(!showMenu);
         }}
@@ -31,7 +28,6 @@ export function AvatarMenu({ onConnexionClick }) {
           <div aria-labelledby="options-menu" aria-orientation="vertical" className="py-1" role="menu">
             <button
               className="block w-full px-4 py-2 text-start text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-              // onClick={() => setShowModalSignInAcces(true)}
               onClick={onConnexionClick}
             >
               Connexion

@@ -1,5 +1,7 @@
 "use client";
 
+// TODO: to delete if not needed. Samba.
+
 import { useState } from "react";
 import { Disclosure } from "@headlessui/react";
 import Link from "next/link";
@@ -72,12 +74,12 @@ export function HomeNavbar({ fullWidth = false, userProfile }) {
                       />
                       <Input
                         placeholder="Reference"
-                        className="hidden rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 md:block"
+                        className="focus:border-pinkDK focus-visible:ring-pinkDK/20 hidden rounded-full border-[2px] border-[#172D45] focus-visible:ring-offset-0 md:block"
                       />
                     </div>
                     <Button
                       className={classNames(
-                        "hidden whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:block",
+                        "bg-pinkDK hover:bg-pinkDK hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-white hover:text-white sm:block",
                       )}
                     >
                       Proposer mon logement

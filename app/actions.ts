@@ -1,9 +1,12 @@
 "use server";
 
-import { cookies, headers } from "next/headers";
+// TODO: to delete if not needed anymore. Samba
+
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import * as DropboxSign from "@dropbox/sign";
-const fs = require("fs");
+// const fs = require("fs");
+import fs from "fs";
 import path from "path";
 
 import { createClient } from "@/lib/supabase/server";
@@ -15,8 +18,7 @@ import { UserTypes } from "@/types/database/UserTypes";
 export async function signIn(prevState: string | undefined, formData: FormData) {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { error } = await supabase.auth.signInWithPassword({
     email,
@@ -48,8 +50,7 @@ export async function signUp(prevState: string | undefined, formData: FormData) 
 
   // console.log("actions.ts -> signUp -> phone_number", phone_number);
 
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   if (password !== passwordConfirmation) {
     return AuthenticationStatuses.PASSWORDS_DO_NOT_MATCH;
@@ -84,8 +85,7 @@ export async function forgotPassword(prevState: string | undefined, formData: Fo
   const origin = headers().get("origin");
   const email = formData.get("email") as string;
 
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   // console.log("actions.ts -> forgotPassword -> origin", origin);
 

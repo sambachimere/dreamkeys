@@ -9,8 +9,7 @@ import { Database } from "@/types/database/schema";
 export type Applications = Database["public"]["Tables"]["applications"];
 
 export async function getOwnerPropertiesWithApplications(params: { ownerId: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error } = await supabase
     .rpc("get_owner_properties_with_applications", {
@@ -26,8 +25,7 @@ export async function getOwnerPropertiesWithApplications(params: { ownerId: stri
 }
 
 export async function getOwnerPropertiesWithApplicationsSummaries(params: { ownerId: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error } = await supabase
     .rpc("get_owner_properties_with_applications_summaries", {
@@ -46,8 +44,7 @@ export async function getOwnerPropertiesWithApplicationsSummaries(params: { owne
 }
 
 export async function getOwnerApplicationsByProperty(params: { webpageSlug; ownerId: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error } = await supabase.rpc("get_owner_applications_by_property", {
     p_webpage_slug: params.webpageSlug,
@@ -62,8 +59,7 @@ export async function getOwnerApplicationsByProperty(params: { webpageSlug; owne
 }
 
 export async function getOwnerApplicationByProperty(params: { webpageSlug; ownerId; applicationId }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error } = await supabase
     .rpc("get_owner_applications_by_property", {
@@ -84,8 +80,7 @@ export async function getOwnerApplicationByProperty(params: { webpageSlug; owner
 }
 
 export async function updateApplicationStatus(params: { applicationId: string; status: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error } = await supabase
     .from("applications")
@@ -100,8 +95,7 @@ export async function updateApplicationStatus(params: { applicationId: string; s
 }
 
 export async function getValidatedApplicationForProperty(params: { propertyId: string; ownerId: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error } = await supabase.rpc("get_validated_application_for_property", {
     p_property_id: params.propertyId,

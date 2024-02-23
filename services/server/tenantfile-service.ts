@@ -9,8 +9,7 @@ import { Database } from "@/types/database/schema";
 export type TenantFiles = Database["public"]["Tables"]["tenant_files"];
 
 export async function getUserTenantFile(params: { userId: string }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   if (!params.userId) {
     console.warn("Unable to retrieve tenant file: Missing params");

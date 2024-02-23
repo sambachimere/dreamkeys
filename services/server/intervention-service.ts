@@ -17,8 +17,7 @@ export type InterventionWithAllRelations = Intervention["Row"] & {
 };
 
 export async function getInterventionsByTenantFileId(params: { tenantFileId }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error } = await supabase.rpc("get_interventions_by_tenant_file", {
     p_tenant_file_id: params.tenantFileId,
@@ -32,8 +31,7 @@ export async function getInterventionsByTenantFileId(params: { tenantFileId }) {
 }
 
 export async function getInterventionById(params: { interventionId: Intervention["Row"]["intervention_id"] }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   if (!params.interventionId) {
     console.warn("Unable to retrieve intervention: Missing params");
@@ -57,8 +55,7 @@ export async function getInterventionById(params: { interventionId: Intervention
 }
 
 export async function downloadInterventionFile(filepath: string | null) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   if (!filepath) {
     console.warn("Unable to download intervention media files: Missing filepath");

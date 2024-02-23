@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 
 import { createClient } from "@/lib/supabase/server";
-import { cookies } from "next/headers";
 import { updateProperty } from "@/services/admin/properties-service";
 
 export async function POST(req: Request) {
@@ -20,8 +19,7 @@ export async function POST(req: Request) {
 
   try {
     // TODO: check if user is admin : @dreamkeys.com && role
-    const cookieStore = cookies();
-    const supabase = createClient(cookieStore);
+    const supabase = createClient();
     const {
       data: { user },
     } = await supabase.auth.getUser();

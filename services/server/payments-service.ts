@@ -3,8 +3,7 @@ import { cookies } from "next/headers";
 import { Profiles } from "../client/profile-service";
 
 export async function getOwnerGains(params: { ownerId }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase.rpc("get_user_gains", {
     p_user_id: params.ownerId,
@@ -22,8 +21,7 @@ export async function getOwnerGains(params: { ownerId }) {
 }
 
 export async function getOwnerSpendings(params: { ownerId }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase.rpc("get_user_spendings", {
     p_user_id: params.ownerId,
@@ -41,8 +39,7 @@ export async function getOwnerSpendings(params: { ownerId }) {
 }
 
 export async function getAllPaymentsByPropertyId(params: { propertyId: number }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase //
     .from("payments")
@@ -64,8 +61,7 @@ export async function getOwnerMonthlyProfitByDatetime(params: {
   endDate: string;
   ownerId: Profiles["Row"]["profile_id"];
 }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase.rpc("get_user_monthly_profit_by_datetime", {
     p_user_id: params.ownerId,
@@ -81,8 +77,7 @@ export async function getOwnerMonthlyProfitByDatetime(params: {
 }
 
 export async function getOwnerCurrentMonthlyBenefit(params: { ownerId }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase.rpc("get_current_monthly_benefit_for_owner ", {
     p_owner_id: params.ownerId,
@@ -96,8 +91,7 @@ export async function getOwnerCurrentMonthlyBenefit(params: { ownerId }) {
 }
 
 export async function getOwnerAnnualBenefit(params: { ownerId }) {
-  const cookieStore = cookies();
-  const supabase = createClient(cookieStore);
+  const supabase = createClient();
 
   const { data, error, status } = await supabase.rpc("get_annual_benefit_for_owner ", {
     p_owner_id: params.ownerId,
