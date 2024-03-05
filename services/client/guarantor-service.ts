@@ -18,7 +18,7 @@ export async function getGuarantorsByTenantFileId(params: { tenantFileId }) {
     .eq("tenant_file_id", params.tenantFileId);
 
   const guarantorsWithTenant = (data as any)?.[0]?.tenants?.flatMap?.((tenant) =>
-    tenant.guarantors.flatMap((guarantor) => guarantor)
+    tenant.guarantors.flatMap((guarantor) => guarantor),
   ) as (Guarantors["Row"] & { tenants: Tenants["Row"] })[];
 
   if (error && status !== 406) {
@@ -202,7 +202,7 @@ export async function uploadGuarantorDocumentMediaFiles(guarantorId: string, fol
       {
         upsert: true, //
         contentType: "application/pdf",
-      }
+      },
     );
 
   if (uploadError) {
@@ -265,7 +265,7 @@ export async function downloadGuarantorDocumentMediasFiles(guarantorId: string, 
           fileName,
           fileData,
         };
-      })
+      }),
     );
 
     // console.log("downloadedFiles", downloadedFiles);

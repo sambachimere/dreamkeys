@@ -76,7 +76,7 @@ export const AddNewApplicantPage = () => {
   const [guarantorSituations, setGuarantorSituations] = useState(guarantorSituationsData);
   const [guarantorNationalities, setGuarantorNationalities] = useState(guarantorNationalitiesData);
   const [guarantorResidencePermitDurations, setGuarantorResidencePermitDurations] = useState(
-    guarantorResidencePermitDurationsData
+    guarantorResidencePermitDurationsData,
   );
 
   // Applicant documents medias displaying
@@ -150,25 +150,25 @@ export const AddNewApplicantPage = () => {
       prevState.map((tenantType) => ({
         ...tenantType,
         selected: tenantType.name === currentTenantForm.tenant_type,
-      }))
+      })),
     );
     setTenantSituations((prevState) =>
       prevState.map((tenantSituation) => ({
         ...tenantSituation,
         selected: tenantSituation.name === currentTenantForm.tenant_situation,
-      }))
+      })),
     );
     setTenantNationalities((prevState) =>
       prevState.map((tenantNationality) => ({
         ...tenantNationality,
         selected: tenantNationality.name === currentTenantForm.nationality,
-      }))
+      })),
     );
     setTenantResidencePermitDurations((prevState) =>
       prevState.map((tenantResidencePermitDuration) => ({
         ...tenantResidencePermitDuration,
         selected: tenantResidencePermitDuration.name === currentTenantForm.residence_permit_duration,
-      }))
+      })),
     );
 
     // Fetch documents medias files src
@@ -262,25 +262,25 @@ export const AddNewApplicantPage = () => {
       prevState.map((guarantorType) => ({
         ...guarantorType,
         selected: guarantorType.name === currentGuarantorForm.guarantor_type,
-      }))
+      })),
     );
     setGuarantorSituations((prevState) =>
       prevState.map((guarantorSituation) => ({
         ...guarantorSituation,
         selected: guarantorSituation.name === currentGuarantorForm.guarantor_situation,
-      }))
+      })),
     );
     setGuarantorNationalities((prevState) =>
       prevState.map((guarantorNationality) => ({
         ...guarantorNationality,
         selected: guarantorNationality.name === currentGuarantorForm.nationality,
-      }))
+      })),
     );
     setGuarantorResidencePermitDurations((prevState) =>
       prevState.map((guarantorResidencePermitDuration) => ({
         ...guarantorResidencePermitDuration,
         selected: guarantorResidencePermitDuration.name === currentGuarantorForm.residence_permit_duration,
-      }))
+      })),
     );
 
     // Fetch documents medias files src
@@ -289,12 +289,12 @@ export const AddNewApplicantPage = () => {
     } else if (currentGuarantorForm.proof_of_residence_medias && currentGuarantorForm.proof_of_residence_medias.length > 0) {
       fetchGuarantorDocumentMediasFileSrc(
         currentGuarantorForm.proof_of_residence_medias,
-        GuarantorDocumentsFolders.PROOF_OF_RESIDENCE
+        GuarantorDocumentsFolders.PROOF_OF_RESIDENCE,
       );
     } else if (currentGuarantorForm.work_certificate_medias && currentGuarantorForm.work_certificate_medias.length > 0) {
       fetchGuarantorDocumentMediasFileSrc(
         currentGuarantorForm.work_certificate_medias,
-        GuarantorDocumentsFolders.WORK_CERTIFICATE
+        GuarantorDocumentsFolders.WORK_CERTIFICATE,
       );
     } else if (currentGuarantorForm.proof_of_income_medias && currentGuarantorForm.proof_of_income_medias.length > 0) {
       fetchGuarantorDocumentMediasFileSrc(currentGuarantorForm.proof_of_income_medias, GuarantorDocumentsFolders.PROOF_OF_INCOME);
@@ -305,7 +305,7 @@ export const AddNewApplicantPage = () => {
     } else if (currentGuarantorForm.warranty_certificate_medias && currentGuarantorForm.warranty_certificate_medias.length > 0) {
       fetchGuarantorDocumentMediasFileSrc(
         currentGuarantorForm.warranty_certificate_medias,
-        GuarantorDocumentsFolders.WARRANTY_CERTIFICATE
+        GuarantorDocumentsFolders.WARRANTY_CERTIFICATE,
       );
     }
 
@@ -446,12 +446,15 @@ export const AddNewApplicantPage = () => {
       }),
     ]);
 
-    const documentMediasSrcMap = documentMediasSrcByFilePath.reduce((acc, curr) => {
-      return {
-        ...acc,
-        [curr.filepath]: curr.src,
-      };
-    }, {} as { [filepath: string]: string });
+    const documentMediasSrcMap = documentMediasSrcByFilePath.reduce(
+      (acc, curr) => {
+        return {
+          ...acc,
+          [curr.filepath]: curr.src,
+        };
+      },
+      {} as { [filepath: string]: string },
+    );
 
     if (documentMediaName === TenantDocumentsFolders.IDENTITY_CARD) {
       setIdentityCardMediaSrcMap(documentMediasSrcMap);
@@ -479,12 +482,15 @@ export const AddNewApplicantPage = () => {
       }),
     ]);
 
-    const documentMediasSrcMap = documentMediasSrcByFilePath.reduce((acc, curr) => {
-      return {
-        ...acc,
-        [curr.filepath]: curr.src,
-      };
-    }, {} as { [filepath: string]: string });
+    const documentMediasSrcMap = documentMediasSrcByFilePath.reduce(
+      (acc, curr) => {
+        return {
+          ...acc,
+          [curr.filepath]: curr.src,
+        };
+      },
+      {} as { [filepath: string]: string },
+    );
 
     if (documentMediaName === GuarantorDocumentsFolders.IDENTITY_CARD) {
       setIdentityCardMediaSrcMap(documentMediasSrcMap);
@@ -732,7 +738,7 @@ export const AddNewApplicantPage = () => {
           const uploadedFilePath = await uploadTenantDocumentMediaFiles(
             newTenant?.tenant_id ? newTenant?.tenant_id : (currentTenantForm?.tenant_id as string),
             folderName,
-            file
+            file,
           );
 
           return {
@@ -743,7 +749,7 @@ export const AddNewApplicantPage = () => {
           console.warn(`[${i}, ${file.name}] Image upload error: `, error);
           return null;
         }
-      })
+      }),
     );
 
     const updateFormByFolderName = {
@@ -812,7 +818,7 @@ export const AddNewApplicantPage = () => {
           const uploadedFilePath = await uploadGuarantorDocumentMediaFiles(
             newGuarantor?.guarantor_id ? newGuarantor.guarantor_id : (currentGuarantorForm.guarantor_id as string),
             folderName,
-            file
+            file,
           );
 
           return {
@@ -823,7 +829,7 @@ export const AddNewApplicantPage = () => {
           console.warn(`[${i}, ${file.name}] Image upload error: `, error);
           return null;
         }
-      })
+      }),
     );
 
     const updateFormByFolderName = {
@@ -1113,12 +1119,12 @@ export const AddNewApplicantPage = () => {
 
   return (
     <>
-      <div className="mb-36 m-5 space-y-10">
+      <div className="m-5 mb-36 space-y-10">
         <div className="space-y-3">
           <Link href="/user/tenant/applicants" className="text-grayDK">
             ← Revenir à mon dossier locatif
           </Link>
-          <h1 className="text-3xl sm:text-5xl font-semibold">Informations</h1>
+          <h1 className="text-3xl font-semibold sm:text-5xl">Informations</h1>
           <p className="text-2xl text-greenDK">Mes informations complémentaires</p>
         </div>
 
@@ -1574,23 +1580,23 @@ export const AddNewApplicantPage = () => {
           ) : null}
         </div>
 
-        <div className="z-50 fixed bottom-0 left-0 lg:left-60 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
+        <div className="fixed bottom-0 left-0 z-50 flex h-20 w-full items-center border-t bg-white pl-5 sm:h-28 sm:pl-10 lg:left-60">
           {guarantor === "false" ? (
             !currentTenantForm?.tenant_id ? (
-              <button onClick={addNewTenant} className="px-4 py-2 bg-greenDK text-white rounded-full">
+              <button onClick={addNewTenant} className="rounded-full bg-greenDK px-4 py-2 text-white">
                 Créer un nouveau locataire
               </button>
             ) : (
-              <button onClick={updateCurrentTenant} className="px-4 py-2 bg-greenDK text-white rounded-full">
+              <button onClick={updateCurrentTenant} className="rounded-full bg-greenDK px-4 py-2 text-white">
                 Enregistrer mes informations
               </button>
             )
           ) : !currentGuarantorForm?.guarantor_id ? (
-            <button onClick={addNewGuarantor} className="px-4 py-2 bg-greenDK text-white rounded-full">
+            <button onClick={addNewGuarantor} className="rounded-full bg-greenDK px-4 py-2 text-white">
               Créer un nouveau garant
             </button>
           ) : (
-            <button onClick={updateCurrentGuarantor} className="px-4 py-2 bg-greenDK text-white rounded-full">
+            <button onClick={updateCurrentGuarantor} className="rounded-full bg-greenDK px-4 py-2 text-white">
               Enregistrer mes informations
             </button>
           )}

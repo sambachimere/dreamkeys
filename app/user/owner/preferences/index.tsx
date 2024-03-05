@@ -8,8 +8,8 @@ const PreferencesPage: NextPage = (props: Props) => {
   const [interventionAmount, setInterventionAmount] = useState("");
 
   return (
-    <div className="p-10 space-y-10">
-      <div className="flex justify-between items-center">
+    <div className="space-y-10 p-10">
+      <div className="flex items-center justify-between">
         <h1 className="text-3xl">Préférences</h1>
 
         <div className="flex items-center space-x-4 text-3xl">
@@ -22,9 +22,9 @@ const PreferencesPage: NextPage = (props: Props) => {
         <h2 className="text-2xl">Mes alertes</h2>
 
         <div className="grid grid-cols-3 gap-5">
-          <div className="border p-10 text-center flex flex-col items-center space-y-5">
-            <div className="w-5 h-5 bg-orangeDK" />
-            <h3 className="text-2xl text-orangeDK font-medium">Versements</h3>
+          <div className="flex flex-col items-center space-y-5 border p-10 text-center">
+            <div className="h-5 w-5 bg-orangeDK" />
+            <h3 className="text-2xl font-medium text-orangeDK">Versements</h3>
             <p>Je veux être alerté à chaque versement DreamKeys vers mon compte bancaire</p>
 
             <div className="text-3xl">
@@ -38,9 +38,9 @@ const PreferencesPage: NextPage = (props: Props) => {
               </div>
             </div>
           </div>
-          <div className="border p-10 text-center flex flex-col items-center space-y-5">
-            <div className="w-5 h-5 bg-orangeDK" />
-            <h3 className="text-2xl text-orangeDK font-medium">Retard de paiement</h3>
+          <div className="flex flex-col items-center space-y-5 border p-10 text-center">
+            <div className="h-5 w-5 bg-orangeDK" />
+            <h3 className="text-2xl font-medium text-orangeDK">Retard de paiement</h3>
             <p>Je veux être alerté à chaque retard de paiement de mes locataires</p>
 
             <div className="text-3xl">
@@ -56,7 +56,7 @@ const PreferencesPage: NextPage = (props: Props) => {
 
             <div className="space-y-4">
               <p>En cas de retard de paiement, je souhaite être prévenu le</p>
-              <select className="border rounded-full p-2 text-black" name="pets" id="pet-select">
+              <select className="rounded-full border p-2 text-black" name="pets" id="pet-select">
                 <option value="">5 du mois</option>
                 <option value="">10 du mois</option>
                 <option value="">15 du mois</option>
@@ -64,9 +64,9 @@ const PreferencesPage: NextPage = (props: Props) => {
               </select>
             </div>
           </div>
-          <div className="border p-10 text-center flex flex-col items-center space-y-5">
-            <div className="w-5 h-5 bg-orangeDK" />
-            <h3 className="text-2xl text-orangeDK font-medium">Interventions</h3>
+          <div className="flex flex-col items-center space-y-5 border p-10 text-center">
+            <div className="h-5 w-5 bg-orangeDK" />
+            <h3 className="text-2xl font-medium text-orangeDK">Interventions</h3>
             <p>Je veux être alerté dès qu'une intervention a lieu dans un de mes biens</p>
 
             <div className="text-3xl">

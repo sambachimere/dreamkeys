@@ -81,14 +81,14 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
             const uploadedFilePath = await uploadInterventionFiles(
               String(createdIntervention?.intervention_id),
               tmpFile.file,
-              tmpFile.file.name
+              tmpFile.file.name,
             );
             return { filepath: uploadedFilePath || "", description: tmpFile.description || "" };
           } catch (e) {
             console.warn("Error uploading file:", e);
             return null; // Continue processing other files even if one fails.
           }
-        })
+        }),
       );
       // ).filter(Boolean);
 
@@ -185,28 +185,28 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
 
   return (
     <div className="flex flex-col justify-center p-4">
-      <header className="flex flex-col gap-8 mb-6">
+      <header className="mb-6 flex flex-col gap-8">
         <h2 className="text-4xl">Déclarer un incident</h2>
 
-        <Link href="/user/tenant/interventions" className="flex items-center text-grayDK hover:text-greenDK -translate-x-1">
+        <Link href="/user/tenant/interventions" className="flex -translate-x-1 items-center text-grayDK hover:text-greenDK">
           <ChevronLeftIcon className="w-6" />
           <p className="underline">Retour aux interventions</p>
         </Link>
       </header>
 
-      <div className="flex flex-col gap-4 mb-8">
+      <div className="mb-8 flex flex-col gap-4">
         <h2 className="text-2xl">Quel est la nature de votre incident ?</h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {Object.values(IncidentTypes).map((incidentType: IncidentTypes) => (
             <div
               key={`incident-type-${incidentType}`}
               className={classNames(
-                "h-full w-full aspect-[4/3] grid grid-rows-[2fr_1fr] gap-4 items-center text-center cursor-pointer p-2 pt-4",
-                "border-dashed rounded hover:border-greenDK hover:text-greenDK",
+                "grid aspect-[4/3] h-full w-full cursor-pointer grid-rows-[2fr_1fr] items-center gap-4 p-2 pt-4 text-center",
+                "rounded border-dashed hover:border-greenDK hover:text-greenDK",
                 createInterventionForm?.intervention_type === incidentType
                   ? "border-2 border-greenDK text-greenDK"
-                  : "border border-gray-400"
+                  : "border border-gray-400",
               )}
               onClick={() =>
                 setCreateInterventionForm((curr) => {
@@ -217,7 +217,7 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
                 })
               }
             >
-              <div className="flex justify-center items-center w-full h-full max-h-14 sm:max-h-20">
+              <div className="flex h-full max-h-14 w-full items-center justify-center sm:max-h-20">
                 <_IncidentIconByType incidentType={incidentType} />
               </div>
               <p>{fromIncidentTypeToText(incidentType)}</p>
@@ -226,7 +226,7 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
         </div>
       </div>
 
-      <div className="flex flex-col gap-6 mb-8">
+      <div className="mb-8 flex flex-col gap-6">
         <h2 className="text-2xl">Décrivez nous votre incident </h2>
         <textarea
           value={createInterventionForm?.cause || ""}
@@ -237,14 +237,14 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
         />
       </div>
 
-      <div className="flex flex-col gap-6 mb-8">
+      <div className="mb-8 flex flex-col gap-6">
         <h2 className="text-2xl">Ajouter des photos de votre incident </h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {tmpInterventionMedias.map((imageFile, i) => (
-            <div key={`selected-property-image-${imageFile.file.name}`} className="relative w-full aspect-square group">
-              <img src={URL.createObjectURL(imageFile.file)} alt={imageFile.file.name} className="w-full aspect-square" />
-              <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+            <div key={`selected-property-image-${imageFile.file.name}`} className="group relative aspect-square w-full">
+              <img src={URL.createObjectURL(imageFile.file)} alt={imageFile.file.name} className="aspect-square w-full" />
+              <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                 <button type="button" onClick={() => handleDeleteTmpImageFile(i)}>
                   <TrashIcon className="w-7 text-white hover:text-greenDK" />
                 </button>
@@ -252,9 +252,9 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
             </div>
           ))}
 
-          <div className="h-full w-full aspect-square flex justify-center items-center text-gray-500 hover:text-greenDK">
+          <div className="flex aspect-square h-full w-full items-center justify-center text-gray-500 hover:text-greenDK">
             <label
-              className="w-full h-full flex flex-col justify-center items-center gap-2 border p-10 text-center cursor-pointer"
+              className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 border p-10 text-center"
               htmlFor="type_update_input"
             >
               <PlusIcon className="w-7" />
@@ -277,7 +277,7 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
 
       <footer>
         <button
-          className="bg-greenDK text-white font-bold py-2 px-4 rounded disabled:bg-gray-500"
+          className="rounded bg-greenDK px-4 py-2 font-bold text-white disabled:bg-gray-500"
           disabled={
             !createInterventionForm?.cause || !createInterventionForm?.intervention_type || !lastValidatedApplication?.property_id
           }

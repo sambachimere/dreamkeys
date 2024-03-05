@@ -59,7 +59,7 @@ function SignInForm({ showForgetPassword, showSignUp }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <p className="font-semibold text-lg sm:text-2xl text-greenDK text-center">Connexion</p>
+      <p className="text-center text-lg font-semibold text-greenDK sm:text-2xl">Connexion</p>
 
       <form action={action} className="flex flex-col gap-5">
         <input
@@ -67,7 +67,7 @@ function SignInForm({ showForgetPassword, showSignUp }) {
           name="email"
           placeholder="Adresse email"
           required
-          className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+          className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
         />
 
         <div>
@@ -77,11 +77,11 @@ function SignInForm({ showForgetPassword, showSignUp }) {
             placeholder="Mot de passe"
             required
             minLength={6}
-            className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+            className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
           />
         </div>
 
-        <button aria-disabled={pending} className="p-4 bg-greenDK text-white rounded-[8px] sm:text-lg disabled:opacity-90">
+        <button aria-disabled={pending} className="rounded-[8px] bg-greenDK p-4 text-white disabled:opacity-90 sm:text-lg">
           {pending ? "Connexion..." : "Accéder à mon compte"}
         </button>
         {/* {code === AuthenticationStatuses.SIGN_IN_ERROR && (
@@ -94,7 +94,7 @@ function SignInForm({ showForgetPassword, showSignUp }) {
         )} */}
         {displayError()}
       </form>
-      <button onClick={showForgetPassword} className="text-greenDK underline text-xs sm:text-sm">
+      <button onClick={showForgetPassword} className="text-xs text-greenDK underline sm:text-sm">
         Mot de passe oublié
       </button>
       <div className="flex items-center justify-center gap-2 text-xs sm:text-sm">
@@ -113,14 +113,14 @@ function SignUpForm({ showSignIn }) {
 
   return code === AuthenticationStatuses.SUCCESSFUL_SIGN_UP ? (
     <div className="flex flex-col gap-5">
-      <p className="font-semibold text-lg sm:text-3xl  text-greenDK">Bienvenue!</p>
+      <p className="text-lg font-semibold text-greenDK  sm:text-3xl">Bienvenue!</p>
       <p className="text-lg md:text-xl 2xl:px-32">
         Un email de confirmation vous a été envoyé. Veuillez cliquer sur le lien pour confirmer votre inscription.
       </p>
     </div>
   ) : (
     <div className="flex flex-col gap-5">
-      <p className="font-semibold text-lg sm:text-2xl  text-greenDK">Inscription</p>
+      <p className="text-lg font-semibold text-greenDK  sm:text-2xl">Inscription</p>
 
       <form action={action} className="flex flex-col gap-5">
         <input
@@ -128,28 +128,28 @@ function SignUpForm({ showSignIn }) {
           name="first_name"
           placeholder="Prénom"
           required
-          className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+          className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
         />
         <input
           type="text"
           name="last_name"
           placeholder="Nom"
           required
-          className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+          className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
         />
         <input
           type="email"
           name="email"
           placeholder="Adresse email"
           required
-          className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+          className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
         />
         <input
           type="tel"
           name="phone_number"
           placeholder="06 01 02 03 04"
           required
-          className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+          className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
         />
         <input
           type="password"
@@ -157,7 +157,7 @@ function SignUpForm({ showSignIn }) {
           placeholder="Mot de passe"
           required
           minLength={6}
-          className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+          className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
         />
         <input
           type="password"
@@ -165,20 +165,20 @@ function SignUpForm({ showSignIn }) {
           placeholder="Confirmation du mot de passe*"
           required
           minLength={6}
-          className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+          className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
         />
         <div className="flex items-center space-x-2">
           <input
             type="checkbox"
             name="is_owner"
             style={{ appearance: "none" }}
-            className="p-2 text-greenDK border-2 border-greenDK outline-none cursor-pointer"
+            className="cursor-pointer border-2 border-greenDK p-2 text-greenDK outline-none"
           />
           <label htmlFor="is_owner" className="text-xs sm:text-sm">
             Je suis propriétaire d'un bien à louer
           </label>
         </div>
-        <button aria-disabled={pending} className="p-4 bg-greenDK text-white rounded-[8px] sm:text-lg disabled:opacity-90">
+        <button aria-disabled={pending} className="rounded-[8px] bg-greenDK p-4 text-white disabled:opacity-90 sm:text-lg">
           {pending ? "Inscription..." : "Créer mon compte"}
         </button>
         {code === AuthenticationStatuses.PASSWORDS_DO_NOT_MATCH && (
@@ -201,7 +201,7 @@ function SignUpForm({ showSignIn }) {
       </form>
       <p className="text-xs sm:text-sm">
         En m'inscrivant je confirme que j'accepte les{" "}
-        <Link href="/conditions-generales-utilisations" className="underline text-greenDK">
+        <Link href="/conditions-generales-utilisations" className="text-greenDK underline">
           conditions d'utilisation.
         </Link>
       </p>
@@ -245,14 +245,14 @@ function ForgotPasswordForm({ showSignIn }) {
 
   return code === AuthenticationStatuses.SUCCESSFUL_RESET_PASSWORD ? (
     <div className="flex flex-col gap-5">
-      <p className="font-semibold text-lg sm:text-3xl  text-greenDK">Votre mot de passe a été réinitialisé</p>
+      <p className="text-lg font-semibold text-greenDK  sm:text-3xl">Votre mot de passe a été réinitialisé</p>
       <p className="text-lg md:text-xl 2xl:px-32">
         Un email vous a été envoyé. Veuillez cliquer sur le lien pour créer un nouveau mot de passe.
       </p>
     </div>
   ) : (
     <div className="flex flex-col gap-5">
-      <p className="font-semibold text-lg sm:text-2xl  text-greenDK">Mot de passe oublié</p>
+      <p className="text-lg font-semibold text-greenDK  sm:text-2xl">Mot de passe oublié</p>
 
       <form action={action} className="flex flex-col gap-5">
         <input
@@ -260,10 +260,10 @@ function ForgotPasswordForm({ showSignIn }) {
           name="email"
           placeholder="Adresse email"
           required
-          className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+          className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
         />
 
-        <button aria-disabled={pending} className="p-4 bg-greenDK text-white rounded-[8px] sm:text-lg disabled:opacity-90">
+        <button aria-disabled={pending} className="rounded-[8px] bg-greenDK p-4 text-white disabled:opacity-90 sm:text-lg">
           {pending ? "Réinitialisation..." : "Réinitialiser mon mot de passe"}
         </button>
         {displayError()}

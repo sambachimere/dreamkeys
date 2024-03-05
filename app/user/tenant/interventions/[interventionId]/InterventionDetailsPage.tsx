@@ -273,7 +273,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
 
   function getDocumentStatusByFieldState(
     fieldState: boolean | null,
-    options: { isNullPending?: boolean | null; isNullRejected?: boolean } = { isNullPending: false, isNullRejected: false }
+    options: { isNullPending?: boolean | null; isNullRejected?: boolean } = { isNullPending: false, isNullRejected: false },
   ) {
     if (fieldState === null) {
       if (options.isNullPending) {
@@ -366,15 +366,18 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       }),
     ]);
 
-    const interventionMediaSrcMap = interventionMediaSrcByFilePath.reduce((acc, curr) => {
-      // temp-error-type-fix?
-      if (!curr.filepath) return;
+    const interventionMediaSrcMap = interventionMediaSrcByFilePath.reduce(
+      (acc, curr) => {
+        // temp-error-type-fix?
+        if (!curr.filepath) return;
 
-      return {
-        ...acc,
-        [curr.filepath]: curr.src,
-      };
-    }, {} as { [filepath: string]: string });
+        return {
+          ...acc,
+          [curr.filepath]: curr.src,
+        };
+      },
+      {} as { [filepath: string]: string },
+    );
 
     // temp-error-type-fix?
     if (!interventionMediaSrcMap) {
@@ -398,14 +401,17 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       }),
     ]);
 
-    const realisationSrcMap = realisationSrcByFilePath.reduce((acc, curr) => {
-      if (!curr.filepath) return;
+    const realisationSrcMap = realisationSrcByFilePath.reduce(
+      (acc, curr) => {
+        if (!curr.filepath) return;
 
-      return {
-        ...acc,
-        [curr.filepath]: curr.src,
-      };
-    }, {} as { [filepath: string]: string });
+        return {
+          ...acc,
+          [curr.filepath]: curr.src,
+        };
+      },
+      {} as { [filepath: string]: string },
+    );
 
     if (!realisationSrcMap) {
       return;
@@ -443,15 +449,18 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       }),
     ]);
 
-    const quotationSrcMap = quotationSrcByFilePath.reduce((acc, curr) => {
-      // temp-error-type-fix?
-      if (!curr.filepath) return;
+    const quotationSrcMap = quotationSrcByFilePath.reduce(
+      (acc, curr) => {
+        // temp-error-type-fix?
+        if (!curr.filepath) return;
 
-      return {
-        ...acc,
-        [curr.filepath]: curr.src,
-      };
-    }, {} as { [filepath: string]: string });
+        return {
+          ...acc,
+          [curr.filepath]: curr.src,
+        };
+      },
+      {} as { [filepath: string]: string },
+    );
 
     // temp-error-type-fix?
     if (!quotationSrcMap) {
@@ -507,7 +516,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
 
   async function updateQuotationOwnerValidation(quotationOwnerValidation: boolean, filepath: string) {
     const updatedQuotations = intervention.quotations.map((quotation) =>
-      quotation.filepath === filepath ? { ...quotation, status: true } : { ...quotation, status: false }
+      quotation.filepath === filepath ? { ...quotation, status: true } : { ...quotation, status: false },
     );
 
     // console.log("updateQuotationOwnerValidation -> updatedQuotations", updatedQuotations);
@@ -589,7 +598,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
           console.warn(`[${i}, ${file.name}] Image upload error: `, error);
           return null;
         }
-      })
+      }),
     );
 
     // console.log("handleMediasUpload -> _newPropertyMedias: ", _newPropertyMedias);
@@ -620,7 +629,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       if (!intervention?.intervention_medias) return;
 
       const _toDeleteInterventionMedia = intervention.intervention_medias.find(
-        (media: MediaWithDescription) => media.filepath === filepath
+        (media: MediaWithDescription) => media.filepath === filepath,
       ) as MediaWithDescription;
 
       // // console.log({ _toDeleteInterventionMedia });
@@ -637,7 +646,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       const _trimmedSelectedIntervention: Intervention["Update"] = {
         ...trimInterventionRelations(intervention),
         intervention_medias: intervention.intervention_medias.filter(
-          (media: MediaWithDescription) => media.filepath !== filepath
+          (media: MediaWithDescription) => media.filepath !== filepath,
         ),
       };
 
@@ -696,7 +705,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
           // temp-error-type-fix?
           if (!media.filepath) return;
           await deleteInterventionFile(media.filepath);
-        })
+        }),
       );
 
       await deleteInterventionById({ interventionId: intervention.intervention_id });
@@ -755,7 +764,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
 
   return intervention ? (
     <div className="flex flex-col justify-center p-4">
-      <header className="flex justify-between items-center mb-8">
+      <header className="mb-8 flex items-center justify-between">
         <h2 className="text-4xl">Détails de l'intervention</h2>
 
         {/* <div>
@@ -766,26 +775,26 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
         </div> */}
       </header>
 
-      <Link href="/user/owner/interventions" className="flex items-center text-grayDK hover:text-greenDK -translate-x-1 mb-6">
+      <Link href="/user/owner/interventions" className="mb-6 flex -translate-x-1 items-center text-grayDK hover:text-greenDK">
         <ChevronLeftIcon className="w-6" />
         <p className="underline">Retour aux interventions</p>
       </Link>
 
-      <div className="flex flex-col gap-3 mb-8">
-        <div className="sm:flex items-center gap-2 text-xl sm:text-3xl text-greenDK">
+      <div className="mb-8 flex flex-col gap-3">
+        <div className="items-center gap-2 text-xl text-greenDK sm:flex sm:text-3xl">
           <p>{intervention.properties.address}</p>
           <span className="hidden sm:block">•</span>
           <div className="flex items-center gap-2">
             <p>{intervention.properties.surface}m² </p>
-            <span className="w-3 h-[3px] bg-greenDK rounded" /> {intervention.properties.rent}€
+            <span className="h-[3px] w-3 rounded bg-greenDK" /> {intervention.properties.rent}€
           </div>
         </div>
-        <div className="sm:flex items-center gap-2 text-xl">
+        <div className="items-center gap-2 text-xl sm:flex">
           <div className="flex items-center gap-2">
             <_IconByIncidentType incidentType={intervention.intervention_type as IncidentTypes} classNames="h-8" />
             <p className="text-2xl">{t(intervention.intervention_type)}</p>
           </div>
-          <span className="w-3 h-[3px] bg-greenDK rounded"></span>
+          <span className="h-[3px] w-3 rounded bg-greenDK"></span>
 
           {/* temp-error-type-fix? */}
           {intervention?.created_at && (
@@ -797,9 +806,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       </div>
 
       {/* intervention description */}
-      <div className="p-4 rounded-md shadow-shadowDK mb-8 flex flex-col gap-2">
+      <div className="mb-8 flex flex-col gap-2 rounded-md p-4 shadow-shadowDK">
         <header className="flex justify-between">
-          <h3 className="text-xl mb-2">Description de l'intervention</h3>
+          <h3 className="mb-2 text-xl">Description de l'intervention</h3>
           <button onClick={() => setShowUpdateInterventionCause((curr) => !curr)}>
             <PencilSquareIcon className="w-7 text-grayDK hover:text-greenDK" />
           </button>
@@ -814,7 +823,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
             ))}
           </div>
         ) : (
-          <div className="w-full flex flex-col gap-4">
+          <div className="flex w-full flex-col gap-4">
             <textarea
               className="w-full"
               name="intervention_cause_update"
@@ -824,10 +833,10 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
               onChange={(e) => setTmpInterventionCause(e.target.value)}
             />
 
-            <footer className="w-full flex justify-end">
+            <footer className="flex w-full justify-end">
               <div className="flex gap-4">
                 <button
-                  className="w-full bg-grayDK text-white rounded-md py-2 px-10"
+                  className="w-full rounded-md bg-grayDK px-10 py-2 text-white"
                   onClick={() => {
                     setShowUpdateInterventionCause(false);
                     setTmpInterventionCause(intervention.cause);
@@ -836,7 +845,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                   Annuler
                 </button>
                 <button
-                  className="w-full bg-greenDK text-white rounded-md py-2 px-10"
+                  className="w-full rounded-md bg-greenDK px-10 py-2 text-white"
                   onClick={() => handleUpdateInterventionCause()}
                 >
                   Valider
@@ -852,7 +861,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       </div>
 
       {selectedIntervention?.intervention_bill_owner_validation && (
-        <div className="flex flex-col justify-start items-center gap-6 shadow-shadowDK rounded-lg p-4 border-l-4 border-greenDK mb-8">
+        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 shadow-shadowDK">
           <header className="text-center">
             <h3 className="text-2xl text-greenDK">
               {interventionPayment ? "Votre réglement a bien été enregistré" : "Vous avez validé la facture"}
@@ -868,7 +877,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
               <Table>
                 <TableCaption className="text-greenDK">Détail de votre réglement</TableCaption>
                 <TableHeader>
-                  <TableRow className="bg-[#E9ECEF] border border-grayDK">
+                  <TableRow className="border border-grayDK bg-[#E9ECEF]">
                     <TableHead className="text-sm font-semibold">Date</TableHead>
                     <TableHead className="text-sm font-semibold">Montant</TableHead>
                     <TableHead className="text-sm font-semibold">Compte bénéficiaire</TableHead>
@@ -892,7 +901,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isQuotationComingSoon() && (
-        <div className="flex flex-col justify-start items-center text-center gap-6 shadow-shadowDK rounded-lg p-4 border-l-4 border-greenDK mb-8">
+        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 text-center shadow-shadowDK">
           <header>
             <h3 className="text-2xl text-greenDK">Le traitement de cette intervention est en cours</h3>
             <p className="">Un devis vous sera bientôt transmis</p>
@@ -901,40 +910,40 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isQuotationNeedValidation() && (
-        <div className="flex flex-col justify-start text-center gap-6 shadow-shadowDK rounded-lg p-4 border-l-4 border-orangeDK mb-8">
+        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-orangeDK p-4 text-center shadow-shadowDK">
           <header>
             <h3 className="text-2xl text-orangeDK">Veuillez valider l'un de ces devis</h3>
             <p className="">Après validation, une intervention sera réalisée dans les plus brefs délais par nos prestataires</p>
           </header>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {/* // temp-error-type-fix? */}
             {intervention.quotations &&
               intervention.quotations.map((quotation, index: number) => (
                 <div>
-                  <div key={`intervention_quotations-${quotation.description}-${quotation.filepath}`} className="relative group">
+                  <div key={`intervention_quotations-${quotation.description}-${quotation.filepath}`} className="group relative">
                     {/* // temp-error-type-fix? */}
                     <img
                       src={quotation.filepath && quotationSrcMap[quotation.filepath]}
                       alt={quotation.filepath}
-                      className="w-full max-h-52 aspect-square"
+                      className="aspect-square max-h-52 w-full"
                     />
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                    <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                       <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
                         <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
                       </button>
                     </div>
                   </div>
 
-                  <div className="flex justify-between gap-4 flex-wrap mt-4">
+                  <div className="mt-4 flex flex-wrap justify-between gap-4">
                     <button
-                      className="px-5 py-2 border border-greenDK rounded-full text-greenDK"
+                      className="rounded-full border border-greenDK px-5 py-2 text-greenDK"
                       onClick={() => toggleLightboxOnSlide(index)}
                     >
                       Voir
                     </button>
                     <button
-                      className="px-10 py-2 bg-greenDK rounded-full text-white"
+                      className="rounded-full bg-greenDK px-10 py-2 text-white"
                       onClick={() => updateQuotationOwnerValidation(true, quotation.filepath)}
                     >
                       Valider
@@ -959,7 +968,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isInterventionComingSoon() && (
-        <div className="flex flex-col justify-start items-center text-center gap-6 shadow-shadowDK rounded-lg p-4 border-l-4 border-greenDK mb-8">
+        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 text-center shadow-shadowDK">
           <header>
             <h3 className="text-2xl text-greenDK">L'intervention est en cours de planification</h3>
             <p className="">Une date d'intervention vous sera bientôt communiqué</p>
@@ -972,13 +981,13 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
               .filter((quotation) => quotation.status === true)
               .map((quotation, index) => (
                 <div key={`intervention_quotations-${quotation.description}-${quotation.filepath}`}>
-                  <div className="relative group">
+                  <div className="group relative">
                     <img
                       src={quotation.filepath && quotationSrcMap[quotation.filepath]}
                       alt={quotation.filepath}
-                      className="w-full max-h-52 aspect-square"
+                      className="aspect-square max-h-52 w-full"
                     />
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                    <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                       <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
                         <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
                       </button>
@@ -986,7 +995,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                   </div>
 
                   <button
-                    className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
+                    className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
                     onClick={() => toggleLightboxOnSlide(index)}
                   >
                     Voir le devis sélectionné
@@ -1017,10 +1026,10 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isInterventionNeedValidation() && (
-        <div className="flex flex-col justify-start gap-6 shadow-shadowDK rounded-lg p-4 border-l-4 border-greenDK mb-8">
+        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 shadow-shadowDK">
           <header className="flex flex-col items-center">
             <h3 className="text-2xl text-greenDK">L'intervention aura lieu le</h3>
-            <div className="flex items-center gap-2 mt-2">
+            <div className="mt-2 flex items-center gap-2">
               <p className="text-2xl font-semibold">
                 {format(new Date(intervention.intervention_datetime), "dd/MM/yyyy 'à' HH:mm")}
               </p>
@@ -1030,10 +1039,10 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isInterventionBillComingSoon() && (
-        <div className="flex flex-col justify-start gap-6 shadow-shadowDK rounded-lg p-4 border-l-4 border-greenDK mb-8">
+        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 shadow-shadowDK">
           <header className="flex flex-col items-center border-b pb-5">
             <h3 className="text-2xl text-greenDK">L'intervention a eu lieu le</h3>
-            <div className="flex items-center gap-2 mt-2">
+            <div className="mt-2 flex items-center gap-2">
               <p className="text-2xl font-semibold">
                 {format(new Date(intervention.intervention_datetime), "dd/MM/yyyy 'à' HH:mm")}
               </p>
@@ -1044,16 +1053,16 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
             <h3 className="text-2xl text-greenDK">Confirmer la réalisation et envoyer des photos</h3>
           </div> */}
           <h3 className="text-2xl text-greenDK">Visuels de la réalisation</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {intervention.realisation_medias &&
               intervention.realisation_medias.map((media: MediaWithDescription, index: number) => (
-                <div key={`realisation_medias-${media.description}-${media.filepath}`} className="relative group">
+                <div key={`realisation_medias-${media.description}-${media.filepath}`} className="group relative">
                   <img
                     src={media.filepath && realisationMediaSrcMap[media.filepath]}
                     alt={media.filepath}
-                    className="w-full max-h-52 aspect-square"
+                    className="aspect-square max-h-52 w-full"
                   />
-                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                  <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                     <button
                       type="button"
                       onClick={() =>
@@ -1071,7 +1080,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                 toggler={realisationLightboxController.toggler}
                 sources={[
                   ...intervention.realisation_medias.map(
-                    (media: MediaWithDescription) => media.filepath && realisationMediaSrcMap[media.filepath]
+                    (media: MediaWithDescription) => media.filepath && realisationMediaSrcMap[media.filepath],
                   ),
                 ]}
                 types={[...new Array(intervention.realisation_medias.length).fill("image")]}
@@ -1079,7 +1088,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
               />
             )}
           </div>
-          <h3 className="text-2xl text-greenDK border p-4">
+          <h3 className="border p-4 text-2xl text-greenDK">
             Votre gestionnaire vous enverra bientôt une facture pour cette intervention
           </h3>
         </div>
@@ -1087,19 +1096,19 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
 
       <div>
         {isBillNeedValidation() && (
-          <div className="flex flex-col justify-start items-center text-center gap-6 shadow-shadowDK rounded-lg p-4 border-l-4 border-orangeDK mb-8">
+          <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-orangeDK p-4 text-center shadow-shadowDK">
             <header>
               <h3 className="text-2xl text-orangeDK">Cette facture requiert votre approbation</h3>
               <p className="">Si vous la validez, un paiement sera attendu dans les plus brefs délais.</p>
             </header>
 
-            <div className="relative group">
+            <div className="group relative">
               <img
                 src={intervention.intervention_bill_path && billSrcMap}
                 alt={intervention.intervention_bill_path}
-                className="w-full max-h-52 aspect-square"
+                className="aspect-square max-h-52 w-full"
               />
-              <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+              <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                 <button
                   type="button"
                   onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
@@ -1118,7 +1127,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
 
             <footer className="flex gap-4">
               <button
-                className="px-10 py-2 bg-greenDK rounded-full text-white"
+                className="rounded-full bg-greenDK px-10 py-2 text-white"
                 onClick={() => updateInterventionBillOwnerValidation(true)}
               >
                 Valider la facture
@@ -1130,7 +1139,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                 Refuser la facture
               </button> */}
               <Dialog open={showRejectDocumentModal} onOpenChange={setShowRejectDocumentModal}>
-                <DialogTrigger className={classNames("px-10 py-2 bg-red-500 rounded-full text-white")}>
+                <DialogTrigger className={classNames("rounded-full bg-red-500 px-10 py-2 text-white")}>
                   Refuser la facture
                 </DialogTrigger>
                 <DialogContent>
@@ -1145,9 +1154,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                       value={reason}
                       placeholder="Raison du rejet"
                       onChange={(e) => setReason(e.target.value)}
-                      className="rounded-full w-full border border-grayDK"
+                      className="w-full rounded-full border border-grayDK"
                     />
-                    <button onClick={handleRejectBill} className="font-semibold bg-orangeDK text-white rounded-full px-4 py-2 ">
+                    <button onClick={handleRejectBill} className="rounded-full bg-orangeDK px-4 py-2 font-semibold text-white ">
                       Envoyer
                     </button>
                   </div>
@@ -1159,20 +1168,20 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       </div>
 
       {intervention.intervention_bill_owner_validation && (
-        <div className="flex flex-col gap-4 p-6 shadow-shadowDK rounded-lg w-fit mb-7">
+        <div className="mb-7 flex w-fit flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
           <header className="text-greenDK">
             <h3 className="text-2xl">Facture</h3>
           </header>
 
           <div className="w-fit">
             <div className="flex flex-col items-center">
-              <div className="relative group">
+              <div className="group relative">
                 <img
                   src={intervention.intervention_bill_path && billSrcMap}
                   alt={intervention.intervention_bill_path}
-                  className="w-full max-h-52 aspect-square"
+                  className="aspect-square max-h-52 w-full"
                 />
-                <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                   <button
                     type="button"
                     onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
@@ -1190,7 +1199,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
               />
 
               <button
-                className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
+                className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
                 onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
               >
                 Voir la facture
@@ -1201,19 +1210,19 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {intervention.intervention_bill_owner_validation === false && (
-        <div className="flex flex-col justify-start items-center text-center gap-6 shadow-shadowDK rounded-lg p-4 border-l-4 border-orangeDK mb-8">
+        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-orangeDK p-4 text-center shadow-shadowDK">
           <header>
             <h3 className="text-2xl text-orangeDK">Vous avez refusé cette facture</h3>
             <p className="text-xl">Un gestionnaire vous contactera bientôt.</p>
           </header>
 
-          <div className="relative group">
+          <div className="group relative">
             <img
               src={intervention.intervention_bill_path && billSrcMap}
               alt={intervention.intervention_bill_path}
-              className="w-full max-h-52 aspect-square"
+              className="aspect-square max-h-52 w-full"
             />
-            <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+            <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
               <button
                 type="button"
                 onClick={() => setBillLightboxController({ toggler: !billLightboxController.toggler, slide: 1 })}
@@ -1233,7 +1242,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
           <div className="space-y-2">
             <p>Vous pouvez encore la valider si ce fut une erreur</p>
             <button
-              className="px-10 py-2 bg-greenDK rounded-full text-white"
+              className="rounded-full bg-greenDK px-10 py-2 text-white"
               onClick={() => updateInterventionBillOwnerValidation(true)}
             >
               Valider la facture
@@ -1243,23 +1252,23 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {intervention.intervention_status && (
-        <div className="flex flex-col gap-4 p-6 shadow-shadowDK rounded-lg mb-7">
+        <div className="mb-7 flex flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
           <header className="text-greenDK">
             <h3 className="text-2xl">Visuels de la réalisation</h3>
           </header>
 
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {/* // temp-error-type-fix? */}
             {intervention.realisation_medias &&
               intervention.realisation_medias.map((media: MediaWithDescription, index: number) => (
-                <div key={`realisation_medias-${media.description}-${media.filepath}`} className="relative group">
+                <div key={`realisation_medias-${media.description}-${media.filepath}`} className="group relative">
                   {/* // temp-error-type-fix? */}
                   <img
                     src={media.filepath && realisationMediaSrcMap[media.filepath]}
                     alt={media.filepath}
-                    className="w-full max-h-52 aspect-square"
+                    className="aspect-square max-h-52 w-full"
                   />
-                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                  <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                     <button
                       type="button"
                       onClick={() =>
@@ -1277,7 +1286,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                 toggler={realisationLightboxController.toggler}
                 sources={[
                   ...intervention.realisation_medias.map(
-                    (media: MediaWithDescription) => media.filepath && realisationMediaSrcMap[media.filepath]
+                    (media: MediaWithDescription) => media.filepath && realisationMediaSrcMap[media.filepath],
                   ),
                 ]}
                 types={[...new Array(intervention.realisation_medias.length).fill("image")]}
@@ -1289,7 +1298,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {intervention.quotation_owner_validation && (
-        <div className="flex flex-col gap-4 p-6 shadow-shadowDK rounded-lg w-fit mb-7">
+        <div className="mb-7 flex w-fit flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
           <header className="text-greenDK">
             <h3 className="text-2xl">Devis</h3>
           </header>
@@ -1299,13 +1308,13 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
               .filter((quotation) => quotation.status === true)
               .map((quotation, index) => (
                 <div key={`intervention_quotations-${quotation.description}-${quotation.filepath}`}>
-                  <div className="relative group">
+                  <div className="group relative">
                     <img
                       src={quotation.filepath && quotationSrcMap[quotation.filepath]}
                       alt={quotation.filepath}
-                      className="w-full max-h-52 aspect-square"
+                      className="aspect-square max-h-52 w-full"
                     />
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                    <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                       <button
                         type="button"
                         onClick={() =>
@@ -1318,7 +1327,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                   </div>
 
                   <button
-                    className="px-5 py-2 border border-greenDK rounded-full text-greenDK mt-4"
+                    className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
                     onClick={() =>
                       setQuotationLightboxController({ toggler: !quotationLightboxController.toggler, slide: index + 1 })
                     }
@@ -1344,23 +1353,23 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
         </div>
       )}
 
-      <div className="flex flex-col gap-4 p-6 shadow-shadowDK rounded-lg">
+      <div className="flex flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
         <header className="text-greenDK">
           <h3 className="text-2xl">Visuels de l'incidents</h3>
         </header>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {/* // temp-error-type-fix? */}
           {intervention.intervention_medias &&
             intervention.intervention_medias.map((media: MediaWithDescription, index: number) => (
-              <div key={`intervention_medias-${media.description}-${media.filepath}`} className="relative group">
+              <div key={`intervention_medias-${media.description}-${media.filepath}`} className="group relative">
                 {/* // temp-error-type-fix? */}
                 <img
                   src={media.filepath && interventionMediaSrcMap[media.filepath]}
                   alt={media.filepath}
-                  className="w-full max-h-52 aspect-square"
+                  className="aspect-square max-h-52 w-full"
                 />
-                <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                   <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
                     <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
                   </button>
@@ -1386,7 +1395,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
               toggler={lightboxController.toggler}
               sources={[
                 ...intervention.intervention_medias.map(
-                  (media: MediaWithDescription) => media.filepath && interventionMediaSrcMap[media.filepath]
+                  (media: MediaWithDescription) => media.filepath && interventionMediaSrcMap[media.filepath],
                 ),
               ]}
               types={[...new Array(intervention.intervention_medias.length).fill("image")]}
@@ -1395,16 +1404,16 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
           )}
 
           {isQuotationComingSoon() && (
-            <div className="relative h-full w-full flex justify-center items-center text-gray-500 hover:text-greenDK border">
+            <div className="relative flex h-full w-full items-center justify-center border text-gray-500 hover:text-greenDK">
               <label
-                className="w-full h-full flex flex-col justify-center items-center gap-2 border p-2 text-center cursor-pointer"
+                className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 border p-2 text-center"
                 htmlFor="type_update_input"
               >
                 <PlusIcon className="w-7" />
                 <span>Ajouter des medias</span>
               </label>
               <input
-                className="z-10 w-full h-full opacity-0 absolute top-0 left-0 cursor-pointer"
+                className="absolute left-0 top-0 z-10 h-full w-full cursor-pointer opacity-0"
                 type="file"
                 accept="image/*, application/pdf"
                 id="update_input"

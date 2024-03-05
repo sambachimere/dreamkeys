@@ -58,7 +58,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
 
   return (
     <>
-      <Disclosure as="nav" className="h-header fixed top-0 z-50 w-full bg-white drop-shadow-sm">
+      <Disclosure as="nav" className="fixed top-0 z-50 h-header w-full bg-white drop-shadow-sm">
         {({ open }) => (
           <>
             <div className={`mx-auto px-2 ${fullWidth ? "w-full px-10 sm:px-5" : "max-w-7xl px-5 2xl:px-0"}`}>
@@ -81,14 +81,14 @@ export function Navbar({ fullWidth = false, userProfile }) {
                       <form onSubmit={handleSearchSubmit}>
                         <Input
                           placeholder="Reference"
-                          className="focus:border-pinkDK focus-visible:ring-pinkDK/20 hidden rounded-full border-[2px] border-[#172D45] focus-visible:ring-offset-0 md:block"
+                          className="hidden rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 md:block"
                           onChange={(e) => setSearchQuery(e.target.value)}
                         />
                       </form>
                     </div>
                     <Button
                       className={classNames(
-                        "bg-pinkDK hover:bg-pinkDK hidden whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-white hover:text-white sm:block",
+                        "hidden whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:block",
                       )}
                       onClick={() => router.push("/gestion-locative")}
                     >
@@ -97,7 +97,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
 
                     <Popover>
                       <PopoverTrigger asChild>
-                        <div className="border-darkBlueDK flex cursor-pointer items-center justify-between gap-2 rounded-full border-[2px] bg-white p-1 hover:shadow-md">
+                        <div className="flex cursor-pointer items-center justify-between gap-2 rounded-full border-[2px] border-darkBlueDK bg-white p-1 hover:shadow-md">
                           <MenuIcon className="text-darkBlueDk mx-2 h-4 w-4" />
                           <AvatarComp
                             classnames="h-8 w-8 text-white text-xs"

@@ -1,53 +1,32 @@
 "use client";
 
-import {
-  uploadPropertyDocumentMediaFile,
-  PropertiesDocuments,
-  updatePropertyDocuments,
-  deletePropertyDocumentMediaFile,
-  getPropertyDocumentImageSrc,
-  updatePropertyDocumentsAdmin,
-} from "@/services/client/properties-documents-service";
-import {
-  deleteProperties,
-  uploadPropertyMediaFiles,
-  Properties,
-  updateProperties,
-  deletePropertyMediaFiles,
-  getPropertyMediaSrc,
-  PropertiesWithAllRelations,
-  getUserPropertiesByIdWithAllRelationsAdmin,
-} from "@/services/client/properties-service";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
-import {
-  DocumentStatus,
-  getPropertyDocumentsStatusMap,
-  DOCUMENT_STATUS_CRITICITY_MAP,
-  DOCUMENT_FIELD_LABEL_MAP,
-} from "@/lib/PropertiesDocumentsUtils";
-import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/lib/properties/properties-utils";
-import { classNames } from "@/lib/classNames";
-import { Input } from "@/components/UI/input";
+import FsLightbox from "fslightbox-react";
+import { useState, useEffect, useRef } from "react";
+import { Session } from "@supabase/supabase-js";
+
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,
   ClockIcon,
   ExclamationTriangleIcon,
   MagnifyingGlassIcon,
-  PencilSquareIcon,
-  TrashIcon,
-  PlusIcon,
-  CloudArrowUpIcon,
 } from "@heroicons/react/24/outline";
-import FsLightbox from "fslightbox-react";
-import Link from "next/link";
-import { useState, useEffect, useMemo, useRef } from "react";
-import toast from "react-hot-toast";
-// import { useSession, useUser } from "@supabase/auth-helpers-react";
-import { Session } from "@supabase/supabase-js";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
+
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/UI/dialog";
 import { useToast } from "@/components/UI/use-toast";
+
+import {
+  uploadPropertyDocumentMediaFile,
+  PropertiesDocuments,
+  updatePropertyDocuments,
+  getPropertyDocumentImageSrc,
+  updatePropertyDocumentsAdmin,
+} from "@/services/client/properties-documents-service";
+import { PropertiesWithAllRelations, getUserPropertiesByIdWithAllRelationsAdmin } from "@/services/client/properties-service";
+
+import { DocumentStatus, getPropertyDocumentsStatusMap, DOCUMENT_FIELD_LABEL_MAP } from "@/lib/PropertiesDocumentsUtils";
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
+import { classNames } from "@/lib/classNames";
 import { isPdf } from "@/lib/utils";
 
 type DocumentInfo = {
@@ -74,7 +53,6 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
   const [propertyData, setPropertyData] = useState<PropertiesWithAllRelations>(property);
   const { toast } = useToast();
 
-  // temp-error-type-fix?
   // const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<GroupedDocumentsStatus[]>([]);
   const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<any>([]);
   const [selectedGroupedDocumentsIndex, setSelectedGroupedDocumentsIndex] = useState<number>(0);
@@ -213,7 +191,6 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
     setPropertyData(property);
   }
 
-  // temp-error-type-fix?
   // const _IconByDocumentStatus = ({ documentStatus }: { documentStatus: DocumentStatus }) => {
   const _IconByDocumentStatus = ({ documentStatus }: any) => {
     switch (documentStatus) {
@@ -227,7 +204,6 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         return <ExclamationTriangleIcon className="w-6 text-red-500" />;
     }
 
-    // temp-error-type-fix?
     return <></>;
   };
 
@@ -275,15 +251,14 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
     });
 
     return (
-      // <div className={classNames("grid grid-cols-5 gap-4")}>
       <div className={classNames("flex justify-between gap-4 overflow-x-auto")}>
         {_groupedDocumentsStatus.map((group, index) => (
-          <div key={`grouped-document-status-${group.title}`} className="flex flex-col w-full">
+          <div key={`grouped-document-status-${group.title}`} className="flex w-full flex-col">
             <div
               className={classNames(
-                "flex justify-center px-10 py-4 rounded-md cursor-pointer w-full",
+                "flex w-full cursor-pointer justify-center rounded-md px-10 py-4",
                 // isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
-                selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200"
+                selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200",
               )}
               onClick={() => setSelectedGroupedDocumentsIndex(index)}
             >
@@ -293,7 +268,7 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
               {Object.entries(group.documents)
                 .filter(
                   ([documentName]) =>
-                    documentName !== "owner_identity_card_verso" && documentName !== "sci" && documentName !== "kbis"
+                    documentName !== "owner_identity_card_verso" && documentName !== "sci" && documentName !== "kbis",
                 )
                 .map(([documentName, documentInfo]: any) => (
                   <div key={`document-status-${documentName}`} className="flex items-center gap-2">
@@ -406,42 +381,6 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
       }
     }
 
-    async function handleDocumentDelete() {
-      if (!session.user.id) {
-        return console.warn("No active user");
-      }
-
-      if (!propertyData || !propertyData.property_id) {
-        return console.warn("No selected property");
-      }
-
-      if (!propertyData.properties_documents) {
-        return console.warn("No property documents");
-      }
-
-      const isValid = confirm("(TODO create better modal) Do you really want to delete this file ?");
-
-      if (!isValid) {
-        // // console.log("file deletion canceled");
-        return;
-      }
-
-      deletePropertyDocumentMediaFile(documentInfo.path);
-
-      const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
-        ...propertyData.properties_documents[0],
-        [`${documentName}_path`]: "",
-      };
-
-      await updatePropertyDocuments({
-        userId: session.user.id,
-        propertyDocuments: _updatedPropertyDocument,
-      });
-
-      refetch();
-      alert("(TODO create better modal) File deleted !");
-    }
-
     function displayMissingDocumentPlaceholder() {
       switch (documentInfo.status) {
         case DocumentStatus.APPROVED:
@@ -488,42 +427,34 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
-        className="grid sm:grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b sm:h-42"
+        className="sm:h-42 grid gap-8 border-b p-4 sm:grid-cols-[2fr_5fr_1fr_1fr]"
       >
         {/* File image */}
         {displayMissingDocumentPlaceholder() ? (
           <>
-            <div onClick={handleClick} className="p-4 flex flex-col items-center justify-center gap-2  rounded-md border-2 ">
-              <ExclamationCircleIcon className="w-7 h-7 " />
+            <div onClick={handleClick} className="flex flex-col items-center justify-center gap-2 rounded-md  border-2 p-4 ">
+              <ExclamationCircleIcon className="h-7 w-7 " />
               <span>Document manquant</span>
               <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
             </div>
-            {/* <div
-              onClick={handleClick}
-              className="p-4 flex flex-col items-center justify-center gap-2  rounded-md border-2 border-dashed hover:border-grayDK cursor-pointer"
-            >
-              <CloudArrowUpIcon className="w-10 h-10" />
-              <span>Choisir un fichier à uploader</span>
-              <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
-            </div> */}
           </>
         ) : (
-          <div className="relative border h-full flex justify-center items-center overflow-hidden group">
+          <div className="group relative flex h-full items-center justify-center overflow-hidden border">
             {documentInfo.path && isPdf(documentInfo.path) ? (
               <>
                 <iframe src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} title="PDF Viewer" />
 
                 <Dialog>
                   <DialogTrigger asChild>
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer">
-                      <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
+                    <div className="absolute left-0 top-0 flex h-full w-full cursor-pointer items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                      <MagnifyingGlassIcon className="group-hover:text-greenDK w-7 text-white" />
                     </div>
                   </DialogTrigger>
-                  <DialogContent className="md:max-w-fit flex flex-col items-center">
+                  <DialogContent className="flex flex-col items-center md:max-w-fit">
                     <iframe
                       src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })}
                       title="PDF Viewer"
-                      className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                      className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
                     />
                   </DialogContent>
                 </Dialog>
@@ -532,24 +463,13 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
               <>
                 <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
                 <div
-                  className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer"
+                  className="absolute left-0 top-0 flex h-full w-full cursor-pointer items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100"
                   onClick={() => toggleLightboxOnSlide(0)}
                 >
-                  <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
+                  <MagnifyingGlassIcon className="group-hover:text-greenDK w-7 text-white" />
                 </div>
               </>
             )}
-            {/* {documentInfo.path && (
-              <>
-                <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
-                <div
-                  className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer"
-                  onClick={() => toggleLightboxOnSlide(0)}
-                >
-                  <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
-                </div>
-              </>
-            )} */}
 
             <FsLightbox
               toggler={lightboxController.toggler}
@@ -560,13 +480,12 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         )}
         {/* File Details */}
         <div className="flex flex-col">
-          <h2 className="text-lg mb-2">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
+          <h2 className="mb-2 text-lg">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
           <div className={classNames("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
             <div className="min-w-6">
               <_IconByDocumentStatus documentStatus={documentInfo.status} />
             </div>
             <p className="text-sm font-semibold">
-              {/* Votre {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)} */}
               {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)}
             </p>
           </div>
@@ -579,12 +498,12 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         </div>
 
         {/* Validate Button */}
-        <div className="hidden sm:flex justify-center items-center">
+        <div className="hidden items-center justify-center sm:flex">
           <button
             className={classNames(
-              "text-greenDK text-xl border border-greenDK px-4 py-2",
-              documentInfo.status === DocumentStatus.MISSING && "opacity-50 cursor-not-allowed",
-              documentInfo.status === DocumentStatus.APPROVED && "opacity-50 cursor-not-allowed"
+              "border-greenDK text-greenDK border px-4 py-2 text-xl",
+              documentInfo.status === DocumentStatus.MISSING && "cursor-not-allowed opacity-50",
+              documentInfo.status === DocumentStatus.APPROVED && "cursor-not-allowed opacity-50",
             )}
             onClick={handleValidateDocument}
             disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
@@ -594,7 +513,7 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
           </button>
         </div>
 
-        <div className="hidden sm:flex justify-center items-center">
+        <div className="hidden items-center justify-center sm:flex">
           <RejectReasonDialog
             documentName={documentName}
             documentInfo={documentInfo}
@@ -606,9 +525,9 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         <div className="flex gap-5 sm:hidden">
           <button
             className={classNames(
-              "text-greenDK text-xl border border-greenDK px-4 py-2",
-              documentInfo.status === DocumentStatus.MISSING && "opacity-50 cursor-not-allowed",
-              documentInfo.status === DocumentStatus.APPROVED && "opacity-50 cursor-not-allowed"
+              "border-greenDK text-greenDK border px-4 py-2 text-xl",
+              documentInfo.status === DocumentStatus.MISSING && "cursor-not-allowed opacity-50",
+              documentInfo.status === DocumentStatus.APPROVED && "cursor-not-allowed opacity-50",
             )}
             onClick={handleValidateDocument}
             disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
@@ -622,60 +541,16 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
             propertyData={propertyData}
             refetch={() => refetch()}
           />
-
-          {/* <div className="justify-center items-center text-gray-500 hover:text-greenDK">
-            <label className="cursor-pointer" htmlFor={documentName}>
-              <PencilSquareIcon className="w-7" />
-            </label>
-            <input
-              style={{
-                visibility: "hidden",
-                position: "absolute",
-              }}
-              type="file"
-              accept="image/*, application/pdf"
-              id={documentName}
-              onChange={handleDocumentUpload}
-            />
-          </div> */}
-
-          {/* <button
-            title="delete"
-            className="justify-center items-center text-gray-500 hover:text-greenDK"
-            onClick={() => handleDocumentDelete()}
-          >
-            <TrashIcon className="w-7" />
-          </button> */}
         </div>
       </div>
     );
   };
 
-  // if (!propertyData) {
-  //   return (
-  //     <div className="flex flex-col items-center justify-center h-full">
-  //       <h2 className="text-2xl text-greenDK">Vous n'avez pas encore de bien enregistré</h2>
-  //       <Link href="/user/owner/properties/add">
-  //         <button className="mt-4 bg-greenDK text-white rounded-md p-2">Ajouter un bien</button>
-  //       </Link>
-  //     </div>
-  //   );
-  // }
-
   return (
-    <div className="sm:mx-5 mt-5">
-      {/* Document Update Modal */}
-
-      {/* <div className="mb-6">
-              <h2 className="text-3xl text-greenDK">{propertyData?.address}</h2>
-              <h3 className="text-xl">
-                {propertyData?.surface} m² - {propertyData?.rent}€ / mois
-              </h3>
-            </div> */}
-
+    <div className="mt-5 sm:mx-5">
       {/* Alert div if documents are missing or invalid */}
       {!propertyInfosStatus.documents && (
-        <div className="border-l-8 border-orange-600 rounded-md shadow-shadowDK mb-8 p-4">
+        <div className="shadow-shadowDK mb-8 rounded-md border-l-8 border-orange-600 p-4">
           <h2 className="text-md">
             Vos documents sont obligatoires pour la mise en location et la gestion de votre bien. Nous ne procédrons pas à la mise
             en location sans ces documents
@@ -689,8 +564,8 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
       </div>
 
       {/* Tips div for documents updloads */}
-      <div className="border-l-8 border-greenDK rounded-md shadow-shadowDK mb-8 p-4">
-        <h2 className="text-lg text-greenDK mb-1">Ajout des documents</h2>
+      <div className="border-greenDK shadow-shadowDK mb-8 rounded-md border-l-8 p-4">
+        <h2 className="text-greenDK mb-1 text-lg">Ajout des documents</h2>
         <h3 className="text-md">
           La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la taille de vos
           documents, vous pouvez utilisez le service{" "}
@@ -706,26 +581,14 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
       </div>
 
       <div className="shadow-shadowDK rounded-md">
-        <header className="hidden sm:grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 bg-gray-100 border-b">
+        <header className="hidden grid-cols-[2fr_5fr_1fr_1fr] gap-8 border-b bg-gray-100 p-4 sm:grid">
           <h3>Fichier</h3>
           <h3>Détails</h3>
-          <h3 className="justify-self-center text-greenDK">Valider</h3>
+          <h3 className="text-greenDK justify-self-center">Valider</h3>
           <h3 className="justify-self-center text-red-500">Rejeter</h3>
         </header>
         <div className="flex flex-col">
-          {/* Display all documents with no filter */}
-          {/* {groupedDocumentsStatus.flatMap((group) => {
-                return Object.entries(group.documents).map(([documentName, documentInfo]) => (
-                  <_DocumentRow
-                    key={`property-document-${documentName}-${documentInfo.status}`}
-                    documentName={documentName}
-                    documentInfo={documentInfo}
-                  />
-                ));
-              })} */}
-
           {/* Display only selected group of documents */}
-          {/* temp-error-type-fix? */}
           {groupedDocumentsStatus[selectedGroupedDocumentsIndex] &&
             Object.entries(groupedDocumentsStatus[selectedGroupedDocumentsIndex].documents).map(
               ([documentName, documentInfo]: any) => (
@@ -734,7 +597,7 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
                   documentName={documentName}
                   documentInfo={documentInfo}
                 />
-              )
+              ),
             )}
         </div>
       </div>
@@ -777,9 +640,9 @@ export function RejectReasonDialog({ documentName, documentInfo, propertyData, r
     <Dialog open={showRejectPropertyDoumentModal} onOpenChange={setShowRejectPropertyDoumentModal}>
       <DialogTrigger
         className={classNames(
-          "text-red-500 text-xl border border-red-500 px-4 py-2",
+          "border border-red-500 px-4 py-2 text-xl text-red-500",
           (documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED) &&
-            "opacity-50 cursor-not-allowed"
+            "cursor-not-allowed opacity-50",
         )}
         disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED}
         aria-disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED}
@@ -798,9 +661,9 @@ export function RejectReasonDialog({ documentName, documentInfo, propertyData, r
             value={reason}
             placeholder="Raison du rejet"
             onChange={(e) => setReason(e.target.value)}
-            className="rounded-full w-full border border-grayDK"
+            className="border-grayDK w-full rounded-full border"
           />
-          <button onClick={handleRejectReason} className="font-semibold bg-orangeDK text-white rounded-full px-4 py-2 ">
+          <button onClick={handleRejectReason} className="bg-orangeDK rounded-full px-4 py-2 font-semibold text-white ">
             Envoyer
           </button>
         </div>

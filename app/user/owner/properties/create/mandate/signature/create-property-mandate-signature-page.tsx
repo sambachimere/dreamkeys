@@ -293,7 +293,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
     } catch (error) {
       console.error(error);
       toast.error(
-        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`
+        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`,
       );
     }
   }
@@ -314,9 +314,9 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
 
   function displayTenantSearchBadge(tenantSearch) {
     if (tenantSearch === TenantSearch.RESEARCHED) {
-      return <span className={`bg-greenDK/[0.2] text-greenDK px-2 py-1 text-sm`}>Besoin d'un locataire</span>;
+      return <span className={`bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK`}>Besoin d'un locataire</span>;
     } else if (tenantSearch === TenantSearch.NOT_RESEARCHED) {
-      return <span className={`bg-grayDK/[0.5] text-black/[0.3] px-2 py-1 text-sm`}>Pas besoin d'un locataire</span>;
+      return <span className={`bg-grayDK/[0.5] px-2 py-1 text-sm text-black/[0.3]`}>Pas besoin d'un locataire</span>;
     }
   }
 
@@ -374,7 +374,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
 
   function displayMainSignatoryCardDetails() {
     if (userProfile?.postal_address?.trim() === "" || userProfile?.postal_address === null) {
-      return <p className="text-orangeDK font-semibold">À compléter</p>;
+      return <p className="font-semibold text-orangeDK">À compléter</p>;
     } else {
       return (
         <>
@@ -413,10 +413,10 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
 
   return (
     <div className="flex flex-col">
-      <div className="pb-20 2xl:border-l mt-16 2xl:mt-0 2xl:ml-[200px]">
-        <div className="flex flex-col gap-5 md:gap-10 p-5 2xl:p-0 2xl:pl-7 2xl:pt-5 2xl:pb-10 2xl:min-h-screen">
+      <div className="mt-16 pb-20 2xl:ml-[200px] 2xl:mt-0 2xl:border-l">
+        <div className="flex flex-col gap-5 p-5 md:gap-10 2xl:min-h-screen 2xl:p-0 2xl:pb-10 2xl:pl-7 2xl:pt-5">
           <div className="flex flex-col gap-3">
-            <p className="text-2xl 2xl:text-4xl text-greenDK">Complétez les informations de votre mandat DreamKeys</p>
+            <p className="text-2xl text-greenDK 2xl:text-4xl">Complétez les informations de votre mandat DreamKeys</p>
             <p className="text-xl">Nous générons un mandat que vous pourrez consulter et signer en ligne.</p>
           </div>
 
@@ -429,7 +429,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                   type="radio"
                   name="owner_status"
                   id="mono_propriétaire"
-                  className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer"
+                  className="cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                   value="Mono-propriétaire"
                   onChange={handleChangeMandate}
                   checked={mandate?.owner_status === "Mono-propriétaire"}
@@ -443,7 +443,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                   type="radio"
                   name="owner_status"
                   id="indivision"
-                  className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK"
+                  className="checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                   value="Indivision"
                   onChange={handleChangeMandate}
                   disabled={true}
@@ -457,7 +457,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                   type="radio"
                   name="owner_status"
                   id="company"
-                  className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer"
+                  className="cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                   value="Société"
                   onChange={handleChangeMandate}
                   checked={mandate?.owner_status === "Société"}
@@ -468,7 +468,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
               </div>
             </div>
             {mandate?.owner_status === "Société" && (
-              <div className="p-5 shadow-shadowDK rounded-[8px]">
+              <div className="rounded-[8px] p-5 shadow-shadowDK">
                 <div className="flex items-center justify-between text-lg">
                   <p className="text-greenDK">Société</p>
 
@@ -477,11 +477,11 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                   <div className="flex items-center gap-2">
                     {!displayCompanyForm && (
                       <PencilSquareIcon
-                        className="h-8 w-8 text-grayDK cursor-pointer"
+                        className="h-8 w-8 cursor-pointer text-grayDK"
                         onClick={() => setDisplayCompanyForm(!displayCompanyForm)}
                       />
                     )}
-                    <TrashIcon className="h-8 w-8 text-grayDK cursor-pointer" onClick={handleDeleteCompany} />
+                    <TrashIcon className="h-8 w-8 cursor-pointer text-grayDK" onClick={handleDeleteCompany} />
                   </div>
                 </div>
                 {displayCompanyForm && (
@@ -496,7 +496,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                             placeholder="Nom de la société"
                             onChange={handleChangeMandate}
                             value={mandate?.company_name}
-                            className="border w-full border-grayDK px-4 py-2 rounded-full"
+                            className="w-full rounded-full border border-grayDK px-4 py-2"
                           />
                         </div>
                       </div>
@@ -509,7 +509,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                             placeholder="362 521 879"
                             onChange={handleChangeMandate}
                             value={mandate?.siren_number}
-                            className="border w-full border-grayDK px-4 py-2 rounded-full"
+                            className="w-full rounded-full border border-grayDK px-4 py-2"
                           />
                         </div>
                       </div>
@@ -521,7 +521,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                             name="company_postal_address"
                             onChange={handleChangeMandate}
                             value={mandate?.company_postal_address}
-                            className="border w-full border-grayDK px-4 py-2 rounded-full"
+                            className="w-full rounded-full border border-grayDK px-4 py-2"
                           />
                         </div>
                       </div>
@@ -532,7 +532,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                         updateUserMandate();
                         setDisplayCompanyForm(!displayCompanyForm);
                       }}
-                      className="px-4 py-2 border border-greenDK text-greenDK hover:bg-greenDK hover:text-white rounded-full"
+                      className="rounded-full border border-greenDK px-4 py-2 text-greenDK hover:bg-greenDK hover:text-white"
                     >
                       Enregistrer la société
                     </button>
@@ -540,8 +540,8 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                 )}
               </div>
             )}
-            <div className="p-5 shadow-shadowDK rounded-[8px]">
-              <div className="flex flex-col sm:flex-row items-center justify-between text-lg">
+            <div className="rounded-[8px] p-5 shadow-shadowDK">
+              <div className="flex flex-col items-center justify-between text-lg sm:flex-row">
                 <p className="text-greenDK">N°1</p>
 
                 {!displayMainSignatoryForm && displayMainSignatoryCardDetails()}
@@ -549,7 +549,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                 <div className="flex items-center gap-2">
                   {!displayCompanyForm && (
                     <PencilSquareIcon
-                      className="h-8 w-8 text-grayDK cursor-pointer"
+                      className="h-8 w-8 cursor-pointer text-grayDK"
                       onClick={() => setDisplayMainSignatoryForm(!displayMainSignatoryForm)}
                     />
                   )}
@@ -567,7 +567,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                           placeholder="Charles"
                           onChange={handleChangeUserProfile}
                           value={userProfile?.first_name || ""}
-                          className="border w-full border-grayDK px-4 py-2 rounded-full"
+                          className="w-full rounded-full border border-grayDK px-4 py-2"
                         />
                       </div>
                     </div>
@@ -580,7 +580,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                           placeholder="Dupont"
                           onChange={handleChangeUserProfile}
                           value={userProfile?.last_name || ""}
-                          className="border w-full border-grayDK px-4 py-2 rounded-full"
+                          className="w-full rounded-full border border-grayDK px-4 py-2"
                         />
                       </div>
                     </div>
@@ -592,7 +592,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                           onChange={handleChangeUserProfile}
                           value={userProfile?.email || ""}
                           disabled={true}
-                          className="border border-grayDK px-4 py-2 rounded-full w-full bg-grayDK/[0.3]"
+                          className="w-full rounded-full border border-grayDK bg-grayDK/[0.3] px-4 py-2"
                         />
                         {/* <p className="text-sm">
                           L'adresse e-mail du premier signataire doit être la même que celle renseignée par le propriétaire à{" "}
@@ -614,7 +614,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                             userProfile?.postal_address?.trim()?.length === 0 || userProfile?.postal_address === null
                               ? "border border-red-500"
                               : "border border-grayDK"
-                          } px-4 py-2 rounded-full w-full`}
+                          } w-full rounded-full px-4 py-2`}
                         />
                         {(userProfile?.postal_address?.trim()?.length === 0 || userProfile?.postal_address === null) && (
                           <p className="text-sm text-red-500">Merci d'indiquer une adresse valide.</p>
@@ -628,7 +628,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                       updateMainSignatory();
                       setDisplayMainSignatoryForm(!displayMainSignatoryForm);
                     }}
-                    className="px-4 py-2 border border-greenDK text-greenDK hover:bg-greenDK hover:text-white rounded-full"
+                    className="rounded-full border border-greenDK px-4 py-2 text-greenDK hover:bg-greenDK hover:text-white"
                   >
                     Enregistrer le signataire
                   </button>
@@ -639,10 +639,10 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
             <div className="space-y-5">
               {signatoriesByMandateId?.map((signatory, index) => (
                 <div
-                  className="p-5 shadow-shadowDK rounded-[8px]"
+                  className="rounded-[8px] p-5 shadow-shadowDK"
                   key={`mandate-${signatory.mandate_id}-signatory-${signatory.id}`}
                 >
-                  <div className="flex flex-col sm:flex-row items-center justify-between text-lg">
+                  <div className="flex flex-col items-center justify-between text-lg sm:flex-row">
                     {/* <p className="text-greenDK">N°{index === 0 ? "1" : index + 1}</p> */}
                     <p className="text-greenDK">N°{index + 2}</p>
 
@@ -651,7 +651,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                     <div className="flex items-center gap-2">
                       {!displaySignatoriesForms[signatory.id] && (
                         <PencilSquareIcon
-                          className="h-8 w-8 text-grayDK cursor-pointer"
+                          className="h-8 w-8 cursor-pointer text-grayDK"
                           onClick={() =>
                             setDisplaySignatoriesForms({
                               ...displaySignatoriesForms,
@@ -661,7 +661,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                         />
                       )}
                       <TrashIcon
-                        className="h-8 w-8 text-grayDK cursor-pointer"
+                        className="h-8 w-8 cursor-pointer text-grayDK"
                         onClick={() => handleDeleteSignatory(signatory.id)}
                       />
                     </div>
@@ -679,7 +679,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                               placeholder="Charles"
                               onChange={(e) => handleChangeSignatoriesByMandateId(e, signatory.id)}
                               value={signatory.first_name}
-                              className="border w-full border-grayDK px-4 py-2 rounded-full"
+                              className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
                           </div>
                         </div>
@@ -692,7 +692,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                               placeholder="Dupont"
                               onChange={(e) => handleChangeSignatoriesByMandateId(e, signatory.id)}
                               value={signatory.last_name}
-                              className="border w-full border-grayDK px-4 py-2 rounded-full"
+                              className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
                           </div>
                         </div>
@@ -703,7 +703,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                               name="email"
                               onChange={(e) => handleChangeSignatoriesByMandateId(e, signatory.id)}
                               value={signatory.email}
-                              className="border border-grayDK px-4 py-2 rounded-full w-full"
+                              className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
                           </div>
                         </div>
@@ -715,7 +715,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                               name="postal_address"
                               onChange={(e) => handleChangeSignatoriesByMandateId(e, signatory.id)}
                               value={signatory.postal_address}
-                              className="border border-grayDK px-4 py-2 rounded-full w-full"
+                              className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
                           </div>
                         </div>
@@ -729,7 +729,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                             [signatory.id]: !displaySignatoriesForms[signatory.id],
                           });
                         }}
-                        className="px-4 py-2 border border-greenDK text-greenDK hover:bg-greenDK hover:text-white rounded-full"
+                        className="rounded-full border border-greenDK px-4 py-2 text-greenDK hover:bg-greenDK hover:text-white"
                       >
                         Enregistrer le signataire
                       </button>
@@ -740,7 +740,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
             </div>
 
             <button className="flex items-center space-x-1" onClick={createMandateSignatories}>
-              <PlusCircleIcon className="text-greenDK h-10 w-10" aria-hidden="true" />
+              <PlusCircleIcon className="h-10 w-10 text-greenDK" aria-hidden="true" />
               <p className="">Ajouter un signataire</p>
             </button>
           </div>
@@ -751,9 +751,9 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
 
             <div className="space-y-5">
               {userPropertiesByMandateId.map((property, index) => (
-                <div className="p-5 shadow-shadowDK rounded-[8px]" key={`property-${property.property_id}`}>
+                <div className="rounded-[8px] p-5 shadow-shadowDK" key={`property-${property.property_id}`}>
                   <div
-                    className="flex flex-col sm:flex-row items-center justify-between gap-3 text-lg"
+                    className="flex flex-col items-center justify-between gap-3 text-lg sm:flex-row"
                     key={`housing-${property.property_id}`}
                   >
                     <p className="text-greenDK">N°{index + 1}</p>
@@ -764,7 +764,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                     <div className="flex items-center gap-2">
                       {!displayPropertiesForms[property.property_id] && (
                         <PencilSquareIcon
-                          className="h-8 w-8 text-grayDK cursor-pointer"
+                          className="h-8 w-8 cursor-pointer text-grayDK"
                           onClick={() =>
                             setDisplayPropertiesForms({
                               ...displayPropertiesForms,
@@ -774,7 +774,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                         />
                       )}
                       <TrashIcon
-                        className="h-8 w-8 text-grayDK cursor-pointer"
+                        className="h-8 w-8 cursor-pointer text-grayDK"
                         onClick={() => handleDeleteProperty(property.property_id)}
                       />
                     </div>
@@ -792,7 +792,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                               placeholder="Adresse du logement"
                               onChange={(e) => handleChangePropertiesByMandateId(e, property.property_id)}
                               value={property.address}
-                              className="border w-full border-grayDK px-4 py-2 rounded-full"
+                              className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
                           </div>
                         </div>
@@ -804,8 +804,8 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                               <button
                                 key={`number-of-rooms-${index + 1}`}
                                 onClick={() => handleChangePropertyNumberOfRooms(property.property_id, index + 1)}
-                                className={`flex items-center py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
-                                  Number(property.number_of_rooms) === index + 1 ? "bg-[#f0faf8] text-greenDK border-greenDK" : ""
+                                className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
+                                  Number(property.number_of_rooms) === index + 1 ? "border-greenDK bg-[#f0faf8] text-greenDK" : ""
                                 }`}
                               >
                                 {index + 1 === 1 ? <span>Studio</span> : (index + 1 === 5 && <span>5+</span>) || index + 1}
@@ -835,10 +835,10 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                                 });
                                 setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
-                              className={`border-l border-greenDK rounded-l-full w-52 text-md`}
+                              className={`text-md w-52 rounded-l-full border-l border-greenDK`}
                             />
 
-                            <p className="border border-l-0 border-greenDK rounded-r-full flex items-center pl-3 pr-4 text-md">
+                            <p className="text-md flex items-center rounded-r-full border border-l-0 border-greenDK pl-3 pr-4">
                               m²
                             </p>
                           </div>
@@ -858,8 +858,8 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                                 });
                                 setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
-                              className={`flex items-center py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
-                                property.furnished === PropertyStates.FURNISHED ? "bg-[#f0faf8] text-greenDK border-greenDK" : ""
+                              className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
+                                property.furnished === PropertyStates.FURNISHED ? "border-greenDK bg-[#f0faf8] text-greenDK" : ""
                               }`}
                             >
                               Oui
@@ -875,9 +875,9 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                                 });
                                 setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
-                              className={`flex items-center py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
+                              className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
                                 property.furnished === PropertyStates.NOT_FURNISHED
-                                  ? "bg-[#f0faf8] text-greenDK border-greenDK"
+                                  ? "border-greenDK bg-[#f0faf8] text-greenDK"
                                   : ""
                               }`}
                             >
@@ -908,10 +908,10 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
 
                                 calculateTotalRent();
                               }}
-                              className={`border-l border-greenDK rounded-l-full w-52 text-md`}
+                              className={`text-md w-52 rounded-l-full border-l border-greenDK`}
                             />
 
-                            <p className="border border-l-0 border-greenDK rounded-r-full flex items-center pl-3 pr-4 text-md">
+                            <p className="text-md flex items-center rounded-r-full border border-l-0 border-greenDK pl-3 pr-4">
                               {" "}
                               €{" "}
                             </p>
@@ -932,9 +932,9 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                                 });
                                 setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
-                              className={`flex items-center py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
+                              className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
                                 property.tenant_search === TenantSearch.RESEARCHED
-                                  ? "bg-[#f0faf8] text-greenDK border-greenDK"
+                                  ? "border-greenDK bg-[#f0faf8] text-greenDK"
                                   : ""
                               }`}
                             >
@@ -951,9 +951,9 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                                 });
                                 setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
-                              className={`flex items-center py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
+                              className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
                                 property.tenant_search === TenantSearch.NOT_RESEARCHED
-                                  ? "bg-[#f0faf8] text-greenDK border-greenDK"
+                                  ? "border-greenDK bg-[#f0faf8] text-greenDK"
                                   : ""
                               }`}
                             >
@@ -971,7 +971,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                             [property.property_id]: !displayPropertiesForms[property.property_id],
                           });
                         }}
-                        className="px-4 py-2 border border-greenDK text-greenDK hover:bg-greenDK hover:text-white rounded-full"
+                        className="rounded-full border border-greenDK px-4 py-2 text-greenDK hover:bg-greenDK hover:text-white"
                       >
                         Enregistrer le logement
                       </button>
@@ -981,7 +981,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
               ))}
             </div>
             <button className="flex items-center space-x-1" onClick={() => createUserProperties(1)}>
-              <PlusCircleIcon className="text-greenDK h-10 w-10" aria-hidden="true" />
+              <PlusCircleIcon className="h-10 w-10 text-greenDK" aria-hidden="true" />
               <p className="">Ajouter un logement</p>
             </button>
           </div>
@@ -991,7 +991,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
           <div className="space-y-5">
             <h2 className="text-xl 2xl:text-3xl">Offre choisie</h2>
 
-            <div className="grid sm:grid-cols-3 gap-5">
+            <div className="grid gap-5 sm:grid-cols-3">
               <TenantSearchService handleChange={handleChangeMandate} mandate={mandate} shortVersion />
               <CompleteRentalManagementService handleChange={handleChangeMandate} mandate={mandate} shortVersion />
               <UnpaidRentInsurance
@@ -1001,7 +1001,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                 setMandate={() => setMandate({ ...mandate, quote_unpaid_rent_insurance_service: "NON CHOISI" })}
               />
             </div>
-            <div className="bg-greenDK/[0.2] text-greenDK text-center text-xl p-5">
+            <div className="bg-greenDK/[0.2] p-5 text-center text-xl text-greenDK">
               <p>Tous nos frais sont déductibles des impôts.</p>
             </div>
             {mandate && (
@@ -1013,13 +1013,13 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
                     type="checkbox"
                     checked={mandate?.execute_contract}
                     onChange={() => setMandate({ ...mandate, execute_contract: !mandate.execute_contract })}
-                    className="p-2 text-greenDK border-2 border-greenDK outline-none cursor-pointer"
+                    className="cursor-pointer border-2 border-greenDK p-2 text-greenDK outline-none"
                   />
                   <label htmlFor="execute_contract" className="cursor-pointer">
                     Faire exécuter le contrat sans attendre l'issue du délais de rétraction de 14 jours
                   </label>
                 </div>
-                <p className="italic text-xs sm:text-sm ml-7">
+                <p className="ml-7 text-xs italic sm:text-sm">
                   Si vous souhaitez bénéficier de ce délai de rétractation, les prestations du contrat ne commenceront qu'après 14
                   jours. Les services de reportage photo et la mise en ligne de l'annonce ne pourront pas être effectués pendant
                   ce temps. Aussi, si vous souhaitez renoncer à ce délai de rétractation, vous pourrez prévenir votre agent
@@ -1029,13 +1029,13 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
             )}
           </div>
 
-          <div className="z-40 fixed bottom-0 left-0 lg:left-60 2xl:left-[473px] bg-white border-t w-full h-20  flex items-center pl-5 gap-5">
-            <Link href={CreatePropertyRoutes.QUOTE} className="px-4 py-2 border border-grayDK text-grayDK rounded-full">
+          <div className="fixed bottom-0 left-0 z-40 flex h-20 w-full items-center gap-5 border-t  bg-white pl-5 lg:left-60 2xl:left-[473px]">
+            <Link href={CreatePropertyRoutes.QUOTE} className="rounded-full border border-grayDK px-4 py-2 text-grayDK">
               Retour
             </Link>
             <button
               onClick={() => setOpenContactModal(true)}
-              className="px-4 py-2 border border-greenDK text-greenDK rounded-full hidden sm:block"
+              className="hidden rounded-full border border-greenDK px-4 py-2 text-greenDK sm:block"
             >
               Contacter un conseiller DreamKeys
             </button>
@@ -1043,7 +1043,7 @@ export function CreatePropertyMandateSignaturePage({ session, profile, lastProfi
               Consulter le mandat
             </button> */}
             <form action={consultMandate}>
-              <button type="submit" className="px-4 py-2 bg-greenDK text-white rounded-full">
+              <button type="submit" className="rounded-full bg-greenDK px-4 py-2 text-white">
                 Consulter le mandat
               </button>
             </form>
@@ -1073,18 +1073,18 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
           mandate.quote_tenant_search_service === "STANDARD"
             ? "border"
             : mandate.quote_tenant_search_service === "PREMIUM"
-            ? "border-2"
-            : ""
-        } rounded-[3px] border-greenDK shadow-shadowDK flex flex-col justify-between`}
+              ? "border-2"
+              : ""
+        } flex flex-col justify-between rounded-[3px] border-greenDK shadow-shadowDK`}
       >
         <div>
-          <div className="grid grid-cols-3 gap-1 bg-grayDK/10 border-b">
-            <div className="flex flex-col items-center justify-center gap-3 border-r text-center py-3 text-sm">
+          <div className="grid grid-cols-3 gap-1 border-b bg-grayDK/10">
+            <div className="flex flex-col items-center justify-center gap-3 border-r py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_tenant_search_service"
                 id="quote_tenant_search_service_not_chosen"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="NON CHOISI"
                 onChange={handleChange}
                 checked={mandate.quote_tenant_search_service === "NON CHOISI"}
@@ -1093,12 +1093,12 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
                 NON CHOISI
               </label>
             </div>
-            <div className="flex flex-col items-center gap-3 border-r text-center py-3 text-sm">
+            <div className="flex flex-col items-center gap-3 border-r py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_tenant_search_service"
                 id="quote_tenant_search_service_standard"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="STANDARD"
                 onChange={handleChange}
                 checked={mandate.quote_tenant_search_service === "STANDARD"}
@@ -1107,12 +1107,12 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
                 STANDARD
               </label>
             </div>
-            <div className="flex flex-col items-center gap-3 text-center py-3 text-sm">
+            <div className="flex flex-col items-center gap-3 py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_tenant_search_service"
                 id="quote_tenant_search_service_premium"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="PREMIUM"
                 onChange={handleChange}
                 checked={mandate.quote_tenant_search_service === "PREMIUM"}
@@ -1123,23 +1123,23 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
             </div>
           </div>
           <div className={`${mandate.quote_tenant_search_service === "NON CHOISI" && "opacity-50"}`}>
-            <div className="text-center py-5">
+            <div className="py-5 text-center">
               <div className="flex items-center justify-center">
-                <div className="w-16 mb-5">
+                <div className="mb-5 w-16">
                   <Keys />
                 </div>
               </div>
-              <p className="text-greenDK text-2xl">Recherche de locataire</p>
+              <p className="text-2xl text-greenDK">Recherche de locataire</p>
               <p className="text-xl">
                 {mandate?.quote_tenant_search_service === "PREMIUM" ? "100 % d’un mois de loyer" : "75 % d’un mois de loyer"}
               </p>
               <p className="text-grayDK">charges comprises TTC</p>
               {mandate.quote_tenant_search_service === "PREMIUM" ? (
-                <p className="text-grayDK text-xl">
+                <p className="text-xl text-grayDK">
                   soit<span className="text-greenDK"> ~ {mandate.total_rent} € / loc.</span>
                 </p>
               ) : (
-                <p className="text-grayDK text-xl">
+                <p className="text-xl text-grayDK">
                   soit<span className="text-greenDK"> ~ {Math.floor((mandate.total_rent * 75) / 100)} € / loc.</span>
                 </p>
               )}
@@ -1198,7 +1198,7 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
           </div>
         </div>
         <div className={`${mandate.quote_tenant_search_service === "NON CHOISI" && "opacity-50"} p-5`}>
-          <button className="bg-greenDK py-3 text-white rounded-full w-full" onClick={() => setOpenServiceModal(true)}>
+          <button className="w-full rounded-full bg-greenDK py-3 text-white" onClick={() => setOpenServiceModal(true)}>
             En savoir plus
           </button>
         </div>
@@ -1227,18 +1227,18 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
           mandate.quote_complete_rental_management_service === "STANDARD"
             ? "border"
             : mandate.quote_complete_rental_management_service === "PREMIUM"
-            ? "border-2"
-            : ""
-        } rounded-[3px] border-greenDK shadow-shadowDK flex flex-col justify-between`}
+              ? "border-2"
+              : ""
+        } flex flex-col justify-between rounded-[3px] border-greenDK shadow-shadowDK`}
       >
         <div>
-          <div className="grid grid-cols-3 gap-1 bg-grayDK/10 border-b">
-            <div className="flex flex-col items-center justify-center gap-3 border-r text-center py-3 text-sm">
+          <div className="grid grid-cols-3 gap-1 border-b bg-grayDK/10">
+            <div className="flex flex-col items-center justify-center gap-3 border-r py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_complete_rental_management_service"
                 id="quote_complete_rental_management_service_not_chosen"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="NON CHOISI"
                 onChange={handleChange}
                 checked={mandate.quote_complete_rental_management_service === "NON CHOISI"}
@@ -1247,12 +1247,12 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
                 NON CHOISI
               </label>
             </div>
-            <div className="flex flex-col items-center gap-3 border-r text-center py-3 text-sm">
+            <div className="flex flex-col items-center gap-3 border-r py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_complete_rental_management_service"
                 id="quote_complete_rental_management_service_standard"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="STANDARD"
                 onChange={handleChange}
                 checked={mandate.quote_complete_rental_management_service === "STANDARD"}
@@ -1261,12 +1261,12 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
                 STANDARD
               </label>
             </div>
-            <div className="flex flex-col items-center gap-3 text-center py-3 text-sm">
+            <div className="flex flex-col items-center gap-3 py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_complete_rental_management_service"
                 id="quote_complete_rental_management_service_premium"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="PREMIUM"
                 onChange={handleChange}
                 checked={mandate.quote_complete_rental_management_service === "PREMIUM"}
@@ -1277,13 +1277,13 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
             </div>
           </div>
           <div className={`${mandate.quote_complete_rental_management_service === "NON CHOISI" && "opacity-50"}`}>
-            <div className="text-center py-5">
-              <div className="flex items-center justify-center mb-5">
+            <div className="py-5 text-center">
+              <div className="mb-5 flex items-center justify-center">
                 <div className="w-16">
                   <SVGCompleteRentalManagementService />
                 </div>
               </div>
-              <p className="text-greenDK text-2xl">Gestion locative complète</p>
+              <p className="text-2xl text-greenDK">Gestion locative complète</p>
               <p className="text-xl">
                 {mandate.quote_complete_rental_management_service === "PREMIUM" ? "5,9 % du loyer" : "3,9 % du loyer"}
               </p>
@@ -1291,12 +1291,12 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
               {mandate.quote_complete_rental_management_service === "PREMIUM" ? (
                 <p className="text-grayDK">
                   soit
-                  <span className="text-greenDK text-xl"> ~ {Math.floor((mandate.total_rent * 5.9) / 100)} € / loc.</span>
+                  <span className="text-xl text-greenDK"> ~ {Math.floor((mandate.total_rent * 5.9) / 100)} € / loc.</span>
                 </p>
               ) : (
                 <p className="text-grayDK">
                   soit
-                  <span className="text-greenDK text-xl"> ~ {Math.floor((mandate.total_rent * 3.9) / 100)} € / loc.</span>
+                  <span className="text-xl text-greenDK"> ~ {Math.floor((mandate.total_rent * 3.9) / 100)} € / loc.</span>
                 </p>
               )}
             </div>
@@ -1366,7 +1366,7 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
           </div>
         </div>
         <div className={`${mandate.quote_complete_rental_management_service === "NON CHOISI" && "opacity-50"} p-5`}>
-          <button className="bg-greenDK py-3 text-white rounded-full w-full" onClick={() => setOpenServiceModal(true)}>
+          <button className="w-full rounded-full bg-greenDK py-3 text-white" onClick={() => setOpenServiceModal(true)}>
             En savoir plus
           </button>
         </div>
@@ -1398,16 +1398,16 @@ function UnpaidRentInsurance({ handleChange, mandate, setMandate, shortVersion =
     <div
       className={`${
         mandate.quote_unpaid_rent_insurance_service === "STANDARD" ? "border" : ""
-      } rounded-[3px] border-greenDK shadow-shadowDK flex flex-col justify-between`}
+      } flex flex-col justify-between rounded-[3px] border-greenDK shadow-shadowDK`}
     >
       <div>
-        <div className="grid grid-cols-2 gap-1 bg-grayDK/10 border-b">
-          <div className="flex flex-col items-center justify-center gap-3 border-r text-center py-3 text-sm">
+        <div className="grid grid-cols-2 gap-1 border-b bg-grayDK/10">
+          <div className="flex flex-col items-center justify-center gap-3 border-r py-3 text-center text-sm">
             <input
               type="radio"
               name="quote_unpaid_rent_insurance_service"
               id="quote_unpaid_rent_insurance_service_not_chosen"
-              className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+              className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
               value="NON CHOISI"
               onChange={handleChange}
               checked={mandate.quote_unpaid_rent_insurance_service === "NON CHOISI"}
@@ -1419,7 +1419,7 @@ function UnpaidRentInsurance({ handleChange, mandate, setMandate, shortVersion =
           <div
             className={`${
               mandate.quote_complete_rental_management_service === "NON CHOISI" ? "opacity-50" : ""
-            } flex flex-col items-center gap-3 border-r text-center py-3 text-sm`}
+            } flex flex-col items-center gap-3 border-r py-3 text-center text-sm`}
           >
             <input
               type="radio"
@@ -1427,7 +1427,7 @@ function UnpaidRentInsurance({ handleChange, mandate, setMandate, shortVersion =
               id="quote_unpaid_rent_insurance_service_standard"
               className={`${
                 mandate.quote_complete_rental_management_service !== "NON CHOISI" && "cursor-pointer"
-              } checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK h-5 w-5`}
+              } h-5 w-5 checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK`}
               value="STANDARD"
               disabled={mandate.quote_complete_rental_management_service === "NON CHOISI"}
               onChange={handleChange}
@@ -1442,17 +1442,17 @@ function UnpaidRentInsurance({ handleChange, mandate, setMandate, shortVersion =
           </div>
         </div>
         <div className={`${mandate.quote_unpaid_rent_insurance_service === "NON CHOISI" ? "opacity-50" : ""}`}>
-          <div className="text-center py-5">
+          <div className="py-5 text-center">
             <div className="flex items-center justify-center">
-              <div className="w-16 mb-5">
+              <div className="mb-5 w-16">
                 <SVGUnpaidRentInsurance />
               </div>
             </div>
-            <p className="text-greenDK text-2xl">Assurance loyers impayés</p>
+            <p className="text-2xl text-greenDK">Assurance loyers impayés</p>
             <p className="text-xl">2.5 % du loyer</p>
             <p className="text-grayDK">charges comprises TTC / mois</p>
             <p className="text-grayDK">
-              soit<span className="text-greenDK text-xl"> ~ {Math.floor((mandate.total_rent * 2.5) / 100)} € / loc.</span>
+              soit<span className="text-xl text-greenDK"> ~ {Math.floor((mandate.total_rent * 2.5) / 100)} € / loc.</span>
             </p>
           </div>
           {!shortVersion && (

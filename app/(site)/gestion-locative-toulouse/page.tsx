@@ -7,15 +7,15 @@ import HeroHouse from "@/public/hero-house.webp";
 export default function Page() {
   return (
     <div className="">
-      <div className="pt-[64px] bg-[#EAE7E3]">
-        <div className="bg-[#EAE7E3] py-20 flex flex-col items-center px-5">
-          <h1 className="text-3xl md:text-5xl lg:text-6xl text-darkBlueDK font-semibold text-center leading-tight">
+      <div className="bg-[#EAE7E3] pt-[64px]">
+        <div className="flex flex-col items-center bg-[#EAE7E3] px-5 py-20">
+          <h1 className="text-center text-3xl font-semibold leading-tight text-darkBlueDK md:text-5xl lg:text-6xl">
             Visitez et louez votre <br /> logement depuis chez vous.
           </h1>
 
           <div className="flex flex-col items-center">
-            <Image src={HeroHouse} alt="Hero House Image" className="md:w-[600px] md:-mb-14 -mt-1 md:-mt-5" />
-            <div className="w-full z-30">
+            <Image src={HeroHouse} alt="Hero House Image" className="-mt-1 md:-mb-14 md:-mt-5 md:w-[600px]" />
+            <div className="z-30 w-full">
               <HeroCard />
             </div>
           </div>

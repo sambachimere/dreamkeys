@@ -25,7 +25,7 @@ export function StatusCards({ children, statuses, isPendingValid }: StatusCardsP
         : status.status === DocumentStatus.MISSING ||
           status.status === DocumentStatus.REJECTED ||
           status.status === DocumentStatus.PENDING ||
-          status.status === null
+          status.status === null,
     );
 
     return !isNotValid;
@@ -48,7 +48,7 @@ export function StatusCards({ children, statuses, isPendingValid }: StatusCardsP
 
   return statuses ? (
     <div
-      className="sm:grid gap-4"
+      className="gap-4 sm:grid"
       style={{
         gridTemplateColumns: `repeat(${statuses.length}, minmax(auto, 1fr))`,
       }}
@@ -57,8 +57,8 @@ export function StatusCards({ children, statuses, isPendingValid }: StatusCardsP
         <div className="flex flex-col" key={`status-${statusGroup.title}`}>
           <div
             className={classNames(
-              "flex justify-center px-10 py-4 rounded-md",
-              isCurrentGroupValid(statusGroup) ? "bg-greenDK text-white" : "bg-gray-200"
+              "flex justify-center rounded-md px-10 py-4",
+              isCurrentGroupValid(statusGroup) ? "bg-greenDK text-white" : "bg-gray-200",
             )}
           >
             <h2>{statusGroup.title}</h2>

@@ -13,11 +13,11 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
 
   return (
     <div className="space-y-5 p-3">
-      <h2 className="text-2xl md:text-4xl text-orangeDK">Veuillez nous excuser, une erreur est survenue.</h2>
+      <h2 className="text-2xl text-orangeDK md:text-4xl">Veuillez nous excuser, une erreur est survenue.</h2>
 
-      <div className="flex flex-wrap items-center justify-center gap-3 border border-greenDK p-5 w-fit">
+      <div className="flex w-fit flex-wrap items-center justify-center gap-3 border border-greenDK p-5">
         <button
-          className="bg-greenDK text-white py-3 px-5 rounded-full"
+          className="rounded-full bg-greenDK px-5 py-3 text-white"
           onClick={
             // Attempt to recover by trying to re-render the segment
             () => reset()
@@ -25,10 +25,10 @@ export default function Error({ error, reset }: { error: Error; reset: () => voi
         >
           Réessayer
         </button>
-        <button className="bg-greenDK text-white py-3 px-5 rounded-full" onClick={() => router.push("/user/tenant")}>
+        <button className="rounded-full bg-greenDK px-5 py-3 text-white" onClick={() => router.push("/user/tenant")}>
           Aller à l'accueil
         </button>
-        <a href="tel:0184600606" className="bg-greenDK text-white py-3 px-5 rounded-full">
+        <a href="tel:0184600606" className="rounded-full bg-greenDK px-5 py-3 text-white">
           +33 1 84 60 06 06
         </a>
       </div>

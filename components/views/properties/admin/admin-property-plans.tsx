@@ -173,9 +173,7 @@ export function FileImagesForm({
   updatePropertyPlanMutation,
 }: FileImagesFormProps) {
   const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
-  const [tmpPlansFilepathToDescriptionMap, setTmpPlansFilepathToDescriptionMap] = useState(
-    {} as typeof plansFilepathToDataMap,
-  );
+  const [tmpPlansFilepathToDescriptionMap, setTmpPlansFilepathToDescriptionMap] = useState({} as typeof plansFilepathToDataMap);
 
   const [lightboxController, setLightboxController] = useState({
     toggler: false,

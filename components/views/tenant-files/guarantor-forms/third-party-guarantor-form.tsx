@@ -8,8 +8,8 @@ type Props = {
 export function ThirdPartyGuarantorForm({ formData, handleGuarantorChange }: Props) {
   return (
     <>
-      <div className="px-10 pb-10 space-y-5">
-        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+      <div className="space-y-5 px-10 pb-10">
+        <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
           <div className="w-full space-y-2">
             <label htmlFor="third-party-name-select" className="font-semibold">
               Type de garantie
@@ -17,7 +17,7 @@ export function ThirdPartyGuarantorForm({ formData, handleGuarantorChange }: Pro
             <select
               name="thirdparty_name"
               id="third-party-name-select"
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
               onChange={handleGuarantorChange}
               value={formData.thirdparty_name}
             >
@@ -35,14 +35,14 @@ export function ThirdPartyGuarantorForm({ formData, handleGuarantorChange }: Pro
               placeholder="#XZF2497"
               value={formData.contract_ref}
               onChange={handleGuarantorChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
       </div>
       <hr />
-      <div className="p-10 space-y-5">
-        <div className="flex item-center space-x-10">
+      <div className="space-y-5 p-10">
+        <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Informations supplémentaires</label>
             <textarea
@@ -51,7 +51,7 @@ export function ThirdPartyGuarantorForm({ formData, handleGuarantorChange }: Pro
               value={formData.additional_informations}
               placeholder="Vous pouvez ici décrire la nature de la personne morale, le montant de la garantie qu’elle couvre ou tout autre élément relatif à son activité."
               onChange={handleGuarantorChange}
-              className="rounded-[8px] w-full border border-grayDK"
+              className="w-full rounded-[8px] border border-grayDK"
             />
           </div>
         </div>

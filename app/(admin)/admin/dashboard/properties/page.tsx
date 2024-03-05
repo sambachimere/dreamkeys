@@ -13,5 +13,5 @@ export default async function Page() {
 
   // console.log("/admin/dashboard/properties", properties);
 
-  return <AdminPropertiesPage session={session} properties={properties} />;
+  return <AdminPropertiesPage properties={properties} />;
 }

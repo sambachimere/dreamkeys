@@ -3,27 +3,32 @@
 import { useEffect, useState } from "react";
 
 import { MinusCircleIcon, PlusCircleIcon } from "@heroicons/react/24/outline";
-import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
+
+import { GeoSearch } from "@/components/UI/geo-search";
+import { Table, TableBody, TableCell, TableRow } from "@/components/UI/table";
+import { Card } from "@/components/UI/card";
+import { Switch } from "@/components/UI/switch";
+import { AdminPropertyPhotos } from "@/components/views/properties/admin/admin-property-photos";
+import { AdminPropertyVirtualVisit } from "@/components/views/properties/admin/admin-property-virtual-visit";
+import { AdminPropertyPlans } from "@/components/views/properties/admin/admin-property-plans";
+import { AdminPropertyVideo } from "@/components/views/properties/admin/admin-property-videos";
+
 import { PropertyFeatures } from "@/types/database/Properties/PropertyFeatures";
 import { PropertyChargesDetails } from "@/types/database/Properties/PropertyChargesDetails";
 import { PropertyFurnitureAndEquipment } from "@/types/database/Properties/PropertyFurnitureAndEquipment";
 import { PropertyEnergyExpenses } from "@/types/database/Properties/PropertyEnergyExpenses";
 import { PropertyMeasures } from "@/types/database/Properties/PropertyMeasures";
 import { PropertyNearbyTransports, PropertyTransportTypes } from "@/types/database/Properties/PropertyNearbyTransports";
-import { Table, TableBody, TableCell, TableRow } from "@/components/UI/table";
-import { Card } from "@/components/UI/card";
-import { classNames } from "@/lib/classNames";
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { Switch } from "@/components/UI/switch";
 import { Lookup } from "@/types/lib/HERE/lookup";
-import { GeoSearch } from "@/components/UI/geo-search";
+
 import { generatePropertySlug } from "@/lib/utils";
+import { classNames } from "@/lib/classNames";
+import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
+
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
-import { AdminPropertyPhotos } from "@/components/views/properties/admin/admin-property-photos";
+
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { AdminPropertyVirtualVisit } from "@/components/views/properties/admin/admin-property-virtual-visit";
-import { AdminPropertyPlans } from "@/components/views/properties/admin/admin-property-plans";
-import { AdminPropertyVideo } from "@/components/views/properties/admin/admin-property-videos";
 
 export function AdminPropertyWebpage({ property }: { property: PropertiesWithAllRelations }) {
   const [selectedProperty, setSelectedProperty] = usePropertiesStore((state) => [
@@ -52,13 +57,9 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
   useEffect(() => {
     if (!property) return;
 
-    console.log("[AdminPropertyWebpage] INIT selectedProperty", { property });
+    // console.log("[AdminPropertyWebpage] INIT selectedProperty", { property });
     setSelectedProperty(property);
   }, [property]);
-
-  useEffect(() => {
-    console.log("chargesDetails: ", chargesDetails);
-  }, [chargesDetails]);
 
   async function updatePropertyData(overrides = {}) {
     try {
@@ -127,7 +128,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
       <div className="flex gap-20">
         <div className="w-2/3 space-y-10">
           <section className="general-informations space-y-5">
-            <p className="text-2xl leading-none text-greenDK">Informations générales</p>
+            <p className="text-greenDK text-2xl leading-none">Informations générales</p>
             <div>
               <form className="">
                 <div className="space-y-5">
@@ -141,7 +142,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         onChange={(e) => {
                           setPropertyData((curr) => ({ ...curr, webpage_title: e.target.value }));
                         }}
-                        className="w-full rounded-full border border-grayDK"
+                        className="border-grayDK w-full rounded-full border"
                       />
                     </div>
                     <div className="w-full space-y-2">
@@ -158,7 +159,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         onChange={(e) => {
                           setPropertyData((curr) => ({ ...curr, webpage_description: e.target.value }));
                         }}
-                        className="w-full rounded-sm border border-grayDK"
+                        className="border-grayDK w-full rounded-sm border"
                         rows={7}
                       />
                     </div>
@@ -170,7 +171,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="flex gap-2">
                         <button
                           className={classNames(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
                             propertyData?.number_of_rooms === "1"
                               ? "border-greenDK text-greenDK"
                               : "border-dashed border-gray-400",
@@ -182,7 +183,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         </button>
                         <button
                           className={classNames(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
                             propertyData?.number_of_rooms === "2"
                               ? "border-greenDK text-greenDK"
                               : "border-dashed border-gray-400",
@@ -194,7 +195,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         </button>
                         <button
                           className={classNames(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
                             propertyData?.number_of_rooms === "3"
                               ? "border-greenDK text-greenDK"
                               : "border-dashed border-gray-400",
@@ -206,7 +207,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         </button>
                         <button
                           className={classNames(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
                             propertyData?.number_of_rooms === "4"
                               ? "border-greenDK text-greenDK"
                               : "border-dashed border-gray-400",
@@ -218,7 +219,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         </button>
                         <button
                           className={classNames(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
                             propertyData?.number_of_rooms === "5+"
                               ? "border-greenDK text-greenDK"
                               : "border-dashed border-gray-400",
@@ -235,7 +236,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="flex gap-2">
                         <button
                           className={classNames(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
                             propertyData.furnished === PropertyStates.FURNISHED
                               ? "border-greenDK text-greenDK"
                               : "border-dashed border-gray-400",
@@ -249,7 +250,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         </button>
                         <button
                           className={classNames(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
                             propertyData.furnished === PropertyStates.NOT_FURNISHED
                               ? "border-greenDK text-greenDK"
                               : "border-dashed border-gray-400",
@@ -276,12 +277,12 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           onClick={() => {
                             setPropertyData((curr) => ({ ...curr, surface: Number(curr.surface) - 1 }));
                           }}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
+                          className="text-greenDK h-10 w-10 cursor-pointer"
                           aria-hidden="true"
                         />
                         <div className="relative flex w-[120px] items-center">
                           <input
-                            className="w-full rounded-full border-grayDK px-5 font-bold"
+                            className="border-grayDK w-full rounded-full px-5 font-bold"
                             min="0"
                             type="number"
                             name="surface"
@@ -294,7 +295,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         </div>
                         <PlusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, surface: Number(curr.surface) + 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
+                          className="text-greenDK h-10 w-10 cursor-pointer"
                           aria-hidden="true"
                         />
                       </div>
@@ -306,12 +307,12 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="flex items-center space-x-2">
                         <MinusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, rent: Number(curr.rent) - 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
+                          className="text-greenDK h-10 w-10 cursor-pointer"
                           aria-hidden="true"
                         />
                         <div className="relative flex w-[120px] items-center">
                           <input
-                            className="w-full rounded-full border-grayDK px-5 font-bold"
+                            className="border-grayDK w-full rounded-full px-5 font-bold"
                             min="0"
                             type="number"
                             name="rent"
@@ -324,7 +325,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         </div>
                         <PlusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, rent: Number(curr.rent) + 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
+                          className="text-greenDK h-10 w-10 cursor-pointer"
                           aria-hidden="true"
                         />
                       </div>
@@ -334,12 +335,12 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="flex items-center space-x-2">
                         <MinusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, charges: Number(curr.charges) - 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
+                          className="text-greenDK h-10 w-10 cursor-pointer"
                           aria-hidden="true"
                         />
                         <div className="relative flex w-[120px] items-center">
                           <input
-                            className="w-full rounded-full border-grayDK px-5 font-bold"
+                            className="border-grayDK w-full rounded-full px-5 font-bold"
                             min="0"
                             type="number"
                             name="charges"
@@ -352,7 +353,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         </div>
                         <PlusCircleIcon
                           onClick={() => setPropertyData((curr) => ({ ...curr, charges: Number(curr.charges) + 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
+                          className="text-greenDK h-10 w-10 cursor-pointer"
                           aria-hidden="true"
                         />
                       </div>
@@ -368,7 +369,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         onChange={(e) => {
                           setPropertyData((curr) => ({ ...curr, availability: e.target.value }));
                         }}
-                        className="w-full rounded-full border border-grayDK"
+                        className="border-grayDK w-full rounded-full border"
                       />
                     </div>
                     <div className="w-full space-y-2">
@@ -389,7 +390,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
           </section>
 
           <section className="property-caracteristics space-y-5">
-            <p className="text-2xl leading-none text-greenDK">Caractéristiques du bien</p>
+            <p className="text-greenDK text-2xl leading-none">Caractéristiques du bien</p>
             <div className="space-y-3">
               <p className="text-lg leading-none">Générales</p>
               <Table>
@@ -424,7 +425,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                     <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Étage</p>
                       <input
-                        className="w-[100px] rounded-full border-grayDK px-5 text-center"
+                        className="border-grayDK w-[100px] rounded-full px-5 text-center"
                         type="text"
                         name="floor"
                         placeholder="5 / 6"
@@ -454,7 +455,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Honoraires de location</p>
                       <div className="relative flex w-[100px] items-center font-bold">
                         <input
-                          className="w-full rounded-full border-grayDK px-5"
+                          className="border-grayDK w-full rounded-full px-5"
                           min="0"
                           type="number"
                           name="rental_fees"
@@ -477,7 +478,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Durée du bail</p>
                       <div className="relative flex w-[100px] items-center font-bold">
                         <input
-                          className="w-full rounded-full border-grayDK px-5"
+                          className="border-grayDK w-full rounded-full px-5"
                           min="0"
                           type="number"
                           name="lease_term"
@@ -491,7 +492,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Dépôt de garantie</p>
                       <div className="relative flex w-[100px] items-center font-bold">
                         <input
-                          className="w-full rounded-full border-grayDK px-5"
+                          className="border-grayDK w-full rounded-full px-5"
                           min="0"
                           type="number"
                           name="security_deposit"
@@ -524,7 +525,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                     <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Type de charges</p>
                       <input
-                        className="w-fit rounded-full border-grayDK px-5 text-center"
+                        className="border-grayDK w-fit rounded-full px-5 text-center"
                         type="text"
                         name="charges_types"
                         placeholder="Provision"
@@ -1133,7 +1134,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                     <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Nature du chauffage</p>
                       <input
-                        className="w-fit rounded-full border-grayDK px-5 text-center"
+                        className="border-grayDK w-fit rounded-full px-5 text-center"
                         type="text"
                         name="heating_system"
                         placeholder="Fioul"
@@ -1144,7 +1145,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                     <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Type de chauffage</p>
                       <input
-                        className="w-fit rounded-full border-grayDK px-5 text-center"
+                        className="border-grayDK w-fit rounded-full px-5 text-center"
                         type="text"
                         name="type_of_heating"
                         placeholder="Collectif"
@@ -1162,7 +1163,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Lettre</p>
 
                             <input
-                              className="w-fit rounded-full border-grayDK px-5 text-center"
+                              className="border-grayDK w-fit rounded-full px-5 text-center"
                               type="text"
                               name="consumption_letter"
                               placeholder="C"
@@ -1179,7 +1180,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>kWh/m2.an</p>
 
                             <input
-                              className="w-fit rounded-full border-grayDK px-5 text-center"
+                              className="border-grayDK w-fit rounded-full px-5 text-center"
                               type="number"
                               name="consumption_number"
                               placeholder="230"
@@ -1205,7 +1206,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Lettre</p>
 
                             <input
-                              className="w-fit rounded-full border-grayDK px-5 text-center"
+                              className="border-grayDK w-fit rounded-full px-5 text-center"
                               type="text"
                               name="emission_letter"
                               placeholder="D"
@@ -1222,7 +1223,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>kg CO2/m2.an</p>
 
                             <input
-                              className="w-fit rounded-full border-grayDK px-5 text-center"
+                              className="border-grayDK w-fit rounded-full px-5 text-center"
                               type="number"
                               name="emission_number"
                               placeholder="38"
@@ -1262,7 +1263,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Intensité sonore fenêtres ouvertes</p>
                       <div className="relative flex w-[100px] items-center font-bold">
                         <input
-                          className="w-full rounded-full border-grayDK px-5"
+                          className="border-grayDK w-full rounded-full px-5"
                           min="0"
                           type="number"
                           name="sound_intensity_with_windows_open"
@@ -1281,7 +1282,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Intensité sonore fenêtres fermées</p>
                       <div className="relative flex w-[100px] items-center font-bold">
                         <input
-                          className="w-full rounded-full border-grayDK px-5"
+                          className="border-grayDK w-full rounded-full px-5"
                           min="0"
                           type="number"
                           name="sound_intensity_with_windows_closed"
@@ -1307,7 +1308,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                     <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Orientation principale</p>
                       <input
-                        className="w-fit rounded-full border-grayDK px-5 text-center"
+                        className="border-grayDK w-fit rounded-full px-5 text-center"
                         type="text"
                         name="main_orientation"
                         placeholder="280° - Ouest"
@@ -1319,7 +1320,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Nombre de fenêtres</p>
                       <div className="relative flex w-[80px] items-center font-bold">
                         <input
-                          className="w-full rounded-full border-grayDK px-5 text-center"
+                          className="border-grayDK w-full rounded-full px-5 text-center"
                           min="0"
                           type="number"
                           name="num_of_windows"
@@ -1351,7 +1352,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                     <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                       <p>Nature du vis-à-vis</p>
                       <input
-                        className="w-fit rounded-full border-grayDK px-5 text-center"
+                        className="border-grayDK w-fit rounded-full px-5 text-center"
                         type="text"
                         name="opposite_side_nature"
                         placeholder="Rue"
@@ -1363,7 +1364,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Hauteur sous plafond</p>
                       <div className="relative flex w-[100px] items-center">
                         <input
-                          className="w-full rounded-full border-grayDK px-5"
+                          className="border-grayDK w-full rounded-full px-5"
                           min="0"
                           type="number"
                           name="ceiling_height"
@@ -1380,7 +1381,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Distance au vis-à-vis</p>
                       <div className="relative flex w-[100px] items-center">
                         <input
-                          className="w-full rounded-full border-grayDK px-5"
+                          className="border-grayDK w-full rounded-full px-5"
                           min="0"
                           type="number"
                           name="distance_from_opposite_side"
@@ -1396,7 +1397,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                     <TableCell className="flex w-full items-center justify-between font-medium">
                       <p>Étage</p>
                       <input
-                        className="w-[100px] rounded-full border-grayDK px-5 text-center"
+                        className="border-grayDK w-[100px] rounded-full px-5 text-center"
                         type="text"
                         name="floor"
                         placeholder="5 / 6"
@@ -1417,7 +1418,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Taux d'humidité</p>
                       <div className="relative flex w-[100px] items-center">
                         <input
-                          className="w-full rounded-full border-grayDK px-5"
+                          className="border-grayDK w-full rounded-full px-5"
                           min="0"
                           type="number"
                           name="Taux d'humidité"
@@ -1478,7 +1479,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="space-y-2">
                         <p>Ligne</p>
                         <input
-                          className="w-[70px] rounded-full border-grayDK px-5 text-center"
+                          className="border-grayDK w-[70px] rounded-full px-5 text-center"
                           min="0"
                           type="text"
                           name="metro_line"
@@ -1490,7 +1491,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="space-y-2">
                         <p>Station</p>
                         <input
-                          className="w-fit rounded-full border-grayDK px-5"
+                          className="border-grayDK w-fit rounded-full px-5"
                           type="text"
                           name="metro_station"
                           placeholder="Rambuteau"
@@ -1502,7 +1503,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         <p>Distance</p>
                         <div className="relative flex w-[100px] items-center">
                           <input
-                            className="w-full rounded-full border-grayDK px-5"
+                            className="border-grayDK w-full rounded-full px-5"
                             min="0"
                             type="number"
                             name="metro_distance"
@@ -1516,7 +1517,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
 
                       <button
                         onClick={() => setNearbyTransports((curr) => [...curr, { type: PropertyTransportTypes.METRO, ...metro }])}
-                        className="mr-5 font-bold text-greenDK"
+                        className="text-greenDK mr-5 font-bold"
                       >
                         Ajouter
                       </button>
@@ -1560,7 +1561,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="space-y-2">
                         <p>Ligne</p>
                         <input
-                          className="w-[70px] rounded-full border-grayDK px-5 text-center"
+                          className="border-grayDK w-[70px] rounded-full px-5 text-center"
                           min="0"
                           type="text"
                           name="bus_line"
@@ -1572,7 +1573,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="space-y-2">
                         <p>Station</p>
                         <input
-                          className="w-fit rounded-full border-grayDK px-5"
+                          className="border-grayDK w-fit rounded-full px-5"
                           type="text"
                           name="bus_station"
                           placeholder="Rambuteau"
@@ -1584,7 +1585,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         <p>Distance</p>
                         <div className="relative flex w-[100px] items-center">
                           <input
-                            className="w-full rounded-full border-grayDK px-5"
+                            className="border-grayDK w-full rounded-full px-5"
                             min="0"
                             type="number"
                             name="bus_distance"
@@ -1598,7 +1599,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
 
                       <button
                         onClick={() => setNearbyTransports((curr) => [...curr, { type: PropertyTransportTypes.BUS, ...bus }])}
-                        className="mr-5 font-bold text-greenDK"
+                        className="text-greenDK mr-5 font-bold"
                       >
                         Ajouter
                       </button>
@@ -1646,7 +1647,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="space-y-2">
                         <p>Type</p>
                         <input
-                          className="w-[100px] rounded-full border-grayDK px-5 text-center"
+                          className="border-grayDK w-[100px] rounded-full px-5 text-center"
                           type="text"
                           name="train_type"
                           placeholder="RER"
@@ -1657,7 +1658,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="space-y-2">
                         <p>Ligne</p>
                         <input
-                          className="w-[70px] rounded-full border-grayDK px-5 text-center"
+                          className="border-grayDK w-[70px] rounded-full px-5 text-center"
                           min="0"
                           type="text"
                           name="train_line"
@@ -1669,7 +1670,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="space-y-2">
                         <p>Station</p>
                         <input
-                          className="w-fit rounded-full border-grayDK px-5"
+                          className="border-grayDK w-fit rounded-full px-5"
                           type="text"
                           name="train_station"
                           placeholder="Châtelet–Les Halles"
@@ -1681,7 +1682,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         <p>Distance</p>
                         <div className="relative flex w-[100px] items-center">
                           <input
-                            className="w-full rounded-full border-grayDK px-5"
+                            className="border-grayDK w-full rounded-full px-5"
                             min="0"
                             type="number"
                             name="train_distance"
@@ -1695,7 +1696,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
 
                       <button
                         onClick={() => setNearbyTransports((curr) => [...curr, { type: PropertyTransportTypes.TRAIN, ...train }])}
-                        className="mr-5 font-bold text-greenDK"
+                        className="text-greenDK mr-5 font-bold"
                       >
                         Ajouter
                       </button>
@@ -1707,27 +1708,27 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
           </section>
         </div>
         <div className=" sticky top-0 min-w-[350px]">
-          <Card className="w-full space-y-5 p-5 shadow-shadowDK">
+          <Card className="shadow-shadowDK w-full space-y-5 p-5">
             {propertyData?.published ? (
               <a
                 href={`/appartements/${propertyData?.webpage_slug}`}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="block w-full rounded-full bg-greenDK py-3 text-center text-white"
+                className="bg-greenDK block w-full rounded-full py-3 text-center text-white"
               >
                 Voir le logement
               </a>
             ) : null}
             <button
               className={classNames(
-                "w-full rounded-full bg-greenDK py-3 text-white",
+                "bg-greenDK w-full rounded-full py-3 text-white",
                 propertyData?.published ? "bg-orangeDK text-white" : "bg-greenDK text-white",
               )}
               onClick={publishProperty}
             >
               {propertyData?.published ? "Dépublier" : "Publier"}
             </button>
-            <button className={classNames("w-full rounded-full bg-greenDK py-3 text-white")} onClick={updateProperty}>
+            <button className={classNames("bg-greenDK w-full rounded-full py-3 text-white")} onClick={updateProperty}>
               Mettre à jour
             </button>
           </Card>

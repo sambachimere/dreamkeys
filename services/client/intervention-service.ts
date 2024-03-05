@@ -162,7 +162,7 @@ export async function uploadInterventionFiles(interventionId: string, file: File
       {
         upsert: true, //
         contentType: "application/pdf",
-      }
+      },
     );
 
   if (uploadError) {
@@ -250,7 +250,7 @@ export async function uploadQuotationFiles(interventionId: string, file: File, f
       {
         upsert: true, //
         contentType: "application/pdf",
-      }
+      },
     );
 
   if (uploadError) {
@@ -316,7 +316,7 @@ export async function uploadRealisationMediasFiles(interventionId: string, file:
       {
         upsert: true, //
         contentType: "application/pdf",
-      }
+      },
     );
 
   if (uploadError) {
@@ -382,7 +382,7 @@ export async function uploadBillFile(interventionId: string, file: File, filenam
       {
         upsert: true, //
         contentType: "application/pdf",
-      }
+      },
     );
 
   if (uploadError) {

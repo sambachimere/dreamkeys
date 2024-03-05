@@ -65,8 +65,8 @@ export function BankDetailsAndSubscriptions({ session, profile, signedMandatesWi
 
   return (
     <>
-      <div className="sm:flex justify-start items-start gap-5">
-        <div className="w-full flex flex-col">
+      <div className="items-start justify-start gap-5 sm:flex">
+        <div className="flex w-full flex-col">
           {userSignedMandatesWithProperties.length > 0 ? (
             userSignedMandatesWithProperties?.map((userSignedMandateWithProperties, i) => (
               <MandateInformations
@@ -77,10 +77,10 @@ export function BankDetailsAndSubscriptions({ session, profile, signedMandatesWi
             ))
           ) : (
             <div className="flex flex-col gap-5">
-              <div className="flex items-center justify-between py-3 px-3 cursor-pointer border-b border-grayDK">
+              <div className="flex cursor-pointer items-center justify-between border-b border-grayDK px-3 py-3">
                 <div className="space-y-2">
                   <p className="text-black">Aucun mandat signé ou validé par votre gestionnaire</p>
-                  <button onClick={() => setOpenContactModal(true)} className="px-4 py-2 bg-greenDK text-white rounded-full">
+                  <button onClick={() => setOpenContactModal(true)} className="rounded-full bg-greenDK px-4 py-2 text-white">
                     Contacter un conseiller DreamKeys
                   </button>
                 </div>
@@ -88,11 +88,11 @@ export function BankDetailsAndSubscriptions({ session, profile, signedMandatesWi
             </div>
           )}
         </div>
-        <div className="shadow-shadowDK rounded-[8px] sm:w-3/4">
-          <div className="p-5 space-y-5">
+        <div className="rounded-[8px] shadow-shadowDK sm:w-3/4">
+          <div className="space-y-5 p-5">
             <div>
-              <p className="text-greenDK text-xl">Notre devoir de conseil</p>
-              <p className="text-greenDK text-xl">Situation économique et augmentation des impayés locataires</p>
+              <p className="text-xl text-greenDK">Notre devoir de conseil</p>
+              <p className="text-xl text-greenDK">Situation économique et augmentation des impayés locataires</p>
             </div>
             <p>
               Dans cette période économique marquée par une forte inflation, le nombre d'impayés augmente rapidement, atteignant
@@ -102,7 +102,7 @@ export function BankDetailsAndSubscriptions({ session, profile, signedMandatesWi
 
             <Dialog>
               <DialogTrigger asChild>
-                <button className="px-4 py-3 bg-greenDK text-white rounded-full mt-5 w-full">Je me renseigne</button>
+                <button className="mt-5 w-full rounded-full bg-greenDK px-4 py-3 text-white">Je me renseigne</button>
               </DialogTrigger>
               <DialogContent className="">
                 <ModalUnpaidRentInsurance />
@@ -112,7 +112,7 @@ export function BankDetailsAndSubscriptions({ session, profile, signedMandatesWi
         </div>
       </div>
       <div className="flex justify-end">
-        <button onClick={updateProfile} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+        <button onClick={updateProfile} className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
           {loading ? "Enregistrement en cours..." : "Enregistrer les préférences"}
         </button>
       </div>
@@ -164,7 +164,7 @@ function MandateInformations({ mandateWithProperties, session }) {
 
   return (
     <div className="flex flex-col">
-      <div className="flex items-center justify-between py-3 px-3 cursor-pointer border-b border-grayDK">
+      <div className="flex cursor-pointer items-center justify-between border-b border-grayDK px-3 py-3">
         <div className="space-y-1">
           <p className="text-black">Mandat n° {mandateWithProperties.mandate_id}</p>
           <p className="text-sm">
@@ -189,7 +189,7 @@ function MandateInformations({ mandateWithProperties, session }) {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="flex items-center justify-between py-3 px-3 cursor-pointer border-b border-grayDK bg-grayDK/20">
+      <div className="flex cursor-pointer items-center justify-between border-b border-grayDK bg-grayDK/20 px-3 py-3">
         <div className="space-y-1">
           <p className="text-black">IBAN</p>
           <p className="text-sm">{mandateWithProperties.mandate_details.iban}</p>
@@ -212,7 +212,7 @@ function MandateInformations({ mandateWithProperties, session }) {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="flex items-center justify-between py-3 px-3 cursor-pointer border-b border-grayDK bg-grayDK/20">
+      <div className="flex cursor-pointer items-center justify-between border-b border-grayDK bg-grayDK/20 px-3 py-3">
         <div className="space-y-1">
           <p className="text-black">Recherche de locataire</p>
           <p className="text-sm">
@@ -237,12 +237,12 @@ function MandateInformations({ mandateWithProperties, session }) {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="flex items-center justify-between py-3 px-3 cursor-pointer border-b border-grayDK bg-grayDK/20">
+      <div className="flex cursor-pointer items-center justify-between border-b border-grayDK bg-grayDK/20 px-3 py-3">
         <div className="space-y-1">
           <p className="text-black">Gestion locative</p>
           <p className="text-sm">
             {displayRentalManagementServiceDescription(
-              mandateWithProperties.mandate_details.quote_complete_rental_management_service
+              mandateWithProperties.mandate_details.quote_complete_rental_management_service,
             )}
           </p>
         </div>
@@ -264,12 +264,12 @@ function MandateInformations({ mandateWithProperties, session }) {
           </DialogContent>
         </Dialog>
       </div>
-      <div className="flex items-center justify-between py-3 px-3 cursor-pointer border-b border-grayDK bg-grayDK/20">
+      <div className="flex cursor-pointer items-center justify-between border-b border-grayDK bg-grayDK/20 px-3 py-3">
         <div className="space-y-1">
           <p className="text-black">Assurance Loyers Impayés</p>
           <p className="text-sm">
             {displayUnpaidRentInsuranceServiceDescription(
-              mandateWithProperties.mandate_details.quote_unpaid_rent_insurance_service
+              mandateWithProperties.mandate_details.quote_unpaid_rent_insurance_service,
             )}
           </p>
         </div>
@@ -350,9 +350,9 @@ function MandateDialogDetails({ mandateWithProperties, session, closeDialog }) {
   }
 
   return (
-    <div className="w-full h-full">
+    <div className="h-full w-full">
       <div className="text-center">
-        <p className="text-xl font-semibold mb-3">Mandat n°{mandateWithProperties.mandate_id}</p>
+        <p className="mb-3 text-xl font-semibold">Mandat n°{mandateWithProperties.mandate_id}</p>
       </div>
       <div className="px-3 py-5 text-sm sm:text-base">
         <div className="flex flex-col gap-10">
@@ -369,21 +369,21 @@ function MandateDialogDetails({ mandateWithProperties, session, closeDialog }) {
                         href={`/user/owner/properties/${property.property_id}`}
                         key={`property-${property.address}-${property.property_id}`}
                         className={classNames(
-                          "flex gap-7 items-center justify-between border-t px-4",
-                          i < mandateWithProperties.properties.length - 1 ? "py-4" : "pt-4"
+                          "flex items-center justify-between gap-7 border-t px-4",
+                          i < mandateWithProperties.properties.length - 1 ? "py-4" : "pt-4",
                         )}
                       >
-                        <div className="w-40 flex items-center justify-center">
+                        <div className="flex w-40 items-center justify-center">
                           {/* {property.property_medias?.length === 0 || !property.property_medias ? ( */}
                           {property.property_medias?.length === 0 || !property.property_medias ? (
-                            <div className="flex flex-col items-center text-grayDK text-center">
+                            <div className="flex flex-col items-center text-center text-grayDK">
                               <Cog6ToothIcon className="h-6 w-6 shrink-0 text-grayDK" aria-hidden="true" />
                               <h3 className="text-xs">Annonce en cours de création par DreamKeys</h3>
                             </div>
                           ) : (
                             <Image
                               src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
-                              className="h-full aspect-[4/3] object-cover"
+                              className="aspect-[4/3] h-full object-cover"
                               alt=""
                               width={500}
                               height={500}
@@ -393,9 +393,9 @@ function MandateDialogDetails({ mandateWithProperties, session, closeDialog }) {
 
                         <div className="w-full">
                           {property.published ? (
-                            <p className="px-2 py-1 bg-greenDK/20 text-greenDK w-fit">Complet</p>
+                            <p className="w-fit bg-greenDK/20 px-2 py-1 text-greenDK">Complet</p>
                           ) : (
-                            <p className="px-2 py-1 bg-orangeDK/20 text-orangeDK w-fit">À compléter</p>
+                            <p className="w-fit bg-orangeDK/20 px-2 py-1 text-orangeDK">À compléter</p>
                           )}
                           <p>
                             {property.number_of_rooms === "1" ? "Studio" : "T" + property.number_of_rooms} - {property.surface}m2
@@ -446,12 +446,12 @@ function MandateDialogDetails({ mandateWithProperties, session, closeDialog }) {
               onChange={(e) => setPassword(e.target.value)}
               className="col-span-3 text-sm sm:text-base"
             />
-            {passwordError && <p className="text-red-500 text-sm">Mot de passe incorrect</p>}
+            {passwordError && <p className="text-sm text-red-500">Mot de passe incorrect</p>}
           </div>
         </div>
       </div>
-      <div className="px-4 w-full border-t pt-5">
-        <button onClick={updateMandate} className="py-3 bg-greenDK text-white rounded-full w-full">
+      <div className="w-full border-t px-4 pt-5">
+        <button onClick={updateMandate} className="w-full rounded-full bg-greenDK py-3 text-white">
           {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
         </button>
       </div>
@@ -462,7 +462,7 @@ function MandateDialogDetails({ mandateWithProperties, session, closeDialog }) {
 function TenantSearchServiceDialogDetails({ mandateWithProperties, session, closeDialog }) {
   const [loading, setLoading] = useState(false);
   const [tenantSearchService, setTenantSearchService] = useState(
-    mandateWithProperties.mandate_details.quote_tenant_search_service
+    mandateWithProperties.mandate_details.quote_tenant_search_service,
   );
 
   // useEffect(() => {
@@ -516,9 +516,9 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
   }
 
   return (
-    <div className="w-full h-full">
+    <div className="h-full w-full">
       <div className="text-center">
-        <p className="text-xl font-semibold mb-3">Recherche de locataire</p>
+        <p className="mb-3 text-xl font-semibold">Recherche de locataire</p>
       </div>
       <div className="px-3 py-5 text-sm sm:text-base">
         <div className="flex flex-col gap-5">
@@ -533,7 +533,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                     <ScrollArea className="h-[300px]">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Définition de votre projet avec un expert</strong> par mail et par rendez-vous téléphonique
@@ -542,7 +542,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Réalisation des diagnostics obligatoires</strong>
@@ -554,7 +554,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Reportage professionnel de votre logement</strong> (photos, vidéos HD, visite virtuelle)
@@ -567,7 +567,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Diffusion de votre annonce</strong> sur les plus grandes plateformes immobilières et à nos
@@ -580,7 +580,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Mise à disposition d’un point relais</strong> pour déposer vos clés à proximité de votre
@@ -589,17 +589,17 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <p className="leading-relaxed">
-                            <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                            <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                             <strong>Mise à disposition d’un coursier</strong> pour nous remettre vos clés où vous le désirez
                           </p>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>Si votre bien n’est pas en état d’être loué,</strong> DreamKeys peut se charger de sa remise
                               en état (travaux et ameublement) avant votre première location
                             </p>
@@ -610,10 +610,10 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>En cas de logement neuf en VEFA uniquement :</strong> représentation du propriétaire à la
                               livraison du bien.
                             </p>
@@ -631,7 +631,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                     <ScrollArea className="h-[300px]">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Un boost offert sur SeLoger, leader des plateformes immobilières en ligne</strong>
@@ -643,7 +643,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Annonce sur DreamKeys.com (~ 200 000 visites en ligne / mois)</strong>
@@ -651,7 +651,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Réalisation des diagnostics obligatoires</strong>
@@ -659,7 +659,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Reportage professionnel de votre logement (photos, vidéos HD, visite virtuelle)</strong>
@@ -667,10 +667,10 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>
                                 Diffusion de votre annonce sur les plus grandes plateformes immobilières et à nos réseaux
                                 partenaires (expatriés, entreprises, universités)
@@ -679,10 +679,10 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>
                                 Mise en avant de votre annonce sur nos emplacements les plus premiums sur DreamKeys.com
                               </strong>
@@ -701,7 +701,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                     <ScrollArea className="">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Dépôt des candidatures 7/7j et 24/24h</strong>
@@ -713,7 +713,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Vérification des dossiers des candidats</strong> par nos équipes et nos algorithmes de
@@ -723,7 +723,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Proposition du meilleur profil locataire, soumise à votre validation finale</strong>
@@ -746,7 +746,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                     <ScrollArea className="h-fit">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Rédaction et signature des actes de caution solidaires et des baux</strong>
@@ -758,7 +758,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Mise en place des garanties locataires</strong> (cautions solidaires, Garantie Loyer Impayé,
@@ -767,7 +767,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Réalisation d’un état des lieux d’entrée digital complet avec photos</strong>
@@ -795,22 +795,22 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                 onValueChange={(value) => {
                   setTenantSearchService(value);
                 }}
-                className="flex flex-col gap-5 mt-5"
+                className="mt-5 flex flex-col gap-5"
               >
                 <div className="flex items-center space-x-4">
                   <RadioGroupItem
                     value={DreamKeysServicesStates.NOT_CHOSEN}
                     id="r1"
-                    className="w-5 h-5 border-grayDK"
+                    className="h-5 w-5 border-grayDK"
                     disabled={notChosenIsNotSelectable()}
                   />
                   <Label
                     htmlFor="r1"
                     className={classNames(
                       tenantSearchService === DreamKeysServicesStates.NOT_CHOSEN
-                        ? "text-greenDK border border-greenDK"
-                        : "text-grayDK border border-grayDK",
-                      "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 px-2 py-1"
+                        ? "border border-greenDK text-greenDK"
+                        : "border border-grayDK text-grayDK",
+                      "px-2 py-1 text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
                     )}
                   >
                     Ne pas souscrire
@@ -818,15 +818,15 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                 </div>
                 <hr />
                 <div className="flex items-center space-x-4">
-                  <RadioGroupItem value={DreamKeysServicesStates.STANDARD} id="r2" className="w-5 h-5 border-greenDK" />
+                  <RadioGroupItem value={DreamKeysServicesStates.STANDARD} id="r2" className="h-5 w-5 border-greenDK" />
                   <div className="flex flex-col gap-1">
                     <Label
                       htmlFor="r2"
                       className={classNames(
                         tenantSearchService === DreamKeysServicesStates.STANDARD
-                          ? "text-greenDK border border-greenDK"
-                          : "text-grayDK border border-grayDK",
-                        "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 px-2 py-1 w-fit"
+                          ? "border border-greenDK text-greenDK"
+                          : "border border-grayDK text-grayDK",
+                        "w-fit px-2 py-1 text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
                       )}
                     >
                       Offre Standard
@@ -834,7 +834,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                     <p
                       className={classNames(
                         tenantSearchService === DreamKeysServicesStates.STANDARD ? "text-muted-foreground" : "text-grayDK",
-                        "text-sm"
+                        "text-sm",
                       )}
                     >
                       75 % du loyer charges comprises TTC / location
@@ -846,7 +846,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                   <RadioGroupItem
                     value={DreamKeysServicesStates.PREMIUM}
                     id="r3"
-                    className="w-5 h-5 border-greenDK"
+                    className="h-5 w-5 border-greenDK"
                     disabled={standardIsNotSelectable()}
                   />
                   <div className="flex flex-col gap-1">
@@ -854,9 +854,9 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                       htmlFor="r3"
                       className={classNames(
                         tenantSearchService === DreamKeysServicesStates.PREMIUM
-                          ? "text-greenDK border border-greenDK"
-                          : "text-grayDK border border-grayDK",
-                        "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 px-2 py-1 w-fit"
+                          ? "border border-greenDK text-greenDK"
+                          : "border border-grayDK text-grayDK",
+                        "w-fit px-2 py-1 text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
                       )}
                     >
                       Offre Premium
@@ -864,7 +864,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                     <p
                       className={classNames(
                         tenantSearchService === DreamKeysServicesStates.PREMIUM ? "text-muted-foreground" : "text-grayDK",
-                        "text-sm"
+                        "text-sm",
                       )}
                     >
                       100 % du loyer charges comprises TTC / location
@@ -873,7 +873,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
                 </div>
               </RadioGroup>
               {/* {tenantSearchService !== DreamKeysServicesStates.PREMIUM ? ( */}
-              <p className="text-sm pt-5 mt-4 border-t">
+              <p className="mt-4 border-t pt-5 text-sm">
                 En optant pour une offre premium, vous vous engagez sur cette nouvelle offre
                 <strong>pour un minimum de 12 mois</strong>
               </p>
@@ -882,8 +882,8 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
           </div>
         </div>
       </div>
-      <div className="px-4 w-full border-t pt-5">
-        <button onClick={updateMandate} className="py-3 bg-greenDK text-white rounded-full w-full">
+      <div className="w-full border-t px-4 pt-5">
+        <button onClick={updateMandate} className="w-full rounded-full bg-greenDK py-3 text-white">
           {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
         </button>
       </div>
@@ -894,7 +894,7 @@ function TenantSearchServiceDialogDetails({ mandateWithProperties, session, clos
 function RentalManagementServiceDialogDetails({ mandateWithProperties, session, closeDialog }) {
   const [loading, setLoading] = useState(false);
   const [rentalManagementService, setRentalManagementService] = useState(
-    mandateWithProperties.mandate_details.quote_complete_rental_management_service
+    mandateWithProperties.mandate_details.quote_complete_rental_management_service,
   );
 
   // useEffect(() => {
@@ -948,9 +948,9 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
   }
 
   return (
-    <div className="w-full h-full">
+    <div className="h-full w-full">
       <div className="text-center">
-        <p className="text-xl font-semibold mb-3">Gestion locative</p>
+        <p className="mb-3 text-xl font-semibold">Gestion locative</p>
       </div>
       <div className="px-3 py-5 text-sm sm:text-base">
         <div className="flex flex-col gap-5">
@@ -965,7 +965,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                     <ScrollArea className="h-[300px]">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Mise en place d’une relation de confiance</strong> avec un interlocuteur DreamKeys dédié
@@ -975,7 +975,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Avis d’échéance, quittance, révision des loyers et régularisation des charges</strong>
@@ -984,7 +984,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Aide à la déclaration fiscale,</strong> assistance pour les formalités administratives, mise
@@ -993,7 +993,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Encaissement et reversement mensuel des loyers en 7 jours ouvrés</strong>
@@ -1002,7 +1002,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Espace en ligne</strong> pour suivre vos flux financiers en temps réel
@@ -1014,7 +1014,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Exportation de vos comptes, encaissements et décaissements au format Excel</strong>
@@ -1022,7 +1022,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Vérification de la conformité des différentes assurances</strong> (propriétaires et
@@ -1031,7 +1031,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Déclaration des nouveaux locataires</strong> au Trésor Public
@@ -1044,38 +1044,38 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <p className="leading-relaxed">
                             <strong>Traitement des dépôts de garantie</strong> (reversés directement au propriétaire)
                           </p>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <p className="leading-relaxed">
                             <strong>Relation avec le syndic</strong> en cas d’incident dans le logement
                           </p>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <p className="leading-relaxed">
                             <strong>Gestion des avenants</strong>
                           </p>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>Gestion et paiement des charges</strong> de copropriété
                             </p>
                             <p>Indication des fonds travaux pris, modificatifs et réception des décomptes annuels de charges.</p>
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>
                                 Prise en compte de votre régime fiscal et création d'un document d'aide à la déclaration d'impôt.
                                 Pour les régimes le nécessitant, mise en relation avec un expert comptable à un tarif préférentiel
@@ -1095,7 +1095,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                     <ScrollArea className="">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Réseau d’artisans professionnels</strong> et sélectionnés par nos soins
@@ -1103,7 +1103,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Gestion de la relation avec les compagnies d’assurance en cas de sinistre</strong> (dégât
@@ -1112,7 +1112,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Gestion des travaux jusqu’à 2 000 € TTC avec votre accord</strong>
@@ -1124,10 +1124,10 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>Suivi et réception de chantiers supérieurs à 2 000 € TTC,</strong> sans frais additionnels
                             </p>
                           </div>
@@ -1144,7 +1144,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                     <ScrollArea className="">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Relances simples (email et téléphone) puis relances par lettre recommandée</strong>
@@ -1152,7 +1152,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>
@@ -1163,10 +1163,10 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>Gestion intégrale des contentieux de loyer :</strong> huissier, commandement de payer,
                               assignation et présence au tribunal
                             </p>
@@ -1184,10 +1184,10 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                     <ScrollArea className="h-[300px]">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong> Bénéficiez de réductions dans notre réseau de partenaires</strong>
                             </p>
                             <div>
@@ -1210,20 +1210,20 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>Accompagnement investisseur :</strong> recevez en avant-première les annonces des membres
                               vendant leur logement
                             </p>
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>
                                 Faites bénéficier à votre locataire de réductions partenaires (électricité, gaz, assurance MRH, …)
                               </strong>
@@ -1231,10 +1231,10 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[10px]" />
+                          <div className="mt-[10px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
-                              <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-xs">Premium</span>{" "}
+                              <span className="bg-greenDK/[0.2] px-2 py-1 text-xs text-greenDK">Premium</span>{" "}
                               <strong>En cas de départ de votre locataire en moins de 6 mois :</strong> nouvelle mise en location
                               offerte
                             </p>
@@ -1256,22 +1256,22 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                 onValueChange={(value) => {
                   setRentalManagementService(value);
                 }}
-                className="flex flex-col gap-5 mt-5"
+                className="mt-5 flex flex-col gap-5"
               >
                 <div className="flex items-center space-x-4">
                   <RadioGroupItem
                     value={DreamKeysServicesStates.NOT_CHOSEN}
                     id="r1"
-                    className="w-5 h-5 border-grayDK"
+                    className="h-5 w-5 border-grayDK"
                     disabled={notChosenIsNotSelectable()}
                   />
                   <Label
                     htmlFor="r1"
                     className={classNames(
                       rentalManagementService === DreamKeysServicesStates.NOT_CHOSEN
-                        ? "text-greenDK border border-greenDK"
-                        : "text-grayDK border border-grayDK",
-                      "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 px-2 py-1"
+                        ? "border border-greenDK text-greenDK"
+                        : "border border-grayDK text-grayDK",
+                      "px-2 py-1 text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
                     )}
                   >
                     Ne pas souscrire
@@ -1282,7 +1282,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                   <RadioGroupItem
                     value={DreamKeysServicesStates.STANDARD}
                     id="r2"
-                    className="w-5 h-5 border-greenDK"
+                    className="h-5 w-5 border-greenDK"
                     disabled={standardIsNotSelectable()}
                   />
                   <div className="flex flex-col gap-1">
@@ -1290,9 +1290,9 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                       htmlFor="r2"
                       className={classNames(
                         rentalManagementService === DreamKeysServicesStates.STANDARD
-                          ? "text-greenDK border border-greenDK"
-                          : "text-grayDK border border-grayDK",
-                        "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 px-2 py-1 w-fit"
+                          ? "border border-greenDK text-greenDK"
+                          : "border border-grayDK text-grayDK",
+                        "w-fit px-2 py-1 text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
                       )}
                     >
                       Offre Standard
@@ -1300,7 +1300,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                     <p
                       className={classNames(
                         rentalManagementService === DreamKeysServicesStates.STANDARD ? "text-muted-foreground" : "text-grayDK",
-                        "text-sm"
+                        "text-sm",
                       )}
                     >
                       3.9 % du loyer charges comprises TTC / mois
@@ -1309,15 +1309,15 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                 </div>
                 <hr />
                 <div className="flex items-center space-x-4">
-                  <RadioGroupItem value={DreamKeysServicesStates.PREMIUM} id="r3" className="w-5 h-5 border-greenDK" />
+                  <RadioGroupItem value={DreamKeysServicesStates.PREMIUM} id="r3" className="h-5 w-5 border-greenDK" />
                   <div className="flex flex-col gap-1">
                     <Label
                       htmlFor="r3"
                       className={classNames(
                         rentalManagementService === DreamKeysServicesStates.PREMIUM
-                          ? "text-greenDK border border-greenDK"
-                          : "text-grayDK border border-grayDK",
-                        "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 px-2 py-1 w-fit"
+                          ? "border border-greenDK text-greenDK"
+                          : "border border-grayDK text-grayDK",
+                        "w-fit px-2 py-1 text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
                       )}
                     >
                       Offre Premium
@@ -1325,7 +1325,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
                     <p
                       className={classNames(
                         rentalManagementService === DreamKeysServicesStates.PREMIUM ? "text-muted-foreground" : "text-grayDK",
-                        "text-sm"
+                        "text-sm",
                       )}
                     >
                       5,9 % du loyer charges comprises TTC / mois
@@ -1337,8 +1337,8 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
           </div>
         </div>
       </div>
-      <div className="px-4 w-full border-t pt-5">
-        <button onClick={updateMandate} className="py-3 bg-greenDK text-white rounded-full w-full">
+      <div className="w-full border-t px-4 pt-5">
+        <button onClick={updateMandate} className="w-full rounded-full bg-greenDK py-3 text-white">
           {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
         </button>
       </div>
@@ -1349,7 +1349,7 @@ function RentalManagementServiceDialogDetails({ mandateWithProperties, session, 
 function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session, closeDialog }) {
   const [loading, setLoading] = useState(false);
   const [unpaidRentInsurance, setUnpaidRentInsurance] = useState(
-    mandateWithProperties.mandate_details.quote_unpaid_rent_insurance_service
+    mandateWithProperties.mandate_details.quote_unpaid_rent_insurance_service,
   );
 
   // useEffect(() => {
@@ -1392,9 +1392,9 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
   }
 
   return (
-    <div className="w-full h-full">
+    <div className="h-full w-full">
       <div className="text-center">
-        <p className="text-xl font-semibold mb-3">Assurance Loyers Impayés</p>
+        <p className="mb-3 text-xl font-semibold">Assurance Loyers Impayés</p>
       </div>
       <div className="px-3 py-5 text-sm sm:text-base">
         <div className="flex flex-col gap-5">
@@ -1409,7 +1409,7 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                     <ScrollArea className="">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Souscription d'un contrat avec notre partenaire Mila</strong>
@@ -1417,7 +1417,7 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Présentation et validation des dossiers locatifs avec Mila</strong>
@@ -1425,7 +1425,7 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>
@@ -1446,7 +1446,7 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                     <ScrollArea className="">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Loyers impayés :</strong> aucune limite de montant ni de durée (sans franchise)
@@ -1454,7 +1454,7 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Détériorations immobilières :</strong> 10 000€ par sinistre et par lot (sans franchise)
@@ -1462,7 +1462,7 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Protection juridique :</strong> 16 000€ TTC maximum (200€ de franchise)
@@ -1470,7 +1470,7 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Taux d’effort locataire :</strong> maximum 40%
@@ -1493,22 +1493,22 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                 onValueChange={(value) => {
                   setUnpaidRentInsurance(value);
                 }}
-                className="flex flex-col gap-5 mt-5"
+                className="mt-5 flex flex-col gap-5"
               >
                 <div className="flex items-center space-x-4">
                   <RadioGroupItem
                     value={DreamKeysServicesStates.NOT_CHOSEN}
                     id="r1"
-                    className="w-5 h-5 border-grayDK"
+                    className="h-5 w-5 border-grayDK"
                     disabled={notChosenIsNotSelectable()}
                   />
                   <Label
                     htmlFor="r1"
                     className={classNames(
                       unpaidRentInsurance === DreamKeysServicesStates.NOT_CHOSEN
-                        ? "text-greenDK border border-greenDK"
-                        : "text-grayDK border border-grayDK",
-                      "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 px-2 py-1"
+                        ? "border border-greenDK text-greenDK"
+                        : "border border-grayDK text-grayDK",
+                      "px-2 py-1 text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
                     )}
                   >
                     Ne pas souscrire
@@ -1516,15 +1516,15 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                 </div>
                 <hr />
                 <div className="flex items-center space-x-4">
-                  <RadioGroupItem value={DreamKeysServicesStates.STANDARD} id="r2" className="w-5 h-5 border-greenDK" />
+                  <RadioGroupItem value={DreamKeysServicesStates.STANDARD} id="r2" className="h-5 w-5 border-greenDK" />
                   <div className="flex flex-col gap-1">
                     <Label
                       htmlFor="r2"
                       className={classNames(
                         unpaidRentInsurance === DreamKeysServicesStates.STANDARD
-                          ? "text-greenDK border border-greenDK"
-                          : "text-grayDK border border-grayDK",
-                        "text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 px-2 py-1 w-fit"
+                          ? "border border-greenDK text-greenDK"
+                          : "border border-grayDK text-grayDK",
+                        "w-fit px-2 py-1 text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
                       )}
                     >
                       Offre Standard
@@ -1532,7 +1532,7 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
                     <p
                       className={classNames(
                         unpaidRentInsurance === DreamKeysServicesStates.STANDARD ? "text-muted-foreground" : "text-grayDK",
-                        "text-sm"
+                        "text-sm",
                       )}
                     >
                       2.5 % du loyer charges comprises TTC / mois
@@ -1544,8 +1544,8 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
           </div>
         </div>
       </div>
-      <div className="px-4 w-full border-t pt-5">
-        <button onClick={updateMandate} className="py-3 bg-greenDK text-white rounded-full w-full">
+      <div className="w-full border-t px-4 pt-5">
+        <button onClick={updateMandate} className="w-full rounded-full bg-greenDK py-3 text-white">
           {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
         </button>
       </div>
@@ -1555,9 +1555,9 @@ function UnpaidRentInsurancServiceDialogDetails({ mandateWithProperties, session
 
 function ModalUnpaidRentInsurance() {
   return (
-    <div className="w-full h-full">
+    <div className="h-full w-full">
       <div className="text-center">
-        <p className="text-xl font-semibold mb-3">Assurance Loyers Impayés</p>
+        <p className="mb-3 text-xl font-semibold">Assurance Loyers Impayés</p>
       </div>
       <div className="px-3 py-5 text-sm sm:text-base">
         <div className="flex flex-col gap-5">
@@ -1572,7 +1572,7 @@ function ModalUnpaidRentInsurance() {
                     <ScrollArea className="">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Souscription d'un contrat avec notre partenaire Mila</strong>
@@ -1580,7 +1580,7 @@ function ModalUnpaidRentInsurance() {
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Présentation et validation des dossiers locatifs avec Mila</strong>
@@ -1588,7 +1588,7 @@ function ModalUnpaidRentInsurance() {
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>
@@ -1609,7 +1609,7 @@ function ModalUnpaidRentInsurance() {
                     <ScrollArea className="">
                       <div className="flex flex-col gap-5">
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Loyers impayés :</strong> aucune limite de montant ni de durée (sans franchise)
@@ -1617,7 +1617,7 @@ function ModalUnpaidRentInsurance() {
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Détériorations immobilières :</strong> 10 000€ par sinistre et par lot (sans franchise)
@@ -1625,7 +1625,7 @@ function ModalUnpaidRentInsurance() {
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Protection juridique :</strong> 16 000€ TTC maximum (200€ de franchise)
@@ -1633,7 +1633,7 @@ function ModalUnpaidRentInsurance() {
                           </div>
                         </div>
                         <div className="flex items-start gap-3">
-                          <div className="bg-black min-w-[5px] min-h-[5px] rounded-full mt-[9px]" />
+                          <div className="mt-[9px] min-h-[5px] min-w-[5px] rounded-full bg-black" />
                           <div className="space-y-3">
                             <p className="leading-relaxed">
                               <strong>Taux d’effort locataire :</strong> maximum 40%

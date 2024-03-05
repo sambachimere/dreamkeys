@@ -13,9 +13,9 @@ export default function Page() {
   return (
     <>
       <div className="m-5 space-y-10">
-        <h1 className="text-3xl sm:text-5xl font-semibold">Fiscalité et comptabilité</h1>
+        <h1 className="text-3xl font-semibold sm:text-5xl">Fiscalité et comptabilité</h1>
 
-        <div className="border border-greenDK shadow-shadowDK p-5 flex flex-col gap-3">
+        <div className="flex flex-col gap-3 border border-greenDK p-5 shadow-shadowDK">
           <h4 className="text-xl text-greenDK">Offre Gestion locative Premium</h4>
           <p className="text-base">
             Passez à notre nouvelle offre de <strong>Gestion locative Premium</strong>, pour bénéficier d’une aide à la
@@ -25,7 +25,7 @@ export default function Page() {
             onClick={() => {
               setOpenServiceModal(true);
             }}
-            className="text-greenDK text-start underline text-lg"
+            className="text-start text-lg text-greenDK underline"
           >
             Découvrez l'offre Premium
           </button>
@@ -34,7 +34,7 @@ export default function Page() {
         <div>
           <button
             onClick={() => setOpenContactModal(true)}
-            className="px-6 py-4  bg-greenDK text-white rounded-full text-lg w-fit"
+            className="w-fit rounded-full  bg-greenDK px-6 py-4 text-lg text-white"
           >
             En discuter avec un conseiller
           </button>

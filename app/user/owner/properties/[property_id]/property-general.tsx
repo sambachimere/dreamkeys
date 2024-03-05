@@ -71,7 +71,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
 
     if (documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <ExclamationCircleIcon className="h-6" />
           <p>Incomplet</p>
         </div>
@@ -80,7 +80,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
 
     if (documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-yellow-500 border border-yellow-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-yellow-500 px-2 py-2 text-yellow-500">
           <ClockIcon className="h-6" />
           <p>En attente</p>
         </div>
@@ -89,7 +89,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
 
     if (documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <XCircleIcon className="h-6" />
           <p>Rejeté</p>
         </div>
@@ -136,14 +136,14 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
   return (
     <div>
       <div className="mb-5">
-        <p className="text-lg font-semibold mb-2">Statut du logement</p>
+        <p className="mb-2 text-lg font-semibold">Statut du logement</p>
         {property.is_rented ? (
           <>
-            <h1 className="text-greenDK text-lg underline mb-2">
+            <h1 className="mb-2 text-lg text-greenDK underline">
               Votre logement est en location depuis le {formatDate(validatedApplication.application_rental_start_date)}
             </h1>
-            <div className="flex flex-col lg:flex-row gap-4 justify-between">
-              <div className="shadow-shadowDK p-4 rounded-md flex flex-col gap-2 w-full">
+            <div className="flex flex-col justify-between gap-4 lg:flex-row">
+              <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">
                 <p className="text-greenDK">Locataires</p>
                 <Table className="border">
                   <TableHeader>
@@ -170,7 +170,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
                   </TableBody>
                 </Table>
               </div>
-              <div className="shadow-shadowDK p-4 rounded-md flex flex-col gap-2 w-full">
+              <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">
                 <p className="text-greenDK">Garants</p>
                 <Table className="border">
                   <TableHeader>
@@ -200,14 +200,14 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
             </div>
           </>
         ) : (
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-5">
-            <div className="p-5 rounded-[8px] shadow-shadowDK flex flex-col gap-3 justify-between sm:w-[500px]">
+          <div className="flex flex-col gap-3 sm:flex-row sm:gap-5">
+            <div className="flex flex-col justify-between gap-3 rounded-[8px] p-5 shadow-shadowDK sm:w-[500px]">
               <div className="flex justify-between gap-2">
                 <p className="">Statut du dossier</p>
                 <_DocumentStatusBadge />
               </div>
 
-              <div className="grid grid-rows-3 gap-1 py-4 [&>*]:flex [&>*]:items-center text-sm">
+              <div className="grid grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
                 {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 && (
                   <p className="h-full border-l-2 border-orange-500 pl-4">
                     {documentStatusCounts[DocumentStatus.MISSING]} Documents manquants
@@ -227,20 +227,20 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
 
               <div className="flex items-center justify-between">
                 <div onClick={() => {}} className="flex items-center text-greenDK">
-                  <ChevronRightIcon className="w-5 h-5 text-[#24b47e]" />
+                  <ChevronRightIcon className="h-5 w-5 text-[#24b47e]" />
                   <a href="" target="_blank" rel="noopener noreferrer">
                     Voir le mandat
                   </a>
                 </div>
                 <Link
                   href={`/user/owner/properties/${property.property_id}/supporting-documents`}
-                  className="text-white p-3 bg-greenDK rounded-full text-center"
+                  className="rounded-full bg-greenDK p-3 text-center text-white"
                 >
                   Voir les justificatifs
                 </Link>
               </div>
             </div>
-            <div className="p-5 rounded-[8px] shadow-shadowDK sm:w-[500px] flex flex-col gap-3 justify-between">
+            <div className="flex flex-col justify-between gap-3 rounded-[8px] p-5 shadow-shadowDK sm:w-[500px]">
               <div className="flex justify-between gap-2">
                 <p className="">Informations sur le logement</p>
                 <InfosStatusBadge infosStatus={infosStatus} />

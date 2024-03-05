@@ -12,7 +12,7 @@ export function AvatarMenu({ onConnexionClick }) {
   return (
     <div className="relative">
       <div
-        className="border-darkBlueDK flex cursor-pointer items-center justify-between gap-2 rounded-full border-[2px] bg-white p-1 hover:shadow-md"
+        className="flex cursor-pointer items-center justify-between gap-2 rounded-full border-[2px] border-darkBlueDK bg-white p-1 hover:shadow-md"
         onClick={() => {
           setShowMenu(!showMenu);
         }}

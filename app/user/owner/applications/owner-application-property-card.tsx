@@ -16,7 +16,7 @@ export function OwnerApplicationPropertyCard({ property }: PropertyCardProps) {
   function displayApplicationsStatus(pendingCount, refusedCount, validatedCount) {
     if (pendingCount > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-blue-500 border border-blue-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-blue-500 px-2 py-2 text-blue-500">
           <ClockIcon className="h-6" />
           <p>
             {pendingCount} candidature{pendingCount > 1 ? "s" : ""} en attente
@@ -26,7 +26,7 @@ export function OwnerApplicationPropertyCard({ property }: PropertyCardProps) {
     } else if (pendingCount === 0 && validatedCount === 1) {
       return (
         <div>
-          <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-greenDK border border-greenDK rounded-full">
+          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
             <CheckCircleIcon className="h-6" />
             <p>Vous avez accepté une candidature</p>
           </div>
@@ -43,22 +43,22 @@ export function OwnerApplicationPropertyCard({ property }: PropertyCardProps) {
   return (
     <div className="overflow-hidden rounded-lg bg-white shadow-shadowDK">
       <div className="flex flex-col sm:flex-row [&>*]:p-4">
-        <div className="w-full flex flex-col justify-between gap-4 border-b-2">
-          <div className="sm:flex gap-4">
-            <div className="sm:w-64 aspect-[4/3] flex border overflow-hidden">
-              <div className="h-full aspect-[4/3] flex items-center justify-center">
+        <div className="flex w-full flex-col justify-between gap-4 border-b-2">
+          <div className="gap-4 sm:flex">
+            <div className="flex aspect-[4/3] overflow-hidden border sm:w-64">
+              <div className="flex aspect-[4/3] h-full items-center justify-center">
                 <Image
                   src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
                   width={400}
                   height={300}
-                  className="h-full aspect-[4/3] object-cover"
+                  className="aspect-[4/3] h-full object-cover"
                   alt={`Property ${property.address} image`}
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-3 ">
-              <p className="text-greenDK font-semibold text-xl">{property.address}</p>
+              <p className="text-xl font-semibold text-greenDK">{property.address}</p>
 
               <div className="flex flex-col gap-3">
                 <div className="flex gap-2">
@@ -84,7 +84,7 @@ export function OwnerApplicationPropertyCard({ property }: PropertyCardProps) {
 
               <Link
                 href={`/appartements/${property?.webpage_slug}`}
-                className="border border-greenDK px-5 py-2 text-greenDK rounded-full w-full text-center "
+                className="w-full rounded-full border border-greenDK px-5 py-2 text-center text-greenDK "
               >
                 Voir le logement
               </Link>
@@ -92,8 +92,8 @@ export function OwnerApplicationPropertyCard({ property }: PropertyCardProps) {
           </div>
         </div>
 
-        <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
-          <p className="font-semibold text-lg">Informations</p>
+        <div className="flex flex-col justify-between border-b-2 border-lightGrayDK sm:w-1/2 sm:border-l-2">
+          <p className="text-lg font-semibold">Informations</p>
           {displayApplicationsStatus(property?.pending_count, property?.refused_count, property?.validated_count)}
           {/* <p className="font-semibold">Nombres de candidatures en attentes</p> */}
 
@@ -106,7 +106,7 @@ export function OwnerApplicationPropertyCard({ property }: PropertyCardProps) {
 
           <Link
             href={`/user/owner/applications/${property?.webpage_slug}`}
-            className="w-full px-4 py-2 bg-greenDK rounded-full text-white text-center"
+            className="w-full rounded-full bg-greenDK px-4 py-2 text-center text-white"
           >
             Voir les candidatures
           </Link>

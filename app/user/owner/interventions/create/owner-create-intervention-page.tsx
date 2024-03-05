@@ -129,7 +129,7 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
           const uploadedFilePath = await uploadInterventionFiles(
             String(createdIntervention?.intervention_id),
             tmpFile.file,
-            tmpFile.file.name
+            tmpFile.file.name,
           );
 
           const _property_media: MediaWithDescription = {
@@ -141,7 +141,7 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
         } catch (e) {
           console.warn(e);
         }
-      })
+      }),
     );
 
     // temp-error-type-fix?
@@ -167,19 +167,19 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
 
   return (
     <div className="flex flex-col justify-center p-4">
-      <header className="flex flex-col gap-8 mb-6">
+      <header className="mb-6 flex flex-col gap-8">
         <h2 className="text-4xl">Déclarer un incident</h2>
 
-        <Link href="/user/owner/interventions" className="flex items-center text-grayDK hover:text-greenDK -translate-x-1">
+        <Link href="/user/owner/interventions" className="flex -translate-x-1 items-center text-grayDK hover:text-greenDK">
           <ChevronLeftIcon className="w-6" />
           <p className="underline">Retour aux interventions</p>
         </Link>
       </header>
 
       {userProperties.length > 1 ? (
-        <div className="flex flex-col gap-4 mb-8">
+        <div className="mb-8 flex flex-col gap-4">
           <h2 className="text-2xl">Quel est le logement concerné ?</h2>
-          <div className="w-full grid sm:grid-cols-2 gap-8 items-center">
+          <div className="grid w-full items-center gap-8 sm:grid-cols-2">
             {/* Search filter */}
             {/* <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
             <input className="w-full border-none outline-none focus:outline-none" type="text" placeholder="Rechercher..." />
@@ -208,11 +208,11 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
                 key={`property-${property.property_id}`}
                 className={classNames(
                   "overflow-hidden rounded-lg bg-white shadow-shadowDK",
-                  "flex gap-4 p-4 border hover:border-greenDK cursor-pointer",
+                  "flex cursor-pointer gap-4 border p-4 hover:border-greenDK",
                   createInterventionForm?.property_id === property.property_id ? "border-2 border-greenDK" : "",
                   createInterventionForm?.property_id > 0 && createInterventionForm?.property_id !== property.property_id
                     ? "opacity-50"
-                    : ""
+                    : "",
                 )}
                 onClick={() => {
                   setCreateInterventionForm((curr) => {
@@ -225,7 +225,7 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
               >
                 {/* {property.property_medias?.[0]?.["image_filepath"] ? ( */}
                 {propertiesImages[property.property_id][0]?.url ? (
-                  <div className="aspect-video h-[10rem] overflow-hidden flex justify-center">
+                  <div className="flex aspect-video h-[10rem] justify-center overflow-hidden">
                     <Image
                       // src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias?.[0]?.["image_filepath"]}`}
                       src={propertiesImages[property.property_id][0].url}
@@ -236,14 +236,14 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
                     />
                   </div>
                 ) : (
-                  <div className="w-full sm:w-1/5 border p-7 flex flex-col items-center text-grayDK text-center">
+                  <div className="flex w-full flex-col items-center border p-7 text-center text-grayDK sm:w-1/5">
                     <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
                     <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
                   </div>
                 )}
 
                 <div className="flex flex-col gap-1">
-                  <p className="text-greenDK text-xl">{property.address}</p>
+                  <p className="text-xl text-greenDK">{property.address}</p>
                   <p className="text-lg">
                     {/* temp-error-type-fix? */}
                     {property.surface.toLocaleString("fr")} m² - {property.rent && property.rent.toLocaleString("fr")} €{" "}
@@ -258,19 +258,19 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
         </div>
       ) : null}
 
-      <div className="flex flex-col gap-4 mb-8">
+      <div className="mb-8 flex flex-col gap-4">
         <h2 className="text-2xl">Quel est la nature de votre incident ?</h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
           {Object.values(IncidentTypes).map((incidentType: IncidentTypes) => (
             <div
               key={`incident-type-${incidentType}`}
               className={classNames(
-                "h-full w-full aspect-[4/3] grid grid-rows-[2fr_1fr] gap-4 items-center text-center cursor-pointer p-2 pt-4",
-                "border-dashed rounded hover:border-greenDK hover:text-greenDK",
+                "grid aspect-[4/3] h-full w-full cursor-pointer grid-rows-[2fr_1fr] items-center gap-4 p-2 pt-4 text-center",
+                "rounded border-dashed hover:border-greenDK hover:text-greenDK",
                 createInterventionForm?.intervention_type === incidentType
                   ? "border-2 border-greenDK text-greenDK"
-                  : "border border-gray-400"
+                  : "border border-gray-400",
               )}
               onClick={() =>
                 setCreateInterventionForm((curr) => {
@@ -281,7 +281,7 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
                 })
               }
             >
-              <div className="flex justify-center items-center w-full h-full max-h-14 sm:max-h-20">
+              <div className="flex h-full max-h-14 w-full items-center justify-center sm:max-h-20">
                 <_IncidentIconByType incidentType={incidentType} />
               </div>
               {/* <p>{t(incidentType)}</p> */}
@@ -291,7 +291,7 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
         </div>
       </div>
 
-      <div className="flex flex-col gap-6 mb-8">
+      <div className="mb-8 flex flex-col gap-6">
         <h2 className="text-2xl">Décrivez nous votre incident </h2>
         <textarea
           value={createInterventionForm?.cause || ""}
@@ -302,14 +302,14 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
         />
       </div>
 
-      <div className="flex flex-col gap-6 mb-8">
+      <div className="mb-8 flex flex-col gap-6">
         <h2 className="text-2xl">Ajouter des photos de votre incident </h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {tmpInterventionMedias.map((imageFile, i) => (
-            <div key={`selected-property-image-${imageFile.file.name}`} className="relative w-full aspect-square group">
-              <img src={URL.createObjectURL(imageFile.file)} alt={imageFile.file.name} className="w-full aspect-square" />
-              <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+            <div key={`selected-property-image-${imageFile.file.name}`} className="group relative aspect-square w-full">
+              <img src={URL.createObjectURL(imageFile.file)} alt={imageFile.file.name} className="aspect-square w-full" />
+              <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                 <button type="button" onClick={() => handleDeleteTmpImageFile(i)}>
                   <TrashIcon className="w-7 text-white hover:text-greenDK" />
                 </button>
@@ -317,9 +317,9 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
             </div>
           ))}
 
-          <div className="h-full w-full aspect-square flex justify-center items-center text-gray-500 hover:text-greenDK">
+          <div className="flex aspect-square h-full w-full items-center justify-center text-gray-500 hover:text-greenDK">
             <label
-              className="w-full h-full flex flex-col justify-center items-center gap-2 border p-10 text-center cursor-pointer"
+              className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 border p-10 text-center"
               htmlFor="type_update_input"
             >
               <PlusIcon className="w-7" />
@@ -342,7 +342,7 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
 
       <footer>
         <button
-          className="bg-greenDK text-white font-bold py-2 px-4 rounded disabled:bg-gray-500"
+          className="rounded bg-greenDK px-4 py-2 font-bold text-white disabled:bg-gray-500"
           disabled={
             !createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id
           }

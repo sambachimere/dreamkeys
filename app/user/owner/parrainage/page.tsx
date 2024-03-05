@@ -10,18 +10,18 @@ export default function Page() {
   return (
     <>
       <div className="m-5 space-y-10">
-        <h1 className="text-3xl sm:text-5xl font-semibold">Parrainage</h1>
-        <p className="border border-greenDK shadow-shadowDK p-5 text-greenDK text-xl sm:text-2xl w-fit">
+        <h1 className="text-3xl font-semibold sm:text-5xl">Parrainage</h1>
+        <p className="w-fit border border-greenDK p-5 text-xl text-greenDK shadow-shadowDK sm:text-2xl">
           Cette fonctionnalité sera bientôt disponible ⏳
         </p>
         <div>
-          <Link href="/user/owner" className="px-6 py-4  bg-greenDK text-white rounded-full text-lg w-fit">
+          <Link href="/user/owner" className="w-fit rounded-full  bg-greenDK px-6 py-4 text-lg text-white">
             Revenir à l'accueil
           </Link>
         </div>
         <button
           onClick={() => setOpenContactModal(true)}
-          className="px-6 py-4  border border-greenDK text-greenDK rounded-full text-lg w-fit"
+          className="w-fit rounded-full  border border-greenDK px-6 py-4 text-lg text-greenDK"
         >
           En discuter avec un conseiller
         </button>

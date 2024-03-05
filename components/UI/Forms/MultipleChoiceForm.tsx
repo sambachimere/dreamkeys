@@ -50,8 +50,8 @@ export function MultipleChoiceForm({ labels, choices, defaultChoices, onValueSub
             <button
               key={`${_uuid.current}-${choice.value}`}
               className={classNames(
-                "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
-                _selectedValues.includes(choice.value) ? "border-greenDK text-greenDK" : "border-dashed border-gray-400"
+                "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                _selectedValues.includes(choice.value) ? "border-greenDK text-greenDK" : "border-dashed border-gray-400",
               )}
               onClick={() => {
                 if (_selectedValues.includes(choice.value)) {
@@ -74,7 +74,7 @@ export function MultipleChoiceForm({ labels, choices, defaultChoices, onValueSub
         </button>
 
         <button
-          className="px-4 py-1 rounded-full border-2 border-orange-600 bg-orange-600 hover:bg-white text-white hover:text-orange-600"
+          className="rounded-full border-2 border-orange-600 bg-orange-600 px-4 py-1 text-white hover:bg-white hover:text-orange-600"
           type="submit"
         >
           Afficher les logements

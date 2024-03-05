@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export function TenantOnboardingRentalDuration() {
   return (
-    <div className="text-blackDK mx-auto flex min-h-[calc(100vh-10rem)] max-w-5xl flex-col items-center justify-center gap-10 px-5 py-10 lg:min-h-[calc(100vh-5rem)] lg:py-10 2xl:px-0">
+    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-5xl flex-col items-center justify-center gap-10 px-5 py-10 text-blackDK lg:min-h-[calc(100vh-5rem)] lg:py-10 2xl:px-0">
       <div className="space-y-5 text-center md:space-y-10">
         <h1 className="text-3xl font-semibold lg:text-4xl">
           Combien de temps souhaitez-vous rester dans votre nouveau logement ?
@@ -32,25 +32,25 @@ function RadioGroupOwnerType() {
     <RadioGroup value="under_six_months">
       <div className="flex items-center space-x-4">
         <RadioGroupItem value="under_six_months" id="under_six_months" />
-        <Label htmlFor="under_six_months" className="text-blackDK text-xl lg:text-2xl">
+        <Label htmlFor="under_six_months" className="text-xl text-blackDK lg:text-2xl">
           Moins de 6 mois
         </Label>
       </div>
       <div className="flex items-center space-x-4">
         <RadioGroupItem value="six_to_twelve_months" id="six_to_twelve_months" />
-        <Label htmlFor="six_to_twelve_months" className="text-blackDK text-xl lg:text-2xl">
+        <Label htmlFor="six_to_twelve_months" className="text-xl text-blackDK lg:text-2xl">
           6 à 12 mois
         </Label>
       </div>
       <div className="flex items-center space-x-4">
         <RadioGroupItem value="twelve_to_thirty_six_months" id="twelve_to_thirty_six_months" />
-        <Label htmlFor="twelve_to_thirty_six_months" className="text-blackDK text-xl lg:text-2xl">
+        <Label htmlFor="twelve_to_thirty_six_months" className="text-xl text-blackDK lg:text-2xl">
           12 à 36 mois
         </Label>
       </div>
       <div className="flex items-center space-x-4">
         <RadioGroupItem value="over_three_years" id="over_three_years" />
-        <Label htmlFor="over_three_years" className="text-blackDK text-xl lg:text-2xl">
+        <Label htmlFor="over_three_years" className="text-xl text-blackDK lg:text-2xl">
           Plus de 3 ans
         </Label>
       </div>
@@ -73,7 +73,7 @@ const RadioGroupItem = React.forwardRef<
     <RadioGroupPrimitive.Item
       ref={ref}
       className={cn(
-        "border-blackDK ring-offset-blackDK focus:bg-blackDK focus-visible:bg-blackDK focus-visible:ring-ring aspect-square h-6 w-6 rounded-full border text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+        "aspect-square h-6 w-6 rounded-full border border-blackDK text-white ring-offset-blackDK focus:bg-blackDK focus:outline-none focus-visible:bg-blackDK focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
         className,
       )}
       {...props}

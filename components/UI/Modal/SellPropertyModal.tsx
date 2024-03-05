@@ -23,17 +23,17 @@ export function SellPropertyModal({ openModal, setOpenModal, onXMarkIconClick }:
     <Modal
       showModal={openModal}
       setShowModal={setOpenModal}
-      className="w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+      className="flex w-1/2 flex-col gap-8 rounded-md border bg-white p-4 shadow-shadowDK"
     >
       <div className="w-full">
         <div className="flex justify-end px-5">
           <XMarkIcon
             onClick={onXMarkIconClick}
-            className="cursor-pointer h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
+            className="h-6 w-6 shrink-0 cursor-pointer text-gray-400 group-hover:text-greenDK"
             aria-hidden="true"
           />
         </div>
-        <div className="space-y-5 pb-5 px-5">
+        <div className="space-y-5 px-5 pb-5">
           <div className="text-center text-xl">
             <p className="text-greenDK">Vous souhaitez mettre en vente un logement ?</p>
             <p>DreamKeys gère la vente pour vous !</p>
@@ -47,7 +47,7 @@ export function SellPropertyModal({ openModal, setOpenModal, onXMarkIconClick }:
                 <select
                   name="logementAVendre"
                   id="logement-a-vendre-select"
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                   onChange={(e) => console.log(e.target.value)}
                   value=""
                 >
@@ -60,8 +60,8 @@ export function SellPropertyModal({ openModal, setOpenModal, onXMarkIconClick }:
 
               <div className="w-full space-y-2">
                 <p className="font-semibold">Vous avez sélectionné le logement suivant :</p>
-                <div className="flex gap-4 p-3 rounded-[8px] shadow-shadowDK">
-                  <div className="w-44 aspect-[4/3] flex border overflow-hidden">
+                <div className="flex gap-4 rounded-[8px] p-3 shadow-shadowDK">
+                  <div className="flex aspect-[4/3] w-44 overflow-hidden border">
                     {/* Properties photos */}
                     {/* {property.property_medias.map((propertyMedia: PropertyMedia) => (
                 <div key={propertyMedia.image_filepath} className="h-full">
@@ -73,7 +73,7 @@ export function SellPropertyModal({ openModal, setOpenModal, onXMarkIconClick }:
                   <div className="flex flex-col justify-between">
                     {/* Properties details */}
 
-                    <p className="text-greenDK text-xl">
+                    <p className="text-xl text-greenDK">
                       {/* {property.address} */}
                       66 Avenue Des Champs-Élysées, Paris
                     </p>
@@ -97,7 +97,7 @@ export function SellPropertyModal({ openModal, setOpenModal, onXMarkIconClick }:
               checked={homeToSellInfos.registered}
               onChange={() => setHomeToSellInfos({ ...homeToSellInfos, registered: !homeToSellInfos.registered })}
               style={{ appearance: "none" }}
-              className="p-1 text-greenDK border-2 border-greenDK outline-none cursor-pointer"
+              className="cursor-pointer border-2 border-greenDK p-1 text-greenDK outline-none"
             />
             <label htmlFor="notRead">Il s'agit d'un autre logement</label>
           </div>
@@ -109,11 +109,11 @@ export function SellPropertyModal({ openModal, setOpenModal, onXMarkIconClick }:
               value={homeToSellInfos.ownerAvailability}
               placeholder="Quand êtes-vous joignable?"
               onChange={(e) => setHomeToSellInfos({ ...homeToSellInfos, ownerAvailability: e.target.value })}
-              className="rounded-[8px] w-full border border-grayDK"
+              className="w-full rounded-[8px] border border-grayDK"
             />
           </div>
           <div className="flex justify-center">
-            <button onClick={(e) => handleSubmit(e)} className="bg-greenDK px-10 py-5 text-white rounded-full">
+            <button onClick={(e) => handleSubmit(e)} className="rounded-full bg-greenDK px-10 py-5 text-white">
               Demander à être recontacté
             </button>
           </div>

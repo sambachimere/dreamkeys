@@ -142,7 +142,7 @@ export function OnboardingEndPage({ session, profile, lastProfileMandate, proper
     } catch (error) {
       console.error(error);
       toast.error(
-        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`
+        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`,
       );
     }
   }
@@ -163,9 +163,9 @@ export function OnboardingEndPage({ session, profile, lastProfileMandate, proper
 
   function displayTenantSearchBadge(tenantSearch) {
     if (tenantSearch === TenantSearch.RESEARCHED) {
-      return <span className={`bg-greenDK/[0.2] text-greenDK px-2 py-1 text-sm`}>Besoin d'un locataire</span>;
+      return <span className={`bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK`}>Besoin d'un locataire</span>;
     } else if (tenantSearch === TenantSearch.NOT_RESEARCHED) {
-      return <span className={`bg-grayDK/[0.5] text-black/[0.3] px-2 py-1 text-sm`}>Pas besoin d'un locataire</span>;
+      return <span className={`bg-grayDK/[0.5] px-2 py-1 text-sm text-black/[0.3]`}>Pas besoin d'un locataire</span>;
     }
   }
 
@@ -209,22 +209,22 @@ export function OnboardingEndPage({ session, profile, lastProfileMandate, proper
 
   return (
     <div className="flex flex-col">
-      <div className="pb-20 2xl:border-l mt-16 2xl:mt-0 2xl:ml-[200px]">
-        <div className="flex flex-col gap-5 md:gap-10 p-5 2xl:p-0 2xl:pl-7 2xl:pt-5 2xl:pb-10 2xl:min-h-screen">
-          <p className="text-2xl 2xl:text-4xl text-greenDK">Votre inscription a bien été envoyée</p>
+      <div className="mt-16 pb-20 2xl:ml-[200px] 2xl:mt-0 2xl:border-l">
+        <div className="flex flex-col gap-5 p-5 md:gap-10 2xl:min-h-screen 2xl:p-0 2xl:pb-10 2xl:pl-7 2xl:pt-5">
+          <p className="text-2xl text-greenDK 2xl:text-4xl">Votre inscription a bien été envoyée</p>
           <p className="text-lg 2xl:text-xl">Vous allez être recontacté pour faire le point sur votre projet.</p>
           <p className="text-lg 2xl:text-xl">Puis nous vous donnerons accès à votre dashboard</p>
-          <Link href="/" className="px-6 py-4  bg-greenDK text-white rounded-full text-lg w-fit">
+          <Link href="/" className="w-fit rounded-full  bg-greenDK px-6 py-4 text-lg text-white">
             Revenir à l'accueil
           </Link>
 
-          <div className="z-40 fixed bottom-0 left-0 lg:left-60 2xl:left-[473px] bg-white border-t w-full h-20  flex items-center pl-5 gap-5">
+          <div className="fixed bottom-0 left-0 z-40 flex h-20 w-full items-center gap-5 border-t  bg-white pl-5 lg:left-60 2xl:left-[473px]">
             {/* <Link href={OnboardingRoutes.MANDATE_NEXT_STEPS} className="px-4 py-2 border border-grayDK text-grayDK rounded-full">
               Retour
             </Link> */}
             <button
               onClick={() => setOpenContactModal(true)}
-              className="px-4 py-2 border border-greenDK text-greenDK rounded-full hidden sm:block"
+              className="hidden rounded-full border border-greenDK px-4 py-2 text-greenDK sm:block"
             >
               Contacter un conseiller DreamKeys
             </button>

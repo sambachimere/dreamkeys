@@ -91,7 +91,7 @@ export function SendingDocuments({}: SendingDocumentsProps) {
 
   function handleChangeDocumentMedias(
     transferDocumentKey: keyof typeof propertyManagementTransferDocuments,
-    documentMedias: MediaWithDescriptionAndFile[]
+    documentMedias: MediaWithDescriptionAndFile[],
   ) {
     console.log("handleChangeDocumentMedias", transferDocumentKey, documentMedias?.[0]?.file);
     setPropertyManagementTransferDocuments({
@@ -102,7 +102,7 @@ export function SendingDocuments({}: SendingDocumentsProps) {
 
   function handleDeleteDocumentMedias(
     transferDocumentKey: keyof typeof propertyManagementTransferDocuments,
-    documentMedias: MediaWithDescription[]
+    documentMedias: MediaWithDescription[],
   ) {
     if (!selectedProperty) {
       console.warn("No selected property");
@@ -134,8 +134,8 @@ export function SendingDocuments({}: SendingDocumentsProps) {
 
   return (
     <div className="pb-20">
-      <div className="py-5 space-y-5">
-        <p className="text-xl sm:text-2xl text-greenDK md:hidden underline">Envoi des documents</p>
+      <div className="space-y-5 py-5">
+        <p className="text-xl text-greenDK underline sm:text-2xl md:hidden">Envoi des documents</p>
 
         <div className="space-y-10">
           {/* LEGAL REPRESENTATIVES */}
@@ -144,14 +144,14 @@ export function SendingDocuments({}: SendingDocumentsProps) {
               Afin de pouvoir débuter le transfert de gestion de votre logement, nous avons besoin des documents suivants :
             </p>
 
-            <div className="shadow-shadowDK rounded-[8px]">
-              <div className="p-5 sm:p-10 space-y-5">
+            <div className="rounded-[8px] shadow-shadowDK">
+              <div className="space-y-5 p-5 sm:p-10">
                 <p className="text-xl sm:text-2xl">
                   Mandat <span className="text-greenDK">DreamKeys</span>
                 </p>
               </div>
               <hr />
-              <div className="p-5 sm:p-10 space-y-5">
+              <div className="space-y-5 p-5 sm:p-10">
                 <div className="space-y-2">
                   <p className="text-xl text-greenDK">Pièces d’identité des représentants légaux liés au mandat</p>
                   <p className="text-grayDK">Ref. DreamKeys</p>
@@ -175,7 +175,7 @@ export function SendingDocuments({}: SendingDocumentsProps) {
                 />
               </div>
               <hr />
-              <div className="p-5 sm:p-10 space-y-5">
+              <div className="space-y-5 p-5 sm:p-10">
                 <div className="space-y-2">
                   <p className="text-xl text-greenDK">Informations pour le versement de vos loyers</p>
                   <p className="text-grayDK">Ref. DreamKeys</p>
@@ -198,28 +198,28 @@ export function SendingDocuments({}: SendingDocumentsProps) {
           <div className="space-y-5">
             <p className="font-semibold sm:leading-none">Merci d’uploader le titre de propriété de votre logement :</p>
 
-            <div className="shadow-shadowDK rounded-[8px]">
+            <div className="rounded-[8px] shadow-shadowDK">
               <div
-                className="flex items-center justify-between border-b p-5 sm:p-10 cursor-pointer"
+                className="flex cursor-pointer items-center justify-between border-b p-5 sm:p-10"
                 onClick={() => setOpenProperty(!openProperty)}
               >
                 <p className="text-lg sm:text-2xl">
-                  <span className="text-orangeDK pr-2">!</span>{" "}
+                  <span className="pr-2 text-orangeDK">!</span>{" "}
                   <span className="text-greenDK">66 Avenue Des Champs-Élysées, Paris • </span>
                   87 m2 – 1300 €
                 </p>
-                <div className="border border-greenDK p-3 rounded-full">
+                <div className="rounded-full border border-greenDK p-3">
                   {openProperty ? (
-                    <ChevronUpIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
+                    <ChevronUpIcon className="h-6 w-6 text-greenDK" aria-hidden="true" />
                   ) : (
-                    <ChevronDownIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
+                    <ChevronDownIcon className="h-6 w-6 text-greenDK" aria-hidden="true" />
                   )}
                 </div>
               </div>
 
               {openProperty && (
                 <>
-                  <div className="p-5 sm:p-10 space-y-5">
+                  <div className="space-y-5 p-5 sm:p-10">
                     <div className="space-y-2">
                       <p className="text-xl text-greenDK">Titre de propriété</p>
                       <p className="text-grayDK">66 Avenue Des Champs-Élysées, Paris • 87 m2 – 1 300 €</p>
@@ -236,7 +236,7 @@ export function SendingDocuments({}: SendingDocumentsProps) {
                     />
                   </div>
                   <hr />
-                  <div className="p-5 sm:p-10 space-y-5">
+                  <div className="space-y-5 p-5 sm:p-10">
                     <div className="space-y-2">
                       <p className="text-xl text-greenDK">Autres documents</p>
                       <p className="text-grayDK">66 Avenue Des Champs-Élysées, Paris • 87 m2 – 1 300 €</p>
@@ -245,7 +245,7 @@ export function SendingDocuments({}: SendingDocumentsProps) {
                       <p className="">
                         Vous pouvez uploader à titre <span className="text-greenDK">facultatif</span> :
                       </p>
-                      <ul className="list-disc list-inside pl-3">
+                      <ul className="list-inside list-disc pl-3">
                         <li>Bail de location et éventuels avenants</li>
                         <li>État des lieux d’entrée du/des locataire(s) en place</li>
                         <li>Dossier(s) locatif(s)</li>

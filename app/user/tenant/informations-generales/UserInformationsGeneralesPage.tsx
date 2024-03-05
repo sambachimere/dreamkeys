@@ -50,25 +50,25 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
       prevState.map((rentalComposition) => ({
         ...rentalComposition,
         selected: rentalComposition.name === currentTenantFile.rental_composition,
-      }))
+      })),
     );
     setMoveInPeriods((prevState) =>
       prevState.map((moveInPeriod) => ({
         ...moveInPeriod,
         selected: moveInPeriod.name === currentTenantFile.prefered_move_in_timescope,
-      }))
+      })),
     );
     setLeaseDurations((prevState) =>
       prevState.map((leaseDuration) => ({
         ...leaseDuration,
         selected: leaseDuration.name === currentTenantFile.prefered_rental_duration,
-      }))
+      })),
     );
     setLandlordTypes((prevState) =>
       prevState.map((landlordType) => ({
         ...landlordType,
         selected: landlordType.name === currentTenantFile.previous_lessor_type,
-      }))
+      })),
     );
   }, [currentTenantFile]);
 
@@ -224,12 +224,12 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
 
   return (
     <>
-      <div className="sm:m-5 space-y-10 pb-36">
-        <h1 className="text-3xl sm:text-5xl font-semibold">Informations générales</h1>
+      <div className="space-y-10 pb-36 sm:m-5">
+        <h1 className="text-3xl font-semibold sm:text-5xl">Informations générales</h1>
 
         <div className="space-y-5">
           <h3 className="text-xl">Qui occupera le logement ?</h3>
-          <div className="grid sm:grid-cols-4 gap-5 sm:gap-10 pb-5">
+          <div className="grid gap-5 pb-5 sm:grid-cols-4 sm:gap-10">
             {rentalCompositions.map((rentalComposition) => (
               <div className="" key={rentalComposition?.id}>
                 <SelectableCard
@@ -269,7 +269,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
             Merci de prévoir une date hors week-end, afin qu’un agent DreamKeys soit disponible pour vous accueillir le jour de
             l’emménagement.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-10 pb-5">
+          <div className="grid grid-cols-2 gap-5 pb-5 sm:grid-cols-4 sm:gap-10">
             {moveInPeriods.map((moveInPeriod) => (
               <SelectableCard
                 key={moveInPeriod.id}
@@ -285,7 +285,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
           </div>
           {moveInPeriods[3].selected && (
             <div className="pb-5">
-              <div className="border border-grayDK p-5 w-full">
+              <div className="w-full border border-grayDK p-5">
                 <p>Si vous souhaitez emménager dans plus d’un mois, votre candidature ne sera pas traitée en priorité.</p>
               </div>
             </div>
@@ -296,7 +296,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
             Votre réponse ne constitue pas un engagement : cette estimation nous permet d’en savoir plus sur votre projet de vie
             et de location.
           </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-10 pb-5">
+          <div className="grid grid-cols-2 gap-5 pb-5 sm:grid-cols-4 sm:gap-10">
             {leaseDurations.map((leaseDuration) => (
               <SelectableCard
                 key={leaseDuration.id}
@@ -318,7 +318,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
               name="previous_city"
               value={currentTenantFile.previous_city ? currentTenantFile.previous_city : ""}
               onChange={(e) => handleChange(e)}
-              className="rounded-full w-full border border-greenDK"
+              className="w-full rounded-full border border-greenDK"
             />
           </div>
           <hr />
@@ -330,7 +330,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
           </p>
           <div
             onClick={() => setLastLandlord(!lastLandlord)}
-            className="flex items-center space-x-1 text-orangeDK cursor-pointer"
+            className="flex cursor-pointer items-center space-x-1 text-orangeDK"
           >
             {lastLandlord ? (
               <ChevronDownIcon className="h-6 w-6" aria-hidden="true" />
@@ -362,8 +362,8 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
           ) : null}
         </div>
       </div>
-      <div className="z-50 fixed bottom-0 left-0 lg:left-60 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
-        <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
+      <div className="fixed bottom-0 left-0 z-50 flex h-20 w-full items-center border-t bg-white pl-5 sm:h-28 sm:pl-10 lg:left-60">
+        <button onClick={handleSubmit} className="rounded-full bg-greenDK px-4 py-2 text-white">
           Enregistrer mes informations
         </button>
       </div>
@@ -380,16 +380,16 @@ function FamilyNumberOfTenants({
   handleOnAddNumOfChildrenClick,
 }) {
   return (
-    <div className="shadow-shadowDK rounded-[8px] text-center mt-5 p-10 space-y-5">
+    <div className="mt-5 space-y-5 rounded-[8px] p-10 text-center shadow-shadowDK">
       <div className="space-y-2">
         <p className="text-lg">Nombre d'adultes</p>
         <div className="flex items-center justify-center space-x-2">
           <MinusCircleIcon
             onClick={handleOnSubtractNumOfAdultsClick}
-            className="text-greenDK h-10 w-10 cursor-pointer"
+            className="h-10 w-10 cursor-pointer text-greenDK"
             aria-hidden="true"
           />
-          <div className="w-[120px] relative flex items-center">
+          <div className="relative flex w-[120px] items-center">
             <input
               className="w-full rounded-full border-grayDK px-5 font-bold"
               min="0"
@@ -403,7 +403,7 @@ function FamilyNumberOfTenants({
           </div>
           <PlusCircleIcon
             onClick={handleOnAddNumOfAdultsClick}
-            className="text-greenDK h-10 w-10 cursor-pointer"
+            className="h-10 w-10 cursor-pointer text-greenDK"
             aria-hidden="true"
           />
         </div>
@@ -413,10 +413,10 @@ function FamilyNumberOfTenants({
         <div className="flex items-center justify-center space-x-2">
           <MinusCircleIcon
             onClick={handleOnSubtractNumOfChildrenClick}
-            className="text-greenDK h-10 w-10 cursor-pointer"
+            className="h-10 w-10 cursor-pointer text-greenDK"
             aria-hidden="true"
           />
-          <div className="w-[120px] relative flex items-center">
+          <div className="relative flex w-[120px] items-center">
             <input
               className="w-full rounded-full border-grayDK px-5 font-bold"
               min="0"
@@ -430,7 +430,7 @@ function FamilyNumberOfTenants({
           </div>
           <PlusCircleIcon
             onClick={handleOnAddNumOfChildrenClick}
-            className="text-greenDK h-10 w-10 cursor-pointer"
+            className="h-10 w-10 cursor-pointer text-greenDK"
             aria-hidden="true"
           />
         </div>
@@ -441,12 +441,12 @@ function FamilyNumberOfTenants({
 
 function NumberOfFlatmates({ tenantType, handleChange, handleOnSubtractClick, handleOnAddClick }) {
   return (
-    <div className="shadow-shadowDK rounded-[8px] text-center mt-5 p-10 space-y-5">
+    <div className="mt-5 space-y-5 rounded-[8px] p-10 text-center shadow-shadowDK">
       <div className="space-y-2">
         <p className="text-lg">Nombre de colocataires</p>
         <div className="flex items-center justify-center space-x-2">
-          <MinusCircleIcon onClick={handleOnSubtractClick} className="text-greenDK h-10 w-10 cursor-pointer" aria-hidden="true" />
-          <div className="w-[120px] relative flex items-center">
+          <MinusCircleIcon onClick={handleOnSubtractClick} className="h-10 w-10 cursor-pointer text-greenDK" aria-hidden="true" />
+          <div className="relative flex w-[120px] items-center">
             <input
               className="w-full rounded-full border-grayDK px-5 font-bold"
               min="0"
@@ -458,7 +458,7 @@ function NumberOfFlatmates({ tenantType, handleChange, handleOnSubtractClick, ha
             />
             <p className="absolute left-[40px]">coloc.</p>
           </div>
-          <PlusCircleIcon onClick={handleOnAddClick} className="text-greenDK h-10 w-10 cursor-pointer" aria-hidden="true" />
+          <PlusCircleIcon onClick={handleOnAddClick} className="h-10 w-10 cursor-pointer text-greenDK" aria-hidden="true" />
         </div>
       </div>
     </div>

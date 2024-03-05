@@ -45,7 +45,7 @@ export function OnboardingMandateNextStepsPage({ session, profile, lastProfileMa
   const [propertyStates, setPropertyStates] = useState(propertyStatesData);
   const [housingOrRoomRenting, setHousingOrRoomRenting] = useState(housingOrRoomRentingData);
   const [housingsEntirelyOrPartiallyRented, setHousingsEntirelyOrPartiallyRented] = useState(
-    housingsEntirelyOrPartiallyRentedData
+    housingsEntirelyOrPartiallyRentedData,
   );
   const [tenantSearch, setTenantSearch] = useState(tenantSearchData);
   const [homesManagers, setHomesManagers] = useState(homesManagersData);
@@ -58,13 +58,13 @@ export function OnboardingMandateNextStepsPage({ session, profile, lastProfileMa
       prevState.map((homesManager) => ({
         ...homesManager,
         selected: mandate?.housings_managers?.includes(homesManager.name) ? true : false,
-      }))
+      })),
     );
     setHousingsEntirelyOrPartiallyRented((prevState) =>
       prevState.map((item) => ({
         ...item,
         selected: item.name === mandate?.entirely_or_partially_rented,
-      }))
+      })),
     );
   }, [mandate]);
 
@@ -73,21 +73,21 @@ export function OnboardingMandateNextStepsPage({ session, profile, lastProfileMa
       prevState.map((propertyState) => ({
         ...propertyState,
         selected: propertyState.name === userPropertiesByMandateId[0]?.furnished,
-      }))
+      })),
     );
 
     setHousingOrRoomRenting((prevState) =>
       prevState.map((housingOrRoomRenting) => ({
         ...housingOrRoomRenting,
         selected: housingOrRoomRenting.name === userPropertiesByMandateId[0]?.housing_or_room_renting,
-      }))
+      })),
     );
 
     setTenantSearch((prevState) =>
       prevState.map((tenantSearch) => ({
         ...tenantSearch,
         selected: tenantSearch.name === userPropertiesByMandateId[0]?.tenant_search,
-      }))
+      })),
     );
   }, [userPropertiesByMandateId]);
 
@@ -377,7 +377,7 @@ export function OnboardingMandateNextStepsPage({ session, profile, lastProfileMa
     } catch (error) {
       console.error(error);
       toast.error(
-        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`
+        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`,
       );
     }
   }
@@ -398,9 +398,9 @@ export function OnboardingMandateNextStepsPage({ session, profile, lastProfileMa
 
   function displayTenantSearchBadge(tenantSearch) {
     if (tenantSearch === TenantSearch.RESEARCHED) {
-      return <span className={`bg-greenDK/[0.2] text-greenDK px-2 py-1 text-sm`}>Besoin d'un locataire</span>;
+      return <span className={`bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK`}>Besoin d'un locataire</span>;
     } else if (tenantSearch === TenantSearch.NOT_RESEARCHED) {
-      return <span className={`bg-grayDK/[0.5] text-black/[0.3] px-2 py-1 text-sm`}>Pas besoin d'un locataire</span>;
+      return <span className={`bg-grayDK/[0.5] px-2 py-1 text-sm text-black/[0.3]`}>Pas besoin d'un locataire</span>;
     }
   }
 
@@ -444,57 +444,57 @@ export function OnboardingMandateNextStepsPage({ session, profile, lastProfileMa
 
   return (
     <div className="flex flex-col">
-      <div className="pb-20 2xl:border-l mt-16 2xl:mt-0 2xl:ml-[200px]">
-        <div className="flex flex-col gap-5 md:gap-10 p-5 2xl:p-0 2xl:pl-7 2xl:pt-5 2xl:pb-10 2xl:min-h-screen">
+      <div className="mt-16 pb-20 2xl:ml-[200px] 2xl:mt-0 2xl:border-l">
+        <div className="flex flex-col gap-5 p-5 md:gap-10 2xl:min-h-screen 2xl:p-0 2xl:pb-10 2xl:pl-7 2xl:pt-5">
           <div className="flex flex-col gap-3 text-center md:text-left">
-            <p className="text-2xl 2xl:text-4xl text-greenDK">Découvrez les prochaines étapes avec DreamKeys</p>
+            <p className="text-2xl text-greenDK 2xl:text-4xl">Découvrez les prochaines étapes avec DreamKeys</p>
             <p className="text-xl">Voici la suite du process, si vous décidez de signer votre mandat avec DreamKeys.</p>
           </div>
 
-          <div className="flex flex-col md:flex-row gap-5 text-center">
+          <div className="flex flex-col gap-5 text-center md:flex-row">
             <div className="flex flex-col items-center gap-2">
-              <div className="px-[14px] py-[5px] bg-greenDK text-white rounded-full text-lg 2xl:text-xl">1</div>
-              <p className="text-lg 2xl:text-xl text-greenDK">Signature du mandat</p>
-              <div className="text-sm w-52">
+              <div className="rounded-full bg-greenDK px-[14px] py-[5px] text-lg text-white 2xl:text-xl">1</div>
+              <p className="text-lg text-greenDK 2xl:text-xl">Signature du mandat</p>
+              <div className="w-52 text-sm">
                 <p>Vous ne payez rien avant l’emménagement de votre locataire.</p>
                 <p className="font-medium">Si besoin, un conseiller vous appelle pour répondre à vos questions.</p>
               </div>
             </div>
             <div className="flex flex-col items-center gap-2">
-              <div className="px-[14px] py-[5px] bg-greenDK text-white rounded-full text-lg 2xl:text-xl">2</div>
-              <p className="text-lg 2xl:text-xl text-greenDK">Bilan sur le projet avec un expert</p>
-              <div className="text-sm w-52">
+              <div className="rounded-full bg-greenDK px-[14px] py-[5px] text-lg text-white 2xl:text-xl">2</div>
+              <p className="text-lg text-greenDK 2xl:text-xl">Bilan sur le projet avec un expert</p>
+              <div className="w-52 text-sm">
                 <p>Un conseiller fait le point avec vous sur votre projet et les modalités pratiques (remise des clés, etc.)</p>
               </div>
             </div>
             <div className="flex flex-col items-center gap-2">
-              <div className="px-[14px] py-[5px] bg-greenDK text-white rounded-full text-lg 2xl:text-xl">3</div>
-              <p className="text-lg 2xl:text-xl text-greenDK">Envoi des documents</p>
-              <div className="text-sm w-52">
+              <div className="rounded-full bg-greenDK px-[14px] py-[5px] text-lg text-white 2xl:text-xl">3</div>
+              <p className="text-lg text-greenDK 2xl:text-xl">Envoi des documents</p>
+              <div className="w-52 text-sm">
                 <p>Constitution de votre dossier sur votre espace</p>
               </div>
             </div>
             <div className="flex flex-col items-center gap-2">
-              <div className="px-[14px] py-[5px] bg-greenDK text-white rounded-full text-lg 2xl:text-xl">4</div>
-              <p className="text-lg 2xl:text-xl text-greenDK">Rendez-vous photo</p>
-              <div className="text-sm w-52">
+              <div className="rounded-full bg-greenDK px-[14px] py-[5px] text-lg text-white 2xl:text-xl">4</div>
+              <p className="text-lg text-greenDK 2xl:text-xl">Rendez-vous photo</p>
+              <div className="w-52 text-sm">
                 <p>Un photographe professionnel se rend à votre logement</p>
               </div>
             </div>
             <div className="flex flex-col items-center gap-2">
-              <div className="px-[14px] py-[5px] bg-greenDK text-white rounded-full text-lg 2xl:text-xl">5</div>
-              <p className="text-lg 2xl:text-xl text-greenDK">Sélection du locataire</p>
-              <div className="text-sm w-52">
+              <div className="rounded-full bg-greenDK px-[14px] py-[5px] text-lg text-white 2xl:text-xl">5</div>
+              <p className="text-lg text-greenDK 2xl:text-xl">Sélection du locataire</p>
+              <div className="w-52 text-sm">
                 <p>DreamKeys pré-sélectionne pour vous les meilleurs profils, et vous faites le choix final !</p>
               </div>
             </div>
           </div>
 
-          <div className="z-40 fixed bottom-0 left-0 lg:left-60 2xl:left-[473px] bg-white border-t w-full h-20  flex items-center pl-5 gap-5">
-            <Link href={OnboardingRoutes.QUOTE} className="px-4 py-2 border border-grayDK text-grayDK rounded-full">
+          <div className="fixed bottom-0 left-0 z-40 flex h-20 w-full items-center gap-5 border-t  bg-white pl-5 lg:left-60 2xl:left-[473px]">
+            <Link href={OnboardingRoutes.QUOTE} className="rounded-full border border-grayDK px-4 py-2 text-grayDK">
               Retour
             </Link>
-            <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
+            <button onClick={handleSubmit} className="rounded-full bg-greenDK px-4 py-2 text-white">
               J'ai compris les prochaines étapes
             </button>
           </div>

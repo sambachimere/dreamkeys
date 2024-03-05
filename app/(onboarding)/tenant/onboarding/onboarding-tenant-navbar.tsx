@@ -59,11 +59,11 @@ export function OnboardingTenantNavbar({ fullWidth = false, display = true }) {
 
   return (
     <>
-      <Disclosure as="nav" className={cn("h-onboarding-header fixed top-0 z-50 w-full bg-white", !display && "hidden")}>
+      <Disclosure as="nav" className={cn("fixed top-0 z-50 h-onboarding-header w-full bg-white", !display && "hidden")}>
         {({ open }) => (
           <>
             <div className={`mx-auto px-2 ${fullWidth ? "w-full px-10 sm:px-5 " : "max-w-[1500px] px-5 2xl:px-0"}`}>
-              <div className="h-onboarding-header relative flex items-center justify-between">
+              <div className="relative flex h-onboarding-header items-center justify-between">
                 <div className="flex flex-1 items-stretch justify-start">
                   <div className="flex flex-shrink-0 items-center">
                     <Link href="/" className="flex h-8 shrink-0 items-center">

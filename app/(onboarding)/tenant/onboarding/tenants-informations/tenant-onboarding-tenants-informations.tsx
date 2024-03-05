@@ -10,7 +10,7 @@ export function TenantOnboardingTenantsInformations() {
   ]);
 
   return (
-    <div className="text-blackDK mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 pb-20 sm:pb-0 lg:min-h-[calc(100vh-5rem)] lg:gap-10 lg:py-10 lg:pt-20 2xl:px-0">
+    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 pb-20 text-blackDK sm:pb-0 lg:min-h-[calc(100vh-5rem)] lg:gap-10 lg:py-10 lg:pt-20 2xl:px-0">
       <div className="space-y-5 text-center md:space-y-10">
         <h1 className="text-4xl font-semibold lg:text-5xl">Parlez-nous des locataires</h1>
         <p className="mx-auto max-w-3xl space-y-4 text-lg md:text-xl lg:text-2xl">

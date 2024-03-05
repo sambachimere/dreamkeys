@@ -67,37 +67,37 @@ export function UploadDocumentMediaFile({
 
   return (
     <div className="rounded-[8px] border">
-      <div className="flex flex-col sm:flex-row items-center sm:justify-around gap-4 p-5">
-        <div className="w-[150px] flex flex-col items-center">{staticData.SVGIcon}</div>
+      <div className="flex flex-col items-center gap-4 p-5 sm:flex-row sm:justify-around">
+        <div className="flex w-[150px] flex-col items-center">{staticData.SVGIcon}</div>
 
-        <div className="flex flex-col gap-3 text-center sm:w-2/3 sm:text-left px-10 sm:px-0">
+        <div className="flex flex-col gap-3 px-10 text-center sm:w-2/3 sm:px-0 sm:text-left">
           <p className="text-lg">{staticData.documentName}</p>
 
-          <div className="sm:w-[700px] mb-5 text-sm md:text-base">
+          <div className="mb-5 text-sm sm:w-[700px] md:text-base">
             {documentData?.status === true ? (
-              <div className="text-greenDK flex items-center space-x-2">
-                <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />
+              <div className="flex items-center space-x-2 text-greenDK">
+                <CheckIcon className="h-6 w-6 text-greenDK" aria-hidden="true" />
                 <p>Envoyé</p>
               </div>
             ) : (
-              <div className="text-orangeDK flex items-center space-x-2">
-                <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+              <div className="flex items-center space-x-2 text-orangeDK">
+                <ExclamationCircleIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
                 <p>Merci d'uploader la/les pièce(s).</p>
               </div>
             )}
           </div>
         </div>
-        <div className="space-y-2 text-center sm:w-[300px] flex flex-col items-center sm:pr-10">
-          <div className="relative h-full w-full flex justify-center items-center hover:text-greenDK">
+        <div className="flex flex-col items-center space-y-2 text-center sm:w-[300px] sm:pr-10">
+          <div className="relative flex h-full w-full items-center justify-center hover:text-greenDK">
             <label
-              className="w-full h-full flex flex-col justify-center items-center gap-2 border border-dashed border-grayDK rounded-[8px] p-3 text-center cursor-pointer"
+              className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-grayDK p-3 text-center"
               htmlFor="update_id_input"
             >
               <CloudArrowUpIcon className="h-10 w-10" aria-hidden="true" />
               <span>Cliquez ici pour télécharger</span>
             </label>
             <input
-              className="z-10 w-full h-full opacity-0 absolute top-0 left-0 cursor-pointer"
+              className="absolute left-0 top-0 z-10 h-full w-full cursor-pointer opacity-0"
               type="file"
               accept="image/*, application/pdf"
               id="update_id_input"
@@ -114,7 +114,7 @@ export function UploadDocumentMediaFile({
             (documentMedia: MediaWithDescription, index: number) => (
               <div
                 key={`identity_card_medias-${documentMedia.filepath}$-${index}}`}
-                className="flex items-center justify-between border-[0.5px] border-grayDK px-5 py-5 rounded-[8px]"
+                className="flex items-center justify-between rounded-[8px] border-[0.5px] border-grayDK px-5 py-5"
               >
                 {/* <img src={documentMedia.filepath} alt={documentMedia.filepath} className="w-[100px]" /> */}
                 <MediaPreview mediaWithDescriptions={[documentMedia]} />
@@ -122,11 +122,11 @@ export function UploadDocumentMediaFile({
                   onClick={() => handleDocumentMediasDelete(documentMedia)}
                   className="flex items-center space-x-2 text-orangeDK"
                 >
-                  <TrashIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+                  <TrashIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
                   <p>Supprimer</p>
                 </button>
               </div>
-            )
+            ),
           )}
         </div>
       )}

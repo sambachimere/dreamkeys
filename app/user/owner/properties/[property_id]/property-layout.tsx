@@ -17,19 +17,19 @@ export const PropertyLayout = ({ children, properties, property }) => {
   return (
     <div className="m-4">
       <div>
-        <div className="flex flex-col md:flex-row justify-between items-center">
+        <div className="flex flex-col items-center justify-between md:flex-row">
           <div className="flex flex-col gap-2">
             <h2 className="text-2xl md:text-3xl">Détails de ma propriété</h2>
             <div className="flex flex-wrap items-center">
               {numberOfProperties > 1 && (
                 <>
                   <Link href="/user/owner/properties">
-                    <p className="text-md sm:text-2xl text-[#24b47e] underline">Tous mes biens</p>
+                    <p className="text-md text-[#24b47e] underline sm:text-2xl">Tous mes biens</p>
                   </Link>
-                  <ChevronRightIcon className="w-7 h-7 text-[#24b47e]" />
+                  <ChevronRightIcon className="h-7 w-7 text-[#24b47e]" />
                 </>
               )}
-              <h2 className="text-md sm:text-2xl text-greenDK">{property?.address}</h2>
+              <h2 className="text-md text-greenDK sm:text-2xl">{property?.address}</h2>
             </div>
             <h3 className="tex-md sm:text-2xl">
               {property?.surface} m² - {displayNumberOfRooms()} - {property?.furnished ? "Meublé" : "Non meublé"} -{" "}
@@ -39,7 +39,7 @@ export const PropertyLayout = ({ children, properties, property }) => {
           {/* {!property?.announcement_is_created && ( */}
           {!property?.published && (
             <div className="hidden md:block">
-              <div className="flex flex-col items-center text-grayDK w-52 text-center">
+              <div className="flex w-52 flex-col items-center text-center text-grayDK">
                 <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
                 <h3 className="text-lg">Annonce en cours de création par DreamKeys</h3>
               </div>
@@ -53,10 +53,10 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property?.property_id}`}
             className={classNames(
-              "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/user/owner/properties/${property.property_id}`
                 ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200"
+                : "border-transparent hover:border-gray-200",
             )}
           >
             Général
@@ -64,10 +64,10 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property.property_id}/supporting-documents`}
             className={classNames(
-              "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/user/owner/properties/${property.property_id}/supporting-documents`
                 ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200"
+                : "border-transparent hover:border-gray-200",
             )}
           >
             Justificatifs
@@ -75,10 +75,10 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property.property_id}/finances`}
             className={classNames(
-              "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/user/owner/properties/${property.property_id}/finances`
                 ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200"
+                : "border-transparent hover:border-gray-200",
             )}
           >
             Finances
@@ -86,10 +86,10 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property.property_id}/documents`}
             className={classNames(
-              "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/user/owner/properties/${property.property_id}/documents`
                 ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200"
+                : "border-transparent hover:border-gray-200",
             )}
           >
             Documents

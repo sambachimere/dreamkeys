@@ -297,7 +297,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
             console.warn(`[${i}, ${file.name}] Image upload error: `, error);
             return null;
           }
-        })
+        }),
       )
     ).filter((item) => item !== null) as PropertyMedia[];
 
@@ -333,7 +333,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
 
     try {
       const _toDeletePropertyMedia = property.property_medias.find(
-        (media: PropertyMedia) => media.image_filepath === filepath
+        (media: PropertyMedia) => media.image_filepath === filepath,
       ) as PropertyMedia;
 
       // // console.log({ _toDeletePropertyMedia });
@@ -435,12 +435,12 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
       // <div className={classNames("grid grid-cols-5 gap-4")}>
       <div className={classNames("flex justify-between gap-4 overflow-x-auto")}>
         {_groupedDocumentsStatus.map((group, index) => (
-          <div key={`grouped-document-status-${group.title}`} className="flex flex-col w-full">
+          <div key={`grouped-document-status-${group.title}`} className="flex w-full flex-col">
             <div
               className={classNames(
-                "flex justify-center px-10 py-4 rounded-md cursor-pointer w-full",
+                "flex w-full cursor-pointer justify-center rounded-md px-10 py-4",
                 // isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
-                selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200"
+                selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200",
               )}
               onClick={() => setSelectedGroupedDocumentsIndex(index)}
             >
@@ -752,35 +752,35 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
-        className="grid sm:grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 border-b sm:h-38"
+        className="sm:h-38 grid gap-8 border-b p-4 sm:grid-cols-[2fr_5fr_1fr_1fr]"
       >
         {/* File image */}
         {displayDocumentUploader() ? (
           <div
             onClick={handleClick}
-            className="p-2 flex flex-col items-center text-center justify-center gap-1 rounded-md border-2 border-dashed hover:border-grayDK cursor-pointer"
+            className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed p-2 text-center hover:border-grayDK"
           >
-            <CloudArrowUpIcon className="w-8 h-8" />
+            <CloudArrowUpIcon className="h-8 w-8" />
             <span>Choisir un fichier à uploader</span>
             <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
           </div>
         ) : (
-          <div className="relative border h-full flex justify-center items-center overflow-hidden group">
+          <div className="group relative flex h-full items-center justify-center overflow-hidden border">
             {documentInfo.path && isPdf(documentInfo.path) ? (
               <>
                 <iframe src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} title="PDF Viewer" />
 
                 <Dialog>
                   <DialogTrigger asChild>
-                    <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer">
+                    <div className="absolute left-0 top-0 flex h-full w-full cursor-pointer items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                       <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
                     </div>
                   </DialogTrigger>
-                  <DialogContent className="md:max-w-fit flex flex-col items-center">
+                  <DialogContent className="flex flex-col items-center md:max-w-fit">
                     <iframe
                       src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })}
                       title="PDF Viewer"
-                      className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+                      className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
                     />
                   </DialogContent>
                 </Dialog>
@@ -789,7 +789,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
               <>
                 <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
                 <div
-                  className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100 cursor-pointer"
+                  className="absolute left-0 top-0 flex h-full w-full cursor-pointer items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100"
                   onClick={() => toggleLightboxOnSlide(0)}
                 >
                   <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
@@ -806,7 +806,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         )}
         {/* File Details */}
         <div className="flex flex-col">
-          <h2 className="text-lg mb-2">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
+          <h2 className="mb-2 text-lg">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
           {displayDocumentStatus() ? (
             <div className={classNames("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
               <div className="min-w-4">
@@ -825,7 +825,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
             </p>
           )}
           {displayOptionnalDocumentSwitch() ? (
-            <div className="flex items-center space-x-2 mt-2">
+            <div className="mt-2 flex items-center space-x-2">
               <Switch
                 id="airplane-mode"
                 checked={dontHaveThisDocument[documentName]}
@@ -838,7 +838,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
 
         {/* Edit Button */}
         {documentInfo.status !== DocumentStatus.APPROVED && (
-          <div className="hidden sm:flex justify-center items-center text-gray-500 hover:text-greenDK">
+          <div className="hidden items-center justify-center text-gray-500 hover:text-greenDK sm:flex">
             <label className="cursor-pointer" htmlFor={documentName}>
               <PencilSquareIcon className="w-7" />
             </label>
@@ -859,7 +859,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         {documentInfo.status !== DocumentStatus.APPROVED && (
           <button
             title="delete"
-            className="hidden sm:flex justify-center items-center text-gray-500 hover:text-greenDK"
+            className="hidden items-center justify-center text-gray-500 hover:text-greenDK sm:flex"
             onClick={() => handleDocumentDelete()}
             // onClick={() => setShowDeletePropertyDocumentModal(true)}
           >
@@ -875,16 +875,16 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
               <DialogTitle>Voulez-vous vraiment supprimer ce document?</DialogTitle>
             </DialogHeader>
 
-            <div className="w-full flex items-center gap-4">
+            <div className="flex w-full items-center gap-4">
               <button
                 onClick={() => setShowDeletePropertyDocumentModal(false)}
-                className="font-semibold border border-orangeDK text-orangeDK rounded-full px-4 py-2 "
+                className="rounded-full border border-orangeDK px-4 py-2 font-semibold text-orangeDK "
               >
                 Annuler
               </button>
               <button
                 onClick={() => handleDocumentDelete()}
-                className="font-semibold bg-orangeDK text-white rounded-full px-4 py-2 "
+                className="rounded-full bg-orangeDK px-4 py-2 font-semibold text-white "
               >
                 Supprimer
               </button>
@@ -894,7 +894,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
 
         <div className="flex gap-5 sm:hidden">
           {documentInfo.status !== DocumentStatus.APPROVED && (
-            <div className="justify-center items-center text-gray-500 hover:text-greenDK">
+            <div className="items-center justify-center text-gray-500 hover:text-greenDK">
               <label className="cursor-pointer" htmlFor={documentName}>
                 <PencilSquareIcon className="w-7" />
               </label>
@@ -913,7 +913,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           {documentInfo.status !== DocumentStatus.APPROVED && (
             <button
               title="delete"
-              className="justify-center items-center text-gray-500 hover:text-greenDK"
+              className="items-center justify-center text-gray-500 hover:text-greenDK"
               onClick={() => handleDocumentDelete()}
             >
               <TrashIcon className="w-7" />
@@ -926,10 +926,10 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
 
   if (!property) {
     return (
-      <div className="flex flex-col items-center justify-center h-full">
+      <div className="flex h-full flex-col items-center justify-center">
         <h2 className="text-2xl text-greenDK">Vous n'avez pas encore de bien enregistré</h2>
         <Link href="/user/owner/properties/add">
-          <button className="mt-4 bg-greenDK text-white rounded-md p-2">Ajouter un bien</button>
+          <button className="mt-4 rounded-md bg-greenDK p-2 text-white">Ajouter un bien</button>
         </Link>
       </div>
     );
@@ -939,7 +939,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     <div>
       {/* Alert div if documents are missing or invalid */}
       {!propertyInfosStatus.documents && (
-        <div className="border-l-8 border-orange-600 rounded-md shadow-shadowDK mb-8 p-4">
+        <div className="mb-8 rounded-md border-l-8 border-orange-600 p-4 shadow-shadowDK">
           <h2 className="text-md">
             Vos documents sont obligatoire pour la mise en lcoation et la gestion de votre bien. Nous ne precedrons pas a la mise
             en location sans ces documents
@@ -953,8 +953,8 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
       </div>
 
       {/* Tips div for documents updloads */}
-      <div className="border-l-8 border-greenDK rounded-md shadow-shadowDK mb-8 p-4">
-        <h2 className="text-lg text-greenDK mb-1">Ajout des documents</h2>
+      <div className="mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK">
+        <h2 className="mb-1 text-lg text-greenDK">Ajout des documents</h2>
         <h3 className="text-md">
           La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la taille de vos
           documents, vous pouvez utilisez le service{" "}
@@ -969,8 +969,8 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         </h3>
       </div>
 
-      <div className="shadow-shadowDK rounded-md">
-        <header className="hidden sm:grid grid-cols-[2fr_5fr_1fr_1fr] gap-8 p-4 bg-gray-100 border-b">
+      <div className="rounded-md shadow-shadowDK">
+        <header className="hidden grid-cols-[2fr_5fr_1fr_1fr] gap-8 border-b bg-gray-100 p-4 sm:grid">
           <h3>Fichier</h3>
           <h3>Détails</h3>
           <h3 className="justify-self-center">Modifier</h3>
@@ -997,7 +997,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
                   documentName={documentName}
                   documentInfo={documentInfo}
                 />
-              )
+              ),
             )}
         </div>
       </div>

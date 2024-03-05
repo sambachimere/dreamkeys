@@ -33,14 +33,14 @@ export function PdfViewer({ pdfUrl }) {
       </button> */}
       <Dialog>
         <DialogTrigger asChild>
-          <Button className="bg-greenDK text-white rounded-full">Voir le document</Button>
+          <Button className="rounded-full bg-greenDK text-white">Voir le document</Button>
         </DialogTrigger>
-        <DialogContent className="md:max-w-fit flex flex-col items-center">
+        <DialogContent className="flex flex-col items-center md:max-w-fit">
           <iframe
             ref={iframeRef}
             src={pdfUrl}
             title="PDF Viewer"
-            className="w-full md:w-[700px] h-[400px] md:h-[700px] mt-4 border"
+            className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
           />
           {/* <DialogFooter className="sm:justify-center">
             <DialogClose asChild>

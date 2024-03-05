@@ -84,20 +84,20 @@ export function GeoSearch({ onLookupResult, propertyAddres, className, inputClas
   return (
     <div className={`relative w-full sm:w-96 ${className}`}>
       <Input //
-        className={`rounded-full w-full border-[2px] border-[#172D45] focus-visible:ring-offset-0 focus-visible:ring-pinkDK/20 focus:border-pinkDK ${inputClassname}`}
+        className={`w-full rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 ${inputClassname}`}
         type="text"
         placeholder={placeholder || "Rechercher une adresse, un lieu, ..."}
         value={searchText}
         onChange={(e) => handleSearch(e.target.value)}
       />
 
-      <div className="absolute top"></div>
+      <div className="top absolute"></div>
 
       <div //
         className={classNames(
-          "z-50 absolute -bottom-2 w-full translate-y-full flex flex-col justify-center items-center",
-          "rounded-[30px] border bg-white overflow-hidden shadow-shadowDK",
-          searchResults?.length > 0 ? "visible" : "hidden"
+          "absolute -bottom-2 z-50 flex w-full translate-y-full flex-col items-center justify-center",
+          "overflow-hidden rounded-[30px] border bg-white shadow-shadowDK",
+          searchResults?.length > 0 ? "visible" : "hidden",
         )}
         onClick={(e) => e.stopPropagation()}
       >
@@ -106,8 +106,8 @@ export function GeoSearch({ onLookupResult, propertyAddres, className, inputClas
             <div
               key={result.id}
               className={classNames(
-                "flex flex-row justify-between items-center w-full py-3 px-4 cursor-pointer",
-                " hover:bg-pinkDK hover:text-white"
+                "flex w-full cursor-pointer flex-row items-center justify-between px-4 py-3",
+                " hover:bg-pinkDK hover:text-white",
               )}
               onClick={() => handleSelect(result)}
             >

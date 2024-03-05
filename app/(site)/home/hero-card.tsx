@@ -31,20 +31,20 @@ export function HeroCard() {
         <TabsList className="h-full w-full bg-white p-0">
           <TabsTrigger
             value="tenant"
-            className="rounded-none rounded-tl-lg w-full border-b-2 border-b-[#F6F6F7] py-4 bg-[#F6F6F7] data-[state=active]:text-pinkDK data-[state=active]:border-b-pinkDK data-[state=active]:shadow-none text-md sm:text-lg md:text-xl font-semibold text-[#C2C2C2]"
+            className="text-md w-full rounded-none rounded-tl-lg border-b-2 border-b-[#F6F6F7] bg-[#F6F6F7] py-4 font-semibold text-[#C2C2C2] data-[state=active]:border-b-pinkDK data-[state=active]:text-pinkDK data-[state=active]:shadow-none sm:text-lg md:text-xl"
           >
             Locataire
           </TabsTrigger>
           <TabsTrigger
             value="owner"
-            className="rounded-none rounded-tr-lg w-full border-b-2 border-b-[#F6F6F7] py-4 bg-[#F6F6F7] data-[state=active]:text-pinkDK data-[state=active]:border-b-pinkDK data-[state=active]:shadow-none text-md sm:text-lg md:text-xl font-semibold text-[#C2C2C2]"
+            className="text-md w-full rounded-none rounded-tr-lg border-b-2 border-b-[#F6F6F7] bg-[#F6F6F7] py-4 font-semibold text-[#C2C2C2] data-[state=active]:border-b-pinkDK data-[state=active]:text-pinkDK data-[state=active]:shadow-none sm:text-lg md:text-xl"
           >
             Propriétaire
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="tenant" className="mt-0 p-5 sm:p-10 space-y-5">
+        <TabsContent value="tenant" className="mt-0 space-y-5 p-5 sm:p-10">
           <div className="relative">
-            <MapPinIcon className="text-darkBlueDK w-7 absolute z-30 top-1/2 -translate-y-1/2 left-2" />
+            <MapPinIcon className="absolute left-2 top-1/2 z-30 w-7 -translate-y-1/2 text-darkBlueDK" />
             <GeoSearch
               onLookupResult={handleLookupResult}
               className="h-12 sm:w-full"
@@ -53,37 +53,37 @@ export function HeroCard() {
             />
           </div>
 
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
             <Input
               placeholder="Budget max"
               type="number"
-              className="h-12 rounded-full border-[2px] border-[#172D45] focus-visible:ring-offset-0 focus-visible:ring-pinkDK/20 focus:border-pinkDK text-center text-md"
+              className="text-md h-12 rounded-full border-[2px] border-[#172D45] text-center focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0"
             />
             <Input
               placeholder="Surface m2 min"
               type="number"
-              className="hidden sm:block h-12 rounded-full border-[2px] border-[#172D45] focus-visible:ring-offset-0 focus-visible:ring-pinkDK/20 focus:border-pinkDK text-center text-md"
+              className="text-md hidden h-12 rounded-full border-[2px] border-[#172D45] text-center focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 sm:block"
             />
             <Button
               className={classNames(
-                "hidden md:flex h-12 bg-pinkDK text-white font-semibold hover:bg-pinkDK hover:text-white rounded-full px-4 py-2 text-sm whitespace-nowrap text-center text-md items-center gap-2"
+                "text-md hidden h-12 items-center gap-2 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:flex",
               )}
             >
-              <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="w-5 h-5 " />
+              <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="h-5 w-5 " />
               Trouver un logement
             </Button>
           </div>
 
           <Button
             className={classNames(
-              "md:hidden w-full h-12 bg-pinkDK text-white font-semibold hover:bg-pinkDK hover:text-white rounded-full px-4 py-2 text-sm whitespace-nowrap text-center text-md"
+              "text-md h-12 w-full whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:hidden",
             )}
           >
-            <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="w-5 h-5 mr-3" />
+            <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="mr-3 h-5 w-5" />
             Trouver un logement
           </Button>
         </TabsContent>
-        <TabsContent value="owner" className="mt-0 p-5 sm:p-10 space-y-5">
+        <TabsContent value="owner" className="mt-0 space-y-5 p-5 sm:p-10">
           <div className="flex flex-col items-center gap-4 text-center">
             <h3 className="text-md md:text-lg">
               Mettez votre logement sur Dreamkeys et on s'occupe de vous trouver <br /> des locataires.{" "}
@@ -93,7 +93,7 @@ export function HeroCard() {
             <StyledLink
               href="/gestion-locative"
               name="Estimer mon loyer"
-              className="bg-pinkDK text-white px-4 rounded-[10px] w-full sm:w-1/2 text-center sm:text-md md:text-lg lg:text-xl py-3 font-semibold"
+              className="sm:text-md w-full rounded-[10px] bg-pinkDK px-4 py-3 text-center font-semibold text-white sm:w-1/2 md:text-lg lg:text-xl"
             />
           </div>
         </TabsContent>

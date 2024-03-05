@@ -170,7 +170,7 @@ export async function uploadTenantDocumentMediaFiles(tenantId: string, folderNam
       {
         upsert: true, //
         contentType: "application/pdf",
-      }
+      },
     );
 
   if (uploadError) {
@@ -248,7 +248,7 @@ export async function downloadTenantDocumentMediasFiles(tenantId: string, folder
           fileName,
           fileData,
         };
-      })
+      }),
     );
 
     // console.log("downloadedFiles", downloadedFiles);

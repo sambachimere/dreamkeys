@@ -1,13 +1,14 @@
+import { AdminPropertyGeneral } from "@/app/(admin)/admin/dashboard/properties/[property_id]/admin-property-general";
+
 import { getValidatedApplicationForProperty } from "@/services/admin/application-service";
 import { getProfileByUserId } from "@/services/admin/profile-service";
 import { getMandateByPropertyId, getPropertiesByIdWithAllRelations } from "@/services/admin/properties-service";
 import { getSignatoriesByMandateId } from "@/services/admin/signatories-service";
-import { AdminPropertyGeneral } from "./admin-property-general";
 
 export default async function Page({ params }) {
   const propertyId = params.property_id;
 
-  console.log("propertyId", propertyId);
+  // console.log("propertyId", propertyId);
 
   const property = await getPropertiesByIdWithAllRelations({ propertyId });
 
@@ -16,7 +17,7 @@ export default async function Page({ params }) {
   }
 
   const profile = await getProfileByUserId({ userId: property?.owner_id });
-  console.log("/admin/dashboard/properties/[property_id] profile", profile);
+  // console.log("/admin/dashboard/properties/[property_id] profile", profile);
 
   const mandate = await getMandateByPropertyId({ propertyId });
   // console.log("mandate", mandate);

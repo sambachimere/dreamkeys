@@ -11,7 +11,7 @@ export function PropertyFinances({ allPaymentsByProperty }) {
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="bg-[#E9ECEF] border border-grayDK">
+              <TableRow className="border border-grayDK bg-[#E9ECEF]">
                 <TableHead className="text-sm font-semibold">Date</TableHead>
                 <TableHead className="text-sm font-semibold">Montant</TableHead>
                 <TableHead className="text-sm font-semibold">Compte bénéficiaire</TableHead>

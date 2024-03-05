@@ -33,7 +33,7 @@ export async function getOwnerMonthlyGainsByProperty(params: { year; month; prop
   const lastDayOfMonth = new Date(
     new Date(params.year, params.month).getFullYear(),
     new Date(params.year, params.month).getMonth(),
-    0
+    0,
   );
   const currentMonthStart = `${currentMonthStr}-01`;
   const currentMonthEnd = `${currentMonthStr}-${lastDayOfMonth.getDate()}`;
@@ -73,7 +73,7 @@ export async function getOwnerMonthlySpendingsByProperty(params: { year; month; 
   const lastDayOfMonth = new Date(
     new Date(params.year, params.month).getFullYear(),
     new Date(params.year, params.month).getMonth(),
-    0
+    0,
   );
   const currentMonthStart = `${currentMonthStr}-01`;
   const currentMonthEnd = `${currentMonthStr}-${lastDayOfMonth.getDate()}`;

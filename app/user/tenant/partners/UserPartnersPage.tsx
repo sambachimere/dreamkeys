@@ -204,14 +204,14 @@ export const UserPartnersPage = () => {
   return (
     <>
       <div className="m-5 space-y-10">
-        <h1 className="text-3xl sm:text-5xl font-semibold">Nos partenaires</h1>
+        <h1 className="text-3xl font-semibold sm:text-5xl">Nos partenaires</h1>
         <p>
           DreamKeys fait équipe avec des prestataires de confiance, pour vous assurer un séjour de qualité dans votre logement.
         </p>
 
-        <div className="grid sm:grid-cols-2 gap-10">
+        <div className="grid gap-10 sm:grid-cols-2">
           {partners.map((partner) => (
-            <div key={partner.id} className="shadow-shadowDK p-10 flex flex-col justify-between min-h-96 space-y-5">
+            <div key={partner.id} className="min-h-96 flex flex-col justify-between space-y-5 p-10 shadow-shadowDK">
               <div className="space-y-5">
                 <Image src={partner.logo} alt="" className="w-32" />
                 <p className="text-grayDK">{partner.secteur}</p>
@@ -242,7 +242,7 @@ export const UserPartnersPage = () => {
                   href={partner.button.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-4 py-2 bg-greenDK text-white rounded-full mt-5"
+                  className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white"
                 >
                   {partner.button.title}
                 </a>

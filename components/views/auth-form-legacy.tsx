@@ -130,12 +130,12 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
         <>
           {errors.signUp ? (
             <>
-              <p className="font-semibold text-lg sm:text-4xl  text-orangeDK">Une erreur est survenue!</p>
+              <p className="text-lg font-semibold text-orangeDK  sm:text-4xl">Une erreur est survenue!</p>
               <p className="text-lg md:text-xl 2xl:px-32">{errors.signUp}</p>
             </>
           ) : (
             <>
-              <p className="font-semibold text-lg sm:text-4xl  text-greenDK">Bienvenue!</p>
+              <p className="text-lg font-semibold text-greenDK  sm:text-4xl">Bienvenue!</p>
               <p className="text-lg md:text-xl 2xl:px-32">
                 Un email de confirmation vous a été envoyé. Veuillez cliquer sur le lien pour confirmer votre inscription.
               </p>
@@ -144,7 +144,7 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
         </>
       ) : (
         <>
-          <p className="font-semibold text-lg sm:text-2xl  text-greenDK">{formType === "signIn" ? "Connexion" : "Inscription"}</p>
+          <p className="text-lg font-semibold text-greenDK  sm:text-2xl">{formType === "signIn" ? "Connexion" : "Inscription"}</p>
           {formType === "signUp" && (
             <>
               <input
@@ -152,7 +152,7 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
                 name="first_name"
                 onChange={handleChange}
                 value={userForm.first_name}
-                className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+                className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
                 placeholder="Prénom"
               />
               <input
@@ -160,7 +160,7 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
                 name="last_name"
                 onChange={handleChange}
                 value={userForm.last_name}
-                className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+                className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
                 placeholder="Nom"
               />
             </>
@@ -170,7 +170,7 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
             name="email"
             onChange={handleChange}
             value={userForm.email}
-            className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+            className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
             placeholder="Adresse email*"
             required
           />
@@ -180,7 +180,7 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
               name="phone_number"
               onChange={handleChange}
               value={userForm.phone_number}
-              className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+              className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
               placeholder="06 01 02 03 04"
             />
           )}
@@ -190,11 +190,11 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
               name="password"
               onChange={handleChange}
               value={userForm.password}
-              className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+              className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
               placeholder="Mot de passe*"
               required
             />
-            {errors?.password && <p className="text-red-500 text-start mt-2">{errors?.password}</p>}
+            {errors?.password && <p className="mt-2 text-start text-red-500">{errors?.password}</p>}
           </div>
           {formType === "signUp" && (
             <div>
@@ -203,13 +203,13 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
                 name="password_confirmation"
                 onChange={handleChange}
                 value={userForm.password_confirmation}
-                className="rounded-[8px] w-full border border-grayDK p-4 text-xs sm:text-sm"
+                className="w-full rounded-[8px] border border-grayDK p-4 text-xs sm:text-sm"
                 placeholder="Confirmation du mot de passe*"
                 required
               />
               {userForm.password !== userForm.password_confirmation && (
                 <div className="text-start">
-                  <span className="text-red-500 text-sm">Les mots de passe ne correspondent pas</span>
+                  <span className="text-sm text-red-500">Les mots de passe ne correspondent pas</span>
                 </div>
               )}
             </div>
@@ -223,7 +223,7 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
                   checked={isOwner}
                   onChange={handleChange}
                   style={{ appearance: "none" }}
-                  className="p-2 text-greenDK border-2 border-greenDK outline-none cursor-pointer"
+                  className="cursor-pointer border-2 border-greenDK p-2 text-greenDK outline-none"
                 />
                 <label htmlFor="is_owner" className="text-xs sm:text-sm">
                   Je suis propriétaire d'un bien à louer
@@ -233,10 +233,10 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
           )}
           {formType === "signIn" ? (
             <>
-              <button onClick={handleSignIn} className="p-4 bg-greenDK text-white rounded-[8px] sm:text-lg">
+              <button onClick={handleSignIn} className="rounded-[8px] bg-greenDK p-4 text-white sm:text-lg">
                 {isLoading ? "Connexion..." : "Accéder à mon compte"}
               </button>
-              <button onClick={() => setFormType("signUp")} className="text-greenDK underline text-xs sm:text-sm">
+              <button onClick={() => setFormType("signUp")} className="text-xs text-greenDK underline sm:text-sm">
                 Mot de passe oublié
               </button>
               <div className="flex items-center justify-center gap-2 text-xs sm:text-sm">
@@ -248,12 +248,12 @@ export default function AuthForm({ noRedirection, closeModal }: { noRedirection?
             </>
           ) : (
             <>
-              <button onClick={handleSignUp} className="p-4 bg-greenDK text-white rounded-[8px] sm:text-lg">
+              <button onClick={handleSignUp} className="rounded-[8px] bg-greenDK p-4 text-white sm:text-lg">
                 Créer mon compte
               </button>
               <p className="text-xs sm:text-sm">
                 En m'inscrivant je confirme que j'accepte les{" "}
-                <Link href="/conditions-generales-utilisations" className="underline text-greenDK">
+                <Link href="/conditions-generales-utilisations" className="text-greenDK underline">
                   conditions d'utilisation.
                 </Link>
               </p>

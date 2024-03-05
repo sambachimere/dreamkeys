@@ -44,12 +44,12 @@ export function MarkerPropertyNoDetails({ property }: MarkerPropertyNoDetailsPro
   return (
     <div
       className={classNames(
-        "h-[27px] w-fit absolute top-0 left-0 -translate-x-1/2 -translate-y-full flex justify-center items-center p-2",
-        "text-lg text-greenDK bg-white shadow-shadowDK rounded"
+        "absolute left-0 top-0 flex h-[27px] w-fit -translate-x-1/2 -translate-y-full items-center justify-center p-2",
+        "rounded bg-white text-lg text-greenDK shadow-shadowDK",
       )}
     >
-      <p className="font-light text-sm z-10 whitespace-nowrap">{property.rent} €</p>
-      <span className="absolute -bottom-[7px] bg-white w-4 h-4 rotate-45 z-0"></span>
+      <p className="z-10 whitespace-nowrap text-sm font-light">{property.rent} €</p>
+      <span className="absolute -bottom-[7px] z-0 h-4 w-4 rotate-45 bg-white"></span>
     </div>
   );
 }
@@ -62,31 +62,31 @@ export function MarkerPropertyDetails({ children, property }: MarkerPropertyDeta
   const { t } = useTranslation();
 
   return (
-    <div className="h-[30px] w-[70px] absolute top-0 left-0 -translate-x-1/2 -translate-y-full flex justify-center items-center">
+    <div className="absolute left-0 top-0 flex h-[30px] w-[70px] -translate-x-1/2 -translate-y-full items-center justify-center">
       <div
         className={classNames(
-          `absolute left-1/2 -translate-x-1/2 bottom-0 w-[270px] h-[260px]`,
-          "grid grid-rows-[2fr_1fr] bg-white shadow-shadowDK rounded-lg overflow-hidden"
+          `absolute bottom-0 left-1/2 h-[260px] w-[270px] -translate-x-1/2`,
+          "grid grid-rows-[2fr_1fr] overflow-hidden rounded-lg bg-white shadow-shadowDK",
         )}
       >
-        <div className={classNames(`flex w-[270px] aspect-[10/7]`)}>
+        <div className={classNames(`flex aspect-[10/7] w-[270px]`)}>
           <CustomSwiper
             className={`w-[270px]`}
             imagesPath={property.property_medias.map((media: PropertyMedia) => getPropertyMediaSrc(media))}
           />
         </div>
 
-        <div className="w-full h-full flex flex-col justify-between px-3 py-2">
+        <div className="flex h-full w-full flex-col justify-between px-3 py-2">
           <h4 className="text-grayDK">{property.address}</h4>
           <div>
-            <p className="text-greenDK font-semibold">
+            <p className="font-semibold text-greenDK">
               {property.rent}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²
             </p>
             <div className="flex items-center gap-2 ">
               <p>{property.number_of_rooms} pièces</p>
-              <span className="p-[3px] bg-grayDK rounded-full"></span>
+              <span className="rounded-full bg-grayDK p-[3px]"></span>
               <p>{property.furnished ? t(property.furnished) : t(PropertyFurnitures.NOT_FURNISHED)}</p>
-              <span className="p-[3px] bg-grayDK rounded-full"></span>
+              <span className="rounded-full bg-grayDK p-[3px]"></span>
               <p>
                 {property.floor_nb === 0 //
                   ? "RDC"
@@ -96,7 +96,7 @@ export function MarkerPropertyDetails({ children, property }: MarkerPropertyDeta
           </div>
         </div>
       </div>
-      <span className="absolute -bottom-[7px] bg-white w-4 h-4 rotate-45 z-0"></span>
+      <span className="absolute -bottom-[7px] z-0 h-4 w-4 rotate-45 bg-white"></span>
     </div>
   );
 }

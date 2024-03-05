@@ -42,20 +42,20 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
 
   return (
     <>
-      <div className="sm:m-5 space-y-10">
-        <h1 className="text-3xl sm:text-5xl font-semibold">Dossier locatif</h1>
+      <div className="space-y-10 sm:m-5">
+        <h1 className="text-3xl font-semibold sm:text-5xl">Dossier locatif</h1>
 
         <TenantApplicationSteps />
 
         <div
           className={`border-l-8 ${
             tenantFile?.file_is_complete ? "border-greenDK" : "border-orangeDK"
-          } rounded-md shadow-shadowDK mb-8 p-4 pr-7 flex items-center justify-between`}
+          } mb-8 flex items-center justify-between rounded-md p-4 pr-7 shadow-shadowDK`}
         >
           <div>
             {tenantFile?.file_is_complete ? (
               <>
-                <h2 className="text-lg font-medium text-greenDK mb-2">Votre dossier locatif est désormais complet</h2>
+                <h2 className="mb-2 text-lg font-medium text-greenDK">Votre dossier locatif est désormais complet</h2>
                 <p>
                   Vous pouvez suivre l'avancée de vos candidatures ou postuler à d'autres logements qui vous intéressent sur la
                   plateforme.
@@ -111,7 +111,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
           </div>
           {tenantFile?.file_is_complete && (
             <div>
-              <Link href="/user/tenant/applications" className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+              <Link href="/user/tenant/applications" className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
                 Rechercher un logement
               </Link>
             </div>
@@ -119,8 +119,8 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
         </div>
 
         <div className="space-y-5">
-          <h3 className="text-greenDK text-2xl">Mes informations générales</h3>
-          <div className="shadow-shadowDK rounded-[8px] p-10 space-y-5">
+          <h3 className="text-2xl text-greenDK">Mes informations générales</h3>
+          <div className="space-y-5 rounded-[8px] p-10 shadow-shadowDK">
             <div className="flex items-center justify-between sm:w-1/2">
               <div className="space-y-5">
                 <p className="text-grayDK">Composition de la location</p>
@@ -136,7 +136,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
               </div>
             </div>
             <div>
-              <Link href="/user/tenant/informations-generales" className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+              <Link href="/user/tenant/informations-generales" className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
                 Modifier
               </Link>
             </div>
@@ -144,14 +144,14 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
         </div>
 
         <div className="space-y-5">
-          <h3 className="text-greenDK text-2xl">Dossier locatif</h3>
+          <h3 className="text-2xl text-greenDK">Dossier locatif</h3>
 
           <div>
             {tenants?.map((tenant) => {
               return (
                 <div
                   key={tenant.tenant_id}
-                  className="grid sm:grid-cols-3 gap-10 pb-10 mb-10  border-b border-dashed border-grayDK"
+                  className="mb-10 grid gap-10 border-b border-dashed  border-grayDK pb-10 sm:grid-cols-3"
                 >
                   <DossierLocatifCard
                     key={tenant.tenant_id}
@@ -175,7 +175,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
                             })
                           }
                         />
-                      )
+                      ),
                   )}
                   {deleteApplicant.displayModal && (
                     <DeleteModal
@@ -195,10 +195,10 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
                       pathname: "/user/tenant/applicants/new",
                       query: { guarantor: true, tenant_id: tenant.tenant_id },
                     }}
-                    className="rounded-[8px] border border-dashed w-full h-full flex grow items-center justify-center p-5"
+                    className="flex h-full w-full grow items-center justify-center rounded-[8px] border border-dashed p-5"
                   >
-                    <div className="flex items-center space-x-1 h-full">
-                      <PlusCircleIcon className="text-grayDK h-10 w-10" aria-hidden="true" />
+                    <div className="flex h-full items-center space-x-1">
+                      <PlusCircleIcon className="h-10 w-10 text-grayDK" aria-hidden="true" />
                       <p className="text-grayDK">Ajouter un garant</p>
                     </div>
                   </Link>
@@ -214,7 +214,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
             }}
             className="flex items-center space-x-1"
           >
-            <PlusCircleIcon className="text-greenDK h-10 w-10" aria-hidden="true" />
+            <PlusCircleIcon className="h-10 w-10 text-greenDK" aria-hidden="true" />
             <p className="">Ajouter un locataire</p>
           </Link>
         </div>

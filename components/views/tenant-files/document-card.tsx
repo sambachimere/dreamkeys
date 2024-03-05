@@ -7,22 +7,22 @@ type DocumentCardProps = {
 
 export function DocumentCard({ children }: DocumentCardProps) {
   return (
-    <div className="flex justify-between items-center gap-4 rounded-md shadow-shadowDK mb-8 p-4 h-48">
+    <div className="mb-8 flex h-48 items-center justify-between gap-4 rounded-md p-4 shadow-shadowDK">
       {/* documents preview */}
-      <div className="min-w-[150px] w-1/5 flex justify-center items-center h-full">
+      <div className="flex h-full w-1/5 min-w-[150px] items-center justify-center">
         <img className="w-full" src="/svg/identity_card.svg" alt="identity-card" />
       </div>
 
       {/* documents description */}
-      <div className="w-full h-full flex flex-col justify-center gap-3">
+      <div className="flex h-full w-full flex-col justify-center gap-3">
         <div className="flex items-center gap-2 text-lg">
           <span className="">Pièce d'identité</span>
           <button>
-            <QuestionMarkCircleIcon className="w-5 h-5 text-gray-400" />
+            <QuestionMarkCircleIcon className="h-5 w-5 text-gray-400" />
           </button>
-          <MinusIcon className="w-5 h-5 text-gray-600" />
+          <MinusIcon className="h-5 w-5 text-gray-600" />
           <div className="flex items-center gap-2 text-red-500">
-            <ExclamationTriangleIcon className="w-5 h-5" />
+            <ExclamationTriangleIcon className="h-5 w-5" />
             <span className="">Incomplet</span>
           </div>
         </div>
@@ -34,12 +34,12 @@ export function DocumentCard({ children }: DocumentCardProps) {
       </div>
 
       {/* upload input */}
-      <div className="min-w-[180px] w-1/4 flex justify-center items-center h-full">
-        <div className="w-full flex justify-center items-center text-gray-500 hover:text-greenDK">
+      <div className="flex h-full w-1/4 min-w-[180px] items-center justify-center">
+        <div className="flex w-full items-center justify-center text-gray-500 hover:text-greenDK">
           <label
             className={classNames(
-              "w-full h-full flex flex-col justify-center items-center text-center p-4 border border-dashed rounded-lg border-gray-400 text-gray-400 cursor-pointer",
-              "hover:border-greenDK hover:text-greenDK"
+              "flex h-full w-full cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-gray-400 p-4 text-center text-gray-400",
+              "hover:border-greenDK hover:text-greenDK",
             )}
             htmlFor="documentName"
           >

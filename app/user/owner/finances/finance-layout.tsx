@@ -23,7 +23,7 @@ export function FinanceLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="m-4">
-      <div className="text-3xl mb-4">Mes finances</div>
+      <div className="mb-4 text-3xl">Mes finances</div>
 
       <div className="pt-4">
         <div className="flex border-b">
@@ -31,8 +31,8 @@ export function FinanceLayout({ children }: { children: React.ReactNode }) {
             <Link
               href={route.href}
               className={classNames(
-                "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
-                pathname === route.href ? "border-greenDK text-greenDK" : "border-transparent hover:border-gray-200"
+                "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
+                pathname === route.href ? "border-greenDK text-greenDK" : "border-transparent hover:border-gray-200",
               )}
             >
               {route.label}

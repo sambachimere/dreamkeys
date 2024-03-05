@@ -47,10 +47,10 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
   }
 
   return (
-    <div className="w-full h-full p-4 bg-white">
-      <header className="flex flex-col sm:flex-row justify-between items-center gap-2 mb-4">
+    <div className="h-full w-full bg-white p-4">
+      <header className="mb-4 flex flex-col items-center justify-between gap-2 sm:flex-row">
         <div>
-          <h1 className="text-lg font-bold whitespace-nowrap">{properties.length} logements disponibles</h1>
+          <h1 className="whitespace-nowrap text-lg font-bold">{properties.length} logements disponibles</h1>
         </div>
         <div className="flex items-center gap-2 whitespace-nowrap">
           <p>Trier par : </p>
@@ -77,34 +77,34 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
         </div>
       </header>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {properties?.sort(_propertiesCompareFn).map((property) => {
           return (
             <div
               key={property.property_id}
-              className="flex flex-col border rounded-xl overflow-hidden shadow-shadowDK bg-white transition-all duration-100 hover:scale-[102%]"
+              className="flex flex-col overflow-hidden rounded-xl border bg-white shadow-shadowDK transition-all duration-100 hover:scale-[102%]"
             >
-              <div className="w-full aspect-[5/3]">
+              <div className="aspect-[5/3] w-full">
                 <CustomSwiper
-                  className="w-full h-full aspect-[5/3]"
+                  className="aspect-[5/3] h-full w-full"
                   imagesPath={property?.property_medias?.map((media: PropertyMedia) => getPropertyMediaSrc(media))}
                 />
               </div>
 
               <Link
                 href={`/appartements/${property.webpage_slug}`}
-                className="w-full h-full flex flex-col justify-between px-3 py-2"
+                className="flex h-full w-full flex-col justify-between px-3 py-2"
               >
-                <h4 className="text-grayDK text-sm uppercase">{property.address}</h4>
+                <h4 className="text-sm uppercase text-grayDK">{property.address}</h4>
                 <div className="text-sm">
-                  <p className="text-greenDK font-semibold">
+                  <p className="font-semibold text-greenDK">
                     {property.rent}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²
                   </p>
                   <div className="flex items-center gap-2 ">
                     <p>{property.number_of_rooms} pièces</p>
-                    <span className="p-[3px] bg-grayDK rounded-full"></span>
+                    <span className="rounded-full bg-grayDK p-[3px]"></span>
                     <p>{property.furnished ? t(property.furnished) : t(PropertyFurnitures.NOT_FURNISHED)}</p>
-                    <span className="p-[3px] bg-grayDK rounded-full"></span>
+                    <span className="rounded-full bg-grayDK p-[3px]"></span>
                     <p>
                       {property.floor_nb === 0 //
                         ? "RDC"

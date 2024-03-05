@@ -14,10 +14,10 @@ export function TenantInfosForm({
   handleSubmit,
 }) {
   return (
-    <form onSubmit={handleSubmit} className="shadow-shadowDK rounded-[8px]">
-      <div className="p-10 space-y-5">
+    <form onSubmit={handleSubmit} className="rounded-[8px] shadow-shadowDK">
+      <div className="space-y-5 p-10">
         <p className="font-semibold sm:leading-none">Quelle est la nature de ce locataire ?</p>
-        <div className="grid sm:grid-cols-2 gap-5 sm:gap-10">
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
           {tenantTypes.map((tenantType) => (
             <SelectableCard
               key={tenantType.id}

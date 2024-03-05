@@ -45,7 +45,7 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
   const [propertyStates, setPropertyStates] = useState(propertyStatesData);
   const [housingOrRoomRenting, setHousingOrRoomRenting] = useState(housingOrRoomRentingData);
   const [housingsEntirelyOrPartiallyRented, setHousingsEntirelyOrPartiallyRented] = useState(
-    housingsEntirelyOrPartiallyRentedData
+    housingsEntirelyOrPartiallyRentedData,
   );
   const [tenantSearch, setTenantSearch] = useState(tenantSearchData);
   const [homesManagers, setHomesManagers] = useState(homesManagersData);
@@ -58,13 +58,13 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
       prevState.map((homesManager) => ({
         ...homesManager,
         selected: mandate?.housings_managers?.includes(homesManager.name) ? true : false,
-      }))
+      })),
     );
     setHousingsEntirelyOrPartiallyRented((prevState) =>
       prevState.map((item) => ({
         ...item,
         selected: item.name === mandate?.entirely_or_partially_rented,
-      }))
+      })),
     );
   }, [mandate]);
 
@@ -73,21 +73,21 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
       prevState.map((propertyState) => ({
         ...propertyState,
         selected: propertyState.name === userPropertiesByMandateId[0]?.furnished,
-      }))
+      })),
     );
 
     setHousingOrRoomRenting((prevState) =>
       prevState.map((housingOrRoomRenting) => ({
         ...housingOrRoomRenting,
         selected: housingOrRoomRenting.name === userPropertiesByMandateId[0]?.housing_or_room_renting,
-      }))
+      })),
     );
 
     setTenantSearch((prevState) =>
       prevState.map((tenantSearch) => ({
         ...tenantSearch,
         selected: tenantSearch.name === userPropertiesByMandateId[0]?.tenant_search,
-      }))
+      })),
     );
   }, [userPropertiesByMandateId]);
 
@@ -395,7 +395,7 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
     } catch (error) {
       console.error(error);
       toast.error(
-        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`
+        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`,
       );
     }
   }
@@ -416,9 +416,9 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
 
   function displayTenantSearchBadge(tenantSearch) {
     if (tenantSearch === TenantSearch.RESEARCHED) {
-      return <span className={`bg-greenDK/[0.2] text-greenDK px-2 py-1 text-sm`}>Besoin d'un locataire</span>;
+      return <span className={`bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK`}>Besoin d'un locataire</span>;
     } else if (tenantSearch === TenantSearch.NOT_RESEARCHED) {
-      return <span className={`bg-grayDK/[0.5] text-black/[0.3] px-2 py-1 text-sm`}>Pas besoin d'un locataire</span>;
+      return <span className={`bg-grayDK/[0.5] px-2 py-1 text-sm text-black/[0.3]`}>Pas besoin d'un locataire</span>;
     }
   }
 
@@ -462,10 +462,10 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
 
   return (
     <div className="flex flex-col">
-      <div className="pb-20 2xl:border-l mt-16 2xl:mt-0 2xl:ml-[200px]">
-        <div className="flex flex-col gap-5 md:gap-10 p-5 2xl:p-0 2xl:pl-7 2xl:pt-5 2xl:pb-10 2xl:min-h-screen">
+      <div className="mt-16 pb-20 2xl:ml-[200px] 2xl:mt-0 2xl:border-l">
+        <div className="flex flex-col gap-5 p-5 md:gap-10 2xl:min-h-screen 2xl:p-0 2xl:pb-10 2xl:pl-7 2xl:pt-5">
           <div className="flex flex-col gap-3">
-            <p className="text-2xl 2xl:text-4xl text-greenDK">Personnalisez votre devis DreamKeys</p>
+            <p className="text-2xl text-greenDK 2xl:text-4xl">Personnalisez votre devis DreamKeys</p>
             <p className="text-xl">
               Sélectionnez le(s) service(s) de votre choix.{" "}
               <strong> Vous ne payez rien avant la sélection finale du locataire !</strong>
@@ -475,7 +475,7 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
             {mandate?.multiple_housings ? (
               <p>
                 L'estimation des montants est basée sur les loyers renseignés à{" "}
-                <Link href={OnboardingRoutes.QUOTE} className="text-greenDK cursor-pointer">
+                <Link href={OnboardingRoutes.QUOTE} className="cursor-pointer text-greenDK">
                   l'étape 3
                 </Link>
                 .
@@ -487,11 +487,11 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
               </p>
             )}
 
-            <div className="flex items-center flex-wrap gap-5">
+            <div className="flex flex-wrap items-center gap-5">
               {mandate?.multiple_housings ? (
                 userPropertiesByMandateId.map((property, index) => (
                   <div key={`property-${property.address}-rent`}>
-                    <p className="text-grayDK italic text-center">{property.address}</p>
+                    <p className="text-center italic text-grayDK">{property.address}</p>
                     <div className="flex">
                       <input
                         id="rent"
@@ -513,16 +513,16 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
 
                           calculateTotalRent();
                         }}
-                        className="border-l border-greenDK rounded-l-full w-52 text-2xl"
+                        className="w-52 rounded-l-full border-l border-greenDK text-2xl"
                       />
 
-                      <p className="border border-l-0 border-greenDK rounded-r-full flex items-center pl-3 pr-4 text-2xl"> € </p>
+                      <p className="flex items-center rounded-r-full border border-l-0 border-greenDK pl-3 pr-4 text-2xl"> € </p>
                     </div>
                   </div>
                 ))
               ) : (
                 <div>
-                  <p className="text-grayDK italic text-center">{userPropertiesByMandateId[0].address}</p>
+                  <p className="text-center italic text-grayDK">{userPropertiesByMandateId[0].address}</p>
                   <div className="flex">
                     <input
                       id="rent"
@@ -544,16 +544,16 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
 
                         calculateTotalRent();
                       }}
-                      className="border-l border-greenDK rounded-l-full w-52 text-2xl"
+                      className="w-52 rounded-l-full border-l border-greenDK text-2xl"
                     />
 
-                    <p className="border border-l-0 border-greenDK rounded-r-full flex items-center pl-3 pr-4 text-2xl"> € </p>
+                    <p className="flex items-center rounded-r-full border border-l-0 border-greenDK pl-3 pr-4 text-2xl"> € </p>
                   </div>
                 </div>
               )}
             </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
+          <div className="grid gap-5 md:grid-cols-3">
             <TenantSearchService handleChange={handleChangeMandate} mandate={mandate} />
             <CompleteRentalManagementService handleChange={handleChangeMandate} mandate={mandate} />
             <UnpaidRentInsurance
@@ -562,15 +562,15 @@ export function OnboardingQuotePage({ session, profile, lastProfileMandate, prop
               setMandate={() => setMandate({ ...mandate, quote_unpaid_rent_insurance_service: "NON CHOISI" })}
             />
           </div>
-          <div className="bg-greenDK/[0.2] text-greenDK text-center text-xl p-5">
+          <div className="bg-greenDK/[0.2] p-5 text-center text-xl text-greenDK">
             <p>Tous nos frais sont déductibles des impôts.</p>
           </div>
 
-          <div className="z-40 fixed bottom-0 left-0 lg:left-60 2xl:left-[473px] bg-white border-t w-full h-20  flex items-center pl-5 gap-5">
-            <Link href={OnboardingRoutes.QUOTE} className="px-4 py-2 border border-grayDK text-grayDK rounded-full">
+          <div className="fixed bottom-0 left-0 z-40 flex h-20 w-full items-center gap-5 border-t  bg-white pl-5 lg:left-60 2xl:left-[473px]">
+            <Link href={OnboardingRoutes.QUOTE} className="rounded-full border border-grayDK px-4 py-2 text-grayDK">
               Retour
             </Link>
-            <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
+            <button onClick={handleSubmit} className="rounded-full bg-greenDK px-4 py-2 text-white">
               Consulter le mandat
             </button>
           </div>
@@ -598,18 +598,18 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
           mandate.quote_tenant_search_service === "STANDARD"
             ? "border"
             : mandate.quote_tenant_search_service === "PREMIUM"
-            ? "border-2"
-            : ""
-        } rounded-[3px] border-greenDK shadow-shadowDK flex flex-col justify-between`}
+              ? "border-2"
+              : ""
+        } flex flex-col justify-between rounded-[3px] border-greenDK shadow-shadowDK`}
       >
         <div>
-          <div className="grid grid-cols-3 gap-1 bg-grayDK/10 border-b">
-            <div className="flex flex-col items-center justify-center gap-3 border-r text-center py-3 text-sm">
+          <div className="grid grid-cols-3 gap-1 border-b bg-grayDK/10">
+            <div className="flex flex-col items-center justify-center gap-3 border-r py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_tenant_search_service"
                 id="quote_tenant_search_service_not_chosen"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="NON CHOISI"
                 onChange={handleChange}
                 checked={mandate.quote_tenant_search_service === "NON CHOISI"}
@@ -618,12 +618,12 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
                 NON CHOISI
               </label>
             </div>
-            <div className="flex flex-col items-center gap-3 border-r text-center py-3 text-sm">
+            <div className="flex flex-col items-center gap-3 border-r py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_tenant_search_service"
                 id="quote_tenant_search_service_standard"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="STANDARD"
                 onChange={handleChange}
                 checked={mandate.quote_tenant_search_service === "STANDARD"}
@@ -632,12 +632,12 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
                 STANDARD
               </label>
             </div>
-            <div className="flex flex-col items-center gap-3 text-center py-3 text-sm">
+            <div className="flex flex-col items-center gap-3 py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_tenant_search_service"
                 id="quote_tenant_search_service_premium"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="PREMIUM"
                 onChange={handleChange}
                 checked={mandate.quote_tenant_search_service === "PREMIUM"}
@@ -648,23 +648,23 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
             </div>
           </div>
           <div className={`${mandate.quote_tenant_search_service === "NON CHOISI" && "opacity-50"}`}>
-            <div className="text-center py-5">
+            <div className="py-5 text-center">
               <div className="flex items-center justify-center">
-                <div className="w-16 mb-5">
+                <div className="mb-5 w-16">
                   <Keys />
                 </div>
               </div>
-              <p className="text-greenDK text-2xl">Recherche de locataire</p>
+              <p className="text-2xl text-greenDK">Recherche de locataire</p>
               <p className="text-xl">
                 {mandate?.quote_tenant_search_service === "PREMIUM" ? "100 % d’un mois de loyer" : "75 % d’un mois de loyer"}
               </p>
               <p className="text-grayDK">charges comprises TTC</p>
               {mandate.quote_tenant_search_service === "PREMIUM" ? (
-                <p className="text-grayDK text-xl">
+                <p className="text-xl text-grayDK">
                   soit<span className="text-greenDK"> ~ {mandate.total_rent} € / loc.</span>
                 </p>
               ) : (
-                <p className="text-grayDK text-xl">
+                <p className="text-xl text-grayDK">
                   soit<span className="text-greenDK"> ~ {Math.floor((mandate.total_rent * 75) / 100)} € / loc.</span>
                 </p>
               )}
@@ -723,7 +723,7 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
           </div>
         </div>
         <div className={`${mandate.quote_tenant_search_service === "NON CHOISI" && "opacity-50"} p-5`}>
-          <button className="bg-greenDK py-3 text-white rounded-full w-full" onClick={() => setOpenServiceModal(true)}>
+          <button className="w-full rounded-full bg-greenDK py-3 text-white" onClick={() => setOpenServiceModal(true)}>
             En savoir plus
           </button>
         </div>
@@ -752,18 +752,18 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
           mandate.quote_complete_rental_management_service === "STANDARD"
             ? "border"
             : mandate.quote_complete_rental_management_service === "PREMIUM"
-            ? "border-2"
-            : ""
-        } rounded-[3px] border-greenDK shadow-shadowDK flex flex-col justify-between`}
+              ? "border-2"
+              : ""
+        } flex flex-col justify-between rounded-[3px] border-greenDK shadow-shadowDK`}
       >
         <div>
-          <div className="grid grid-cols-3 gap-1 bg-grayDK/10 border-b">
-            <div className="flex flex-col items-center justify-center gap-3 border-r text-center py-3 text-sm">
+          <div className="grid grid-cols-3 gap-1 border-b bg-grayDK/10">
+            <div className="flex flex-col items-center justify-center gap-3 border-r py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_complete_rental_management_service"
                 id="quote_complete_rental_management_service_not_chosen"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="NON CHOISI"
                 onChange={handleChange}
                 checked={mandate.quote_complete_rental_management_service === "NON CHOISI"}
@@ -772,12 +772,12 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
                 NON CHOISI
               </label>
             </div>
-            <div className="flex flex-col items-center gap-3 border-r text-center py-3 text-sm">
+            <div className="flex flex-col items-center gap-3 border-r py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_complete_rental_management_service"
                 id="quote_complete_rental_management_service_standard"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="STANDARD"
                 onChange={handleChange}
                 checked={mandate.quote_complete_rental_management_service === "STANDARD"}
@@ -786,12 +786,12 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
                 STANDARD
               </label>
             </div>
-            <div className="flex flex-col items-center gap-3 text-center py-3 text-sm">
+            <div className="flex flex-col items-center gap-3 py-3 text-center text-sm">
               <input
                 type="radio"
                 name="quote_complete_rental_management_service"
                 id="quote_complete_rental_management_service_premium"
-                className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+                className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="PREMIUM"
                 onChange={handleChange}
                 checked={mandate.quote_complete_rental_management_service === "PREMIUM"}
@@ -802,13 +802,13 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
             </div>
           </div>
           <div className={`${mandate.quote_complete_rental_management_service === "NON CHOISI" && "opacity-50"}`}>
-            <div className="text-center py-5">
-              <div className="flex items-center justify-center mb-5">
+            <div className="py-5 text-center">
+              <div className="mb-5 flex items-center justify-center">
                 <div className="w-16">
                   <SVGCompleteRentalManagementService />
                 </div>
               </div>
-              <p className="text-greenDK text-2xl">Gestion locative complète</p>
+              <p className="text-2xl text-greenDK">Gestion locative complète</p>
               <p className="text-xl">
                 {mandate.quote_complete_rental_management_service === "PREMIUM" ? "5,9 % du loyer" : "3,9 % du loyer"}
               </p>
@@ -816,12 +816,12 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
               {mandate.quote_complete_rental_management_service === "PREMIUM" ? (
                 <p className="text-grayDK">
                   soit
-                  <span className="text-greenDK text-xl"> ~ {Math.floor((mandate.total_rent * 5.9) / 100)} € / loc.</span>
+                  <span className="text-xl text-greenDK"> ~ {Math.floor((mandate.total_rent * 5.9) / 100)} € / loc.</span>
                 </p>
               ) : (
                 <p className="text-grayDK">
                   soit
-                  <span className="text-greenDK text-xl"> ~ {Math.floor((mandate.total_rent * 3.9) / 100)} € / loc.</span>
+                  <span className="text-xl text-greenDK"> ~ {Math.floor((mandate.total_rent * 3.9) / 100)} € / loc.</span>
                 </p>
               )}
             </div>
@@ -891,7 +891,7 @@ function CompleteRentalManagementService({ handleChange, mandate, shortVersion =
           </div>
         </div>
         <div className={`${mandate.quote_complete_rental_management_service === "NON CHOISI" && "opacity-50"} p-5`}>
-          <button className="bg-greenDK py-3 text-white rounded-full w-full" onClick={() => setOpenServiceModal(true)}>
+          <button className="w-full rounded-full bg-greenDK py-3 text-white" onClick={() => setOpenServiceModal(true)}>
             En savoir plus
           </button>
         </div>
@@ -923,16 +923,16 @@ function UnpaidRentInsurance({ handleChange, mandate, setMandate, shortVersion =
     <div
       className={`${
         mandate.quote_unpaid_rent_insurance_service === "STANDARD" ? "border" : ""
-      } rounded-[3px] border-greenDK shadow-shadowDK flex flex-col justify-between`}
+      } flex flex-col justify-between rounded-[3px] border-greenDK shadow-shadowDK`}
     >
       <div>
-        <div className="grid grid-cols-2 gap-1 bg-grayDK/10 border-b">
-          <div className="flex flex-col items-center justify-center gap-3 border-r text-center py-3 text-sm">
+        <div className="grid grid-cols-2 gap-1 border-b bg-grayDK/10">
+          <div className="flex flex-col items-center justify-center gap-3 border-r py-3 text-center text-sm">
             <input
               type="radio"
               name="quote_unpaid_rent_insurance_service"
               id="quote_unpaid_rent_insurance_service_not_chosen"
-              className="checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK cursor-pointer h-5 w-5"
+              className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
               value="NON CHOISI"
               onChange={handleChange}
               checked={mandate.quote_unpaid_rent_insurance_service === "NON CHOISI"}
@@ -944,7 +944,7 @@ function UnpaidRentInsurance({ handleChange, mandate, setMandate, shortVersion =
           <div
             className={`${
               mandate.quote_complete_rental_management_service === "NON CHOISI" ? "opacity-50" : ""
-            } flex flex-col items-center gap-3 border-r text-center py-3 text-sm`}
+            } flex flex-col items-center gap-3 border-r py-3 text-center text-sm`}
           >
             <input
               type="radio"
@@ -952,7 +952,7 @@ function UnpaidRentInsurance({ handleChange, mandate, setMandate, shortVersion =
               id="quote_unpaid_rent_insurance_service_standard"
               className={`${
                 mandate.quote_complete_rental_management_service !== "NON CHOISI" && "cursor-pointer"
-              } checked:bg-greenDK focus:text-greenDK hover:text-greenDK focus:ring-greenDK h-5 w-5`}
+              } h-5 w-5 checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK`}
               value="STANDARD"
               disabled={mandate.quote_complete_rental_management_service === "NON CHOISI"}
               onChange={handleChange}
@@ -967,17 +967,17 @@ function UnpaidRentInsurance({ handleChange, mandate, setMandate, shortVersion =
           </div>
         </div>
         <div className={`${mandate.quote_unpaid_rent_insurance_service === "NON CHOISI" ? "opacity-50" : ""}`}>
-          <div className="text-center py-5">
+          <div className="py-5 text-center">
             <div className="flex items-center justify-center">
-              <div className="w-16 mb-5">
+              <div className="mb-5 w-16">
                 <SVGUnpaidRentInsurance />
               </div>
             </div>
-            <p className="text-greenDK text-2xl">Assurance loyers impayés</p>
+            <p className="text-2xl text-greenDK">Assurance loyers impayés</p>
             <p className="text-xl">2.5 % du loyer</p>
             <p className="text-grayDK">charges comprises TTC / mois</p>
             <p className="text-grayDK">
-              soit<span className="text-greenDK text-xl"> ~ {Math.floor((mandate.total_rent * 2.5) / 100)} € / loc.</span>
+              soit<span className="text-xl text-greenDK"> ~ {Math.floor((mandate.total_rent * 2.5) / 100)} € / loc.</span>
             </p>
           </div>
           {!shortVersion && (

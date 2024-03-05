@@ -139,7 +139,7 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
 
   return (
     <div className="flex flex-col gap-6">
-      <header className={classNames("flex justify-center px-10 py-4 rounded-md bg-gray-200 text-gray-500 font-semibold")}>
+      <header className={classNames("flex justify-center rounded-md bg-gray-200 px-10 py-4 font-semibold text-gray-500")}>
         {/* INTERVENTION STEP */}
         <h3>Déclaration</h3>
       </header>
@@ -147,20 +147,20 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
       {/* <div className={classNames("h-full flex flex-col shadow-shadowDK rounded-md", "[&>div]:p-5 [&_*]:leading-tight")}> */}
       <div
         className={classNames(
-          "h-full flex flex-col justify-between shadow-shadowDK rounded-md",
+          "flex h-full flex-col justify-between rounded-md shadow-shadowDK",
           "[&>div]:p-5 [&_*]:leading-tight",
-          isFirst ? "border-l-4 border-red-500" : ""
+          isFirst ? "border-l-4 border-red-500" : "",
         )}
       >
         {/* INTERVENTION ADRESSE */}
-        <div className="h-full flex flex-col gap-1 border-b-2 border-gray-200">
+        <div className="flex h-full flex-col gap-1 border-b-2 border-gray-200">
           <Link href={`/user/owner/interventions/${intervention.intervention_id}`}>
-            <p className="text-greenDK text-lg">{intervention.properties.address}</p>
+            <p className="text-lg text-greenDK">{intervention.properties.address}</p>
           </Link>
-          <p className="text-gray-500 text-md">
+          <p className="text-md text-gray-500">
             {intervention.properties.surface?.toLocaleString("fr")}m² - {intervention.properties.rent?.toLocaleString("fr")}€
           </p>
-          <p className="text-grayDK text-md">{intervention.properties.floor_nb}e étage</p>
+          <p className="text-md text-grayDK">{intervention.properties.floor_nb}e étage</p>
         </div>
 
         {/* INTERVENTION DETAILS */}
@@ -168,8 +168,8 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
           {/* temp-error-type-fix? */}
           {intervention.created_at && (
             <p className="text-md">
-              Incident <span className="text-greenDK font-semibold">{t(intervention.intervention_type)}</span> déclaré le{" "}
-              <span className="text-greenDK font-semibold">
+              Incident <span className="font-semibold text-greenDK">{t(intervention.intervention_type)}</span> déclaré le{" "}
+              <span className="font-semibold text-greenDK">
                 {format(new Date(intervention.created_at), "dd/MM/yyyy 'à' HH:mm")}
               </span>{" "}
               par le proprietaire
@@ -183,7 +183,7 @@ export function InterventionCard({ intervention, isFirst }: InterventionCardProp
         <div>
           <Link
             href={`/user/owner/interventions/${intervention.intervention_id}`}
-            className="grid grid-cols-[20px_1fr] gap-2 items-center text-greenDK"
+            className="grid grid-cols-[20px_1fr] items-center gap-2 text-greenDK"
           >
             <ChevronRightIcon className="w-6" />
             <p className="underline">Voir le detail de l'incident</p>

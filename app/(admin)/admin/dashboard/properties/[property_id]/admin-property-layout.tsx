@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { toast } from "react-hot-toast";
 
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
-import { ArchiveBoxIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
+import { ArchiveBoxIcon } from "@heroicons/react/24/outline";
 
 import { classNames } from "@/lib/classNames";
 import { deleteProperties } from "@/services/client/properties-service";
@@ -25,7 +25,6 @@ export const AdminPropertyLayout = ({ children, property }) => {
       return;
     }
 
-    // temp-error-type-fix?
     if (!property) return;
     try {
       await deleteProperties({ propertyId: property.property_id });
@@ -38,13 +37,13 @@ export const AdminPropertyLayout = ({ children, property }) => {
 
   return (
     <div className="m-4">
-      <header className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="text-2xl md:text-3xl">Détails de la propriété</h2>
 
         <div className="flex items-center gap-8">
           <button
             onClick={() => handleDeleteProperty()}
-            className="flex items-center gap-2 font-semibold hover:text-red-500 border border-red-500 px-3 py-2"
+            className="flex items-center gap-2 border border-red-500 px-3 py-2 font-semibold hover:text-red-500"
           >
             <ArchiveBoxIcon className="w-7" />
             <p className="">Archiver la propriété</p>
@@ -52,15 +51,15 @@ export const AdminPropertyLayout = ({ children, property }) => {
         </div>
       </header>
 
-      <div className="flex flex-col md:flex-row justify-between items-center">
+      <div className="flex flex-col items-center justify-between md:flex-row">
         <div>
           <div className="flex flex-wrap items-center py-3">
             <Link href="/admin/dashboard/properties">
-              <p className="text-md sm:text-2xl text-[#24b47e] underline">Toutes les propriétés</p>
+              <p className="text-md text-[#24b47e] underline sm:text-2xl">Toutes les propriétés</p>
             </Link>
-            <ChevronRightIcon className="w-7 h-7 text-[#24b47e]" />
+            <ChevronRightIcon className="h-7 w-7 text-[#24b47e]" />
 
-            <h2 className="text-md sm:text-2xl text-greenDK">{property?.address}</h2>
+            <h2 className="text-md text-greenDK sm:text-2xl">{property?.address}</h2>
           </div>
           <h3 className="tex-md sm:text-xl">
             {property?.surface} m² - {displayNumberOfRooms()} - {property?.furnished ? "Meublé" : "Non meublé"} - {property?.rent}
@@ -74,10 +73,10 @@ export const AdminPropertyLayout = ({ children, property }) => {
           <Link
             href={`/admin/dashboard/properties/${property?.property_id}`}
             className={classNames(
-              "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}`
                 ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200"
+                : "border-transparent hover:border-gray-200",
             )}
           >
             Général
@@ -85,10 +84,10 @@ export const AdminPropertyLayout = ({ children, property }) => {
           <Link
             href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`}
             className={classNames(
-              "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}/supporting-documents`
                 ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200"
+                : "border-transparent hover:border-gray-200",
             )}
           >
             Justificatifs
@@ -96,10 +95,10 @@ export const AdminPropertyLayout = ({ children, property }) => {
           <Link
             href={`/admin/dashboard/properties/${property.property_id}/webpage`}
             className={classNames(
-              "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}/webpage`
                 ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200"
+                : "border-transparent hover:border-gray-200",
             )}
           >
             Page internet
@@ -107,10 +106,10 @@ export const AdminPropertyLayout = ({ children, property }) => {
           <Link
             href={`/admin/dashboard/properties/${property.property_id}/finances`}
             className={classNames(
-              "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}/finances`
                 ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200"
+                : "border-transparent hover:border-gray-200",
             )}
           >
             Finances
@@ -118,10 +117,10 @@ export const AdminPropertyLayout = ({ children, property }) => {
           <Link
             href={`/admin/dashboard/properties/${property.property_id}/documents`}
             className={classNames(
-              "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}/documents`
                 ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200"
+                : "border-transparent hover:border-gray-200",
             )}
           >
             Documents

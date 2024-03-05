@@ -93,8 +93,8 @@ export default function AppartmentPage() {
   }
 
   return (
-    <div className="h-[calc(100vh-64px)] w-full flex flex-col">
-      <div className="z-50 sticky top-0 flex flex-wrap items-center gap-4 border p-4 bg-white">
+    <div className="flex h-[calc(100vh-64px)] w-full flex-col">
+      <div className="sticky top-0 z-50 flex flex-wrap items-center gap-4 border bg-white p-4">
         <GeoSearch onLookupResult={handleLookupResult} />
 
         <div className="flex flex-wrap gap-2">
@@ -102,10 +102,10 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  "px-4 py-2 border hover:border-greenDK hover:text-greenDK rounded-full cursor-pointer",
+                  "cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK",
                   filters.rent.min === null && filters.rent.max === null
                     ? "border-dashed border-gray-400"
-                    : "border border-greenDK text-greenDK font-bold"
+                    : "border border-greenDK font-bold text-greenDK",
                 )}
               >
                 {filters.rent.min === null && filters.rent.max === null ? (
@@ -116,7 +116,7 @@ export default function AppartmentPage() {
                       {filters.rent.min} - {filters.rent.max} €
                     </p>
                     <button
-                      className="font-light text-sm cursor-pointer"
+                      className="cursor-pointer text-sm font-light"
                       onClick={() => {
                         setFilters({
                           ...filters,
@@ -127,7 +127,7 @@ export default function AppartmentPage() {
                         });
                       }}
                     >
-                      <XCircleIcon className="w-4 h-4 text-greenDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -159,16 +159,16 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  "px-4 py-2 border hover:border-greenDK hover:text-greenDK rounded-full cursor-pointer",
+                  "cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK",
                   filters.surface.min === null && filters.surface.max === null
                     ? "border-dashed border-gray-400"
-                    : "border border-greenDK text-greenDK font-bold"
+                    : "border border-greenDK font-bold text-greenDK",
                 )}
               >
                 {filters.surface.min === null && filters.surface.max === null ? (
                   <div className="flex items-center gap-2">
                     <svg
-                      className="w-4 h-4  hover:text-green-400"
+                      className="h-4 w-4  hover:text-green-400"
                       aria-hidden="true"
                       focusable="false"
                       xmlns="http://www.w3.org/2000/svg"
@@ -187,7 +187,7 @@ export default function AppartmentPage() {
                       {filters.surface.min} - {filters.surface.max} m²
                     </p>
                     <button
-                      className="font-light text-sm"
+                      className="text-sm font-light"
                       onClick={() => {
                         setFilters({
                           ...filters,
@@ -198,7 +198,7 @@ export default function AppartmentPage() {
                         });
                       }}
                     >
-                      <XCircleIcon className="w-4 h-4 text-greenDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -232,10 +232,10 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  "px-4 py-2 border hover:border-greenDK hover:text-greenDK rounded-full cursor-pointer",
+                  "cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK",
                   filters.furnitures.length <= 0
                     ? "border-dashed border-gray-400"
-                    : "border border-greenDK text-greenDK font-bold"
+                    : "border border-greenDK font-bold text-greenDK",
                 )}
               >
                 {filters.furnitures.length <= 0 ? (
@@ -246,7 +246,7 @@ export default function AppartmentPage() {
                       role="img"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 640 512"
-                      className="w-5 h-5  hover:text-green-400"
+                      className="h-5 w-5  hover:text-green-400"
                     >
                       <path
                         fill="currentColor"
@@ -259,7 +259,7 @@ export default function AppartmentPage() {
                   <div className="flex items-center gap-2">
                     <p>🪑 {filters.furnitures.map((hasFurnitureString) => t(hasFurnitureString)).join(", ")}</p>
                     <button
-                      className="font-light text-sm"
+                      className="text-sm font-light"
                       onClick={() => {
                         setFilters({
                           ...filters,
@@ -267,7 +267,7 @@ export default function AppartmentPage() {
                         });
                       }}
                     >
-                      <XCircleIcon className="w-4 h-4 text-greenDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -297,20 +297,20 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  "hidden sm:block px-4 py-2 border hover:border-greenDK hover:text-greenDK rounded-full cursor-pointer",
-                  filters.nbRooms.length <= 0 ? "border-dashed border-gray-400" : "border border-greenDK text-greenDK font-bold"
+                  "hidden cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK sm:block",
+                  filters.nbRooms.length <= 0 ? "border-dashed border-gray-400" : "border border-greenDK font-bold text-greenDK",
                 )}
               >
                 {filters.nbRooms.length <= 0 ? (
                   <div className="flex items-center gap-2">
-                    <Squares2X2Icon className="w-4 h-4  hover:text-green-400" />
+                    <Squares2X2Icon className="h-4 w-4  hover:text-green-400" />
                     <p>Nombre de pièces</p>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
                     <p>🧱 {filters.nbRooms.join(", ")} pièces</p>
                     <button
-                      className="font-light text-sm"
+                      className="text-sm font-light"
                       onClick={() => {
                         setFilters({
                           ...filters,
@@ -318,7 +318,7 @@ export default function AppartmentPage() {
                         });
                       }}
                     >
-                      <XCircleIcon className="w-4 h-4 text-greenDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -368,17 +368,17 @@ export default function AppartmentPage() {
         </div>
       </div>
 
-      <div className="relative w-full h-full flex">
+      <div className="relative flex h-full w-full">
         <div
           className={classNames(
-            "z-10 absolute lg:relative w-full h-full", //
-            showList ? "" : "hidden lg:block"
+            "absolute z-10 h-full w-full lg:relative", //
+            showList ? "" : "hidden lg:block",
           )}
         >
           <AppartmentList properties={properties} />
         </div>
 
-        <div className="z-20 fixed bottom-2 left-1/2 -translate-x-1/2 lg:hidden flex justify-center items-center">
+        <div className="fixed bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center lg:hidden">
           {showList ? (
             <Button className="bg-greenDK font-bold" onClick={(e) => setShowList((curr) => !curr)}>
               Afficher la carte

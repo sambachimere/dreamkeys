@@ -73,7 +73,7 @@ export function Notifications({ session, profile }: Props) {
 
   return (
     <>
-      <div className="sm:flex justify-start items-start gap-5">
+      <div className="items-start justify-start gap-5 sm:flex">
         <div className="w-full">
           <div className="pt-5">
             <Notification
@@ -195,9 +195,9 @@ export function Notifications({ session, profile }: Props) {
             />
           </div> */}
         </div>
-        <form className="shadow-shadowDK rounded-[8px] sm:w-3/4">
-          <div className="p-5 space-y-5">
-            <p className="text-greenDK text-xl">
+        <form className="rounded-[8px] shadow-shadowDK sm:w-3/4">
+          <div className="space-y-5 p-5">
+            <p className="text-xl text-greenDK">
               Confirmez votre numéro de téléphone sur lequel vous <br /> souhaitez être contacté
             </p>
             <p>
@@ -211,14 +211,14 @@ export function Notifications({ session, profile }: Props) {
                 name="phone_number"
                 value={userProfile?.phone_number}
                 onChange={(e) => setUserProfile({ ...userProfile, phone_number: e.target.value })}
-                className="rounded-full w-full border border-grayDK"
+                className="w-full rounded-full border border-grayDK"
               />
             </div>
           </div>
         </form>
       </div>
       <div className="flex justify-end">
-        <button onClick={updateProfile} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+        <button onClick={updateProfile} className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
           {loading ? "Enregistrement en cours..." : "Enregistrer les préférences"}
         </button>
       </div>
@@ -256,33 +256,33 @@ function Notification({
   }, [alerts]);
   return (
     <div>
-      <div className="flex items-center justify-between px-5 pb-5 cursor-pointer" onClick={showAlerts}>
+      <div className="flex cursor-pointer items-center justify-between px-5 pb-5" onClick={showAlerts}>
         <div className="space-y-1">
           <p className="text-black">{text}</p>
           <p className="text-sm">{subText}</p>
         </div>
 
         {alerts.show ? (
-          <ChevronUpIcon className="h-7 w-7 sm:h-8 sm:w-8 cursor-pointer" aria-hidden="true" />
+          <ChevronUpIcon className="h-7 w-7 cursor-pointer sm:h-8 sm:w-8" aria-hidden="true" />
         ) : (
-          <ChevronDownIcon className="h-7 w-7 sm:h-8 sm:w-8 cursor-pointer" aria-hidden="true" />
+          <ChevronDownIcon className="h-7 w-7 cursor-pointer sm:h-8 sm:w-8" aria-hidden="true" />
         )}
       </div>
       {alerts.show ? (
         <div className="bg-grayDK/10">
-          <div className="p-5 flex items-center justify-between">
+          <div className="flex items-center justify-between p-5">
             <p>Par Email</p>
             <Toggler enabled={emailEnabled} setEnabled={setEmailEnabled} />
           </div>
           <hr className="mx-5" />
           {smsEnabled !== null && (
-            <div className="p-5 flex items-center justify-between">
+            <div className="flex items-center justify-between p-5">
               <p>Par SMS</p>
               <Toggler enabled={smsEnabled} setEnabled={setSMSEnabled} />
             </div>
           )}
           <hr className="mx-5" />
-          <div className="p-5 flex items-center justify-between">
+          <div className="flex items-center justify-between p-5">
             <p>Par Push</p>
             <Toggler enabled={pushEnabled} setEnabled={setPushEnabled} />
           </div>

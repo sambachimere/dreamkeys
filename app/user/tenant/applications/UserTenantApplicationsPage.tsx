@@ -33,9 +33,9 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
   function displayTenantFileStatus() {
     if (tenantFile?.file_is_complete) {
       return (
-        <div className="border p-5 flex gap-3 items-center">
+        <div className="flex items-center gap-3 border p-5">
           <p className="text-lg font-semibold">Statut de votre dossier locatif:</p>
-          <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-green-500 border border-green-500 rounded-full">
+          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-green-500 px-2 py-2 text-green-500">
             <CheckCircleIcon className="h-6" />
             <p>Complet</p>
           </div>
@@ -43,9 +43,9 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
       );
     } else {
       return (
-        <div className="border p-5 flex gap-3 items-center">
+        <div className="flex items-center gap-3 border p-5">
           <p className="text-lg font-semibold">Statut de votre dossier locatif:</p>
-          <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
             <ExclamationCircleIcon className="h-6" />
             <p>Incomplet</p>
           </div>
@@ -57,21 +57,21 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
   function displayApplicationStatus(application) {
     if (application?.status === ApplicationStatuses.PENDING) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-blue-500 border border-blue-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-blue-500 px-2 py-2 text-blue-500">
           <ClockIcon className="h-6" />
           <p>En attente</p>
         </div>
       );
     } else if (application?.status === ApplicationStatuses.VALIDATED) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-greenDK border border-greenDK rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
           <CheckCircleIcon className="h-6" />
           <p>Acceptée</p>
         </div>
       );
     } else if (application?.status === ApplicationStatuses.REFUSED) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <ExclamationCircleIcon className="h-6" />
           <p>Refusée</p>
         </div>
@@ -108,9 +108,9 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
 
   return (
     <>
-      <div className="sm:m-5 space-y-7">
+      <div className="space-y-7 sm:m-5">
         <div className="flex flex-col gap-7">
-          <h1 className="text-3xl sm:text-5xl font-semibold">Candidatures</h1>
+          <h1 className="text-3xl font-semibold sm:text-5xl">Candidatures</h1>
           <div>
             <a href="/appartements" target="_blank" rel="noopener" className="text-xl text-greenDK underline">
               Voir tous les appartements
@@ -198,7 +198,7 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
             // </div>
           ))
         ) : (
-          <div className={classNames("border-l-8 rounded-md shadow-shadowDK mb-8 p-4 border-greenDK")}>
+          <div className={classNames("mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK")}>
             <h2 className="text-md">
               Vous n'avez pas de candidatures en cours. Pour débuter votre recherche,{" "}
               <a
@@ -225,21 +225,21 @@ function TenantApplicationCard({ application }) {
   function displayApplicationStatus(application) {
     if (application?.status === ApplicationStatuses.PENDING) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-blue-500 border border-blue-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-blue-500 px-2 py-2 text-blue-500">
           <ClockIcon className="h-6" />
           <p>En attente</p>
         </div>
       );
     } else if (application?.status === ApplicationStatuses.VALIDATED) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-greenDK border border-greenDK rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
           <CheckCircleIcon className="h-6" />
           <p>Acceptée</p>
         </div>
       );
     } else if (application?.status === ApplicationStatuses.REFUSED) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <ExclamationCircleIcon className="h-6" />
           <p>Refusée</p>
         </div>
@@ -275,8 +275,8 @@ function TenantApplicationCard({ application }) {
   }
 
   return (
-    <div className={classNames("rounded-md shadow-shadowDK mb-8 [&>*]:p-5 flex flex-col md:flex-row")}>
-      <div className="border-b md:border-r w-full flex flex-col justify-between">
+    <div className={classNames("mb-8 flex flex-col rounded-md shadow-shadowDK md:flex-row [&>*]:p-5")}>
+      <div className="flex w-full flex-col justify-between border-b md:border-r">
         <div className="flex flex-col gap-3">
           <h2 className="text-lg font-semibold text-greenDK">{application.properties.address}</h2>
           <h2 className="font-semibold">Vous avez candidaté le {formatDate(application.created_at)}</h2>
@@ -286,14 +286,14 @@ function TenantApplicationCard({ application }) {
           <p className="text-sm">En cas de question, n'hésitez pas à nous contacter.</p>
           <button
             onClick={() => setOpenContactModal(true)}
-            className="px-4 py-2 border border-greenDK text-greenDK rounded-full hidden sm:block"
+            className="hidden rounded-full border border-greenDK px-4 py-2 text-greenDK sm:block"
           >
             Contacter un conseiller DreamKeys
           </button>
         </div>
       </div>
 
-      <div className="border-b md:border-r w-full flex flex-col justify-between space-y-3">
+      <div className="flex w-full flex-col justify-between space-y-3 border-b md:border-r">
         <div className="space-y-3">
           <p className="text-lg font-semibold">Statut de votre candidature</p>
           {displayApplicationStatus(application)}
@@ -301,7 +301,7 @@ function TenantApplicationCard({ application }) {
         {application.status === ApplicationStatuses.PENDING ? (
           <button
             onClick={() => setShowDeleteApplicationModal(true)}
-            className="bg-red-500 px-5 py-3 text-white rounded-full w-full text-center text-lg"
+            className="w-full rounded-full bg-red-500 px-5 py-3 text-center text-lg text-white"
           >
             Supprimer votre candidature
           </button>
@@ -309,14 +309,14 @@ function TenantApplicationCard({ application }) {
 
         {application?.status === ApplicationStatuses.VALIDATED ? (
           <div>
-            <p className="text-greenDK font-semibold">
+            <p className="font-semibold text-greenDK">
               Félicitations, vous pourrez emménager le {formatDate(application.rental_start_date)}
             </p>
             <p className="text-sm">Un conseillez DreamKeys vous contacter bientôt</p>
           </div>
         ) : null}
       </div>
-      <div className="space-y-3 w-full">
+      <div className="w-full space-y-3">
         <p className="text-lg font-semibold">Informations sur le logement</p>
         <div className="space-y-3">
           <div className="flex gap-2">
@@ -341,7 +341,7 @@ function TenantApplicationCard({ application }) {
         </div>
         <button
           onClick={() => router.push(`/appartements/${application.properties.webpage_slug}`)}
-          className="bg-greenDK px-5 py-3 text-white rounded-full w-full text-center text-lg"
+          className="w-full rounded-full bg-greenDK px-5 py-3 text-center text-lg text-white"
         >
           Voir le logement
         </button>

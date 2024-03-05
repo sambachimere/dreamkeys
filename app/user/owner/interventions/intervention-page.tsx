@@ -32,15 +32,18 @@ export const InterventionPage = ({ session }) => {
 
   useEffect(() => {
     // Aggregate by adresse
-    const interventions = userInterventions.reduce((acc, curr) => {
-      const _currentPropertyId = curr.property_id;
-      const _currentPropertyInterventions = acc[_currentPropertyId] || [];
+    const interventions = userInterventions.reduce(
+      (acc, curr) => {
+        const _currentPropertyId = curr.property_id;
+        const _currentPropertyInterventions = acc[_currentPropertyId] || [];
 
-      return {
-        ...acc,
-        [_currentPropertyId]: [..._currentPropertyInterventions, curr],
-      };
-    }, {} as { [propertyId: string]: InterventionWithAllRelations[] });
+        return {
+          ...acc,
+          [_currentPropertyId]: [..._currentPropertyInterventions, curr],
+        };
+      },
+      {} as { [propertyId: string]: InterventionWithAllRelations[] },
+    );
 
     const _interventionsByAdresses = Object.entries(interventions).map(([propertyId, interventions]) => {
       return interventions;
@@ -64,8 +67,8 @@ export const InterventionPage = ({ session }) => {
       </header>
 
       <div className="mb-6">
-        <Link className="w-fit flex items-center gap-2 group hover:text-greenDK" href="/user/owner/interventions/create">
-          <div className="w-fit p-1 bg-orange-500 rounded-full text-white group-hover:bg-greenDK">
+        <Link className="group flex w-fit items-center gap-2 hover:text-greenDK" href="/user/owner/interventions/create">
+          <div className="w-fit rounded-full bg-orange-500 p-1 text-white group-hover:bg-greenDK">
             <PlusIcon className="w-6" />
           </div>
           <p>Declarer un incident</p>
@@ -73,7 +76,7 @@ export const InterventionPage = ({ session }) => {
       </div>
 
       {/* LIST INCIDENT BY ADRESSE */}
-      <div className={classNames("grid sm:grid-cols-3 md:grid-cols-4 gap-4")}>
+      <div className={classNames("grid gap-4 sm:grid-cols-3 md:grid-cols-4")}>
         {isUserInterventionsLoading ? (
           <Loader />
         ) : (

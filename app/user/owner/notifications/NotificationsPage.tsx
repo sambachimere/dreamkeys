@@ -157,7 +157,7 @@ export const NotificationsPage = () => {
             <Link href="#">
               <div className="flex flex-wrap items-center justify-between p-2">
                 <div className="flex items-center gap-2">
-                  <div className="hidden sm:block border border-greenDK rounded-full p-2">
+                  <div className="hidden rounded-full border border-greenDK p-2 sm:block">
                     <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
                   </div>
                   <div className="">
@@ -167,7 +167,7 @@ export const NotificationsPage = () => {
                     <p>Informations manquantes pour le transfert de gestion</p>
                   </div>
                 </div>
-                <div className="flex items-center space-x-2 mt-2">
+                <div className="mt-2 flex items-center space-x-2">
                   <p>Il y a environ un mois</p>
                   <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
                 </div>

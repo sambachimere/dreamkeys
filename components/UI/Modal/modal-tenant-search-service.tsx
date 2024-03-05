@@ -64,28 +64,28 @@ export function ModalTenantSearchService({ openServiceModal, setOpenServiceModal
       showModal={openServiceModal}
       setShowModal={setOpenServiceModal}
       backdropClassnames=""
-      className="w-full sm:w-1/2 flex flex-col gap-8 p-4 bg-white border h-[calc(100%-100px)] overflow-y-scroll"
+      className="flex h-[calc(100%-100px)] w-full flex-col gap-8 overflow-y-scroll border bg-white p-4 sm:w-1/2"
     >
-      <div className="w-full h-full">
+      <div className="h-full w-full">
         <div className="flex justify-end px-5">
           <XMarkIcon
             onClick={setOpenServiceModal}
-            className="cursor-pointer h-6 w-6 shrink-0 text-gray-400 group-hover:text-secondary"
+            className="h-6 w-6 shrink-0 cursor-pointer text-gray-400 group-hover:text-secondary"
             aria-hidden="true"
           />
         </div>
-        <div className="text-center mb-5">
+        <div className="mb-5 text-center">
           <div className="flex items-center justify-center">
             <div className="w-12">
               <Keys />
             </div>
           </div>
-          <p className="text-greenDK text-lg">Recherche de locataire</p>
+          <p className="text-lg text-greenDK">Recherche de locataire</p>
         </div>
         <div className="px-10 pb-10">
           <div className="flex flex-col gap-5">
             <h3 className="text-center text-lg">Mise en location de votre bien</h3>
-            <ul className="list-disc flex flex-col gap-5">
+            <ul className="flex list-disc flex-col gap-5">
               <li>
                 <span className="font-semibold">Définition de votre projet avec un expert</span> par mail et par rendez-vous
                 téléphonique Estimation de votre loyer, choix du type de location et du régime fiscal optimal.
@@ -152,19 +152,19 @@ export function ModalTenantSearchService({ openServiceModal, setOpenServiceModal
                 votre domicile ou du logement
               </li>
               <li>
-                <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-sm">Premium</span>{" "}
+                <span className="bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK">Premium</span>{" "}
                 <span className="font-semibold">Mise à disposition d’un coursier</span> pour nous remettre vos clés où vous le
                 désirez
               </li>
               <li>
-                <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-sm">Premium</span>{" "}
+                <span className="bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK">Premium</span>{" "}
                 <span className="font-semibold">Si votre bien n’est pas en état d’être loué,</span> DreamKeys peut se charger de
                 sa remise en état (travaux et ameublement) avant votre première location. Des devis d’ameublement et/ou de travaux
                 vous seront soumis, et DreamKeys suivra et réceptionnera le chantier sans frais additionnels. Les travaux
                 resteront à vos frais.
               </li>
               <li>
-                <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-sm">Premium</span>{" "}
+                <span className="bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK">Premium</span>{" "}
                 <span className="font-semibold">En cas de logement neuf en VEFA uniquement</span> : représentation du propriétaire
                 à la livraison du bien.
               </li>
@@ -173,7 +173,7 @@ export function ModalTenantSearchService({ openServiceModal, setOpenServiceModal
           <hr className="my-10" />
           <div className="flex flex-col gap-5">
             <h3 className="text-center text-lg">Visibilité</h3>
-            <ul className="list-disc flex flex-col gap-5">
+            <ul className="flex list-disc flex-col gap-5">
               <li>
                 <p className="font-semibold">Un boost offert sur SeLoger, leader des plateformes immobilières en ligne</p>
                 <p className="">
@@ -191,14 +191,14 @@ export function ModalTenantSearchService({ openServiceModal, setOpenServiceModal
                 <p className="font-semibold">Reportage professionnel de votre logement (photos, vidéos HD, visite virtuelle)</p>
               </li>
               <li>
-                <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-sm">Premium</span>{" "}
+                <span className="bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK">Premium</span>{" "}
                 <span className="font-semibold">
                   Diffusion de votre annonce sur les plus grandes plateformes immobilières et à nos réseaux partenaires
                   (expatriés, entreprises, universités)
                 </span>
               </li>
               <li>
-                <span className="bg-greenDK/[0.2] text-greenDK px-2 py-1 text-sm">Premium</span>{" "}
+                <span className="bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK">Premium</span>{" "}
                 <span className="font-semibold">
                   Mise en avant de votre annonce sur nos emplacements les plus premiums sur dreamKeys.com
                 </span>
@@ -208,7 +208,7 @@ export function ModalTenantSearchService({ openServiceModal, setOpenServiceModal
           <hr className="my-10" />
           <div className="flex flex-col gap-5">
             <h3 className="text-center text-lg">Recherche de votre locataire</h3>
-            <ul className="list-disc flex flex-col gap-5">
+            <ul className="flex list-disc flex-col gap-5">
               <li>
                 <p className="font-semibold"> Dépôt des candidatures 7/7j et 24/24h</p>
                 <p className="">
@@ -230,7 +230,7 @@ export function ModalTenantSearchService({ openServiceModal, setOpenServiceModal
           <hr className="my-10" />
           <div className="flex flex-col gap-5">
             <h3 className="text-center text-lg">Location de votre bien</h3>
-            <ul className="list-disc flex flex-col gap-5">
+            <ul className="flex list-disc flex-col gap-5">
               <li>
                 <p className="font-semibold">Rédaction et signature des actes de caution solidaires et des baux</p>
                 <p className="">

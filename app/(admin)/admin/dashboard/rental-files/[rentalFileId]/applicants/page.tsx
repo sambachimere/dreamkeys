@@ -1,11 +1,9 @@
-import { AdminTenantApplicantsPage } from "./admin-applicants";
-import { getSession } from "@/services/server/auth-service";
+import { AdminTenantApplicantsPage } from "@/app/(admin)/admin/dashboard/rental-files/[rentalFileId]/applicants/admin-applicants";
 import { getGuarantorsByTenant } from "@/services/admin/guarantor-service";
 import { getTenantsByTenantFileId } from "@/services/admin/tenant-service";
 import { getTenantFileById } from "@/services/admin/tenant-files-service";
 
 export default async function Page({ params }) {
-  const session = await getSession();
   let tenantFile = null;
   let updatedTenants = [];
 
@@ -32,5 +30,5 @@ export default async function Page({ params }) {
     console.error("An error occurred:", error);
   }
 
-  return <AdminTenantApplicantsPage session={session} params={params} tenantFile={tenantFile} tenants={updatedTenants} />;
+  return <AdminTenantApplicantsPage tenantFile={tenantFile} tenants={updatedTenants} />;
 }

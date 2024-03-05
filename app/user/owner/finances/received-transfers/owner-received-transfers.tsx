@@ -16,7 +16,7 @@ export function OwnerReceivedTransfers({ gains }: Props) {
           Vous pouvez trouver ci-dessous le détail des virements qui ont été effectués sur votre compte bancaire.
         </p>
         <Table>
-          <TableHeader className="bg-gray-200 text-md">
+          <TableHeader className="text-md bg-gray-200">
             <TableRow className="hover:bg-gray-200">
               <TableHead className="font-semibold text-[#646464]">Date</TableHead>
               <TableHead className="font-semibold text-[#646464]">Montant</TableHead>

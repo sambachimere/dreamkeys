@@ -11,7 +11,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
         <select
           name="professional_situation"
           id="situation-professionnelle-select"
-          className="rounded-full w-full border border-grayDK"
+          className="w-full rounded-full border border-grayDK"
           onChange={handleChange}
           value={formData?.professional_situation}
         >
@@ -28,7 +28,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
       {formData?.professional_situation !== "" && (
         <>
           {formData?.professional_situation === ProfessionalSituations.STUDENTORWORKSTUDY && (
-            <div className="flex item-center space-x-10">
+            <div className="item-center flex space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Revenu net mensuel (€/mois)</label>
                 <input
@@ -36,7 +36,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                   name="salary"
                   value={formData?.salary}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
               <div className="w-full space-y-2">
@@ -46,13 +46,13 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                   name="completion_date_of_study"
                   value={formData?.completion_date_of_study}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
             </div>
           )}
           {formData?.professional_situation !== ProfessionalSituations.STUDENTORWORKSTUDY && (
-            <div className="flex item-center space-x-10">
+            <div className="item-center flex space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">
                   {formData?.professional_situation === ProfessionalSituations.RETIRED ||
@@ -65,7 +65,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                   name="job_start_date"
                   value={formData?.job_start_date ? formatDateFromDbToInput(formData.job_start_date) : ""}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
               <div className="w-full space-y-2">
@@ -75,7 +75,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                   name="salary"
                   value={formData?.salary}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
             </div>
@@ -83,7 +83,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
           {formData?.professional_situation !== ProfessionalSituations.STUDENTORWORKSTUDY &&
           formData?.professional_situation !== ProfessionalSituations.RETIRED &&
           formData?.professional_situation !== ProfessionalSituations.UNEMPLOYED ? (
-            <div className="flex item-center space-x-10">
+            <div className="item-center flex space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Intitulé du poste</label>
                 <input
@@ -91,7 +91,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                   name="job_title"
                   value={formData?.job_title}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
               <div className="w-full space-y-2">
@@ -101,7 +101,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                   name="company_name"
                   value={formData?.company_name}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
             </div>
@@ -115,14 +115,14 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                   checked={formData?.trial_period}
                   onChange={handleChange}
                   style={{ appearance: "none" }}
-                  className="p-3 text-greenDK border-2 border-greenDK outline-none cursor-pointer"
+                  className="cursor-pointer border-2 border-greenDK p-3 text-greenDK outline-none"
                 />
                 <label htmlFor="trial_period">La personne est en période d'essai</label>
               </div>
             </div>
           )}
           {formData?.professional_situation === ProfessionalSituations.CDD && (
-            <div className="flex item-center space-x-10">
+            <div className="item-center flex space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Date de fin de contrat</label>
                 <input
@@ -130,7 +130,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
                   name="job_start_end"
                   value={formData?.job_start_end}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
               <div className="w-full" />

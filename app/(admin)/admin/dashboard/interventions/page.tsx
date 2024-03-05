@@ -1,4 +1,4 @@
-import { AdminInterventionPage } from "./admin-intervention-page";
+import { AdminInterventionPage } from "@/app/(admin)/admin/dashboard/interventions/admin-intervention-page";
 import { getSession } from "@/services/server/auth-service";
 import { getInterventions } from "@/services/admin/intervention-service";
 
@@ -7,7 +7,7 @@ export default async function Page() {
 
   const interventions = await getInterventions();
 
-  console.log("Page -> interventions", interventions);
+  // console.log("Page -> interventions", interventions);
 
   return <AdminInterventionPage session={session} allInterventions={interventions} />;
 }

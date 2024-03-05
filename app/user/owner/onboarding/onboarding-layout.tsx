@@ -40,7 +40,7 @@ export function OnboardingLayout({ children, profile }: { children: React.ReactN
     } catch (error) {
       console.error(error);
       toast.error(
-        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`
+        `Une erreur est survenue lors de la mise à jour de vos informations. Veuillez réessayer ou contacter nos équipes: +33 1 84 60 06 06.`,
       );
     }
   }
@@ -55,16 +55,16 @@ export function OnboardingLayout({ children, profile }: { children: React.ReactN
 
   return (
     <section className="md:px-5">
-      <div className="2xl:h-screen flex 2xl:flex-col px-5 2xl:px-0 py-3 2xl:pt-10 fixed w-full 2xl:w-fit bg-white border-b overflow-x-scroll">
-        <div className="flex 2xl:flex-col gap-5 2xl:gap-7 items-center 2xl:items-start justify-center">
+      <div className="fixed flex w-full overflow-x-scroll border-b bg-white px-5 py-3 2xl:h-screen 2xl:w-fit 2xl:flex-col 2xl:px-0 2xl:pt-10">
+        <div className="flex items-center justify-center gap-5 2xl:flex-col 2xl:items-start 2xl:gap-7">
           <button
             onClick={() => redirectAndUpdateUserLastOnboardingPage(OnboardingRoutes.YOUR_PROPERTY)}
-            className="flex items-center gap-4 cursor-pointer"
+            className="flex cursor-pointer items-center gap-4"
           >
             <div
               className={classNames(
-                "px-[14px] py-[5px] text-white rounded-full text-lg 2xl:text-xl",
-                isYourPropertyPage || isEndPage ? "bg-greenDK" : "bg-grayDK"
+                "rounded-full px-[14px] py-[5px] text-lg text-white 2xl:text-xl",
+                isYourPropertyPage || isEndPage ? "bg-greenDK" : "bg-grayDK",
               )}
             >
               1
@@ -75,12 +75,12 @@ export function OnboardingLayout({ children, profile }: { children: React.ReactN
           </button>
           <button
             onClick={() => redirectAndUpdateUserLastOnboardingPage(OnboardingRoutes.CONTACT)}
-            className="flex items-center gap-4 cursor-pointer"
+            className="flex cursor-pointer items-center gap-4"
           >
             <div
               className={classNames(
-                "px-[14px] py-[5px] text-white rounded-full text-lg 2xl:text-xl",
-                isContactPage || isEndPage ? "bg-greenDK" : "bg-grayDK"
+                "rounded-full px-[14px] py-[5px] text-lg text-white 2xl:text-xl",
+                isContactPage || isEndPage ? "bg-greenDK" : "bg-grayDK",
               )}
             >
               2
@@ -91,12 +91,12 @@ export function OnboardingLayout({ children, profile }: { children: React.ReactN
           </button>
           <button
             onClick={() => redirectAndUpdateUserLastOnboardingPage(OnboardingRoutes.PROJECT)}
-            className="flex items-center gap-4 cursor-pointer"
+            className="flex cursor-pointer items-center gap-4"
           >
             <div
               className={classNames(
-                "px-[14px] py-[5px] text-white rounded-full text-lg 2xl:text-xl",
-                isProjectPage || isEndPage ? "bg-greenDK" : "bg-grayDK"
+                "rounded-full px-[14px] py-[5px] text-lg text-white 2xl:text-xl",
+                isProjectPage || isEndPage ? "bg-greenDK" : "bg-grayDK",
               )}
             >
               3
@@ -107,12 +107,12 @@ export function OnboardingLayout({ children, profile }: { children: React.ReactN
           </button>
           <button
             onClick={() => redirectAndUpdateUserLastOnboardingPage(OnboardingRoutes.QUOTE)}
-            className="flex items-center gap-4 cursor-pointer"
+            className="flex cursor-pointer items-center gap-4"
           >
             <div
               className={classNames(
-                "px-[14px] py-[5px] text-white rounded-full text-lg 2xl:text-xl",
-                isQuotePage || isEndPage ? "bg-greenDK" : "bg-grayDK"
+                "rounded-full px-[14px] py-[5px] text-lg text-white 2xl:text-xl",
+                isQuotePage || isEndPage ? "bg-greenDK" : "bg-grayDK",
               )}
             >
               4
@@ -123,12 +123,12 @@ export function OnboardingLayout({ children, profile }: { children: React.ReactN
           <div>
             <button
               onClick={() => redirectAndUpdateUserLastOnboardingPage(OnboardingRoutes.MANDATE_NEXT_STEPS)}
-              className="flex items-center gap-4 cursor-pointer"
+              className="flex cursor-pointer items-center gap-4"
             >
               <div
                 className={classNames(
-                  "px-[14px] py-[5px] text-white rounded-full text-lg 2xl:text-xl",
-                  isMandateNextStepsPage || isMandateSignaturePage || isEndPage ? "bg-greenDK" : "bg-grayDK"
+                  "rounded-full px-[14px] py-[5px] text-lg text-white 2xl:text-xl",
+                  isMandateNextStepsPage || isMandateSignaturePage || isEndPage ? "bg-greenDK" : "bg-grayDK",
                 )}
               >
                 5
@@ -136,7 +136,7 @@ export function OnboardingLayout({ children, profile }: { children: React.ReactN
               <p
                 className={classNames(
                   "text-lg 2xl:text-xl",
-                  isMandateNextStepsPage || isMandateSignaturePage || isEndPage ? "text-greenDK" : "text-grayDK"
+                  isMandateNextStepsPage || isMandateSignaturePage || isEndPage ? "text-greenDK" : "text-grayDK",
                 )}
               >
                 Mandat
@@ -144,7 +144,7 @@ export function OnboardingLayout({ children, profile }: { children: React.ReactN
             </button>
 
             {isMandateNextStepsPage || isMandateSignaturePage || isEndPage ? (
-              <div className="hidden 2xl:flex items-start flex-col gap-1 text-sm ml-14">
+              <div className="ml-14 hidden flex-col items-start gap-1 text-sm 2xl:flex">
                 <button
                   onClick={() => redirectAndUpdateUserLastOnboardingPage(OnboardingRoutes.MANDATE_NEXT_STEPS)}
                   className={`${(isMandateNextStepsPage || isEndPage) && "text-greenDK"}`}

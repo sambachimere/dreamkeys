@@ -51,7 +51,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   const _DocumentStatusBadge = () => {
     if ((documentStatusCounts[DocumentStatus.MISSING] || 0) > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <ExclamationCircleIcon className="h-6" />
           <p>Incomplet</p>
         </div>
@@ -60,7 +60,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
 
     if ((documentStatusCounts[DocumentStatus.PENDING] || 0) > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-yellow-500 border border-yellow-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-yellow-500 px-2 py-2 text-yellow-500">
           <ClockIcon className="h-6" />
           <p>En attente</p>
         </div>
@@ -69,7 +69,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
 
     if ((documentStatusCounts[DocumentStatus.REJECTED] || 0) > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <XCircleIcon className="h-6" />
           <p>Rejeté</p>
         </div>
@@ -80,13 +80,13 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   };
 
   return (
-    <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
-      <div className="flex justify-between items-center">
+    <div className="flex flex-col justify-between border-b-2 border-lightGrayDK sm:w-1/2 sm:border-l-2">
+      <div className="flex items-center justify-between">
         <p className="font-semibold">Statut du dossier</p>
         <_DocumentStatusBadge />
       </div>
 
-      <div className="grid grid-rows-3 gap-1 py-4 [&>*]:flex [&>*]:items-center text-sm">
+      <div className="grid grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
         {(documentStatusCounts[DocumentStatus.MISSING] || 0) > 0 && (
           <p className="h-full border-l-2 border-orange-500 pl-4">
             {documentStatusCounts[DocumentStatus.MISSING]} Documents manquants
@@ -114,10 +114,10 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
         <Link href={`/user/owner/properties/${property.property_id}/supporting-documents`}>
           {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
             // STATUS MISSING OR REJECTED
-            <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white">Uploader justificatifs</button>
+            <button className="w-full rounded-full bg-orange-500 px-4 py-2 text-white">Uploader justificatifs</button>
           ) : (
             // STATUS APPROVED OR PENDING
-            <button className="w-full px-4 py-2 bg-greenDK rounded-full text-white">Voir les justificatifs</button>
+            <button className="w-full rounded-full bg-greenDK px-4 py-2 text-white">Voir les justificatifs</button>
           )}
         </Link>
       </div>

@@ -4,7 +4,11 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
+import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
+
+import { InfosStatusBadge } from "@/components/views/properties/infos-status-badge";
+import { useToast } from "@/components/UI/use-toast";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 
 import { formatDate, calculateAge } from "@/lib/utils";
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
@@ -16,12 +20,10 @@ import {
 } from "@/lib/PropertiesDocumentsUtils";
 import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
 import { classNames } from "@/lib/classNames";
+
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { validateMandateSignature } from "@/services/client/mandates-service";
 import { updateUserProfileByUserId, validateOnboarding } from "@/services/client/profile-service";
-import { InfosStatusBadge } from "@/components/views/properties/infos-status-badge";
-import { useToast } from "@/components/UI/use-toast";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
 import { CreatePropertyRoutes } from "@/app/user/owner/properties/create/create-property-layout";
 
 export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, profile, signatories }) => {
@@ -29,7 +31,6 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
   const router = useRouter();
 
   const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
-  // temp-error-type-fix?
   // const [documentStatusCounts, setDocumentStatusCounts] = useState<{ [key in DocumentStatus]?: number }>({
   //   [DocumentStatus.MISSING]: 0,
   //   [DocumentStatus.PENDING]: 0,
@@ -80,7 +81,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
 
     if (documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <ExclamationCircleIcon className="h-6" />
           <p>Incomplet</p>
         </div>
@@ -89,7 +90,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
 
     if (documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-yellow-500 border border-yellow-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-yellow-500 px-2 py-2 text-yellow-500">
           <ClockIcon className="h-6" />
           <p>En attente</p>
         </div>
@@ -98,7 +99,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
 
     if (documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <XCircleIcon className="h-6" />
           <p>Rejeté</p>
         </div>
@@ -196,14 +197,14 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
     <div>
       <div>
         <div className="mb-5">
-          <p className="text-lg font-semibold mb-2">Statut du logement</p>
+          <p className="mb-2 text-lg font-semibold">Statut du logement</p>
           {property.is_rented ? (
             <div className="flex flex-col gap-4">
               <h1 className="text-greenDK text-lg underline">
                 Ce logement est en location depuis le {formatDate(validatedApplication.application_rental_start_date)}
               </h1>
-              <div className="flex flex-col lg:flex-row gap-4 justify-between">
-                <div className="shadow-shadowDK p-4 rounded-md flex flex-col gap-2 w-full">
+              <div className="flex flex-col justify-between gap-4 lg:flex-row">
+                <div className="shadow-shadowDK flex w-full flex-col gap-2 rounded-md p-4">
                   <p className="text-greenDK">Locataires</p>
                   <Table className="border">
                     <TableHeader>
@@ -230,7 +231,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
                     </TableBody>
                   </Table>
                 </div>
-                <div className="shadow-shadowDK p-4 rounded-md flex flex-col gap-2 w-full">
+                <div className="shadow-shadowDK flex w-full flex-col gap-2 rounded-md p-4">
                   <p className="text-greenDK">Garants</p>
                   <Table className="border">
                     <TableHeader>
@@ -260,20 +261,20 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
               </div>
               <Link
                 href={`/admin/dashboard/rental-files/${validatedApplication.tenant_file_id}/applicants`}
-                className="px-4 py-2 border bg-greenDK text-white rounded-full w-fit"
+                className="bg-greenDK w-fit rounded-full border px-4 py-2 text-white"
               >
                 Voir le dossier locatif
               </Link>
             </div>
           ) : (
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-5">
-              <div className="p-5 rounded-[8px] shadow-shadowDK flex flex-col gap-3 justify-between sm:w-[500px]">
+            <div className="flex flex-col gap-3 sm:flex-row sm:gap-5">
+              <div className="shadow-shadowDK flex flex-col justify-between gap-3 rounded-[8px] p-5 sm:w-[500px]">
                 <div className="flex justify-between gap-2">
                   <p className="">Statut du dossier</p>
                   <_DocumentStatusBadge />
                 </div>
 
-                <div className="grid grid-rows-3 gap-1 py-4 [&>*]:flex [&>*]:items-center text-sm">
+                <div className="grid grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
                   {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 && (
                     <p className="h-full border-l-2 border-orange-500 pl-4">
                       {documentStatusCounts[DocumentStatus.MISSING]} Documents manquants
@@ -291,28 +292,18 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
                   )}
                 </div>
 
-                <div onClick={() => {}} className="flex items-center text-greenDK">
-                  <ChevronRightIcon className="w-5 h-5 text-[#24b47e]" />
+                <div onClick={() => {}} className="text-greenDK flex items-center">
+                  <ChevronRightIcon className="h-5 w-5 text-[#24b47e]" />
                   <a href="" target="_blank" rel="noopener noreferrer">
                     Voir le mandat
                   </a>
                 </div>
               </div>
-              {/* <div className="p-5 rounded-[8px] shadow-shadowDK w-[500px] flex flex-col justify-between"> */}
-              <div className="p-5 rounded-[8px] shadow-shadowDK sm:w-[500px] flex flex-col gap-3 justify-between">
+              <div className="shadow-shadowDK flex flex-col justify-between gap-3 rounded-[8px] p-5 sm:w-[500px]">
                 <div className="flex justify-between gap-2">
                   <p className="">Informations sur le logement</p>
                   <InfosStatusBadge infosStatus={infosStatus} />
                 </div>
-
-                {/* {!infosStatus.documents && (
-                <div>
-                  <p className="text-sm">Veuillez compléter vos informations pour permettre la mise en location.</p>
-                  <button className="text-white p-3 bg-orangeDK rounded-full w-full text-center">
-                    Compléter les informations
-                  </button>
-                </div>
-              )} */}
               </div>
             </div>
           )}
@@ -321,18 +312,18 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
         {!mandate?.signed ? (
           <button
             onClick={handleValidateMandateSignature}
-            className="border-2 font-semibold bg-greenDK text-white rounded-full px-4 py-2 mb-4 text-lg"
+            className="bg-greenDK mb-4 rounded-full border-2 px-4 py-2 text-lg font-semibold text-white"
           >
             Valider la signature du mandat
           </button>
         ) : null}
 
         {!profile.onboarding_completed ? (
-          <div className="space-y-3 border border-orangeDK p-5 mb-5 w-fit">
-            <p className="text-xl text-orangeDK">Le propriétaire de ce bien n'a pas accès à son dashboard</p>
+          <div className="border-orangeDK mb-5 w-fit space-y-3 border p-5">
+            <p className="text-orangeDK text-xl">Le propriétaire de ce bien n'a pas accès à son dashboard</p>
             <button
               onClick={handleOnboardingValidation}
-              className="border-2 font-semibold border-greenDK text-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white transition"
+              className="border-greenDK text-greenDK hover:bg-greenDK rounded-full border-2 px-4 py-2 font-semibold transition hover:text-white"
             >
               Valider son onboarding
             </button>
@@ -340,36 +331,36 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
         ) : null}
 
         <div className="mb-5">
-          <p className="text-lg font-semibold mb-2">Besoin et informations générales</p>
-          <div className="flex gap-7 items-center overflow-x-scroll py-2">
-            <div className="flex items-center gap-3 cursor-pointer text-lg" onClick={() => setStep(1)}>
-              <div className={classNames("px-[14px] py-[5px] text-white rounded-full", step === 1 ? "bg-greenDK" : "bg-grayDK")}>
+          <p className="mb-2 text-lg font-semibold">Besoin et informations générales</p>
+          <div className="flex items-center gap-7 overflow-x-scroll py-2">
+            <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(1)}>
+              <div className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 1 ? "bg-greenDK" : "bg-grayDK")}>
                 1
               </div>
               <p>Logement</p>
             </div>
-            <div className="flex items-center gap-3 cursor-pointer text-lg" onClick={() => setStep(2)}>
-              <div className={classNames("px-[14px] py-[5px] text-white rounded-full", step === 2 ? "bg-greenDK" : "bg-grayDK")}>
+            <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(2)}>
+              <div className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 2 ? "bg-greenDK" : "bg-grayDK")}>
                 2
               </div>
               <p>Contact</p>
             </div>
-            <div className="flex items-center gap-3 cursor-pointer text-lg" onClick={() => setStep(3)}>
-              <div className={classNames("px-[14px] py-[5px] text-white rounded-full", step === 3 ? "bg-greenDK" : "bg-grayDK")}>
+            <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(3)}>
+              <div className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 3 ? "bg-greenDK" : "bg-grayDK")}>
                 3
               </div>
               <p>Projet</p>
             </div>
-            <div className="flex items-center gap-3 cursor-pointer text-lg" onClick={() => setStep(4)}>
-              <div className={classNames("px-[14px] py-[5px] text-white rounded-full", step === 4 ? "bg-greenDK" : "bg-grayDK")}>
+            <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(4)}>
+              <div className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 4 ? "bg-greenDK" : "bg-grayDK")}>
                 4
               </div>
               <p>Devis</p>
             </div>
             <div>
-              <div className="flex items-center gap-3 cursor-pointer text-lg" onClick={() => setStep(5)}>
+              <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(5)}>
                 <div
-                  className={classNames("px-[14px] py-[5px] text-white rounded-full", step === 5 ? "bg-greenDK" : "bg-grayDK")}
+                  className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 5 ? "bg-greenDK" : "bg-grayDK")}
                 >
                   5
                 </div>
@@ -381,7 +372,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
           <div className="flex flex-col gap-5">
             {step === 1 && (
               <>
-                <div className="flex flex-col gap-5 mt-5">
+                <div className="mt-5 flex flex-col gap-5">
                   <div className="space-y-3">
                     <p className="font-semibold sm:leading-none">Adresse</p>
                     <p>{property?.address}</p>
@@ -421,7 +412,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
             )}
             {step === 2 && (
               <>
-                <div className="flex flex-col gap-5 mt-5">
+                <div className="mt-5 flex flex-col gap-5">
                   <div className="space-y-3">
                     <p className="font-semibold sm:leading-none">Prénom</p>
                     <p>{profile?.first_name}</p>
@@ -446,7 +437,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
             )}
             {step === 3 && (
               <>
-                <div className="flex flex-col gap-5 mt-5">
+                <div className="mt-5 flex flex-col gap-5">
                   <div className="space-y-3">
                     <p className="font-semibold sm:leading-none">Disponibilité</p>
                     <p>{property.availability}</p>
@@ -476,7 +467,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
             )}
             {step === 4 && (
               <>
-                <div className="flex flex-col gap-5 mt-5">
+                <div className="mt-5 flex flex-col gap-5">
                   <div className="space-y-3">
                     <p className="font-semibold sm:leading-none">Recherche de locataire</p>
                     <p>{mandate.quote_tenant_search_service}</p>
@@ -509,19 +500,19 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
             )}
             {step === 5 && (
               <>
-                <div className="flex flex-col gap-5 mt-5">
+                <div className="mt-5 flex flex-col gap-5">
                   <div className="space-y-3">
                     <p className="font-semibold sm:leading-none">Statut du propriétaire</p>
                     <p>{mandate?.owner_status ? mandate?.owner_status : <p className="italic">Non renseigné</p>}</p>
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-5 mt-5">
+                <div className="mt-5 flex flex-col gap-5">
                   <div className="space-y-3">
                     <p className="font-semibold sm:leading-none">Signataires</p>
                     {signatories ? (
                       signatories?.map((signatory, i) => (
-                        <div className="flex flex-col gap-3 mt-5" key={`signataire-${i}-${signatory?.first_name}`}>
+                        <div className="mt-5 flex flex-col gap-3" key={`signataire-${i}-${signatory?.first_name}`}>
                           <p className="font-semibold">Signataire {i + 1}</p>
 
                           <div className="flex items-center gap-2">

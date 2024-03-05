@@ -23,7 +23,7 @@ export function TenantOnboardingPreviousLessor() {
   ];
 
   return (
-    <div className="text-blackDK mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 pb-20 sm:pb-0 lg:min-h-[calc(100vh-5rem)] lg:gap-10 lg:py-10 lg:pt-20 2xl:px-0">
+    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 pb-20 text-blackDK sm:pb-0 lg:min-h-[calc(100vh-5rem)] lg:gap-10 lg:py-10 lg:pt-20 2xl:px-0">
       <div className="space-y-5 text-center md:space-y-10">
         <h1 className="text-4xl font-semibold lg:text-5xl">Qui était votre précédent bailleur ?</h1>
         <p className="mx-auto max-w-3xl space-y-4 text-lg md:text-xl lg:text-2xl">
@@ -38,7 +38,7 @@ export function TenantOnboardingPreviousLessor() {
             setTenantOnboardingInfos({ previous_lessor_type: null });
             router.push("/tenant/onboarding/tenants-informations");
           }}
-          className="text-pinkDK mx-auto inline-block text-lg underline md:text-xl"
+          className="mx-auto inline-block text-lg text-pinkDK underline md:text-xl"
         >
           Je n'ai pas eu de bailleurs précédent. Passer cette étape.
         </button>

@@ -40,16 +40,16 @@ export function DeleteAccount({ session, userProfile }) {
   }
   return (
     <div
-      className="border-l-8 border-orange-600 rounded-md shadow-shadowDK cursor-pointer"
+      className="cursor-pointer rounded-md border-l-8 border-orange-600 shadow-shadowDK"
       onClick={() => setOpenDeleteAccordion(!openDeleteAccordion)}
     >
       <div className="flex items-center justify-between border-b p-4">
         <h2 className="text-lg font-medium text-orangeDK">Supprimer mon compte</h2>
-        <div className="border border-orangeDK p-2 rounded-full">
+        <div className="rounded-full border border-orangeDK p-2">
           {openDeleteAccordion ? (
-            <ChevronUpIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+            <ChevronUpIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
           ) : (
-            <ChevronDownIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+            <ChevronDownIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
           )}
         </div>
       </div>
@@ -68,7 +68,7 @@ export function DeleteAccount({ session, userProfile }) {
 
           <button
             onClick={() => setOpenDeleteModal(!openDeleteModal)}
-            className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5"
+            className="mt-5 rounded-full bg-orangeDK px-4 py-2 text-white"
           >
             Supprimer mon compte
           </button>

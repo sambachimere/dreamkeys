@@ -61,12 +61,12 @@ export default function LandingPage({ session }: { session: Session | null }) {
   }
 
   return (
-    <div className="w-full flex flex-col items-center justify-between text-center h-screen py-20 bg-white ">
-      <h1 className="text-2xl md:text-3xl text-[#1C2E41]">Bientôt disponible</h1>
+    <div className="flex h-screen w-full flex-col items-center justify-between bg-white py-20 text-center ">
+      <h1 className="text-2xl text-[#1C2E41] md:text-3xl">Bientôt disponible</h1>
       <Image src={Logo} alt="Logo DreamKeys" className="w-[800px] px-4" />
       <div className="flex flex-col gap-10">
         <div className="flex flex-col gap-4">
-          <h1 className="text-2xl md:text-3xl text-[#1C2E41] px-5">Nous vous contacterons au lancement !</h1>
+          <h1 className="px-5 text-2xl text-[#1C2E41] md:text-3xl">Nous vous contacterons au lancement !</h1>
           <NewsletterForm />
         </div>
         <div className="px-5">
@@ -76,14 +76,14 @@ export default function LandingPage({ session }: { session: Session | null }) {
           {session?.user?.id ? (
             <button
               onClick={handleDashboardAccess}
-              className="border rounded-[8px] bg-greenDK text-white text-lg sm:text-2xl px-5 py-4 w-full"
+              className="w-full rounded-[8px] border bg-greenDK px-5 py-4 text-lg text-white sm:text-2xl"
             >
               Accéder à mon compte
             </button>
           ) : (
             <button
               onClick={() => setShowModalCodeAcces(true)}
-              className="border rounded-[8px] bg-greenDK text-white text-lg sm:text-2xl px-5 py-4 w-full"
+              className="w-full rounded-[8px] border bg-greenDK px-5 py-4 text-lg text-white sm:text-2xl"
             >
               J'ai un code d'accès à la version test
             </button>

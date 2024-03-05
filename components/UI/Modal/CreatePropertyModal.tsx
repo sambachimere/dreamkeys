@@ -20,13 +20,13 @@ export function CreatePropertyModal({ openModal, setOpenModal, onXMarkIconClick,
     <Modal
       showModal={openModal}
       setShowModal={setOpenModal}
-      className="w-full sm:w-1/2 h-4/5 sm:h-fit overflow-y-auto flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+      className="flex h-4/5 w-full flex-col gap-8 overflow-y-auto rounded-md border bg-white p-4 shadow-shadowDK sm:h-fit sm:w-1/2"
     >
-      <div className="w-full h-full">
+      <div className="h-full w-full">
         <div className="flex justify-end px-5">
           <XMarkIcon
             onClick={onXMarkIconClick}
-            className="cursor-pointer h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
+            className="h-6 w-6 shrink-0 cursor-pointer text-gray-400 group-hover:text-greenDK"
             aria-hidden="true"
           />
         </div>

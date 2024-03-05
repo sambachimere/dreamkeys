@@ -9,7 +9,7 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="m-4">
-      <div className="text-3xl mb-4">Préférences</div>
+      <div className="mb-4 text-3xl">Préférences</div>
 
       <div className="pt-4">
         <div className="">
@@ -17,10 +17,10 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
             <Link
               href="/user/owner/edit/payment-details"
               className={classNames(
-                "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+                "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
                 pathname === "/user/owner/edit/payment-details"
                   ? "border-greenDK text-greenDK"
-                  : "border-transparent hover:border-gray-200"
+                  : "border-transparent hover:border-gray-200",
               )}
             >
               RIB et offres
@@ -28,10 +28,10 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
             <Link
               href="/user/owner/edit/notifications"
               className={classNames(
-                "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+                "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
                 pathname === "/user/owner/edit/notifications"
                   ? "border-greenDK text-greenDK"
-                  : "border-transparent hover:border-gray-200"
+                  : "border-transparent hover:border-gray-200",
               )}
             >
               Notifications
@@ -39,10 +39,10 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
             <Link
               href="/user/owner/edit/account"
               className={classNames(
-                "text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300",
+                "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
                 pathname === "/user/owner/edit/account"
                   ? "border-greenDK text-greenDK"
-                  : "border-transparent hover:border-gray-200"
+                  : "border-transparent hover:border-gray-200",
               )}
             >
               Mon compte

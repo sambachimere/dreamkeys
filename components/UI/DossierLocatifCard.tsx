@@ -54,15 +54,15 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
     // console.log("getDocumentStatus -> status", status);
     // console.log("getDocumentStatus -> medias", medias);
     if (status === null && medias?.length === 0) {
-      return <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />;
+      return <ExclamationCircleIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />;
     } else if (status === null && medias === null) {
-      return <ExclamationCircleIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />;
+      return <ExclamationCircleIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />;
     } else if (status === null && medias?.length !== 0) {
-      return <ClockIcon className="text-blue-500 h-6 w-6" aria-hidden="true" />;
+      return <ClockIcon className="h-6 w-6 text-blue-500" aria-hidden="true" />;
     } else if (status === true) {
-      return <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />;
+      return <CheckIcon className="h-6 w-6 text-greenDK" aria-hidden="true" />;
     } else if (status === false) {
-      return <ExclamationCircleIcon className="text-orangeDK  h-6 w-6" aria-hidden="true" />;
+      return <ExclamationCircleIcon className="h-6  w-6 text-orangeDK" aria-hidden="true" />;
     }
   }
 
@@ -100,8 +100,8 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
   }
 
   return (
-    <div className="shadow-shadowDK rounded-[8px] h-full">
-      <div className="p-5 space-y-3">
+    <div className="h-full rounded-[8px] shadow-shadowDK">
+      <div className="space-y-3 p-5">
         {!isGuarantor ? (
           <p className="text-greenDK">
             {applicant.tenant_type === TenantTypes.PERSON
@@ -113,13 +113,13 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
             {applicant.guarantor_type === GuarantorTypes.PERSON
               ? `${applicant?.firstname} ${applicant?.lastname}`
               : applicant.guarantor_type === GuarantorTypes.COMPANY
-              ? `${applicant?.company_name}`
-              : `${applicant?.thirdparty_name}`}
+                ? `${applicant?.company_name}`
+                : `${applicant?.thirdparty_name}`}
           </p>
         )}
         <div className="flex items-center space-x-2">
           <p>{!isGuarantor ? "Locataire" : "Garant"}</p>
-          <div className="w-1 h-1 bg-greenDK rounded-full" />
+          <div className="h-1 w-1 rounded-full bg-greenDK" />
           {!isGuarantor ? (
             <p>{applicant.tenant_type === TenantTypes.PERSON ? applicant.professional_situation : "Société"}</p>
           ) : (
@@ -133,35 +133,35 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
               query: { guarantor: isGuarantor },
             }}
           >
-            <PencilIcon className="text-grayDK h-6 w-6" aria-hidden="true" />
+            <PencilIcon className="h-6 w-6 text-grayDK" aria-hidden="true" />
           </Link>
           <button onClick={displayDeleteApplicantModal}>
-            <TrashIcon className="text-grayDK h-6 w-6" aria-hidden="true" />
+            <TrashIcon className="h-6 w-6 text-grayDK" aria-hidden="true" />
           </button>
         </div>
       </div>
       <hr />
-      <div className="py-5 space-y-3 mb-2">
+      <div className="mb-2 space-y-3 py-5">
         {!isGuarantor ? (
           applicant.tenant_type === TenantTypes.PERSON ? (
             <div className="flex items-center justify-around">
-              <div className="w-full flex flex-col items-center">
+              <div className="flex w-full flex-col items-center">
                 <SVGPasseport />
                 {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
               </div>
-              <div className="w-full flex flex-col items-center">
+              <div className="flex w-full flex-col items-center">
                 <SVGQuittanceLoyer />
                 {getDocumentStatus(applicant.proof_of_residence_status, applicant.proof_of_residence_medias)}
               </div>
-              <div className="w-full flex flex-col items-center">
+              <div className="flex w-full flex-col items-center">
                 <SVGAttestationEmploi />
                 {getDocumentStatus(applicant.work_certificate_status, applicant.work_certificate_medias)}
               </div>
-              <div className="w-full flex flex-col items-center">
+              <div className="flex w-full flex-col items-center">
                 <SVGBulletinPaie />
                 {getDocumentStatus(applicant.proof_of_income_status, applicant.proof_of_income_medias)}
               </div>
-              <div className="w-full flex flex-col items-center">
+              <div className="flex w-full flex-col items-center">
                 <SVGAvisImpot />
                 {getDocumentStatus(applicant.tax_notice_status, applicant.tax_notice_medias)}
               </div>
@@ -169,11 +169,11 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
           ) : (
             <>
               <div className="flex items-center justify-center">
-                <div className="w-[90px] flex flex-col items-center">
+                <div className="flex w-[90px] flex-col items-center">
                   <SVGPasseport />
                   {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
                 </div>
-                <div className="w-[90px] flex flex-col items-center">
+                <div className="flex w-[90px] flex-col items-center">
                   <SVGAutreDocument />
                   {getDocumentStatus(applicant.other_document_status, applicant.other_document_medias)}
                 </div>
@@ -182,23 +182,23 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
           )
         ) : applicant.guarantor_type === TenantTypes.PERSON ? (
           <div className="flex items-center justify-around">
-            <div className="w-full flex flex-col items-center">
+            <div className="flex w-full flex-col items-center">
               <SVGPasseport />
               {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
             </div>
-            <div className="w-full flex flex-col items-center">
+            <div className="flex w-full flex-col items-center">
               <SVGQuittanceLoyer />
               {getDocumentStatus(applicant.proof_of_residence_status, applicant.proof_of_residence_medias)}
             </div>
-            <div className="w-full flex flex-col items-center">
+            <div className="flex w-full flex-col items-center">
               <SVGAttestationEmploi />
               {getDocumentStatus(applicant.work_certificate_status, applicant.work_certificate_medias)}
             </div>
-            <div className="w-full flex flex-col items-center">
+            <div className="flex w-full flex-col items-center">
               <SVGBulletinPaie />
               {getDocumentStatus(applicant.proof_of_income_status, applicant.proof_of_income_medias)}
             </div>
-            <div className="w-full flex flex-col items-center">
+            <div className="flex w-full flex-col items-center">
               <SVGAvisImpot />
               {getDocumentStatus(applicant.tax_notice_status, applicant.tax_notice_medias)}
             </div>
@@ -206,11 +206,11 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
         ) : applicant.guarantor_type === TenantTypes.COMPANY ? (
           <>
             <div className="flex items-center justify-center">
-              <div className="w-[90px] flex flex-col items-center">
+              <div className="flex w-[90px] flex-col items-center">
                 <SVGPasseport />
                 {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
               </div>
-              <div className="w-[90px] flex flex-col items-center">
+              <div className="flex w-[90px] flex-col items-center">
                 <SVGAutreDocument />
                 {getDocumentStatus(applicant.other_document_status, applicant.other_document_medias)}
               </div>
@@ -218,7 +218,7 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
           </>
         ) : (
           <div className="flex items-center justify-center">
-            <div className="w-[90px] flex flex-col items-center">
+            <div className="flex w-[90px] flex-col items-center">
               <SVGAutreDocument />
               {getDocumentStatus(applicant.warranty_certificate_status, applicant.warranty_certificate_medias)}
             </div>
@@ -228,14 +228,14 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
         {/* {applicantFileStatus ? ( */}
         {isGuarantor ? (
           guarantorFolderStatus() ? (
-            <p className="text-greenDK text-center">Dossier complet</p>
+            <p className="text-center text-greenDK">Dossier complet</p>
           ) : (
-            <p className="text-orangeDK text-center">Fiche incomplète</p>
+            <p className="text-center text-orangeDK">Fiche incomplète</p>
           )
         ) : tenantFolderStatus() ? (
-          <p className="text-greenDK text-center">Dossier complet</p>
+          <p className="text-center text-greenDK">Dossier complet</p>
         ) : (
-          <p className="text-orangeDK text-center">Fiche incomplète</p>
+          <p className="text-center text-orangeDK">Fiche incomplète</p>
         )}
 
         <div className="text-center">
@@ -246,7 +246,7 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
                 pathname: `/user/tenant/applicants/${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`,
                 query: { guarantor: isGuarantor },
               }}
-              className="px-4 py-2 bg-greenDK text-white rounded-full mt-5"
+              className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white"
             >
               Modifier le dossier
             </Link>
@@ -256,15 +256,15 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
                 pathname: `/user/tenant/applicants/${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`,
                 query: { guarantor: isGuarantor },
               }}
-              className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5"
+              className="mt-5 rounded-full bg-orangeDK px-4 py-2 text-white"
             >
               {isGuarantor
                 ? guarantorFolderStatus()
                   ? "Modifier la fiche"
                   : "Compléter la fiche"
                 : tenantFolderStatus()
-                ? "Modifier la fiche"
-                : "Compléter la fiche"}
+                  ? "Modifier la fiche"
+                  : "Compléter la fiche"}
             </Link>
           )}
         </div>

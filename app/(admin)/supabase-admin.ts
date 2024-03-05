@@ -1,4 +1,4 @@
-import "server-only";
+import 'server-only';
 
 // import { createClient } from "@supabase/supabase-js";
 // import { unstable_noStore as noStore } from "next/cache";

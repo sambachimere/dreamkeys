@@ -9,6 +9,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "prettier": "prettier --write --ignore-unknown .",
+    "prettier:check": "prettier --check --ignore-unknown .",
     "supabase:init": "supabase init",
     "supabase:link": "supabase link --project-ref ezlhcvvqaeitbwmocmyf -p xj9B59AmRur6Y2",
     "supabase:schema": "supabase gen types typescript --project-id ezlhcvvqaeitbwmocmyf > ./types/database/schema.ts"
@@ -100,9 +102,13 @@
     "@types/react": "18.2.21",
     "@types/react-dom": "18.2.14",
     "@types/uuid": "^9.0.5",
+    "@vercel/style-guide": "^6.0.0",
     "autoprefixer": "^10.4.16",
     "cross-env": "^7.0.3",
     "encoding": "^0.1.13",
+    "eslint": "^8.57.0",
+    "eslint-config-next": "^14.1.2",
+    "eslint-config-prettier": "^9.1.0",
     "prettier": "^3.2.1",
     "prettier-plugin-tailwindcss": "^0.5.11",
     "supabase": "^1.131.5"

@@ -111,7 +111,7 @@ export const TransferPage = ({ propertyId, session }) => {
 
             return { key: _key, filepath: "" };
           }
-        })
+        }),
       );
 
       const _updatedFilepaths: { [key: string]: string } = uploadedFiles.reduce((cumul, curr) => {
@@ -139,42 +139,42 @@ export const TransferPage = ({ propertyId, session }) => {
   }
 
   return (
-    <div className="mb-36 space-y-10 absolute">
+    <div className="absolute mb-36 space-y-10">
       <div className="space-y-3">
         <div className="space-y-3 p-5">
           <Link href={`/user/owner/properties/${propertyId}`} className="text-grayDK">
             ← Revenir au détail de ma propriété
           </Link>
-          <h1 className="text-3xl sm:text-5xl font-semibold">Transfert de gestion</h1>
+          <h1 className="text-3xl font-semibold sm:text-5xl">Transfert de gestion</h1>
         </div>
 
-        <div className="flex justify-around gap-5 2xl:gap-7 items-center mx-5 p-5 sticky top-0 md:w-fit bg-white overflow-x-scroll border">
-          <div className="flex items-center gap-4 cursor-pointer" onClick={() => handleOnStepClick(1)}>
+        <div className="sticky top-0 mx-5 flex items-center justify-around gap-5 overflow-x-scroll border bg-white p-5 md:w-fit 2xl:gap-7">
+          <div className="flex cursor-pointer items-center gap-4" onClick={() => handleOnStepClick(1)}>
             <div
               className={`px-[14px] py-[5px] ${
                 onboardingStep.step === 1 ? "bg-greenDK" : "bg-grayDK"
-              } text-white rounded-full text-lg 2xl:text-xl`}
+              } rounded-full text-lg text-white 2xl:text-xl`}
             >
               1
             </div>
-            <p className={`hidden md:block text-lg 2xl:text-xl ${onboardingStep.step === 1 ? "text-greenDK" : "text-grayDK"}`}>
+            <p className={`hidden text-lg md:block 2xl:text-xl ${onboardingStep.step === 1 ? "text-greenDK" : "text-grayDK"}`}>
               Gestion actuelle de votre bien
             </p>
           </div>
           <div
-            className="flex items-center gap-4 cursor-pointer"
+            className="flex cursor-pointer items-center gap-4"
             // onClick={() => setOnboardingStep((prevState) => ({ ...prevState, step: 2 }))}
             onClick={() => handleOnStepClick(2)}
           >
             <div
               className={`px-[14px] py-[5px] ${
                 onboardingStep.step === 2 || onboardingStep.step === 2 ? "bg-greenDK" : "bg-grayDK"
-              } text-white rounded-full text-lg 2xl:text-xl`}
+              } rounded-full text-lg text-white 2xl:text-xl`}
             >
               2
             </div>
             <p
-              className={`hidden md:block text-lg 2xl:text-xl ${
+              className={`hidden text-lg md:block 2xl:text-xl ${
                 onboardingStep.step === 2 || onboardingStep.step === 2 ? "text-greenDK" : "text-grayDK"
               }`}
             >
@@ -182,19 +182,19 @@ export const TransferPage = ({ propertyId, session }) => {
             </p>
           </div>
           <div
-            className="flex items-center gap-4 cursor-pointer"
+            className="flex cursor-pointer items-center gap-4"
             // onClick={() => setOnboardingStep((prevState) => ({ ...prevState, step: 3 }))}
             onClick={() => handleOnStepClick(3)}
           >
             <div
               className={`px-[14px] py-[5px] ${
                 onboardingStep.step === 3 || onboardingStep.step === 3 ? "bg-greenDK" : "bg-grayDK"
-              } text-white rounded-full text-lg 2xl:text-xl`}
+              } rounded-full text-lg text-white 2xl:text-xl`}
             >
               3
             </div>
             <p
-              className={`hidden md:block text-lg 2xl:text-xl ${
+              className={`hidden text-lg md:block 2xl:text-xl ${
                 onboardingStep.step === 3 || onboardingStep.step === 3 ? "text-greenDK" : "text-grayDK"
               }`}
             >
@@ -210,16 +210,16 @@ export const TransferPage = ({ propertyId, session }) => {
         </div>
       </div>
 
-      <div className="z-50 fixed bottom-0 left-0 lg:left-60 bg-white border-t w-full h-20 flex items-center gap-5 pl-5 sm:pl-10">
+      <div className="fixed bottom-0 left-0 z-50 flex h-20 w-full items-center gap-5 border-t bg-white pl-5 sm:pl-10 lg:left-60">
         {onboardingStep.step > 1 && (
           <button
             onClick={() => setOnboardingStep((prevState) => ({ ...prevState, step: prevState.step - 1 }))}
-            className="px-4 py-2 border border-grayDK text-grayDK rounded-full"
+            className="rounded-full border border-grayDK px-4 py-2 text-grayDK"
           >
             Retour
           </button>
         )}
-        <button onClick={handleSubmit} className="px-4 py-2 bg-greenDK text-white rounded-full">
+        <button onClick={handleSubmit} className="rounded-full bg-greenDK px-4 py-2 text-white">
           Enregistrer mes informations
         </button>
       </div>

@@ -43,32 +43,32 @@ export function LinkingPerkModal({ openModal, setOpenModal, onXMarkIconClick }: 
     <Modal
       showModal={openModal}
       setShowModal={setOpenModal}
-      className="w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+      className="flex w-1/2 flex-col gap-8 rounded-md border bg-white p-4 shadow-shadowDK"
     >
       <div className="w-full">
         <div className="flex justify-end px-5">
           <XMarkIcon
             onClick={onXMarkIconClick}
-            className="cursor-pointer h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
+            className="h-6 w-6 shrink-0 cursor-pointer text-gray-400 group-hover:text-greenDK"
             aria-hidden="true"
           />
         </div>
         {success ? (
-          <div className="flex flex-col gap-5 pb-5 px-5">
+          <div className="flex flex-col gap-5 px-5 pb-5">
             <div className="text-center text-xl">
               <p className="text-greenDK">Merci, votre recommandation a bien été envoyée !</p>
             </div>
             <div className="text-center">
-              <p className="text-grayDK text-lg">Nous vous recontacterons dans les plus brefs délais pour vous tenir informé.</p>
+              <p className="text-lg text-grayDK">Nous vous recontacterons dans les plus brefs délais pour vous tenir informé.</p>
             </div>
-            <button onClick={() => setSuccess(false)} className="bg-greenDK px-10 py-5 text-white rounded-full">
+            <button onClick={() => setSuccess(false)} className="rounded-full bg-greenDK px-10 py-5 text-white">
               Suggérer un autre propriétaire
             </button>
           </div>
         ) : (
-          <div className="space-y-5 pb-5 px-5">
-            <div className="text-center space-y-2">
-              <p className="text-greenDK text-xl">Economisez 150€ sur votre loyer</p>
+          <div className="space-y-5 px-5 pb-5">
+            <div className="space-y-2 text-center">
+              <p className="text-xl text-greenDK">Economisez 150€ sur votre loyer</p>
               <p>
                 Vous connaissez un propriétaire qui souhaite déléguer sa gestion locative ou changer d’agence immobilière ?
                 Mettez-nous en relation : si votre connaissance confie son bien à DreamKeys, nous prendrons en charge 150€ de
@@ -77,14 +77,14 @@ export function LinkingPerkModal({ openModal, setOpenModal, onXMarkIconClick }: 
             </div>
 
             <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-              <div className="flex item-center space-x-5">
+              <div className="item-center flex space-x-5">
                 <div className="w-full space-y-2">
                   <label className="font-semibold">Prénom</label>
                   <input
                     type="text"
                     name="owner_first_name"
                     placeholder="Charles"
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                 </div>
                 <div className="w-full space-y-2">
@@ -93,18 +93,18 @@ export function LinkingPerkModal({ openModal, setOpenModal, onXMarkIconClick }: 
                     type="text"
                     name="owner_last_name"
                     placeholder="Dupont"
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                 </div>
               </div>
-              <div className="flex item-center space-x-5">
+              <div className="item-center flex space-x-5">
                 <div className="w-full space-y-2">
                   <label className="font-semibold">Adresse e-mail</label>
                   <input
                     type="email"
                     name="owner_email"
                     placeholder="charles.dupont@mail.com"
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                 </div>
                 <div className="w-full space-y-2">
@@ -113,13 +113,13 @@ export function LinkingPerkModal({ openModal, setOpenModal, onXMarkIconClick }: 
                     type="tel"
                     name="owner_phone_number"
                     placeholder="06 12 34 56 78"
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                 </div>
               </div>
 
               <div className="flex justify-center pt-2">
-                <button type="submit" className="bg-greenDK px-10 py-5 text-white rounded-full">
+                <button type="submit" className="rounded-full bg-greenDK px-10 py-5 text-white">
                   {loading ? "Envoi en cours..." : "Recommander un propriétaire"}
                 </button>
               </div>

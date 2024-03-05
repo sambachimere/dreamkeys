@@ -1,18 +1,20 @@
 "use client";
 
 import { useState } from "react";
-// import { useSession, useUser } from "@supabase/auth-helpers-react";
-
-import { Payments, createPaymentAdmin, deletePaymentAdmin } from "@/services/client/payments-service";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/UI/select";
-import { PaymentTypes, PaymentStatus } from "@/types/database/Payment";
-import { classNames } from "@/lib/classNames";
-import { useToast } from "@/components/UI/use-toast";
-import { formatDate } from "@/lib/utils";
 import { useRouter } from "next/navigation";
+
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/UI/select";
+import { useToast } from "@/components/UI/use-toast";
+
+import { PaymentTypes, PaymentStatus } from "@/types/database/Payment";
+
+import { classNames } from "@/lib/classNames";
+import { formatDate } from "@/lib/utils";
 import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
+
 import { Properties } from "@/services/client/properties-service";
+import { Payments, createPaymentAdmin, deletePaymentAdmin } from "@/services/client/payments-service";
 
 const INITIAL_PAYMENT = {
   date: new Date().toISOString(),
@@ -22,7 +24,7 @@ const INITIAL_PAYMENT = {
   note: "",
 };
 
-export function AdminPropertyFinances({ session, profile, property, payments, validatedApplication, mandate }) {
+export function AdminPropertyFinances({ profile, property, payments, validatedApplication, mandate }) {
   const router = useRouter();
   const { toast } = useToast();
 
@@ -102,7 +104,6 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
 
   async function updateProperty() {
     try {
-      // setIsLoading(true);
       const _trimmedProperty: Properties["Update"] = {
         ...trimPropertiesRelations(property),
         monthly_payment_status: paymentsStatus,
@@ -142,14 +143,14 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
 
   return (
     <div>
-      <p className="text-md font-semibold mb-1">Statut des paiements mensuel:</p>
-      <div className="flex items-center gap-4 text-sm pb-4 mb-4 border-b">
+      <p className="text-md mb-1 font-semibold">Statut des paiements mensuel:</p>
+      <div className="mb-4 flex items-center gap-4 border-b pb-4 text-sm">
         {Object.values(PaymentStatus).map((status, i) => (
           <button
             key={`{status}-${i}`}
             className={classNames(
-              "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
-              paymentsStatus.status === status ? "border-greenDK text-greenDK" : "border-dashed border-gray-400"
+              "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
+              paymentsStatus.status === status ? "border-greenDK text-greenDK" : "border-dashed border-gray-400",
             )}
             onClick={() => setPaymentsStatus((curr) => ({ ...curr, status }))}
           >
@@ -157,7 +158,7 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
           </button>
         ))}
         <input
-          className="w-96 rounded-full border-grayDK px-5 text-sm"
+          className="border-grayDK w-96 rounded-full px-5 text-sm"
           type="text"
           name="payment-status-note"
           placeholder="Appel effectué le 01/01/2023"
@@ -166,17 +167,17 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
         />
         <button
           onClick={updateProperty}
-          className="text-greenDK font-bold border border-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white  text-sm"
+          className="border-greenDK text-greenDK hover:bg-greenDK rounded-full border px-4 py-2 text-sm font-bold  hover:text-white"
         >
           Mettre à jour le statut des paiements
         </button>
       </div>
-      <p className="text-md font-semibold mb-1">Bénéficaire:</p>
+      <p className="text-md mb-1 font-semibold">Bénéficaire:</p>
       <div className="flex items-center gap-4 text-sm">
         <button
           className={classNames(
-            "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
-            beneficiary === "owner" ? "border-greenDK text-greenDK" : "border-dashed border-gray-400"
+            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
+            beneficiary === "owner" ? "border-greenDK text-greenDK" : "border-dashed border-gray-400",
           )}
           onClick={() => setBeneficiary("owner")}
         >
@@ -184,24 +185,24 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
         </button>
         <button
           className={classNames(
-            "flex justify-center items-center gap-2 border hover:border-greenDK rounded-full px-4 py-2",
-            beneficiary === "dreamkeys" ? "border-greenDK text-greenDK" : "border-dashed border-gray-400"
+            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
+            beneficiary === "dreamkeys" ? "border-greenDK text-greenDK" : "border-dashed border-gray-400",
           )}
           onClick={() => setBeneficiary("dreamkeys")}
         >
           DreamKeys
         </button>
       </div>
-      <div className="font-medium flex flex-wrap items-end gap-4 md:gap-5 w-full border-b sm:border-b-0 sm:border-r my-4 md:my-5 text-md">
+      <div className="text-md my-4 flex w-full flex-wrap items-end gap-4 border-b font-medium sm:border-b-0 sm:border-r md:my-5 md:gap-5">
         <div className="space-y-2">
           <p className="">Date</p>
           <input type="date" value={payment.date.split("T")[0]} onChange={handleDateChange} className="rounded-full text-sm" />
         </div>
         <div className="space-y-2">
           <p>Montant</p>
-          <div className="w-[100px] relative flex items-center">
+          <div className="relative flex w-[100px] items-center">
             <input
-              className="w-full rounded-full border-grayDK px-5 text-sm"
+              className="border-grayDK w-full rounded-full px-5 text-sm"
               min="0"
               type="number"
               name="amount"
@@ -233,7 +234,7 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
         <div className="space-y-2">
           <p>Note</p>
           <input
-            className="w-72 rounded-full border-grayDK px-5 text-sm"
+            className="border-grayDK w-72 rounded-full px-5 text-sm"
             type="text"
             name="note"
             placeholder="Note..."
@@ -244,7 +245,7 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
 
         <button
           onClick={handleCreatePayment}
-          className="text-greenDK font-bold border border-greenDK rounded-full px-4 py-2 hover:bg-greenDK hover:text-white w-48 text-sm"
+          className="border-greenDK text-greenDK hover:bg-greenDK w-48 rounded-full border px-4 py-2 text-sm font-bold hover:text-white"
         >
           Ajouter un paiement
         </button>
@@ -255,7 +256,7 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="bg-[#E9ECEF] border border-grayDK">
+              <TableRow className="border-grayDK border bg-[#E9ECEF]">
                 <TableHead className="text-sm font-semibold">Date</TableHead>
                 <TableHead className="text-sm font-semibold">Montant</TableHead>
                 <TableHead className="text-sm font-semibold">Compte bénéficiaire</TableHead>
@@ -279,7 +280,7 @@ export function AdminPropertyFinances({ session, profile, property, payments, va
                   <TableCell>
                     <button
                       onClick={() => handleDeletePayment(payment.payment_id)}
-                      className="text-red-500 font-bold border border-red-500 rounded-full px-4 py-2 hover:bg-red-500 hover:text-white"
+                      className="rounded-full border border-red-500 px-4 py-2 font-bold text-red-500 hover:bg-red-500 hover:text-white"
                     >
                       Supprimer
                     </button>

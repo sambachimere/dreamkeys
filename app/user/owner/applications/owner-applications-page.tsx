@@ -12,7 +12,7 @@ export const OwnerApplicationsPage = ({ propertiesWithApplications }) => {
       {/* Properties list */}
       <div className="flex flex-col gap-4 py-8">
         {propertiesWithApplications.length === 0 ? (
-          <div className="border-l-8 rounded-md shadow-shadowDK mb-8 p-4 border-greenDK">
+          <div className="mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK">
             <h2 className="text-md">Aucunes candidatures en cours.</h2>
           </div>
         ) : (

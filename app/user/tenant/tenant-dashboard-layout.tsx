@@ -223,7 +223,7 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                                       // )}
                                       className={classNames(
                                         item.href === pathname && "bg-white",
-                                        "text-blackDK group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-white",
+                                        "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
                                       )}
                                     >
                                       <item.icon
@@ -251,7 +251,7 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                             </ul>
                           </li>
 
-                          <li className="border-t-blackDK mt-auto border-t-[0.5px] pt-4">
+                          <li className="mt-auto border-t-[0.5px] border-t-blackDK pt-4">
                             <div
                               onClick={() => {
                                 router.push("/user/tenant/edit");
@@ -259,11 +259,11 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                               }}
                               className={`${
                                 pathname === "/user/tenant/edit" ? "bg-white" : ""
-                              } border-top text-blackDK group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal`}
+                              } border-top group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK`}
                             >
                               <Cog6ToothIcon
                                 // className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
-                                className="text-blackDK h-6 w-6 shrink-0 "
+                                className="h-6 w-6 shrink-0 text-blackDK "
                                 aria-hidden="true"
                               />
                               Mes préférences
@@ -309,8 +309,8 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                             <Link
                               href={item.href}
                               className={classNames(
-                                item.href === pathname && "text-blackDK bg-white font-semibold",
-                                "text-blackDK group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-white",
+                                item.href === pathname && "bg-white font-semibold text-blackDK",
+                                "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
                               )}
                             >
                               <item.icon
@@ -353,13 +353,13 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                       //   pathname === "/user/tenant/edit" ? "bg-gray-50 text-greenDK" : ""
                       // } border-top group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK`}
                       className={classNames(
-                        pathname === "/user/owner/edit/notifications" ? "text-blackDK bg-white" : "hover:bg-white",
-                        "text-blackDK group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal",
+                        pathname === "/user/owner/edit/notifications" ? "bg-white text-blackDK" : "hover:bg-white",
+                        "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
                       )}
                     >
                       <Cog6ToothIcon
                         // className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
-                        className="text-blackDK h-6 w-6 shrink-0"
+                        className="h-6 w-6 shrink-0 text-blackDK"
                         aria-hidden="true"
                       />
                       Mes préférences

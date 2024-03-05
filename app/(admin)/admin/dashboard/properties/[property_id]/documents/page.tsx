@@ -1,11 +1,9 @@
+import { AdminPropertyDocuments } from "@/app/(admin)/admin/dashboard/properties/[property_id]/documents/admin-property-documents";
+
 import { getMandateByPropertyId, getPropertiesByIdWithAllRelations } from "@/services/admin/properties-service";
 import { getSignatoriesByMandateId } from "@/services/admin/signatories-service";
-import { getSession } from "@/services/server/auth-service";
-import { AdminPropertyDocuments } from "./admin-property-documents";
 
 export default async function Page({ params }) {
-  const session = await getSession();
-
   const propertyId = params.property_id;
 
   const property = await getPropertiesByIdWithAllRelations({ propertyId });
@@ -24,5 +22,5 @@ export default async function Page({ params }) {
     // console.log("signatories", signatories);
   }
 
-  return <AdminPropertyDocuments session={session} property={property} />;
+  return <AdminPropertyDocuments property={property} />;
 }

@@ -32,7 +32,7 @@ export function CustomTabs({ tabsData, tabIndex, onTabIndexChange }: CustomTabsP
           return (
             <button
               key={idx}
-              className={`text-sm sm:text-lg py-2 px-2 sm:px-4 border-b transition-colors duration-300 ${
+              className={`border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg ${
                 idx === activeTabIndex ? "border-teal-500 text-greenDK" : "border-transparent hover:border-gray-200"
               }`}
               // Change the active tab on click.

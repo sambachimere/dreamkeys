@@ -76,16 +76,16 @@ export const UpdatePasswordPage = ({ session, profile }) => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center">
-      <div className="flex-1 flex flex-col w-full px-8 sm:max-w-xl justify-center gap-5">
-        <Image src={Logo} alt="Logo DreamKeys" className="w-72 mx-auto" />
+    <div className="flex min-h-screen flex-col items-center bg-background">
+      <div className="flex w-full flex-1 flex-col justify-center gap-5 px-8 sm:max-w-xl">
+        <Image src={Logo} alt="Logo DreamKeys" className="mx-auto w-72" />
 
         <h1 className="text-center text-3xl font-semibold">Mon nouveau mot de passe</h1>
 
         <div>
-          <div className="shadow-shadowDK rounded-[8px]">
-            <div className="p-10 space-y-5">
-              <div className="flex flex-col item-center gap-5 ">
+          <div className="rounded-[8px] shadow-shadowDK">
+            <div className="space-y-5 p-10">
+              <div className="item-center flex flex-col gap-5 ">
                 <div className="w-full space-y-2">
                   <label className="font-semibold" htmlFor="newPassword">
                     Nouveau mot de passe
@@ -95,7 +95,7 @@ export const UpdatePasswordPage = ({ session, profile }) => {
                     name="newPassword"
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                   {passwordUpdated && <p className="text-greenDK">Mot de passe mis à jour</p>}
                 </div>
@@ -108,7 +108,7 @@ export const UpdatePasswordPage = ({ session, profile }) => {
                     name="confirmNewPassword"
                     value={confirmNewPassword}
                     onChange={(e) => setConfirmNewPassword(e.target.value)}
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                   {errors?.confirmationNewPassword && <p className="text-red-500">{errors?.confirmationNewPassword}</p>}
                 </div>
@@ -116,7 +116,7 @@ export const UpdatePasswordPage = ({ session, profile }) => {
             </div>
           </div>
           <div className="w-full">
-            <button onClick={updatePassword} className="px-4 py-3 bg-greenDK text-white rounded-full mt-5 w-full">
+            <button onClick={updatePassword} className="mt-5 w-full rounded-full bg-greenDK px-4 py-3 text-white">
               {loading ? "Changement en cours..." : "Changer mon mot de passe"}
             </button>
           </div>

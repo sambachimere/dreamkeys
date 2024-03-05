@@ -28,11 +28,11 @@ export function MediaPreview({ mediaWithDescriptions, onMediasDelete }: MediaPre
   }
 
   return (
-    <div className="w-full h-full flex flex-wrap gap-2">
+    <div className="flex h-full w-full flex-wrap gap-2">
       {mediaWithDescriptions.map((media: MediaWithDescription, index: number) => (
-        <div key={`intervention_medias-${media.description}-${media.filepath}`} className="relative group">
-          <img src={media.filepath} alt={media.filepath} className="w-full max-h-52 aspect-square object-contain" />
-          <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center gap-4 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+        <div key={`intervention_medias-${media.description}-${media.filepath}`} className="group relative">
+          <img src={media.filepath} alt={media.filepath} className="aspect-square max-h-52 w-full object-contain" />
+          <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
             <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
               <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
             </button>

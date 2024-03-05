@@ -23,21 +23,21 @@ export function Application({ userId, application, applicationsByProperty }) {
   function displayApplicationStatus(status) {
     if (status === ApplicationStatuses.PENDING) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-blue-500 border border-blue-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-blue-500 px-2 py-2 text-blue-500">
           <ClockIcon className="h-6" />
           <p>En attente</p>
         </div>
       );
     } else if (status === ApplicationStatuses.VALIDATED) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-greenDK border border-greenDK rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
           <CheckCircleIcon className="h-6" />
           <p>Acceptée</p>
         </div>
       );
     } else if (status === ApplicationStatuses.REFUSED) {
       return (
-        <div className="px-2 py-2 w-fit h-fit flex items-center justify-center gap-1 text-red-500 border border-red-500 rounded-full">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <ExclamationCircleIcon className="h-6" />
           <p>Refusée</p>
         </div>
@@ -98,7 +98,7 @@ export function Application({ userId, application, applicationsByProperty }) {
   const applicationIsRefused = application?.application_status === ApplicationStatuses.REFUSED;
 
   return (
-    <div className={classNames("border-t pt-4 flex flex-col gap-4")}>
+    <div className={classNames("flex flex-col gap-4 border-t pt-4")}>
       <div className="flex items-center gap-3">
         <p className="text-lg font-semibold">Statut de la candidature:</p>
         {displayApplicationStatus(application?.application_status)}
@@ -107,7 +107,7 @@ export function Application({ userId, application, applicationsByProperty }) {
       {application?.application_status === ApplicationStatuses.REFUSED ? null : (
         <div
           className={classNames(
-            "border-l-8 rounded-md shadow-shadowDK p-4 border-greenDK flex flex-col gap-2 items-center justify-center"
+            "flex flex-col items-center justify-center gap-2 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK",
           )}
         >
           <h2 className="text-2xl text-greenDK">
@@ -122,20 +122,20 @@ export function Application({ userId, application, applicationsByProperty }) {
           {applicationIsAccepted ? (
             <Link
               href={`/user/owner/properties/${application?.property_id}`}
-              className="rounded-full bg-greenDK text-white px-6 py-2 text-xl"
+              className="rounded-full bg-greenDK px-6 py-2 text-xl text-white"
             >
               Voir le logement
             </Link>
           ) : (
-            <button className="rounded-full bg-greenDK text-white px-6 py-2 text-xl" onClick={() => setShowConfirmModal(true)}>
+            <button className="rounded-full bg-greenDK px-6 py-2 text-xl text-white" onClick={() => setShowConfirmModal(true)}>
               Valider ce dossier pour un emménagement souhaité le {formatDate(application?.application_rental_start_date)}
             </button>
           )}
         </div>
       )}
 
-      <div className="flex gap-4 justify-between">
-        <div className="shadow-shadowDK p-4 rounded-md flex flex-col gap-2 w-full">
+      <div className="flex justify-between gap-4">
+        <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">
           <p className="text-greenDK">Locataires</p>
           <Table className="border">
             <TableHeader>
@@ -162,7 +162,7 @@ export function Application({ userId, application, applicationsByProperty }) {
             </TableBody>
           </Table>
         </div>
-        <div className="shadow-shadowDK p-4 rounded-md flex flex-col gap-2 w-full">
+        <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">
           <p className="text-greenDK">Garants</p>
           <Table className="border">
             <TableHeader>

@@ -10,9 +10,9 @@ export function PropertyManagerInfosForm({
 }) {
   return (
     <div>
-      <div className="py-10 space-y-5">
-        <div className="flex items-center gap-3 text-xl sm:text-2xl text-greenDK">
-          <div className="border border-greenDK h-10 sm:h-14 w-10 sm:w-14 rounded-full flex items-center justify-center">
+      <div className="space-y-5 py-10">
+        <div className="flex items-center gap-3 text-xl text-greenDK sm:text-2xl">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-greenDK sm:h-14 sm:w-14">
             <p>1</p>
           </div>
           <p>Gestion actuelle de votre bien</p>
@@ -21,7 +21,7 @@ export function PropertyManagerInfosForm({
           Pour le bien que vous souhaitez confier à DreamKeys, est-ce que vous le gérez vous-même ou est-ce que vous passez par
           une agence ?
         </p>
-        <div className="grid sm:grid-cols-2 gap-5 sm:gap-10">
+        <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
           {propertyManagerTypes.map((propertyManagerType) => (
             <SelectableCard
               key={propertyManagerType.id}

@@ -34,7 +34,7 @@ export const TSXMarker = React.forwardRef<L.Marker, Props>(({ children, iconOpti
             icon={L.divIcon(iconOptions)}
           />
         ),
-        []
+        [],
       )}
       {ref && node.render(children)}
     </>

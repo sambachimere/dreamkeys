@@ -18,7 +18,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
     const blob = await fetch(
       getPropertyDocumentImageSrc({
         propertyDocumentImagePath: propertyDocumentPath,
-      })
+      }),
     ).then((res) => res.blob());
 
     // manual programatic download
@@ -42,14 +42,14 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
   }
 
   return (
-    <div className="shadow-shadowDK rounded-[8px]">
-      <div className="p-5 border-b border-grayDK">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
+    <div className="rounded-[8px] shadow-shadowDK">
+      <div className="border-b border-grayDK p-5">
+        <div className="mb-3 flex flex-col items-start justify-between sm:flex-row sm:items-center">
           <p className="text-lg font-semibold">Documents de gestion</p>
 
           <Link
             href={`/user/owner/properties/${property.property_id}/supporting-documents`}
-            className="text-greenDK flex items-center cursor-pointer"
+            className="flex cursor-pointer items-center text-greenDK"
           >
             <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les diagnostics et justificatifs liés au bien</p>
@@ -88,13 +88,13 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
           </TableBody>
         </Table> */}
         <div className="border border-grayDK">
-          <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
+          <div className="flex border-b border-grayDK bg-[#E9ECEF] p-4 text-sm font-semibold">
             <p className="w-full">Type de document</p>
             <p className="w-full">Date d'émission</p>
             <p className="w-full">Détails</p>
           </div>
           <div className="w-full">
-            <div className="flex p-4 text-sm border-b">
+            <div className="flex border-b p-4 text-sm">
               <p className="w-full">Mandat de gestion</p>
               <p className="w-full">
                 {selectedPropertyDocuments.certificate_of_actual_living_space_updated_at
@@ -108,7 +108,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.certificate_of_actual_living_space_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full top-2 right-7"
+                  className="absolute right-7 top-2 rounded-full bg-orangeDK px-4 py-2 text-white"
                   onClick={() =>
                     downloadPropertyDocument(String(selectedPropertyDocuments.certificate_of_actual_living_space_path))
                   }
@@ -120,18 +120,18 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
           </div>
         </div>
       </div>
-      <div className="p-5 border-b border-grayDK">
-        <div className="flex items-center justify-between mb-3">
+      <div className="border-b border-grayDK p-5">
+        <div className="mb-3 flex items-center justify-between">
           <p className="text-lg font-semibold">Documents du logement</p>
         </div>
         <div className="border border-grayDK">
-          <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
+          <div className="flex border-b border-grayDK bg-[#E9ECEF] p-4 text-sm font-semibold">
             <p className="w-full">Type de document </p>
             <p className="w-full">Date d'émission </p>
             <p className="w-full">Détails</p>
           </div>
           <div className="w-full">
-            <div className="flex p-4 text-sm border-b relative">
+            <div className="relative flex border-b p-4 text-sm">
               <p className="w-full">Diagnostic de Performance Énergétique</p>
               <p className="w-full">
                 {selectedPropertyDocuments.energy_diagnostic_updated_at
@@ -145,7 +145,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.energy_diagnostic_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
+                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.energy_diagnostic_path))}
                 >
                   Télécharger
@@ -154,7 +154,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
             </div>
           </div>
           <div className="w-full">
-            <div className="flex p-4 text-sm border-b relative">
+            <div className="relative flex border-b p-4 text-sm">
               <p className="w-full">État des Risques et Pollutions</p>
               <p className="w-full">
                 {selectedPropertyDocuments.state_of_risks_and_pollution_updated_at
@@ -168,7 +168,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.state_of_risks_and_pollution_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
+                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.state_of_risks_and_pollution_path))}
                 >
                   Télécharger
@@ -177,7 +177,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
             </div>
           </div>
           <div className="w-full">
-            <div className="flex p-4 text-sm border-b relative">
+            <div className="relative flex border-b p-4 text-sm">
               <p className="w-full">Attestation de la surface habitable réelle</p>
               <p className="w-full">
                 {selectedPropertyDocuments.certificate_of_actual_living_space_updated_at
@@ -191,7 +191,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.certificate_of_actual_living_space_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
+                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() =>
                     downloadPropertyDocument(String(selectedPropertyDocuments.certificate_of_actual_living_space_path))
                   }
@@ -202,7 +202,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
             </div>
           </div>
           <div className="w-full">
-            <div className="flex p-4 text-sm border-b relative">
+            <div className="relative flex border-b p-4 text-sm">
               <p className="w-full">Diagnostic Amiante Parties Privatives</p>
               <p className="w-full">
                 {selectedPropertyDocuments.asbestos_diagnosis_private_parts_updated_at
@@ -216,7 +216,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.asbestos_diagnosis_private_parts_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
+                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() =>
                     downloadPropertyDocument(String(selectedPropertyDocuments.asbestos_diagnosis_private_parts_path))
                   }
@@ -227,7 +227,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
             </div>
           </div>
           <div className="w-full">
-            <div className="flex p-4 text-sm border-b relative">
+            <div className="relative flex border-b p-4 text-sm">
               <p className="w-full">Constat de Risque d’Exposition au Plomb</p>
               <p className="w-full">
                 {selectedPropertyDocuments.lead_exposure_risk_report_updated_at
@@ -241,7 +241,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.lead_exposure_risk_report_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
+                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.lead_exposure_risk_report_path))}
                 >
                   Télécharger
@@ -250,13 +250,13 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
             </div>
           </div>
           <div className="w-full">
-            <div className="flex p-4 text-sm border-b relative">
+            <div className="relative flex border-b p-4 text-sm">
               <p className="w-full">État des installations intérieures d’électricité</p>
               <p className="w-full">
                 {selectedPropertyDocuments.condition_of_interior_electrical_installations_updated_at
                   ? format(
                       new Date(selectedPropertyDocuments.condition_of_interior_electrical_installations_updated_at),
-                      "yyyy/MM/dd"
+                      "yyyy/MM/dd",
                     )
                   : "Indisponible"}
               </p>
@@ -267,10 +267,10 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.condition_of_interior_electrical_installations_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
+                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() =>
                     downloadPropertyDocument(
-                      String(selectedPropertyDocuments.condition_of_interior_electrical_installations_path)
+                      String(selectedPropertyDocuments.condition_of_interior_electrical_installations_path),
                     )
                   }
                 >
@@ -280,7 +280,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
             </div>
           </div>
           <div className="w-full">
-            <div className="flex p-4 text-sm border-b relative">
+            <div className="relative flex border-b p-4 text-sm">
               <p className="w-full">État des installations intérieures de gaz</p>
               <p className="w-full">
                 {selectedPropertyDocuments.state_of_interior_gas_installations_updated_at
@@ -294,7 +294,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.state_of_interior_gas_installations_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
+                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() =>
                     downloadPropertyDocument(String(selectedPropertyDocuments.state_of_interior_gas_installations_path))
                   }
@@ -307,26 +307,26 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
         </div>
       </div>
       <div className="p-5">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3">
+        <div className="mb-3 flex flex-col items-start justify-between sm:flex-row sm:items-center">
           <p className="text-lg font-semibold">Documents de location</p>
 
           {/* TODO: */}
           <Link
             href={`/user/owner/properties/${property.property_id}/finances`}
-            className="text-greenDK flex items-center cursor-pointer"
+            className="flex cursor-pointer items-center text-greenDK"
           >
             <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les paiements</p>
           </Link>
         </div>
         <div className="border border-grayDK">
-          <div className="flex bg-[#E9ECEF] border-b border-grayDK font-semibold p-4 text-sm">
+          <div className="flex border-b border-grayDK bg-[#E9ECEF] p-4 text-sm font-semibold">
             <p className="w-full">Type de document</p>
             <p className="w-full">Date d'émission</p>
             <p className="w-full">Détails</p>
           </div>
           <div className="w-full">
-            <div className="flex p-4 text-sm border-b">
+            <div className="flex border-b p-4 text-sm">
               <p className="w-full">Bail</p>
               <p className="w-full">
                 {selectedPropertyDocuments.current_lease_updated_at
@@ -340,7 +340,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.current_lease_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full bottom-2 sm:top-2 right-2 sm:right-7"
+                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.current_lease_path))}
                 >
                   Télécharger

@@ -30,13 +30,13 @@ export function CreatePropertyLayout({ children, profile }: { children: React.Re
 
   return (
     <section className="md:px-5">
-      <div className="2xl:h-screen flex 2xl:flex-col px-5 2xl:px-0 py-3 2xl:pt-10 fixed w-full 2xl:w-fit bg-white border-b overflow-x-scroll">
-        <div className="flex 2xl:flex-col gap-5 2xl:gap-7 items-center 2xl:items-start justify-center">
-          <Link href="/user/owner/properties/create/your-property" className="flex items-center gap-4 cursor-pointer">
+      <div className="fixed flex w-full overflow-x-scroll border-b bg-white px-5 py-3 2xl:h-screen 2xl:w-fit 2xl:flex-col 2xl:px-0 2xl:pt-10">
+        <div className="flex items-center justify-center gap-5 2xl:flex-col 2xl:items-start 2xl:gap-7">
+          <Link href="/user/owner/properties/create/your-property" className="flex cursor-pointer items-center gap-4">
             <div
               className={classNames(
-                "px-[14px] py-[5px] text-white rounded-full text-lg 2xl:text-xl",
-                isYourPropertyPage || isEndPage ? "bg-greenDK" : "bg-grayDK"
+                "rounded-full px-[14px] py-[5px] text-lg text-white 2xl:text-xl",
+                isYourPropertyPage || isEndPage ? "bg-greenDK" : "bg-grayDK",
               )}
             >
               1
@@ -45,11 +45,11 @@ export function CreatePropertyLayout({ children, profile }: { children: React.Re
               Logement
             </p>
           </Link>
-          <Link href="/user/owner/properties/create/project" className="flex items-center gap-4 cursor-pointer">
+          <Link href="/user/owner/properties/create/project" className="flex cursor-pointer items-center gap-4">
             <div
               className={classNames(
-                "px-[14px] py-[5px] text-white rounded-full text-lg 2xl:text-xl",
-                isProjectPage || isEndPage ? "bg-greenDK" : "bg-grayDK"
+                "rounded-full px-[14px] py-[5px] text-lg text-white 2xl:text-xl",
+                isProjectPage || isEndPage ? "bg-greenDK" : "bg-grayDK",
               )}
             >
               2
@@ -58,11 +58,11 @@ export function CreatePropertyLayout({ children, profile }: { children: React.Re
               Projet
             </p>
           </Link>
-          <Link href="/user/owner/properties/create/quote" className="flex items-center gap-4 cursor-pointer">
+          <Link href="/user/owner/properties/create/quote" className="flex cursor-pointer items-center gap-4">
             <div
               className={classNames(
-                "px-[14px] py-[5px] text-white rounded-full text-lg 2xl:text-xl",
-                isQuotePage || isEndPage ? "bg-greenDK" : "bg-grayDK"
+                "rounded-full px-[14px] py-[5px] text-lg text-white 2xl:text-xl",
+                isQuotePage || isEndPage ? "bg-greenDK" : "bg-grayDK",
               )}
             >
               3
@@ -70,11 +70,11 @@ export function CreatePropertyLayout({ children, profile }: { children: React.Re
             <p className={classNames("text-lg 2xl:text-xl", isQuotePage || isEndPage ? "text-greenDK" : "text-grayDK")}>Devis</p>
           </Link>
 
-          <Link href="/user/owner/properties/create/mandate/signature" className="flex items-center gap-4 cursor-pointer">
+          <Link href="/user/owner/properties/create/mandate/signature" className="flex cursor-pointer items-center gap-4">
             <div
               className={classNames(
-                "px-[14px] py-[5px] text-white rounded-full text-lg 2xl:text-xl",
-                isMandateSignaturePage || isEndPage ? "bg-greenDK" : "bg-grayDK"
+                "rounded-full px-[14px] py-[5px] text-lg text-white 2xl:text-xl",
+                isMandateSignaturePage || isEndPage ? "bg-greenDK" : "bg-grayDK",
               )}
             >
               4

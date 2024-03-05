@@ -8,8 +8,8 @@ type Props = {
 export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
   return (
     <>
-      <div className="px-10 pb-10 space-y-5">
-        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+      <div className="space-y-5 px-10 pb-10">
+        <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Nom de la société</label>
             <input
@@ -18,7 +18,7 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               placeholder="Dupont Société"
               value={formData.company_name}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -29,11 +29,11 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               placeholder="RCS Paris 654 987 321"
               value={formData.rcs_number}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+        <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Adresse e-mail</label>
             <input
@@ -42,7 +42,7 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               placeholder="prenom.nom@dupontsociete.com"
               value={formData.email}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -53,11 +53,11 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               placeholder="0605040302"
               value={formData.phone_number}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex item-center gap-10">
+        <div className="item-center flex gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Date de création</label>
             <input
@@ -65,15 +65,15 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               name="date_of_creation"
               value={formatDateFromDbToInput(formData.date_of_creation)}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
-          <div className="hidden sm:block w-full" />
+          <div className="hidden w-full sm:block" />
         </div>
       </div>
       <hr />
-      <div className="p-10 space-y-5">
-        <div className="flex item-center space-x-10">
+      <div className="space-y-5 p-10">
+        <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Informations supplémentaires</label>
             <textarea
@@ -82,7 +82,7 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               value={formData.additional_informations}
               placeholder="Présentez-nous ce locataire et son projet de location ! (activité professionnelle, raisons de l’emménagement, etc.) DreamKeys accorde une grande importance au projet de vie de ses locataires."
               onChange={handleTenantChange}
-              className="rounded-[8px] w-full border border-grayDK"
+              className="w-full rounded-[8px] border border-grayDK"
             />
           </div>
         </div>

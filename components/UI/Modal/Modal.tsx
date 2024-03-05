@@ -14,11 +14,11 @@ export function Modal({ children, showModal, setShowModal, backdropClassnames, c
     <div
       className={classNames(
         backdropClassnames,
-        "z-[100] fixed top-0 left-0 w-full h-full flex justify-center items-center bg-[rgba(0,0,0,0.2)] px-4"
+        "fixed left-0 top-0 z-[100] flex h-full w-full items-center justify-center bg-[rgba(0,0,0,0.2)] px-4",
       )}
       onClick={() => setShowModal((curr) => !curr)}
     >
-      <div className={classNames(className, "flex justify-center items-center")} onClick={(e) => e.stopPropagation()}>
+      <div className={classNames(className, "flex items-center justify-center")} onClick={(e) => e.stopPropagation()}>
         {children}
       </div>
     </div>

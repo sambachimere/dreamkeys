@@ -1,7 +1,7 @@
-import { getCurrentProfile } from "@/services/client/profile-service";
-import { AdminHomePage } from "./admin-home-page";
-import { getSession } from "@/services/server/auth-service";
 import { redirect } from "next/navigation";
+
+import { AdminHomePage } from "@/app/(admin)/admin/dashboard/admin-home-page";
+import { getSession } from "@/services/server/auth-service";
 
 export default async function Page() {
   const session = await getSession();
@@ -10,5 +10,5 @@ export default async function Page() {
     redirect("/");
   }
 
-  return <AdminHomePage session={session} />;
+  return <AdminHomePage />;
 }

@@ -118,19 +118,19 @@ export function Footer() {
         Footer
       </h2>
       <div className="mx-auto max-w-7xl px-6 pb-8 pt-16 sm:pt-24 lg:px-8 lg:pt-32">
-        <div className="flex flex-col md:flex-row  flex-wrap justify-between gap-8">
+        <div className="flex flex-col flex-wrap  justify-between gap-8 md:flex-row">
           <div className="space-y-2">
             <Link href="/" className="flex h-8 shrink-0 items-center">
               <Image src={LogoNoBG} alt="Logo DreamKeys" className="w-52" />
             </Link>
 
-            <div className="flex items-center gap-2 ml-1">
+            <div className="ml-1 flex items-center gap-2">
               <PhoneIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
               <a href="tel:0184600606" className="text-md">
                 01 84 60 06 06
               </a>
             </div>
-            <div className="flex items-center gap-2 ml-1">
+            <div className="ml-1 flex items-center gap-2">
               <EnvelopeIcon className="h-5 w-5 text-gray-400" aria-hidden="true" />
               <a href="mailto:contact@dreamkeys.com" className="text-md">
                 contact@dreamkeys.com

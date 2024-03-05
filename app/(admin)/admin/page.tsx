@@ -1,18 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Suspense } from "react";
 
-import Messages from "./messages";
+import Messages from "@/app/(admin)/admin/messages";
 
 import Logo from "@/public/logo.png";
-import { Suspense } from "react";
 
 export default function Page() {
   return (
-    <div className="flex min-h-screen flex-col items-center bg-background">
+    <div className="bg-background flex min-h-screen flex-col items-center">
       <div className="flex w-full flex-1 flex-col justify-center gap-5 px-8 sm:max-w-xl">
         <Link
           href="/"
-          className="hover:bg-btn-background-hover group absolute left-8 top-8 flex items-center rounded-md bg-orangeDK px-4 py-2 text-sm text-white no-underline"
+          className="hover:bg-btn-background-hover bg-orangeDK group absolute left-8 top-8 flex items-center rounded-md px-4 py-2 text-sm text-white no-underline"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -37,7 +37,7 @@ export default function Page() {
 
         <div>
           <form
-            className="flex w-full flex-1 flex-col justify-center gap-2 p-10 text-foreground shadow-shadowDK"
+            className="text-foreground shadow-shadowDK flex w-full flex-1 flex-col justify-center gap-2 p-10"
             action="/auth/admin-sign-in"
             method="post"
           >
@@ -60,7 +60,7 @@ export default function Page() {
               placeholder="••••••••"
               required
             />
-            <button className="mb-2 rounded bg-greenDK px-4 py-2 text-white">Connexion</button>
+            <button className="bg-greenDK mb-2 rounded px-4 py-2 text-white">Connexion</button>
 
             <Suspense>
               <Messages />

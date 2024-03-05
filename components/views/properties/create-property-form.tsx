@@ -75,7 +75,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
             console.warn(e);
             return null;
           }
-        })
+        }),
       )
     ).filter((item) => item !== null) as PropertyMedia[];
 
@@ -105,15 +105,15 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
   }
 
   return (
-    <form className="w-full flex flex-col gap-4" onSubmit={handleCreateFormSubmit}>
-      <header className="flex justify-center items-center text-center">
+    <form className="flex w-full flex-col gap-4" onSubmit={handleCreateFormSubmit}>
+      <header className="flex items-center justify-center text-center">
         <h2 className="text-xl sm:text-3xl">Ajouter une propriété</h2>
       </header>
 
       <div className="flex flex-col gap-4 [&>*]:flex [&>*]:flex-col [&>div>label]:mb-1">
         <div>
           <label htmlFor="address_create_input">Adresse</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="text"
@@ -126,7 +126,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="construction_year_create_input">Année de construction</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="number"
@@ -139,7 +139,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="floor_count_create_input">Nombres d'étages</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="number"
@@ -152,7 +152,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="floor_nb_create_input">Etage de la propriété</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="text"
@@ -165,7 +165,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="price_create_input">Loyer/mois</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="number"
@@ -178,7 +178,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="surface_create_input">Surface</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="number"
@@ -190,16 +190,16 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
         </div>
       </div>
 
-      <footer className="w-full flex flex-col sm:flex-row items-start sm:items-center gap-2 pb-4 sm:pb-0">
+      <footer className="flex w-full flex-col items-start gap-2 pb-4 sm:flex-row sm:items-center sm:pb-0">
         <button
           className={classNames(
-            "flex items-center gap-2 border border-greenDK rounded-full p-2 bg-white text-greenDK",
-            "hover:bg-greenDK hover:text-white group"
+            "flex items-center gap-2 rounded-full border border-greenDK bg-white p-2 text-greenDK",
+            "group hover:bg-greenDK hover:text-white",
           )}
           type="submit"
           onClick={() => confirmCallback?.()}
         >
-          <div className="w-fit p-1 rounded-full bg-greenDK group-hover:bg-white">
+          <div className="w-fit rounded-full bg-greenDK p-1 group-hover:bg-white">
             <PlusIcon className="w-6 text-white group-hover:text-greenDK" />
           </div>
           <p>Ajouter cette priopriété</p>
@@ -207,8 +207,8 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <button
           className={classNames(
-            "flex items-center gap-2 border border-greenDK rounded-full py-2 px-4 bg-white text-greenDK",
-            "hover:bg-greenDK hover:text-white group"
+            "flex items-center gap-2 rounded-full border border-greenDK bg-white px-4 py-2 text-greenDK",
+            "group hover:bg-greenDK hover:text-white",
           )}
           type="button"
           onClick={() => cancelCallback?.()}

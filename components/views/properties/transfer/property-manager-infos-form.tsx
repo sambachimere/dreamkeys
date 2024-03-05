@@ -50,13 +50,13 @@ export function PropertyManagerInfosForm({}: PropertyManagerInfosFormProps) {
 
   return (
     <div className="pb-20">
-      <div className="py-5 space-y-5">
-        <p className="text-xl sm:text-2xl text-greenDK md:hidden underline">Gestion actuelle de votre bien</p>
+      <div className="space-y-5 py-5">
+        <p className="text-xl text-greenDK underline sm:text-2xl md:hidden">Gestion actuelle de votre bien</p>
         <p className="font-semibold sm:leading-none">
           Pour le bien que vous souhaitez confier à DreamKeys, est-ce que vous le gérez vous-même ou est-ce que vous passez par
           une agence ?
         </p>
-        <div className="grid sm:grid-cols-2 gap-5">
+        <div className="grid gap-5 sm:grid-cols-2">
           {propertyManagerTypesData.map((propertyManagerType) => (
             <Fragment key={propertyManagerType.id}>
               <SelectableCard
@@ -75,9 +75,9 @@ export function PropertyManagerInfosForm({}: PropertyManagerInfosFormProps) {
 
       {propertyManagementTransferForm.property_manager_type === PropertyManagerTypes.AGENCY && (
         <div className="pb-10">
-          <div className="shadow-shadowDK rounded-[8px]">
-            <div className="p-10 space-y-5">
-              <div className="flex flex-col sm:flex-row item-center gap-10">
+          <div className="rounded-[8px] shadow-shadowDK">
+            <div className="space-y-5 p-10">
+              <div className="item-center flex flex-col gap-10 sm:flex-row">
                 <div className="w-full space-y-2">
                   <label className="font-semibold">Nom de l'agence</label>
                   <input
@@ -86,7 +86,7 @@ export function PropertyManagerInfosForm({}: PropertyManagerInfosFormProps) {
                     placeholder=""
                     value={propertyManagementTransferForm.agency_name}
                     onChange={handleChange}
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                 </div>
                 <div className="w-full space-y-2">
@@ -97,15 +97,15 @@ export function PropertyManagerInfosForm({}: PropertyManagerInfosFormProps) {
                     placeholder=""
                     value={propertyManagementTransferForm.agency_address}
                     onChange={handleChange}
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                 </div>
               </div>
             </div>
 
             <hr />
-            <div className="p-10 space-y-5">
-              <div className="flex flex-col sm:flex-row item-center gap-10">
+            <div className="space-y-5 p-10">
+              <div className="item-center flex flex-col gap-10 sm:flex-row">
                 <div className="w-full space-y-2">
                   <label className="font-semibold">Nom de votre interlocuteur au sein de l’agence</label>
                   <input
@@ -114,7 +114,7 @@ export function PropertyManagerInfosForm({}: PropertyManagerInfosFormProps) {
                     placeholder="Charles Dupont"
                     value={propertyManagementTransferForm.agent_fullname}
                     onChange={handleChange}
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                 </div>
                 <div className="w-full space-y-2">
@@ -125,11 +125,11 @@ export function PropertyManagerInfosForm({}: PropertyManagerInfosFormProps) {
                     placeholder="0605040302"
                     value={propertyManagementTransferForm.agent_phone_number}
                     onChange={handleChange}
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                 </div>
               </div>
-              <div className="flex item-center gap-10">
+              <div className="item-center flex gap-10">
                 <div className="w-full space-y-2">
                   <label className="font-semibold">Email</label>
                   <input
@@ -138,7 +138,7 @@ export function PropertyManagerInfosForm({}: PropertyManagerInfosFormProps) {
                     placeholder="charles.dupont@agency.com"
                     value={propertyManagementTransferForm.agent_email}
                     onChange={handleChange}
-                    className="rounded-full w-full border border-grayDK"
+                    className="w-full rounded-full border border-grayDK"
                   />
                 </div>
                 <div className="hidden sm:w-full" />

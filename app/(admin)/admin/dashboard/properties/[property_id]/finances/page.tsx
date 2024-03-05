@@ -1,17 +1,14 @@
+import { AdminPropertyFinances } from "@/app/(admin)/admin/dashboard/properties/[property_id]/finances/admin-property-finance";
+
 import { getProfileByUserId } from "@/services/admin/profile-service";
 import {
   getPropertiesByIdWithAllRelations,
   getMandateByPropertyId,
   getAllPaymentsByPropertyId,
 } from "@/services/admin/properties-service";
-import { getSignatoriesByMandateId } from "@/services/admin/signatories-service";
 import { getValidatedApplicationForProperty } from "@/services/server/application-service";
-import { getSession } from "@/services/server/auth-service";
-import { AdminPropertyFinances } from "./admin-property-finance";
 
 export default async function Page({ params }) {
-  const session = await getSession();
-
   const propertyId = params.property_id;
 
   const property = await getPropertiesByIdWithAllRelations({ propertyId });
@@ -26,13 +23,6 @@ export default async function Page({ params }) {
   const mandate = await getMandateByPropertyId({ propertyId });
   // console.log("mandate", mandate);
 
-  let signatories = null;
-  if (mandate) {
-    // console.log("tyring to fetch signatories: ", mandate);
-    signatories = await getSignatoriesByMandateId({ mandateId: mandate.id });
-    // console.log("signatories", signatories);
-  }
-
   const payments = await getAllPaymentsByPropertyId({ propertyId });
 
   let validatedApplication = await getValidatedApplicationForProperty({
@@ -43,7 +33,6 @@ export default async function Page({ params }) {
 
   return (
     <AdminPropertyFinances
-      session={session}
       profile={profile}
       property={property}
       payments={payments}

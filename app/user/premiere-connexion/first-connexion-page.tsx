@@ -176,20 +176,20 @@ export function FirstConnexionPage({ session, profile, lastProfileMandate }: Fir
   }
 
   return (
-    <div className="w-full flex flex-col items-center justify-center pt-10 pb-20 gap-10 p-5">
+    <div className="flex w-full flex-col items-center justify-center gap-10 p-5 pb-20 pt-10">
       <div>
         <div>
-          <div className="text-4xl flex flex-col items-center gap-1">
+          <div className="flex flex-col items-center gap-1 text-4xl">
             <p className="text-greenDK">Bienvenue chez</p>
             <Image src="/logo.png" width={250} height={250} alt="Logo DreamKeys" />
           </div>
-          <p className="text-xl text-center">Nous vous accompagnons dans votre projet locatif.</p>
+          <p className="text-center text-xl">Nous vous accompagnons dans votre projet locatif.</p>
         </div>
 
-        <div className="py-10 flex flex-col gap-10">
+        <div className="flex flex-col gap-10 py-10">
           <div className="space-y-5">
             <p className="font-semibold sm:leading-none">Êtes-vous locataire ou propriétaire ?</p>
-            <div className="grid sm:grid-cols-2 gap-5 sm:gap-10">
+            <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
               {userTypes.map((userType) => (
                 <SelectableCard
                   key={userType.id}
@@ -207,7 +207,7 @@ export function FirstConnexionPage({ session, profile, lastProfileMandate }: Fir
           {displayNumberOfProperties && (
             <div className="space-y-5">
               <p className="font-semibold sm:leading-none">Possédez-vous plusieurs logements ?</p>
-              <div className="grid sm:grid-cols-2 gap-5 sm:gap-10">
+              <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
                 {numOfProperties.map((num) => (
                   <SelectableCard
                     key={num.id}
@@ -242,7 +242,7 @@ export function FirstConnexionPage({ session, profile, lastProfileMandate }: Fir
               <div className="space-y-5">
                 <p className="font-semibold sm:leading-none">Que devons nous savoir sur vos logements à louer ?</p>
                 <textarea
-                  className="border w-full border-grayDK px-4 py-2 rounded-[8px]"
+                  className="w-full rounded-[8px] border border-grayDK px-4 py-2"
                   placeholder="Parlez-nous de votre projet immobilier"
                   rows={3}
                   // onChange={(e) => setUserProfile({ ...userProfile, housings_infos: e.target.value })}
@@ -258,7 +258,7 @@ export function FirstConnexionPage({ session, profile, lastProfileMandate }: Fir
               <div className="space-y-5">
                 <p className="font-semibold sm:leading-none">Quand serez-vous joignable ?</p>
                 <textarea
-                  className="border w-full border-grayDK px-4 py-2 rounded-[8px]"
+                  className="w-full rounded-[8px] border border-grayDK px-4 py-2"
                   placeholder="Indiquez-nous vos disponibilités"
                   rows={3}
                   // onChange={(e) => setUserProfile({ ...userProfile, availability: e.target.value })}
@@ -275,7 +275,7 @@ export function FirstConnexionPage({ session, profile, lastProfileMandate }: Fir
           )}
 
           <div className="text-right">
-            <button onClick={handleOnConfirmClick} className="text-white bg-greenDK px-5 py-2 rounded-full text-xl">
+            <button onClick={handleOnConfirmClick} className="rounded-full bg-greenDK px-5 py-2 text-xl text-white">
               Valider
             </button>
           </div>

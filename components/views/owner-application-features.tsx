@@ -27,28 +27,66 @@ export function OwnerApplicationFeatures() {
 
   function displayFeatureImage() {
     if (applicationFeatures.rentTracking) {
-      return <Image src="/owner/rent-tracking.svg" width="500" height="300" alt="Owner feature - rent tracking" className="lg:max-h-[550px] object-contain" />;
+      return (
+        <Image
+          src="/owner/rent-tracking.svg"
+          width="500"
+          height="300"
+          alt="Owner feature - rent tracking"
+          className="object-contain lg:max-h-[550px]"
+        />
+      );
     } else if (applicationFeatures.idealTenant) {
       return (
-        <Image src="/owner/choose-your-tenant.svg" width="500" height="300" alt="Owner feature - choose your tenant" className="lg:max-h-[550px] object-contain" />
+        <Image
+          src="/owner/choose-your-tenant.svg"
+          width="500"
+          height="300"
+          alt="Owner feature - choose your tenant"
+          className="object-contain lg:max-h-[550px]"
+        />
       );
     } else if (applicationFeatures.realTimeNotifications) {
-      return <Image src="/owner/notifications.svg" width="500" height="300" alt="Owner feature - notifications" className="lg:max-h-[550px] object-contain" />;
+      return (
+        <Image
+          src="/owner/notifications.svg"
+          width="500"
+          height="300"
+          alt="Owner feature - notifications"
+          className="object-contain lg:max-h-[550px]"
+        />
+      );
     } else if (applicationFeatures.onlineWorkTracking) {
-      return <Image src="/owner/works.svg" width="500" height="300" alt="Owner feature - works" className="lg:max-h-[550px] object-contain" />;
+      return (
+        <Image
+          src="/owner/works.svg"
+          width="500"
+          height="300"
+          alt="Owner feature - works"
+          className="object-contain lg:max-h-[550px]"
+        />
+      );
     } else if (applicationFeatures.assistance) {
-      return <Image src="/owner/assistance.svg" width="500" height="300" alt="Owner feature - assistance" className="lg:max-h-[550px] object-contain" />;
+      return (
+        <Image
+          src="/owner/assistance.svg"
+          width="500"
+          height="300"
+          alt="Owner feature - assistance"
+          className="object-contain lg:max-h-[550px]"
+        />
+      );
     }
   }
 
   return (
-    <div className="grid lg:grid-cols-2 gap-5 md:gap-10 max-w-7xl mx-auto pt-5 md:pt-10">
-      <div className="lg:w-4/5  mx-auto">{displayFeatureImage()}</div>
-      <div className="bg-white rounded-[50px] p-5 flex flex-col justify-between gap-5 drop-shadow-sm">
+    <div className="mx-auto grid max-w-7xl gap-5 pt-5 md:gap-10 md:pt-10 lg:grid-cols-2">
+      <div className="mx-auto  lg:w-4/5">{displayFeatureImage()}</div>
+      <div className="flex flex-col justify-between gap-5 rounded-[50px] bg-white p-5 drop-shadow-sm">
         <Button
           className={`${
             applicationFeatures.rentTracking ? "bg-blackDK text-white" : "bg-white text-blackDK"
-          } h-full w-full md:text-xl rounded-full hover:bg-blackDK hover:text-white py-5 lg:py-2`}
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick("rentTracking")}
         >
           Suivi des loyer en un clic
@@ -56,7 +94,7 @@ export function OwnerApplicationFeatures() {
         <Button
           className={`${
             applicationFeatures.idealTenant ? "bg-blackDK text-white" : "bg-white text-blackDK"
-          } h-full w-full md:text-xl rounded-full hover:bg-blackDK hover:text-white py-5 lg:py-2`}
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick("idealTenant")}
         >
           Choisissez votre locataire idéal
@@ -64,7 +102,7 @@ export function OwnerApplicationFeatures() {
         <Button
           className={`${
             applicationFeatures.realTimeNotifications ? "bg-blackDK text-white" : "bg-white text-blackDK"
-          } h-full w-full md:text-xl rounded-full hover:bg-blackDK hover:text-white py-5 lg:py-2`}
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick("realTimeNotifications")}
         >
           Notifications en temps réel
@@ -72,7 +110,7 @@ export function OwnerApplicationFeatures() {
         <Button
           className={`${
             applicationFeatures.onlineWorkTracking ? "bg-blackDK text-white" : "bg-white text-blackDK"
-          } h-full w-full md:text-xl rounded-full hover:bg-blackDK hover:text-white py-5 lg:py-2`}
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick("onlineWorkTracking")}
         >
           Suivi des travaux en ligne
@@ -80,7 +118,7 @@ export function OwnerApplicationFeatures() {
         <Button
           className={`${
             applicationFeatures.assistance ? "bg-blackDK text-white" : "bg-white text-blackDK"
-          } h-full w-full md:text-xl rounded-full hover:bg-blackDK hover:text-white py-5 lg:py-2`}
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick("assistance")}
         >
           Une assistance 7/7j

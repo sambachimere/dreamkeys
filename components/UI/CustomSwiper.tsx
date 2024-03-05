@@ -59,14 +59,14 @@ export function CustomSwiper({ imagesPath, className }: CustomSwiperProps) {
         imagesPath?.map((imagePath: string, i: number) => {
           return (
             <swiper-slide key={`custom-slide-${imagePath}-${i}`}>
-              <div className="w-full h-full flex justify-center items-center">
-                <img className="w-full h-full object-cover object-center" src={imagePath} />
+              <div className="flex h-full w-full items-center justify-center">
+                <img className="h-full w-full object-cover object-center" src={imagePath} />
               </div>
             </swiper-slide>
           );
         })
       ) : (
-        <div className="w-full h-full flex justify-center items-center">
+        <div className="flex h-full w-full items-center justify-center">
           <p>No image</p>
         </div>
       )}

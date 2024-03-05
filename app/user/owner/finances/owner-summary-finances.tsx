@@ -123,24 +123,24 @@ export function OwnerSummaryFinances({ user }: Props) {
   return (
     <div className="space-y-5">
       <div>
-        <div className="flex items-center justify-between mb-5">
+        <div className="mb-5 flex items-center justify-between">
           <div className="flex items-center space-x-5">
             {/* Calendar Filter */}
             <DatePickerWithRange date={date} setDate={setDate} />
           </div>
 
-          <button onClick={exportToCsv} className="hidden sm:flex bg-greenDK px-4 py-2 rounded-full text-white">
+          <button onClick={exportToCsv} className="hidden rounded-full bg-greenDK px-4 py-2 text-white sm:flex">
             Télécharger le récapitulatif .csv
           </button>
         </div>
         <Linechart benefitsSummaryData={userMonthlyProfitsByPeriod} />
         {/* <ProfitChart data={chartData} /> */}
       </div>
-      <button onClick={exportToCsv} className="sm:hidden bg-greenDK px-4 py-2 rounded-full text-white">
+      <button onClick={exportToCsv} className="rounded-full bg-greenDK px-4 py-2 text-white sm:hidden">
         Télécharger le récapitulatif .csv
       </button>
       <div>
-        <div className="w-full grid sm:grid-cols-2 gap-8 items-center mb-5">
+        <div className="mb-5 grid w-full items-center gap-8 sm:grid-cols-2">
           {/* Search filter */}
           {/* <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
             <input className="w-full border-none outline-none focus:outline-none" type="text" placeholder="Rechercher..." />
@@ -280,65 +280,65 @@ function PropertySummaryFinances({ property }) {
     switch (monthlyPaymentsStatus?.status) {
       case PaymentStatus.DONE:
         return (
-          <div className="sm:w-1/2 mx-7 mb-7 sm:m-7 flex flex-col gap-2 justify-between">
+          <div className="mx-7 mb-7 flex flex-col justify-between gap-2 sm:m-7 sm:w-1/2">
             <div className="flex items-center justify-between text-lg sm:text-xl">
               <p className="">Statut des paiements: </p>
 
-              <div className="px-4 py-2 w-fit h-fit text-center text-greenDK border border-greenDK rounded-full text-lg">
+              <div className="h-fit w-fit rounded-full border border-greenDK px-4 py-2 text-center text-lg text-greenDK">
                 <p>{monthlyPaymentsStatus?.status}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="w-1 h-8 sm:h-full bg-greenDK" />
+              <div className="h-8 w-1 bg-greenDK sm:h-full" />
               <p className="text-lg leading-none">{monthlyPaymentsStatus?.note}</p>
             </div>
           </div>
         );
       case PaymentStatus.CALL:
         return (
-          <div className="sm:w-1/2 mx-7 mb-7 sm:m-7 flex flex-col gap-2 justify-between">
+          <div className="mx-7 mb-7 flex flex-col justify-between gap-2 sm:m-7 sm:w-1/2">
             <div className="flex items-center justify-between text-lg sm:text-xl">
               <p className="">Statut des paiements: </p>
-              <div className="px-4 py-2 w-fit h-fit text-center text-blue-500 border border-blue-500 rounded-full text-lg">
+              <div className="h-fit w-fit rounded-full border border-blue-500 px-4 py-2 text-center text-lg text-blue-500">
                 <p>{monthlyPaymentsStatus?.status}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="w-1 h-8 sm:h-full bg-blue-500" />
+              <div className="h-8 w-1 bg-blue-500 sm:h-full" />
               <p className="text-lg leading-none">{monthlyPaymentsStatus?.note}</p>
             </div>
           </div>
         );
       case PaymentStatus.FIRST_RECOVERY:
         return (
-          <div className="sm:w-1/2 mx-7 mb-7 sm:m-7 flex flex-col gap-2 justify-between">
+          <div className="mx-7 mb-7 flex flex-col justify-between gap-2 sm:m-7 sm:w-1/2">
             <div className="flex items-center justify-between text-lg sm:text-xl">
               <p className="">Statut des paiements: </p>
-              <div className="px-4 py-2 w-fit h-fit text-center text-yellow-500 border border-yellow-500 rounded-full text-lg">
+              <div className="h-fit w-fit rounded-full border border-yellow-500 px-4 py-2 text-center text-lg text-yellow-500">
                 <p>{monthlyPaymentsStatus?.status}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="w-1 h-8 sm:h-full bg-blue-500" />
+              <div className="h-8 w-1 bg-blue-500 sm:h-full" />
               <p className="text-lg leading-none">{monthlyPaymentsStatus?.note}</p>
             </div>
           </div>
         );
       default:
         return (
-          <div className="sm:w-1/2 mx-7 mb-7 sm:m-7 flex flex-col gap-2 justify-between">
+          <div className="mx-7 mb-7 flex flex-col justify-between gap-2 sm:m-7 sm:w-1/2">
             <div className="flex items-center justify-between text-lg sm:text-xl">
               <p className="">Statut des paiements: </p>
-              <div className="px-4 py-2 w-fit h-fit text-center text-orangeDK border border-orangeDK rounded-full text-lg">
+              <div className="h-fit w-fit rounded-full border border-orangeDK px-4 py-2 text-center text-lg text-orangeDK">
                 <p>Aucuns</p>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="w-1 h-8 sm:h-full bg-orangeDK" />
+              <div className="h-8 w-1 bg-orangeDK sm:h-full" />
               <p className="text-lg leading-none">Aucunes transactions effectuées à ce jour.</p>
             </div>
           </div>
@@ -350,7 +350,7 @@ function PropertySummaryFinances({ property }) {
     <div className={`rounded-[8px] border ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}>
       <div>
         <div
-          className={`flex flex-col sm:flex-row justify-between  ${
+          className={`flex flex-col justify-between sm:flex-row  ${
             property?.gainsByPropertyByPeriod?.length > 0 ? "border-b" : ""
           }`}
         >
@@ -360,27 +360,27 @@ function PropertySummaryFinances({ property }) {
             }}
             className="w-full border-r"
           >
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-7 p-7">
+            <div className="flex flex-col gap-3 p-7 sm:flex-row sm:gap-7">
               {property?.property_medias && property?.property_medias[0]?.image_filepath ? (
                 <Image
                   src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`}
                   alt={property.property_medias[0].description}
                   width={100}
                   height={100}
-                  className="w-full sm:w-1/3 sm:h-52"
+                  className="w-full sm:h-52 sm:w-1/3"
                 />
               ) : (
-                <div className="w-full sm:w-1/3 border p-7 flex flex-col items-center text-grayDK text-center">
+                <div className="flex w-full flex-col items-center border p-7 text-center text-grayDK sm:w-1/3">
                   <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
                   <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
                 </div>
               )}
               <div className="sm:space-y-1">
-                <p className="text-lg sm:text-xl text-greenDK">{property.address}</p>
+                <p className="text-lg text-greenDK sm:text-xl">{property.address}</p>
                 <p className="text-lg sm:text-xl">
                   {property.surface}m2 - {property.rent}€
                 </p>
-                <p className="text-lg sm:text-xl text-grayDK">{property.floor}</p>
+                <p className="text-lg text-grayDK sm:text-xl">{property.floor}</p>
               </div>
             </div>
           </Link>
@@ -391,7 +391,7 @@ function PropertySummaryFinances({ property }) {
         {/* {property?.gainsByPropertyByPeriod?.length > 0 ? ( */}
         {groupedPayments?.length > 0 ? (
           <div>
-            <div className="text-lg sm:text-2xl p-7 flex flex-col sm:flex-row items-start sm:items-center gap-2">
+            <div className="flex flex-col items-start gap-2 p-7 text-lg sm:flex-row sm:items-center sm:text-2xl">
               <h3 className="">Location</h3>
               <p className="text-greenDK underline">
                 du {formatDate(validatedApplication?.application_rental_start_date)} au{" "}
@@ -404,13 +404,13 @@ function PropertySummaryFinances({ property }) {
               {/* <Comboboxes data={locationsPeriod} width="w-[295px]" /> */}
             </div>
 
-            <div className="px-5 gap-4 text-center h-full">
+            <div className="h-full gap-4 px-5 text-center">
               {/* <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-lg sm:text-xl  justify-center mb-4">
                 <p className="font-semibold">Paiements effectués par</p>
                 <Comboboxes data={tenantsNames} width="w-[230px]" />
               </div> */}
 
-              <div className="flex flex-col sm:flex-row justify-center sm:gap-3">
+              <div className="flex flex-col justify-center sm:flex-row sm:gap-3">
                 <div className="flex w-full overflow-x-auto">
                   {groupedPayments?.map((payments, i) => (
                     <div key={`gainsByPropertyByMonth-${i}`} className="flex flex-col items-center gap-1">
@@ -420,7 +420,7 @@ function PropertySummaryFinances({ property }) {
                         .map((payment) => (
                           <div
                             key={`${payment.payment_id}-${i}}`}
-                            className={`${payment.jsxInfos.color} ${payment.jsxInfos.textColor} p-3 text-center w-52 flex items-center justify-center`}
+                            className={`${payment.jsxInfos.color} ${payment.jsxInfos.textColor} flex w-52 items-center justify-center p-3 text-center`}
                             style={{ height: `${Math.round((payment.payment_amount / payments.totalAmount) * 100)}%` }}
                           >
                             <div key={payment.payment_amount}>
@@ -428,17 +428,17 @@ function PropertySummaryFinances({ property }) {
                             </div>
                           </div>
                         ))}
-                      <div className="w-52 text-center mx-2 my-1 text-grayDK">
+                      <div className="mx-2 my-1 w-52 text-center text-grayDK">
                         <p>{formatYearMonth(payments.yearMonth)}</p>
                       </div>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex flex-col gap-1 mt-5 sm:mt-0 w-fit">
+                <div className="mt-5 flex w-fit flex-col gap-1 sm:mt-0">
                   {Object.entries(paymentTypeOrder).map(([paymentType, order]) => (
                     <div key={paymentType} className="flex items-center gap-2">
-                      <div className={`w-7 h-5 ${paymentTypesColors[paymentType]} rounded-[2px]`} />
+                      <div className={`h-5 w-7 ${paymentTypesColors[paymentType]} rounded-[2px]`} />
                       <p className="sm:whitespace-nowrap">{paymentType}</p>
                     </div>
                   ))}
@@ -448,7 +448,7 @@ function PropertySummaryFinances({ property }) {
               <div
                 // onClick={handleDisplayPaymentsDetailsByProperty}
                 onClick={() => setShowPaymentsDetails(!showPaymentsDetails)}
-                className="flex items-center space-x-1 cursor-pointer justify-center py-5"
+                className="flex cursor-pointer items-center justify-center space-x-1 py-5"
               >
                 <h3 className="underline">Afficher le détail des versements</h3>
                 {/* {property.displayPaymentsDetails ? ( */}
@@ -463,13 +463,13 @@ function PropertySummaryFinances({ property }) {
               {showPaymentsDetails ? (
                 <div className="">
                   <Table>
-                    <TableHeader className="bg-gray-200 text-md">
+                    <TableHeader className="text-md bg-gray-200">
                       <TableRow className="hover:bg-gray-200">
-                        <TableHead className="font-semibold text-[#646464] text-center">Date</TableHead>
-                        <TableHead className="font-semibold text-[#646464] text-center">Montant</TableHead>
-                        <TableHead className="font-semibold text-[#646464] text-center">Compte bénéficiaire</TableHead>
-                        <TableHead className="font-semibold text-[#646464] text-center">Type</TableHead>
-                        <TableHead className="font-semibold text-[#646464] text-center">Note</TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">Date</TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">Montant</TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">Compte bénéficiaire</TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">Type</TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">Note</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>

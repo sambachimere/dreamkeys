@@ -25,8 +25,8 @@ export function PhysicalPersonGuarantorForm({
 
   return (
     <>
-      <div className="px-10 pb-10 space-y-5">
-        <div className="flex item-center space-x-10">
+      <div className="space-y-5 px-10 pb-10">
+        <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Prénom</label>
             <input
@@ -35,7 +35,7 @@ export function PhysicalPersonGuarantorForm({
               placeholder="Paul"
               value={formData?.firstname}
               onChange={handleGuarantorChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -46,11 +46,11 @@ export function PhysicalPersonGuarantorForm({
               placeholder="Dupont"
               value={formData?.lastname}
               onChange={handleGuarantorChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex item-center space-x-10">
+        <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Adresse e-mail</label>
             <input
@@ -59,7 +59,7 @@ export function PhysicalPersonGuarantorForm({
               placeholder="paul.dupont@mail.com"
               value={formData?.email}
               onChange={handleGuarantorChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -70,11 +70,11 @@ export function PhysicalPersonGuarantorForm({
               placeholder="0605040302"
               value={formData?.phone_number}
               onChange={handleGuarantorChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex item-center space-x-10">
+        <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Lieu de naissance</label>
             <input
@@ -82,7 +82,7 @@ export function PhysicalPersonGuarantorForm({
               name="place_of_birth"
               value={formData?.place_of_birth}
               onChange={handleGuarantorChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -92,19 +92,19 @@ export function PhysicalPersonGuarantorForm({
               name="date_of_birth"
               value={formData?.date_of_birth ? formatDateFromDbToInput(formData.date_of_birth) : ""}
               onChange={handleGuarantorChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
       </div>
 
       <hr />
-      <div className="p-10 space-y-5">
+      <div className="space-y-5 p-10">
         <ProfessionalSituationForm formData={formData} handleChange={handleGuarantorChange} />
       </div>
       <hr />
-      <div className="p-10 space-y-5">
-        <div className="flex item-center space-x-10">
+      <div className="space-y-5 p-10">
+        <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Informations supplémentaires</label>
             <textarea
@@ -112,14 +112,14 @@ export function PhysicalPersonGuarantorForm({
               rows={5}
               value={formData?.additional_informations}
               onChange={handleGuarantorChange}
-              className="rounded-[8px] w-full border border-grayDK"
+              className="w-full rounded-[8px] border border-grayDK"
               placeholder="Présentez-nous ce locataire et son projet de location ! (activité professionnelle, raisons de l’emménagement, etc.) DreamKeys accorde une grande importance au projet de vie de ses locataires."
             />
           </div>
         </div>
       </div>
       <hr />
-      <div className="p-10 space-y-5">
+      <div className="space-y-5 p-10">
         <p className="font-semibold leading-none">Quelle est la situation du garant ?</p>
         <div className="grid grid-cols-3 gap-10 pb-5">
           {guarantorSituations.map((guarantorSituation) => (

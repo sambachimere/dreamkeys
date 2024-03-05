@@ -163,10 +163,10 @@ export const Account = ({ session, profile }) => {
   return (
     <div className="space-y-10">
       <div>
-        <div className="shadow-shadowDK rounded-[8px]">
-          <div className="p-10 space-y-5">
-            <p className="text-greenDK text-xl leading-none">Changer mes informations</p>
-            <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+        <div className="rounded-[8px] shadow-shadowDK">
+          <div className="space-y-5 p-10">
+            <p className="text-xl leading-none text-greenDK">Changer mes informations</p>
+            <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Prénom</label>
                 <input
@@ -174,7 +174,7 @@ export const Account = ({ session, profile }) => {
                   name="first_name"
                   value={userProfile?.first_name || ""}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
               <div className="w-full space-y-2">
@@ -184,11 +184,11 @@ export const Account = ({ session, profile }) => {
                   name="last_name"
                   value={userProfile?.last_name || ""}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
             </div>
-            <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+            <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Adresse e-mail</label>
                 <input
@@ -196,7 +196,7 @@ export const Account = ({ session, profile }) => {
                   name="email"
                   value={userProfile?.email || ""}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
                 {errors?.emailUpdate && <p className="text-red-500">{errors?.emailUpdate}</p>}
                 {updateEmailSent && (
@@ -213,15 +213,15 @@ export const Account = ({ session, profile }) => {
                   name="phone_number"
                   value={userProfile?.phone_number || ""}
                   onChange={handleChange}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
             </div>
           </div>
           <hr />
-          <div className="p-10 space-y-5">
-            <p className="text-greenDK text-xl leading-none">Changer mon mot de passe</p>
-            <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+          <div className="space-y-5 p-10">
+            <p className="text-xl leading-none text-greenDK">Changer mon mot de passe</p>
+            <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Nouveau mot de passe</label>
                 <input
@@ -229,7 +229,7 @@ export const Account = ({ session, profile }) => {
                   name="newPassword"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
                 {passwordUpdated && <p className="text-greenDK">Mot de passe mis à jour</p>}
               </div>
@@ -240,27 +240,27 @@ export const Account = ({ session, profile }) => {
                   name="confirmNewPassword"
                   value={confirmNewPassword}
                   onChange={(e) => setConfirmNewPassword(e.target.value)}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
                 {errors?.confirmationNewPassword && <p className="text-red-500">{errors?.confirmationNewPassword}</p>}
               </div>
             </div>
           </div>
           <hr />
-          <div className="p-10 space-y-5">
-            <div className="flex flex-col sm:flex-row item-center gap-2 ">
-              <p className="text-greenDK text-xl leading-none">Mot de passe actuel</p>
+          <div className="space-y-5 p-10">
+            <div className="item-center flex flex-col gap-2 sm:flex-row ">
+              <p className="text-xl leading-none text-greenDK">Mot de passe actuel</p>
               <p>Obligatoire pour toute modification</p>
             </div>
-            <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10 sm:mr-10">
-              <div className="sm:w-1/2 space-y-2">
+            <div className="item-center flex flex-col gap-5 sm:mr-10 sm:flex-row sm:gap-10">
+              <div className="space-y-2 sm:w-1/2">
                 <label className="font-semibold">Mot de passe</label>
                 <input
                   type="password"
                   name="invalidCurrentPassword"
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="rounded-full w-full border border-grayDK"
+                  className="w-full rounded-full border border-grayDK"
                 />
               </div>
             </div>
@@ -268,7 +268,7 @@ export const Account = ({ session, profile }) => {
           </div>
         </div>
         <div className="flex justify-end">
-          <button onClick={updateProfile} className="px-4 py-2 bg-greenDK text-white rounded-full mt-5">
+          <button onClick={updateProfile} className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
             {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
           </button>
         </div>
@@ -312,16 +312,16 @@ export function DeleteAccount({ session, userProfile }) {
   }
   return (
     <div
-      className="border-l-8 border-orange-600 rounded-md shadow-shadowDK cursor-pointer"
+      className="cursor-pointer rounded-md border-l-8 border-orange-600 shadow-shadowDK"
       onClick={() => setOpenDeleteAccordion(!openDeleteAccordion)}
     >
       <div className="flex items-center justify-between border-b p-4">
         <h2 className="text-lg font-medium text-orangeDK">Supprimer mon compte</h2>
-        <div className="border border-orangeDK p-2 rounded-full">
+        <div className="rounded-full border border-orangeDK p-2">
           {openDeleteAccordion ? (
-            <ChevronUpIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+            <ChevronUpIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
           ) : (
-            <ChevronDownIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
+            <ChevronDownIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
           )}
         </div>
       </div>
@@ -340,7 +340,7 @@ export function DeleteAccount({ session, userProfile }) {
 
           <button
             onClick={() => setOpenDeleteModal(!openDeleteModal)}
-            className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5"
+            className="mt-5 rounded-full bg-orangeDK px-4 py-2 text-white"
           >
             Supprimer mon compte
           </button>

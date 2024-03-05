@@ -73,7 +73,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
             console.warn(`[${i}, ${file.name}] Image upload error: `, error);
             return null;
           }
-        })
+        }),
       )
     ).filter((property_media) => property_media !== null) as PropertyMedia[];
 
@@ -145,7 +145,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
       // // console.log("handleDeleteImageFile", { propertyMedia });
 
       const _toDeletePropertyMedia = selectedProperty.property_medias.find(
-        (_propertyMedia: PropertyMedia) => _propertyMedia.image_filepath === propertyMedia.image_filepath
+        (_propertyMedia: PropertyMedia) => _propertyMedia.image_filepath === propertyMedia.image_filepath,
       ) as PropertyMedia;
 
       // // console.log({ _toDeletePropertyMedia });
@@ -188,15 +188,15 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
   }
 
   return (
-    <form className="w-full h-full flex flex-col gap-4" onSubmit={handleUpdateFormSubmit}>
-      <header className="flex justify-center items-center text-center">
+    <form className="flex h-full w-full flex-col gap-4" onSubmit={handleUpdateFormSubmit}>
+      <header className="flex items-center justify-center text-center">
         <h2 className="text-3xl">Modifier cette propriété</h2>
       </header>
 
       <div className="flex flex-col gap-4 [&>*]:flex [&>*]:flex-col [&>div>label]:mb-1">
         <div>
           <label htmlFor="address_update_input">Adresse</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="text"
@@ -209,7 +209,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="number_of_rooms_update_input">Nombre de pièces</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="number"
@@ -227,7 +227,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="construction_year_update_input">Année de construction</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="number"
@@ -240,7 +240,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="floor_count_update_input">Nombres d'étages</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="number"
@@ -253,7 +253,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="floor_nb_update_input">Etage de la propriété</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="text"
@@ -266,7 +266,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="price_update_input">Loyer/mois</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="number"
@@ -279,7 +279,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <div>
           <label htmlFor="surface_update_input">Surface</label>
-          <div className="border rounded-full overflow-hidden">
+          <div className="overflow-hidden rounded-full border">
             <input
               className="w-full border-none outline-none"
               type="number"
@@ -290,18 +290,18 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 justify-start">
+        <div className="flex flex-col justify-start gap-4">
           <div>
             <label htmlFor="type_update_input">Medias</label>
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
               {selectedProperty.property_medias?.map((propertyMedia: PropertyMedia) => (
-                <div key={`selected-property-image-${propertyMedia.image_filepath}`} className="relative group">
+                <div key={`selected-property-image-${propertyMedia.image_filepath}`} className="group relative">
                   <img
                     src={getPropertyMediaSrc(propertyMedia)}
                     alt={propertyMedia.image_filepath}
-                    className="w-full aspect-square"
+                    className="aspect-square w-full"
                   />
-                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                  <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                     <button type="button" onClick={() => handleDeleteImageFile(propertyMedia)}>
                       <TrashIcon className="w-7 text-white hover:text-greenDK" />
                     </button>
@@ -312,10 +312,10 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
               {tmpPropertyImageFiles.map((imageFile, i) => (
                 <div
                   key={`selected-property-image-${imageFile.name}`}
-                  className="relative border-2 border-dashed border-greenDK group"
+                  className="group relative border-2 border-dashed border-greenDK"
                 >
-                  <img src={URL.createObjectURL(imageFile)} alt={imageFile.name} className="w-full aspect-square" />
-                  <div className="absolute top-0 left-0 opacity-0 w-full h-full flex justify-center items-center group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                  <img src={URL.createObjectURL(imageFile)} alt={imageFile.name} className="aspect-square w-full" />
+                  <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                     <button type="button" onClick={() => handleDeleteTmpImageFile(i)}>
                       <TrashIcon className="w-7 text-white hover:text-greenDK" />
                     </button>
@@ -323,9 +323,9 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
                 </div>
               ))}
 
-              <div className="h-full w-full flex justify-center items-center text-gray-500 hover:text-greenDK">
+              <div className="flex h-full w-full items-center justify-center text-gray-500 hover:text-greenDK">
                 <label
-                  className="w-full h-full flex flex-col justify-center items-center gap-2 border p-2 text-center cursor-pointer"
+                  className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 border p-2 text-center"
                   htmlFor="type_update_input"
                 >
                   <PlusIcon className="w-7" />
@@ -347,16 +347,16 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
         </div>
       </div>
 
-      <footer className="w-full flex flex-col items-start sm:items-center sm:flex-row gap-4 pb-4 sm:pb-0">
+      <footer className="flex w-full flex-col items-start gap-4 pb-4 sm:flex-row sm:items-center sm:pb-0">
         <button
           className={classNames(
-            "flex items-center gap-2 border border-greenDK rounded-full p-2 bg-white text-greenDK",
-            "hover:bg-greenDK hover:text-white group"
+            "flex items-center gap-2 rounded-full border border-greenDK bg-white p-2 text-greenDK",
+            "group hover:bg-greenDK hover:text-white",
           )}
           type="submit"
           onClick={() => confirmCallback?.()}
         >
-          <div className="w-fit p-1 rounded-full bg-greenDK group-hover:bg-white">
+          <div className="w-fit rounded-full bg-greenDK p-1 group-hover:bg-white">
             <PlusIcon className="w-6 text-white group-hover:text-greenDK" />
           </div>
           <p>Mettre à jour cette priopriété</p>
@@ -364,8 +364,8 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
 
         <button
           className={classNames(
-            "flex items-center gap-2 border border-greenDK rounded-full py-2 px-4 bg-white text-greenDK",
-            "hover:bg-greenDK hover:text-white group"
+            "flex items-center gap-2 rounded-full border border-greenDK bg-white px-4 py-2 text-greenDK",
+            "group hover:bg-greenDK hover:text-white",
           )}
           type="button"
           onClick={() => cancelCallback?.()}

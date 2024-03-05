@@ -39,7 +39,6 @@ export function ImageCarousel({ images = [], isError = false, isLoading = false 
         <button className="absolute right-0 top-1/2 -translate-y-1/2 p-4 hover:text-greenDK" onClick={scrollNext}>
           <ChevronRightIcon className="h-12" />
         </button>
-
       </Carousel>
     </div>
   );

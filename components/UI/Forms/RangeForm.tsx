@@ -75,7 +75,7 @@ export function RangeForm({ labels, min, max, values, defaultValues, onValueSubm
       />
 
       <div className="flex items-center gap-2">
-        <div className="grid grid-cols-[10fr_6fr] items-center justify-items-center border border-gray-400 rounded-full overflow-hidden">
+        <div className="grid grid-cols-[10fr_6fr] items-center justify-items-center overflow-hidden rounded-full border border-gray-400">
           <input
             className="w-full border-none"
             id="min"
@@ -90,7 +90,7 @@ export function RangeForm({ labels, min, max, values, defaultValues, onValueSubm
               });
             }}
           />
-          <label className="px-2 w-full h-full flex items-center justify-center border-l border-gray-400" htmlFor="min">
+          <label className="flex h-full w-full items-center justify-center border-l border-gray-400 px-2" htmlFor="min">
             <p>
               {/* $ Min */}
               {labels.min}
@@ -98,7 +98,7 @@ export function RangeForm({ labels, min, max, values, defaultValues, onValueSubm
           </label>
         </div>
         {"-"}
-        <div className="grid grid-cols-[10fr_6fr] items-center justify-items-center border border-gray-400 rounded-full overflow-hidden">
+        <div className="grid grid-cols-[10fr_6fr] items-center justify-items-center overflow-hidden rounded-full border border-gray-400">
           <input
             className="w-full border-none"
             id="max"
@@ -113,7 +113,7 @@ export function RangeForm({ labels, min, max, values, defaultValues, onValueSubm
               });
             }}
           />
-          <label className="px-2 w-full h-full flex items-center justify-center border-l border-gray-400" htmlFor="max">
+          <label className="flex h-full w-full items-center justify-center border-l border-gray-400 px-2" htmlFor="max">
             <p>
               {/* $ Max */}
               {labels.max}
@@ -128,7 +128,7 @@ export function RangeForm({ labels, min, max, values, defaultValues, onValueSubm
         </button>
 
         <button
-          className="px-4 py-1 rounded-full border-2 border-orange-600 bg-orange-600 hover:bg-white text-white hover:text-orange-600"
+          className="rounded-full border-2 border-orange-600 bg-orange-600 px-4 py-1 text-white hover:bg-white hover:text-orange-600"
           type="submit"
         >
           Afficher les logements

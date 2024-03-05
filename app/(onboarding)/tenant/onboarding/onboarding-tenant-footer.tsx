@@ -62,7 +62,7 @@ export function OnboardingTenantFooter({ display = true }) {
             <StyledLink
               href={nextStep.path}
               name="Commencer"
-              className="bg-pinkDK rounded-full px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
+              className="rounded-full bg-pinkDK px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
             />
           )
         );
@@ -72,12 +72,12 @@ export function OnboardingTenantFooter({ display = true }) {
             <StyledLink
               href=""
               name="Contacter un conseiller"
-              className="bg-blackDK hidden rounded-full px-6 py-3 text-lg font-semibold text-white md:block md:text-xl lg:text-2xl"
+              className="hidden rounded-full bg-blackDK px-6 py-3 text-lg font-semibold text-white md:block md:text-xl lg:text-2xl"
             />{" "}
             <StyledLink
               href={nextStep.path}
               name="Consulter le mandat"
-              className="bg-pinkDK rounded-full px-6 py-3 text-lg font-semibold text-white md:text-xl lg:text-2xl"
+              className="rounded-full bg-pinkDK px-6 py-3 text-lg font-semibold text-white md:text-xl lg:text-2xl"
             />
           </div>
         );
@@ -87,7 +87,7 @@ export function OnboardingTenantFooter({ display = true }) {
             <StyledLink
               href={nextStep.path}
               name={nextStep.label}
-              className="bg-pinkDK rounded-full px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
+              className="rounded-full bg-pinkDK px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
             />
           )
         );
@@ -97,7 +97,7 @@ export function OnboardingTenantFooter({ display = true }) {
   return (
     <footer
       className={cn(
-        "text-blackDK fixed bottom-0 left-1/2 z-50 mx-auto w-full max-w-[1500px] -translate-x-1/2 bg-white px-5 py-2 drop-shadow-sm lg:py-7 2xl:px-0",
+        "fixed bottom-0 left-1/2 z-50 mx-auto w-full max-w-[1500px] -translate-x-1/2 bg-white px-5 py-2 text-blackDK drop-shadow-sm lg:py-7 2xl:px-0",
         !display && "hidden",
       )}
     >

@@ -12,7 +12,7 @@ export async function getTenantFilesWithAllRelations() {
         , tenants(*,
             guarantors(*)
           )
-      `
+      `,
     )
     .order("created_at", { ascending: false });
 

@@ -78,7 +78,7 @@ export const ApplicantInfosDetailsPage = () => {
   const [guarantorSituations, setGuarantorSituations] = useState(guarantorSituationsData);
   const [guarantorNationalities, setGuarantorNationalities] = useState(guarantorNationalitiesData);
   const [guarantorResidencePermitDurations, setGuarantorResidencePermitDurations] = useState(
-    guarantorResidencePermitDurationsData
+    guarantorResidencePermitDurationsData,
   );
 
   // Applicant documents medias displaying
@@ -148,25 +148,25 @@ export const ApplicantInfosDetailsPage = () => {
       prevState.map((tenantType) => ({
         ...tenantType,
         selected: tenantType.name === currentTenantForm.tenant_type,
-      }))
+      })),
     );
     setTenantSituations((prevState) =>
       prevState.map((tenantSituation) => ({
         ...tenantSituation,
         selected: tenantSituation.name === currentTenantForm.tenant_situation,
-      }))
+      })),
     );
     setTenantNationalities((prevState) =>
       prevState.map((tenantNationality) => ({
         ...tenantNationality,
         selected: tenantNationality.name === currentTenantForm.nationality,
-      }))
+      })),
     );
     setTenantResidencePermitDurations((prevState) =>
       prevState.map((tenantResidencePermitDuration) => ({
         ...tenantResidencePermitDuration,
         selected: tenantResidencePermitDuration.name === currentTenantForm.residence_permit_duration,
-      }))
+      })),
     );
 
     // Fetch documents medias files src
@@ -260,25 +260,25 @@ export const ApplicantInfosDetailsPage = () => {
       prevState.map((guarantorType) => ({
         ...guarantorType,
         selected: guarantorType.name === currentGuarantorForm.guarantor_type,
-      }))
+      })),
     );
     setGuarantorSituations((prevState) =>
       prevState.map((guarantorSituation) => ({
         ...guarantorSituation,
         selected: guarantorSituation.name === currentGuarantorForm.guarantor_situation,
-      }))
+      })),
     );
     setGuarantorNationalities((prevState) =>
       prevState.map((guarantorNationality) => ({
         ...guarantorNationality,
         selected: guarantorNationality.name === currentGuarantorForm.nationality,
-      }))
+      })),
     );
     setGuarantorResidencePermitDurations((prevState) =>
       prevState.map((guarantorResidencePermitDuration) => ({
         ...guarantorResidencePermitDuration,
         selected: guarantorResidencePermitDuration.name === currentGuarantorForm.residence_permit_duration,
-      }))
+      })),
     );
 
     // Fetch documents medias files src
@@ -287,12 +287,12 @@ export const ApplicantInfosDetailsPage = () => {
     } else if (currentGuarantorForm.proof_of_residence_medias && currentGuarantorForm.proof_of_residence_medias.length > 0) {
       fetchGuarantorDocumentMediasFileSrc(
         currentGuarantorForm.proof_of_residence_medias,
-        GuarantorDocumentsFolders.PROOF_OF_RESIDENCE
+        GuarantorDocumentsFolders.PROOF_OF_RESIDENCE,
       );
     } else if (currentGuarantorForm.work_certificate_medias && currentGuarantorForm.work_certificate_medias.length > 0) {
       fetchGuarantorDocumentMediasFileSrc(
         currentGuarantorForm.work_certificate_medias,
-        GuarantorDocumentsFolders.WORK_CERTIFICATE
+        GuarantorDocumentsFolders.WORK_CERTIFICATE,
       );
     } else if (currentGuarantorForm.proof_of_income_medias && currentGuarantorForm.proof_of_income_medias.length > 0) {
       fetchGuarantorDocumentMediasFileSrc(currentGuarantorForm.proof_of_income_medias, GuarantorDocumentsFolders.PROOF_OF_INCOME);
@@ -303,7 +303,7 @@ export const ApplicantInfosDetailsPage = () => {
     } else if (currentGuarantorForm.warranty_certificate_medias && currentGuarantorForm.warranty_certificate_medias.length > 0) {
       fetchGuarantorDocumentMediasFileSrc(
         currentGuarantorForm.warranty_certificate_medias,
-        GuarantorDocumentsFolders.WARRANTY_CERTIFICATE
+        GuarantorDocumentsFolders.WARRANTY_CERTIFICATE,
       );
     }
 
@@ -443,12 +443,15 @@ export const ApplicantInfosDetailsPage = () => {
       }),
     ]);
 
-    const documentMediasSrcMap = documentMediasSrcByFilePath.reduce((acc, curr) => {
-      return {
-        ...acc,
-        [curr.filepath]: curr.src,
-      };
-    }, {} as { [filepath: string]: string });
+    const documentMediasSrcMap = documentMediasSrcByFilePath.reduce(
+      (acc, curr) => {
+        return {
+          ...acc,
+          [curr.filepath]: curr.src,
+        };
+      },
+      {} as { [filepath: string]: string },
+    );
 
     if (documentMediaName === TenantDocumentsFolders.IDENTITY_CARD) {
       setIdentityCardMediaSrcMap(documentMediasSrcMap);
@@ -476,12 +479,15 @@ export const ApplicantInfosDetailsPage = () => {
       }),
     ]);
 
-    const documentMediasSrcMap = documentMediasSrcByFilePath.reduce((acc, curr) => {
-      return {
-        ...acc,
-        [curr.filepath]: curr.src,
-      };
-    }, {} as { [filepath: string]: string });
+    const documentMediasSrcMap = documentMediasSrcByFilePath.reduce(
+      (acc, curr) => {
+        return {
+          ...acc,
+          [curr.filepath]: curr.src,
+        };
+      },
+      {} as { [filepath: string]: string },
+    );
 
     if (documentMediaName === GuarantorDocumentsFolders.IDENTITY_CARD) {
       setIdentityCardMediaSrcMap(documentMediasSrcMap);
@@ -731,7 +737,7 @@ export const ApplicantInfosDetailsPage = () => {
           console.warn(`[${i}, ${file.name}] Image upload error: `, error);
           return null;
         }
-      })
+      }),
     );
 
     const updateFormByFolderName = {
@@ -801,7 +807,7 @@ export const ApplicantInfosDetailsPage = () => {
           console.warn(`[${i}, ${file.name}] Image upload error: `, error);
           return null;
         }
-      })
+      }),
     );
 
     const updateFormByFolderName = {
@@ -861,7 +867,7 @@ export const ApplicantInfosDetailsPage = () => {
   async function handleGuarantorMediasDelete(filepath: string, documentMedias, documentMediasName) {
     try {
       const _toDeleteGuarantorDocumentMedia = documentMedias.find(
-        (media: MediaWithDescription) => media.filepath === filepath
+        (media: MediaWithDescription) => media.filepath === filepath,
       ) as MediaWithDescription;
 
       if (!_toDeleteGuarantorDocumentMedia) {
@@ -876,7 +882,7 @@ export const ApplicantInfosDetailsPage = () => {
           guarantor: {
             ...currentGuarantorForm,
             identity_card_medias: currentGuarantorForm?.identity_card_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
+              (media: MediaWithDescription) => media.filepath !== filepath,
             ),
             identity_card_status:
               currentGuarantorForm?.identity_card_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
@@ -890,11 +896,11 @@ export const ApplicantInfosDetailsPage = () => {
           guarantor: {
             ...currentGuarantorForm,
             proof_of_residence_medias: currentGuarantorForm?.proof_of_residence_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
+              (media: MediaWithDescription) => media.filepath !== filepath,
             ),
             proof_of_residence_status:
               currentGuarantorForm?.proof_of_residence_medias?.filter(
-                (media: MediaWithDescription) => media.filepath !== filepath
+                (media: MediaWithDescription) => media.filepath !== filepath,
               ).length === 0
                 ? false
                 : currentGuarantorForm.proof_of_residence_status,
@@ -905,7 +911,7 @@ export const ApplicantInfosDetailsPage = () => {
           guarantor: {
             ...currentGuarantorForm,
             work_certificate_medias: currentGuarantorForm?.work_certificate_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
+              (media: MediaWithDescription) => media.filepath !== filepath,
             ),
             work_certificate_status:
               currentGuarantorForm?.work_certificate_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
@@ -919,7 +925,7 @@ export const ApplicantInfosDetailsPage = () => {
           guarantor: {
             ...currentGuarantorForm,
             proof_of_income_medias: currentGuarantorForm?.proof_of_income_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
+              (media: MediaWithDescription) => media.filepath !== filepath,
             ),
             proof_of_income_status:
               currentGuarantorForm?.proof_of_income_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
@@ -933,7 +939,7 @@ export const ApplicantInfosDetailsPage = () => {
           guarantor: {
             ...currentGuarantorForm,
             tax_notice_medias: currentGuarantorForm?.tax_notice_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
+              (media: MediaWithDescription) => media.filepath !== filepath,
             ),
             tax_notice_status:
               currentGuarantorForm?.tax_notice_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
@@ -947,7 +953,7 @@ export const ApplicantInfosDetailsPage = () => {
           guarantor: {
             ...currentGuarantorForm,
             other_document_medias: currentGuarantorForm?.other_document_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
+              (media: MediaWithDescription) => media.filepath !== filepath,
             ),
             other_document_status:
               currentGuarantorForm?.other_document_medias?.filter((media: MediaWithDescription) => media.filepath !== filepath)
@@ -961,11 +967,11 @@ export const ApplicantInfosDetailsPage = () => {
           guarantor: {
             ...currentGuarantorForm,
             warranty_certificate_medias: currentGuarantorForm?.warranty_certificate_medias?.filter(
-              (media: MediaWithDescription) => media.filepath !== filepath
+              (media: MediaWithDescription) => media.filepath !== filepath,
             ),
             warranty_certificate_status:
               currentGuarantorForm?.warranty_certificate_medias?.filter(
-                (media: MediaWithDescription) => media.filepath !== filepath
+                (media: MediaWithDescription) => media.filepath !== filepath,
               ).length === 0
                 ? false
                 : currentGuarantorForm.warranty_certificate_status,
@@ -1168,12 +1174,12 @@ export const ApplicantInfosDetailsPage = () => {
 
   return (
     <>
-      <div className="mb-36 m-5 space-y-10">
+      <div className="m-5 mb-36 space-y-10">
         <div className="space-y-3">
           <Link href="/user/tenant/applicants" className="text-grayDK">
             ← Revenir à mon dossier locatif
           </Link>
-          <h1 className="text-3xl sm:text-5xl font-semibold">Informations</h1>
+          <h1 className="text-3xl font-semibold sm:text-5xl">Informations</h1>
           <p className="text-2xl text-greenDK">Informations complémentaires</p>
         </div>
 
@@ -1646,10 +1652,10 @@ export const ApplicantInfosDetailsPage = () => {
           )}
         </div>
 
-        <div className="z-50 fixed bottom-0 left-0 lg:left-60 bg-white border-t w-full h-20 sm:h-28 flex items-center pl-5 sm:pl-10">
+        <div className="fixed bottom-0 left-0 z-50 flex h-20 w-full items-center border-t bg-white pl-5 sm:h-28 sm:pl-10 lg:left-60">
           <button
             onClick={guarantor === "false" ? updateCurrentTenant : updateCurrentGuarantor}
-            className="px-4 py-2 bg-greenDK text-white rounded-full"
+            className="rounded-full bg-greenDK px-4 py-2 text-white"
           >
             Enregistrer mes informations
           </button>

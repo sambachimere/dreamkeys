@@ -2,23 +2,25 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 import { HomeIcon, CurrencyEuroIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
-import { ClockIcon, CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
+import { ClockIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
+
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
+import { toast } from "@/components/UI/use-toast";
 
 import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { Properties, getPropertyImagesUrlsFromStorage, getPropertyMediaSrc } from "@/services/client/properties-service";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+
+import { formatDateFromDbToInput } from "@/lib/utils";
+import { Properties, getPropertyImagesUrlsFromStorage } from "@/services/client/properties-service";
+
 import DreamKeysLogo from "@/public/logo.png";
 import FacebookLogo from "@/public/facebook.png";
 import AVendreALouer from "@/public/a-vendre-a-louer-logo.png";
 import { LeBonCoin, LogicImmo, SeLoger } from "@/public/svg-icons";
-import { useState } from "react";
-import { formatDateFromDbToInput } from "@/lib/utils";
-import { toast } from "@/components/UI/use-toast";
-import { useRouter } from "next/navigation";
 
 export type PropertyCardProps = {
   property: any;
@@ -66,7 +68,6 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
       return (
         <div>
           <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-orangeDK px-4 py-2 text-orangeDK">
-            {/* <ExclamationCircleIcon className="h-6" /> */}
             <p>Aucune candidature</p>
           </div>
         </div>
@@ -86,9 +87,7 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
 
   async function updateProperty() {
     try {
-      // setIsLoading(true);
       const _trimmedProperty: Properties["Update"] = {
-        // ...trimPropertiesRelations(property),
         property_id: property.property_id,
         publication_date: publicationDate,
       };
@@ -135,7 +134,6 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
             <div className="flex aspect-[4/3] overflow-hidden border sm:w-64">
               <div className="flex aspect-[4/3] h-full items-center justify-center">
                 <Image
-                  // src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
                   src={propertyImage}
                   width={400}
                   height={300}
@@ -187,7 +185,6 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
             Publié le{" "}
             <input
               type="date"
-              // value={formatDateFromDbToInput(publicationDate)}
               value={formatDateFromDbToInput(publicationDate)}
               onChange={(e) => setPublicationDate(e.target.value)}
               className="rounded-full border border-greenDK px-5 py-2 text-center text-greenDK"
@@ -238,6 +235,7 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
         </div>
       </div>
       <div className="space-y-4 p-4">
+        {/* TODO: delete if not needed anymore */}
         {/* <div className="flex items-center gap-3">
           <h2 className="text-xl">Cycle de location</h2>
           <Select defaultValue="juin-2023">

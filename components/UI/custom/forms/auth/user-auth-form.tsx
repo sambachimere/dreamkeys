@@ -94,7 +94,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
             </div>
           ) : null}
           {signInPage && (
-            <Button disabled={pending} className="text-md bg-pinkDK hover:bg-pinkDK rounded-[11px] py-6">
+            <Button disabled={pending} className="text-md rounded-[11px] bg-pinkDK py-6 hover:bg-pinkDK">
               {pending ? <Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> : null}
               Se connecter
             </Button>
@@ -104,7 +104,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
               href="/sign-up/next"
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "text-md bg-pinkDK hover:bg-pinkDK rounded-[11px] py-6 text-white hover:text-white",
+                "text-md rounded-[11px] bg-pinkDK py-6 text-white hover:bg-pinkDK hover:text-white",
               )}
             >
               Créer un compte
@@ -123,7 +123,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           <span className="w-full border-t" />
         </div>
         <div className="relative flex justify-center text-xs uppercase">
-          <span className="text-muted-foreground bg-[#FAFAF9] px-2">OU</span>
+          <span className="bg-[#FAFAF9] px-2 text-muted-foreground">OU</span>
         </div>
       </div>
       <div className="grid gap-3">
@@ -131,7 +131,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           variant="outline"
           type="button"
           disabled={isLoading}
-          className="text-md hover:text-pinkDK rounded-[11px] bg-[#EFEFF2] py-6 font-semibold"
+          className="text-md rounded-[11px] bg-[#EFEFF2] py-6 font-semibold hover:text-pinkDK"
         >
           {isLoading ? (
             <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
@@ -144,7 +144,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           variant="outline"
           type="button"
           disabled={isLoading}
-          className="text-md hover:text-pinkDK rounded-[11px] bg-[#EFEFF2] py-6 font-semibold"
+          className="text-md rounded-[11px] bg-[#EFEFF2] py-6 font-semibold hover:text-pinkDK"
         >
           {isLoading ? (
             <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
@@ -157,7 +157,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           variant="outline"
           type="button"
           disabled={isLoading}
-          className="text-md hover:text-pinkDK rounded-[11px] bg-[#EFEFF2] py-6 font-semibold"
+          className="text-md rounded-[11px] bg-[#EFEFF2] py-6 font-semibold hover:text-pinkDK"
         >
           {isLoading ? <Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> : <Icons.apple className="mr-2 h-6 w-6" />}{" "}
           Continuer avec Apple

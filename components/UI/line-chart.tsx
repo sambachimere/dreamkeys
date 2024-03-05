@@ -16,8 +16,8 @@ export const Linechart = ({ benefitsSummaryData }) => {
     <Card className="shadow-shadowDK">
       <Title className="text-xl text-greenDK">Synthèse des bénéfices</Title>
       {chartdata.length === 0 ? (
-        <div className="flex items-center justify-center h-40 border mt-6">
-          <p className="text-grayDK text-lg">Aucuns bénéfices pour le moment</p>
+        <div className="mt-6 flex h-40 items-center justify-center border">
+          <p className="text-lg text-grayDK">Aucuns bénéfices pour le moment</p>
         </div>
       ) : (
         <LineChart

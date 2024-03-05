@@ -13,5 +13,5 @@ export default async function Page() {
 
   // console.log("tenantFiles", { tenantFiles });
 
-  return <AdminRentalFiles session={session} tenantFiles={tenantFiles} />;
+  return <AdminRentalFiles tenantFiles={tenantFiles} />;
 }

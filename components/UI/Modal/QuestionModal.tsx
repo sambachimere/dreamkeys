@@ -42,30 +42,30 @@ export function QuestionModal({ openModal, setOpenModal, onXMarkIconClick }: Pro
     <Modal
       showModal={openModal}
       setShowModal={setOpenModal}
-      className="w-full sm:w-1/2 flex flex-col gap-8 p-4 bg-white shadow-shadowDK border rounded-md"
+      className="flex w-full flex-col gap-8 rounded-md border bg-white p-4 shadow-shadowDK sm:w-1/2"
     >
       <div className="w-full">
         <div className="flex justify-end px-5">
           <XMarkIcon
             onClick={onXMarkIconClick}
-            className="cursor-pointer h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
+            className="h-6 w-6 shrink-0 cursor-pointer text-gray-400 group-hover:text-greenDK"
             aria-hidden="true"
           />
         </div>
         {success ? (
-          <div className="flex flex-col gap-5 pb-5 px-5">
+          <div className="flex flex-col gap-5 px-5 pb-5">
             <div className="text-center text-xl">
               <p className="text-greenDK">Votre question a bien été envoyée !</p>
             </div>
             <div className="text-center">
-              <p className="text-grayDK text-lg">Nous vous répondrons par email dans les plus brefs délais.</p>
+              <p className="text-lg text-grayDK">Nous vous répondrons par email dans les plus brefs délais.</p>
             </div>
-            <button onClick={() => setSuccess(false)} className="bg-greenDK px-10 py-5 text-white rounded-full">
+            <button onClick={() => setSuccess(false)} className="rounded-full bg-greenDK px-10 py-5 text-white">
               Envoyer une autre question
             </button>
           </div>
         ) : (
-          <div className="space-y-5 pb-5 px-5">
+          <div className="space-y-5 px-5 pb-5">
             <div className="text-center text-xl">
               <p className="text-greenDK">Posez-nous votre question !</p>
             </div>
@@ -77,13 +77,13 @@ export function QuestionModal({ openModal, setOpenModal, onXMarkIconClick }: Pro
                   name="question"
                   rows={5}
                   placeholder="Peut-on candidater à plusieurs appartements ?"
-                  className="rounded-[8px] w-full border border-grayDK"
+                  className="w-full rounded-[8px] border border-grayDK"
                 />
               </div>
 
               <button
                 type="submit"
-                className="bg-greenDK px-10 py-5 text-white rounded-full"
+                className="rounded-full bg-greenDK px-10 py-5 text-white"
                 aria-disabled={loading}
                 disabled={loading}
               >

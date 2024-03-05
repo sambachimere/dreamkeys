@@ -22,8 +22,8 @@ export function PhysicalPersonTenantForm({
 }: Props) {
   return (
     <>
-      <div className="px-10 pb-10 space-y-5">
-        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+      <div className="space-y-5 px-10 pb-10">
+        <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Prénom</label>
             <input
@@ -32,7 +32,7 @@ export function PhysicalPersonTenantForm({
               placeholder="Paul"
               value={formData?.firstname}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -43,11 +43,11 @@ export function PhysicalPersonTenantForm({
               placeholder="Dupont"
               value={formData?.lastname}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+        <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Adresse e-mail</label>
             <input
@@ -56,7 +56,7 @@ export function PhysicalPersonTenantForm({
               placeholder="paul.dupont@mail.com"
               value={formData?.email}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -67,11 +67,11 @@ export function PhysicalPersonTenantForm({
               placeholder="0605040302"
               value={formData?.phone_number}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
-        <div className="flex flex-col sm:flex-row item-center gap-5 sm:gap-10">
+        <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Lieu de naissance</label>
             <input
@@ -79,7 +79,7 @@ export function PhysicalPersonTenantForm({
               name="place_of_birth"
               value={formData?.place_of_birth}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -89,19 +89,19 @@ export function PhysicalPersonTenantForm({
               name="date_of_birth"
               value={formData?.date_of_birth ? formatDateFromDbToInput(formData.date_of_birth) : ""}
               onChange={handleTenantChange}
-              className="rounded-full w-full border border-grayDK"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
       </div>
 
       <hr />
-      <div className="p-10 space-y-5">
+      <div className="space-y-5 p-10">
         <ProfessionalSituationForm formData={formData} handleChange={handleTenantChange} />
       </div>
       <hr />
-      <div className="p-10 space-y-5">
-        <div className="flex item-center space-x-10">
+      <div className="space-y-5 p-10">
+        <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Informations supplémentaires</label>
             <textarea
@@ -109,16 +109,16 @@ export function PhysicalPersonTenantForm({
               rows={5}
               value={formData?.additional_informations}
               onChange={handleTenantChange}
-              className="rounded-[8px] w-full border border-grayDK"
+              className="w-full rounded-[8px] border border-grayDK"
               placeholder="Présentez-nous ce locataire et son projet de location ! (activité professionnelle, raisons de l’emménagement, etc.) DreamKeys accorde une grande importance au projet de vie de ses locataires."
             />
           </div>
         </div>
       </div>
       <hr />
-      <div className="p-10 space-y-5">
+      <div className="space-y-5 p-10">
         <p className="font-semibold sm:leading-none">Quelle est la situation du locataire ?</p>
-        <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+        <div className="grid gap-5 pb-5 sm:grid-cols-3 sm:gap-10">
           {tenantSituations.map((flatTenantSituation) => (
             <SelectableCard
               key={flatTenantSituation?.id}
@@ -133,7 +133,7 @@ export function PhysicalPersonTenantForm({
           ))}
         </div>
         <p className="font-semibold sm:leading-none">Quelle est la nationalité du locataire ?</p>
-        <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+        <div className="grid gap-5 pb-5 sm:grid-cols-3 sm:gap-10">
           {tenantNationalities.map((flatTenantNationality) => (
             <SelectableCard
               key={flatTenantNationality.id}
@@ -151,7 +151,7 @@ export function PhysicalPersonTenantForm({
             <p className="font-semibold sm:leading-none">
               Quelle est la durée de validité restante du titre de séjour du locataire ?
             </p>
-            <div className="grid sm:grid-cols-3 gap-5 sm:gap-10 pb-5">
+            <div className="grid gap-5 pb-5 sm:grid-cols-3 sm:gap-10">
               {tenantResidencePermitDurations.map((tenantResidencePermitDuration) => (
                 <SelectableCard
                   key={tenantResidencePermitDuration.id}

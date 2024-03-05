@@ -1,4 +1,4 @@
-import { AdminPropertyLayout } from "./admin-property-layout";
+import { AdminPropertyLayout } from "@/app/(admin)/admin/dashboard/properties/[property_id]/admin-property-layout";
 import { getPropertiesByIdWithAllRelations } from "@/services/admin/properties-service";
 
 export default async function Layout({ children, params }: { children: React.ReactNode; params: any }) {

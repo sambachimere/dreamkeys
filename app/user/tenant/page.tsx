@@ -24,7 +24,7 @@ export default async function Page() {
           ...tenant,
           guarantors,
         };
-      })
+      }),
     );
 
     applications = (await getApplicationsByTenantFileId({ tenantFileId: tenantFile.tenant_file_id })) || [];
