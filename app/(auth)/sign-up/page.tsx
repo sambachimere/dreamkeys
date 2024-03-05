@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/UI/button";
-import { UserAuthForm } from "@/components/views/auth/user-auth-form";
+import { UserAuthForm } from "@/components/UI/custom/forms/auth/user-auth-form";
 import { AvatarComp } from "@/components/UI/avatar-comp";
 
 import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";

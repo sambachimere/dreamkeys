@@ -6,7 +6,7 @@ import Link from "next/link";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/UI/button";
-import { UserSignUpForm } from "@/components/views/auth/user-signup-form";
+import { UserSignUpForm } from "@/components/UI/custom/forms/auth/user-signup-form";
 import { AvatarComp } from "@/components/UI/avatar-comp";
 
 import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
@@ -17,7 +17,7 @@ export function SignUpSecondStep() {
 
   return (
     <>
-      <div className="container relative grid h-screen flex-col items-center md:justify-center bg-[#FAFAF9] text-blackDK lg:max-w-none lg:grid-cols-2 lg:px-0">
+      <div className="text-blackDK container relative grid h-screen flex-col items-center bg-[#FAFAF9] md:justify-center lg:max-w-none lg:grid-cols-2 lg:px-0">
         <Link href="/" className="absolute left-2 top-5 flex h-8 shrink-0 items-center sm:left-5 sm:top-10">
           <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-14 sm:w-16" />
         </Link>
@@ -32,7 +32,7 @@ export function SignUpSecondStep() {
                 onClick={() => setIsTenant(true)}
                 className={cn(
                   "cursor-pointer rounded-[11px] border-[2px] bg-white p-3 text-center",
-                  isTenant ? "border-blackDK font-semibold text-blackDK" : "border-[#A8A8A8] text-[#A8A8A8]",
+                  isTenant ? "border-blackDK text-blackDK font-semibold" : "border-[#A8A8A8] text-[#A8A8A8]",
                 )}
               >
                 Locataire
@@ -41,7 +41,7 @@ export function SignUpSecondStep() {
                 onClick={() => setIsTenant(false)}
                 className={cn(
                   "cursor-pointer rounded-[11px] border-[2px] bg-white p-3 text-center",
-                  isTenant ? "border-[#A8A8A8] text-[#A8A8A8]" : "border-blackDK font-semibold text-blackDK",
+                  isTenant ? "border-[#A8A8A8] text-[#A8A8A8]" : "border-blackDK text-blackDK font-semibold",
                 )}
               >
                 Propriétaire
@@ -56,7 +56,7 @@ export function SignUpSecondStep() {
             </Link>
           </div>
         </div>
-        <div className="relative hidden h-full flex-col bg-white p-10 text-blackDK dark:border-r lg:flex">
+        <div className="text-blackDK relative hidden h-full flex-col bg-white p-10 lg:flex dark:border-r">
           <div className="flex items-center justify-end gap-4">
             <div className="flex items-center space-x-4">
               <Button
