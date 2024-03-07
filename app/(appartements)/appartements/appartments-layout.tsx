@@ -1,9 +1,15 @@
-"use client";
+'use client';
 
-import { Navbar } from "@/components/UI/navbar";
-import { ClientSideWrapper } from "@/components/utils/ClientSideWrapper";
+import { Navbar } from '@/components/views/website/navbar';
+import { ClientSideWrapper } from '@/components/utils/ClientSideWrapper';
 
-export function AppartmentsLayout({ children, userProfile }: { children: React.ReactNode; userProfile: any }) {
+export function AppartmentsLayout({
+  children,
+  userProfile,
+}: {
+  children: React.ReactNode;
+  userProfile: any;
+}) {
   return (
     <div className="pt-header">
       <Navbar fullWidth userProfile={userProfile} />
