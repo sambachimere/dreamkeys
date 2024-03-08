@@ -79,7 +79,7 @@ export function SignUpSecondStep() {
               >
                 <AvatarComp
                   classnames="h-9 w-9 text-white text-sm"
-                  avatarImage="/stephanie.webp"
+                  avatarImage="/images/stephanie.webp"
                   avatarFallbackClassnames="bg-pinkDK"
                   initials="S"
                 />

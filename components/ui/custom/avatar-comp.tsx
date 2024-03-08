@@ -1,7 +1,7 @@
-"use client";
+'use client';
 
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
 
 type AvatarCompProps = {
   classnames?: string;
@@ -10,11 +10,22 @@ type AvatarCompProps = {
   initials: string;
 };
 
-export function AvatarComp({ classnames, avatarFallbackClassnames, avatarImage, initials }: AvatarCompProps) {
+export function AvatarComp({
+  classnames,
+  avatarFallbackClassnames,
+  avatarImage,
+  initials,
+}: AvatarCompProps) {
   return (
-    <Avatar className={cn("", classnames)}>
-      <AvatarImage src={avatarImage} alt={`${initials} avatar image`} />
-      <AvatarFallback className={avatarFallbackClassnames}>{initials}</AvatarFallback>
+    <Avatar className={cn('object-cover', classnames)}>
+      <AvatarImage
+        src={avatarImage}
+        alt={`${initials} avatar image`}
+        className="object-cover"
+      />
+      <AvatarFallback className={avatarFallbackClassnames}>
+        {initials}
+      </AvatarFallback>
     </Avatar>
   );
 }

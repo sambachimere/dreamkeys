@@ -54,7 +54,7 @@ export default async function Page() {
           </div>
           <Link
             href=""
-            className="inline-block rounded-full bg-[#21B86E] px-4 py-2 text-lg font-semibold text-white lg:text-xl xl:text-2xl"
+            className="inline-block rounded-full bg-[#21B86E] px-6 py-2 text-lg font-semibold text-white lg:text-xl"
           >
             Sélectionner le locataire
           </Link>
