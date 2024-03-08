@@ -3,7 +3,7 @@ import ReactPlayer from 'react-player';
 export function GuidedTourVideo() {
   return (
     <ReactPlayer
-      url="/website/guided-tour.mp4"
+      url="/videos/guided-tour.mp4"
       playing={true}
       controls={false}
       loop={true}
