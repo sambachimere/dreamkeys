@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 import { getOwnerSpendings } from "@/services/client/payments-service";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate } from "@/lib/utils";
 
 type Props = {

@@ -6,20 +6,20 @@ import { Disclosure } from '@headlessui/react';
 import Link from 'next/link';
 import Image from 'next/image';
 
-import { AuthModal } from '@/components/UI/Modal/auth-modal';
-import { Input } from '@/components/UI/input';
-import { Button } from '@/components/UI/button';
-import { AvatarImage, AvatarFallback, Avatar } from '@/components/UI/avatar';
-import { useToast } from '@/components/UI/use-toast';
+import { AuthModal } from '@/components/ui/custom/modals/auth-modal';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { AvatarImage, AvatarFallback, Avatar } from '@/components/ui/avatar';
+import { useToast } from '@/components/ui/use-toast';
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from '@/components/UI/popover';
-import { MenuIcon } from '@/components/UI/svgs';
-import { AvatarComp } from '@/components/UI/avatar-comp';
+} from '@/components/ui/popover';
+import { MenuIcon } from '@/components/ui/custom/svgs/menu-icon';
+import { AvatarComp } from '@/components/ui/custom/avatar-comp';
 
-import Logo from '@/public/logo.png';
+import Logo from '@/public/logos/logo.png';
 import MagnifyingGlassDark from '@/public/icons/magnifying-glass-dark.png';
 
 import { getPropertyByReference } from '@/services/client/properties-service';

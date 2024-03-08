@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
-import { ContactModal } from "@/components/UI/Modal/contact-modal";
+import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
 
 export default function Page() {
   const [openContactModal, setOpenContactModal] = useState(false);

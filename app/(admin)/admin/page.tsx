@@ -1,10 +1,10 @@
-import Link from "next/link";
-import Image from "next/image";
-import { Suspense } from "react";
+import Link from 'next/link';
+import Image from 'next/image';
+import { Suspense } from 'react';
 
-import Messages from "@/app/(admin)/admin/messages";
+import Messages from '@/app/(admin)/admin/messages';
 
-import Logo from "@/public/logo.png";
+import Logo from '@/public/logos/logo.png';
 
 export default function Page() {
   return (
@@ -27,7 +27,7 @@ export default function Page() {
             className="mr-2 h-4 w-4 transition-transform group-hover:-translate-x-1"
           >
             <polyline points="15 18 9 12 15 6" />
-          </svg>{" "}
+          </svg>{' '}
           Retour
         </Link>
 
@@ -60,7 +60,9 @@ export default function Page() {
               placeholder="••••••••"
               required
             />
-            <button className="bg-greenDK mb-2 rounded px-4 py-2 text-white">Connexion</button>
+            <button className="bg-greenDK mb-2 rounded px-4 py-2 text-white">
+              Connexion
+            </button>
 
             <Suspense>
               <Messages />

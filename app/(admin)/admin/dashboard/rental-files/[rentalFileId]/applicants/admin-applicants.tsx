@@ -12,10 +12,10 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from '@/components/UI/table';
-import { DeleteModal } from '@/components/UI/Modal/DeleteModal';
-import { useToast } from '@/components/UI/use-toast';
-import { AdminDossierLocatifCard } from '@/app/(admin)/components/rental-files/admin-dossier-locatif-card';
+} from '@/components/ui/table';
+import { DeleteModal } from '@/components/ui/custom/modals/delete-modal';
+import { useToast } from '@/components/ui/use-toast';
+import { AdminDossierLocatifCard } from '@/components/views/rental-files/admin/admin-dossier-locatif-card';
 
 import { deleteTenantById } from '@/services/client/tenant-service';
 import { deleteGuarantorById } from '@/services/client/guarantor-service';

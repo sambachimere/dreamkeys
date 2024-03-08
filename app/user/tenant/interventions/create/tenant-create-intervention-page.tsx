@@ -19,7 +19,7 @@ import { MediaWithDescription } from "@/types/database/MediaWithDescription";
 import { getIncidentIconByType } from "@/lib/InterventionUtils";
 import { classNames } from "@/lib/classNames";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
-import { useToast } from "@/components/UI/use-toast";
+import { useToast } from "@/components/ui/use-toast";
 
 const INITIAL_INTERVENTION_FORM: Intervention["Insert"] = {
   property_id: 0,

@@ -1,26 +1,36 @@
-"use client";
+'use client';
 
-import { cn } from "@/lib/utils";
-import { useOwnerOnboardingStore } from "@/stores/owner-onboarding-store";
-import { useWebsiteStore } from "@/stores/website-store";
-import { DreamKeysServicesStates, DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
+import { cn } from '@/lib/utils';
+import { useOwnerOnboardingStore } from '@/stores/owner-onboarding-store';
+import { useWebsiteStore } from '@/stores/website-store';
+import {
+  DreamKeysServicesStates,
+  DreamKeysOffers,
+} from '@/types/database/dreamkeys-services-types';
 
 export function OwnerOnboardingProjectStepTwo() {
-  const [ownerOnboardingProjectInfos, toggleOffer] = useOwnerOnboardingStore((state) => [
-    state.ownerOnboardingProjectInfos,
-    state.toggleOffer,
-  ]);
+  const [ownerOnboardingProjectInfos, toggleOffer] = useOwnerOnboardingStore(
+    (state) => [state.ownerOnboardingProjectInfos, state.toggleOffer],
+  );
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 pb-32 text-blackDK lg:min-h-[calc(100vh-5rem)] lg:py-20 lg:pb-0 xl:py-16 2xl:px-0">
+    <div className="text-blackDK mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 pb-32 lg:min-h-[calc(100vh-5rem)] lg:py-20 lg:pb-0 xl:py-16 2xl:px-0">
       <div className="mb-5 space-y-5 text-center text-4xl font-semibold lg:text-5xl">
         <h1 className="">Choisissez l'offre qui vous convient</h1>
         <h2 className="text-[#04A357] underline">Mise en location</h2>
       </div>
       <div className="grid gap-5 lg:grid-cols-2 lg:gap-10">
         <DreamkeysOffer
-          onClickOffer={() => toggleOffer(DreamKeysOffers.RENTAL, DreamKeysServicesStates.STANDARD)}
-          selected={ownerOnboardingProjectInfos.rental_offer === DreamKeysServicesStates.STANDARD}
+          onClickOffer={() =>
+            toggleOffer(
+              DreamKeysOffers.RENTAL,
+              DreamKeysServicesStates.STANDARD,
+            )
+          }
+          selected={
+            ownerOnboardingProjectInfos.rental_offer ===
+            DreamKeysServicesStates.STANDARD
+          }
           percent="75"
           offerName="Mise en location"
           services={
@@ -41,10 +51,15 @@ export function OwnerOnboardingProjectStepTwo() {
           }
         />
         <DreamkeysOffer
-          onClickOffer={() => toggleOffer(DreamKeysOffers.RENTAL, DreamKeysServicesStates.PREMIUM)}
+          onClickOffer={() =>
+            toggleOffer(DreamKeysOffers.RENTAL, DreamKeysServicesStates.PREMIUM)
+          }
           premiumFormula
           offerName="Mise en location"
-          selected={ownerOnboardingProjectInfos.rental_offer === DreamKeysServicesStates.PREMIUM}
+          selected={
+            ownerOnboardingProjectInfos.rental_offer ===
+            DreamKeysServicesStates.PREMIUM
+          }
           percent="100"
           services={
             <>
@@ -65,7 +80,7 @@ export function OwnerOnboardingProjectStepTwo() {
               />
               <Service
                 classNames="text-md md:text-lg py-4"
-                text="Mise en avant via des publicités. 
+                text="Mise en avant via des publicités.
                 Donc plus de choix entre les candidatures."
                 premium
               />
@@ -95,26 +110,28 @@ function DreamkeysOffer({
   return (
     <div
       className={cn(
-        "group rounded-[26px] border-[4px] border-transparent hover:border-[4px] hover:border-[#04A357] hover:bg-[#F5FFF9]",
-        selected ? "border-[4px] border-[#04A357] bg-[#F5FFF9]" : "",
+        'group rounded-[26px] border-[4px] border-transparent hover:border-[4px] hover:border-[#04A357] hover:bg-[#F5FFF9]',
+        selected ? 'border-[4px] border-[#04A357] bg-[#F5FFF9]' : '',
       )}
       onClick={onClickOffer}
     >
-      <div className="flex h-full cursor-pointer flex-col items-center rounded-[26px] border-2 py-5 text-blackDK group-hover:border-transparent">
+      <div className="text-blackDK flex h-full cursor-pointer flex-col items-center rounded-[26px] border-2 py-5 group-hover:border-transparent">
         <div className="w-full px-5 pb-5 pt-10 md:px-10 lg:pb-10 lg:pt-10">
           <div className="flex items-center justify-around">
             <div className="space-y-3 text-center">
               <p
-                className={`mx-auto w-fit font-medium lg:text-lg ${!premiumFormula ? "bg-blackDK text-white" : "bg-[#04A357] text-white"} rounded-lg px-2 py-1`}
+                className={`mx-auto w-fit font-medium lg:text-lg ${!premiumFormula ? 'bg-blackDK text-white' : 'bg-[#04A357] text-white'} rounded-lg px-2 py-1`}
               >
-                {!premiumFormula ? "Standard" : "Premium"}
+                {!premiumFormula ? 'Standard' : 'Premium'}
               </p>
               <p className="text-xl font-semibold lg:text-2xl">{offerName}</p>
             </div>
-            <div className="h-20 w-[1px] bg-blackDK" />
+            <div className="bg-blackDK h-20 w-[1px]" />
             <div className="space-y-3 text-center">
               <p className="text-2xl font-semibold lg:text-3xl">{percent}%</p>
-              <p className="mt-2 text-center text-lg md:text-xl">d'un mois de loyer</p>
+              <p className="mt-2 text-center text-lg md:text-xl">
+                d'un mois de loyer
+              </p>
             </div>
           </div>
         </div>
@@ -142,7 +159,7 @@ function Service({
   return (
     <div
       className={`items-center gap-5 space-y-2  sm:flex sm:space-y-0 ${classNames} ${
-        premium && !premiumFormula ? "opacity-20" : "opacity-100"
+        premium && !premiumFormula ? 'opacity-20' : 'opacity-100'
       }`}
     >
       {premium ? (
@@ -150,7 +167,7 @@ function Service({
           Premium
         </p>
       ) : standard ? (
-        <p className="w-[75px] min-w-[75px] rounded-lg bg-blackDK px-2 py-1 text-center text-sm font-normal text-white md:text-sm">
+        <p className="bg-blackDK w-[75px] min-w-[75px] rounded-lg px-2 py-1 text-center text-sm font-normal text-white md:text-sm">
           Standard
         </p>
       ) : null}

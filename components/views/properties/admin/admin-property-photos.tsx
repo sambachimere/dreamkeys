@@ -10,7 +10,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import { PropertyPhoto } from "@/types/database/Properties/property-medias/PropertyPhoto";
 import { HandlePropertyPhotosGET } from "@/app/api/admin/handle-property-photos/route";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 
 export type AdminPropertyPhotosProps = {};
 export function AdminPropertyPhotos({}: AdminPropertyPhotosProps) {

@@ -6,13 +6,13 @@ import Link from "next/link";
 import { ClockIcon, CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
 
 import { classNames } from "@/lib/classNames";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate, calculateAge } from "@/lib/utils";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
-import { ConfirmationModal } from "@/components/UI/Modal/confirmation-modal";
+import { ConfirmationModal } from "@/components/ui/custom/modals/confirmation-modal";
 import { updateApplicationStatus } from "@/services/client/application-service";
 import { getPropertyBySlug, updateProperties } from "@/services/client/properties-service";
-import { toast } from "@/components/UI/use-toast";
+import { toast } from "@/components/ui/use-toast";
 import { useRouter, useParams } from "next/navigation";
 
 export function Application({ userId, application, applicationsByProperty }) {

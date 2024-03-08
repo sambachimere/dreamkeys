@@ -3,8 +3,8 @@
 import { useState } from 'react';
 import Image from 'next/image';
 
-import { Slider } from '@/components/UI/slider';
-import { Input } from '@/components/UI/input';
+import { Slider } from '@/components/ui/slider';
+import { Input } from '@/components/ui/input';
 
 import LogoNoBG from '@/public/logos/logo-no-bg.png';
 import { formatNumber } from '@/lib/utils';

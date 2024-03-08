@@ -1,14 +1,25 @@
-"use client";
+'use client';
 
-import { Fragment, useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
-import { Dialog, Transition } from "@headlessui/react";
-import { Bars3Icon, XMarkIcon, CircleStackIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
-import { HomeIcon, KeyIcon, UserIcon, WrenchScrewdriverIcon, Cog6ToothIcon } from "@heroicons/react/24/solid";
+import { Fragment, useEffect, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname, useRouter } from 'next/navigation';
+import { Dialog, Transition } from '@headlessui/react';
+import {
+  Bars3Icon,
+  XMarkIcon,
+  CircleStackIcon,
+  ChevronRightIcon,
+} from '@heroicons/react/24/outline';
+import {
+  HomeIcon,
+  KeyIcon,
+  UserIcon,
+  WrenchScrewdriverIcon,
+  Cog6ToothIcon,
+} from '@heroicons/react/24/solid';
 
-import Logo from "@/public/logo.png";
+import Logo from '@/public/logos/logo.png';
 import {
   LucideIconHandshake,
   SVGTenantHome,
@@ -16,46 +27,78 @@ import {
   SVGTenantApplicants,
   SVGTenantPartners,
   NavSVGIncident,
-} from "@/public/svg-icons";
+} from '@/components/ui/custom/svgs/svg-icons';
 
-import { LinkingPerkModal } from "@/components/UI/Modal/LinkingPerkModal";
-import { QuestionModal } from "@/components/UI/Modal/QuestionModal";
-import { Button } from "@/components/UI/button";
-import { Dialog as ShadcnDialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/UI/dialog";
+import { LinkingPerkModal } from '@/components/ui/custom/modals/linking-perk-modal';
+import { QuestionModal } from '@/components/ui/custom/modals/question-modal';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog as ShadcnDialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
-import { updateUserProfileByUserId } from "@/services/client/profile-service";
-import { useProfilesStore } from "@/stores/ProfilesStore";
-import { createClient } from "@/lib/supabase/client";
-import { Database } from "@/types/database/schema";
-import { UserTypes } from "@/types/database/UserTypes";
-import { TenantHeader } from "./tenant-header";
-import { TenantSlideOver } from "./tenant-slide-over";
-import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
+import { updateUserProfileByUserId } from '@/services/client/profile-service';
+import { useProfilesStore } from '@/stores/ProfilesStore';
+import { createClient } from '@/lib/supabase/client';
+import { Database } from '@/types/database/schema';
+import { UserTypes } from '@/types/database/UserTypes';
+import { TenantHeader } from '@/components/views/tenant/tenant-header';
+import { TenantSlideOver } from '@/components/views/tenant/tenant-slide-over';
+import {
+  LayoutSlideOverTabs,
+  useLayoutSlideOverStore,
+} from '@/stores/layout-slide-over-store';
 
 const navigation = [
-  { name: "Accueil", href: "/user/tenant", icon: HomeIcon, current: true },
-  { name: "Candidatures", href: "/user/tenant/applications", icon: KeyIcon, current: false },
-  { name: "Dossier locatif", href: "/user/tenant/applicants", icon: UserIcon, current: false },
-  { name: "Mes Incidents", href: "/user/tenant/interventions", icon: WrenchScrewdriverIcon, current: false },
+  { name: 'Accueil', href: '/user/tenant', icon: HomeIcon, current: true },
   {
-    name: "Nos partenaires",
-    href: "/user/tenant/partners",
+    name: 'Candidatures',
+    href: '/user/tenant/applications',
+    icon: KeyIcon,
+    current: false,
+  },
+  {
+    name: 'Dossier locatif',
+    href: '/user/tenant/applicants',
+    icon: UserIcon,
+    current: false,
+  },
+  {
+    name: 'Mes Incidents',
+    href: '/user/tenant/interventions',
+    icon: WrenchScrewdriverIcon,
+    current: false,
+  },
+  {
+    name: 'Nos partenaires',
+    href: '/user/tenant/partners',
     icon: LucideIconHandshake,
     current: false,
   },
 ];
 
 function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
+  return classes.filter(Boolean).join(' ');
 }
 
-export function TenantDashboardLayout({ children, session, applications, lastValidatedApplication }) {
+export function TenantDashboardLayout({
+  children,
+  session,
+  applications,
+  lastValidatedApplication,
+}) {
   const { toggleTenantTab } = useLayoutSlideOverStore();
   const router = useRouter();
   const supabase = createClient();
   const pathname = usePathname();
 
-  const [userProfile, fetchUserProfile] = useProfilesStore((state) => [state.userProfile, state.fetchUserProfile]);
+  const [userProfile, fetchUserProfile] = useProfilesStore((state) => [
+    state.userProfile,
+    state.fetchUserProfile,
+  ]);
 
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -77,7 +120,10 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
   useEffect(() => {
     const firstVisit = userProfile?.first_visit_second_dashboard;
     const userType = userProfile?.type;
-    const firstTenantDashboardVisit = firstVisit && userType === UserTypes.OWNER && pathname.includes("/user/tenant");
+    const firstTenantDashboardVisit =
+      firstVisit &&
+      userType === UserTypes.OWNER &&
+      pathname.includes('/user/tenant');
 
     if (firstTenantDashboardVisit) {
       setFirstVisitDialog(true);
@@ -101,7 +147,7 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
     if (!userProfile?.onboarding_completed) {
       router.push(userProfile?.current_create_property_page);
     } else {
-      router.push("/user/owner");
+      router.push('/user/owner');
     }
   }
 
@@ -124,16 +170,16 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
         userId: userProfile?.profile_id,
         updateParams: {
           ...userProfile,
-          last_active_dashboard: "tenant",
+          last_active_dashboard: 'tenant',
         },
       });
 
       await supabase.auth.signOut();
 
-      router.push("/");
+      router.push('/');
       // router.refresh();
     } catch (error) {
-      alert("Erreur lors de la mise à jour du dashboard actif");
+      alert('Erreur lors de la mise à jour du dashboard actif');
       console.warn(error);
     }
   }
@@ -143,7 +189,9 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
       <TenantHeader
         userProfile={userProfile}
         setSidebarOpen={() => setSidebarOpen(true)}
-        openNotificationsTab={() => toggleTenantTab(LayoutSlideOverTabs.NOTIFICATIONS)}
+        openNotificationsTab={() =>
+          toggleTenantTab(LayoutSlideOverTabs.NOTIFICATIONS)
+        }
         openHelpTab={() => toggleTenantTab(LayoutSlideOverTabs.HELP)}
         openProfileTab={() => toggleTenantTab(LayoutSlideOverTabs.PROFILE)}
       />
@@ -151,7 +199,11 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
       <div>
         <div>
           <Transition.Root show={sidebarOpen} as={Fragment}>
-            <Dialog as="div" className="relative z-50 lg:hidden" onClose={setSidebarOpen}>
+            <Dialog
+              as="div"
+              className="relative z-50 lg:hidden"
+              onClose={setSidebarOpen}
+            >
               <Transition.Child
                 as={Fragment}
                 enter="transition-opacity ease-linear duration-300"
@@ -185,28 +237,53 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                       leaveTo="opacity-0"
                     >
                       <div className="absolute left-full top-0 flex w-16 justify-center pt-5">
-                        <button type="button" className="-m-2.5 p-2.5" onClick={() => setSidebarOpen(false)}>
+                        <button
+                          type="button"
+                          className="-m-2.5 p-2.5"
+                          onClick={() => setSidebarOpen(false)}
+                        >
                           <span className="sr-only">Close sidebar</span>
-                          <XMarkIcon className="h-6 w-6 text-white" aria-hidden="true" />
+                          <XMarkIcon
+                            className="h-6 w-6 text-white"
+                            aria-hidden="true"
+                          />
                         </button>
                       </div>
                     </Transition.Child>
                     {/* Sidebar component, swap this element with another sidebar if you like */}
                     <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-[#F7F7F7] px-6 pb-4 pt-5">
-                      <Link href="/" className="flex h-16 shrink-0 items-center">
-                        <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
+                      <Link
+                        href="/"
+                        className="flex h-16 shrink-0 items-center"
+                      >
+                        <Image
+                          src={Logo}
+                          alt="Logo DreamKeys"
+                          className="w-52"
+                        />
                       </Link>
                       <nav className="flex flex-1 flex-col">
-                        <ul role="list" className="flex flex-1 flex-col gap-y-7">
+                        <ul
+                          role="list"
+                          className="flex flex-1 flex-col gap-y-7"
+                        >
                           <li>
                             <ul role="list" className="-mx-2 space-y-1">
                               {navigation
-                                .filter((item) => (!lastValidatedApplication ? item.href !== "/user/tenant/interventions" : true))
+                                .filter((item) =>
+                                  !lastValidatedApplication
+                                    ? item.href !== '/user/tenant/interventions'
+                                    : true,
+                                )
                                 .map((item) => (
                                   <li
                                     key={item.name}
                                     className={classNames(
-                                      applications.length === 0 && item.href === "/user/tenant/interventions" ? "hidden" : "",
+                                      applications.length === 0 &&
+                                        item.href ===
+                                          '/user/tenant/interventions'
+                                        ? 'hidden'
+                                        : '',
                                     )}
                                   >
                                     <div
@@ -222,8 +299,8 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                                       //   "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold  leading-normal",
                                       // )}
                                       className={classNames(
-                                        item.href === pathname && "bg-white",
-                                        "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
+                                        item.href === pathname && 'bg-white',
+                                        'text-blackDK group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-white',
                                       )}
                                     >
                                       <item.icon
@@ -232,7 +309,11 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                                         //   item.href === pathname ? "text-greenDK" : "text-gray-400 group-hover:text-greenDK",
                                         //   "h-6 w-6 shrink-0",
                                         // )}
-                                        className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
+                                        className={classNames(
+                                          'h-6 w-6 shrink-0',
+                                          item.href === pathname &&
+                                            'text-blackDK',
+                                        )}
                                         aria-hidden="true"
                                       />
                                       {item.name}
@@ -251,19 +332,21 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                             </ul>
                           </li>
 
-                          <li className="mt-auto border-t-[0.5px] border-t-blackDK pt-4">
+                          <li className="border-t-blackDK mt-auto border-t-[0.5px] pt-4">
                             <div
                               onClick={() => {
-                                router.push("/user/tenant/edit");
+                                router.push('/user/tenant/edit');
                                 setSidebarOpen(false);
                               }}
                               className={`${
-                                pathname === "/user/tenant/edit" ? "bg-white" : ""
-                              } border-top group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK`}
+                                pathname === '/user/tenant/edit'
+                                  ? 'bg-white'
+                                  : ''
+                              } border-top text-blackDK group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal`}
                             >
                               <Cog6ToothIcon
                                 // className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
-                                className="h-6 w-6 shrink-0 text-blackDK "
+                                className="text-blackDK h-6 w-6 shrink-0 "
                                 aria-hidden="true"
                               />
                               Mes préférences
@@ -298,23 +381,34 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                   <li>
                     <ul role="list" className="-mx-2 space-y-2">
                       {navigation
-                        .filter((item) => (!lastValidatedApplication ? item.href !== "/user/tenant/interventions" : true))
+                        .filter((item) =>
+                          !lastValidatedApplication
+                            ? item.href !== '/user/tenant/interventions'
+                            : true,
+                        )
                         .map((item) => (
                           <li
                             key={item.name}
                             className={classNames(
-                              applications.length === 0 && item.href === "/user/tenant/interventions" ? "hidden" : "",
+                              applications.length === 0 &&
+                                item.href === '/user/tenant/interventions'
+                                ? 'hidden'
+                                : '',
                             )}
                           >
                             <Link
                               href={item.href}
                               className={classNames(
-                                item.href === pathname && "bg-white font-semibold text-blackDK",
-                                "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
+                                item.href === pathname &&
+                                  'text-blackDK bg-white font-semibold',
+                                'text-blackDK group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-white',
                               )}
                             >
                               <item.icon
-                                className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
+                                className={classNames(
+                                  'h-6 w-6 shrink-0',
+                                  item.href === pathname && 'text-blackDK',
+                                )}
                                 aria-hidden="true"
                               />
                               {item.name}
@@ -353,13 +447,15 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                       //   pathname === "/user/tenant/edit" ? "bg-gray-50 text-greenDK" : ""
                       // } border-top group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK`}
                       className={classNames(
-                        pathname === "/user/owner/edit/notifications" ? "bg-white text-blackDK" : "hover:bg-white",
-                        "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
+                        pathname === '/user/owner/edit/notifications'
+                          ? 'text-blackDK bg-white'
+                          : 'hover:bg-white',
+                        'text-blackDK group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal',
                       )}
                     >
                       <Cog6ToothIcon
                         // className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
-                        className="h-6 w-6 shrink-0 text-blackDK"
+                        className="text-blackDK h-6 w-6 shrink-0"
                         aria-hidden="true"
                       />
                       Mes préférences
@@ -401,7 +497,7 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
               </button>
             </div> */}
 
-            <main className={`${menuOpen ? "blur-sm" : ""}`}>
+            <main className={`${menuOpen ? 'blur-sm' : ''}`}>
               <div className="pt-[65px]">{children}</div>
             </main>
           </div>
@@ -424,10 +520,15 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
             }}
           />
         )}
-        <ShadcnDialog open={firstVisitDialog} onOpenChange={() => setFirstVisitDialog(false)}>
+        <ShadcnDialog
+          open={firstVisitDialog}
+          onOpenChange={() => setFirstVisitDialog(false)}
+        >
           <DialogContent className=" flex flex-col items-center">
             <DialogHeader className="text-greenDK">
-              <DialogTitle className="text-center text-xl">Bienvenue sur votre dashboard locataire</DialogTitle>
+              <DialogTitle className="text-center text-xl">
+                Bienvenue sur votre dashboard locataire
+              </DialogTitle>
             </DialogHeader>
             <div className="text-center">
               {/* <p>
@@ -437,7 +538,11 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
             </p> */}
             </div>
             <DialogFooter>
-              <Button type="submit" onClick={() => setFirstVisitDialog(false)} className="rounded-full">
+              <Button
+                type="submit"
+                onClick={() => setFirstVisitDialog(false)}
+                className="rounded-full"
+              >
                 Poursuivre
               </Button>
             </DialogFooter>

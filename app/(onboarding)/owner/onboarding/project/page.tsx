@@ -1,10 +1,10 @@
-import Image from "next/image";
+import Image from 'next/image';
 
-import ProjectStepTwo from "@/public/onboarding-owner/step-2.webp";
+import WomanInBedWithTablet from '@/public/images/woman-in-bed-with-tablet.webp';
 
 export default function Page() {
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 text-blackDK lg:min-h-[calc(100vh-5rem)] lg:flex-row lg:gap-10 lg:py-10 2xl:px-0">
+    <div className="text-blackDK mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 lg:min-h-[calc(100vh-5rem)] lg:flex-row lg:gap-10 lg:py-10 2xl:px-0">
       <div className="space-y-5 lg:space-y-10">
         <div className="space-y-5 font-semibold lg:space-y-10">
           <p className="text-2xl lg:text-3xl">Étape 2</p>
@@ -14,12 +14,17 @@ export default function Page() {
         </div>
         <div className="text-md max-w-3xl space-y-5 text-justify md:text-lg lg:space-y-10 lg:text-xl">
           <p>
-            Enfin, vous choisissez les offres qui vous conviennent le mieux. Vous pourrez ensuite définir votre tarification et
-            publier votre annonce.
+            Enfin, vous choisissez les offres qui vous conviennent le mieux.
+            Vous pourrez ensuite définir votre tarification et publier votre
+            annonce.
           </p>
         </div>
       </div>
-      <Image src={ProjectStepTwo} alt="Projet illustration - Onboarding owner - step 2" className="" />
+      <Image
+        src={WomanInBedWithTablet}
+        alt="Woman in bed with tablet - Projet illustration - Onboarding owner - step 2"
+        className=""
+      />
     </div>
   );
 }

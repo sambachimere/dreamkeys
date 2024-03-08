@@ -15,22 +15,22 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '@/components/UI/carousel';
-import { GeoSearch } from '@/components/UI/geo-search';
-import { ProvenSuccess } from '@/components/views/proven-success';
-import { GuidedTourVideo } from '@/components/UI/custom/website/guided-tour-video';
-import { StyledLink } from '@/components/UI/styled-link';
-import { Input } from '@/components/UI/input';
-import { Slider } from '@/components/UI/slider';
+} from '@/components/ui/carousel';
+import { GeoSearch } from '@/components/ui/custom/geo-search';
+import { ProvenSuccess } from '@/components/views/website/proven-success';
+import { GuidedTourVideo } from '@/components/ui/custom/website/guided-tour-video';
+import { StyledLink } from '@/components/ui/custom/styled-link';
+import { Input } from '@/components/ui/input';
+import { Slider } from '@/components/ui/slider';
 import { VerticalOwnerBenefitsList } from '@/components/views/website/vertical-owner-benefits-list';
-import { OwnerApplicationFeatures } from '@/components/views/owner-application-features';
-import { AuthModal } from '@/components/UI/Modal/auth-modal';
+import { OwnerApplicationFeatures } from '@/components/views/website/owner-application-features';
+import { AuthModal } from '@/components/ui/custom/modals/auth-modal';
 import { Faq } from '@/components/views/website/faq';
 
 import TrustpilotStars from '@/public/logos/trustpilot-stars.svg';
 import DreamKeysGreyLogo from '@/public/logos/grey-dreamkeys.svg';
-import TenantTestimonial from '@/public/tenant-testimonial.png';
-import HouseInMountain from '@/public/house-in-mountain.png';
+import TenantTestimonial from '@/public/images/tenant-testimonial.png';
+import HouseInMountain from '@/public/images/house-in-mountain.png';
 import DreamKeysMapPinLogo from '@/public/logos/dreamkeys-map-pin.svg';
 
 import { useWebsiteStore } from '@/stores/website-store';

@@ -1,4 +1,4 @@
-import { ListItem } from '@/components/UI/list-item';
+import { ListItem } from '@/components/ui/custom/list-item';
 
 export function VerticalOwnerBenefitsList() {
   return (

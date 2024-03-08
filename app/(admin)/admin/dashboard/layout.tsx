@@ -1,7 +1,7 @@
 import { redirect } from 'next/navigation';
 
 import { AdminDashboardLayout } from '@/app/(admin)/admin/dashboard/admin-dashboard-layout';
-import { Toaster } from '@/components/UI/toaster';
+import { Toaster } from '@/components/ui/toaster';
 
 import { getSession } from '@/services/server/auth-service';
 

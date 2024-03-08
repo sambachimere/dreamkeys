@@ -5,12 +5,15 @@ import {
   MagnifyingGlassIcon,
   PlusIcon,
   TrashIcon,
-} from "@heroicons/react/24/outline";
+} from '@heroicons/react/24/outline';
 
-import { MediaWithDescription, MediaWithDescriptionAndFile } from "@/types/database/MediaWithDescription";
-import { DOCUMENTS_MEDIAS_STATIC_DATA } from "@/lib/PropertyManagementTransferUtils";
-import { ChangeEvent, useState } from "react";
-import { MediaPreview } from "@/components/UI/MediaPreview";
+import {
+  MediaWithDescription,
+  MediaWithDescriptionAndFile,
+} from '@/types/database/MediaWithDescription';
+import { DOCUMENTS_MEDIAS_STATIC_DATA } from '@/lib/PropertyManagementTransferUtils';
+import { ChangeEvent, useState } from 'react';
+import { MediaPreview } from '@/components/ui/custom/media-preview';
 
 export type DocumentData = {
   documents: MediaWithDescription[];
@@ -46,14 +49,16 @@ export function UploadDocumentMediaFile({
       return _tmpMedia;
     });
 
-    console.log("_handleDocumentMediasUpload", _tmpMedias);
+    console.log('_handleDocumentMediasUpload', _tmpMedias);
     setTmpMedias(_tmpMedias);
     onDocumentUpload?.(_tmpMedias);
     onDocumentChange?.(_tmpMedias);
   }
 
   function handleDocumentMediasDelete(deletedMedia: MediaWithDescription) {
-    const _tmpMediaIndex = tmpMedias?.findIndex((media) => media.filepath === deletedMedia.filepath);
+    const _tmpMediaIndex = tmpMedias?.findIndex(
+      (media) => media.filepath === deletedMedia.filepath,
+    );
 
     if (_tmpMediaIndex > -1) {
       tmpMedias?.splice(_tmpMediaIndex, 1);
@@ -68,29 +73,37 @@ export function UploadDocumentMediaFile({
   return (
     <div className="rounded-[8px] border">
       <div className="flex flex-col items-center gap-4 p-5 sm:flex-row sm:justify-around">
-        <div className="flex w-[150px] flex-col items-center">{staticData.SVGIcon}</div>
+        <div className="flex w-[150px] flex-col items-center">
+          {staticData.SVGIcon}
+        </div>
 
         <div className="flex flex-col gap-3 px-10 text-center sm:w-2/3 sm:px-0 sm:text-left">
           <p className="text-lg">{staticData.documentName}</p>
 
           <div className="mb-5 text-sm sm:w-[700px] md:text-base">
             {documentData?.status === true ? (
-              <div className="flex items-center space-x-2 text-greenDK">
-                <CheckIcon className="h-6 w-6 text-greenDK" aria-hidden="true" />
+              <div className="text-greenDK flex items-center space-x-2">
+                <CheckIcon
+                  className="text-greenDK h-6 w-6"
+                  aria-hidden="true"
+                />
                 <p>Envoyé</p>
               </div>
             ) : (
-              <div className="flex items-center space-x-2 text-orangeDK">
-                <ExclamationCircleIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
+              <div className="text-orangeDK flex items-center space-x-2">
+                <ExclamationCircleIcon
+                  className="text-orangeDK h-6 w-6"
+                  aria-hidden="true"
+                />
                 <p>Merci d'uploader la/les pièce(s).</p>
               </div>
             )}
           </div>
         </div>
         <div className="flex flex-col items-center space-y-2 text-center sm:w-[300px] sm:pr-10">
-          <div className="relative flex h-full w-full items-center justify-center hover:text-greenDK">
+          <div className="hover:text-greenDK relative flex h-full w-full items-center justify-center">
             <label
-              className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-grayDK p-3 text-center"
+              className="border-grayDK flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed p-3 text-center"
               htmlFor="update_id_input"
             >
               <CloudArrowUpIcon className="h-10 w-10" aria-hidden="true" />
@@ -110,24 +123,28 @@ export function UploadDocumentMediaFile({
 
       {(documentData?.documents?.length || tmpMedias.length) > 0 && (
         <div className="grid grid-cols-2 gap-3 px-5 py-5">
-          {(documentData?.documents.length > 0 ? documentData?.documents : tmpMedias)?.map(
-            (documentMedia: MediaWithDescription, index: number) => (
-              <div
-                key={`identity_card_medias-${documentMedia.filepath}$-${index}}`}
-                className="flex items-center justify-between rounded-[8px] border-[0.5px] border-grayDK px-5 py-5"
+          {(documentData?.documents.length > 0
+            ? documentData?.documents
+            : tmpMedias
+          )?.map((documentMedia: MediaWithDescription, index: number) => (
+            <div
+              key={`identity_card_medias-${documentMedia.filepath}$-${index}}`}
+              className="border-grayDK flex items-center justify-between rounded-[8px] border-[0.5px] px-5 py-5"
+            >
+              {/* <img src={documentMedia.filepath} alt={documentMedia.filepath} className="w-[100px]" /> */}
+              <MediaPreview mediaWithDescriptions={[documentMedia]} />
+              <button
+                onClick={() => handleDocumentMediasDelete(documentMedia)}
+                className="text-orangeDK flex items-center space-x-2"
               >
-                {/* <img src={documentMedia.filepath} alt={documentMedia.filepath} className="w-[100px]" /> */}
-                <MediaPreview mediaWithDescriptions={[documentMedia]} />
-                <button
-                  onClick={() => handleDocumentMediasDelete(documentMedia)}
-                  className="flex items-center space-x-2 text-orangeDK"
-                >
-                  <TrashIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
-                  <p>Supprimer</p>
-                </button>
-              </div>
-            ),
-          )}
+                <TrashIcon
+                  className="text-orangeDK h-6 w-6"
+                  aria-hidden="true"
+                />
+                <p>Supprimer</p>
+              </button>
+            </div>
+          ))}
         </div>
       )}
     </div>

@@ -7,8 +7,8 @@ import Link from "next/link";
 import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
 
 import { InfosStatusBadge } from "@/components/views/properties/infos-status-badge";
-import { useToast } from "@/components/UI/use-toast";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
+import { useToast } from "@/components/ui/use-toast";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 import { formatDate, calculateAge } from "@/lib/utils";
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";

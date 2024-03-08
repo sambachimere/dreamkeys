@@ -8,7 +8,7 @@ import { UppyUploader } from "../../uppy-uploader";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 import { RoomType } from "@/types/database/Properties/RoomType";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 import ReactPlayer from "react-player";

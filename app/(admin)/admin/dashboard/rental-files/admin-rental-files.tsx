@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { AdminRentalFileCard } from '@/app/(admin)/components/rental-files/admin-rental-file-card';
+import { AdminRentalFileCard } from '@/components/views/rental-files/admin/admin-rental-file-card';
 
 export const AdminRentalFiles = ({ tenantFiles }) => {
   return (

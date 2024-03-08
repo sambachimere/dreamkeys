@@ -1,13 +1,18 @@
-"use client";
+'use client';
 
-import { useRouter } from "next/navigation";
-import { SVGTenant } from "@/public/svg-icons";
-import Link from "next/link";
-import { ChevronRightIcon } from "@heroicons/react/24/outline";
-import { UserIcon, PlusCircleIcon } from "@heroicons/react/24/solid";
-import { classNames } from "@/lib/classNames";
+import { useRouter } from 'next/navigation';
+import { SVGTenant } from '@/components/ui/custom/svgs/svg-icons';
+import Link from 'next/link';
+import { ChevronRightIcon } from '@heroicons/react/24/outline';
+import { UserIcon, PlusCircleIcon } from '@heroicons/react/24/solid';
+import { classNames } from '@/lib/classNames';
 
-export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications }) => {
+export const TenantHomePage = ({
+  tenantFile,
+  tenants,
+  userProfile,
+  applications,
+}) => {
   const router = useRouter();
 
   return (
@@ -19,12 +24,19 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
 
         {applications?.length > 0 ? (
           <Link href="/user/tenant/applications" className="w-fit">
-            <p className="w-fit rounded-full bg-pinkDK px-5 py-3 text-center text-lg text-white">Voir mes candidatures</p>
+            <p className="w-fit rounded-full bg-pinkDK px-5 py-3 text-center text-lg text-white">
+              Voir mes candidatures
+            </p>
           </Link>
         ) : (
-          <div className={classNames("mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK")}>
+          <div
+            className={classNames(
+              'mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK',
+            )}
+          >
             <h2 className="text-md">
-              Vous n'avez pas de candidatures en cours. Pour débuter votre recherche,{" "}
+              Vous n'avez pas de candidatures en cours. Pour débuter votre
+              recherche,{' '}
               <a
                 href="/appartements"
                 target="_blank"
@@ -49,15 +61,27 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
             <div className="text-md flex w-full flex-col space-y-5 rounded-[22px] border-[2px] border-[#E1E1E1] p-7 sm:text-lg md:w-2/4 xl:w-1/4">
               <div className="flex flex-col">
                 <h3 className="font-semibold">Composition de la location</h3>
-                <p>{tenantFile?.rental_composition ? tenantFile?.rental_composition : "À compléter"}</p>
+                <p>
+                  {tenantFile?.rental_composition
+                    ? tenantFile?.rental_composition
+                    : 'À compléter'}
+                </p>
               </div>
               <div className="flex flex-col">
                 <h3 className="font-semibold"> Emménagement souhaité</h3>
-                <p>{tenantFile?.prefered_move_in_timescope ? tenantFile?.prefered_move_in_timescope : "À compléter"}</p>
+                <p>
+                  {tenantFile?.prefered_move_in_timescope
+                    ? tenantFile?.prefered_move_in_timescope
+                    : 'À compléter'}
+                </p>
               </div>
               <div className="flex flex-col">
                 <h3 className="font-semibold">Durée souhaitée</h3>
-                <p>{tenantFile?.prefered_rental_duration ? tenantFile?.prefered_rental_duration : "À compléter"}</p>
+                <p>
+                  {tenantFile?.prefered_rental_duration
+                    ? tenantFile?.prefered_rental_duration
+                    : 'À compléter'}
+                </p>
               </div>
               <Link
                 href="/user/tenant/applicants"
@@ -94,11 +118,19 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                             key={tenant.tenant_id}
                             className="flex w-full items-center gap-4 overflow-x-auto border-b p-4 text-sm"
                           >
-                            <p className="w-full">{tenant.tenant_type ? tenant.tenant_type : "/"}</p>
                             <p className="w-full">
-                              {tenant.firstname && tenant.lastname ? tenant.firstname + " " + tenant.lastname : "/"}
+                              {tenant.tenant_type ? tenant.tenant_type : '/'}
                             </p>
-                            <p className="w-full">{tenant.professional_situation ? tenant.professional_situation : "/"}</p>
+                            <p className="w-full">
+                              {tenant.firstname && tenant.lastname
+                                ? tenant.firstname + ' ' + tenant.lastname
+                                : '/'}
+                            </p>
+                            <p className="w-full">
+                              {tenant.professional_situation
+                                ? tenant.professional_situation
+                                : '/'}
+                            </p>
                             <div className="flex w-full items-center justify-items-start space-x-3 text-pinkDK">
                               <p className="text-lg font-semibold">!</p>
                               {/* <p>{tenant.number_of_incomplete_documents} documents à compléter</p> */}
@@ -107,7 +139,11 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                             <div className="w-full">
                               <button
                                 className="rounded-full bg-pinkDK px-4 py-2 text-white"
-                                onClick={() => router.push(`/user/tenant/applicants/${tenant.tenant_id}?guarantor=false`)}
+                                onClick={() =>
+                                  router.push(
+                                    `/user/tenant/applicants/${tenant.tenant_id}?guarantor=false`,
+                                  )
+                                }
                               >
                                 Compléter
                               </button>
@@ -122,14 +158,22 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                                 key={guarantor.guarantor_id}
                                 className="flex w-full items-center gap-4 overflow-x-auto border-b p-4 text-sm"
                               >
-                                <p className="w-full">{guarantor.guarantor_type ? guarantor.guarantor_type : "/"}</p>
                                 <p className="w-full">
-                                  {guarantor.firstname && guarantor.lastname
-                                    ? guarantor.firstname + " " + guarantor.lastname
-                                    : "/"}
+                                  {guarantor.guarantor_type
+                                    ? guarantor.guarantor_type
+                                    : '/'}
                                 </p>
                                 <p className="w-full">
-                                  {guarantor.professional_situation ? guarantor.professional_situation : "/"}
+                                  {guarantor.firstname && guarantor.lastname
+                                    ? guarantor.firstname +
+                                      ' ' +
+                                      guarantor.lastname
+                                    : '/'}
+                                </p>
+                                <p className="w-full">
+                                  {guarantor.professional_situation
+                                    ? guarantor.professional_situation
+                                    : '/'}
                                 </p>
                                 <div className="flex w-full items-center justify-items-start space-x-3 text-pinkDK">
                                   <p className="text-lg font-semibold">!</p>
@@ -140,7 +184,9 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                                   <button
                                     className="rounded-full bg-pinkDK px-4 py-2 text-white"
                                     onClick={() =>
-                                      router.push(`/user/tenant/applicants/${guarantor.guarantor_id}?guarantor=true`)
+                                      router.push(
+                                        `/user/tenant/applicants/${guarantor.guarantor_id}?guarantor=true`,
+                                      )
                                     }
                                   >
                                     Compléter
@@ -166,21 +212,30 @@ export function ConditionnalApplicationTextLegacy({ tenantFileIsComplete }) {
   return (
     <div
       className={classNames(
-        "mb-8 rounded-md border-l-8 p-4 shadow-shadowDK",
-        `${tenantFileIsComplete ? "border-greenDK" : "border-pinkDK"}`,
+        'mb-8 rounded-md border-l-8 p-4 shadow-shadowDK',
+        `${tenantFileIsComplete ? 'border-greenDK' : 'border-pinkDK'}`,
       )}
     >
       {tenantFileIsComplete ? (
         <h2 className="text-md">
-          Vous n'avez pas de candidatures en cours. Pour débuter votre recherche,{" "}
-          <a href="/appartements" target="_blank" rel="noopener noreferrer" className="text-greenDK underline hover:no-underline">
+          Vous n'avez pas de candidatures en cours. Pour débuter votre
+          recherche,{' '}
+          <a
+            href="/appartements"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-greenDK underline hover:no-underline"
+          >
             cliquez-ici !
           </a>
         </h2>
       ) : (
         <h2 className="text-md">
-          Vous pourrez candidater après la validation de votre{" "}
-          <Link href="/user/tenant/applicants" className="text-pinkDK underline hover:no-underline">
+          Vous pourrez candidater après la validation de votre{' '}
+          <Link
+            href="/user/tenant/applicants"
+            className="text-pinkDK underline hover:no-underline"
+          >
             dossier
           </Link>
         </h2>

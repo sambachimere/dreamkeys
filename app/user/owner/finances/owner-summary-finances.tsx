@@ -1,37 +1,58 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { DateRange } from "react-day-picker";
-import { startOfYear, addDays, format } from "date-fns";
+import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { DateRange } from 'react-day-picker';
+import { startOfYear, addDays, format } from 'date-fns';
 
-import { ChevronDownIcon, ChevronUpIcon, Cog6ToothIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  Cog6ToothIcon,
+  MagnifyingGlassIcon,
+} from '@heroicons/react/24/outline';
 
-import { getOwnerMonthlyGainsByProperty, getOwnerMonthlySpendingsByProperty } from "@/services/client/payments-service";
-import { usePaymentsStore } from "@/stores/PaymentsStore";
-import { getUserProperties, Properties } from "@/services/client/properties-service";
-import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
-import { Linechart } from "@/components/UI/line-chart";
-import { PaymentStatus, PaymentTypes } from "@/types/database/Payment";
-import { getValidatedApplicationForProperty, getPaymentsByApplicationIdByPeriod } from "@/services/client/application-service";
+import {
+  getOwnerMonthlyGainsByProperty,
+  getOwnerMonthlySpendingsByProperty,
+} from '@/services/client/payments-service';
+import { usePaymentsStore } from '@/stores/PaymentsStore';
+import {
+  getUserProperties,
+  Properties,
+} from '@/services/client/properties-service';
+import { SUPABASE_PUBLIC_STORAGE_URL } from '@/lib/supabase';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Linechart } from '@/components/ui/custom/line-chart';
+import { PaymentStatus, PaymentTypes } from '@/types/database/Payment';
+import {
+  getValidatedApplicationForProperty,
+  getPaymentsByApplicationIdByPeriod,
+} from '@/services/client/application-service';
 
-import { DatePickerWithRange } from "@/components/UI/DatePickerWithRange";
-import { Comboboxes } from "../../../../components/UI/comboboxes";
-import { formatDate, formatYearMonth } from "@/lib/utils";
+import { DatePickerWithRange } from '@/components/ui/custom/date-picker-with-range';
+import { formatDate, formatYearMonth } from '@/lib/utils';
 
 type Props = {
   user: any;
 };
 
 export function OwnerSummaryFinances({ user }: Props) {
-  const [properties, setProperties] = useState<Properties["Row"][]>([]);
+  const [properties, setProperties] = useState<Properties['Row'][]>([]);
 
-  const [userMonthlyProfitsByPeriod, fetchUserMonthlyProfitsByPeriod] = usePaymentsStore((state) => [
-    state.userMonthlyProfitsByPeriod,
-    state.fetchUserMonthlyProfitsByPeriod,
-  ]);
+  const [userMonthlyProfitsByPeriod, fetchUserMonthlyProfitsByPeriod] =
+    usePaymentsStore((state) => [
+      state.userMonthlyProfitsByPeriod,
+      state.fetchUserMonthlyProfitsByPeriod,
+    ]);
 
   const [date, setDate] = useState<DateRange | undefined>({
     from: startOfYear(new Date()),
@@ -50,29 +71,37 @@ export function OwnerSummaryFinances({ user }: Props) {
 
   useEffect(() => {
     // console.log("date:", date);
-    const startDate = date?.from?.toISOString().split("T")[0];
-    const endDate = date?.to?.toISOString().split("T")[0];
+    const startDate = date?.from?.toISOString().split('T')[0];
+    const endDate = date?.to?.toISOString().split('T')[0];
 
     const fetchData = async () => {
-      const data = await fetchUserMonthlyProfitsByPeriod({ userId: user.id, startDate: startDate, endDate: endDate });
+      const data = await fetchUserMonthlyProfitsByPeriod({
+        userId: user.id,
+        startDate: startDate,
+        endDate: endDate,
+      });
     };
     fetchData().catch(console.error);
   }, [date]);
 
   useEffect(() => {
-    console.log("userMonthlyProfitsByPeriod: ", userMonthlyProfitsByPeriod);
+    console.log('userMonthlyProfitsByPeriod: ', userMonthlyProfitsByPeriod);
   }, [userMonthlyProfitsByPeriod]);
 
   async function initalLoad() {
-    const startDate = date?.from?.toISOString().split("T")[0];
-    const endDate = date?.to?.toISOString().split("T")[0];
-    await fetchUserMonthlyProfitsByPeriod({ userId: user.id, startDate: startDate, endDate: endDate });
+    const startDate = date?.from?.toISOString().split('T')[0];
+    const endDate = date?.to?.toISOString().split('T')[0];
+    await fetchUserMonthlyProfitsByPeriod({
+      userId: user.id,
+      startDate: startDate,
+      endDate: endDate,
+    });
   }
 
   async function retrieveOwnerProperties() {
     const _properties = await getUserProperties({ userId: user.id });
     if (!_properties) {
-      return console.warn("No property retrieved");
+      return console.warn('No property retrieved');
     }
     setProperties(_properties);
   }
@@ -81,10 +110,10 @@ export function OwnerSummaryFinances({ user }: Props) {
   const downloadFile = ({ data, fileName, fileType }) => {
     const blob = new Blob([data], { type: fileType });
 
-    const a = document.createElement("a");
+    const a = document.createElement('a');
     a.download = fileName;
     a.href = window.URL.createObjectURL(blob);
-    const clickEvt = new MouseEvent("click", {
+    const clickEvt = new MouseEvent('click', {
       view: window,
       bubbles: true,
       cancelable: true,
@@ -95,28 +124,35 @@ export function OwnerSummaryFinances({ user }: Props) {
 
   const exportToCsv = (e) => {
     e.preventDefault();
-    let headers = ["Mois,Bénéfice"];
+    let headers = ['Mois,Bénéfice'];
 
-    const _userMonthlyProfitsByPeriod = userMonthlyProfitsByPeriod.map((item) => {
-      const monthName = new Date(item.date).toLocaleString("fr-FR", { month: "long" });
-      return {
-        month: monthName.charAt(0).toUpperCase() + monthName.slice(1),
-        profit: item.total_profit,
-      };
-    });
+    const _userMonthlyProfitsByPeriod = userMonthlyProfitsByPeriod.map(
+      (item) => {
+        const monthName = new Date(item.date).toLocaleString('fr-FR', {
+          month: 'long',
+        });
+        return {
+          month: monthName.charAt(0).toUpperCase() + monthName.slice(1),
+          profit: item.total_profit,
+        };
+      },
+    );
 
-    let userMonthlyProfitsByPeriodCsv = _userMonthlyProfitsByPeriod.reduce((acc, _userMonthlyProfit) => {
-      const { month, profit } = _userMonthlyProfit;
-      acc.push([month, profit].join(","));
-      return acc;
-    }, []);
+    let userMonthlyProfitsByPeriodCsv = _userMonthlyProfitsByPeriod.reduce(
+      (acc, _userMonthlyProfit) => {
+        const { month, profit } = _userMonthlyProfit;
+        acc.push([month, profit].join(','));
+        return acc;
+      },
+      [],
+    );
 
     // console.log("userMonthlyProfitsByPeriodCsv: ", userMonthlyProfitsByPeriodCsv);
 
     downloadFile({
-      data: [...headers, ...userMonthlyProfitsByPeriodCsv].join("\n"),
-      fileName: "synthese-des-benefices.csv",
-      fileType: "text/csv",
+      data: [...headers, ...userMonthlyProfitsByPeriodCsv].join('\n'),
+      fileName: 'synthese-des-benefices.csv',
+      fileType: 'text/csv',
     });
   };
 
@@ -129,14 +165,20 @@ export function OwnerSummaryFinances({ user }: Props) {
             <DatePickerWithRange date={date} setDate={setDate} />
           </div>
 
-          <button onClick={exportToCsv} className="hidden rounded-full bg-greenDK px-4 py-2 text-white sm:flex">
+          <button
+            onClick={exportToCsv}
+            className="bg-greenDK hidden rounded-full px-4 py-2 text-white sm:flex"
+          >
             Télécharger le récapitulatif .csv
           </button>
         </div>
         <Linechart benefitsSummaryData={userMonthlyProfitsByPeriod} />
         {/* <ProfitChart data={chartData} /> */}
       </div>
-      <button onClick={exportToCsv} className="rounded-full bg-greenDK px-4 py-2 text-white sm:hidden">
+      <button
+        onClick={exportToCsv}
+        className="bg-greenDK rounded-full px-4 py-2 text-white sm:hidden"
+      >
         Télécharger le récapitulatif .csv
       </button>
       <div>
@@ -172,11 +214,11 @@ function PropertySummaryFinances({ property }) {
     [PaymentTypes.MONTHLY_PAYMENT]: 5,
   };
   const paymentTypesColors = {
-    [PaymentTypes.MANAGEMENT_FEES]: "bg-[#3D3D3D]/[.1]",
-    [PaymentTypes.DIAGNOSTICS]: "bg-[#3D3D3D]/[.4]",
-    [PaymentTypes.INVENTORY]: "bg-[#3D3D3D]/[.7]",
-    [PaymentTypes.INTERVENTION]: "bg-[#3D3D3D]",
-    [PaymentTypes.MONTHLY_PAYMENT]: "bg-[#00b28e]/[.2]",
+    [PaymentTypes.MANAGEMENT_FEES]: 'bg-[#3D3D3D]/[.1]',
+    [PaymentTypes.DIAGNOSTICS]: 'bg-[#3D3D3D]/[.4]',
+    [PaymentTypes.INVENTORY]: 'bg-[#3D3D3D]/[.7]',
+    [PaymentTypes.INTERVENTION]: 'bg-[#3D3D3D]',
+    [PaymentTypes.MONTHLY_PAYMENT]: 'bg-[#00b28e]/[.2]',
   };
   const [validatedApplication, setValidatedApplication] = useState<any>(null);
   const [groupedPayments, setGroupedPayments] = useState<any>([]);
@@ -192,21 +234,27 @@ function PropertySummaryFinances({ property }) {
       ownerId: property.owner_id,
     })) as any;
 
-    console.log("PropertySummaryFinances -> validated application", _validateApplication);
+    console.log(
+      'PropertySummaryFinances -> validated application',
+      _validateApplication,
+    );
 
     if (!_validateApplication) {
-      return console.warn("No validated application retrieved");
+      return console.warn('No validated application retrieved');
     }
 
     const _paymentsByPeriod = await getPaymentsByApplicationIdByPeriod({
       applicationId: _validateApplication?.application_id,
       startDate: _validateApplication?.application_rental_start_date,
-      endDate: _validateApplication?.application_rental_end_date || new Date().toISOString(),
+      endDate:
+        _validateApplication?.application_rental_end_date ||
+        new Date().toISOString(),
     });
 
     // console.log("PropertySummaryFinances -> payments by period", _paymentsByPeriod);
-    const groupedPaymentsWithTotals = groupPaymentsByMonthAndYear(_paymentsByPeriod);
-    console.log("groupedPaymentsWithTotals: ", groupedPaymentsWithTotals);
+    const groupedPaymentsWithTotals =
+      groupPaymentsByMonthAndYear(_paymentsByPeriod);
+    console.log('groupedPaymentsWithTotals: ', groupedPaymentsWithTotals);
 
     // console.log(groupedPayments);
 
@@ -216,7 +264,7 @@ function PropertySummaryFinances({ property }) {
 
   function groupPaymentsByMonthAndYear(payments) {
     const grouped = payments?.reduce((acc, payment) => {
-      const yearMonth = `${payment.payment_year}-${String(payment.payment_month).padStart(2, "0")}`;
+      const yearMonth = `${payment.payment_year}-${String(payment.payment_month).padStart(2, '0')}`;
       if (!acc[yearMonth]) {
         acc[yearMonth] = [];
       }
@@ -232,21 +280,21 @@ function PropertySummaryFinances({ property }) {
           payment.jsxInfos = {
             name: payment.payment_type,
             color: paymentTypesColors[payment.payment_type],
-            textColor: "text-white",
+            textColor: 'text-white',
           };
           break;
         case PaymentTypes.INVENTORY:
           payment.jsxInfos = {
             name: payment.payment_type,
             color: paymentTypesColors[payment.payment_type],
-            textColor: "text-white",
+            textColor: 'text-white',
           };
           break;
         case PaymentTypes.DIAGNOSTICS:
           payment.jsxInfos = {
             name: payment.payment_type,
             color: paymentTypesColors[payment.payment_type],
-            textColor: "text-white",
+            textColor: 'text-white',
           };
           break;
         case PaymentTypes.MANAGEMENT_FEES:
@@ -265,7 +313,10 @@ function PropertySummaryFinances({ property }) {
     const totals =
       grouped &&
       Object.keys(grouped).map((yearMonth) => {
-        const totalAmount = grouped[yearMonth].reduce((sum, payment) => sum + payment.payment_amount, 0);
+        const totalAmount = grouped[yearMonth].reduce(
+          (sum, payment) => sum + payment.payment_amount,
+          0,
+        );
         return {
           yearMonth,
           totalAmount,
@@ -284,14 +335,16 @@ function PropertySummaryFinances({ property }) {
             <div className="flex items-center justify-between text-lg sm:text-xl">
               <p className="">Statut des paiements: </p>
 
-              <div className="h-fit w-fit rounded-full border border-greenDK px-4 py-2 text-center text-lg text-greenDK">
+              <div className="border-greenDK text-greenDK h-fit w-fit rounded-full border px-4 py-2 text-center text-lg">
                 <p>{monthlyPaymentsStatus?.status}</p>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="h-8 w-1 bg-greenDK sm:h-full" />
-              <p className="text-lg leading-none">{monthlyPaymentsStatus?.note}</p>
+              <div className="bg-greenDK h-8 w-1 sm:h-full" />
+              <p className="text-lg leading-none">
+                {monthlyPaymentsStatus?.note}
+              </p>
             </div>
           </div>
         );
@@ -307,7 +360,9 @@ function PropertySummaryFinances({ property }) {
 
             <div className="flex items-center gap-2">
               <div className="h-8 w-1 bg-blue-500 sm:h-full" />
-              <p className="text-lg leading-none">{monthlyPaymentsStatus?.note}</p>
+              <p className="text-lg leading-none">
+                {monthlyPaymentsStatus?.note}
+              </p>
             </div>
           </div>
         );
@@ -323,7 +378,9 @@ function PropertySummaryFinances({ property }) {
 
             <div className="flex items-center gap-2">
               <div className="h-8 w-1 bg-blue-500 sm:h-full" />
-              <p className="text-lg leading-none">{monthlyPaymentsStatus?.note}</p>
+              <p className="text-lg leading-none">
+                {monthlyPaymentsStatus?.note}
+              </p>
             </div>
           </div>
         );
@@ -332,14 +389,16 @@ function PropertySummaryFinances({ property }) {
           <div className="mx-7 mb-7 flex flex-col justify-between gap-2 sm:m-7 sm:w-1/2">
             <div className="flex items-center justify-between text-lg sm:text-xl">
               <p className="">Statut des paiements: </p>
-              <div className="h-fit w-fit rounded-full border border-orangeDK px-4 py-2 text-center text-lg text-orangeDK">
+              <div className="border-orangeDK text-orangeDK h-fit w-fit rounded-full border px-4 py-2 text-center text-lg">
                 <p>Aucuns</p>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
-              <div className="h-8 w-1 bg-orangeDK sm:h-full" />
-              <p className="text-lg leading-none">Aucunes transactions effectuées à ce jour.</p>
+              <div className="bg-orangeDK h-8 w-1 sm:h-full" />
+              <p className="text-lg leading-none">
+                Aucunes transactions effectuées à ce jour.
+              </p>
             </div>
           </div>
         );
@@ -347,11 +406,13 @@ function PropertySummaryFinances({ property }) {
   }
 
   return (
-    <div className={`rounded-[8px] border ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}>
+    <div
+      className={`rounded-[8px] border ${property?.gainsByPropertyByPeriod?.length > 0 ? 'pb-7' : ''}`}
+    >
       <div>
         <div
           className={`flex flex-col justify-between sm:flex-row  ${
-            property?.gainsByPropertyByPeriod?.length > 0 ? "border-b" : ""
+            property?.gainsByPropertyByPeriod?.length > 0 ? 'border-b' : ''
           }`}
         >
           <Link
@@ -361,7 +422,8 @@ function PropertySummaryFinances({ property }) {
             className="w-full border-r"
           >
             <div className="flex flex-col gap-3 p-7 sm:flex-row sm:gap-7">
-              {property?.property_medias && property?.property_medias[0]?.image_filepath ? (
+              {property?.property_medias &&
+              property?.property_medias[0]?.image_filepath ? (
                 <Image
                   src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`}
                   alt={property.property_medias[0].description}
@@ -370,17 +432,26 @@ function PropertySummaryFinances({ property }) {
                   className="w-full sm:h-52 sm:w-1/3"
                 />
               ) : (
-                <div className="flex w-full flex-col items-center border p-7 text-center text-grayDK sm:w-1/3">
-                  <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
-                  <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
+                <div className="text-grayDK flex w-full flex-col items-center border p-7 text-center sm:w-1/3">
+                  <Cog6ToothIcon
+                    className="text-grayDK h-9 w-9 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-xl">
+                    Annonce en cours de création par DreamKeys
+                  </h3>
                 </div>
               )}
               <div className="sm:space-y-1">
-                <p className="text-lg text-greenDK sm:text-xl">{property.address}</p>
+                <p className="text-greenDK text-lg sm:text-xl">
+                  {property.address}
+                </p>
                 <p className="text-lg sm:text-xl">
                   {property.surface}m2 - {property.rent}€
                 </p>
-                <p className="text-lg text-grayDK sm:text-xl">{property.floor}</p>
+                <p className="text-grayDK text-lg sm:text-xl">
+                  {property.floor}
+                </p>
               </div>
             </div>
           </Link>
@@ -394,9 +465,15 @@ function PropertySummaryFinances({ property }) {
             <div className="flex flex-col items-start gap-2 p-7 text-lg sm:flex-row sm:items-center sm:text-2xl">
               <h3 className="">Location</h3>
               <p className="text-greenDK underline">
-                du {formatDate(validatedApplication?.application_rental_start_date)} au{" "}
+                du{' '}
+                {formatDate(
+                  validatedApplication?.application_rental_start_date,
+                )}{' '}
+                au{' '}
                 {validatedApplication?.application_rental_end_date
-                  ? formatDate(validatedApplication?.application_rental_end_date)
+                  ? formatDate(
+                      validatedApplication?.application_rental_end_date,
+                    )
                   : formatDate(Date.now())}
               </p>
 
@@ -413,22 +490,31 @@ function PropertySummaryFinances({ property }) {
               <div className="flex flex-col justify-center sm:flex-row sm:gap-3">
                 <div className="flex w-full overflow-x-auto">
                   {groupedPayments?.map((payments, i) => (
-                    <div key={`gainsByPropertyByMonth-${i}`} className="flex flex-col items-center gap-1">
+                    <div
+                      key={`gainsByPropertyByMonth-${i}`}
+                      className="flex flex-col items-center gap-1"
+                    >
                       {/* <div key={`gainsByPropertyByMonth-${i}`}> */}
                       {payments.payments
-                        ?.sort((a, b) => paymentTypeOrder[a.payment_type] - paymentTypeOrder[b.payment_type])
+                        ?.sort(
+                          (a, b) =>
+                            paymentTypeOrder[a.payment_type] -
+                            paymentTypeOrder[b.payment_type],
+                        )
                         .map((payment) => (
                           <div
                             key={`${payment.payment_id}-${i}}`}
                             className={`${payment.jsxInfos.color} ${payment.jsxInfos.textColor} flex w-52 items-center justify-center p-3 text-center`}
-                            style={{ height: `${Math.round((payment.payment_amount / payments.totalAmount) * 100)}%` }}
+                            style={{
+                              height: `${Math.round((payment.payment_amount / payments.totalAmount) * 100)}%`,
+                            }}
                           >
                             <div key={payment.payment_amount}>
                               <p>{payment.payment_amount}€</p>
                             </div>
                           </div>
                         ))}
-                      <div className="mx-2 my-1 w-52 text-center text-grayDK">
+                      <div className="text-grayDK mx-2 my-1 w-52 text-center">
                         <p>{formatYearMonth(payments.yearMonth)}</p>
                       </div>
                     </div>
@@ -436,12 +522,19 @@ function PropertySummaryFinances({ property }) {
                 </div>
 
                 <div className="mt-5 flex w-fit flex-col gap-1 sm:mt-0">
-                  {Object.entries(paymentTypeOrder).map(([paymentType, order]) => (
-                    <div key={paymentType} className="flex items-center gap-2">
-                      <div className={`h-5 w-7 ${paymentTypesColors[paymentType]} rounded-[2px]`} />
-                      <p className="sm:whitespace-nowrap">{paymentType}</p>
-                    </div>
-                  ))}
+                  {Object.entries(paymentTypeOrder).map(
+                    ([paymentType, order]) => (
+                      <div
+                        key={paymentType}
+                        className="flex items-center gap-2"
+                      >
+                        <div
+                          className={`h-5 w-7 ${paymentTypesColors[paymentType]} rounded-[2px]`}
+                        />
+                        <p className="sm:whitespace-nowrap">{paymentType}</p>
+                      </div>
+                    ),
+                  )}
                 </div>
               </div>
 
@@ -453,9 +546,15 @@ function PropertySummaryFinances({ property }) {
                 <h3 className="underline">Afficher le détail des versements</h3>
                 {/* {property.displayPaymentsDetails ? ( */}
                 {showPaymentsDetails ? (
-                  <ChevronUpIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <ChevronUpIcon
+                    className="h-5 w-5 shrink-0"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <ChevronDownIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <ChevronDownIcon
+                    className="h-5 w-5 shrink-0"
+                    aria-hidden="true"
+                  />
                 )}
               </div>
 
@@ -465,22 +564,46 @@ function PropertySummaryFinances({ property }) {
                   <Table>
                     <TableHeader className="text-md bg-gray-200">
                       <TableRow className="hover:bg-gray-200">
-                        <TableHead className="text-center font-semibold text-[#646464]">Date</TableHead>
-                        <TableHead className="text-center font-semibold text-[#646464]">Montant</TableHead>
-                        <TableHead className="text-center font-semibold text-[#646464]">Compte bénéficiaire</TableHead>
-                        <TableHead className="text-center font-semibold text-[#646464]">Type</TableHead>
-                        <TableHead className="text-center font-semibold text-[#646464]">Note</TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">
+                          Date
+                        </TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">
+                          Montant
+                        </TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">
+                          Compte bénéficiaire
+                        </TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">
+                          Type
+                        </TableHead>
+                        <TableHead className="text-center font-semibold text-[#646464]">
+                          Note
+                        </TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {groupedPayments
                         ?.flatMap((group) => group.payments)
-                        .sort((a, b) => new Date(b.payment_date).getTime() - new Date(a.payment_date).getTime())
+                        .sort(
+                          (a, b) =>
+                            new Date(b.payment_date).getTime() -
+                            new Date(a.payment_date).getTime(),
+                        )
                         .map((payment, i) => (
-                          <TableRow className="hover:bg-gray-50" key={`${payment.payment_id}-${i}`}>
-                            <TableCell className="font-semibold">{formatDate(payment.payment_date)}</TableCell>
+                          <TableRow
+                            className="hover:bg-gray-50"
+                            key={`${payment.payment_id}-${i}`}
+                          >
+                            <TableCell className="font-semibold">
+                              {formatDate(payment.payment_date)}
+                            </TableCell>
                             <TableCell>{payment.payment_amount}€</TableCell>
-                            <TableCell>{payment.payment_beneficiary_account?.account_owner}</TableCell>
+                            <TableCell>
+                              {
+                                payment.payment_beneficiary_account
+                                  ?.account_owner
+                              }
+                            </TableCell>
                             <TableCell>{payment.payment_type}</TableCell>
                             <TableCell>{payment.payment_note}</TableCell>
                           </TableRow>

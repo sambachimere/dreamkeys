@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
 
 import { MinusCircleIcon, PlusCircleIcon } from "@heroicons/react/24/outline";
 
-import { GeoSearch } from "@/components/UI/geo-search";
-import { Table, TableBody, TableCell, TableRow } from "@/components/UI/table";
-import { Card } from "@/components/UI/card";
-import { Switch } from "@/components/UI/switch";
+import { GeoSearch } from "@/components/ui/custom/geo-search";
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { Card } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
 import { AdminPropertyPhotos } from "@/components/views/properties/admin/admin-property-photos";
 import { AdminPropertyVirtualVisit } from "@/components/views/properties/admin/admin-property-virtual-visit";
 import { AdminPropertyPlans } from "@/components/views/properties/admin/admin-property-plans";

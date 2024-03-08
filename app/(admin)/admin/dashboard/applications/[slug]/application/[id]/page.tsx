@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { AdminApplicationCard } from '@/app/(admin)/components/applications/admin-application-card';
+import { AdminApplicationCard } from '@/components/views/applications/admin/admin-application-card';
 
 import { getApplicationById } from '@/services/admin/application-service';
 

@@ -12,7 +12,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import { HandlePropertyVirtualVisitsGET } from "@/app/api/admin/handle-property-virtual-visits/route";
 import { PropertyVirtualVisit } from "@/types/database/Properties/property-medias/PropertyVirtualVisit";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 import { RoomType } from "@/types/database/Properties/RoomType";
 
 export type AdminPropertyVirtualVisitProps = {};

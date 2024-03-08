@@ -1,15 +1,15 @@
-import { RoomIconMap } from "@/lib/properties/room-icons/room-icon";
-import { cn } from "@/lib/utils";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { PropertyVideo } from "@/types/database/Properties/property-medias/PropertyVideo";
-import { VideoOrigin } from "@/types/database/Properties/property-medias/VideoOrigin";
-import { RoomType } from "@/types/database/Properties/RoomType";
-import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
-import { ChevronUpIcon } from "@heroicons/react/24/solid";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { ReactPhotoSphereViewer } from "react-photo-sphere-viewer";
-import ReactPlayer from "react-player";
-import PulseLoader from "react-spinners/PulseLoader";
+import { RoomIconMap } from '@/lib/properties/room-icons/room-icon';
+import { cn } from '@/lib/utils';
+import { usePropertiesStore } from '@/stores/PropertiesStore';
+import { PropertyVideo } from '@/types/database/Properties/property-medias/PropertyVideo';
+import { VideoOrigin } from '@/types/database/Properties/property-medias/VideoOrigin';
+import { RoomType } from '@/types/database/Properties/RoomType';
+import { PublicMediaFile } from '@/types/database/storage/public-media-storage';
+import { ChevronUpIcon } from '@heroicons/react/24/solid';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ReactPhotoSphereViewer } from 'react-photo-sphere-viewer';
+import ReactPlayer from 'react-player';
+import PulseLoader from 'react-spinners/PulseLoader';
 
 type VideoViewerNavigationItem = {
   filePath: string;
@@ -23,8 +23,14 @@ export type VideoViewerProps = {
   isError?: boolean;
   isLoading?: boolean;
 };
-export function VideoViewer({ videos = [], isError = false, isLoading = false }: VideoViewerProps) {
-  const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
+export function VideoViewer({
+  videos = [],
+  isError = false,
+  isLoading = false,
+}: VideoViewerProps) {
+  const [selectedProperty] = usePropertiesStore((state) => [
+    state.selectedProperty,
+  ]);
   const [currentVideo, setCurrentVideo] = useState(null);
   const [showMobileNavigation, setShowMobileNavigation] = useState(false);
 
@@ -91,8 +97,8 @@ export function VideoViewer({ videos = [], isError = false, isLoading = false }:
               },
             },
           }}
-          width={"100%"}
-          height={"100%"}
+          width={'100%'}
+          height={'100%'}
         />
       </div>
     );
@@ -112,14 +118,15 @@ export function VideoViewer({ videos = [], isError = false, isLoading = false }:
 
   const VideosNavigation = useCallback(() => {
     return videosNavigation.map((video) => {
-      const _Icon = () => RoomIconMap[video.type] ?? RoomIconMap[RoomType.Other];
+      const _Icon = () =>
+        RoomIconMap[video.type] ?? RoomIconMap[RoomType.Other];
 
       return (
         <button
           key={`video-navigation-${video.url}`}
           className={cn(
-            "grid w-full grid-cols-[1fr_4fr] items-center gap-2 text-center",
-            isCurrentVideoUrl(video.url) ? "fill-greenDK text-greenDK" : "",
+            'grid w-full grid-cols-[1fr_4fr] items-center gap-2 text-center',
+            isCurrentVideoUrl(video.url) ? 'fill-greenDK text-greenDK' : '',
           )}
           onClick={() => changeVideo(video.url)}
         >
@@ -159,9 +166,18 @@ export function VideoViewer({ videos = [], isError = false, isLoading = false }:
       </nav>
 
       <div className="video-mobile-navigation-toggler absolute bottom-0 z-[100] h-8 w-36 lg:hidden">
-        <button className="flex w-full items-center justify-center gap-2" onClick={() => setShowMobileNavigation(true)}>
-          <div className="h-6 w-6">{RoomIconMap[currentNavigationItem?.type] || RoomIconMap[RoomType.Other]}</div>
-          <p className="w-full">{currentNavigationItem?.description || currentNavigationItem?.filePath}</p>
+        <button
+          className="flex w-full items-center justify-center gap-2"
+          onClick={() => setShowMobileNavigation(true)}
+        >
+          <div className="h-6 w-6">
+            {RoomIconMap[currentNavigationItem?.type] ||
+              RoomIconMap[RoomType.Other]}
+          </div>
+          <p className="w-full">
+            {currentNavigationItem?.description ||
+              currentNavigationItem?.filePath}
+          </p>
           <div className="absolute -right-6">
             <ChevronUpIcon className="h-4 w-4" />
           </div>

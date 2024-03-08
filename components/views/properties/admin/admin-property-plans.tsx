@@ -10,7 +10,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import { PropertyPlan } from "@/types/database/Properties/property-medias/PropertyPlan";
 import { HandlePropertyPlansGET } from "@/app/api/admin/handle-property-plans/route";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 
 export type AdminPropertyPlansProps = {};
 export function AdminPropertyPlans({}: AdminPropertyPlansProps) {

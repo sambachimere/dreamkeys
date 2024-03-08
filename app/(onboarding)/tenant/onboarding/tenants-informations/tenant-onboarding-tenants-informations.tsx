@@ -1,7 +1,7 @@
 "use client";
 
 import { useTenantOnboardingStore } from "@/stores/tenant-onboarding-store";
-import { TenantInformationsForm } from "@/components/UI/custom/forms/tenant-onboarding/tenant-informations-form";
+import { TenantInformationsForm } from "@/components/ui/custom/forms/tenant-onboarding/tenant-informations-form";
 
 export function TenantOnboardingTenantsInformations() {
   const [tenantOnboardingInfos, setTenantOnboardingInfos] = useTenantOnboardingStore((state) => [

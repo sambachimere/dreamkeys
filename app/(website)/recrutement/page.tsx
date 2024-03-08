@@ -2,7 +2,7 @@ import Image from 'next/image';
 
 import { HomeHeroCard } from '@/components/views/website/home-hero-card';
 
-import HeroHouse from '@/public/hero-house.webp';
+import HeroHouse from '@/public/images/hero-house.webp';
 
 export default function Page() {
   return (

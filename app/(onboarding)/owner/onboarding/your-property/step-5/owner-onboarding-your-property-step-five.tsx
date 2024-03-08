@@ -1,6 +1,6 @@
 "use client";
 
-import { Input } from "@/components/UI/input";
+import { Input } from "@/components/ui/input";
 
 export function OwnerOnboardingYourPropertyStepFive() {
   return (

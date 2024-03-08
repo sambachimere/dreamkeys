@@ -1,6 +1,6 @@
 "use client";
 
-import { Textarea } from "@/components/UI/textarea";
+import { Textarea } from "@/components/ui/textarea";
 
 export function OwnerOnboardingProjectStepFive() {
   return (

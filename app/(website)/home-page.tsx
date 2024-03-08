@@ -8,41 +8,41 @@ import { Dot } from 'lucide-react';
 
 import { ChevronRightIcon } from '@heroicons/react/20/solid';
 
-import { AuthModal } from '@/components/UI/Modal/auth-modal';
-import { ContactModal } from '@/components/UI/Modal/contact-modal';
-import { AvatarImage, AvatarFallback, Avatar } from '@/components/UI/avatar';
-import { Card } from '@/components/UI/card';
+import { AuthModal } from '@/components/ui/custom/modals/auth-modal';
+import { ContactModal } from '@/components/ui/custom/modals/contact-modal';
+import { AvatarImage, AvatarFallback, Avatar } from '@/components/ui/avatar';
+import { Card } from '@/components/ui/card';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '@/components/UI/carousel';
-import { StyledLink } from '@/components/UI/styled-link';
+} from '@/components/ui/carousel';
+import { StyledLink } from '@/components/ui/custom/styled-link';
 import { VerticalOwnerBenefitsList } from '@/components/views/website/vertical-owner-benefits-list';
-import { OwnerApplicationFeatures } from '@/components/views/owner-application-features';
-import { TenantApplicationFeatures } from '@/components/views/tenant-application-features';
+import { OwnerApplicationFeatures } from '@/components/views/website/owner-application-features';
+import { TenantApplicationFeatures } from '@/components/views/website/tenant-application-features';
 import { HomeHeroCard } from '@/components/views/website/home-hero-card';
 import { Faq } from '@/components/views/website/faq';
-import { ProvenSuccess } from '@/components/views/proven-success';
-import { GuidedTourVideo } from '@/components/UI/custom/website/guided-tour-video';
+import { ProvenSuccess } from '@/components/views/website/proven-success';
+import { GuidedTourVideo } from '@/components/ui/custom/website/guided-tour-video';
 
 import {
   getFeaturedProperties,
   getPublicPropertyPhotosFromStorage,
 } from '@/services/client/properties-service';
 
-import HeroHouse from '@/public/hero-house.webp';
+import HeroHouse from '@/public/images/hero-house.webp';
 import RedDot from '@/public/icons/red-dot.webp';
 import MagnifyingGlass from '@/public/icons/magnifying-glass.png';
 import Arrow from '@/public/icons/arrow.png';
 import Clock from '@/public/icons/clock.webp';
 import Suitcase from '@/public/icons/suitcase.webp';
-import Character from '@/public/character.webp';
+import Character from '@/public/images/character.webp';
 import TrustpilotStars from '@/public/logos/trustpilot-stars.svg';
 import DreamKeysGreyLogo from '@/public/logos/grey-dreamkeys.svg';
-import TenantTestimonial from '@/public/tenant-testimonial.png';
+import TenantTestimonial from '@/public/images/tenant-testimonial.png';
 
 import { truncateSentence } from '@/lib/utils';
 import { classNames } from '@/lib/classNames';

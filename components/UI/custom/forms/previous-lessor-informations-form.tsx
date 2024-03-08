@@ -5,10 +5,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
 
-import { Button } from "@/components/UI/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/UI/form";
-import { Input } from "@/components/UI/input";
-import { toast } from "@/components/UI/use-toast";
+import { Button } from "@/components/ui/button";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { toast } from "@/components/ui/use-toast";
 
 const formSchema = z.object({
   first_name: z.string(),

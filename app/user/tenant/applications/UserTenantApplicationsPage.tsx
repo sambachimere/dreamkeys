@@ -1,12 +1,12 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
-import { TenantApplicationSteps } from "@/components/UI/TenantApplicationSteps";
-import { classNames } from "@/lib/classNames";
-import { ContactModal } from "@/components/UI/Modal/contact-modal";
+import { TenantApplicationSteps } from '@/components/views/tenant/tenant-application-steps';
+import { classNames } from '@/lib/classNames';
+import { ContactModal } from '@/components/ui/custom/modals/contact-modal';
 import {
   ClockIcon,
   CheckCircleIcon,
@@ -16,25 +16,32 @@ import {
   CurrencyEuroIcon,
   ArrowsPointingOutIcon,
   CalendarIcon,
-} from "@heroicons/react/24/outline";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
-import { formatDate } from "@/lib/utils";
-import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { DeleteModal } from "@/components/UI/Modal/DeleteModal";
-import { toast } from "@/components/UI/use-toast";
-import { deleteApplication } from "@/services/client/application-service";
+} from '@heroicons/react/24/outline';
+import { ApplicationStatuses } from '@/types/database/ApplicationStatuses';
+import { formatDate } from '@/lib/utils';
+import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { DeleteModal } from '@/components/ui/custom/modals/delete-modal';
+import { toast } from '@/components/ui/use-toast';
+import { deleteApplication } from '@/services/client/application-service';
 
-export function UserTenantApplicationsPage({ tenantFile, applications, lastValidatedApplication }) {
+export function UserTenantApplicationsPage({
+  tenantFile,
+  applications,
+  lastValidatedApplication,
+}) {
   const router = useRouter();
 
   const [openContactModal, setOpenContactModal] = useState(false);
-  const [showDeleteApplicationModal, setShowDeleteApplicationModal] = useState(false);
+  const [showDeleteApplicationModal, setShowDeleteApplicationModal] =
+    useState(false);
 
   function displayTenantFileStatus() {
     if (tenantFile?.file_is_complete) {
       return (
         <div className="flex items-center gap-3 border p-5">
-          <p className="text-lg font-semibold">Statut de votre dossier locatif:</p>
+          <p className="text-lg font-semibold">
+            Statut de votre dossier locatif:
+          </p>
           <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-green-500 px-2 py-2 text-green-500">
             <CheckCircleIcon className="h-6" />
             <p>Complet</p>
@@ -44,7 +51,9 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
     } else {
       return (
         <div className="flex items-center gap-3 border p-5">
-          <p className="text-lg font-semibold">Statut de votre dossier locatif:</p>
+          <p className="text-lg font-semibold">
+            Statut de votre dossier locatif:
+          </p>
           <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
             <ExclamationCircleIcon className="h-6" />
             <p>Incomplet</p>
@@ -64,7 +73,7 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
       );
     } else if (application?.status === ApplicationStatuses.VALIDATED) {
       return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
+        <div className="border-greenDK text-greenDK flex h-fit w-fit items-center justify-center gap-1 rounded-full border px-2 py-2">
           <CheckCircleIcon className="h-6" />
           <p>Acceptée</p>
         </div>
@@ -80,16 +89,18 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
   }
 
   async function handleDeleteApplication(applicationId) {
-    console.log("handleDeleteApplication -> applicationId: ", applicationId);
+    console.log('handleDeleteApplication -> applicationId: ', applicationId);
     try {
-      const application = await deleteApplication({ applicationId: applicationId });
-      console.log("handleDeleteApplication -> application: ", application);
+      const application = await deleteApplication({
+        applicationId: applicationId,
+      });
+      console.log('handleDeleteApplication -> application: ', application);
 
       setShowDeleteApplicationModal(false);
 
       toast({
-        title: "Candidature supprimée",
-        description: "Votre candidature a bien été supprimée.",
+        title: 'Candidature supprimée',
+        description: 'Votre candidature a bien été supprimée.',
       });
 
       router.refresh();
@@ -97,12 +108,12 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
       console.error(err);
 
       toast({
-        title: "Erreur",
-        description: "Une erreur est survenue, veuillez réessayer.",
-        variant: "orange",
+        title: 'Erreur',
+        description: 'Une erreur est survenue, veuillez réessayer.',
+        variant: 'orange',
       });
 
-      throw new Error("Could not delete application");
+      throw new Error('Could not delete application');
     }
   }
 
@@ -112,7 +123,12 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
         <div className="flex flex-col gap-7">
           <h1 className="text-3xl font-semibold sm:text-5xl">Candidatures</h1>
           <div>
-            <a href="/appartements" target="_blank" rel="noopener" className="text-xl text-greenDK underline">
+            <a
+              href="/appartements"
+              target="_blank"
+              rel="noopener"
+              className="text-greenDK text-xl underline"
+            >
               Voir tous les appartements
             </a>
           </div>
@@ -125,7 +141,10 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
           <TenantApplicationCard application={lastValidatedApplication} />
         ) : applications?.length > 0 ? (
           applications.map((application) => (
-            <TenantApplicationCard key={`${application.application_id}-${application.properties.id}`} application={application} />
+            <TenantApplicationCard
+              key={`${application.application_id}-${application.properties.id}`}
+              application={application}
+            />
             // <div
             //   className={classNames("rounded-md shadow-shadowDK mb-8 [&>*]:p-5 flex flex-col md:flex-row")}
             //   key={`${application.application_id}-${application.properties.id}`}
@@ -198,9 +217,14 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
             // </div>
           ))
         ) : (
-          <div className={classNames("mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK")}>
+          <div
+            className={classNames(
+              'border-greenDK shadow-shadowDK mb-8 rounded-md border-l-8 p-4',
+            )}
+          >
             <h2 className="text-md">
-              Vous n'avez pas de candidatures en cours. Pour débuter votre recherche,{" "}
+              Vous n'avez pas de candidatures en cours. Pour débuter votre
+              recherche,{' '}
               <a
                 href="/appartements"
                 target="_blank"
@@ -220,7 +244,8 @@ export function UserTenantApplicationsPage({ tenantFile, applications, lastValid
 function TenantApplicationCard({ application }) {
   const router = useRouter();
   const [openContactModal, setOpenContactModal] = useState(false);
-  const [showDeleteApplicationModal, setShowDeleteApplicationModal] = useState(false);
+  const [showDeleteApplicationModal, setShowDeleteApplicationModal] =
+    useState(false);
 
   function displayApplicationStatus(application) {
     if (application?.status === ApplicationStatuses.PENDING) {
@@ -232,7 +257,7 @@ function TenantApplicationCard({ application }) {
       );
     } else if (application?.status === ApplicationStatuses.VALIDATED) {
       return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
+        <div className="border-greenDK text-greenDK flex h-fit w-fit items-center justify-center gap-1 rounded-full border px-2 py-2">
           <CheckCircleIcon className="h-6" />
           <p>Acceptée</p>
         </div>
@@ -248,16 +273,18 @@ function TenantApplicationCard({ application }) {
   }
 
   async function handleDeleteApplication(applicationId) {
-    console.log("handleDeleteApplication -> applicationId: ", applicationId);
+    console.log('handleDeleteApplication -> applicationId: ', applicationId);
     try {
-      const application = await deleteApplication({ applicationId: applicationId });
-      console.log("handleDeleteApplication -> application: ", application);
+      const application = await deleteApplication({
+        applicationId: applicationId,
+      });
+      console.log('handleDeleteApplication -> application: ', application);
 
       setShowDeleteApplicationModal(false);
 
       toast({
-        title: "Candidature supprimée",
-        description: "Votre candidature a bien été supprimée.",
+        title: 'Candidature supprimée',
+        description: 'Votre candidature a bien été supprimée.',
       });
 
       router.refresh();
@@ -265,28 +292,38 @@ function TenantApplicationCard({ application }) {
       console.error(err);
 
       toast({
-        title: "Erreur",
-        description: "Une erreur est survenue, veuillez réessayer.",
-        variant: "orange",
+        title: 'Erreur',
+        description: 'Une erreur est survenue, veuillez réessayer.',
+        variant: 'orange',
       });
 
-      throw new Error("Could not delete application");
+      throw new Error('Could not delete application');
     }
   }
 
   return (
-    <div className={classNames("mb-8 flex flex-col rounded-md shadow-shadowDK md:flex-row [&>*]:p-5")}>
+    <div
+      className={classNames(
+        'shadow-shadowDK mb-8 flex flex-col rounded-md md:flex-row [&>*]:p-5',
+      )}
+    >
       <div className="flex w-full flex-col justify-between border-b md:border-r">
         <div className="flex flex-col gap-3">
-          <h2 className="text-lg font-semibold text-greenDK">{application.properties.address}</h2>
-          <h2 className="font-semibold">Vous avez candidaté le {formatDate(application.created_at)}</h2>
+          <h2 className="text-greenDK text-lg font-semibold">
+            {application.properties.address}
+          </h2>
+          <h2 className="font-semibold">
+            Vous avez candidaté le {formatDate(application.created_at)}
+          </h2>
         </div>
 
         <div className="mt-5">
-          <p className="text-sm">En cas de question, n'hésitez pas à nous contacter.</p>
+          <p className="text-sm">
+            En cas de question, n'hésitez pas à nous contacter.
+          </p>
           <button
             onClick={() => setOpenContactModal(true)}
-            className="hidden rounded-full border border-greenDK px-4 py-2 text-greenDK sm:block"
+            className="border-greenDK text-greenDK hidden rounded-full border px-4 py-2 sm:block"
           >
             Contacter un conseiller DreamKeys
           </button>
@@ -309,10 +346,13 @@ function TenantApplicationCard({ application }) {
 
         {application?.status === ApplicationStatuses.VALIDATED ? (
           <div>
-            <p className="font-semibold text-greenDK">
-              Félicitations, vous pourrez emménager le {formatDate(application.rental_start_date)}
+            <p className="text-greenDK font-semibold">
+              Félicitations, vous pourrez emménager le{' '}
+              {formatDate(application.rental_start_date)}
             </p>
-            <p className="text-sm">Un conseillez DreamKeys vous contacter bientôt</p>
+            <p className="text-sm">
+              Un conseillez DreamKeys vous contacter bientôt
+            </p>
           </div>
         ) : null}
       </div>
@@ -320,28 +360,39 @@ function TenantApplicationCard({ application }) {
         <p className="text-lg font-semibold">Informations sur le logement</p>
         <div className="space-y-3">
           <div className="flex gap-2">
-            <HomeIcon className="h-5 w-5 text-greenDK" />
+            <HomeIcon className="text-greenDK h-5 w-5" />
             <p className="">
-              {application.properties.number_of_rooms === "1" ? "Studio" : "T" + application.properties.number_of_rooms} ●{" "}
-              {application.properties.furnished === PropertyStates.FURNISHED ? "Meublé" : "Non meublé"}
+              {application.properties.number_of_rooms === '1'
+                ? 'Studio'
+                : 'T' + application.properties.number_of_rooms}{' '}
+              ●{' '}
+              {application.properties.furnished === PropertyStates.FURNISHED
+                ? 'Meublé'
+                : 'Non meublé'}
             </p>
           </div>
 
           <div className="flex gap-2">
-            <CurrencyEuroIcon className="h-5 w-5 text-greenDK" />
+            <CurrencyEuroIcon className="text-greenDK h-5 w-5" />
             <div>
-              <p className="text-greenDK">{application.properties.rent}€/mois</p>
-              <p className="text-grayDK">Dont {application.properties.charges}€ de charges</p>
+              <p className="text-greenDK">
+                {application.properties.rent}€/mois
+              </p>
+              <p className="text-grayDK">
+                Dont {application.properties.charges}€ de charges
+              </p>
             </div>
           </div>
           <div className="flex gap-2">
-            <ArrowsPointingOutIcon className="h-5 w-5 text-greenDK" />
+            <ArrowsPointingOutIcon className="text-greenDK h-5 w-5" />
             <p className="">{application.properties.surface}m2</p>
           </div>
         </div>
         <button
-          onClick={() => router.push(`/appartements/${application.properties.webpage_slug}`)}
-          className="w-full rounded-full bg-greenDK px-5 py-3 text-center text-lg text-white"
+          onClick={() =>
+            router.push(`/appartements/${application.properties.webpage_slug}`)
+          }
+          className="bg-greenDK w-full rounded-full px-5 py-3 text-center text-lg text-white"
         >
           Voir le logement
         </button>
@@ -352,7 +403,10 @@ function TenantApplicationCard({ application }) {
         text="cette candidature"
         handleDelete={() => handleDeleteApplication(application.application_id)}
       />
-      <ContactModal openContactModal={openContactModal} setOpenContactModal={() => setOpenContactModal(!openContactModal)} />
+      <ContactModal
+        openContactModal={openContactModal}
+        setOpenContactModal={() => setOpenContactModal(!openContactModal)}
+      />
     </div>
   );
 }

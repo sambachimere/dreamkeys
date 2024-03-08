@@ -4,10 +4,10 @@ import { useEffect, useState } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 
-import { AdminApplicantDocumentMediaFile } from '@/app/(admin)/components/rental-files/admin-applicant-document-media';
-import { AdminGuarantorInfosForm } from '@/app/(admin)/components/rental-files/admin-guarantor-infos-form';
-import { AdminTenantInfosForm } from '@/app/(admin)/components/rental-files/admin-tenant-infos-form';
-import { LeaveCurrentPageModal } from '@/components/UI/Modal/LeaveCurrentPageModal';
+import { AdminApplicantDocumentMediaFile } from '@/components/views/rental-files/admin/admin-applicant-document-media';
+import { AdminGuarantorInfosForm } from '@/components/views/rental-files/admin/admin-guarantor-infos-form';
+import { AdminTenantInfosForm } from '@/components/views/rental-files/admin/admin-tenant-infos-form';
+import { LeaveCurrentPageModal } from '@/components/ui/custom/modals/leave-current-page-modal';
 
 import {
   downloadTenantDocumentMediaFile,

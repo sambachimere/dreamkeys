@@ -10,18 +10,18 @@ import {
 } from '@heroicons/react/24/outline';
 import { XMarkIcon } from '@heroicons/react/24/outline';
 
-import { Modal } from '@/components/UI/Modal/Modal';
-import { AuthModal } from '@/components/UI/Modal/auth-modal';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/UI/avatar';
+import { Modal } from '@/components/ui/custom/modals/modal';
+import { AuthModal } from '@/components/ui/custom/modals/auth-modal';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '@/components/UI/accordion';
-import { Separator } from '@/components/UI/separator';
-import { Table, TableBody, TableCell, TableRow } from '@/components/UI/table';
-import { Card } from '@/components/UI/card';
+} from '@/components/ui/accordion';
+import { Separator } from '@/components/ui/separator';
+import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
+import { Card } from '@/components/ui/card';
 // import { Footer } from '@/components/views/website/footer';
 import { AlternateFooter } from '@/components/views/website/alternate-footer';
 import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
@@ -37,7 +37,7 @@ import {
   Applications,
   createApplication,
 } from '@/services/client/application-service';
-import { toast } from '@/components/UI/use-toast';
+import { toast } from '@/components/ui/use-toast';
 import Link from 'next/link';
 import { ApplicationStatuses } from '@/types/database/ApplicationStatuses';
 import { formatDateFromDbToInput } from '@/lib/utils';

@@ -1,7 +1,7 @@
 'use client';
 
 import { Navbar } from '@/components/views/website/navbar';
-import { ClientSideWrapper } from '@/components/utils/ClientSideWrapper';
+import { ClientSideWrapper } from '@/components/utils/client-side-wrapper';
 
 export function AppartmentsLayout({
   children,

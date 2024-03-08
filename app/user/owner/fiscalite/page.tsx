@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { ContactModal } from "@/components/UI/Modal/contact-modal";
+import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
 import { ModalCompleteRentalManagementService } from "./modal-complete-rental-management-service";
 
 // export default async function Page() {

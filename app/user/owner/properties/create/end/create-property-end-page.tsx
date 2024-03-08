@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import Link from "next/link";
 
-import { ContactModal } from "@/components/UI/Modal/contact-modal";
+import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
 
 export function CreatePropertyEndPage({ session, profile, lastProfileMandate, properties }) {
   const [openContactModal, setOpenContactModal] = useState(false);

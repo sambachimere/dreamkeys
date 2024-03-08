@@ -1,49 +1,77 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
-import { StyledLink } from "@/components/UI/styled-link";
-import { cn } from "@/lib/utils";
+import { StyledLink } from '@/components/ui/custom/styled-link';
+import { cn } from '@/lib/utils';
 
 const steps = [
-  { path: "/tenant/onboarding/occupant", label: "Suivant", message: null },
-  { path: "/tenant/onboarding/moving-in", label: "Suivant", message: null },
-  { path: "/tenant/onboarding/previous-city", label: "Suivant", message: null },
-  { path: "/tenant/onboarding/rental-duration", label: "Suivant", message: null },
-  { path: "/tenant/onboarding/previous-lessor", label: "Suivant", message: null },
-  { path: "/tenant/onboarding/tenants-informations", label: "Suivant", message: null },
+  { path: '/tenant/onboarding/occupant', label: 'Suivant', message: null },
+  { path: '/tenant/onboarding/moving-in', label: 'Suivant', message: null },
+  { path: '/tenant/onboarding/previous-city', label: 'Suivant', message: null },
   {
-    path: "/owner/onboarding/your-property/step-1",
-    label: "Suivant",
-    message: "<p><span>Bonne nouvelle:</span> Sur 11 biens loués dans cette zone, nous avons reçu 297 candidatures</p>",
+    path: '/tenant/onboarding/rental-duration',
+    label: 'Suivant',
+    message: null,
   },
   {
-    path: "/owner/onboarding/your-property/step-2",
-    label: "Suivant",
-    message: "<p><span>Bonne nouvelle:</span> Louez meublé et percevez un loyer plus élevé</p>",
+    path: '/tenant/onboarding/previous-lessor',
+    label: 'Suivant',
+    message: null,
   },
-  { path: "/owner/onboarding/your-property/step-3", label: "Suivant", message: null },
-  { path: "/owner/onboarding/your-property/step-4", label: "Suivant", message: null },
   {
-    path: "/owner/onboarding/your-property/step-5",
-    label: "Suivant",
-    message: "<p><span>Bonne nouvelle:</span> Nous avons loué 102 biens dans votre zone, en moins de 10 jours.</p>",
+    path: '/tenant/onboarding/tenants-informations',
+    label: 'Suivant',
+    message: null,
   },
-  { path: "/owner/onboarding/project", label: "Suivant", message: null },
-  { path: "/owner/onboarding/project/step-1", label: "Suivant", message: null },
   {
-    path: "/owner/onboarding/project/step-2",
-    label: "Suivant",
-    message: "<p><span>Bonne nouvelle:</span> Tous nos frais sont déductibles des impôts.</p>",
+    path: '/owner/onboarding/your-property/step-1',
+    label: 'Suivant',
+    message:
+      '<p><span>Bonne nouvelle:</span> Sur 11 biens loués dans cette zone, nous avons reçu 297 candidatures</p>',
   },
-  { path: "/owner/onboarding/project/step-3", label: "Suivant", message: null },
-  { path: "/owner/onboarding/project/step-4", label: "Suivant", message: null },
-  { path: "/owner/onboarding/project/step-5", label: "Suivant", message: null },
-  { path: "/owner/onboarding/mandate", label: "Suivant", message: null },
-  { path: "/owner/onboarding/mandate/step-1", label: "Suivant", message: null },
-  { path: "/owner/onboarding/mandate/step-2", label: "Suivant", message: null },
-  { path: "/owner/onboarding/congratulations", label: "Commencer", message: null },
+  {
+    path: '/owner/onboarding/your-property/step-2',
+    label: 'Suivant',
+    message:
+      '<p><span>Bonne nouvelle:</span> Louez meublé et percevez un loyer plus élevé</p>',
+  },
+  {
+    path: '/owner/onboarding/your-property/step-3',
+    label: 'Suivant',
+    message: null,
+  },
+  {
+    path: '/owner/onboarding/your-property/step-4',
+    label: 'Suivant',
+    message: null,
+  },
+  {
+    path: '/owner/onboarding/your-property/step-5',
+    label: 'Suivant',
+    message:
+      '<p><span>Bonne nouvelle:</span> Nous avons loué 102 biens dans votre zone, en moins de 10 jours.</p>',
+  },
+  { path: '/owner/onboarding/project', label: 'Suivant', message: null },
+  { path: '/owner/onboarding/project/step-1', label: 'Suivant', message: null },
+  {
+    path: '/owner/onboarding/project/step-2',
+    label: 'Suivant',
+    message:
+      '<p><span>Bonne nouvelle:</span> Tous nos frais sont déductibles des impôts.</p>',
+  },
+  { path: '/owner/onboarding/project/step-3', label: 'Suivant', message: null },
+  { path: '/owner/onboarding/project/step-4', label: 'Suivant', message: null },
+  { path: '/owner/onboarding/project/step-5', label: 'Suivant', message: null },
+  { path: '/owner/onboarding/mandate', label: 'Suivant', message: null },
+  { path: '/owner/onboarding/mandate/step-1', label: 'Suivant', message: null },
+  { path: '/owner/onboarding/mandate/step-2', label: 'Suivant', message: null },
+  {
+    path: '/owner/onboarding/congratulations',
+    label: 'Commencer',
+    message: null,
+  },
 ];
 
 export function OnboardingTenantFooter({ display = true }) {
@@ -56,28 +84,28 @@ export function OnboardingTenantFooter({ display = true }) {
 
   function nextButtonToDisplay() {
     switch (pathname) {
-      case "/owner/onboarding":
+      case '/owner/onboarding':
         return (
           nextStep && (
             <StyledLink
               href={nextStep.path}
               name="Commencer"
-              className="rounded-full bg-pinkDK px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
+              className="bg-pinkDK rounded-full px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
             />
           )
         );
-      case "/owner/onboarding/mandate/step-2":
+      case '/owner/onboarding/mandate/step-2':
         return (
           <div className="flex items-center gap-4">
             <StyledLink
               href=""
               name="Contacter un conseiller"
-              className="hidden rounded-full bg-blackDK px-6 py-3 text-lg font-semibold text-white md:block md:text-xl lg:text-2xl"
-            />{" "}
+              className="bg-blackDK hidden rounded-full px-6 py-3 text-lg font-semibold text-white md:block md:text-xl lg:text-2xl"
+            />{' '}
             <StyledLink
               href={nextStep.path}
               name="Consulter le mandat"
-              className="rounded-full bg-pinkDK px-6 py-3 text-lg font-semibold text-white md:text-xl lg:text-2xl"
+              className="bg-pinkDK rounded-full px-6 py-3 text-lg font-semibold text-white md:text-xl lg:text-2xl"
             />
           </div>
         );
@@ -87,7 +115,7 @@ export function OnboardingTenantFooter({ display = true }) {
             <StyledLink
               href={nextStep.path}
               name={nextStep.label}
-              className="rounded-full bg-pinkDK px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
+              className="bg-pinkDK rounded-full px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
             />
           )
         );
@@ -97,13 +125,16 @@ export function OnboardingTenantFooter({ display = true }) {
   return (
     <footer
       className={cn(
-        "fixed bottom-0 left-1/2 z-50 mx-auto w-full max-w-[1500px] -translate-x-1/2 bg-white px-5 py-2 text-blackDK drop-shadow-sm lg:py-7 2xl:px-0",
-        !display && "hidden",
+        'text-blackDK fixed bottom-0 left-1/2 z-50 mx-auto w-full max-w-[1500px] -translate-x-1/2 bg-white px-5 py-2 drop-shadow-sm lg:py-7 2xl:px-0',
+        !display && 'hidden',
       )}
     >
       <div className="flex w-full items-center justify-between gap-5">
         {previousStep ? (
-          <Link href={previousStep.path} className="text-lg font-semibold underline sm:text-xl md:text-2xl">
+          <Link
+            href={previousStep.path}
+            className="text-lg font-semibold underline sm:text-xl md:text-2xl"
+          >
             Retour
           </Link>
         ) : (

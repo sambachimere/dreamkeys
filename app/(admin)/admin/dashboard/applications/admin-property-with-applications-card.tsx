@@ -1,65 +1,96 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from 'next/link';
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 
-import { HomeIcon, CurrencyEuroIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
-import { ClockIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
+import {
+  HomeIcon,
+  CurrencyEuroIcon,
+  ArrowsPointingOutIcon,
+} from '@heroicons/react/24/outline';
+import { ClockIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
 
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/UI/table";
-import { toast } from "@/components/UI/use-toast";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { toast } from '@/components/ui/use-toast';
 
-import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { ApplicationStatuses } from '@/types/database/ApplicationStatuses';
 
-import { formatDateFromDbToInput } from "@/lib/utils";
-import { Properties, getPropertyImagesUrlsFromStorage } from "@/services/client/properties-service";
+import { formatDateFromDbToInput } from '@/lib/utils';
+import {
+  Properties,
+  getPropertyImagesUrlsFromStorage,
+} from '@/services/client/properties-service';
 
-import DreamKeysLogo from "@/public/logo.png";
-import FacebookLogo from "@/public/facebook.png";
-import AVendreALouer from "@/public/a-vendre-a-louer-logo.png";
-import { LeBonCoin, LogicImmo, SeLoger } from "@/public/svg-icons";
+import DreamKeysLogo from '@/public/logos/logo.png';
+import FacebookLogo from '@/public/logos/facebook.png';
+import AVendreALouer from '@/public/logos/a-vendre-a-louer-logo.png';
+import {
+  LeBonCoin,
+  LogicImmo,
+  SeLoger,
+} from '@/components/ui/custom/svgs/svg-icons';
 
 export type PropertyCardProps = {
   property: any;
 };
-export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProps) {
+export function AdminPropertyWithApplicationsCard({
+  property,
+}: PropertyCardProps) {
   const router = useRouter();
-  const [publicationDate, setPublicationDate] = useState(property.publication_date);
-  const [propertyImage, setPropertyImage] = useState("");
+  const [publicationDate, setPublicationDate] = useState(
+    property.publication_date,
+  );
+  const [propertyImage, setPropertyImage] = useState('');
 
   useEffect(() => {
     setPropertyCardImage();
   }, [property]);
 
   async function setPropertyCardImage() {
-    const _propertyImages = await getPropertyImagesUrlsFromStorage(property.property_id);
+    const _propertyImages = await getPropertyImagesUrlsFromStorage(
+      property.property_id,
+    );
     const _firstImageUrl = _propertyImages[0].url;
     setPropertyImage(_firstImageUrl);
   }
 
-  function displayApplicationsStatus(pendingCount, refusedCount, validatedCount) {
+  function displayApplicationsStatus(
+    pendingCount,
+    refusedCount,
+    validatedCount,
+  ) {
     if (pendingCount > 0) {
       return (
         <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-blue-500 px-2 py-2 text-blue-500">
           <ClockIcon className="h-6" />
           <p>
-            {pendingCount} candidature{pendingCount > 1 ? "s" : ""} en attente
+            {pendingCount} candidature{pendingCount > 1 ? 's' : ''} en attente
           </p>
         </div>
       );
     } else if (pendingCount === 0 && validatedCount === 1) {
       return (
         <div>
-          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
+          <div className="border-greenDK text-greenDK flex h-fit w-fit items-center justify-center gap-1 rounded-full border px-2 py-2">
             <CheckCircleIcon className="h-6" />
             <p>Une candidature a été acceptée</p>
           </div>
           {refusedCount > 0 ? (
             <p className="text-orangeDK">
-              {refusedCount} {refusedCount > 1 ? "candidatures ont été refusées" : "candidature a été refusée"}
+              {refusedCount}{' '}
+              {refusedCount > 1
+                ? 'candidatures ont été refusées'
+                : 'candidature a été refusée'}
             </p>
           ) : null}
         </div>
@@ -67,7 +98,7 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
     } else {
       return (
         <div>
-          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-orangeDK px-4 py-2 text-orangeDK">
+          <div className="border-orangeDK text-orangeDK flex h-fit w-fit items-center justify-center gap-1 rounded-full border px-4 py-2">
             <p>Aucune candidature</p>
           </div>
         </div>
@@ -87,17 +118,17 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
 
   async function updateProperty() {
     try {
-      const _trimmedProperty: Properties["Update"] = {
+      const _trimmedProperty: Properties['Update'] = {
         property_id: property.property_id,
         publication_date: publicationDate,
       };
 
       // console.log("updateProperty", { _trimmedProperty });
 
-      const res = await fetch("/api/admin/update-property", {
-        method: "POST",
-        headers: new Headers({ "Content-Type": "application/json" }),
-        credentials: "same-origin",
+      const res = await fetch('/api/admin/update-property', {
+        method: 'POST',
+        headers: new Headers({ 'Content-Type': 'application/json' }),
+        credentials: 'same-origin',
         body: JSON.stringify({
           property: _trimmedProperty,
         }),
@@ -115,8 +146,8 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
       router.refresh();
 
       toast({
-        title: "Date de publication mise à jour",
-        description: "La date de publication a été mise à jour avec succès",
+        title: 'Date de publication mise à jour',
+        description: 'La date de publication a été mise à jour avec succès',
       });
     } catch (error) {
       // console.error("updateProperty error: ", error);
@@ -124,10 +155,11 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
     }
   }
 
-  const hasApplications = property.applications_summaries[0].application_id !== null;
+  const hasApplications =
+    property.applications_summaries[0].application_id !== null;
 
   return (
-    <div className="overflow-hidden rounded-lg bg-white shadow-shadowDK">
+    <div className="shadow-shadowDK overflow-hidden rounded-lg bg-white">
       <div className="flex flex-col border-b sm:flex-row [&>*]:p-4">
         <div className="flex w-full flex-col justify-between gap-4">
           <div className="gap-4 sm:flex">
@@ -144,26 +176,35 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
             </div>
 
             <div className="flex flex-col gap-3 ">
-              <p className="text-xl font-semibold text-greenDK">{property.address}</p>
+              <p className="text-greenDK text-xl font-semibold">
+                {property.address}
+              </p>
 
               <div className="flex flex-col gap-3">
                 <div className="flex gap-2">
-                  <HomeIcon className="h-5 w-5 text-greenDK" />
+                  <HomeIcon className="text-greenDK h-5 w-5" />
                   <p className="">
-                    {property.number_of_rooms === "1" ? "Studio" : "T" + property.number_of_rooms} ●{" "}
-                    {property.furnished === PropertyStates.FURNISHED ? "Meublé" : "Non meublé"}
+                    {property.number_of_rooms === '1'
+                      ? 'Studio'
+                      : 'T' + property.number_of_rooms}{' '}
+                    ●{' '}
+                    {property.furnished === PropertyStates.FURNISHED
+                      ? 'Meublé'
+                      : 'Non meublé'}
                   </p>
                 </div>
 
                 <div className="flex gap-2">
-                  <CurrencyEuroIcon className="h-5 w-5 text-greenDK" />
+                  <CurrencyEuroIcon className="text-greenDK h-5 w-5" />
                   <div>
                     <p className="text-greenDK">{property.rent}€/mois</p>
-                    <p className="text-grayDK">Dont {property.charges}€ de charges</p>
+                    <p className="text-grayDK">
+                      Dont {property.charges}€ de charges
+                    </p>
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <ArrowsPointingOutIcon className="h-5 w-5 text-greenDK" />
+                  <ArrowsPointingOutIcon className="text-greenDK h-5 w-5" />
                   <p className="">{property.surface}m2</p>
                 </div>
               </div>
@@ -172,7 +213,7 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
                 href={`/appartements/${property?.webpage_slug}`}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="w-52 rounded-full border border-greenDK px-5 py-2 text-center text-greenDK"
+                className="border-greenDK text-greenDK w-52 rounded-full border px-5 py-2 text-center"
               >
                 Voir le logement
               </a>
@@ -180,15 +221,15 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 border-lightGrayDK sm:w-1/2 sm:border-l-2">
+        <div className="border-lightGrayDK flex flex-col gap-5 sm:w-1/2 sm:border-l-2">
           <p className="text-center text-lg font-semibold">
-            Publié le{" "}
+            Publié le{' '}
             <input
               type="date"
               value={formatDateFromDbToInput(publicationDate)}
               onChange={(e) => setPublicationDate(e.target.value)}
-              className="rounded-full border border-greenDK px-5 py-2 text-center text-greenDK"
-            />{" "}
+              className="border-greenDK text-greenDK rounded-full border px-5 py-2 text-center"
+            />{' '}
             sur
           </p>
 
@@ -214,20 +255,29 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
               </div>
             </div>
           </div>
-          <button onClick={updateProperty} className="w-full rounded-full bg-greenDK px-4 py-2 text-center text-white">
-            {property?.publication_date ? "Modifier la date de publication" : "Enregistrer la date de publication"}
+          <button
+            onClick={updateProperty}
+            className="bg-greenDK w-full rounded-full px-4 py-2 text-center text-white"
+          >
+            {property?.publication_date
+              ? 'Modifier la date de publication'
+              : 'Enregistrer la date de publication'}
           </button>
         </div>
-        <div className="flex flex-col justify-between border-lightGrayDK sm:w-1/2 sm:border-l-2">
+        <div className="border-lightGrayDK flex flex-col justify-between sm:w-1/2 sm:border-l-2">
           <div className="space-y-2">
             <p className="text-lg font-semibold">Statut</p>
-            {displayApplicationsStatus(property.pending_count, property.refused_count, property.validated_count)}
+            {displayApplicationsStatus(
+              property.pending_count,
+              property.refused_count,
+              property.validated_count,
+            )}
           </div>
 
           {hasApplications ? (
             <Link
               href={`/admin/dashboard/applications/${property?.webpage_slug}`}
-              className="w-full rounded-full bg-greenDK px-4 py-2 text-center text-white"
+              className="bg-greenDK w-full rounded-full px-4 py-2 text-center text-white"
             >
               Voir toutes les candidatures
             </Link>
@@ -264,25 +314,41 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
             </TableHeader>
             <TableBody>
               {property.applications_summaries &&
-                property.applications_summaries.map((application_summary, i) => (
-                  <TableRow key={`application_summary-${application_summary?.application_name}-${i}`}>
-                    <TableCell className="font-medium">{application_summary?.application_name}</TableCell>
-                    <TableCell className="font-medium">{application_summary?.number_of_tenants}</TableCell>
-                    <TableCell className="font-medium">{application_summary?.total_tenant_salaries}€</TableCell>
-                    <TableCell className="font-medium">{application_summary?.number_of_guarantors}</TableCell>
-                    <TableCell className="font-medium">{application_summary?.total_guarantor_salaries}€</TableCell>
-                    <TableCell className="font-medium">
-                      {textApplicationStatusColumn(application_summary?.application_status)}
-                    </TableCell>
-                    <TableCell className="font-medium text-greenDK underline">
-                      <Link
-                        href={`/admin/dashboard/applications/${property?.webpage_slug}/application/${application_summary?.application_id}`}
-                      >
-                        Voir la candidature
-                      </Link>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                property.applications_summaries.map(
+                  (application_summary, i) => (
+                    <TableRow
+                      key={`application_summary-${application_summary?.application_name}-${i}`}
+                    >
+                      <TableCell className="font-medium">
+                        {application_summary?.application_name}
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        {application_summary?.number_of_tenants}
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        {application_summary?.total_tenant_salaries}€
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        {application_summary?.number_of_guarantors}
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        {application_summary?.total_guarantor_salaries}€
+                      </TableCell>
+                      <TableCell className="font-medium">
+                        {textApplicationStatusColumn(
+                          application_summary?.application_status,
+                        )}
+                      </TableCell>
+                      <TableCell className="text-greenDK font-medium underline">
+                        <Link
+                          href={`/admin/dashboard/applications/${property?.webpage_slug}/application/${application_summary?.application_id}`}
+                        >
+                          Voir la candidature
+                        </Link>
+                      </TableCell>
+                    </TableRow>
+                  ),
+                )}
             </TableBody>
           </Table>
         ) : (

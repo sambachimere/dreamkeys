@@ -1,14 +1,21 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from 'next/link';
+import Image from 'next/image';
 
-import { StyledLink } from "@/components/UI/styled-link";
-import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
+import { StyledLink } from '@/components/ui/custom/styled-link';
+import DreamKeysMapPinLogo from '@/public/logos/dreamkeys-map-pin.svg';
 
 export default function Page() {
   return (
     <div className="relative flex h-screen flex-col bg-[#222222] md:grid md:grid-cols-2">
-      <Link href="/" className="absolute left-2 top-5 flex h-8 shrink-0 items-center sm:left-5 sm:top-10">
-        <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-14 sm:w-16" />
+      <Link
+        href="/"
+        className="absolute left-2 top-5 flex h-8 shrink-0 items-center sm:left-5 sm:top-10"
+      >
+        <Image
+          src={DreamKeysMapPinLogo}
+          alt="Map Pin Logo DreamKeys"
+          className="w-14 sm:w-16"
+        />
       </Link>
       <div className="h-[200px] sm:h-[400px] md:h-screen">
         <img
@@ -24,13 +31,19 @@ export default function Page() {
           </h1>
           <div className="text-md space-y-5 font-light sm:text-lg md:space-y-10 md:text-xl">
             <p>
-              Merci d'avoir rejoint la communauté Dreamkeys. <br /> Vous pouvez désormais visiter et postuler pour n'importe quel
-              logement sur notre plateforme.
+              Merci d'avoir rejoint la communauté Dreamkeys. <br /> Vous pouvez
+              désormais visiter et postuler pour n'importe quel logement sur
+              notre plateforme.
             </p>
-            <p>N'oubliez pas d'ajouter tous vos documents obligatoires dans votre espace utilisateur.</p>
+            <p>
+              N'oubliez pas d'ajouter tous vos documents obligatoires dans votre
+              espace utilisateur.
+            </p>
           </div>
           <div>
-            <p className="text-xl font-semibold sm:text-2xl">William Luthi, FONDATEUR.</p>
+            <p className="text-xl font-semibold sm:text-2xl">
+              William Luthi, FONDATEUR.
+            </p>
           </div>
         </div>
 
@@ -39,7 +52,7 @@ export default function Page() {
           <StyledLink
             href=""
             name="Commencer"
-            className="rounded-[17px] bg-pinkDK px-12 py-3 text-lg font-semibold text-white	sm:text-xl md:text-2xl"
+            className="bg-pinkDK rounded-[17px] px-12 py-3 text-lg font-semibold text-white	sm:text-xl md:text-2xl"
           />
         </div>
       </div>

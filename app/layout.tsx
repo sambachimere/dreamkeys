@@ -5,7 +5,7 @@ import { DM_Sans } from 'next/font/google';
 import { Toaster as ReactHotToast } from 'react-hot-toast';
 
 import { siteConfig } from '@/config/site';
-import { Toaster } from '@/components/UI/toaster';
+import { Toaster } from '@/components/ui/toaster';
 import { ReactQueryProvider } from '@/components/providers/react-query-provider';
 
 export const metadata: Metadata = {

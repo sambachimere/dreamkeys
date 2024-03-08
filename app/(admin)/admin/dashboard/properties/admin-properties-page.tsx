@@ -1,6 +1,6 @@
 'use client';
 
-import { AdminSmallPropertyCard } from '@/app/(admin)/components/properties/admin-small-property-card';
+import { AdminSmallPropertyCard } from '@/components/views/properties/admin/admin-small-property-card';
 
 export const AdminPropertiesPage = ({ properties }) => {
   return (

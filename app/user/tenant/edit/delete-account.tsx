@@ -1,11 +1,11 @@
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 
-import { updateUserProfileByUserId } from "@/services/client/profile-service";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
-import { toast } from "@/components/UI/use-toast";
-import { DeleteModal } from "@/components/UI/Modal/DeleteModal";
-import { createClient } from "@/lib/supabase/client";
+import { updateUserProfileByUserId } from '@/services/client/profile-service';
+import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline';
+import { toast } from '@/components/ui/use-toast';
+import { DeleteModal } from '@/components/ui/custom/modals/delete-modal';
+import { createClient } from '@/lib/supabase/client';
 
 export function DeleteAccount({ session, userProfile }) {
   const supabase = createClient();
@@ -26,30 +26,40 @@ export function DeleteAccount({ session, userProfile }) {
       });
 
       toast({
-        title: "Votre compte a bien été supprimé. Vous allez être redirigé vers la page d'accueil.",
+        title:
+          "Votre compte a bien été supprimé. Vous allez être redirigé vers la page d'accueil.",
       });
 
       // router.push("/");
       router.refresh();
     } catch (error) {
       toast({
-        title: "Une erreur est survenue lors de la suppression de votre compte. Veuillez réessayer ou nous contacter.",
-        variant: "orange",
+        title:
+          'Une erreur est survenue lors de la suppression de votre compte. Veuillez réessayer ou nous contacter.',
+        variant: 'orange',
       });
     }
   }
   return (
     <div
-      className="cursor-pointer rounded-md border-l-8 border-orange-600 shadow-shadowDK"
+      className="shadow-shadowDK cursor-pointer rounded-md border-l-8 border-orange-600"
       onClick={() => setOpenDeleteAccordion(!openDeleteAccordion)}
     >
       <div className="flex items-center justify-between border-b p-4">
-        <h2 className="text-lg font-medium text-orangeDK">Supprimer mon compte</h2>
-        <div className="rounded-full border border-orangeDK p-2">
+        <h2 className="text-orangeDK text-lg font-medium">
+          Supprimer mon compte
+        </h2>
+        <div className="border-orangeDK rounded-full border p-2">
           {openDeleteAccordion ? (
-            <ChevronUpIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
+            <ChevronUpIcon
+              className="text-orangeDK h-6 w-6"
+              aria-hidden="true"
+            />
           ) : (
-            <ChevronDownIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
+            <ChevronDownIcon
+              className="text-orangeDK h-6 w-6"
+              aria-hidden="true"
+            />
           )}
         </div>
       </div>
@@ -62,13 +72,14 @@ export function DeleteAccount({ session, userProfile }) {
           }}
         >
           <p>
-            Vous n'êtes pas satisfait des services de DreamKeys ? Vous pouvez à tout moment supprimer votre compte. Attention,
-            cette action est irréversible.
+            Vous n'êtes pas satisfait des services de DreamKeys ? Vous pouvez à
+            tout moment supprimer votre compte. Attention, cette action est
+            irréversible.
           </p>
 
           <button
             onClick={() => setOpenDeleteModal(!openDeleteModal)}
-            className="mt-5 rounded-full bg-orangeDK px-4 py-2 text-white"
+            className="bg-orangeDK mt-5 rounded-full px-4 py-2 text-white"
           >
             Supprimer mon compte
           </button>

@@ -2,20 +2,15 @@
 
 import Image from 'next/image';
 
-import { Card } from '@/components/UI/card';
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@/components/UI/shadcn-tabs';
-import { StyledLink } from '@/components/UI/styled-link';
+import { Card } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { StyledLink } from '@/components/ui/custom/styled-link';
 import { useAppartmentsMapStore } from '@/stores/AppartementsMapStore';
 import { Lookup } from '@/types/lib/HERE/lookup';
-import { GeoSearch } from '@/components/UI/geo-search';
-import { Input } from '@/components/UI/input';
+import { GeoSearch } from '@/components/ui/custom/geo-search';
+import { Input } from '@/components/ui/input';
 import { classNames } from '@/lib/classNames';
-import { Button } from '@/components/UI/button';
+import { Button } from '@/components/ui/button';
 
 import MagnifyingGlass from '@/public/icons/magnifying-glass.png';
 import { MapPinIcon } from '@heroicons/react/24/solid';

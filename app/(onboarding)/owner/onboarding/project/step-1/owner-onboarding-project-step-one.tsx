@@ -1,12 +1,17 @@
-"use client";
+'use client';
 
-import { useRef, useState } from "react";
-import Image from "next/image";
-import { PlusIcon } from "lucide-react";
+import { useRef, useState } from 'react';
+import Image from 'next/image';
+import { PlusIcon } from 'lucide-react';
 
-import { Input } from "@/components/UI/input";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/UI/Tabs";
-import Pencil from "@/public/onboarding-owner/pencil.webp";
+import { Input } from '@/components/ui/input';
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from '@/components/ui/custom/tabs';
+import Pencil from '@/public/icons/pencil.webp';
 
 export function OwnerOnboardingProjectStepOne() {
   const inputRef = useRef(null);
@@ -22,7 +27,9 @@ export function OwnerOnboardingProjectStepOne() {
     <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 pb-20 text-blackDK lg:min-h-[calc(100vh-1rem)] lg:py-10 2xl:px-0">
       <div className="space-y-5 text-center md:space-y-10">
         <h1 className="text-4xl font-semibold lg:text-5xl">Fixez votre prix</h1>
-        <p className="mx-auto max-w-3xl space-y-4 text-lg md:text-xl lg:text-2xl">Vous pouvez le modifier à tout moment.</p>
+        <p className="mx-auto max-w-3xl space-y-4 text-lg md:text-xl lg:text-2xl">
+          Vous pouvez le modifier à tout moment.
+        </p>
       </div>
       <div className="relative ml-12 flex items-center text-center text-7xl font-semibold text-blackDK xl:text-[8rem]">
         <h2 className="absolute -left-12 font-semibold text-blackDK">€</h2>
@@ -42,7 +49,12 @@ export function OwnerOnboardingProjectStepOne() {
           }}
         />
       </div>
-      {showDetails ? null : <p className="text-xl">Selon nos analyses, un logement similaire est loué entre 977€ et 1221€ cc</p>}
+      {showDetails ? null : (
+        <p className="text-xl">
+          Selon nos analyses, un logement similaire est loué entre 977€ et 1221€
+          cc
+        </p>
+      )}
       {showDetails ? null : (
         <button
           className="flex w-full cursor-pointer items-center justify-center gap-2 font-semibold text-blackDK"
@@ -55,7 +67,10 @@ export function OwnerOnboardingProjectStepOne() {
         </button>
       )}
       {showDetails && (
-        <Tabs defaultValue="firstRent" className="mx-auto flex h-full  w-full max-w-[800px] flex-col items-center">
+        <Tabs
+          defaultValue="firstRent"
+          className="mx-auto flex h-full  w-full max-w-[800px] flex-col items-center"
+        >
           <TabsList className="w-full rounded-none border-b bg-white p-0 sm:mx-5">
             <TabsTrigger
               value="firstRent"

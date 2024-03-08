@@ -1,30 +1,35 @@
-import { useEffect, useRef, useState } from "react";
-import { MapContainer, TileLayer } from "react-leaflet";
-import L from "leaflet";
-import { Properties } from "@/services/client/properties-service";
-import { Position } from "@/types/lib/HERE/lookup";
-import { Loader } from "@/components/UI/Loader/Loader";
-import { CustomMarker } from "@/components/UI/Map/CustomMarker";
+import { useEffect, useRef, useState } from 'react';
+import { MapContainer, TileLayer } from 'react-leaflet';
+import L from 'leaflet';
+import { Properties } from '@/services/client/properties-service';
+import { Position } from '@/types/lib/HERE/lookup';
+import { Loader } from '@/components/ui/custom/loader/loader';
+import { CustomMarker } from '@/components/ui/custom/map/custom-marker';
 
 export type AppartmentMapProps = {
   children?: React.ReactNode;
-  properties?: Properties["Row"][];
+  properties?: Properties['Row'][];
   defaultPosition?: Position;
   onMoveEnd?: (bounds: L.LatLngBounds) => void;
 };
 
-export function AppartmentMap({ children, properties, defaultPosition, onMoveEnd }: AppartmentMapProps) {
+export function AppartmentMap({
+  children,
+  properties,
+  defaultPosition,
+  onMoveEnd,
+}: AppartmentMapProps) {
   const [isMounted, setIsMounted] = useState(false);
   const [showMarkerId, setShowMarkerId] = useState(null);
   const mapRef = useRef<L.Map>(null);
 
   useEffect(() => {
     setIsMounted(true);
-    console.log("%cmont AppartmentMap", "color: green");
+    console.log('%cmont AppartmentMap', 'color: green');
 
     return () => {
       mapRef.current = null;
-      console.log("%cunmount AppartmentMap", "color: red");
+      console.log('%cunmount AppartmentMap', 'color: red');
     };
   }, []);
 
@@ -37,7 +42,7 @@ export function AppartmentMap({ children, properties, defaultPosition, onMoveEnd
       return;
     }
 
-    console.log("defaultPosition changed", defaultPosition);
+    console.log('defaultPosition changed', defaultPosition);
     mapRef.current.flyTo([defaultPosition.lat, defaultPosition.lng], 13);
   }, [defaultPosition]);
 
@@ -45,24 +50,29 @@ export function AppartmentMap({ children, properties, defaultPosition, onMoveEnd
 
   // * MAP INIT WITH EVENTS SETUP
   function _onMapInit() {
-    console.log("_onMapInit", mapRef.current.getBounds());
+    console.log('_onMapInit', mapRef.current.getBounds());
 
-    mapRef.current.on("zoomend", function () {
-      console.log("ZOOM END");
+    mapRef.current.on('zoomend', function () {
+      console.log('ZOOM END');
     });
 
-    mapRef.current.on("moveend", function () {
-      console.log("moveend bounds", mapRef.current.getBounds());
+    mapRef.current.on('moveend', function () {
+      console.log('moveend bounds', mapRef.current.getBounds());
       const bounds = mapRef.current.getBounds();
       onMoveEnd?.(bounds);
     });
-    mapRef.current.on("click", function () {
+    mapRef.current.on('click', function () {
       setShowMarkerId(null);
     });
   }
 
-  function handleMarkerClick(e: L.LeafletMouseEvent, property: Properties["Row"]) {
-    setShowMarkerId(property.property_id === showMarkerId ? null : property.property_id);
+  function handleMarkerClick(
+    e: L.LeafletMouseEvent,
+    property: Properties['Row'],
+  ) {
+    setShowMarkerId(
+      property.property_id === showMarkerId ? null : property.property_id,
+    );
   }
 
   // RENDERING IF-GUARDS
@@ -80,7 +90,7 @@ export function AppartmentMap({ children, properties, defaultPosition, onMoveEnd
           _onMapInit();
         }}
         style={{
-          height: "100%",
+          height: '100%',
         }}
         center={[48.85717, 2.3414]}
         zoom={13}
@@ -92,11 +102,14 @@ export function AppartmentMap({ children, properties, defaultPosition, onMoveEnd
           url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
         />
 
-        {properties?.map((property: Properties["Row"]) => {
+        {properties?.map((property: Properties['Row']) => {
           return (
             <CustomMarker
               key={property.property_id}
-              position={[property.geo_coords?.["lat"], property.geo_coords?.["lng"]]}
+              position={[
+                property.geo_coords?.['lat'],
+                property.geo_coords?.['lng'],
+              ]}
               showDetails={property.property_id === showMarkerId}
               property={property}
               onClick={(e) => handleMarkerClick(e, property)}

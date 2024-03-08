@@ -18,7 +18,7 @@ import {
   updateTenant,
   updateTenantColumns,
 } from '@/services/client/tenant-service';
-import { useToast } from '@/components/UI/use-toast';
+import { useToast } from '@/components/ui/use-toast';
 import { useRouter } from 'next/navigation';
 import {
   deleteGuarantorDocumentMediaFile,

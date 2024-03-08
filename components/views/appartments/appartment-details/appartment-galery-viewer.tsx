@@ -1,26 +1,33 @@
-import { useState, useCallback, useEffect, useMemo } from "react";
-import { XIcon } from "lucide-react";
-import { PhotosIcon } from "@/components/UI/svg/photos-icon";
-import { PlansIcon } from "@/components/UI/svg/plans-icon";
-import { cn } from "@/lib/utils";
-import { VirtualVisitIcon } from "@/components/UI/svg/virtual-visit-icon";
-import { VirtualVisit } from "@/components/UI/virtual-visit/virtual-visit";
-import { ChevronDownIcon } from "@heroicons/react/24/solid";
-import { CustomCarousel, CustomCarouselSlide } from "@/components/UI/custom-carousel/custom-carousel";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { PropertyPhoto } from "@/types/database/Properties/property-medias/PropertyPhoto";
-import { PropertyPlan } from "@/types/database/Properties/property-medias/PropertyPlan";
-import { VideoViewer } from "./video-viewer";
+import { useState, useCallback, useEffect, useMemo } from 'react';
+import { XIcon } from 'lucide-react';
+import { PhotosIcon } from '@/components/ui/custom/svgs/photos-icon';
+import { PlansIcon } from '@/components/ui/custom/svgs/plans-icon';
+import { cn } from '@/lib/utils';
+import { VirtualVisitIcon } from '@/components/ui/custom/svgs/virtual-visit-icon';
+import { VirtualVisit } from '@/components/ui/custom/virtual-visit/virtual-visit';
+import { ChevronDownIcon } from '@heroicons/react/24/solid';
+import {
+  CustomCarousel,
+  CustomCarouselSlide,
+} from '@/components/ui/custom/custom-carousel/custom-carousel';
+import { usePropertiesStore } from '@/stores/PropertiesStore';
+import { PropertyPhoto } from '@/types/database/Properties/property-medias/PropertyPhoto';
+import { PropertyPlan } from '@/types/database/Properties/property-medias/PropertyPlan';
+import { VideoViewer } from './video-viewer';
 import {
   getPublicPropertyPhotosFromStorage,
   getPublicPropertyPlansFromStorage,
   getPublicPropertyVideosFromStorage,
   getPublicPropertyVirtualVisitsFromStorage,
-} from "@/services/client/properties-service";
-import { useQuery } from "@tanstack/react-query";
-import { VideosIcon } from "@/components/UI/svg/videos-icon";
+} from '@/services/client/properties-service';
+import { useQuery } from '@tanstack/react-query';
+import { VideosIcon } from '@/components/ui/custom/svgs/videos-icon';
 
-export type AppartmentGalerySummaryTabs = "photos" | "virtual-visits" | "plans" | "videos";
+export type AppartmentGalerySummaryTabs =
+  | 'photos'
+  | 'virtual-visits'
+  | 'plans'
+  | 'videos';
 export type GaleryViewerNavigationItem = {
   label: string;
   value: AppartmentGalerySummaryTabs;
@@ -36,9 +43,11 @@ export type AppartementGaleryViewerProps = {
 export function AppartementGaleryViewer({
   show = false,
   setShow = () => {},
-  defaultTab = "photos",
+  defaultTab = 'photos',
 }: AppartementGaleryViewerProps) {
-  const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
+  const [selectedProperty] = usePropertiesStore((state) => [
+    state.selectedProperty,
+  ]);
   const [selectedTab, setSelectedTab] = useState(defaultTab);
   const [showMobileNavigation, setShowMobileNavigation] = useState(false);
 
@@ -70,37 +79,48 @@ export function AppartementGaleryViewer({
     staleTime: 0,
   });
 
-  const hasPhotos = useMemo(() => fetchStoragePhotosQuery.data?.length > 0, [fetchStoragePhotosQuery.data]);
-  const hasVirtualVisits = useMemo(() => fetchStorageVirtualVisitsQuery.data?.length > 0, [fetchStorageVirtualVisitsQuery.data]);
+  const hasPhotos = useMemo(
+    () => fetchStoragePhotosQuery.data?.length > 0,
+    [fetchStoragePhotosQuery.data],
+  );
+  const hasVirtualVisits = useMemo(
+    () => fetchStorageVirtualVisitsQuery.data?.length > 0,
+    [fetchStorageVirtualVisitsQuery.data],
+  );
   const hasVideos = useMemo(
-    () => fetchStorageVideosQuery.data?.length > 0 || selectedProperty.property_videos?.length > 0,
+    () =>
+      fetchStorageVideosQuery.data?.length > 0 ||
+      selectedProperty.property_videos?.length > 0,
     [fetchStorageVideosQuery.data, selectedProperty.property_videos],
   );
-  const hasPlans = useMemo(() => fetchStoragePlansQuery.data?.length > 0, [fetchStoragePlansQuery.data]);
+  const hasPlans = useMemo(
+    () => fetchStoragePlansQuery.data?.length > 0,
+    [fetchStoragePlansQuery.data],
+  );
 
   const navigationItems: GaleryViewerNavigationItem[] = useMemo(() => {
     return [
       {
-        label: "Photos",
-        value: "photos",
+        label: 'Photos',
+        value: 'photos',
         icon: <PhotosIcon />,
         disabled: !hasPhotos,
       },
       {
-        label: "Visite virtuelle",
-        value: "virtual-visits",
+        label: 'Visite virtuelle',
+        value: 'virtual-visits',
         icon: <VirtualVisitIcon />,
         disabled: !hasVirtualVisits,
       },
       {
-        label: "Videos",
-        value: "videos",
+        label: 'Videos',
+        value: 'videos',
         icon: <VideosIcon />,
         disabled: !hasVideos,
       },
       {
-        label: "Plans",
-        value: "plans",
+        label: 'Plans',
+        value: 'plans',
         icon: <PlansIcon />,
         disabled: !hasPlans,
       },
@@ -109,7 +129,8 @@ export function AppartementGaleryViewer({
 
   // TODO maybe create a computed value automatically recalculated when selectedProperty changes
   const propertyPhotosFilepathToDataMap = useMemo(() => {
-    const propertyPhotos = (selectedProperty?.property_photos || []) as PropertyPhoto[];
+    const propertyPhotos = (selectedProperty?.property_photos ||
+      []) as PropertyPhoto[];
 
     const propertyPhotosMap = propertyPhotos.reduce(
       (acc, photo: PropertyPhoto) => {
@@ -126,7 +147,8 @@ export function AppartementGaleryViewer({
 
   // TODO maybe create a computed value automatically recalculated when selectedProperty changes
   const propertyPlansFilepathToDataMap = useMemo(() => {
-    const propertyPlans = (selectedProperty?.property_plans || []) as PropertyPlan[];
+    const propertyPlans = (selectedProperty?.property_plans ||
+      []) as PropertyPlan[];
 
     const propertyPlansMap = propertyPlans.reduce(
       (acc, plan: PropertyPlan) => {
@@ -153,19 +175,27 @@ export function AppartementGaleryViewer({
   }, [defaultTab]);
 
   async function fetchPropertyPhotos() {
-    return await getPublicPropertyPhotosFromStorage(selectedProperty.property_id);
+    return await getPublicPropertyPhotosFromStorage(
+      selectedProperty.property_id,
+    );
   }
 
   async function fetchPropertyVirtualVisits() {
-    return await getPublicPropertyVirtualVisitsFromStorage(selectedProperty.property_id);
+    return await getPublicPropertyVirtualVisitsFromStorage(
+      selectedProperty.property_id,
+    );
   }
 
   async function fetchPropertyVideos() {
-    return await getPublicPropertyVideosFromStorage(selectedProperty.property_id);
+    return await getPublicPropertyVideosFromStorage(
+      selectedProperty.property_id,
+    );
   }
 
   async function fetchPropertyPlans() {
-    return await getPublicPropertyPlansFromStorage(selectedProperty.property_id);
+    return await getPublicPropertyPlansFromStorage(
+      selectedProperty.property_id,
+    );
   }
 
   function isSelectedTab(tab: AppartmentGalerySummaryTabs) {
@@ -174,32 +204,38 @@ export function AppartementGaleryViewer({
 
   const ViewerComponent = useCallback(() => {
     switch (selectedTab) {
-      case "photos":
-        const photosSlides: CustomCarouselSlide[] = fetchStoragePhotosQuery.data?.map((image) => {
-          return {
-            imageSrc: image.url,
-            description: propertyPhotosFilepathToDataMap[image.filePath]?.description || "Autre",
-          };
-        });
+      case 'photos':
+        const photosSlides: CustomCarouselSlide[] =
+          fetchStoragePhotosQuery.data?.map((image) => {
+            return {
+              imageSrc: image.url,
+              description:
+                propertyPhotosFilepathToDataMap[image.filePath]?.description ||
+                'Autre',
+            };
+          });
         return <CustomCarousel slides={photosSlides} />;
 
-      case "virtual-visits":
+      case 'virtual-visits':
         return <VirtualVisit images={fetchStorageVirtualVisitsQuery.data} />;
 
-      case "videos":
+      case 'videos':
         return <VideoViewer videos={fetchStorageVideosQuery.data} />;
 
-      case "plans":
-        const plansSlides: CustomCarouselSlide[] = fetchStoragePlansQuery.data?.map((image) => {
-          return {
-            imageSrc: image.url,
-            description: propertyPlansFilepathToDataMap[image.filePath]?.description || "Autre",
-          };
-        });
+      case 'plans':
+        const plansSlides: CustomCarouselSlide[] =
+          fetchStoragePlansQuery.data?.map((image) => {
+            return {
+              imageSrc: image.url,
+              description:
+                propertyPlansFilepathToDataMap[image.filePath]?.description ||
+                'Autre',
+            };
+          });
         return <CustomCarousel slides={plansSlides} />;
 
       default:
-        setSelectedTab("photos");
+        setSelectedTab('photos');
         return null;
     }
   }, [
@@ -216,11 +252,11 @@ export function AppartementGaleryViewer({
       <button
         key={`appatment-galary-navigation-item-${navItem.value}`}
         className={cn(
-          "grid w-full grid-cols-[1fr_4fr] items-center justify-items-center gap-2 text-center lg:grid-cols-1",
-          isSelectedTab(navItem.value) ? "fill-greenDK text-greenDK" : "",
-          navItem.disabled ? "cursor-default fill-gray-500 text-gray-500" : "",
+          'grid w-full grid-cols-[1fr_4fr] items-center justify-items-center gap-2 text-center lg:grid-cols-1',
+          isSelectedTab(navItem.value) ? 'fill-greenDK text-greenDK' : '',
+          navItem.disabled ? 'cursor-default fill-gray-500 text-gray-500' : '',
         )}
-        title={navItem.disabled ? `Indisponible pour ce bien` : ""}
+        title={navItem.disabled ? `Indisponible pour ce bien` : ''}
         onClick={() => {
           if (!navItem.disabled) {
             setSelectedTab(navItem.value);
@@ -236,9 +272,12 @@ export function AppartementGaleryViewer({
 
   return (
     show && (
-      <div className="fixed left-0 top-0 z-50 h-100dvh w-100dvw bg-black bg-opacity-80 fill-white text-white">
+      <div className="h-100dvh w-100dvw fixed left-0 top-0 z-50 bg-black bg-opacity-80 fill-white text-white">
         <header className="fixed top-0 z-50 flex h-12 w-full items-center justify-center">
-          <button className="absolute right-0 top-0 h-12 px-4 hover:text-greenDK" onClick={() => setShow(false)}>
+          <button
+            className="hover:text-greenDK absolute right-0 top-0 h-12 px-4"
+            onClick={() => setShow(false)}
+          >
             <XIcon />
           </button>
 

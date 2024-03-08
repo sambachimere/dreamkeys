@@ -1,10 +1,10 @@
-import Image from "next/image";
+import Image from 'next/image';
 
-import HomeStepOne from "@/public/onboarding-owner/step-1.png";
+import OpenHouse from '@/public/images/open-house.png';
 
 export default function Page() {
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 text-blackDK lg:min-h-[calc(100vh-5rem)] lg:flex-row lg:gap-10 lg:py-10 2xl:px-0">
+    <div className="text-blackDK mx-auto flex min-h-[calc(100vh-10rem)] max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 lg:min-h-[calc(100vh-5rem)] lg:flex-row lg:gap-10 lg:py-10 2xl:px-0">
       <div className="space-y-5 lg:space-y-10">
         <div className="space-y-5 font-semibold lg:space-y-10">
           <p className="text-2xl lg:text-3xl">Étape 3</p>
@@ -12,15 +12,22 @@ export default function Page() {
         </div>
         <div className="text-md max-w-3xl space-y-5 text-justify md:text-lg lg:space-y-10 lg:text-xl">
           <p>
-            Si vous décidez de signer votre mandat avec Dreamkeys à la prochaine étape nous allons générer un mandat que vous
-            pourrez consulter et signer en ligne.
+            Si vous décidez de signer votre mandat avec Dreamkeys à la prochaine
+            étape nous allons générer un mandat que vous pourrez consulter et
+            signer en ligne.
           </p>
-          <p className="font-semibold">Vous ne payez rien avant l'emménagement de votre locataire.</p>
+          <p className="font-semibold">
+            Vous ne payez rien avant l'emménagement de votre locataire.
+          </p>
         </div>
       </div>
       <div className="space-y-3 text-center">
         {/* <p className="text-xl text-[#FE474F] underline">Comment fonctionne DreamKeys ?</p> */}
-        <Image src={HomeStepOne} alt="Home illustration - Onboarding owner - step 1" className="lg:min-w-[200px]" />
+        <Image
+          src={OpenHouse}
+          alt="Home illustration - Onboarding owner - step 1"
+          className="lg:min-w-[200px]"
+        />
       </div>
     </div>
   );

@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/react/24/outline';
 
-import { Toggler } from "@/components/UI/Toggler";
-import { useEffect, useState } from "react";
-import { updateUserProfileByUserId } from "@/services/client/profile-service";
-import { toast } from "../../../../../components/UI/use-toast";
+import { Toggler } from '@/components/ui/custom/toggler';
+import { useEffect, useState } from 'react';
+import { updateUserProfileByUserId } from '@/services/client/profile-service';
+import { toast } from '@/components/ui/use-toast';
 
 type Props = {
   session: any;
@@ -13,15 +13,30 @@ type Props = {
 };
 
 export function Notifications({ session, profile }: Props) {
-  const [housingInformationAlerts, setHousingInformationAlerts] = useState({ show: false, email: false, push: false });
-  const [tenantSearchAlerts, setTenantSearchAlerts] = useState({ show: false, email: false, sms: false, push: false });
-  const [balanceAndPaymentAlerts, setBalanceAndPaymentAlerts] = useState({ show: false, email: false, sms: false, push: false });
-  const [alertsAdministrativeDocuments, setAlertsAdministrativeDocuments] = useState({
+  const [housingInformationAlerts, setHousingInformationAlerts] = useState({
+    show: false,
+    email: false,
+    push: false,
+  });
+  const [tenantSearchAlerts, setTenantSearchAlerts] = useState({
     show: false,
     email: false,
     sms: false,
     push: false,
   });
+  const [balanceAndPaymentAlerts, setBalanceAndPaymentAlerts] = useState({
+    show: false,
+    email: false,
+    sms: false,
+    push: false,
+  });
+  const [alertsAdministrativeDocuments, setAlertsAdministrativeDocuments] =
+    useState({
+      show: false,
+      email: false,
+      sms: false,
+      push: false,
+    });
   const [incidentAlerts, setIncidentAlerts] = useState({
     show: false,
     email: false,
@@ -59,12 +74,13 @@ export function Notifications({ session, profile }: Props) {
       });
 
       toast({
-        title: "Profil mis à jour",
+        title: 'Profil mis à jour',
       });
     } catch (error) {
       toast({
-        title: "Erreur lors de la mise à jour du profil. Veuillez réessayer ou nous contacter.",
-        variant: "orange",
+        title:
+          'Erreur lors de la mise à jour du profil. Veuillez réessayer ou nous contacter.',
+        variant: 'orange',
       });
     } finally {
       setLoading(false);
@@ -81,16 +97,25 @@ export function Notifications({ session, profile }: Props) {
               subText="Email, Push"
               alerts={housingInformationAlerts}
               showAlerts={() =>
-                setHousingInformationAlerts({ ...housingInformationAlerts, show: !housingInformationAlerts.show })
+                setHousingInformationAlerts({
+                  ...housingInformationAlerts,
+                  show: !housingInformationAlerts.show,
+                })
               }
               emailEnabled={housingInformationAlerts.email}
               smsEnabled={null}
               pushEnabled={housingInformationAlerts.push}
               setEmailEnabled={() =>
-                setHousingInformationAlerts({ ...housingInformationAlerts, email: !housingInformationAlerts.email })
+                setHousingInformationAlerts({
+                  ...housingInformationAlerts,
+                  email: !housingInformationAlerts.email,
+                })
               }
               setPushEnabled={() =>
-                setHousingInformationAlerts({ ...housingInformationAlerts, push: !housingInformationAlerts.push })
+                setHousingInformationAlerts({
+                  ...housingInformationAlerts,
+                  push: !housingInformationAlerts.push,
+                })
               }
             />
           </div>
@@ -100,13 +125,33 @@ export function Notifications({ session, profile }: Props) {
               text="Alertes Recherche de locataires"
               subText="Email, SMS, Push"
               alerts={tenantSearchAlerts}
-              showAlerts={() => setTenantSearchAlerts({ ...tenantSearchAlerts, show: !tenantSearchAlerts.show })}
+              showAlerts={() =>
+                setTenantSearchAlerts({
+                  ...tenantSearchAlerts,
+                  show: !tenantSearchAlerts.show,
+                })
+              }
               emailEnabled={tenantSearchAlerts.email}
               smsEnabled={tenantSearchAlerts.sms}
               pushEnabled={tenantSearchAlerts.push}
-              setEmailEnabled={() => setTenantSearchAlerts({ ...tenantSearchAlerts, email: !tenantSearchAlerts.email })}
-              setSMSEnabled={() => setTenantSearchAlerts({ ...tenantSearchAlerts, sms: !tenantSearchAlerts.push })}
-              setPushEnabled={() => setTenantSearchAlerts({ ...tenantSearchAlerts, push: !tenantSearchAlerts.push })}
+              setEmailEnabled={() =>
+                setTenantSearchAlerts({
+                  ...tenantSearchAlerts,
+                  email: !tenantSearchAlerts.email,
+                })
+              }
+              setSMSEnabled={() =>
+                setTenantSearchAlerts({
+                  ...tenantSearchAlerts,
+                  sms: !tenantSearchAlerts.push,
+                })
+              }
+              setPushEnabled={() =>
+                setTenantSearchAlerts({
+                  ...tenantSearchAlerts,
+                  push: !tenantSearchAlerts.push,
+                })
+              }
             />
           </div>
           <hr />
@@ -115,16 +160,32 @@ export function Notifications({ session, profile }: Props) {
               text="Alertes Soldes et paiements"
               subText="Email, SMS, Push"
               alerts={balanceAndPaymentAlerts}
-              showAlerts={() => setBalanceAndPaymentAlerts({ ...balanceAndPaymentAlerts, show: !balanceAndPaymentAlerts.show })}
+              showAlerts={() =>
+                setBalanceAndPaymentAlerts({
+                  ...balanceAndPaymentAlerts,
+                  show: !balanceAndPaymentAlerts.show,
+                })
+              }
               emailEnabled={balanceAndPaymentAlerts.email}
               smsEnabled={balanceAndPaymentAlerts.sms}
               pushEnabled={balanceAndPaymentAlerts.push}
               setEmailEnabled={() =>
-                setBalanceAndPaymentAlerts({ ...balanceAndPaymentAlerts, email: !balanceAndPaymentAlerts.email })
+                setBalanceAndPaymentAlerts({
+                  ...balanceAndPaymentAlerts,
+                  email: !balanceAndPaymentAlerts.email,
+                })
               }
-              setSMSEnabled={() => setBalanceAndPaymentAlerts({ ...balanceAndPaymentAlerts, sms: !balanceAndPaymentAlerts.push })}
+              setSMSEnabled={() =>
+                setBalanceAndPaymentAlerts({
+                  ...balanceAndPaymentAlerts,
+                  sms: !balanceAndPaymentAlerts.push,
+                })
+              }
               setPushEnabled={() =>
-                setBalanceAndPaymentAlerts({ ...balanceAndPaymentAlerts, push: !balanceAndPaymentAlerts.push })
+                setBalanceAndPaymentAlerts({
+                  ...balanceAndPaymentAlerts,
+                  push: !balanceAndPaymentAlerts.push,
+                })
               }
             />
           </div>
@@ -135,7 +196,10 @@ export function Notifications({ session, profile }: Props) {
               subText="Email, Push"
               alerts={alertsAdministrativeDocuments}
               showAlerts={() =>
-                setAlertsAdministrativeDocuments({ ...alertsAdministrativeDocuments, show: !alertsAdministrativeDocuments.show })
+                setAlertsAdministrativeDocuments({
+                  ...alertsAdministrativeDocuments,
+                  show: !alertsAdministrativeDocuments.show,
+                })
               }
               emailEnabled={alertsAdministrativeDocuments.email}
               smsEnabled={null}
@@ -147,7 +211,10 @@ export function Notifications({ session, profile }: Props) {
                 })
               }
               setPushEnabled={() =>
-                setAlertsAdministrativeDocuments({ ...alertsAdministrativeDocuments, push: !alertsAdministrativeDocuments.push })
+                setAlertsAdministrativeDocuments({
+                  ...alertsAdministrativeDocuments,
+                  push: !alertsAdministrativeDocuments.push,
+                })
               }
             />
           </div>
@@ -157,13 +224,33 @@ export function Notifications({ session, profile }: Props) {
               text="Alertes Incidents"
               subText="Email, SMS, Push"
               alerts={incidentAlerts}
-              showAlerts={() => setIncidentAlerts({ ...incidentAlerts, show: !incidentAlerts.show })}
+              showAlerts={() =>
+                setIncidentAlerts({
+                  ...incidentAlerts,
+                  show: !incidentAlerts.show,
+                })
+              }
               emailEnabled={incidentAlerts.email}
               smsEnabled={incidentAlerts.sms}
               pushEnabled={incidentAlerts.push}
-              setEmailEnabled={() => setIncidentAlerts({ ...incidentAlerts, email: !incidentAlerts.email })}
-              setSMSEnabled={() => setIncidentAlerts({ ...incidentAlerts, sms: !incidentAlerts.push })}
-              setPushEnabled={() => setIncidentAlerts({ ...incidentAlerts, push: !incidentAlerts.push })}
+              setEmailEnabled={() =>
+                setIncidentAlerts({
+                  ...incidentAlerts,
+                  email: !incidentAlerts.email,
+                })
+              }
+              setSMSEnabled={() =>
+                setIncidentAlerts({
+                  ...incidentAlerts,
+                  sms: !incidentAlerts.push,
+                })
+              }
+              setPushEnabled={() =>
+                setIncidentAlerts({
+                  ...incidentAlerts,
+                  push: !incidentAlerts.push,
+                })
+              }
             />
           </div>
           {/* <hr />
@@ -195,14 +282,16 @@ export function Notifications({ session, profile }: Props) {
             />
           </div> */}
         </div>
-        <form className="rounded-[8px] shadow-shadowDK sm:w-3/4">
+        <form className="shadow-shadowDK rounded-[8px] sm:w-3/4">
           <div className="space-y-5 p-5">
-            <p className="text-xl text-greenDK">
-              Confirmez votre numéro de téléphone sur lequel vous <br /> souhaitez être contacté
+            <p className="text-greenDK text-xl">
+              Confirmez votre numéro de téléphone sur lequel vous <br />{' '}
+              souhaitez être contacté
             </p>
             <p>
-              Assurez-vous que votre numéro de téléphone est correct afin que votre gestionnaire puisse vous joindre facilement et
-              que vous receviez les SMS les plus urgents.
+              Assurez-vous que votre numéro de téléphone est correct afin que
+              votre gestionnaire puisse vous joindre facilement et que vous
+              receviez les SMS les plus urgents.
             </p>
             <div className="w-full space-y-2">
               <label className="font-semibold">Votre numéro de téléphone</label>
@@ -210,16 +299,26 @@ export function Notifications({ session, profile }: Props) {
                 type="tel"
                 name="phone_number"
                 value={userProfile?.phone_number}
-                onChange={(e) => setUserProfile({ ...userProfile, phone_number: e.target.value })}
-                className="w-full rounded-full border border-grayDK"
+                onChange={(e) =>
+                  setUserProfile({
+                    ...userProfile,
+                    phone_number: e.target.value,
+                  })
+                }
+                className="border-grayDK w-full rounded-full border"
               />
             </div>
           </div>
         </form>
       </div>
       <div className="flex justify-end">
-        <button onClick={updateProfile} className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
-          {loading ? "Enregistrement en cours..." : "Enregistrer les préférences"}
+        <button
+          onClick={updateProfile}
+          className="bg-greenDK mt-5 rounded-full px-4 py-2 text-white"
+        >
+          {loading
+            ? 'Enregistrement en cours...'
+            : 'Enregistrer les préférences'}
         </button>
       </div>
     </>
@@ -256,16 +355,25 @@ function Notification({
   }, [alerts]);
   return (
     <div>
-      <div className="flex cursor-pointer items-center justify-between px-5 pb-5" onClick={showAlerts}>
+      <div
+        className="flex cursor-pointer items-center justify-between px-5 pb-5"
+        onClick={showAlerts}
+      >
         <div className="space-y-1">
           <p className="text-black">{text}</p>
           <p className="text-sm">{subText}</p>
         </div>
 
         {alerts.show ? (
-          <ChevronUpIcon className="h-7 w-7 cursor-pointer sm:h-8 sm:w-8" aria-hidden="true" />
+          <ChevronUpIcon
+            className="h-7 w-7 cursor-pointer sm:h-8 sm:w-8"
+            aria-hidden="true"
+          />
         ) : (
-          <ChevronDownIcon className="h-7 w-7 cursor-pointer sm:h-8 sm:w-8" aria-hidden="true" />
+          <ChevronDownIcon
+            className="h-7 w-7 cursor-pointer sm:h-8 sm:w-8"
+            aria-hidden="true"
+          />
         )}
       </div>
       {alerts.show ? (

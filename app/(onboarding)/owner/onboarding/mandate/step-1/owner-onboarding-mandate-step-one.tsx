@@ -5,8 +5,8 @@ import { Circle } from "lucide-react";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import { MapPinIcon } from "@heroicons/react/24/solid";
 
-import { GeoSearch } from "@/components/UI/geo-search";
-import { Label } from "@/components/UI/label";
+import { GeoSearch } from "@/components/ui/custom/geo-search";
+import { Label } from "@/components/ui/label";
 
 import { useAppartmentsMapStore } from "@/stores/AppartementsMapStore";
 import { Lookup } from "@/types/lib/HERE/lookup";

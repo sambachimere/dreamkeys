@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 
-import { AvatarImage, AvatarFallback, Avatar } from '@/components/UI/avatar';
-import { Button } from '@/components/UI/button';
+import { AvatarImage, AvatarFallback, Avatar } from '@/components/ui/avatar';
+import { Button } from '@/components/ui/button';
 
 import LogoNoBG from '@/public/logos/logo-no-bg.png';
 import TrustpilotStars from '@/public/logos/trustpilot-stars.svg';

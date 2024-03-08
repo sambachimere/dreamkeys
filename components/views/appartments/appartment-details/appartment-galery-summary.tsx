@@ -3,7 +3,7 @@ import { getPublicPropertyPhotosFromStorage } from "@/services/client/properties
 import { useQuery } from "@tanstack/react-query";
 import { AppartementGaleryViewer, AppartmentGalerySummaryTabs } from "./appartment-galery-viewer";
 import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { Button } from "@/components/UI/button";
+import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
 export type AppartmentGalerySummaryProps = {};

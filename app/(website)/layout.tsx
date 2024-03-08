@@ -6,7 +6,7 @@ import { Toaster as ReactHotToast } from 'react-hot-toast';
 
 import { siteConfig } from '@/config/site';
 
-import { Toaster } from '@/components/UI/toaster';
+import { Toaster } from '@/components/ui/toaster';
 import { Navbar } from '@/components/views/website/navbar';
 import { Footer } from '@/components/views/website/footer';
 import { AlternateFooter } from '@/components/views/website/alternate-footer';

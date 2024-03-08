@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import * as React from "react";
+import * as React from 'react';
 
-import { cn } from "@/lib/utils";
-import { Icons } from "@/components/UI/icons";
-import { Button } from "@/components/UI/button";
-import { Input } from "@/components/UI/input";
-import { Label } from "@/components/UI/label";
+import { cn } from '@/lib/utils';
+import { Icons } from '@/components/ui/icons';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
-import { usePathname, useRouter } from "next/navigation";
-import { PasswordInput } from "@/components/UI/password-input";
-import { Checkbox } from "@/components/UI/checkbox";
+import { usePathname, useRouter } from 'next/navigation';
+import { PasswordInput } from '@/components/ui/custom/password-input';
+import { Checkbox } from '@/components/ui/checkbox';
 
 interface UserSignUpFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -22,8 +22,8 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
   async function onSubmit(event: React.SyntheticEvent) {
     event.preventDefault();
 
-    if (pathname === "/sign-up") {
-      router.push("/sign-up/next");
+    if (pathname === '/sign-up') {
+      router.push('/sign-up/next');
     }
 
     setIsLoading(true);
@@ -34,7 +34,7 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
   }
 
   return (
-    <div className={cn("grid gap-6", className)} {...props}>
+    <div className={cn('grid gap-6', className)} {...props}>
       <form onSubmit={onSubmit}>
         <div className="grid gap-6">
           <div className="grid grid-cols-2 gap-4">
@@ -110,7 +110,7 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
           <div className="flex items-center space-x-2">
             <Checkbox
               id="partners_special_offers"
-              className="h-5 w-5 border-[#848484] data-[state=checked]:bg-pinkDK data-[state=checked]:text-primary-foreground md:h-6 md:w-6"
+              className="data-[state=checked]:bg-pinkDK data-[state=checked]:text-primary-foreground h-5 w-5 border-[#848484] md:h-6 md:w-6"
             />
             <label
               htmlFor="partners_special_offers"
@@ -122,20 +122,29 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
           <div className="flex items-center space-x-2">
             <Checkbox
               id="terms"
-              className="h-5 w-5 border-[#848484] data-[state=checked]:bg-pinkDK data-[state=checked]:text-primary-foreground md:h-6 md:w-6"
+              className="data-[state=checked]:bg-pinkDK data-[state=checked]:text-primary-foreground h-5 w-5 border-[#848484] md:h-6 md:w-6"
             />
             <label
               htmlFor="terms"
               className="text-md font-light leading-none text-[#9E9E9E] peer-disabled:cursor-not-allowed peer-disabled:opacity-70 md:text-lg"
             >
-              J'accepte les{" "}
-              <a target="_blank" href="/conditions-generales-utilisation" className="text-pinkDK underline">
+              J'accepte les{' '}
+              <a
+                target="_blank"
+                href="/conditions-generales-utilisation"
+                className="text-pinkDK underline"
+              >
                 conditions d'utilisation
               </a>
             </label>
           </div>
-          <Button disabled={isLoading} className="text-md rounded-[11px] bg-pinkDK py-6 hover:bg-pinkDK">
-            {isLoading && <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />}
+          <Button
+            disabled={isLoading}
+            className="text-md bg-pinkDK hover:bg-pinkDK rounded-[11px] py-6"
+          >
+            {isLoading && (
+              <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
+            )}
             Créer un compte
           </Button>
         </div>

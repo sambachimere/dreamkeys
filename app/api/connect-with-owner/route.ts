@@ -1,7 +1,7 @@
-import { ConnectEmailTemplate } from "@/components/views/connect-email-template";
-import { getSession } from "@/services/server/auth-service";
-import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
+import { ConnectEmailTemplate } from '@/components/templates/connect-email-template';
+import { getSession } from '@/services/server/auth-service';
+import { NextRequest, NextResponse } from 'next/server';
+import { Resend } from 'resend';
 
 // TODO UNCOMMENT
 // const resend = new Resend(process.env.RESEND_API_KEY);

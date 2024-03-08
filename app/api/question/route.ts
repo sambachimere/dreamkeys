@@ -1,7 +1,7 @@
-import { QuestionEmailTemplate } from "@/components/views/question-email-template";
-import { getSession } from "@/services/server/auth-service";
-import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
+import { QuestionEmailTemplate } from '@/components/templates/question-email-template';
+import { getSession } from '@/services/server/auth-service';
+import { NextRequest, NextResponse } from 'next/server';
+import { Resend } from 'resend';
 
 // TODO UNCOMMENT
 // const resend = new Resend(process.env.RESEND_API_KEY);

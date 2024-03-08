@@ -3,7 +3,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AdminInterventionCard } from '@/app/(admin)/components/interventions/admin-intervention-card';
+import { AdminInterventionCard } from '@/components/views/interventions/admin/admin-intervention-card';
 import { InterventionWithAllRelations } from '@/services/client/intervention-service';
 import { useInterventionsStore } from '@/stores/InterventionsStore';
 import { classNames } from '@/lib/classNames';
