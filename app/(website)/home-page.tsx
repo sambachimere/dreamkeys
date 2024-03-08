@@ -11,7 +11,13 @@ import { ApplicationExplaination } from '@/components/views/website/home/applica
 import { SellsSpeech } from '@/components/views/website/home/sells-speech';
 import { UserJourney } from '@/components/views/website/home/user-journey';
 import { SpotlightProperties } from '@/components/views/website/home/spotlight-properties';
+import { Properties } from '@/services/client/properties-service';
+import { Profiles } from '@/services/client/profile-service';
 
+export type HomePageProps = {
+  userProfile: Profiles['Row'];
+  featuredProperties: Properties['Row'][];
+};
 export function HomePage({ userProfile, featuredProperties }) {
   const [showModalSignInAccess, setShowModalSignInAcces] = useState(false);
   const [openContactModal, setOpenContactModal] = useState(false);
