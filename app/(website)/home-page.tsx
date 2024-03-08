@@ -70,7 +70,7 @@ export function HomePage({ userProfile, featuredProperties }) {
     <div className="">
       <div className="bg-[#EAE7E3]">
         <div className="flex flex-col items-center bg-[#EAE7E3] px-5 py-20">
-          <h1 className="text-darkBlueDK text-center text-3xl font-semibold leading-tight md:text-5xl lg:text-6xl">
+          <h1 className="text-center text-3xl font-semibold leading-tight text-darkBlueDK md:text-5xl lg:text-6xl">
             Visitez et louez votre logement <br /> depuis chez vous.
           </h1>
 
@@ -112,7 +112,7 @@ export function HomePage({ userProfile, featuredProperties }) {
           <StyledLink
             href="/appartements"
             className={classNames(
-              'bg-blackDK hover:bg-blackDK flex items-center gap-4 whitespace-nowrap rounded-full px-6 py-3 text-center text-lg font-medium text-white hover:text-white lg:text-xl',
+              'flex items-center gap-4 whitespace-nowrap rounded-full bg-blackDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-blackDK hover:text-white lg:text-xl',
             )}
             name="Découvrir nos logements"
           >
@@ -125,10 +125,10 @@ export function HomePage({ userProfile, featuredProperties }) {
         </div>
 
         <div className="space-y-2 py-5 text-2xl md:py-10 md:text-4xl lg:text-5xl">
-          <h2 className="text-pinkDK text-center font-semibold">
+          <h2 className="text-center font-semibold text-pinkDK">
             Plus besoin de se déplacer.
           </h2>
-          <h2 className="text-blackDK text-center font-semibold">
+          <h2 className="text-center font-semibold text-blackDK">
             Visitez et louez depuis votre canapé.
           </h2>
         </div>
@@ -139,7 +139,7 @@ export function HomePage({ userProfile, featuredProperties }) {
               <div className="inline-flex rounded-full bg-white shadow">
                 <button
                   onClick={() => setOwnerTabIsActive(true)}
-                  className={`focus:ring-blackDK rounded-full px-10 py-5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
+                  className={`rounded-full px-10 py-5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blackDK focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
                     ownerTabIsActive ? 'bg-blackDK text-white' : ''
                   }`}
                 >
@@ -147,7 +147,7 @@ export function HomePage({ userProfile, featuredProperties }) {
                 </button>
                 <button
                   onClick={() => setOwnerTabIsActive(false)}
-                  className={`focus:ring-blackDK rounded-full px-10 py-5 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
+                  className={`rounded-full px-10 py-5 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-blackDK focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
                     ownerTabIsActive ? '' : 'bg-blackDK text-white'
                   }`}
                 >
@@ -176,7 +176,7 @@ export function HomePage({ userProfile, featuredProperties }) {
                   <div>
                     <Link
                       href="/appartements/location-rue-de-la-paix-75002-paris-meuble-29"
-                      className="text-darkBlueDK text-center text-sm font-semibold underline md:text-lg "
+                      className="text-center text-sm font-semibold text-darkBlueDK underline md:text-lg "
                     >
                       Voir l'exemple d'une visite guidée
                     </Link>
@@ -188,7 +188,7 @@ export function HomePage({ userProfile, featuredProperties }) {
                 <StyledLink
                   href="/appartements"
                   className={classNames(
-                    'bg-pinkDK hover:bg-pinkDK flex items-center gap-4 whitespace-nowrap rounded-full px-6 py-3 text-center text-lg font-medium text-white hover:text-white lg:text-xl',
+                    'flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-xl',
                   )}
                   name="Trouver le logement parfait"
                 >
@@ -206,10 +206,10 @@ export function HomePage({ userProfile, featuredProperties }) {
       <div className="space-y-5 px-5 py-10 md:space-y-10 md:py-20">
         <div className="pb-5 md:pb-10">
           <div className="space-y-2 text-2xl md:text-4xl lg:text-5xl">
-            <h2 className="text-pinkDK text-center font-semibold">
+            <h2 className="text-center font-semibold text-pinkDK">
               Plus facile. Plus rapide.
             </h2>
-            <h2 className="text-blackDK text-center font-semibold">
+            <h2 className="text-center font-semibold text-blackDK">
               Et moins cher.
             </h2>
           </div>
@@ -251,16 +251,16 @@ export function HomePage({ userProfile, featuredProperties }) {
             {/* <div className="absolute inset-0 bg-gradient-to-r from-[#EBE6E3]/95 via-[#EBE6E3]/95 to-[#EBE6E3]/95" /> */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#F7F7F7]/[0.97] via-[#F7F7F7]/[0.97] to-[#F7F7F7]/[0.97]" />
             <figcaption className="relative flex h-full w-full flex-col items-center justify-center space-y-5 p-10 md:items-start md:space-y-10">
-              <h2 className="text-blackDK text-center text-2xl font-semibold md:text-4xl">
+              <h2 className="text-center text-2xl font-semibold text-blackDK md:text-4xl">
                 Vous êtes propriétaire ?
               </h2>
-              <p className="text-blackDK text-center text-xl font-medium md:text-start md:text-2xl">
+              <p className="text-center text-xl font-medium text-blackDK md:text-start md:text-2xl">
                 Nous vous trouvons un locataire en <br /> moins de 15 jours.
               </p>
               <StyledLink
                 href="/gestion-locative"
                 className={classNames(
-                  'bg-pinkDK hover:bg-pinkDK flex items-center gap-4 whitespace-nowrap rounded-[10px] px-6 py-3 text-center font-medium text-white hover:text-white sm:text-lg',
+                  'flex items-center gap-4 whitespace-nowrap rounded-[10px] bg-pinkDK px-6 py-3 text-center font-medium text-white hover:bg-pinkDK hover:text-white sm:text-lg',
                 )}
                 name="Je découvre l'offre propriétaire"
               >
@@ -279,7 +279,7 @@ export function HomePage({ userProfile, featuredProperties }) {
       </div>
 
       <div>
-        <div className="text-blackDK space-y-2 py-5 text-center text-2xl font-semibold md:py-10 md:text-4xl lg:text-5xl">
+        <div className="space-y-2 py-5 text-center text-2xl font-semibold text-blackDK md:py-10 md:text-4xl lg:text-5xl">
           <h2>Nos clients en parlent</h2>
           <h2>mieux que nous</h2>
         </div>
@@ -319,7 +319,7 @@ export function HomePage({ userProfile, featuredProperties }) {
                       </div>
                       <div className="mt-10 flex items-center justify-between gap-5 md:mt-20">
                         <div className="text-lg lg:text-xl xl:text-2xl">
-                          <p className="text-darkBlueDK font-semibold">
+                          <p className="font-semibold text-darkBlueDK">
                             Justine
                           </p>
                           <p>Retour expérience locataire</p>
@@ -355,7 +355,7 @@ export function HomePage({ userProfile, featuredProperties }) {
 
       <div className="space-y-10 bg-[#F7F7F7] px-5 py-10 md:py-20">
         <div className="pb-5 md:pb-10">
-          <div className="text-blackDK space-y-2 text-center text-2xl font-semibold md:text-4xl lg:text-5xl">
+          <div className="space-y-2 text-center text-2xl font-semibold text-blackDK md:text-4xl lg:text-5xl">
             <h2>Découvrez une nouvelle façon de</h2>
             <h2>louer votre appartement</h2>
           </div>
@@ -363,14 +363,14 @@ export function HomePage({ userProfile, featuredProperties }) {
 
         <div className="space-y-10">
           <div>
-            <h2 className="text-blackDK text-center text-xl font-semibold xl:text-2xl">
+            <h2 className="text-center text-xl font-semibold text-blackDK xl:text-2xl">
               Je suis un
             </h2>
             <div className="flex justify-center py-4">
               <div className="inline-flex rounded-full bg-white shadow">
                 <button
                   onClick={() => setOwnerTabIsActive(true)}
-                  className={`focus:ring-pinkDK rounded-full px-10 py-5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl  ${
+                  className={`rounded-full px-10 py-5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-pinkDK focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl  ${
                     ownerTabIsActive ? 'bg-pinkDK text-white' : ''
                   }`}
                 >
@@ -378,7 +378,7 @@ export function HomePage({ userProfile, featuredProperties }) {
                 </button>
                 <button
                   onClick={() => setOwnerTabIsActive(false)}
-                  className={`focus:ring-pinkDK rounded-full px-10 py-5 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
+                  className={`rounded-full px-10 py-5 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-pinkDK focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
                     ownerTabIsActive ? '' : 'bg-pinkDK text-white'
                   }`}
                 >
@@ -400,11 +400,11 @@ export function HomePage({ userProfile, featuredProperties }) {
             <Link
               href="/gestion-locative"
               className={classNames(
-                'text-md text-pinkDK flex items-center gap-4 whitespace-nowrap rounded-full px-6 text-center font-normal sm:text-lg md:text-2xl lg:py-7',
+                'text-md flex items-center gap-4 whitespace-nowrap rounded-full px-6 text-center font-normal text-pinkDK sm:text-lg md:text-2xl lg:py-7',
               )}
             >
               Mettre mon logement en ligne
-              <ChevronRightIcon className="text-pinkDK h-8 w-8" />
+              <ChevronRightIcon className="h-8 w-8 text-pinkDK" />
             </Link>
           </div>
         ) : null}
@@ -412,7 +412,7 @@ export function HomePage({ userProfile, featuredProperties }) {
 
       <div className="space-y-5 px-5 py-10 md:space-y-10 md:py-20">
         <div className="pb-5 md:pb-10">
-          <h2 className="text-blackDK text-center text-2xl font-semibold leading-normal md:text-4xl lg:text-5xl">
+          <h2 className="text-center text-2xl font-semibold leading-normal text-blackDK md:text-4xl lg:text-5xl">
             Des questions ? Voici des réponses.
           </h2>
         </div>
@@ -455,14 +455,14 @@ function SpotlightProperty({ property, numOfVisitors }) {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="text-pinkDK flex items-center gap-2 text-lg">
+      <div className="flex items-center gap-2 text-lg text-pinkDK">
         <Image src={RedDot} alt="Red dot image" className="w-4" />
         {/* <strong>{property.number_of_visitors}</strong> */}
         <strong>{numOfVisitors}</strong>
         <p className="font-extralight">visiteurs en ce moment</p>
       </div>
       <Card className="relative mt-4">
-        <div className="text-greenDK absolute left-3 top-3 z-30 mb-3 inline-block rounded-sm bg-[#C7F7EC] px-2 py-1 text-[12px] font-medium">
+        <div className="absolute left-3 top-3 z-30 mb-3 inline-block rounded-sm bg-[#C7F7EC] px-2 py-1 text-[12px] font-medium text-greenDK">
           À la une
         </div>
 
@@ -496,7 +496,7 @@ function SpotlightProperty({ property, numOfVisitors }) {
             <Dot className="w-5" />
             <span>{property.furnished}</span>
           </div>
-          <div className="text-md white text-grayDK text-center">
+          <div className="text-md white text-center text-grayDK">
             {truncateSentence(property.address, 30)}
           </div>
           <div className="text-2xl font-bold text-gray-900">
@@ -512,7 +512,7 @@ function BenefitCard({ logo, title, description }) {
   return (
     <div className="flex flex-col items-center space-y-4 rounded-xl p-6 shadow-xl">
       <Image src={logo} alt="Suitcase icon" className="w-10" />
-      <h3 className="text-blackDK text-lg font-semibold md:text-xl">{title}</h3>
+      <h3 className="text-lg font-semibold text-blackDK md:text-xl">{title}</h3>
       <p className="text-center text-sm font-extralight md:text-lg">
         {description}
       </p>

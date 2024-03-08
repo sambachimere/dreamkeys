@@ -9,7 +9,7 @@ export default function Page() {
     <div className="">
       <div className="bg-[#EAE7E3] pt-[64px]">
         <div className="flex flex-col items-center bg-[#EAE7E3] px-5 py-20">
-          <h1 className="text-darkBlueDK text-center text-3xl font-semibold leading-tight md:text-5xl lg:text-6xl">
+          <h1 className="text-center text-3xl font-semibold leading-tight text-darkBlueDK md:text-5xl lg:text-6xl">
             Visitez et louez votre <br /> logement depuis chez vous.
           </h1>
 

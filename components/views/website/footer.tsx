@@ -242,7 +242,7 @@ export function Footer() {
       <div className="mt-10 flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
         <div>
           <div className="space-y-4">
-            <div className="bg-blackDK flex items-center justify-between gap-14 rounded-2xl p-6 md:w-80">
+            <div className="flex items-center justify-between gap-14 rounded-2xl bg-blackDK p-6 md:w-80">
               <h3 className="text-lg font-semibold text-white sm:text-xl">
                 TrustPilot
               </h3>
@@ -257,7 +257,7 @@ export function Footer() {
                 </div>
               </div>
             </div>
-            <div className="bg-blackDK flex items-center justify-between gap-14 rounded-2xl p-6 md:w-80 ">
+            <div className="flex items-center justify-between gap-14 rounded-2xl bg-blackDK p-6 md:w-80 ">
               <Image src={Google} alt="Google logo" className="w-24" />
               <div className="flex flex-col items-center">
                 <p className="text-md mb-1 text-white sm:text-lg">1900 avis</p>
@@ -278,7 +278,7 @@ export function Footer() {
               <AvatarFallback>S</AvatarFallback>
             </Avatar>
             <div>
-              <h2 className="text-md text-blackDK font-semibold sm:text-lg">
+              <h2 className="text-md font-semibold text-blackDK sm:text-lg">
                 Stéphanie est là pour vous aider
               </h2>
               <p className="text-base">
@@ -287,7 +287,7 @@ export function Footer() {
               </p>
             </div>
           </div>
-          <Button className="text-md bg-pinkDK hover:bg-pinkDK h-14 w-full rounded-full px-6 font-semibold text-white md:text-lg">
+          <Button className="text-md h-14 w-full rounded-full bg-pinkDK px-6 font-semibold text-white hover:bg-pinkDK md:text-lg">
             Envoyer un message à Stéphanie
           </Button>
         </div>

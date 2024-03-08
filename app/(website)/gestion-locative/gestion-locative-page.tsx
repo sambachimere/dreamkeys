@@ -93,26 +93,26 @@ export function GestionLocativePage() {
       <div className="bg-[#F7F7F7]">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:grid-cols-2 sm:py-20 xl:gap-20">
           <div className="">
-            <h2 className="text-pinkDK mb-5 text-center text-3xl font-semibold md:text-4xl xl:text-5xl">
+            <h2 className="mb-5 text-center text-3xl font-semibold text-pinkDK md:text-4xl xl:text-5xl">
               Mettez votre logement sur DreamKeys.
             </h2>
             <div className="flex flex-col items-center justify-center gap-4">
               <div className="mb-5 flex flex-col items-center">
-                <h2 className="text-blackDK text-center text-3xl font-semibold md:text-4xl xl:text-5xl">
+                <h2 className="text-center text-3xl font-semibold text-blackDK md:text-4xl xl:text-5xl">
                   Vous pourriez gagner
                 </h2>
-                <div className="text-blackDK relative flex items-center text-center text-4xl font-semibold md:text-5xl lg:text-7xl">
+                <div className="relative flex items-center text-center text-4xl font-semibold text-blackDK md:text-5xl lg:text-7xl">
                   <Input
                     className="h-fit max-w-[150px] border-0 bg-transparent text-center text-4xl font-semibold md:max-w-[270px] md:text-5xl lg:text-7xl"
                     type="number"
                     value={value}
                     onChange={handleValueChange}
                   />
-                  <h2 className="text-blackDK absolute -right-9 font-semibold">
+                  <h2 className="absolute -right-9 font-semibold text-blackDK">
                     €
                   </h2>
                 </div>
-                <p className="sm:text-md text-blackDK text-center text-sm md:text-lg">
+                <p className="sm:text-md text-center text-sm text-blackDK md:text-lg">
                   pour <span className="font-semibold underline">1 an</span>{' '}
                   avec un prix moyen estimé à 1029 € par mois
                 </p>
@@ -126,14 +126,14 @@ export function GestionLocativePage() {
               />
               <Link
                 href=""
-                className="text-md text-blackDK my-3 text-center font-medium underline sm:text-lg lg:my-5"
+                className="text-md my-3 text-center font-medium text-blackDK underline sm:text-lg lg:my-5"
               >
                 Découvrez comment nous estimons vos revenus{' '}
               </Link>
 
               <div className="mx-auto flex w-full items-center justify-center md:w-[80%]">
                 <div className="relative flex w-full justify-center">
-                  <MapPinIcon className="text-darkBlueDK absolute left-2 top-1/2 z-30 w-7 -translate-y-1/2" />
+                  <MapPinIcon className="absolute left-2 top-1/2 z-30 w-7 -translate-y-1/2 text-darkBlueDK" />
                   <GeoSearch
                     onLookupResult={handleLookupResult}
                     className="h-12 w-full md:w-full"
@@ -146,7 +146,7 @@ export function GestionLocativePage() {
               <StyledLink
                 href="/sign-in"
                 className={classNames(
-                  'bg-pinkDK hover:bg-pinkDK mt-3 w-full whitespace-nowrap rounded-full py-3 text-lg text-white hover:text-white md:mt-5 md:w-[80%] md:text-xl lg:py-5',
+                  'mt-3 w-full whitespace-nowrap rounded-full bg-pinkDK py-3 text-lg text-white hover:bg-pinkDK hover:text-white md:mt-5 md:w-[80%] md:text-xl lg:py-5',
                 )}
                 name="Appuyer pour commencer"
               />
@@ -180,7 +180,7 @@ export function GestionLocativePage() {
       </div>
 
       <div className="space-y-10 bg-[#F7F7F7] px-5 py-10 md:space-y-20 md:py-20">
-        <div className="text-blackDK space-y-3 text-center text-2xl  font-semibold md:text-4xl lg:text-5xl">
+        <div className="space-y-3 text-center text-2xl font-semibold  text-blackDK md:text-4xl lg:text-5xl">
           <h1 className="text-center font-semibold ">
             Nous vous trouvons un locataire <br className="hidden sm:block" />{' '}
             en 15 jours. <span className="text-pinkDK">Promis.</span>
@@ -198,7 +198,7 @@ export function GestionLocativePage() {
             <div>
               <Link
                 href="/appartements/location-rue-de-la-paix-75002-paris-meuble-29"
-                className="text-darkBlueDK text-center text-sm font-semibold underline md:text-lg "
+                className="text-center text-sm font-semibold text-darkBlueDK underline md:text-lg "
               >
                 Voir l'exemple d'une visite guidée
               </Link>
@@ -222,7 +222,7 @@ export function GestionLocativePage() {
               </Link>
             </div>
           </div>
-          <h1 className="text-darkBlueDK text-center text-2xl font-semibold leading-tight md:text-4xl lg:text-5xl">
+          <h1 className="text-center text-2xl font-semibold leading-tight text-darkBlueDK md:text-4xl lg:text-5xl">
             Choisissez la formule
             <br className="hidden sm:block" /> qui vous convient.
           </h1>
@@ -366,7 +366,7 @@ export function GestionLocativePage() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#F7F7F7]/[0.97] via-[#F7F7F7]/[0.97] to-[#F7F7F7]/[0.97]" />
 
         <div className="pb-5 md:pb-10">
-          <div className="text-blackDK relative space-y-3 text-center text-2xl font-semibold md:text-4xl lg:text-5xl">
+          <div className="relative space-y-3 text-center text-2xl font-semibold text-blackDK md:text-4xl lg:text-5xl">
             <h2>Nos clients en parlent</h2>
             <h2>mieux que nous</h2>
           </div>
@@ -408,7 +408,7 @@ export function GestionLocativePage() {
                       </div>
                       <div className="mt-10 flex items-center justify-between gap-5 md:mt-20">
                         <div className="text-lg lg:text-xl xl:text-2xl">
-                          <p className="text-darkBlueDK font-semibold">
+                          <p className="font-semibold text-darkBlueDK">
                             Kamshi & Béatrice
                           </p>
                           <p>Retour expérience Propriétaire</p>
@@ -443,7 +443,7 @@ export function GestionLocativePage() {
       </div>
 
       <div className="space-y-5 bg-[#F7F7F7] px-5 py-10 md:space-y-10 md:py-20">
-        <h2 className="text-blackDK py-5 text-center text-2xl font-semibold leading-normal md:py-10 md:text-4xl lg:text-5xl">
+        <h2 className="py-5 text-center text-2xl font-semibold leading-normal text-blackDK md:py-10 md:text-4xl lg:text-5xl">
           Découvrez une nouvelle façon de <br className="hidden md:block" />{' '}
           louer votre appartement
         </h2>
@@ -454,25 +454,25 @@ export function GestionLocativePage() {
           <Link
             href="/sign-in"
             className={classNames(
-              'text-md text-pinkDK flex items-center gap-4 whitespace-nowrap rounded-full px-6 text-center font-normal sm:text-lg md:text-2xl',
+              'text-md flex items-center gap-4 whitespace-nowrap rounded-full px-6 text-center font-normal text-pinkDK sm:text-lg md:text-2xl',
             )}
           >
             Mettre mon logement en ligne
-            <ChevronRightIcon className="text-pinkDK h-8 w-8" />
+            <ChevronRightIcon className="h-8 w-8 text-pinkDK" />
           </Link>
         </div>
       </div>
 
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:grid-cols-2 md:gap-20 md:py-20">
         <div className="flex flex-col justify-between space-y-10 text-lg md:space-y-20">
-          <h1 className="text-blackDK text-2xl font-semibold leading-tight sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl">
+          <h1 className="text-2xl font-semibold leading-tight text-blackDK sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl">
             Sécurisez vos loyers avec notre assurance loyers impayés à 2,5% TTC
             du loyer.
           </h1>
           <StyledLink
             href=""
             className={classNames(
-              'bg-pinkDK hover:bg-pinkDK flex items-center gap-4 whitespace-nowrap rounded-full px-6 py-5 text-center text-lg font-medium text-white hover:text-white lg:text-xl',
+              'flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-5 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-xl',
             )}
             name="En savoir plus sur l'assurance"
           />
@@ -487,7 +487,7 @@ export function GestionLocativePage() {
       </div>
 
       <div className="mb:pb-20 space-y-5 px-5 pb-10 md:space-y-10">
-        <h2 className="text-blackDK py-5 text-center text-2xl font-semibold leading-normal md:py-10 md:text-4xl lg:text-5xl">
+        <h2 className="py-5 text-center text-2xl font-semibold leading-normal text-blackDK md:py-10 md:text-4xl lg:text-5xl">
           Des questions ? Voici des réponses.
         </h2>
 
@@ -497,7 +497,7 @@ export function GestionLocativePage() {
         <StyledLink
           href="/sign-in"
           className={classNames(
-            'bg-pinkDK hover:bg-pinkDK flex items-center gap-4 whitespace-nowrap rounded-full px-6 py-3 text-center text-lg font-medium text-white hover:text-white lg:text-2xl',
+            'flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-2xl',
           )}
           name="Commencer"
         />
@@ -530,7 +530,7 @@ function Formula({
   const [premiumFormula] = useWebsiteStore((state) => [state.premiumFormula]);
 
   return (
-    <div className="text-blackDK flex flex-col items-center rounded-3xl border py-5 shadow-lg md:py-10">
+    <div className="flex flex-col items-center rounded-3xl border py-5 text-blackDK shadow-lg md:py-10">
       <div className="flex flex-col items-center gap-3 px-5 md:px-10">
         <Image
           src={iconInfos?.src}
@@ -556,7 +556,7 @@ function Formula({
               {standardPercent}%
             </p>
           </div>
-          <div className="bg-blackDK h-20 w-[1px]" />
+          <div className="h-20 w-[1px] bg-blackDK" />
           <div className="space-y-3 text-center">
             <p
               className={`font-medium lg:text-lg ${premiumFormula && 'bg-[#04A357] text-white'} rounded-lg px-2 py-1`}
@@ -586,7 +586,7 @@ function Formula({
       <div className="px-5 md:px-10">
         <StyledLink
           href="/sign-in"
-          className="bg-blackDK hover:bg-pinkDK mt-10 rounded-full px-20 py-3 text-xl text-white hover:text-white md:text-2xl"
+          className="mt-10 rounded-full bg-blackDK px-20 py-3 text-xl text-white hover:bg-pinkDK hover:text-white md:text-2xl"
           name="C'est parti"
         />
         <p className="mt-2 text-center">charges comprises TTC / mois</p>
@@ -624,7 +624,7 @@ function Service({
 
       <div className="flex gap-4">
         {premium ? null : (
-          <Check className="bg-semibold text-blackDK w-[20px] min-w-[20px]" />
+          <Check className="bg-semibold w-[20px] min-w-[20px] text-blackDK" />
         )}
         <div>
           <p className="text-[16px]">{text}</p>

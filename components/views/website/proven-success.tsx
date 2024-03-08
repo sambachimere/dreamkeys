@@ -13,7 +13,7 @@ import CartPro from '@/public/logos/carte-pro.png';
 export function ProvenSuccess() {
   return (
     <div className="relative space-y-5 overflow-hidden bg-[#F5F5F7] py-10 md:space-y-10 md:py-20">
-      <div className="text-blackDK space-y-5 text-center lg:space-y-10">
+      <div className="space-y-5 text-center text-blackDK lg:space-y-10">
         <h1 className="px-5 text-center text-2xl font-semibold leading-normal md:text-4xl lg:text-5xl">
           DreamKeys un{' '}
           <span className="rounded-xl border-2 border-black px-4">succès</span>{' '}
@@ -28,7 +28,7 @@ export function ProvenSuccess() {
           <StyledLink
             href="/gestion-locative"
             className={classNames(
-              'text-md bg-pinkDK hover:bg-pinkDK flex items-center gap-4 whitespace-nowrap rounded-full px-6 py-3 text-center font-medium text-white hover:text-white md:text-lg lg:text-xl',
+              'text-md flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center font-medium text-white hover:bg-pinkDK hover:text-white md:text-lg lg:text-xl',
             )}
             name="Je découvre les tarifs propriétaire"
           />
@@ -43,7 +43,7 @@ export function ProvenSuccess() {
           <div>
             <div className="relative z-10 mx-5 flex h-full max-w-[620px] flex-col justify-between space-y-5 rounded-2xl bg-white p-5 shadow-lg sm:mx-auto md:space-y-5 md:p-10 lg:mx-0">
               <div className="flex items-center justify-between">
-                <h2 className="text-blackDK text-left text-xl font-semibold lg:text-2xl xl:text-4xl">
+                <h2 className="text-left text-xl font-semibold text-blackDK lg:text-2xl xl:text-4xl">
                   Une agence <br /> immobilière agrée
                 </h2>
                 {/* <div className="h-20 w-20 border-2 border-blackDK"></div> */}
@@ -62,7 +62,7 @@ export function ProvenSuccess() {
               </p>
 
               <div className="flex items-end justify-between gap-5">
-                <div className="border-blackDK flex h-fit items-center justify-center rounded-xl border-[3px] px-4 py-2 sm:rounded-[22px]">
+                <div className="flex h-fit items-center justify-center rounded-xl border-[3px] border-blackDK px-4 py-2 sm:rounded-[22px]">
                   <Image
                     src="/logos/galian.svg"
                     alt="Galian Logo"
@@ -71,7 +71,7 @@ export function ProvenSuccess() {
                     className="w-[100px] md:w-[120px] xl:w-[150px] 2xl:w-[150px]"
                   />
                 </div>
-                <div className="border-blackDK flex h-fit items-center justify-center rounded-xl border-[3px] px-4 py-2 sm:rounded-[22px]">
+                <div className="flex h-fit items-center justify-center rounded-xl border-[3px] border-blackDK px-4 py-2 sm:rounded-[22px]">
                   <Image
                     src="/logos/cci.jpeg"
                     alt="Galian Logo"

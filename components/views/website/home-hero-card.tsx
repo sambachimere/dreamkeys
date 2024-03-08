@@ -33,20 +33,20 @@ export function HomeHeroCard() {
         <TabsList className="h-full w-full bg-white p-0">
           <TabsTrigger
             value="tenant"
-            className="text-md data-[state=active]:border-b-pinkDK data-[state=active]:text-pinkDK w-full rounded-none rounded-tl-lg border-b-2 border-b-[#F6F6F7] bg-[#F6F6F7] py-4 font-semibold text-[#C2C2C2] data-[state=active]:shadow-none sm:text-lg md:text-xl"
+            className="text-md w-full rounded-none rounded-tl-lg border-b-2 border-b-[#F6F6F7] bg-[#F6F6F7] py-4 font-semibold text-[#C2C2C2] data-[state=active]:border-b-pinkDK data-[state=active]:text-pinkDK data-[state=active]:shadow-none sm:text-lg md:text-xl"
           >
             Locataire
           </TabsTrigger>
           <TabsTrigger
             value="owner"
-            className="text-md data-[state=active]:border-b-pinkDK data-[state=active]:text-pinkDK w-full rounded-none rounded-tr-lg border-b-2 border-b-[#F6F6F7] bg-[#F6F6F7] py-4 font-semibold text-[#C2C2C2] data-[state=active]:shadow-none sm:text-lg md:text-xl"
+            className="text-md w-full rounded-none rounded-tr-lg border-b-2 border-b-[#F6F6F7] bg-[#F6F6F7] py-4 font-semibold text-[#C2C2C2] data-[state=active]:border-b-pinkDK data-[state=active]:text-pinkDK data-[state=active]:shadow-none sm:text-lg md:text-xl"
           >
             Propriétaire
           </TabsTrigger>
         </TabsList>
         <TabsContent value="tenant" className="mt-0 space-y-5 p-5 sm:p-10">
           <div className="relative">
-            <MapPinIcon className="text-darkBlueDK absolute left-2 top-1/2 z-30 w-7 -translate-y-1/2" />
+            <MapPinIcon className="absolute left-2 top-1/2 z-30 w-7 -translate-y-1/2 text-darkBlueDK" />
             <GeoSearch
               onLookupResult={handleLookupResult}
               className="h-12 sm:w-full"
@@ -59,16 +59,16 @@ export function HomeHeroCard() {
             <Input
               placeholder="Budget max"
               type="number"
-              className="text-md focus:border-pinkDK focus-visible:ring-pinkDK/20 border-borderGreyDK h-12 rounded-full border-[1px] text-center focus-visible:ring-offset-0"
+              className="text-md h-12 rounded-full border-[1px] border-borderGreyDK text-center focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0"
             />
             <Input
               placeholder="Surface m2 min"
               type="number"
-              className="text-md focus:border-pinkDK focus-visible:ring-pinkDK/20 border-borderGreyDK hidden h-12 rounded-full border-[1px] text-center focus-visible:ring-offset-0 sm:block"
+              className="text-md hidden h-12 rounded-full border-[1px] border-borderGreyDK text-center focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 sm:block"
             />
             <Button
               className={classNames(
-                'text-md bg-pinkDK hover:bg-pinkDK hidden h-12 items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-center text-sm font-semibold text-white hover:text-white md:flex',
+                'text-md hidden h-12 items-center gap-2 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:flex',
               )}
             >
               <Image
@@ -82,7 +82,7 @@ export function HomeHeroCard() {
 
           <Button
             className={classNames(
-              'text-md bg-pinkDK hover:bg-pinkDK h-12 w-full whitespace-nowrap rounded-full px-4 py-2 text-center text-sm font-semibold text-white hover:text-white md:hidden',
+              'text-md h-12 w-full whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:hidden',
             )}
           >
             <Image
@@ -106,7 +106,7 @@ export function HomeHeroCard() {
             <StyledLink
               href="/gestion-locative"
               name="Estimer mon loyer"
-              className="sm:text-md bg-pinkDK w-full rounded-[10px] px-4 py-3 text-center font-semibold text-white sm:w-1/2 md:text-lg lg:text-xl"
+              className="sm:text-md w-full rounded-[10px] bg-pinkDK px-4 py-3 text-center font-semibold text-white sm:w-1/2 md:text-lg lg:text-xl"
             />
           </div>
         </TabsContent>

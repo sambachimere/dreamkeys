@@ -360,7 +360,7 @@ export function Appartement({
       return (
         <button
           onClick={() => setShowAuthModal(true)}
-          className="bg-greenDK w-full rounded-full py-3 text-white"
+          className="w-full rounded-full bg-greenDK py-3 text-white"
         >
           Déposer ma candidature
         </button>
@@ -370,10 +370,10 @@ export function Appartement({
     if (applicationData?.status === ApplicationStatuses.VALIDATED) {
       return (
         <Link href="/user/tenant">
-          <p className="text-greenDK w-full rounded-full text-center text-lg font-semibold">
+          <p className="w-full rounded-full text-center text-lg font-semibold text-greenDK">
             Vous êtes locataire de ce bien
           </p>
-          <p className="bg-greenDK w-full rounded-full py-3 text-center text-white">
+          <p className="w-full rounded-full bg-greenDK py-3 text-center text-white">
             Voir votre dashboard
           </p>
         </Link>
@@ -381,7 +381,7 @@ export function Appartement({
     } else if (applicationData) {
       return (
         <Link href="/user/tenant/applications">
-          <p className="bg-greenDK w-full rounded-full py-3 text-center text-white">
+          <p className="w-full rounded-full bg-greenDK py-3 text-center text-white">
             Voir ma candidature
           </p>
         </Link>
@@ -390,7 +390,7 @@ export function Appartement({
       return (
         <button
           onClick={() => setShowApplicationModal(true)}
-          className="bg-greenDK w-full rounded-full py-3 text-white"
+          className="w-full rounded-full bg-greenDK py-3 text-white"
         >
           Déposer ma candidature
         </button>
@@ -400,7 +400,7 @@ export function Appartement({
 
   if (!selectedProperty) {
     return (
-      <p className="text-greenDK text-xl">Bien en cours de chargement...</p>
+      <p className="text-xl text-greenDK">Bien en cours de chargement...</p>
     );
   }
 
@@ -413,40 +413,40 @@ export function Appartement({
           <div className="lg:hidden">
             <div className="space-y-3">
               <div className="flex gap-2">
-                <HomeIcon className="text-greenDK h-5 w-5" />
+                <HomeIcon className="h-5 w-5 text-greenDK" />
                 <p className="">T2 ● Meublé</p>
               </div>
               <div className="flex gap-2">
-                <MapPinIcon className="text-greenDK h-5 w-5" />
+                <MapPinIcon className="h-5 w-5 text-greenDK" />
                 <p className="text-greenDK">{propertyData?.address}</p>
               </div>
               <div className="flex gap-2">
-                <CurrencyEuroIcon className="text-greenDK h-5 w-5" />
+                <CurrencyEuroIcon className="h-5 w-5 text-greenDK" />
                 <div>
                   <p className="text-greenDK">1490,0€/mois</p>
                   <p className="text-grayDK">Dont 195 € de charges</p>
                 </div>
               </div>
               <div className="flex gap-2">
-                <ArrowsPointingOutIcon className="text-greenDK h-5 w-5" />
+                <ArrowsPointingOutIcon className="h-5 w-5 text-greenDK" />
                 <p className="">53m2</p>
               </div>
               <div className="flex gap-2">
-                <CalendarIcon className="text-greenDK h-5 w-5" />
+                <CalendarIcon className="h-5 w-5 text-greenDK" />
                 <p>Disponibilité : immédiate</p>
               </div>
             </div>
             <Separator className="my-5" />
           </div>
 
-          <h1 className="text-greenDK mb-3 text-xl lg:text-3xl">
+          <h1 className="mb-3 text-xl text-greenDK lg:text-3xl">
             {propertyData?.webpage_title}
           </h1>
           <p>DK{propertyData?.reference}</p>
 
           <Separator className="my-5" />
 
-          <h3 className="text-greenDK text-xl">Description de l'appartement</h3>
+          <h3 className="text-xl text-greenDK">Description de l'appartement</h3>
           <p className="mt-5 text-sm lg:text-base">
             {propertyData?.webpage_description
               ? propertyData?.webpage_description
@@ -467,7 +467,7 @@ export function Appartement({
           </div>
           <Separator className="my-5" />
 
-          <h3 className="text-greenDK text-xl">Caractéristiques du bien</h3>
+          <h3 className="text-xl text-greenDK">Caractéristiques du bien</h3>
 
           <Accordion type="single" collapsible>
             <AccordionItem value="item-1">
@@ -600,7 +600,7 @@ export function Appartement({
                     <TableRow className="">
                       <TableCell className="w-full space-y-3 border-b font-medium">
                         <p>Inclus dans les charges</p>
-                        <div className="text-greenDK flex flex-wrap items-center gap-3 font-semibold">
+                        <div className="flex flex-wrap items-center gap-3 font-semibold text-greenDK">
                           {includedChargesDetails.map(([key, value]) => (
                             <p key={`includedChargesDetails-${key}`}>
                               {chargesDetailsKeyMapping[key]}
@@ -612,7 +612,7 @@ export function Appartement({
                     <TableRow className="">
                       <TableCell className="w-full space-y-3 border-b font-medium">
                         <p>Non inclus dans les charges</p>
-                        <div className="text-grayDK flex flex-wrap items-center gap-3">
+                        <div className="flex flex-wrap items-center gap-3 text-grayDK">
                           {nonIncludedChargesDetails.map(([key, value]) => (
                             <p key={`nonIncludedChargesDetails-${key}`}>
                               {chargesDetailsKeyMapping[key]}
@@ -639,7 +639,7 @@ export function Appartement({
                           {includedEquipement.map(([key, value]) => (
                             <p
                               key={`includedEquipement-${key}`}
-                              className="text-greenDK font-semibold"
+                              className="font-semibold text-greenDK"
                             >
                               {equipementKeyMapping[key]}
                             </p>
@@ -647,7 +647,7 @@ export function Appartement({
                           {nonIncludedEquipement.map(([key, value]) => (
                             <p
                               key={`nonIncludedEquipement-${key}`}
-                              className="text-grayDK font-semibold line-through"
+                              className="font-semibold text-grayDK line-through"
                             >
                               {equipementKeyMapping[key]}
                             </p>
@@ -662,7 +662,7 @@ export function Appartement({
                           {includedBedding.map(([key, value]) => (
                             <p
                               key={`includedBedding-${key}`}
-                              className="text-greenDK font-semibold"
+                              className="font-semibold text-greenDK"
                             >
                               {bedding[key]}
                             </p>
@@ -670,7 +670,7 @@ export function Appartement({
                           {nonIncludedBedding.map(([key, value]) => (
                             <p
                               key={`nonIncludedBedding-${key}`}
-                              className="text-grayDK font-semibold line-through"
+                              className="font-semibold text-grayDK line-through"
                             >
                               {bedding[key]}
                             </p>
@@ -685,7 +685,7 @@ export function Appartement({
                           {includedKitchen.map(([key, value]) => (
                             <p
                               key={`includedKitchen-${key}`}
-                              className="text-greenDK font-semibold"
+                              className="font-semibold text-greenDK"
                             >
                               {kitchen[key]}
                             </p>
@@ -693,7 +693,7 @@ export function Appartement({
                           {nonIncludedKitchen.map(([key, value]) => (
                             <p
                               key={`nonIncludedKitchen-${key}`}
-                              className="text-grayDK font-semibold line-through"
+                              className="font-semibold text-grayDK line-through"
                             >
                               {kitchen[key]}
                             </p>
@@ -708,7 +708,7 @@ export function Appartement({
                           {includedFurnishings.map(([key, value]) => (
                             <p
                               key={`includedFurnishings-${key}`}
-                              className="text-greenDK font-semibold"
+                              className="font-semibold text-greenDK"
                             >
                               {furnishings[key]}
                             </p>
@@ -716,7 +716,7 @@ export function Appartement({
                           {nonIncludedFurnishings.map(([key, value]) => (
                             <p
                               key={`nonIncludedFurnishings-${key}`}
-                              className="text-grayDK font-semibold line-through"
+                              className="font-semibold text-grayDK line-through"
                             >
                               {furnishings[key]}
                             </p>
@@ -846,7 +846,7 @@ export function Appartement({
                               {displayConsumption()}
                               <p>kWh/m2.an</p>
                             </div>
-                            <div className="bg-grayDK h-[40px] w-[1px]" />
+                            <div className="h-[40px] w-[1px] bg-grayDK" />
                             <div className="flex flex-col items-center justify-center gap-1">
                               <p>EMISSION</p>
                               {displayEmission()}
@@ -868,7 +868,7 @@ export function Appartement({
                 <Table>
                   <TableBody className="border">
                     <TableRow className="bg-gray-50">
-                      <TableCell className="text-greenDK w-full space-y-3 border-b font-semibold">
+                      <TableCell className="w-full space-y-3 border-b font-semibold text-greenDK">
                         Son
                       </TableCell>
                     </TableRow>
@@ -914,7 +914,7 @@ export function Appartement({
                 <Table>
                   <TableBody className="border">
                     <TableRow className="bg-gray-50">
-                      <TableCell className="text-greenDK w-full space-y-3 border-b font-semibold">
+                      <TableCell className="w-full space-y-3 border-b font-semibold text-greenDK">
                         Luminosité
                       </TableCell>
                     </TableRow>
@@ -951,7 +951,7 @@ export function Appartement({
                 <Table>
                   <TableBody className="border">
                     <TableRow className="bg-gray-50">
-                      <TableCell className="text-greenDK w-full space-y-3 border-b font-semibold">
+                      <TableCell className="w-full space-y-3 border-b font-semibold text-greenDK">
                         Caractéristiques
                       </TableCell>
                     </TableRow>
@@ -995,7 +995,7 @@ export function Appartement({
                 <Table>
                   <TableBody className="border">
                     <TableRow className="bg-gray-50">
-                      <TableCell className="text-greenDK w-full space-y-3 border-b font-semibold">
+                      <TableCell className="w-full space-y-3 border-b font-semibold text-greenDK">
                         Humidité
                       </TableCell>
                     </TableRow>
@@ -1015,13 +1015,13 @@ export function Appartement({
           </Accordion>
         </div>
         <div className="sticky top-0 hidden min-w-[350px] lg:block">
-          <Card className="shadow-shadowDK p-5">
+          <Card className="p-5 shadow-shadowDK">
             {displayApplicationButton()}
 
             <Separator className="my-5" />
             <div className="space-y-3">
               <div className="flex gap-2">
-                <HomeIcon className="text-greenDK h-5 w-5" />
+                <HomeIcon className="h-5 w-5 text-greenDK" />
                 <p className="">
                   {propertyData?.number_of_rooms === '1'
                     ? 'Studio'
@@ -1033,11 +1033,11 @@ export function Appartement({
                 </p>
               </div>
               <div className="flex gap-2">
-                <MapPinIcon className="text-greenDK h-5 w-5" />
+                <MapPinIcon className="h-5 w-5 text-greenDK" />
                 <p className="text-greenDK">{propertyData?.address}</p>
               </div>
               <div className="flex gap-2">
-                <CurrencyEuroIcon className="text-greenDK h-5 w-5" />
+                <CurrencyEuroIcon className="h-5 w-5 text-greenDK" />
                 <div>
                   <p className="text-greenDK">{propertyData?.rent}€/mois</p>
                   <p className="text-grayDK">
@@ -1046,11 +1046,11 @@ export function Appartement({
                 </div>
               </div>
               <div className="flex gap-2">
-                <ArrowsPointingOutIcon className="text-greenDK h-5 w-5" />
+                <ArrowsPointingOutIcon className="h-5 w-5 text-greenDK" />
                 <p className="">{property.surface}m2</p>
               </div>
               <div className="flex gap-2">
-                <CalendarIcon className="text-greenDK h-5 w-5" />
+                <CalendarIcon className="h-5 w-5 text-greenDK" />
                 <p>Disponibilité : {propertyData?.availability}</p>
               </div>
             </div>
@@ -1060,13 +1060,13 @@ export function Appartement({
 
       <div className="fixed bottom-0 flex h-20 w-full items-center justify-between border-t bg-white p-5 lg:hidden">
         <button
-          className="border-greenDK text-greenDK rounded-full border px-5 py-3"
+          className="rounded-full border border-greenDK px-5 py-3 text-greenDK"
           onClick={() => {}}
         >
           Visite virtuelle
         </button>
         <button
-          className="bg-greenDK rounded-full px-5 py-3 text-white"
+          className="rounded-full bg-greenDK px-5 py-3 text-white"
           onClick={() => setShowApplicationModal(true)}
         >
           Candidater
@@ -1116,12 +1116,12 @@ export function ApplicationModal({
         <div className="flex justify-end px-5">
           <XMarkIcon
             onClick={setShowApplicationModal}
-            className="group-hover:text-secondary h-6 w-6 shrink-0 cursor-pointer text-gray-400"
+            className="h-6 w-6 shrink-0 cursor-pointer text-gray-400 group-hover:text-secondary"
             aria-hidden="true"
           />
         </div>
         <div className="space-y-10 px-5 pb-10 text-center sm:pb-5">
-          <p className="text-greenDK text-2xl">Envoyer ma fiche</p>
+          <p className="text-2xl text-greenDK">Envoyer ma fiche</p>
           <p className="">
             Nous vous fournirons une réponse d'ici 24h. Si la réponse est
             positive, les prochaines étapes seront les suivantes :
@@ -1146,7 +1146,7 @@ export function ApplicationModal({
             </ol>
           </div>
 
-          <p className="text-orangeDK font-semibold">
+          <p className="font-semibold text-orangeDK">
             La location de cet appartement se fait 100% en ligne. Aucune visite
             en physique ne sera organisée dans ce bien. Les logements présentés
             sur la plateforme ont été vérifiés par nos soins.
@@ -1163,7 +1163,7 @@ export function ApplicationModal({
                 rentalStartDate ? formatDateFromDbToInput(rentalStartDate) : ''
               }
               onChange={(e) => onChangeRentalStartDate(e.target.value)}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
 
@@ -1174,7 +1174,7 @@ export function ApplicationModal({
               </p>
             ) : null}
             <button
-              className="bg-greenDK disabled:bg-greenDK/50 w-full rounded-full py-3 text-white disabled:cursor-not-allowed"
+              className="w-full rounded-full bg-greenDK py-3 text-white disabled:cursor-not-allowed disabled:bg-greenDK/50"
               onClick={apply}
               disabled={!rentalStartDate}
               aria-disabled={!rentalStartDate}

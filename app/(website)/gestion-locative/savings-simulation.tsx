@@ -33,7 +33,7 @@ export function SavingsSimulation() {
 
   return (
     <div className="mx-auto max-w-7xl rounded-2xl bg-white p-5 sm:pb-20 md:p-20 md:pb-28">
-      <div className="text-blackDK space-y-3 pb-5 text-center text-xl font-semibold sm:text-2xl md:pb-10 md:text-4xl lg:text-5xl">
+      <div className="space-y-3 pb-5 text-center text-xl font-semibold text-blackDK sm:text-2xl md:pb-10 md:text-4xl lg:text-5xl">
         <h1 className="text-center font-semibold">
           Simulez combien <br className="hidden sm:block" /> vous pourriez
           économiser par an.
@@ -52,7 +52,7 @@ export function SavingsSimulation() {
               €
             </h2>
           </div>
-          <p className="text-blackDK text-center text-lg sm:text-xl md:text-2xl">
+          <p className="text-center text-lg text-blackDK sm:text-xl md:text-2xl">
             Entrez votre loyer{' '}
             <span className="font-semibold underline">mensuel</span>
           </p>
@@ -97,12 +97,12 @@ function ComparisonAgencyAndDreamkeys({
 }) {
   return (
     <div className="mx-auto mt-12 hidden max-w-3xl grid-cols-2 rounded-2xl bg-[#F7F7F7] p-1 drop-shadow-2xl sm:grid">
-      <div className="text-blackDK relative flex flex-col gap-4 p-5 md:p-10">
+      <div className="relative flex flex-col gap-4 p-5 text-blackDK md:p-10">
         <h3 className="absolute -top-12 left-1/2 -translate-x-1/2 text-lg font-semibold md:text-xl">
           Agence
         </h3>
         <div className="text-center">
-          <h3 className="text-blackDK text-3xl font-semibold md:text-5xl">
+          <h3 className="text-3xl font-semibold text-blackDK md:text-5xl">
             0€
           </h3>
           <p className="text-md md:text-lg">économies par an</p>
@@ -140,7 +140,7 @@ function ComparisonAgencyAndDreamkeys({
           <p className="font-semibold">Frais de GLI</p>
           <p>{dreamKeysGliFees}€</p>
         </div>
-        <h3 className="text-blackDK absolute -bottom-14 left-1/2 -translate-x-1/2 whitespace-nowrap text-center text-lg font-semibold md:text-xl">
+        <h3 className="absolute -bottom-14 left-1/2 -translate-x-1/2 whitespace-nowrap text-center text-lg font-semibold text-blackDK md:text-xl">
           Total des frais{' '}
           <span className="text-[#04A357]">{dreamKeysTotalFees}€</span>
         </h3>
@@ -160,10 +160,10 @@ function MobileComparisonAgencyAndDreamkeys({
   return (
     // <div className="bg-[#F7F7F7] rounded-2xl drop-shadow-2xl sm:grid grid-cols-2 max-w-3xl mx-auto p-1 mt-12 hidden">
     <div className="mt-5 space-y-5 sm:hidden md:mt-12">
-      <div className="text-blackDK flex flex-col gap-4 rounded-2xl bg-[#F7F7F7] p-5">
+      <div className="flex flex-col gap-4 rounded-2xl bg-[#F7F7F7] p-5 text-blackDK">
         <h3 className="text-center text-lg font-semibold">Agence</h3>
         <div className="text-center">
-          <h3 className="text-blackDK text-3xl font-semibold">0€</h3>
+          <h3 className="text-3xl font-semibold text-blackDK">0€</h3>
           <p className="text-md">économies par an</p>
         </div>
         <div className="flex items-center justify-between">
