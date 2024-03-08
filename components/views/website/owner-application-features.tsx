@@ -29,7 +29,7 @@ export function OwnerApplicationFeatures() {
     if (applicationFeatures.rentTracking) {
       return (
         <Image
-          src="/owner/rent-tracking.svg"
+          src="/images/rent-tracking.svg"
           width="500"
           height="300"
           alt="Owner feature - rent tracking"
@@ -39,7 +39,7 @@ export function OwnerApplicationFeatures() {
     } else if (applicationFeatures.idealTenant) {
       return (
         <Image
-          src="/owner/choose-your-tenant.svg"
+          src="/images/choose-your-tenant.svg"
           width="500"
           height="300"
           alt="Owner feature - choose your tenant"
@@ -49,7 +49,7 @@ export function OwnerApplicationFeatures() {
     } else if (applicationFeatures.realTimeNotifications) {
       return (
         <Image
-          src="/owner/notifications.svg"
+          src="/images/notifications.svg"
           width="500"
           height="300"
           alt="Owner feature - notifications"
@@ -59,7 +59,7 @@ export function OwnerApplicationFeatures() {
     } else if (applicationFeatures.onlineWorkTracking) {
       return (
         <Image
-          src="/owner/works.svg"
+          src="/images/works.svg"
           width="500"
           height="300"
           alt="Owner feature - works"
@@ -69,7 +69,7 @@ export function OwnerApplicationFeatures() {
     } else if (applicationFeatures.assistance) {
       return (
         <Image
-          src="/owner/assistance.svg"
+          src="/images/assistance.svg"
           width="500"
           height="300"
           alt="Owner feature - assistance"

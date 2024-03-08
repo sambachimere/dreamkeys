@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
 import GoogleG from '@/public/logos/google-g.png';
-import Facebook from '@/public/logos/facebook.png';
+import FacebookF from '@/public/logos/facebook-f.png';
 import { usePathname, useRouter } from 'next/navigation';
 import { PasswordInput } from '@/components/ui/custom/password-input';
 import { signInAction } from '@/app/(auth)/actions';
@@ -158,7 +158,11 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           {isLoading ? (
             <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
           ) : (
-            <Image src={Facebook} alt="Googe G Icon" className="mr-2 h-6 w-6" />
+            <Image
+              src={FacebookF}
+              alt="Facebook F Icon"
+              className="mr-2 h-6 w-6"
+            />
           )}{' '}
           Continuer avec Facebook
         </Button>

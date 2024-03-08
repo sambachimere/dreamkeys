@@ -356,7 +356,7 @@ export function GestionLocativePage() {
           alt="Background image"
           className="absolute inset-0 h-full w-full object-cover object-center"
           height="400"
-          src="/shape.png"
+          src="/images/shape.png"
           style={{
             aspectRatio: '600/400',
             objectFit: 'cover',

@@ -200,7 +200,7 @@ export function FirstConnexionPage({
           <div className="flex flex-col items-center gap-1 text-4xl">
             <p className="text-greenDK">Bienvenue chez</p>
             <Image
-              src="/logo.png"
+              src="/logos/logo.png"
               width={250}
               height={250}
               alt="Logo DreamKeys"

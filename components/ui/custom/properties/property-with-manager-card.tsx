@@ -44,7 +44,7 @@ export function PropertyWithManagerCard({ property }) {
         <Avatar className="absolute -bottom-6 left-1/2 -translate-x-1/2">
           <AvatarImage
             alt="Profile picture"
-            src="/stephanie.webp"
+            src="/images/stephanie.webp"
             className="object-cover"
           />
           <AvatarFallback>U</AvatarFallback>

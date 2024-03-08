@@ -241,7 +241,7 @@ export function HomePage({ userProfile, featuredProperties }) {
               alt="Background image"
               className="absolute inset-0 h-full w-full object-cover object-center"
               height="400"
-              src="/shape.png"
+              src="/images/shape.png"
               style={{
                 aspectRatio: '600/400',
                 objectFit: 'cover',
@@ -481,7 +481,7 @@ function SpotlightProperty({ property, numOfVisitors }) {
           <Avatar className="absolute -bottom-6 left-1/2 -translate-x-1/2">
             <AvatarImage
               alt="Profile picture"
-              src="/stephanie.webp"
+              src="/images/stephanie.webp"
               className="object-cover"
             />
             <AvatarFallback>U</AvatarFallback>

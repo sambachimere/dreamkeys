@@ -272,7 +272,7 @@ export function Footer() {
             <Avatar className="h-20 w-20">
               <AvatarImage
                 alt="Stéphanie"
-                src="/stephanie.webp"
+                src="/images/stephanie.webp"
                 className="object-cover"
               />
               <AvatarFallback>S</AvatarFallback>

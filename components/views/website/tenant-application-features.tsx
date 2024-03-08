@@ -30,7 +30,7 @@ export function TenantApplicationFeatures() {
     if (applicationFeatures.virtualTour) {
       return (
         <Image
-          src="/tenant/virtual-tour.svg"
+          src="/images/virtual-tour.svg"
           width="500"
           height="300"
           alt="Tenant feature - virtual tour"
@@ -40,7 +40,7 @@ export function TenantApplicationFeatures() {
     } else if (applicationFeatures.secureFile) {
       return (
         <Image
-          src="/tenant/secure-file.svg"
+          src="/images/secure-file.svg"
           width="500"
           height="300"
           alt="Tenant feature - secure file"
@@ -50,7 +50,7 @@ export function TenantApplicationFeatures() {
     } else if (applicationFeatures.application) {
       return (
         <Image
-          src="/tenant/application.svg"
+          src="/images/application-2.svg"
           width="500"
           height="300"
           alt="Tenant feature - application"
@@ -60,7 +60,7 @@ export function TenantApplicationFeatures() {
     } else if (applicationFeatures.onlineWorkTracking) {
       return (
         <Image
-          src="/tenant/works.svg"
+          src="/images/works-2.svg"
           width="500"
           height="300"
           alt="Tenant feature - works"
@@ -70,7 +70,7 @@ export function TenantApplicationFeatures() {
     } else if (applicationFeatures.assistance) {
       return (
         <Image
-          src="/tenant/assistance.svg"
+          src="/images/assistance-2.svg"
           width="500"
           height="300"
           alt="Tenant feature - assistance"
