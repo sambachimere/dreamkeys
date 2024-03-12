@@ -2,7 +2,7 @@ import { AdminPhysicalPersonGuarantorForm } from '@/components/views/rental-file
 import { AdminCompanyGuarantorForm } from '@/components/views/rental-files/admin/admin-company-guarantor-form';
 import { AdminThirdPartyGuarantorForm } from '@/components/views/rental-files/admin/admin-third-party-guarantor-form';
 
-import { GuarantorTypes } from '@/types/database/Guarantor/GuarantorTypes';
+import { GuarantorTypes } from '@/types/database/guarantor/guarantor-types';
 
 export function AdminGuarantorInfosForm({
   currentGuarantorForm,

@@ -10,7 +10,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { SelectableCard } from '@/components/ui/custom/selectable-card-legacy';
 import { PreviousLandlordForm } from '@/components/views/tenant/forms/previous-landlord-form';
-import { RentalCompositions } from '@/types/database/TenantFile/RentalCompositions';
+import { RentalCompositions } from '@/types/database/tenant-file/rental-compositions';
 import {
   INITIAL_TENANT_FILE_GENERAL_INFO_FORM,
   landlordTypesData,

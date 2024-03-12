@@ -1,7 +1,7 @@
-import { TenantTypes } from '@/types/database/Tenant/TenantTypes';
-import { TenantNationalities } from '@/types/database/Tenant/TenantNationalities';
-import { TenantResidencePermitDurations } from '@/types/database/Tenant/TenantResidencePermitDurations';
-import { TenantSituations } from '@/types/database/Tenant/TenantSituations';
+import { TenantTypes } from '@/types/database/tenant/tenant-types';
+import { TenantNationalities } from '@/types/database/tenant/tenant-nationalities';
+import { TenantResidencePermitDurations } from '@/types/database/tenant/tenant-residence-permit-durations';
+import { TenantSituations } from '@/types/database/tenant/tenant-situations';
 
 import {
   CalendarOne,
@@ -21,7 +21,7 @@ import {
   UECountry,
 } from '@/components/ui/custom/svgs/svg-icons';
 import { Tenants } from '@/services/client/tenant-service';
-import { TenantDocumentsFolders } from '@/types/database/Tenant/TenantDocumentsFolders';
+import { TenantDocumentsFolders } from '@/types/database/tenant/tenant-documents-folders';
 
 export const INITIAL_TENANT_FORM: Tenants['Insert'] = {
   additional_informations: '',

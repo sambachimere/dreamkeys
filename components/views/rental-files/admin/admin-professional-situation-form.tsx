@@ -1,6 +1,6 @@
 import { formatDate } from '@/lib/utils';
 
-import { ProfessionalSituations } from '@/types/database/ProfessionalSituations';
+import { ProfessionalSituations } from '@/types/database/professional-situations';
 
 export function AdminProfessionalSituationForm({ formData }) {
   return (

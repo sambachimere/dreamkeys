@@ -1,14 +1,21 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import * as z from "zod";
+import { useState } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
 
-import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { toast } from "@/components/ui/use-toast";
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import { toast } from '@/components/ui/use-toast';
 
 const formSchema = z.object({
   first_name: z.string(),
@@ -29,23 +36,24 @@ export function PreviousLessorInformationsForm() {
     setLoading(true);
 
     try {
-      const response = await fetch("/api/send", {
-        method: "POST",
+      const response = await fetch('/api/send', {
+        method: 'POST',
         body: JSON.stringify(values),
       });
       const result = await response.json();
-      console.log("onSubmit: ", result);
+      console.log('onSubmit: ', result);
       toast({
-        title: "Votre message a été envoyé avec succès!",
-        description: "Nous vous répondrons dans les plus brefs délais.",
+        title: 'Votre message a été envoyé avec succès!',
+        description: 'Nous vous répondrons dans les plus brefs délais.',
       });
     } catch (error) {
       // console.error(error);
       // throw new Error(error);
       toast({
         title: "Une erreur est survenue lors de l'envoi du formulaire.",
-        description: "Veuillez réessayer ou nous écrire à contact@icea-assurances.fr",
-        variant: "destructive",
+        description:
+          'Veuillez réessayer ou nous écrire à contact@icea-assurances.fr',
+        variant: 'destructive',
       });
     } finally {
       setLoading(false);
@@ -63,9 +71,15 @@ export function PreviousLessorInformationsForm() {
                 name="first_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-lg font-semibold">Prénom</FormLabel>
+                    <FormLabel className="text-lg font-semibold">
+                      Prénom
+                    </FormLabel>
                     <FormControl>
-                      <Input placeholder="Claire" className="border-white placeholder:text-[#C2C2C2]" {...field} />
+                      <Input
+                        placeholder="Claire"
+                        className="border-white placeholder:text-[#C2C2C2]"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -78,7 +92,11 @@ export function PreviousLessorInformationsForm() {
                   <FormItem>
                     <FormLabel className="text-lg font-semibold">Nom</FormLabel>
                     <FormControl>
-                      <Input placeholder="Du Blanc" className="border-white placeholder:text-[#C2C2C2]" {...field} />
+                      <Input
+                        placeholder="Du Blanc"
+                        className="border-white placeholder:text-[#C2C2C2]"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -91,9 +109,15 @@ export function PreviousLessorInformationsForm() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-lg font-semibold">Adresse email</FormLabel>
+                    <FormLabel className="text-lg font-semibold">
+                      Adresse email
+                    </FormLabel>
                     <FormControl>
-                      <Input placeholder="claire@mail.com" className="border-white placeholder:text-[#C2C2C2]" {...field} />
+                      <Input
+                        placeholder="claire@mail.com"
+                        className="border-white placeholder:text-[#C2C2C2]"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -104,9 +128,15 @@ export function PreviousLessorInformationsForm() {
                 name="phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-lg font-semibold">Téléphone</FormLabel>
+                    <FormLabel className="text-lg font-semibold">
+                      Téléphone
+                    </FormLabel>
                     <FormControl>
-                      <Input placeholder="Numéro de téléphone" className="border-white placeholder:text-[#C2C2C2]" {...field} />
+                      <Input
+                        placeholder="Numéro de téléphone"
+                        className="border-white placeholder:text-[#C2C2C2]"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

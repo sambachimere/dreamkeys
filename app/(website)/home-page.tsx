@@ -19,8 +19,6 @@ export type HomePageProps = {
   featuredProperties: Properties['Row'][];
 };
 export function HomePage({ userProfile, featuredProperties }) {
-  const [showModalSignInAccess, setShowModalSignInAcces] = useState(false);
-  const [openContactModal, setOpenContactModal] = useState(false);
   const [ownerTabIsActive, setOwnerTabIsActive] = useState(false);
 
   return (
@@ -45,7 +43,7 @@ export function HomePage({ userProfile, featuredProperties }) {
 
       <div className="space-y-5 px-5 py-10 md:space-y-10 md:py-20">
         <div className="pb-5 md:pb-10">
-          <h2 className="text-center text-2xl font-semibold leading-normal text-blackDK md:text-4xl lg:text-5xl">
+          <h2 className="text-blackDK text-center text-2xl font-semibold leading-normal md:text-4xl lg:text-5xl">
             Des questions ? Voici des réponses.
           </h2>
         </div>
@@ -53,16 +51,6 @@ export function HomePage({ userProfile, featuredProperties }) {
       </div>
 
       <ProvenSuccess />
-
-      <AuthModal
-        openModal={showModalSignInAccess}
-        setOpenModal={setShowModalSignInAcces}
-        noRedirection
-      />
-      <ContactModal
-        openContactModal={openContactModal}
-        setOpenContactModal={() => setOpenContactModal(!openContactModal)}
-      />
     </div>
   );
 }

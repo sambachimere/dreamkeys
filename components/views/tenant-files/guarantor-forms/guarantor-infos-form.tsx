@@ -1,5 +1,5 @@
 import { SelectableCard } from '@/components/ui/custom/selectable-card-legacy';
-import { GuarantorTypes } from '@/types/database/Guarantor/GuarantorTypes';
+import { GuarantorTypes } from '@/types/database/guarantor/guarantor-types';
 import { ThirdPartyGuarantorForm } from './third-party-guarantor-form';
 import { CompanyGuarantorForm } from './company-guarantor-form';
 import { PhysicalPersonGuarantorForm } from './physical-person-guarantor-form';

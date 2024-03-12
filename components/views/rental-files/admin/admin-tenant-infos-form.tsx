@@ -1,7 +1,7 @@
 import { AdminPhysicalPersonTenantForm } from '@/components/views/rental-files/admin/admin-physical-person-tenant-form';
 import { AdminCompanyTenantForm } from '@/components/views/rental-files/admin/admin-company-tenant-form';
 
-import { TenantTypes } from '@/types/database/Tenant/TenantTypes';
+import { TenantTypes } from '@/types/database/tenant/tenant-types';
 
 export function AdminTenantInfosForm({
   currentTenantForm,

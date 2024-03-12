@@ -17,11 +17,11 @@ import {
   VisaleGarantme,
 } from '@/components/ui/custom/svgs/svg-icons';
 import { Guarantors } from '@/services/client/guarantor-service';
-import { GuarantorDocumentsFolders } from '@/types/database/Guarantor/GuarantorDocumentsFolders';
-import { GuarantorNationalities } from '@/types/database/Guarantor/GuarantorNationalities';
-import { GuarantorResidencePermitDurations } from '@/types/database/Guarantor/GuarantorResidencePermitDurations';
-import { GuarantorSituations } from '@/types/database/Guarantor/GuarantorSituations';
-import { GuarantorTypes } from '@/types/database/Guarantor/GuarantorTypes';
+import { GuarantorDocumentsFolders } from '@/types/database/guarantor/guarantor-documents-folders';
+import { GuarantorNationalities } from '@/types/database/guarantor/guarantor-nationalities';
+import { GuarantorResidencePermitDurations } from '@/types/database/guarantor/guarantor-residence-permit-durations';
+import { GuarantorSituations } from '@/types/database/guarantor/guarantor-situations';
+import { GuarantorTypes } from '@/types/database/guarantor/guarantor-types';
 
 export const INITIAL_GUARANTOR_FORM: Guarantors['Insert'] = {
   additional_informations: '',

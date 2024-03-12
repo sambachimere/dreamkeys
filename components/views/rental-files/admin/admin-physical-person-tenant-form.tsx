@@ -1,6 +1,6 @@
 import { AdminProfessionalSituationForm } from '@/components/views/rental-files/admin/admin-professional-situation-form';
 
-import { TenantNationalities } from '@/types/database/Tenant/TenantNationalities';
+import { TenantNationalities } from '@/types/database/tenant/tenant-nationalities';
 
 import { formatDate } from '@/lib/utils';
 

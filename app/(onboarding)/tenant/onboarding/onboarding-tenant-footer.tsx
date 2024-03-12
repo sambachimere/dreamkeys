@@ -5,6 +5,11 @@ import { usePathname } from 'next/navigation';
 
 import { StyledLink } from '@/components/ui/custom/styled-link';
 import { cn } from '@/lib/utils';
+import {
+  initialTenant,
+  useTenantOnboardingStore,
+} from '@/stores/tenant-onboarding-store';
+import { Button } from '@/components/ui/button';
 
 const steps = [
   { path: '/tenant/onboarding/occupant', label: 'Suivant', message: null },
@@ -26,50 +31,13 @@ const steps = [
     message: null,
   },
   {
-    path: '/owner/onboarding/your-property/step-1',
-    label: 'Suivant',
-    message:
-      '<p><span>Bonne nouvelle:</span> Sur 11 biens loués dans cette zone, nous avons reçu 297 candidatures</p>',
-  },
-  {
-    path: '/owner/onboarding/your-property/step-2',
-    label: 'Suivant',
-    message:
-      '<p><span>Bonne nouvelle:</span> Louez meublé et percevez un loyer plus élevé</p>',
-  },
-  {
-    path: '/owner/onboarding/your-property/step-3',
+    path: '/tenant/onboarding/guarantors-informations',
     label: 'Suivant',
     message: null,
   },
   {
-    path: '/owner/onboarding/your-property/step-4',
+    path: '/tenant/onboarding/congratulations',
     label: 'Suivant',
-    message: null,
-  },
-  {
-    path: '/owner/onboarding/your-property/step-5',
-    label: 'Suivant',
-    message:
-      '<p><span>Bonne nouvelle:</span> Nous avons loué 102 biens dans votre zone, en moins de 10 jours.</p>',
-  },
-  { path: '/owner/onboarding/project', label: 'Suivant', message: null },
-  { path: '/owner/onboarding/project/step-1', label: 'Suivant', message: null },
-  {
-    path: '/owner/onboarding/project/step-2',
-    label: 'Suivant',
-    message:
-      '<p><span>Bonne nouvelle:</span> Tous nos frais sont déductibles des impôts.</p>',
-  },
-  { path: '/owner/onboarding/project/step-3', label: 'Suivant', message: null },
-  { path: '/owner/onboarding/project/step-4', label: 'Suivant', message: null },
-  { path: '/owner/onboarding/project/step-5', label: 'Suivant', message: null },
-  { path: '/owner/onboarding/mandate', label: 'Suivant', message: null },
-  { path: '/owner/onboarding/mandate/step-1', label: 'Suivant', message: null },
-  { path: '/owner/onboarding/mandate/step-2', label: 'Suivant', message: null },
-  {
-    path: '/owner/onboarding/congratulations',
-    label: 'Commencer',
     message: null,
   },
 ];
@@ -82,32 +50,32 @@ export function OnboardingTenantFooter({ display = true }) {
   const previousStep = steps[currentStepIndex - 1];
   const nextStep = steps[currentStepIndex + 1];
 
+  const [tenantOnboardingInfos, toggleTenantForm] = useTenantOnboardingStore(
+    (state) => [state.tenantOnboardingInfos, state.toggleTenantForm],
+  );
+  const openedTenantForm =
+    tenantOnboardingInfos.tenants.find(
+      (tenant) => tenant.formIsOpen === true,
+    ) || null;
+
   function nextButtonToDisplay() {
     switch (pathname) {
-      case '/owner/onboarding':
-        return (
-          nextStep && (
-            <StyledLink
-              href={nextStep.path}
-              name="Commencer"
-              className="bg-pinkDK rounded-full px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
-            />
-          )
-        );
-      case '/owner/onboarding/mandate/step-2':
-        return (
-          <div className="flex items-center gap-4">
-            <StyledLink
-              href=""
-              name="Contacter un conseiller"
-              className="bg-blackDK hidden rounded-full px-6 py-3 text-lg font-semibold text-white md:block md:text-xl lg:text-2xl"
-            />{' '}
-            <StyledLink
-              href={nextStep.path}
-              name="Consulter le mandat"
-              className="bg-pinkDK rounded-full px-6 py-3 text-lg font-semibold text-white md:text-xl lg:text-2xl"
-            />
-          </div>
+      case '/tenant/onboarding/tenants-informations':
+        return openedTenantForm ? (
+          <Button
+            onClick={() => {
+              toggleTenantForm(openedTenantForm.id);
+            }}
+            className="bg-pinkDK hover:bg-pinkDK h-fit whitespace-nowrap rounded-full px-12 py-3 text-lg font-semibold text-white hover:text-white sm:text-xl md:text-2xl"
+          >
+            Suivant
+          </Button>
+        ) : (
+          <StyledLink
+            href={nextStep.path}
+            name="Suivant"
+            className="bg-pinkDK rounded-full px-12 py-3 text-lg font-semibold text-white sm:text-xl md:text-2xl"
+          />
         );
       default:
         return (
@@ -146,7 +114,6 @@ export function OnboardingTenantFooter({ display = true }) {
             dangerouslySetInnerHTML={{ __html: currentStep.message }}
           />
         )}
-
         {nextButtonToDisplay()}
       </div>
       {currentStep?.message && (

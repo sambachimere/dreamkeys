@@ -3,7 +3,7 @@
 import { Calendar, Bell, CalendarClock, Clock } from 'lucide-react';
 import { UserCircleIcon } from '@heroicons/react/24/outline';
 
-import { PreferedMoveInTimescopes } from '@/types/database/TenantFile/PreferedMoveInTimescopes';
+import { PreferedMoveInTimescopes } from '@/types/database/tenant-file/prefered-move-in-timescopes';
 import { cn } from '@/lib/utils';
 import { useTenantOnboardingStore } from '@/stores/tenant-onboarding-store';
 
