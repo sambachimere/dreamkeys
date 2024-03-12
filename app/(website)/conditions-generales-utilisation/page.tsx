@@ -211,7 +211,7 @@ export default function Page() {
           <h3 className="text-xl font-semibold text-black md:text-2xl xl:text-3xl">
             1. Définitions :
           </h3>
-          <ul className="ml-5 list-disc md:ml-10">
+          <ul className="ml-5 list-disc space-y-2 md:ml-10">
             <li>
               <strong>« Conditions »</strong> : désigne les présentes Conditions
               Générales d’Utilisation (CGU).
@@ -259,7 +259,7 @@ export default function Page() {
               <strong>« Fiche Locative »</strong> : désigne l'ensemble des
               informations ci-dessous envoyées par un <strong>Candidat</strong>{' '}
               à un <strong>bailleur</strong> :
-              <ul className="ml-5 list-disc md:ml-10">
+              <ul className="ml-5 list-disc space-y-2 md:ml-10">
                 <li>
                   Le prénom, le nom, âge et la situation professionnelle de
                   chaque locataire et garant.
@@ -287,7 +287,7 @@ export default function Page() {
               <strong>« Services »</strong> : désigne la mise à disposition des{' '}
               <strong>Utilisateurs</strong> du <strong>Site</strong> permettant
               :
-              <ul className="ml-5 list-disc md:ml-10">
+              <ul className="ml-5 list-disc space-y-2 md:ml-10">
                 <li>
                   La demande de publication et d’hébergement{' '}
                   <strong>d’Offres de Location</strong>
