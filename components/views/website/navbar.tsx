@@ -23,6 +23,7 @@ import Logo from '@/public/logos/logo.png';
 import MagnifyingGlassDark from '@/public/icons/magnifying-glass-dark.png';
 
 import { getPropertyByReference } from '@/services/client/properties-service';
+import { StyledLink } from '@/components/ui/custom/styled-link';
 
 const navigation = [
   { name: 'Vous êtes propriétaire ?', href: '#', current: false },
@@ -95,14 +96,21 @@ export function Navbar({ fullWidth = false, userProfile }) {
                         />
                       </form>
                     </div>
-                    <Button
+                    {/* <Button
                       className={classNames(
                         'hidden whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:block',
                       )}
                       onClick={() => router.push('/gestion-locative')}
                     >
                       Proposer mon logement
-                    </Button>
+                    </Button> */}
+                    <StyledLink
+                      href="/gestion-locative"
+                      className={classNames(
+                        'bg-pinkDK hover:bg-pinkDK hidden h-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-white hover:text-white sm:flex',
+                      )}
+                      name="Proposer mon logement"
+                    />
 
                     <Popover>
                       <PopoverTrigger asChild>

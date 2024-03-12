@@ -1,4 +1,7 @@
-import ReactPlayer from 'react-player';
+'use client';
+
+import dynamic from 'next/dynamic';
+const ReactPlayer = dynamic(() => import('react-player'), { ssr: false });
 
 export function GuidedTourVideo() {
   return (

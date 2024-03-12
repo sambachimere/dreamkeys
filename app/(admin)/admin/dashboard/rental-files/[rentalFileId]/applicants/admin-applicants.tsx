@@ -21,7 +21,7 @@ import { deleteTenantById } from '@/services/client/tenant-service';
 import { deleteGuarantorById } from '@/services/client/guarantor-service';
 import { updateTenantFile } from '@/services/client/tenant-files-service';
 import { trimTenantFile } from '@/lib/TenantFileUtils';
-import { RentalCompositions } from '@/types/database/TenantFile/RentalCompositions';
+import { RentalCompositions } from '@/types/database/tenant-file/rental-compositions';
 
 export const AdminTenantApplicantsPage = ({ tenantFile, tenants }) => {
   const router = useRouter();

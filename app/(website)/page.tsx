@@ -6,8 +6,10 @@ import { HomePage } from './home-page';
 
 export default async function Page() {
   const session = await getSession();
-  const userProfile = await getCurrentProfile({ userId: session?.user?.id });
-  const featuredProperties = await getFeaturedProperties();
+  const [userProfile, featuredProperties] = await Promise.all([
+    getCurrentProfile({ userId: session?.user?.id }),
+    getFeaturedProperties(),
+  ]);
 
   return (
     <HomePage

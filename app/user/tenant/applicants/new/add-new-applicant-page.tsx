@@ -14,10 +14,10 @@ import {
   uploadTenantDocumentMediaFiles,
 } from '@/services/client/tenant-service';
 import { TenantInfosForm } from '@/components/views/tenant-files/tenant-forms/tenant-infos-form';
-import { TenantTypes } from '@/types/database/Tenant/TenantTypes';
-import { TenantSituations } from '@/types/database/Tenant/TenantSituations';
-import { TenantNationalities } from '@/types/database/Tenant/TenantNationalities';
-import { TenantResidencePermitDurations } from '@/types/database/Tenant/TenantResidencePermitDurations';
+import { TenantTypes } from '@/types/database/tenant/tenant-types';
+import { TenantSituations } from '@/types/database/tenant/tenant-situations';
+import { TenantNationalities } from '@/types/database/tenant/tenant-nationalities';
+import { TenantResidencePermitDurations } from '@/types/database/tenant/tenant-residence-permit-durations';
 import {
   Guarantors,
   createGuarantor,
@@ -44,11 +44,11 @@ import {
   guarantorTypesData,
 } from '@/lib/GuarantorUtils';
 import { GuarantorInfosForm } from '@/components/views/tenant-files/guarantor-forms/guarantor-infos-form';
-import { GuarantorNationalities } from '@/types/database/Guarantor/GuarantorNationalities';
-import { GuarantorTypes } from '@/types/database/Guarantor/GuarantorTypes';
+import { GuarantorNationalities } from '@/types/database/guarantor/guarantor-nationalities';
+import { GuarantorTypes } from '@/types/database/guarantor/guarantor-types';
 import { MediaWithDescription } from '@/types/database/MediaWithDescription';
-import { TenantDocumentsFolders } from '@/types/database/Tenant/TenantDocumentsFolders';
-import { GuarantorDocumentsFolders } from '@/types/database/Guarantor/GuarantorDocumentsFolders';
+import { TenantDocumentsFolders } from '@/types/database/tenant/tenant-documents-folders';
+import { GuarantorDocumentsFolders } from '@/types/database/guarantor/guarantor-documents-folders';
 import { ApplicantDocumentMediaFile } from '@/components/views/tenant-files/applicant-document-media';
 import { LeaveCurrentPageModal } from '@/components/ui/custom/modals/leave-current-page-modal';
 

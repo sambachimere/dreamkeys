@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { User } from 'lucide-react';
 import { UsersIcon } from '@heroicons/react/24/outline';
 
-import { RentalCompositions } from '@/types/database/TenantFile/RentalCompositions';
+import { RentalCompositions } from '@/types/database/tenant-file/rental-compositions';
 import { useTenantOnboardingStore } from '@/stores/tenant-onboarding-store';
 
 import FamilyIcon from '@/public/icons/family.webp';

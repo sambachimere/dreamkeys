@@ -289,7 +289,7 @@ export default function AuthForm({
               <p className="text-xs sm:text-sm">
                 En m'inscrivant je confirme que j'accepte les{' '}
                 <Link
-                  href="/conditions-generales-utilisations"
+                  href="/conditions-generales-utilisation"
                   className="text-greenDK underline"
                 >
                   conditions d'utilisation.

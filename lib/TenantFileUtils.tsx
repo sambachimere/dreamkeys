@@ -13,10 +13,10 @@ import {
   CalendarFour,
 } from '@/components/ui/custom/svgs/svg-icons';
 import { TenantFiles } from '@/services/client/tenant-files-service';
-import { PreferedMoveInTimescopes } from '@/types/database/TenantFile/PreferedMoveInTimescopes';
-import { PreferedRentalDurations } from '@/types/database/TenantFile/PreferedRentalDurations';
-import { PreviousLessorTypes } from '@/types/database/TenantFile/PreviousLessorTypes';
-import { RentalCompositions } from '@/types/database/TenantFile/RentalCompositions';
+import { PreferedMoveInTimescopes } from '@/types/database/tenant-file/prefered-move-in-timescopes';
+import { PreferedRentalDurations } from '@/types/database/tenant-file/prefered-rental-durations';
+import { PreviousLessor } from '@/types/database/tenant-file/previous-lessor';
+import { RentalCompositions } from '@/types/database/tenant-file/rental-compositions';
 
 // export const INITIAL_TENANT_FILE_GENERAL_INFO_FORM: TenantFiles["Insert"] = {
 export const INITIAL_TENANT_FILE_GENERAL_INFO_FORM = {
@@ -150,24 +150,24 @@ export const leaseDurationsData = [
 
 export const landlordTypesData = [
   {
-    id: PreviousLessorTypes.RELATIVE,
-    name: PreviousLessorTypes.RELATIVE,
+    id: PreviousLessor.RELATIVE,
+    name: PreviousLessor.RELATIVE,
     selected: true,
     SVG: <CalendarOne color="#636373" />,
     selectedSVG: <CalendarOne color="#00b28e" />,
     SVGWidth: 'w-12',
   },
   {
-    id: PreviousLessorTypes.AGENCY,
-    name: PreviousLessorTypes.AGENCY,
+    id: PreviousLessor.AGENCY,
+    name: PreviousLessor.AGENCY,
     selected: false,
     SVG: <CalendarTwo color="#636373" />,
     selectedSVG: <CalendarTwo color="#00b28e" />,
     SVGWidth: 'w-12',
   },
   {
-    id: PreviousLessorTypes.PRIVATE_OWNER,
-    name: PreviousLessorTypes.PRIVATE_OWNER,
+    id: PreviousLessor.PRIVATE_OWNER,
+    name: PreviousLessor.PRIVATE_OWNER,
     selected: false,
     SVG: <CalendarThree color="#636373" />,
     selectedSVG: <CalendarThree color="#00b28e" />,

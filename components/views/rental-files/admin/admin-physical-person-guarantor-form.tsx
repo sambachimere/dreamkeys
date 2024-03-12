@@ -1,6 +1,6 @@
 import { AdminProfessionalSituationForm } from '@/components/views/rental-files/admin/admin-professional-situation-form';
 
-import { GuarantorNationalities } from '@/types/database/Guarantor/GuarantorNationalities';
+import { GuarantorNationalities } from '@/types/database/guarantor/guarantor-nationalities';
 
 type Props = {
   formData: any;

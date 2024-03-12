@@ -1,7 +1,7 @@
 import { SelectableCard } from '@/components/ui/custom/selectable-card-legacy';
-import { PhysicalPersonTenantForm } from './physical-person-tenant-form';
-import { CompanyTenantForm } from './company-tenant-form';
-import { TenantTypes } from '@/types/database/Tenant/TenantTypes';
+import { PhysicalPersonTenantForm } from './physical-person-tenant-form-legacy';
+import { CompanyTenantForm } from './company-tenant-form-legacy';
+import { TenantTypes } from '@/types/database/tenant/tenant-types';
 
 export function TenantInfosForm({
   currentTenantForm,

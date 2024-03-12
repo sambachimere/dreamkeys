@@ -18,8 +18,8 @@ import {
 } from '@/components/ui/custom/svgs/svg-icons';
 import { Tenants } from '@/services/client/tenant-service';
 import { Guarantors } from '@/services/client/guarantor-service';
-import { TenantTypes } from '@/types/database/Tenant/TenantTypes';
-import { GuarantorTypes } from '@/types/database/Guarantor/GuarantorTypes';
+import { TenantTypes } from '@/types/database/tenant/tenant-types';
+import { GuarantorTypes } from '@/types/database/guarantor/guarantor-types';
 
 type Props = {
   //? Not detecting applicant.guarantor_id
@@ -66,25 +66,25 @@ export function DossierLocatifCard({
     if (status === null && medias?.length === 0) {
       return (
         <ExclamationCircleIcon
-          className="h-6 w-6 text-orangeDK"
+          className="text-orangeDK h-6 w-6"
           aria-hidden="true"
         />
       );
     } else if (status === null && medias === null) {
       return (
         <ExclamationCircleIcon
-          className="h-6 w-6 text-orangeDK"
+          className="text-orangeDK h-6 w-6"
           aria-hidden="true"
         />
       );
     } else if (status === null && medias?.length !== 0) {
       return <ClockIcon className="h-6 w-6 text-blue-500" aria-hidden="true" />;
     } else if (status === true) {
-      return <CheckIcon className="h-6 w-6 text-greenDK" aria-hidden="true" />;
+      return <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />;
     } else if (status === false) {
       return (
         <ExclamationCircleIcon
-          className="h-6  w-6 text-orangeDK"
+          className="text-orangeDK  h-6 w-6"
           aria-hidden="true"
         />
       );
@@ -127,7 +127,7 @@ export function DossierLocatifCard({
   }
 
   return (
-    <div className="h-full rounded-[8px] shadow-shadowDK">
+    <div className="shadow-shadowDK h-full rounded-[8px]">
       <div className="space-y-3 p-5">
         {!isGuarantor ? (
           <p className="text-greenDK">
@@ -146,7 +146,7 @@ export function DossierLocatifCard({
         )}
         <div className="flex items-center space-x-2">
           <p>{!isGuarantor ? 'Locataire' : 'Garant'}</p>
-          <div className="h-1 w-1 rounded-full bg-greenDK" />
+          <div className="bg-greenDK h-1 w-1 rounded-full" />
           {!isGuarantor ? (
             <p>
               {applicant.tenant_type === TenantTypes.PERSON
@@ -168,10 +168,10 @@ export function DossierLocatifCard({
               query: { guarantor: isGuarantor },
             }}
           >
-            <PencilIcon className="h-6 w-6 text-grayDK" aria-hidden="true" />
+            <PencilIcon className="text-grayDK h-6 w-6" aria-hidden="true" />
           </Link>
           <button onClick={displayDeleteApplicantModal}>
-            <TrashIcon className="h-6 w-6 text-grayDK" aria-hidden="true" />
+            <TrashIcon className="text-grayDK h-6 w-6" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -308,14 +308,14 @@ export function DossierLocatifCard({
         {/* {applicantFileStatus ? ( */}
         {isGuarantor ? (
           guarantorFolderStatus() ? (
-            <p className="text-center text-greenDK">Dossier complet</p>
+            <p className="text-greenDK text-center">Dossier complet</p>
           ) : (
-            <p className="text-center text-orangeDK">Fiche incomplète</p>
+            <p className="text-orangeDK text-center">Fiche incomplète</p>
           )
         ) : tenantFolderStatus() ? (
-          <p className="text-center text-greenDK">Dossier complet</p>
+          <p className="text-greenDK text-center">Dossier complet</p>
         ) : (
-          <p className="text-center text-orangeDK">Fiche incomplète</p>
+          <p className="text-orangeDK text-center">Fiche incomplète</p>
         )}
 
         <div className="text-center">
@@ -326,7 +326,7 @@ export function DossierLocatifCard({
                 pathname: `/user/tenant/applicants/${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`,
                 query: { guarantor: isGuarantor },
               }}
-              className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white"
+              className="bg-greenDK mt-5 rounded-full px-4 py-2 text-white"
             >
               Modifier le dossier
             </Link>
@@ -336,7 +336,7 @@ export function DossierLocatifCard({
                 pathname: `/user/tenant/applicants/${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`,
                 query: { guarantor: isGuarantor },
               }}
-              className="mt-5 rounded-full bg-orangeDK px-4 py-2 text-white"
+              className="bg-orangeDK mt-5 rounded-full px-4 py-2 text-white"
             >
               {isGuarantor
                 ? guarantorFolderStatus()

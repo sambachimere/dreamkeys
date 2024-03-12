@@ -39,13 +39,13 @@ import {
   guarantorTypesData,
 } from '@/lib/GuarantorUtils';
 
-import { GuarantorNationalities } from '@/types/database/Guarantor/GuarantorNationalities';
-import { GuarantorTypes } from '@/types/database/Guarantor/GuarantorTypes';
+import { GuarantorNationalities } from '@/types/database/guarantor/guarantor-nationalities';
+import { GuarantorTypes } from '@/types/database/guarantor/guarantor-types';
 import { MediaWithDescription } from '@/types/database/MediaWithDescription';
-import { TenantDocumentsFolders } from '@/types/database/Tenant/TenantDocumentsFolders';
-import { GuarantorDocumentsFolders } from '@/types/database/Guarantor/GuarantorDocumentsFolders';
-import { TenantTypes } from '@/types/database/Tenant/TenantTypes';
-import { TenantNationalities } from '@/types/database/Tenant/TenantNationalities';
+import { TenantDocumentsFolders } from '@/types/database/tenant/tenant-documents-folders';
+import { GuarantorDocumentsFolders } from '@/types/database/guarantor/guarantor-documents-folders';
+import { TenantTypes } from '@/types/database/tenant/tenant-types';
+import { TenantNationalities } from '@/types/database/tenant/tenant-nationalities';
 
 export const AdminApplicantInfosDetails = () => {
   const router = useRouter();
