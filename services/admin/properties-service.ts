@@ -159,9 +159,9 @@ export async function uploadPropertyMediaFiles(ownerId, file: File) {
   return filePath;
 }
 
-export async function getPropertyImagePublicUrl(filePath: string) {
+export function getPropertyImagePublicUrl(filePath: string) {
   try {
-    const { data } = await supabaseAdmin.storage //
+    const { data } = supabaseAdmin.storage //
       .from("properties")
       .getPublicUrl(filePath);
 

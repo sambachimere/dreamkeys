@@ -23,15 +23,9 @@ export type VideoViewerProps = {
   isError?: boolean;
   isLoading?: boolean;
 };
-export function VideoViewer({
-  videos = [],
-  isError = false,
-  isLoading = false,
-}: VideoViewerProps) {
-  const [selectedProperty] = usePropertiesStore((state) => [
-    state.selectedProperty,
-  ]);
-  const [currentVideo, setCurrentVideo] = useState(null);
+export function VideoViewer({ videos = [], isError = false, isLoading = false }: VideoViewerProps) {
+  const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
+  const [currentVideo, setCurrentVideo] = useState<string>(null);
   const [showMobileNavigation, setShowMobileNavigation] = useState(false);
 
   const propertyVideos = useMemo(() => {
@@ -118,8 +112,7 @@ export function VideoViewer({
 
   const VideosNavigation = useCallback(() => {
     return videosNavigation.map((video) => {
-      const _Icon = () =>
-        RoomIconMap[video.type] ?? RoomIconMap[RoomType.Other];
+      const _Icon = () => RoomIconMap[video.type] ?? RoomIconMap[RoomType.Other];
 
       return (
         <button
@@ -166,18 +159,9 @@ export function VideoViewer({
       </nav>
 
       <div className="video-mobile-navigation-toggler absolute bottom-0 z-[100] h-8 w-36 lg:hidden">
-        <button
-          className="flex w-full items-center justify-center gap-2"
-          onClick={() => setShowMobileNavigation(true)}
-        >
-          <div className="h-6 w-6">
-            {RoomIconMap[currentNavigationItem?.type] ||
-              RoomIconMap[RoomType.Other]}
-          </div>
-          <p className="w-full">
-            {currentNavigationItem?.description ||
-              currentNavigationItem?.filePath}
-          </p>
+        <button className="flex w-full items-center justify-center gap-2" onClick={() => setShowMobileNavigation(true)}>
+          <div className="h-6 w-6">{RoomIconMap[currentNavigationItem?.type] || RoomIconMap[RoomType.Other]}</div>
+          <p className="w-full">{currentNavigationItem?.description || currentNavigationItem?.filePath}</p>
           <div className="absolute -right-6">
             <ChevronUpIcon className="h-4 w-4" />
           </div>

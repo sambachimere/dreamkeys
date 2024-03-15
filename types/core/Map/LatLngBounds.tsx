@@ -3,7 +3,7 @@ export type LatLngBounds = {
     lat: number;
     lng: number;
   };
-  southEast: {
+  southWest: {
     lat: number;
     lng: number;
   };

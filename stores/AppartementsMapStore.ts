@@ -1,9 +1,9 @@
-import { getAvailablePropertiesByCoordinates, Properties } from "@/services/client/properties-service";
-import { Position } from "@/types/lib/HERE/lookup";
-import { create } from "zustand";
-import { devtools } from "zustand/middleware";
-import { MapFilters } from "@/types/core/Map/MapFilters";
-import { LatLngBounds } from "@/types/core/Map/LatLngBounds";
+import { getAvailablePropertiesByCoordinates, Properties } from '@/services/client/properties-service';
+import { Position } from '@/types/lib/HERE/lookup';
+import { create } from 'zustand';
+import { devtools } from 'zustand/middleware';
+import { MapFilters } from '@/types/core/Map/MapFilters';
+import { LatLngBounds } from '@/types/core/Map/LatLngBounds';
 
 const DEFAULT_POSITION = { lat: 48.85717, lng: 2.3414 };
 const DEFAULT_BOUNDS: LatLngBounds = {
@@ -11,7 +11,7 @@ const DEFAULT_BOUNDS: LatLngBounds = {
     lat: 48.92892817257389,
     lng: 2.4489212036132817,
   },
-  southEast: {
+  southWest: {
     lat: 48.78549131191832,
     lng: 2.234001159667969,
   },
@@ -21,14 +21,14 @@ export type AppartmentsMapState = {
   lookupPosition: Position;
   mapBounds: LatLngBounds;
   filters: MapFilters;
-  sortBy: "price_asc" | "price_dsc" | "surface_asc" | "surface_dsc" | "price_surface_asc" | "price_surface_dsc";
-  properties: Properties["Row"][];
+  sortBy: 'price_asc' | 'price_dsc' | 'surface_asc' | 'surface_dsc' | 'price_surface_asc' | 'price_surface_dsc';
+  properties: Properties['Row'][];
 };
 
 export type AppartmentsMapActions = {
   setLookupPosition: (lookupPosition: Position) => void;
   setMapBounds: (mapBounds: LatLngBounds) => void;
-  setProperties: (properties: Properties["Row"][]) => void;
+  setProperties: (properties: Properties['Row'][]) => void;
   setFilters: (filters: MapFilters) => void;
   fetchPropertiesByCoordinates: (params: { mapBounds: LatLngBounds; filters?: MapFilters }) => Promise<void>;
 };
@@ -56,7 +56,7 @@ const initialAppartmentsMapState: AppartmentsMapState = {
     hasElevator: null,
     hasGarage: null,
   },
-  sortBy: "price_asc",
+  sortBy: 'price_asc',
   properties: [],
 };
 
@@ -73,7 +73,7 @@ export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
       setMapBounds: (mapBounds: LatLngBounds) => {
         set({ mapBounds });
       },
-      setProperties: (properties: Properties["Row"][]) => {
+      setProperties: (properties: Properties['Row'][]) => {
         set({ properties });
       },
       setFilters: (filters: MapFilters) => {
@@ -85,7 +85,7 @@ export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
         const { mapBounds, filters } = params;
         const properties = await getAvailablePropertiesByCoordinates({ mapBounds });
 
-        console.log("fetched properties", properties);
+        console.log('fetched properties', properties);
         // filter fetched properties
         const filteredProperties =
           filters != null
@@ -131,14 +131,14 @@ export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
               })
             : properties;
 
-        console.log("fetched filteredProperties", filteredProperties);
+        console.log('fetched filteredProperties', filteredProperties);
 
         set({ properties: filteredProperties });
       },
     }),
     {
-      name: "AppartmentsMapStore",
-      store: "AppartmentsMapStore",
+      name: 'AppartmentsMapStore',
+      store: 'AppartmentsMapStore',
     },
   ),
 );

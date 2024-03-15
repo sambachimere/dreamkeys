@@ -17,7 +17,6 @@ import { PropertyFurnitures } from '@/types/database/Properties/PropertyFurnitur
 import { Lookup } from '@/types/lib/HERE/lookup';
 import { LatLngBounds } from '@/types/core/Map/LatLngBounds';
 import { classNames } from '@/lib/classNames';
-import { initI18n } from '@/i18n/i18n';
 import { AppartmentList } from '@/components/views/appartments/appartment-list';
 
 // FOR PRODUCTION BUILDS
@@ -29,8 +28,6 @@ const AppartmentMap = dynamic(
 
 // FOR DEV - To prevent MapContainer is already initialized error on hot reload
 // import AppartmentMap from "@/components/Appartments/AppartmentMap";
-
-initI18n();
 
 const DEFAULT_POSITION = { lat: 48.85717, lng: 2.3414 };
 
@@ -90,7 +87,7 @@ export default function AppartmentPage() {
         lat: bounds.getNorthEast().lat,
         lng: bounds.getNorthEast().lng,
       },
-      southEast: {
+      southWest: {
         lat: bounds.getSouthWest().lat,
         lng: bounds.getSouthWest().lng,
       },
