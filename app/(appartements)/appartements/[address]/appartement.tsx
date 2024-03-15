@@ -459,12 +459,6 @@ export function Appartement({ session, property, tenantFile, application }: Appa
           {nearbyProperties.map((property) => (
             <PropertySmallCard property={property} />
           ))}
-          {nearbyProperties.map((property) => (
-            <PropertySmallCard property={property} />
-          ))}
-          {nearbyProperties.map((property) => (
-            <PropertySmallCard property={property} />
-          ))}
         </div>
       </div>
 
