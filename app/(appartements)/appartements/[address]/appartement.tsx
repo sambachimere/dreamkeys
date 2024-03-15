@@ -455,7 +455,13 @@ export function Appartement({ session, property, tenantFile, application }: Appa
       <div className="property-location">
         <p className="mb-2 text-xl font-bold text-black">Nos autres logements à proximité de {property.address}</p>
 
-        <div className="flex flex-wrap items-center justify-start gap-16">
+        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8">
+          {nearbyProperties.map((property) => (
+            <PropertySmallCard property={property} />
+          ))}
+          {nearbyProperties.map((property) => (
+            <PropertySmallCard property={property} />
+          ))}
           {nearbyProperties.map((property) => (
             <PropertySmallCard property={property} />
           ))}
