@@ -1,11 +1,8 @@
-import {
-  getAutoCompleteSuggestions,
-  getLookupDetails,
-} from '@/services/client/geo-encoder-service';
+import { getAutoCompleteSuggestions, getLookupDetails } from '@/services/client/geo-encoder-service';
 import { Autocomplete } from '@/types/lib/HERE/autocomplete';
 import { Lookup } from '@/types/lib/HERE/lookup';
 import { classNames } from '@/lib/classNames';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Input } from '@/components/ui/input';
 
 export type GeoSearchProps = {
@@ -16,20 +13,40 @@ export type GeoSearchProps = {
   placeholder?: string;
 };
 
+const SEARCH_DEBOUNCE_TIME = 250;
 let _searchDebouncer: NodeJS.Timeout;
 
-export function GeoSearch({
-  onLookupResult,
-  propertyAddres,
-  className,
-  inputClassname,
-  placeholder,
-}: GeoSearchProps) {
+export function GeoSearch({ onLookupResult, propertyAddres, className, inputClassname, placeholder }: GeoSearchProps) {
   const currentAutocompleteController = useRef<AbortController | null>(null);
   const currentLookupController = useRef<AbortController | null>(null);
+  const searchBarRef = useRef<HTMLDivElement>(null);
 
   const [searchText, setSearchText] = useState(propertyAddres || '');
   const [searchResults, setSearchResults] = useState<Autocomplete[]>([]);
+
+  useEffect(() => {
+    if (!searchBarRef.current || searchResults.length === 0) {
+      window.removeEventListener('click', handleWindowClick);
+      return;
+    }
+
+    window.addEventListener('click', handleWindowClick);
+
+    return () => {
+      window.removeEventListener('click', handleWindowClick);
+    };
+  }, [searchBarRef.current, searchResults]);
+
+  function handleWindowClick(this: Window, e: MouseEvent) {
+    if (!searchBarRef.current) {
+      return;
+    }
+
+    if (!searchBarRef.current.contains(e.target as Node)) {
+      setSearchResults([]);
+      return;
+    }
+  }
 
   function _clearCurrentControllersIfExist() {
     if (currentAutocompleteController.current) {
@@ -43,23 +60,24 @@ export function GeoSearch({
     }
   }
 
-  async function handleSearch(searchText: string) {
+  async function handleSearch(currentSearchText: string) {
     _clearCurrentControllersIfExist();
-    setSearchText(searchText);
+    setSearchText(currentSearchText);
 
     if (_searchDebouncer) {
       clearTimeout(_searchDebouncer);
     }
 
-    if (!searchText) {
+    if (!currentSearchText) {
+      setSearchResults([]);
       return;
     }
 
     _searchDebouncer = setTimeout(async () => {
-      console.log('searching for: ', searchText);
+      console.log('searching for: ', currentSearchText);
 
       const autocompleteResult = getAutoCompleteSuggestions({
-        q: searchText,
+        q: currentSearchText,
         lang: 'fr,en',
         in: 'countryCode:FRA',
       });
@@ -68,9 +86,9 @@ export function GeoSearch({
       const _searchResult = await autocompleteResult.result;
       currentAutocompleteController.current = null;
 
-      console.log('autocomplete: ', searchText, autocompleteResult);
+      console.log('autocomplete: ', currentSearchText, autocompleteResult);
       setSearchResults(_searchResult.items);
-    }, 500);
+    }, SEARCH_DEBOUNCE_TIME);
   }
 
   async function handleSelect(selectResult: Autocomplete) {
@@ -93,21 +111,20 @@ export function GeoSearch({
   return (
     <div className={`relative w-full sm:w-96 ${className}`}>
       <Input //
-        className={`focus:border-pinkDK focus-visible:ring-pinkDK/20 w-full rounded-full border-[2px] border-[#172D45] focus-visible:ring-offset-0 ${inputClassname}`}
+        className={`w-full rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 ${inputClassname}`}
         type="text"
         placeholder={placeholder || 'Rechercher une adresse, un lieu, ...'}
         value={searchText}
         onChange={(e) => handleSearch(e.target.value)}
       />
 
-      <div className="top absolute"></div>
-
       <div //
         className={classNames(
           'absolute -bottom-2 z-50 flex w-full translate-y-full flex-col items-center justify-center',
-          'shadow-shadowDK overflow-hidden rounded-[30px] border bg-white',
+          'overflow-hidden rounded-[30px] border bg-white shadow-shadowDK',
           searchResults?.length > 0 ? 'visible' : 'hidden',
         )}
+        ref={searchBarRef}
         onClick={(e) => e.stopPropagation()}
       >
         {searchResults.map((result) => {
