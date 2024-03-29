@@ -79,7 +79,7 @@ export function OwnerOnboardingMandateStepTwo() {
               </div>
             </div>
 
-            <div className="text-md flex h-full items-center gap-2 text-center font-semibold sm:hidden sm:text-lg lg:text-xl">
+            <div className="flex h-full items-center gap-2 text-center text-sm font-semibold sm:hidden sm:text-lg lg:text-xl">
               <p className="h-full w-fit rounded-md bg-[#FFCF00] px-2 py-1">{currentProperty.surface || 'N/A'} M2</p>
               <p className="h-full w-fit rounded-md bg-[#FA8388] px-2 py-1">{getPropertyTAnnotation()}</p>
               <p className="h-full w-fit rounded-md bg-[#83DDA4] px-2 py-1">

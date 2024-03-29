@@ -14,7 +14,7 @@ export default function Page() {
   }, []);
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 text-blackDK lg:flex-row lg:gap-10 lg:py-10 2xl:px-0">
+    <div className="mx-auto flex h-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 text-blackDK sm:justify-center lg:flex-row lg:gap-10 lg:py-10 2xl:px-0">
       <div className="space-y-5 lg:space-y-10">
         <div className="space-y-5 font-semibold lg:space-y-10">
           <p className="text-2xl lg:text-3xl">Étape 3</p>
@@ -28,9 +28,13 @@ export default function Page() {
           <p className="font-semibold">Vous ne payez rien avant l'emménagement de votre locataire.</p>
         </div>
       </div>
-      <div className="space-y-3 text-center">
+      <div className="flex h-full w-full items-center overflow-hidden">
         {/* <p className="text-xl text-[#FE474F] underline">Comment fonctionne DreamKeys ?</p> */}
-        <Image src={OpenHouse} alt="Home illustration - Onboarding owner - step 1" className="lg:min-w-[200px]" />
+        <Image
+          className="h-full w-full object-contain"
+          src={OpenHouse}
+          alt="Home illustration - Onboarding owner - step 1"
+        />
       </div>
     </div>
   );

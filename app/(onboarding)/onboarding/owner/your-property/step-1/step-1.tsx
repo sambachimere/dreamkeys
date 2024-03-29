@@ -81,7 +81,7 @@ export function Step1({}: Step1Props) {
       )}
     >
       <div className="mb-3 space-y-2 text-left md:space-y-10">
-        <h1 className="text-xl font-semibold lg:text-5xl">Où est situé votre logement ?</h1>
+        <h1 className="text-2xl font-semibold lg:text-5xl">Où est situé votre logement ?</h1>
         <p className="mx-auto max-w-3xl space-y-4 text-sm md:text-xl lg:text-2xl">
           Votre adresse exacte est uniquement communiquée aux locataire une fois leur mandat signé.
         </p>

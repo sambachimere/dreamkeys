@@ -17,8 +17,8 @@ export default function Page() {
       <div className="space-y-5 lg:space-y-10">
         <div className="space-y-2 font-semibold lg:space-y-10">
           <p className="text-xl lg:text-3xl">Étape 1</p>
-          <h1 className="text-2xl lg:text-5xl">
-            Parlez nous de <br /> votre logement
+          <h1 className="text-3xl lg:text-5xl">
+            Parlez nous de votre logement
           </h1>
         </div>
 
@@ -31,7 +31,7 @@ export default function Page() {
         </div>
       </div>
 
-      <div className="flex h-full w-full items-center">
+      <div className="flex h-full w-full items-center overflow-hidden">
         <Image
           className="h-full w-full object-contain"
           src={OpenHouse}

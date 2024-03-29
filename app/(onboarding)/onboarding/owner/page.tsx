@@ -15,7 +15,7 @@ export default function OnboardingOwnerPage() {
     >
       <div className="space-y-4">
         <div className="space-y-4 font-semibold">
-          <h1 className="text-xl lg:text-5xl">
+          <h1 className="text-3xl lg:text-5xl">
             Commencer sur <br />
             Dreamkeys, c'est facile
           </h1>
@@ -30,7 +30,7 @@ export default function OnboardingOwnerPage() {
             num={1}
             title="Parlez-nous de votre logement"
             text="Donnez-nous quelques informations de base, par exemple indiquez-nous où il se trouve et combien de personnes il peut accueillir."
-            liClassnames="h-28 md:h-56"
+            liClassnames="h-fit md:h-56"
             // icon={BedIcon}
             icon={{
               image: BedIcon,
@@ -42,7 +42,7 @@ export default function OnboardingOwnerPage() {
             num={2}
             title="Fixez votre prix et vos règles"
             text={`Fixez votre propre prix par mois et quelques infos. Nous allons vous aider.`}
-            liClassnames="h-28 md:h-56"
+            liClassnames="h-fit md:h-56"
             // icon={ManWithLaptopIcon}
             icon={{
               image: ManWithLaptopIcon,
@@ -92,7 +92,7 @@ function ListItem({ num, title, text, liClassnames, icon, last = false }: ListIt
         {!last && <div className="h-full w-[2px] bg-[#A8A8A8]" />}
       </div>
 
-      <div className={`ml-5 sm:ml-7 ${!last && ''}`}>
+      <div className={`pb-4 ml-5 sm:ml-7 ${!last && ''}`}>
         <div className="flex items-center gap-10">
           <div className="flex flex-col">
             {/* <Image src={icon.image} alt="Onboarding owner - bed icon" className={`md:hidden ${icon.smallWidth}`} /> */}
