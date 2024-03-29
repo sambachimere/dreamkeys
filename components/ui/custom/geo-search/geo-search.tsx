@@ -126,7 +126,7 @@ export function GeoSearch({
     <div className={cn('relative w-full', className)}>
       <Input //
         className={cn(
-          'w-full rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0',
+          'w-full rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/0 focus-visible:ring-offset-0',
           inputClassName,
         )}
         type="text"

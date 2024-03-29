@@ -1,5 +1,6 @@
 'use client';
 
+import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
 import { computedStepIndex } from '@/lib/onboarding/owner/owner-onboarding-utils';
 import { cn } from '@/lib/utils';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
@@ -12,13 +13,21 @@ const STEPPER_OFFSET = 10;
 export type OnboardingStepperProps = {};
 export function OnboardingStepper({}: OnboardingStepperProps) {
   const pathname = usePathname();
-  const [onboardingOwnerSteps, onboardingOwnerFlattenSteps, setCurrentStep, setOnboardingOwnerStepsWithTransfer] =
-    useOnboardingOwnerStore((state) => [
-      state.onboardingOwnerSteps,
-      state.onboardingOwnerFlattenSteps,
-      state.setCurrentStep,
-      state.setOnboardingOwnerStepsWithTransfer,
-    ]);
+  const [
+    currentProperty,
+    onboardingOwnerSteps,
+    onboardingOwnerFlattenSteps,
+    setCurrentProperty,
+    setCurrentStep,
+    setOnboardingOwnerStepsWithTransfer,
+  ] = useOnboardingOwnerStore((state) => [
+    state.currentProperty,
+    state.onboardingOwnerSteps,
+    state.onboardingOwnerFlattenSteps,
+    state.setCurrentProperty,
+    state.setCurrentStep,
+    state.setOnboardingOwnerStepsWithTransfer,
+  ]);
 
   const [currentRelativeStepIndex, setCurrentRelativeStepIndex] = useState(0);
   const stepperFraction = useMemo(
@@ -31,9 +40,17 @@ export function OnboardingStepper({}: OnboardingStepperProps) {
 
     const currentFlatStep = onboardingOwnerFlattenSteps.find((step) => step.path === pathname);
 
-    if (!currentFlatStep) {
+    if (!currentFlatStep && currentProperty.property_manager_type !== PropertyManagerTypes.AGENCY) {
       // if not found, set the steps with transfer and re-iterate (useEffect will trigger again due to dependency changes (onboardingOwnerFlattenSteps))
+      setCurrentProperty({
+        ...currentProperty,
+        property_manager_type: PropertyManagerTypes.AGENCY,
+      });
       setOnboardingOwnerStepsWithTransfer();
+      return;
+    }
+
+    if (!currentFlatStep && currentProperty.property_manager_type === PropertyManagerTypes.AGENCY) {
       return;
     }
 

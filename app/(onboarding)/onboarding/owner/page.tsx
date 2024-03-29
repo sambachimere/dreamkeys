@@ -5,7 +5,7 @@ import ManWithLaptopIcon from '@/public/images/man-with-laptop.webp';
 import KeysIcon from '@/public/images/keys.webp';
 import { cn } from '@/lib/utils';
 
-export default function OnboardingPage() {
+export default function OnboardingOwnerPage() {
   return (
     <div
       className={cn(
@@ -21,7 +21,9 @@ export default function OnboardingPage() {
           </h1>
         </div>
       </div>
+
       {/* <Image src={OpenHouse} alt="Home illustration - Onboarding owner - step 1" className="" /> */}
+
       <div className="max-w-3xl">
         <ol className="">
           <ListItem

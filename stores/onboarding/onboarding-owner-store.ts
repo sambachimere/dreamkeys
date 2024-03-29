@@ -32,121 +32,121 @@ export type OwnerOnboardingPropertyTransferInfos = {
 export const ONBOARDING_OWNER_STEPS: OnboardingStep[] = [
   {
     title: 'Bienvenue',
-    path: '/owner/onboarding_new',
+    path: '/onboarding/owner',
   },
 
   {
     title: 'Logement',
-    path: '/owner/onboarding_new/your-property',
+    path: '/onboarding/owner/your-property',
     children: [
       {
         title: 'your-property/step-1 (property location)',
-        path: '/owner/onboarding_new/your-property/step-1',
+        path: '/onboarding/owner/your-property/step-1',
       },
       {
         title: 'your-property/step-2 (property quick details)',
-        path: '/owner/onboarding_new/your-property/step-2',
+        path: '/onboarding/owner/your-property/step-2',
       },
       {
         title: 'your-property/step-3 (property manager)',
-        path: '/owner/onboarding_new/your-property/step-3',
+        path: '/onboarding/owner/your-property/step-3',
       },
       {
         title: 'your-property/step-4',
-        path: '/owner/onboarding_new/your-property/step-4',
+        path: '/onboarding/owner/your-property/step-4',
       },
       {
         title: 'your-property/step-5',
-        path: '/owner/onboarding_new/your-property/step-5',
+        path: '/onboarding/owner/your-property/step-5',
       },
     ],
   },
 
   {
     title: 'Project',
-    path: '/owner/onboarding_new/project',
+    path: '/onboarding/owner/project',
     children: [
       {
         title: 'project/step-1',
-        path: '/owner/onboarding_new/project/step-1',
+        path: '/onboarding/owner/project/step-1',
       },
       {
         title: 'project/step-2',
-        path: '/owner/onboarding_new/project/step-2',
+        path: '/onboarding/owner/project/step-2',
       },
       {
         title: 'project/step-3',
-        path: '/owner/onboarding_new/project/step-3',
+        path: '/onboarding/owner/project/step-3',
       },
       {
         title: 'project/step-4',
-        path: '/owner/onboarding_new/project/step-4',
+        path: '/onboarding/owner/project/step-4',
       },
       {
         title: 'project/step-5',
-        path: '/owner/onboarding_new/project/step-5',
+        path: '/onboarding/owner/project/step-5',
       },
     ],
   },
 
   {
     title: 'Mandat',
-    path: '/owner/onboarding_new/mandate',
+    path: '/onboarding/owner/mandate',
     children: [
       {
         title: 'mandate/step-1',
-        path: '/owner/onboarding_new/mandate/step-1',
+        path: '/onboarding/owner/mandate/step-1',
       },
       {
         title: 'mandate/step-2',
-        path: '/owner/onboarding_new/mandate/step-2',
+        path: '/onboarding/owner/mandate/step-2',
       },
     ],
   },
 
   {
     title: 'Félicitations',
-    path: '/owner/onboarding_new/congratulations',
+    path: '/onboarding/owner/congratulations',
   },
 ];
 
 export const ONBOARDING_OWNER_STEPS_WITH_TRANSFER: OnboardingStep[] = [
   {
     title: 'Bienvenue',
-    path: '/owner/onboarding_new',
+    path: '/onboarding/owner',
   },
 
   {
     title: 'Logement',
-    path: '/owner/onboarding_new/your-property',
+    path: '/onboarding/owner/your-property',
     children: [
       {
         title: 'your-property/step-1 (property location)',
-        path: '/owner/onboarding_new/your-property/step-1',
+        path: '/onboarding/owner/your-property/step-1',
       },
       {
         title: 'your-property/step-2 (property quick details)',
-        path: '/owner/onboarding_new/your-property/step-2',
+        path: '/onboarding/owner/your-property/step-2',
       },
       {
         title: 'your-property/step-3 (property manager)',
-        path: '/owner/onboarding_new/your-property/step-3',
+        path: '/onboarding/owner/your-property/step-3',
       },
       {
         title: 'your-property/transfer/step-1',
-        path: '/owner/onboarding_new/your-property/transfer/step-1',
+        path: '/onboarding/owner/your-property/transfer/step-1',
         children: [
           {
             title: 'your-property/transfer/step-2',
-            path: '/owner/onboarding_new/your-property/transfer/step-2',
+            path: '/onboarding/owner/your-property/transfer/step-2',
           },
           {
             title: 'your-property/transfer/step-3',
-            path: '/owner/onboarding_new/your-property/transfer/step-3',
+            path: '/onboarding/owner/your-property/transfer/step-3',
           },
           {
             title: 'your-property/transfer/step-4',
-            path: '/owner/onboarding_new/your-property/transfer/step-4',
+            path: '/onboarding/owner/your-property/transfer/step-4',
           },
         ],
       },
@@ -155,49 +155,49 @@ export const ONBOARDING_OWNER_STEPS_WITH_TRANSFER: OnboardingStep[] = [
 
   {
     title: 'Project',
-    path: '/owner/onboarding_new/project',
+    path: '/onboarding/owner/project',
     children: [
       {
         title: 'project/step-1',
-        path: '/owner/onboarding_new/project/step-1',
+        path: '/onboarding/owner/project/step-1',
       },
       {
         title: 'project/step-2',
-        path: '/owner/onboarding_new/project/step-2',
+        path: '/onboarding/owner/project/step-2',
       },
       {
         title: 'project/step-3',
-        path: '/owner/onboarding_new/project/step-3',
+        path: '/onboarding/owner/project/step-3',
       },
       {
         title: 'project/step-4',
-        path: '/owner/onboarding_new/project/step-4',
+        path: '/onboarding/owner/project/step-4',
       },
       {
         title: 'project/step-5',
-        path: '/owner/onboarding_new/project/step-5',
+        path: '/onboarding/owner/project/step-5',
       },
     ],
   },
 
   {
     title: 'Mandat',
-    path: '/owner/onboarding_new/mandate',
+    path: '/onboarding/owner/mandate',
     children: [
       {
         title: 'mandate/step-1',
-        path: '/owner/onboarding_new/mandate/step-1',
+        path: '/onboarding/owner/mandate/step-1',
       },
       {
         title: 'mandate/step-2',
-        path: '/owner/onboarding_new/mandate/step-2',
+        path: '/onboarding/owner/mandate/step-2',
       },
     ],
   },
 
   {
     title: 'Félicitations',
-    path: '/owner/onboarding_new/congratulations',
+    path: '/onboarding/owner/congratulations',
   },
 ];
 

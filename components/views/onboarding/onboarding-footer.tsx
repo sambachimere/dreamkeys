@@ -52,12 +52,12 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
     }
 
     switch (currentStep.path) {
-      case '/owner/onboarding_new':
+      case '/onboarding/owner':
         return (
           <p className="text-center text-lg font-bold">Bienvenue sur Dreamkeys, votre nouvel espace propriétaire.</p>
         );
       // /your-property
-      case '/owner/onboarding_new/your-property/step-1':
+      case '/onboarding/owner/your-property/step-1':
         // TODO Add actual number of properties rented in currentProperty area
         return (
           <p className="text-center text-lg">
@@ -65,7 +65,7 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
             candidatures
           </p>
         );
-      case '/owner/onboarding_new/your-property/step-2':
+      case '/onboarding/owner/your-property/step-2':
         return (
           <p className="text-center text-lg">
             <span className="font-bold">
@@ -76,7 +76,7 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
         );
 
       // /project
-      case '/owner/onboarding_new/project/step-2':
+      case '/onboarding/owner/project/step-2':
         return (
           <p className="text-center text-lg">
             <span className="font-bold">Bonne nouvelle:</span> Tous nos frais sont déductibles des impôts.
@@ -119,7 +119,7 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
     }
 
     switch (pathname) {
-      case '/owner/onboarding_new/mandate/step-2':
+      case '/onboarding/owner/mandate/step-2':
         return (
           <div className="right flex min-w-fit flex-col items-center justify-end gap-2 text-white sm:flex-row">
             <Button

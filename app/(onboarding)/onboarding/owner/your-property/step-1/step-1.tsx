@@ -87,7 +87,7 @@ export function Step1({}: Step1Props) {
         </p>
       </div>
 
-      <div className="map-container relative h-full w-full overflow-hidden rounded-3xl sm:aspect-video sm:w-[70%]">
+      <div className="map-container relative h-full w-full rounded-3xl sm:aspect-video sm:w-[70%]">
         <div className="map-controls-container absolute left-1/2 top-3 z-10 flex w-full -translate-x-1/2 items-center justify-end px-4 sm:justify-center">
           <div className="relative w-[80%] sm:w-1/2">
             <MapPinIcon className="absolute left-2 top-1/2 z-30 w-8 -translate-y-1/2 text-darkBlueDK" />
@@ -99,7 +99,7 @@ export function Step1({}: Step1Props) {
           </div>
         </div>
         <MapContainer
-          className="z-0 h-full w-full"
+          className="z-0 h-full w-full rounded-3xl"
           ref={(map) => {
             if (!map) return;
             mapRef.current = map;
