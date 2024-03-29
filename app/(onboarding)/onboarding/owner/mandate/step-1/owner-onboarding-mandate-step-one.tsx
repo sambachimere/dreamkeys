@@ -40,7 +40,7 @@ export function OwnerOnboardingMandateStepOne() {
   }
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-10 px-5 py-5 pb-10 text-blackDK sm:pb-0 lg:py-10 2xl:px-0">
+    <div className="mx-auto flex h-full max-w-7xl flex-col items-center justify-start gap-10 px-5 py-5 pb-10 text-blackDK sm:justify-center sm:pb-0 lg:py-10 2xl:px-0">
       <div className="space-y-10 text-center">
         <h1 className="text-4xl font-semibold lg:text-5xl">Il reste une dernière étape !</h1>
         <p className="mx-auto max-w-3xl space-y-4 text-lg md:text-xl lg:text-2xl">
