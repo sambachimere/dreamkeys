@@ -4,19 +4,33 @@ import { Lookup } from '@/types/lib/HERE/lookup';
 import { classNames } from '@/lib/classNames';
 import { useEffect, useRef, useState } from 'react';
 import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 export type GeoSearchProps = {
   onLookupResult?: (lookupResult: Lookup) => void;
   propertyAddres?: string;
   className?: string;
-  inputClassname?: string;
+  inputClassName?: string;
+  dropdownClassName?: string;
   placeholder?: string;
+  direction?: 'top' | 'bottom';
+
+  value?: string;
+  onChange?: (e: string) => void;
 };
 
-const SEARCH_DEBOUNCE_TIME = 250;
+const SEARCH_DEBOUNCE_TIME = 150;
 let _searchDebouncer: NodeJS.Timeout;
 
-export function GeoSearch({ onLookupResult, propertyAddres, className, inputClassname, placeholder }: GeoSearchProps) {
+export function GeoSearch({
+  onLookupResult,
+  propertyAddres,
+  className,
+  inputClassName,
+  dropdownClassName,
+  placeholder,
+  direction = 'bottom',
+}: GeoSearchProps) {
   const currentAutocompleteController = useRef<AbortController | null>(null);
   const currentLookupController = useRef<AbortController | null>(null);
   const searchBarRef = useRef<HTMLDivElement>(null);
@@ -109,9 +123,12 @@ export function GeoSearch({ onLookupResult, propertyAddres, className, inputClas
   }
 
   return (
-    <div className={`relative w-full sm:w-96 ${className}`}>
+    <div className={cn('relative w-full', className)}>
       <Input //
-        className={`w-full rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 ${inputClassname}`}
+        className={cn(
+          'w-full rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0',
+          inputClassName,
+        )}
         type="text"
         placeholder={placeholder || 'Rechercher une adresse, un lieu, ...'}
         value={searchText}
@@ -120,9 +137,11 @@ export function GeoSearch({ onLookupResult, propertyAddres, className, inputClas
 
       <div //
         className={classNames(
-          'absolute -bottom-2 z-50 flex w-full translate-y-full flex-col items-center justify-center',
+          'absolute z-50 flex w-full items-center justify-center',
           'overflow-hidden rounded-[30px] border bg-white shadow-shadowDK',
+          direction === 'bottom' ? '-bottom-2 translate-y-full flex-col' : '-top-2 -translate-y-full flex-col-reverse',
           searchResults?.length > 0 ? 'visible' : 'hidden',
+          dropdownClassName,
         )}
         ref={searchBarRef}
         onClick={(e) => e.stopPropagation()}

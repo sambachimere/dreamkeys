@@ -5,7 +5,7 @@ import { Circle } from "lucide-react";
 import * as RadioGroupPrimitive from "@radix-ui/react-radio-group";
 import { MapPinIcon } from "@heroicons/react/24/solid";
 
-import { GeoSearch } from "@/components/ui/custom/geo-search";
+import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
 import { Label } from "@/components/ui/label";
 
 import { useAppartmentsMapStore } from "@/stores/AppartementsMapStore";
@@ -41,7 +41,7 @@ export function OwnerOnboardingMandateStepOne() {
         <GeoSearch
           onLookupResult={handleLookupResult}
           className="h-14 sm:w-full"
-          inputClassname="h-14 text-lg sm:text-xl xl:text-2xl pl-10 text-center placeholder:text-blackDK"
+          inputClassName="h-14 text-lg sm:text-xl xl:text-2xl pl-10 text-center placeholder:text-blackDK"
           placeholder="Saisissez votre adresse postale"
         />
       </div>

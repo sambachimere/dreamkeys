@@ -13,13 +13,13 @@ import {
   PersonnePhysique,
   QuestionMark,
 } from '@/components/ui/custom/svgs/svg-icons';
-import { HomesManagers } from '@/types/database/OwnerOnboarding/HomeManagers';
-import { HousingOrRoomRenting } from '@/types/database/OwnerOnboarding/HousingOrRoomRenting';
-import { NumOfProperties } from '@/types/database/OwnerOnboarding/NumOfProperties';
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
-import { TenantSearch } from '@/types/database/OwnerOnboarding/TenantSearch';
-import { HousingsEntirelyOrPartiallyRented } from '@/types/database/OwnerOnboarding/entirely-or-partially-rented';
-import { HousingAvailability } from '@/types/database/OwnerOnboarding/housing-availability';
+import { HomesManagers } from '@/types/database/owner-onboarding/home-managers';
+import { HousingOrRoomRenting } from '@/types/database/owner-onboarding/housing-or-room-renting';
+import { NumOfProperties } from '@/types/database/owner-onboarding/num-of-properties';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
+import { TenantSearch } from '@/types/database/owner-onboarding/TenantSearch';
+import { HousingsEntirelyOrPartiallyRented } from '@/types/database/owner-onboarding/entirely-or-partially-rented';
+import { HousingAvailability } from '@/types/database/owner-onboarding/housing-availability';
 import { UserTypes } from '@/types/database/UserTypes';
 import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
 

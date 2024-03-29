@@ -28,8 +28,8 @@ import {
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from '@/components/views/properties/create-property-form';
 import { CreatePropertyRoutes } from '@/app/user/owner/properties/create/create-property-layout';
 import Link from 'next/link';
-import { TenantSearch } from '@/types/database/OwnerOnboarding/TenantSearch';
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { TenantSearch } from '@/types/database/owner-onboarding/TenantSearch';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 
 import {
   Keys,

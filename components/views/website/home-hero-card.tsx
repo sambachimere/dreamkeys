@@ -7,7 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { StyledLink } from '@/components/ui/custom/styled-link';
 import { useAppartmentsMapStore } from '@/stores/AppartementsMapStore';
 import { Lookup } from '@/types/lib/HERE/lookup';
-import { GeoSearch } from '@/components/ui/custom/geo-search';
+import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
 import { Input } from '@/components/ui/input';
 import { classNames } from '@/lib/classNames';
 import { Button } from '@/components/ui/button';
@@ -50,7 +50,7 @@ export function HomeHeroCard() {
             <GeoSearch
               onLookupResult={handleLookupResult}
               className="h-12 sm:w-full"
-              inputClassname="h-12 text-md pl-10 border-[1px] border-borderGreyDK"
+              inputClassName="h-12 text-md pl-10 border-[1px] border-borderGreyDK"
               placeholder="Dans quelle ville souhaitez vous vivre?"
             />
           </div>

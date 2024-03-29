@@ -31,14 +31,14 @@ import {
   housingsEntirelyOrPartiallyRentedData,
   homesManagersData,
   housingAvailabilityData,
-} from '@/lib/OwnerOnboardingUtils';
-import { TenantSearch } from '@/types/database/OwnerOnboarding/TenantSearch';
-import { HousingOrRoomRenting } from '@/types/database/OwnerOnboarding/HousingOrRoomRenting';
+} from '@/lib/onboarding/owner/owner-onboarding-const';
+import { TenantSearch } from '@/types/database/owner-onboarding/TenantSearch';
+import { HousingOrRoomRenting } from '@/types/database/owner-onboarding/housing-or-room-renting';
 import { Toggler } from '@/components/ui/custom/toggler';
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { updateUserProfileByUserId } from '@/services/client/profile-service';
-import { SpecialNeeds } from '@/types/database/OwnerOnboarding/special-needs';
-import { HearAboutDreamkeys } from '@/types/database/OwnerOnboarding/hear-about-dreamkeys';
+import { SpecialNeeds } from '@/types/database/owner-onboarding/special-needs';
+import { HearAboutDreamkeys } from '@/types/database/owner-onboarding/hear-about-dreamkeys';
 import {
   Keys,
   SVGCompleteRentalManagementService,

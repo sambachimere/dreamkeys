@@ -13,11 +13,11 @@ import {
   housingOrRoomRentingData,
   housingsEntirelyOrPartiallyRentedData,
   homesManagersData,
-} from '@/lib/OwnerOnboardingUtils';
-import { TenantSearch } from '@/types/database/OwnerOnboarding/TenantSearch';
-import { HousingOrRoomRenting } from '@/types/database/OwnerOnboarding/HousingOrRoomRenting';
+} from '@/lib/onboarding/owner/owner-onboarding-const';
+import { TenantSearch } from '@/types/database/owner-onboarding/TenantSearch';
+import { HousingOrRoomRenting } from '@/types/database/owner-onboarding/housing-or-room-renting';
 import { Toggler } from '@/components/ui/custom/toggler';
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { updateUserProfileByUserId } from '@/services/client/profile-service';
 import {
   Properties,
@@ -25,7 +25,7 @@ import {
 } from '@/services/client/properties-service';
 import { updateMandate } from '@/services/client/mandates-service';
 import { Lookup } from '@/types/lib/HERE/lookup';
-import { GeoSearch } from '@/components/ui/custom/geo-search';
+import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
 import { CreatePropertyRoutes } from '../create-property-layout';
 
 export function CreateYourPropertyPage({

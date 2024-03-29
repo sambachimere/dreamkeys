@@ -1,5 +1,5 @@
 import { IncidentTypes } from "@/types/database/IncidentTypes";
-import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { type ClassValue, clsx } from "clsx";
 import { twMerge } from "tailwind-merge";
 

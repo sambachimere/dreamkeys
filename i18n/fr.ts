@@ -29,6 +29,15 @@ export default {
   FURNISHED: 'Meublé',
   NOT_FURNISHED: 'Non meublé',
   PARTIALLY_FURNISHED: 'Partiellement meublé',
+  UNKNOWN: 'Je ne sais pas',
+
+  _TRANSFER_CANCEL_STEP_TODO: 'À faire',
+  _TRANSFER_CANCEL_STEP_IN_PROGRESS: 'C’est en cours',
+  _TRANSFER_CANCEL_STEP_DONE: "C'est fait",
+
+  _ONBOARDING_PROPERTY_MANAGER_TYPES_PERSON: 'Moi ou un proche',
+  _ONBOARDING_PROPERTY_MANAGER_TYPES_AGENCY: 'Une agence',
+  _ONBOARDING_PROPERTY_MANAGER_TYPES_NOBODY: 'Personne',
 
   _PROPERTY_ASSETS_airConditioner: 'Air conditionnée',
   _PROPERTY_ASSETS_balcony: 'Balcon privé',

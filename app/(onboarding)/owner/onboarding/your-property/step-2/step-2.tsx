@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 
 import { Input } from '@/components/ui/input';
+import { useTranslation } from 'react-i18next';
 
 const PropertyStates = {
   FURNISHED: 'Meublé',
@@ -18,6 +19,7 @@ const PropertyStates = {
 };
 
 export function StepTwo() {
+  const { t } = useTranslation()
   const [selectedState, setSelectedState] = useState(PropertyStates.FURNISHED);
   const [value, setValue] = useState(1);
 

@@ -8,7 +8,7 @@ import {
   BellAlertIcon,
 } from '@heroicons/react/24/outline';
 
-import { HousingAvailability } from '@/types/database/OwnerOnboarding/housing-availability';
+import { HousingAvailability } from '@/types/database/owner-onboarding/housing-availability';
 import { cn } from '@/lib/utils';
 
 export function OwnerOnboardingProjectStepFour() {

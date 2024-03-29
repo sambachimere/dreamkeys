@@ -2,7 +2,7 @@
 
 import { CircleOff, User, Folders } from 'lucide-react';
 
-import { HomesManagers } from '@/types/database/OwnerOnboarding/HomeManagers';
+import { HomesManagers } from '@/types/database/owner-onboarding/home-managers';
 import { useOwnerOnboardingStore } from '@/stores/owner-onboarding-store';
 
 export function StepThree() {

@@ -10,7 +10,7 @@ import {
 import { Label } from '@/components/ui/label';
 
 import { useOwnerOnboardingStore } from '@/stores/owner-onboarding-store';
-import { CancellationMandateStatus } from '@/types/database/OwnerOnboarding/cancellation-mandate-status';
+import { CancellationMandateStatus } from '@/types/database/owner-onboarding/cancellation-mandate-status';
 
 export function OwnerOnboardingYourPropertyTransferStepThree() {
   const [

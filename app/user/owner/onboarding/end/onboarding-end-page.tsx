@@ -20,7 +20,7 @@ import {
   housingsEntirelyOrPartiallyRentedData,
   homesManagersData,
   housingAvailabilityData,
-} from '@/lib/OwnerOnboardingUtils';
+} from '@/lib/onboarding/owner/owner-onboarding-const';
 import { updateUserProfileByUserId } from '@/services/client/profile-service';
 import {
   Properties,
@@ -32,10 +32,10 @@ import { updateMandate } from '@/services/client/mandates-service';
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from '@/components/views/properties/create-property-form';
 import { OnboardingRoutes } from '../onboarding-layout';
 import Link from 'next/link';
-import { TenantSearch } from '@/types/database/OwnerOnboarding/TenantSearch';
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
-import { SpecialNeeds } from '@/types/database/OwnerOnboarding/special-needs';
-import { HearAboutDreamkeys } from '@/types/database/OwnerOnboarding/hear-about-dreamkeys';
+import { TenantSearch } from '@/types/database/owner-onboarding/TenantSearch';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
+import { SpecialNeeds } from '@/types/database/owner-onboarding/special-needs';
+import { HearAboutDreamkeys } from '@/types/database/owner-onboarding/hear-about-dreamkeys';
 import {
   Keys,
   SVGCompleteRentalManagementService,

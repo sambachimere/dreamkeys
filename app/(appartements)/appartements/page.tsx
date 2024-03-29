@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Squares2X2Icon, XCircleIcon } from '@heroicons/react/20/solid';
-import { GeoSearch } from '@/components/ui/custom/geo-search';
+import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
 import { Button } from '@/components/ui/button';
 import {
   Popover,
@@ -15,7 +15,7 @@ import { MultipleChoiceForm } from '@/components/ui/custom/forms/multiple-choice
 import { useAppartmentsMapStore } from '@/stores/AppartementsMapStore';
 import { PropertyFurnitures } from '@/types/database/Properties/PropertyFurnitures';
 import { Lookup } from '@/types/lib/HERE/lookup';
-import { LatLngBounds } from '@/types/core/Map/LatLngBounds';
+import { LatLngBounds } from '@/types/core/map/lat-lng-bounds';
 import { classNames } from '@/lib/classNames';
 import { AppartmentList } from '@/components/views/appartments/appartment-list';
 

@@ -78,7 +78,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
-          }
+          },
         ]
       }
       guarantors: {
@@ -245,7 +245,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["tenant_id"]
-          }
+          },
         ]
       }
       interventions: {
@@ -339,7 +339,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
-          }
+          },
         ]
       }
       mandates: {
@@ -434,7 +434,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
-          }
+          },
         ]
       }
       notifications: {
@@ -552,7 +552,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenants"
             referencedColumns: ["tenant_id"]
-          }
+          },
         ]
       }
       payment_types: {
@@ -650,7 +650,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
-          }
+          },
         ]
       }
       profile_settings: {
@@ -727,7 +727,7 @@ export type Database = {
             isOneToOne: true
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
-          }
+          },
         ]
       }
       profiles: {
@@ -895,7 +895,7 @@ export type Database = {
             isOneToOne: true
             referencedRelation: "users"
             referencedColumns: ["id"]
-          }
+          },
         ]
       }
       properties: {
@@ -914,6 +914,9 @@ export type Database = {
           construction_year: number | null
           created_at: string | null
           details: string | null
+          dreamkeys_offer_id:
+            | Database["public"]["Enums"]["dreamkeys_offer"]
+            | null
           energy_expenses: Json | null
           featured: boolean | null
           floor: string | null
@@ -927,6 +930,7 @@ export type Database = {
           has_cellar: boolean | null
           has_elevator: boolean | null
           has_garage: boolean
+          has_insurance: boolean | null
           has_terrace: boolean | null
           housing_or_room_renting: string | null
           is_rented: boolean | null
@@ -936,6 +940,7 @@ export type Database = {
           monthly_payment_status: Json | null
           nearby_transports: Json[] | null
           number_of_rooms: string | null
+          owner_commentary: string | null
           owner_id: string
           pinel: boolean | null
           price: number | null
@@ -953,6 +958,7 @@ export type Database = {
           rent: number
           rent_duration_max: number | null
           rent_duration_min: number | null
+          room_count: number | null
           surface: number
           tenant_search: string | null
           webpage_description: string | null
@@ -977,6 +983,9 @@ export type Database = {
           construction_year?: number | null
           created_at?: string | null
           details?: string | null
+          dreamkeys_offer_id?:
+            | Database["public"]["Enums"]["dreamkeys_offer"]
+            | null
           energy_expenses?: Json | null
           featured?: boolean | null
           floor?: string | null
@@ -990,6 +999,7 @@ export type Database = {
           has_cellar?: boolean | null
           has_elevator?: boolean | null
           has_garage?: boolean
+          has_insurance?: boolean | null
           has_terrace?: boolean | null
           housing_or_room_renting?: string | null
           is_rented?: boolean | null
@@ -999,6 +1009,7 @@ export type Database = {
           monthly_payment_status?: Json | null
           nearby_transports?: Json[] | null
           number_of_rooms?: string | null
+          owner_commentary?: string | null
           owner_id: string
           pinel?: boolean | null
           price?: number | null
@@ -1016,6 +1027,7 @@ export type Database = {
           rent?: number
           rent_duration_max?: number | null
           rent_duration_min?: number | null
+          room_count?: number | null
           surface?: number
           tenant_search?: string | null
           webpage_description?: string | null
@@ -1040,6 +1052,9 @@ export type Database = {
           construction_year?: number | null
           created_at?: string | null
           details?: string | null
+          dreamkeys_offer_id?:
+            | Database["public"]["Enums"]["dreamkeys_offer"]
+            | null
           energy_expenses?: Json | null
           featured?: boolean | null
           floor?: string | null
@@ -1053,6 +1068,7 @@ export type Database = {
           has_cellar?: boolean | null
           has_elevator?: boolean | null
           has_garage?: boolean
+          has_insurance?: boolean | null
           has_terrace?: boolean | null
           housing_or_room_renting?: string | null
           is_rented?: boolean | null
@@ -1062,6 +1078,7 @@ export type Database = {
           monthly_payment_status?: Json | null
           nearby_transports?: Json[] | null
           number_of_rooms?: string | null
+          owner_commentary?: string | null
           owner_id?: string
           pinel?: boolean | null
           price?: number | null
@@ -1079,6 +1096,7 @@ export type Database = {
           rent?: number
           rent_duration_max?: number | null
           rent_duration_min?: number | null
+          room_count?: number | null
           surface?: number
           tenant_search?: string | null
           webpage_description?: string | null
@@ -1102,7 +1120,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
-          }
+          },
         ]
       }
       properties_documents: {
@@ -1425,7 +1443,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "properties"
             referencedColumns: ["property_id"]
-          }
+          },
         ]
       }
       signatories: {
@@ -1466,7 +1484,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "mandates"
             referencedColumns: ["id"]
-          }
+          },
         ]
       }
       tenant_files: {
@@ -1543,7 +1561,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
-          }
+          },
         ]
       }
       tenants: {
@@ -1716,7 +1734,7 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "tenant_files"
             referencedColumns: ["tenant_file_id"]
-          }
+          },
         ]
       }
     }
@@ -2246,26 +2264,32 @@ export type Database = {
       }
     }
     Enums: {
-      [_ in never]: never
+      dreamkeys_offer:
+        | "RENTAL_ONLY_STANDARD"
+        | "RENTAL_ONLY_PREMIUM"
+        | "RENTAL_MANAGEMENT_STANDARD"
+        | "RENTAL_MANAGEMENT_PREMIUM"
     }
     CompositeTypes: {
       user_property_payments_by_month: {
-        total_amount: number
-        date: string
-        payment_type: string
+        total_amount: number | null
+        date: string | null
+        payment_type: string | null
       }
     }
   }
 }
 
+type PublicSchema = Database[Extract<keyof Database, "public">]
+
 export type Tables<
   PublicTableNameOrOptions extends
-    | keyof (Database["public"]["Tables"] & Database["public"]["Views"])
+    | keyof (PublicSchema["Tables"] & PublicSchema["Views"])
     | { schema: keyof Database },
   TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
     ? keyof (Database[PublicTableNameOrOptions["schema"]]["Tables"] &
         Database[PublicTableNameOrOptions["schema"]]["Views"])
-    : never = never
+    : never = never,
 > = PublicTableNameOrOptions extends { schema: keyof Database }
   ? (Database[PublicTableNameOrOptions["schema"]]["Tables"] &
       Database[PublicTableNameOrOptions["schema"]]["Views"])[TableName] extends {
@@ -2273,67 +2297,67 @@ export type Tables<
     }
     ? R
     : never
-  : PublicTableNameOrOptions extends keyof (Database["public"]["Tables"] &
-      Database["public"]["Views"])
-  ? (Database["public"]["Tables"] &
-      Database["public"]["Views"])[PublicTableNameOrOptions] extends {
-      Row: infer R
-    }
-    ? R
+  : PublicTableNameOrOptions extends keyof (PublicSchema["Tables"] &
+        PublicSchema["Views"])
+    ? (PublicSchema["Tables"] &
+        PublicSchema["Views"])[PublicTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
     : never
-  : never
 
 export type TablesInsert<
   PublicTableNameOrOptions extends
-    | keyof Database["public"]["Tables"]
+    | keyof PublicSchema["Tables"]
     | { schema: keyof Database },
   TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
     ? keyof Database[PublicTableNameOrOptions["schema"]]["Tables"]
-    : never = never
+    : never = never,
 > = PublicTableNameOrOptions extends { schema: keyof Database }
   ? Database[PublicTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I
     }
     ? I
     : never
-  : PublicTableNameOrOptions extends keyof Database["public"]["Tables"]
-  ? Database["public"]["Tables"][PublicTableNameOrOptions] extends {
-      Insert: infer I
-    }
-    ? I
+  : PublicTableNameOrOptions extends keyof PublicSchema["Tables"]
+    ? PublicSchema["Tables"][PublicTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
     : never
-  : never
 
 export type TablesUpdate<
   PublicTableNameOrOptions extends
-    | keyof Database["public"]["Tables"]
+    | keyof PublicSchema["Tables"]
     | { schema: keyof Database },
   TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
     ? keyof Database[PublicTableNameOrOptions["schema"]]["Tables"]
-    : never = never
+    : never = never,
 > = PublicTableNameOrOptions extends { schema: keyof Database }
   ? Database[PublicTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U
     }
     ? U
     : never
-  : PublicTableNameOrOptions extends keyof Database["public"]["Tables"]
-  ? Database["public"]["Tables"][PublicTableNameOrOptions] extends {
-      Update: infer U
-    }
-    ? U
+  : PublicTableNameOrOptions extends keyof PublicSchema["Tables"]
+    ? PublicSchema["Tables"][PublicTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
     : never
-  : never
 
 export type Enums<
   PublicEnumNameOrOptions extends
-    | keyof Database["public"]["Enums"]
+    | keyof PublicSchema["Enums"]
     | { schema: keyof Database },
   EnumName extends PublicEnumNameOrOptions extends { schema: keyof Database }
     ? keyof Database[PublicEnumNameOrOptions["schema"]]["Enums"]
-    : never = never
+    : never = never,
 > = PublicEnumNameOrOptions extends { schema: keyof Database }
   ? Database[PublicEnumNameOrOptions["schema"]]["Enums"][EnumName]
-  : PublicEnumNameOrOptions extends keyof Database["public"]["Enums"]
-  ? Database["public"]["Enums"][PublicEnumNameOrOptions]
-  : never
+  : PublicEnumNameOrOptions extends keyof PublicSchema["Enums"]
+    ? PublicSchema["Enums"][PublicEnumNameOrOptions]
+    : never

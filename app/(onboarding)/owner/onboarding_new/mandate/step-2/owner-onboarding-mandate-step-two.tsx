@@ -1,0 +1,136 @@
+'use client';
+
+import Image from 'next/image';
+import { UserCircleIcon } from '@heroicons/react/24/outline';
+import { HomeIcon } from '@heroicons/react/24/solid';
+import { MapPinIcon } from '@heroicons/react/24/solid';
+
+import Summary from '@/public/images/standing-woman.webp';
+import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
+import { useTranslation } from 'react-i18next';
+import { DreamKeysOffers, DreamKeysOffersLevels } from '@/types/database/dreamkeys-services-types';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
+import { cn } from '@/lib/utils';
+import { useEffect } from 'react';
+
+export function OwnerOnboardingMandateStepTwo() {
+  const { t } = useTranslation();
+  const { currentProfile, currentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
+
+  useEffect(() => {
+    setIsValidForNextStep(true);
+  }, []);
+
+  function getPropertyTAnnotation() {
+    if (currentProperty.room_count === 1) {
+      return 'Studio';
+    } else if (currentProperty.room_count > 1 && currentProperty.room_count < 15) {
+      return `T${currentProperty.room_count}`;
+    } else {
+      return 'T14+';
+    }
+  }
+
+  const _RenderDreamkeysOfferLabel = () => {
+    switch (currentProperty.dreamkeys_offer_id) {
+      case `${DreamKeysOffers.RENTAL_MANAGEMENT}_${DreamKeysOffersLevels.STANDARD}`:
+        return <Service text="Gestion locative" />;
+      case `${DreamKeysOffers.RENTAL_MANAGEMENT}_${DreamKeysOffersLevels.PREMIUM}`:
+        return <Service text="Gestion locative" premium />;
+      case `${DreamKeysOffers.RENTAL_ONLY}_${DreamKeysOffersLevels.STANDARD}`:
+        return <Service text="Recherche locataire" />;
+      case `${DreamKeysOffers.RENTAL_ONLY}_${DreamKeysOffersLevels.PREMIUM}`:
+        return <Service text="Recherche locataire" premium />;
+      default:
+        return <Service text="Recherche locataire" />;
+    }
+  };
+
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col items-center justify-start space-y-10 px-5 text-blackDK sm:justify-center sm:py-20 lg:items-start 2xl:px-0">
+      <h1 className="text-center text-3xl font-semibold md:text-4xl lg:text-5xl">Assurez-vous que tout est correct.</h1>
+
+      <div className="flex w-full flex-col items-center justify-between gap-5 lg:flex-row lg:gap-10">
+        <div className="space-y-6 sm:space-y-10">
+          <div className="flex items-center gap-4">
+            <UserCircleIcon className="w-12 text-blackDK lg:w-14" />
+            <div className="">
+              <p className="text-lg font-semibold lg:text-xl">Nom et prénom</p>
+              <p className="text-xl lg:text-2xl">{`${currentProfile.first_name} ${currentProfile.last_name}`}</p>
+            </div>
+          </div>
+
+          <div className="flex flex-col space-y-1">
+            <div className="flex items-center gap-4">
+              <HomeIcon className="w-12 text-blackDK lg:w-14" />
+              <div className="space-y-1">
+                <p className="text-lg font-semibold lg:text-xl">Désignation des biens</p>
+                <p className="text-xl lg:text-2xl">{currentProperty.address}</p>
+                <div className="hidden items-center gap-2 text-center text-base font-semibold sm:flex lg:text-xl">
+                  <p className="w-fit rounded-md bg-[#FFCF00] px-2 py-1">{currentProperty.surface || 'N/A'} M2</p>
+                  <p className="w-fit rounded-md bg-[#FA8388] px-2 py-1">{getPropertyTAnnotation()}</p>
+                  <p className="w-fit rounded-md bg-[#83DDA4] px-2 py-1">
+                    {currentProperty.furnished === PropertyStates.UNKNOWN
+                      ? t(PropertyStates.NOT_FURNISHED)
+                      : t(currentProperty.furnished)}
+                  </p>
+                  <p className="w-fit rounded-md bg-blackDK px-2 py-1 text-white">{currentProperty.rent}€ cc</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="text-md flex h-full items-center gap-2 text-center font-semibold sm:hidden sm:text-lg lg:text-xl">
+              <p className="h-full w-fit rounded-md bg-[#FFCF00] px-2 py-1">{currentProperty.surface || 'N/A'} M2</p>
+              <p className="h-full w-fit rounded-md bg-[#FA8388] px-2 py-1">{getPropertyTAnnotation()}</p>
+              <p className="h-full w-fit rounded-md bg-[#83DDA4] px-2 py-1">
+                {currentProperty.furnished === PropertyStates.UNKNOWN
+                  ? t(PropertyStates.NOT_FURNISHED)
+                  : t(currentProperty.furnished)}
+              </p>
+              <p className="w-fit rounded-md bg-blackDK px-2 py-1 text-white">{currentProperty.rent}€ cc</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <MapPinIcon className="w-12 text-blackDK lg:w-14" />
+            <div className="space-y-1">
+              <p className="text-lg font-semibold lg:text-xl">Votre adresse résidentielle</p>
+              <p className="text-xl lg:text-2xl">{currentProfile.postal_address}</p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <div className="m-1.5 rounded-full border-[12px] border-blackDK bg-white p-2 lg:h-8 lg:w-8 lg:border-[14px]" />
+            <div className="space-y-1">
+              <p className="text-lg font-semibold lg:text-xl">Offre choisie</p>
+              <_RenderDreamkeysOfferLabel />
+            </div>
+          </div>
+        </div>
+
+        <Image
+          src={Summary}
+          alt="Home illustration - Onboarding owner - step 1"
+          className="hidden w-72 sm:block lg:w-96"
+        />
+      </div>
+    </div>
+  );
+}
+
+function Service({ premium = false, classNames, text }: { premium?: boolean; classNames?: string; text }) {
+  return (
+    <div className={cn('flex items-center gap-2', classNames)}>
+      {premium ? (
+        <p className="w-[75px] min-w-[75px] rounded-lg bg-[#04A357] px-2 py-1 text-center text-sm font-normal text-white md:text-sm">
+          Premium
+        </p>
+      ) : (
+        <p className="w-[75px] min-w-[75px] rounded-lg bg-black px-2 py-1 text-center text-sm font-normal text-white md:text-sm">
+          Standard
+        </p>
+      )}
+      <p className="text-lg lg:text-2xl">{text}</p>
+    </div>
+  );
+}

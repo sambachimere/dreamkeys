@@ -132,6 +132,7 @@ module.exports = {
         header: '4rem',
         '100dvh': '100dvh',
         'onboarding-header': '5rem',
+        'onboarding-footer': '8rem',
       },
       width: {
         '100dvw': '100dvw',
@@ -141,6 +142,7 @@ module.exports = {
         '100dvh': '100dvh',
         '100dvw': '100dvw',
         'onboarding-header': '5rem',
+        'onboarding-footer': '8.5rem',
       },
     },
   },

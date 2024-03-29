@@ -4,7 +4,7 @@ import Image from "next/image";
 import { HomeIcon, CurrencyEuroIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
 import { ClockIcon, CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
 
-import { PropertyStates } from "@/types/database/OwnerOnboarding/PropertyStates";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";

@@ -13,12 +13,7 @@ export type AppartmentMapProps = {
   onMoveEnd?: (bounds: L.LatLngBounds) => void;
 };
 
-export function AppartmentMap({
-  children,
-  properties,
-  defaultPosition,
-  onMoveEnd,
-}: AppartmentMapProps) {
+export function AppartmentMap({ children, properties, defaultPosition, onMoveEnd }: AppartmentMapProps) {
   const [isMounted, setIsMounted] = useState(false);
   const [showMarkerId, setShowMarkerId] = useState(null);
   const mapRef = useRef<L.Map>(null);
@@ -66,13 +61,8 @@ export function AppartmentMap({
     });
   }
 
-  function handleMarkerClick(
-    e: L.LeafletMouseEvent,
-    property: Properties['Row'],
-  ) {
-    setShowMarkerId(
-      property.property_id === showMarkerId ? null : property.property_id,
-    );
+  function handleMarkerClick(e: L.LeafletMouseEvent, property: Properties['Row']) {
+    setShowMarkerId(property.property_id === showMarkerId ? null : property.property_id);
   }
 
   // RENDERING IF-GUARDS
@@ -83,7 +73,6 @@ export function AppartmentMap({
   return (
     <div className="h-full w-full">
       <MapContainer
-        doubleClickZoom={false}
         ref={(map) => {
           if (!map || mapRef.current) return;
           mapRef.current = map;
@@ -94,6 +83,7 @@ export function AppartmentMap({
         }}
         center={[48.85717, 2.3414]}
         zoom={13}
+        doubleClickZoom={false}
         scrollWheelZoom={true}
         inertia={true}
       >
@@ -106,10 +96,7 @@ export function AppartmentMap({
           return (
             <CustomMarker
               key={property.property_id}
-              position={[
-                property.geo_coords?.['lat'],
-                property.geo_coords?.['lng'],
-              ]}
+              position={[property.geo_coords?.['lat'], property.geo_coords?.['lng']]}
               showDetails={property.property_id === showMarkerId}
               property={property}
               onClick={(e) => handleMarkerClick(e, property)}

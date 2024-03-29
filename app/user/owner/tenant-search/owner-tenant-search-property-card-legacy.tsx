@@ -18,7 +18,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { getPropertyImagesUrlsFromStorage } from '@/services/client/properties-service';
 import DreamKeysLogo from '@/public/logos/logo.png';
 import FacebookLogo from '@/public/logos/facebook.png';

@@ -1,6 +1,6 @@
 import { ASSETS_ICON_PUBLIC_PATH_MAP } from '@/lib/properties/assets-icons/assets-icons';
 import { Properties } from '@/services/client/properties-service';
-import { PropertyAssets } from '@/types/core/Properties/property-details/PropertyAssets';
+import { PropertyAssets } from '@/types/core/properties/property-details/PropertyAssets';
 import { PropertyFurnitureAndEquipment } from '@/types/database/Properties/PropertyFurnitureAndEquipment';
 import { PropertyGeneralFeatures } from '@/types/database/Properties/PropertyGeneralFeatures';
 import { useTranslation } from 'react-i18next';

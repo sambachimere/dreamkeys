@@ -6,15 +6,15 @@ import { Session } from '@supabase/supabase-js';
 import Image from 'next/image';
 
 import { SelectableCard } from '@/components/ui/custom/selectable-card-legacy';
-import { userTypesData, numOfPropertiesData } from '@/lib/OwnerOnboardingUtils';
+import { userTypesData, numOfPropertiesData } from '@/lib/onboarding/owner/owner-onboarding-const';
 import { UserTypes } from '@/types/database/UserTypes';
-import { NumOfProperties } from '@/types/database/OwnerOnboarding/NumOfProperties';
+import { NumOfProperties } from '@/types/database/owner-onboarding/num-of-properties';
 import { createProperties } from '@/services/client/properties-service';
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from '@/components/views/properties/create-property-form';
 import { Properties } from '@/services/client/properties-service';
 import { updateUserProfileByUserId } from '@/services/client/profile-service';
 import { useToast } from '@/components/ui/use-toast';
-import { GeoSearch } from '@/components/ui/custom/geo-search';
+import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
 import { Lookup } from '@/types/lib/HERE/lookup';
 
 type FirstConnexionPageProps = {

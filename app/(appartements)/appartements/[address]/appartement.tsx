@@ -29,7 +29,7 @@ import { MapContainer, TileLayer } from 'react-leaflet';
 import { PropertyGeoCoords } from '@/types/database/Properties/PropertyGeoCoords';
 import { CustomMarker } from '@/components/ui/custom/map/custom-marker';
 import { PropertySmallCard } from '@/components/views/properties/property-small-card';
-import { LatLngBounds } from '@/types/core/Map/LatLngBounds';
+import { LatLngBounds } from '@/types/core/map/lat-lng-bounds';
 import { metersToCoordDegs } from '@/lib/geo-coords/geo-coords-utils';
 
 /** In meters */

@@ -16,7 +16,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { GeoSearch } from '@/components/ui/custom/geo-search';
+import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
 import { ProvenSuccess } from '@/components/views/website/proven-success';
 import { GuidedTourVideo } from '@/components/ui/custom/website/guided-tour-video';
 import { StyledLink } from '@/components/ui/custom/styled-link';
@@ -137,7 +137,7 @@ export function GestionLocativePage() {
                   <GeoSearch
                     onLookupResult={handleLookupResult}
                     className="h-12 w-full md:w-full"
-                    inputClassname="h-12 text-md pl-10"
+                    inputClassName="h-12 text-md pl-10"
                     placeholder="Paris"
                   />
                 </div>

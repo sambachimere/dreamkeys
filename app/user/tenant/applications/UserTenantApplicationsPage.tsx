@@ -19,7 +19,7 @@ import {
 } from '@heroicons/react/24/outline';
 import { ApplicationStatuses } from '@/types/database/ApplicationStatuses';
 import { formatDate } from '@/lib/utils';
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { DeleteModal } from '@/components/ui/custom/modals/delete-modal';
 import { toast } from '@/components/ui/use-toast';
 import { deleteApplication } from '@/services/client/application-service';

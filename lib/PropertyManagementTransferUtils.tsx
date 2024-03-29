@@ -25,34 +25,35 @@ export type PropertyManagementTransferForm = {
   forget_mandate_signature_date: boolean;
 };
 
-export const INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA: PropertyManagementTransferForm =
-  {
-    property_manager_type: null,
-    agency_name: '',
-    agency_address: '',
-    agent_fullname: '',
-    agent_phone_number: '',
-    agent_email: '',
-    agency_mandate_cancellation_step: null,
-    when_to_contact_previous_agency: null,
-    when_to_terminate_current_mandate: null,
-    mandate_signature_date: '',
-    forget_mandate_signature_date: false,
-  };
+export const INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA: PropertyManagementTransferForm = {
+  property_manager_type: null,
+  agency_name: '',
+  agency_address: '',
+  agent_fullname: '',
+  agent_phone_number: '',
+  agent_email: '',
+  agency_mandate_cancellation_step: null,
+  when_to_contact_previous_agency: null,
+  when_to_terminate_current_mandate: null,
+  mandate_signature_date: '',
+  forget_mandate_signature_date: false,
+};
 
 export enum PropertyManagerTypes {
   PERSON = 'PERSON',
   AGENCY = 'AGENCY',
+  NOBODY = 'NOBODY',
 }
 export enum AgencyMandateCancellationSteps {
   // TODO = "Je n’ai pas encore commencé les démarches",
   TODO = 'TODO',
-  INPROGRESS = 'INPROGRESS',
+  IN_PROGRESS = 'IN_PROGRESS',
   DONE = 'DONE',
 }
 export enum WhenToContactPreviousAgency {
   NOW = 'NOW',
   LATER = 'LATER',
+  NEVER = 'NEVER',
 }
 export enum WhenToTerminateCurrentMandate {
   ASAP = 'ASAP',
@@ -71,91 +72,87 @@ export type SelectableCardData<T> = {
   SVGWidth: string;
 };
 
-export const propertyManagerTypesData: SelectableCardData<PropertyManagerTypes>[] =
-  [
-    {
-      id: PropertyManagerTypes.PERSON,
-      name: PropertyManagerTypes.PERSON,
-      selected: true,
-      SVG: <PersonnePhysique color="#636373" />,
-      selectedSVG: <PersonnePhysique color="#00b28e" />,
-      SVGWidth: 'w-14',
-    },
-    {
-      id: PropertyManagerTypes.AGENCY,
-      name: PropertyManagerTypes.AGENCY,
-      selected: false,
-      SVG: <Company color="#636373" />,
-      selectedSVG: <Company color="#00b28e" />,
-      SVGWidth: 'w-14',
-    },
-  ];
+export const propertyManagerTypesData: SelectableCardData<PropertyManagerTypes>[] = [
+  {
+    id: PropertyManagerTypes.PERSON,
+    name: PropertyManagerTypes.PERSON,
+    selected: true,
+    SVG: <PersonnePhysique color="#636373" />,
+    selectedSVG: <PersonnePhysique color="#00b28e" />,
+    SVGWidth: 'w-14',
+  },
+  {
+    id: PropertyManagerTypes.AGENCY,
+    name: PropertyManagerTypes.AGENCY,
+    selected: false,
+    SVG: <Company color="#636373" />,
+    selectedSVG: <Company color="#00b28e" />,
+    SVGWidth: 'w-14',
+  },
+];
 
-export const agencyMandateCancellationStepsData: SelectableCardData<AgencyMandateCancellationSteps>[] =
-  [
-    {
-      id: AgencyMandateCancellationSteps.TODO,
-      name: AgencyMandateCancellationSteps.TODO,
-      selected: true,
-      SVG: <Hourglass color="#636373" />,
-      selectedSVG: <Hourglass color="#00b28e" />,
-      SVGWidth: 'w-14',
-    },
-    {
-      id: AgencyMandateCancellationSteps.INPROGRESS,
-      name: AgencyMandateCancellationSteps.INPROGRESS,
-      selected: false,
-      SVG: <Envelope color="#636373" />,
-      selectedSVG: <Envelope color="#00b28e" />,
-      SVGWidth: 'w-14',
-    },
-    {
-      id: AgencyMandateCancellationSteps.DONE,
-      name: AgencyMandateCancellationSteps.DONE,
-      selected: false,
-      SVG: <PersonnePhysique color="#636373" />,
-      selectedSVG: <PersonnePhysique color="#00b28e" />,
-      SVGWidth: 'w-14',
-    },
-  ];
-export const whenToContactPreviousAgencyData: SelectableCardData<WhenToContactPreviousAgency>[] =
-  [
-    {
-      id: WhenToContactPreviousAgency.NOW,
-      name: WhenToContactPreviousAgency.NOW,
-      selected: true,
-      SVG: <RightLeftArrows color="#636373" />,
-      selectedSVG: <RightLeftArrows color="#00b28e" />,
-      SVGWidth: 'w-14',
-    },
-    {
-      id: WhenToContactPreviousAgency.LATER,
-      name: WhenToContactPreviousAgency.LATER,
-      selected: false,
-      SVG: <PersonneCalling color="#636373" />,
-      selectedSVG: <PersonneCalling color="#00b28e" />,
-      SVGWidth: 'w-14',
-    },
-  ];
-export const whenToTerminateCurrentMandateData: SelectableCardData<WhenToTerminateCurrentMandate>[] =
-  [
-    {
-      id: WhenToTerminateCurrentMandate.ASAP,
-      name: WhenToTerminateCurrentMandate.ASAP,
-      selected: true,
-      SVG: <DownArrow color="#636373" />,
-      selectedSVG: <DownArrow color="#00b28e" />,
-      SVGWidth: 'w-14',
-    },
-    {
-      id: WhenToTerminateCurrentMandate.LATER,
-      name: WhenToTerminateCurrentMandate.LATER,
-      selected: false,
-      SVG: <EndOfContract color="#636373" />,
-      selectedSVG: <EndOfContract color="#00b28e" />,
-      SVGWidth: 'w-14',
-    },
-  ];
+export const agencyMandateCancellationStepsData: SelectableCardData<AgencyMandateCancellationSteps>[] = [
+  {
+    id: AgencyMandateCancellationSteps.TODO,
+    name: AgencyMandateCancellationSteps.TODO,
+    selected: true,
+    SVG: <Hourglass color="#636373" />,
+    selectedSVG: <Hourglass color="#00b28e" />,
+    SVGWidth: 'w-14',
+  },
+  {
+    id: AgencyMandateCancellationSteps.IN_PROGRESS,
+    name: AgencyMandateCancellationSteps.IN_PROGRESS,
+    selected: false,
+    SVG: <Envelope color="#636373" />,
+    selectedSVG: <Envelope color="#00b28e" />,
+    SVGWidth: 'w-14',
+  },
+  {
+    id: AgencyMandateCancellationSteps.DONE,
+    name: AgencyMandateCancellationSteps.DONE,
+    selected: false,
+    SVG: <PersonnePhysique color="#636373" />,
+    selectedSVG: <PersonnePhysique color="#00b28e" />,
+    SVGWidth: 'w-14',
+  },
+];
+export const whenToContactPreviousAgencyData: SelectableCardData<WhenToContactPreviousAgency>[] = [
+  {
+    id: WhenToContactPreviousAgency.NOW,
+    name: WhenToContactPreviousAgency.NOW,
+    selected: true,
+    SVG: <RightLeftArrows color="#636373" />,
+    selectedSVG: <RightLeftArrows color="#00b28e" />,
+    SVGWidth: 'w-14',
+  },
+  {
+    id: WhenToContactPreviousAgency.LATER,
+    name: WhenToContactPreviousAgency.LATER,
+    selected: false,
+    SVG: <PersonneCalling color="#636373" />,
+    selectedSVG: <PersonneCalling color="#00b28e" />,
+    SVGWidth: 'w-14',
+  },
+];
+export const whenToTerminateCurrentMandateData: SelectableCardData<WhenToTerminateCurrentMandate>[] = [
+  {
+    id: WhenToTerminateCurrentMandate.ASAP,
+    name: WhenToTerminateCurrentMandate.ASAP,
+    selected: true,
+    SVG: <DownArrow color="#636373" />,
+    selectedSVG: <DownArrow color="#00b28e" />,
+    SVGWidth: 'w-14',
+  },
+  {
+    id: WhenToTerminateCurrentMandate.LATER,
+    name: WhenToTerminateCurrentMandate.LATER,
+    selected: false,
+    SVG: <EndOfContract color="#636373" />,
+    selectedSVG: <EndOfContract color="#00b28e" />,
+    SVGWidth: 'w-14',
+  },
+];
 
 export const DOCUMENTS_MEDIAS_STATIC_DATA = {
   legal_representatives: {

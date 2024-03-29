@@ -23,7 +23,7 @@ export function OwnerOnboardingProjectStepTwo() {
         <DreamkeysOffer
           onClickOffer={() =>
             toggleOffer(
-              DreamKeysOffers.RENTAL,
+              DreamKeysOffers.RENTAL_ONLY,
               DreamKeysServicesStates.STANDARD,
             )
           }
@@ -52,7 +52,7 @@ export function OwnerOnboardingProjectStepTwo() {
         />
         <DreamkeysOffer
           onClickOffer={() =>
-            toggleOffer(DreamKeysOffers.RENTAL, DreamKeysServicesStates.PREMIUM)
+            toggleOffer(DreamKeysOffers.RENTAL_ONLY, DreamKeysServicesStates.PREMIUM)
           }
           premiumFormula
           offerName="Mise en location"

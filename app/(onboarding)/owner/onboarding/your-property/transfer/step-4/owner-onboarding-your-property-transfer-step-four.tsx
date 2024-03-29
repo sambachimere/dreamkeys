@@ -25,7 +25,7 @@ import {
 import { Label } from '@/components/ui/label';
 
 import { useOwnerOnboardingStore } from '@/stores/owner-onboarding-store';
-import { MandateSignatureDateWithOtherAgency } from '@/types/database/OwnerOnboarding/index';
+import { MandateSignatureDateWithOtherAgency } from '@/types/database/owner-onboarding/index';
 
 export function OwnerOnboardingYourPropertyTransferStepFour() {
   const [

@@ -2,8 +2,8 @@ import { getAvailablePropertiesByCoordinates, Properties } from '@/services/clie
 import { Position } from '@/types/lib/HERE/lookup';
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
-import { MapFilters } from '@/types/core/Map/MapFilters';
-import { LatLngBounds } from '@/types/core/Map/LatLngBounds';
+import { MapFilters } from '@/types/core/map/map-filters';
+import { LatLngBounds } from '@/types/core/map/lat-lng-bounds';
 
 const DEFAULT_POSITION = { lat: 48.85717, lng: 2.3414 };
 const DEFAULT_BOUNDS: LatLngBounds = {

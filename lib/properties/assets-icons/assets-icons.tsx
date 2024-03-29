@@ -1,4 +1,4 @@
-import { PropertyAssets } from '@/types/core/Properties/property-details/PropertyAssets';
+import { PropertyAssets } from '@/types/core/properties/property-details/PropertyAssets';
 
 export const ASSETS_ICON_PUBLIC_PATH_MAP: {
   [K in keyof PropertyAssets]: string;

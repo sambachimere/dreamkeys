@@ -8,7 +8,7 @@ import { TenantFiles } from './tenant-files-service';
 import { Tenants } from './tenant-service';
 import { PropertyMedia } from '@/types/database/Properties/property-medias/PropertyMedia';
 import { PropertiesDocuments } from './properties-documents-service';
-import { LatLngBounds } from '@/types/core/Map/LatLngBounds';
+import { LatLngBounds } from '@/types/core/map/lat-lng-bounds';
 import { generatePropertySlug } from '@/lib/utils';
 import { PublicMediaFile } from '@/types/database/storage/public-media-storage';
 

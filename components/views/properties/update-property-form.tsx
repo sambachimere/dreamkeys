@@ -21,7 +21,7 @@ import { usePropertiesStore } from '@/stores/PropertiesStore';
 import { PropertyMedia } from '@/types/database/Properties/property-medias/PropertyMedia';
 import { classNames } from '@/lib/classNames';
 import { Switch } from '@/components/ui/switch';
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { Loader } from '@/components/ui/custom/loader/loader';
 
 type UpdatePropertyFormProps = {

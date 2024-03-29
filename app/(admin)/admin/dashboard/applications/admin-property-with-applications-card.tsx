@@ -22,7 +22,7 @@ import {
 } from '@/components/ui/table';
 import { toast } from '@/components/ui/use-toast';
 
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { ApplicationStatuses } from '@/types/database/ApplicationStatuses';
 
 import { formatDateFromDbToInput } from '@/lib/utils';

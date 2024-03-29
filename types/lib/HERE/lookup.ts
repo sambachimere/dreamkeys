@@ -1,8 +1,19 @@
+export enum LookupResultType {
+  AddressBlock = 'addressBlock',
+  AdministrativeArea = 'administrativeArea',
+  HouseNumber = 'houseNumber',
+  Intersection = 'intersection',
+  Locality = 'locality',
+  Place = 'place',
+  PostalCodePoint = 'postalCodePoint',
+  Street = 'street',
+}
+
 export interface Lookup {
   title: ID;
   id: ID;
   politicalView: ID;
-  resultType: string;
+  resultType: `${LookupResultType}`;
   houseNumberType: string;
   addressBlockType: string;
   localityType: string;
@@ -51,7 +62,7 @@ export interface Address {
 }
 
 export enum ID {
-  String = "string",
+  String = 'string',
 }
 
 export interface Category {

@@ -137,6 +137,7 @@ export function OnboardingOwnerNavbar({ fullWidth = false, display = true }) {
           </>
         )}
       </Disclosure>
+
       {showModalSignInAccess && (
         <AuthModal
           openModal={showModalSignInAccess}

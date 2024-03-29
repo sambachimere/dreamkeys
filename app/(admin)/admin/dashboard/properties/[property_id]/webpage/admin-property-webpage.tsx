@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 
 import { MinusCircleIcon, PlusCircleIcon } from '@heroicons/react/24/outline';
 
-import { GeoSearch } from '@/components/ui/custom/geo-search';
+import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
 import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
 import { Card } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
@@ -19,7 +19,7 @@ import { PropertyFurnitureAndEquipment } from '@/types/database/Properties/Prope
 import { PropertyEnergyExpenses } from '@/types/database/Properties/PropertyEnergyExpenses';
 import { PropertyMeasures } from '@/types/database/Properties/PropertyMeasures';
 import { PropertyNearbyTransports, PropertyTransportTypes } from '@/types/database/Properties/PropertyNearbyTransports';
-import { PropertyStates } from '@/types/database/OwnerOnboarding/PropertyStates';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { Lookup } from '@/types/lib/HERE/lookup';
 
 import { generatePropertySlug } from '@/lib/utils';

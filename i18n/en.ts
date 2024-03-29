@@ -26,6 +26,7 @@ export default {
   FURNISHED: 'Furnised',
   NOT_FURNISHED: 'Not furnished',
   PARTIALLY_FURNISHED: 'Partially furnished',
+  UNKNOWN: "I don't know",
 
   _PROPERTY_ASSETS_airConditioner: 'Air conditioner',
   _PROPERTY_ASSETS_balcony: 'Private balcony',
