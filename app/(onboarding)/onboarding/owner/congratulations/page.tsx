@@ -20,7 +20,7 @@ export default function Page() {
 
       <div className="h-full overflow-hidden md:h-screen">
         <img
-          className="h-full w-full object-cover object-left-top md:h-screen"
+          className="h-full w-full object-cover object-[0_30%] md:h-screen"
           src="https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?q=80&w=3648&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
           alt=""
         />
