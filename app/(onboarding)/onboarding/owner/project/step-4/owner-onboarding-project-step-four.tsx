@@ -34,7 +34,7 @@ export function OwnerOnboardingProjectStepFour() {
   }
 
   return (
-    <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 pb-20 text-blackDK sm:pb-0 lg:gap-10 lg:py-10 2xl:px-0">
+    <div className="mx-auto flex h-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 pb-20 text-blackDK sm:justify-center sm:pb-0 lg:gap-10 lg:py-10 2xl:px-0">
       <h1 className="max-w-6xl text-center text-3xl font-semibold md:text-4xl lg:text-5xl ">
         À partir de quand votre logement est-il disponible ?
       </h1>
