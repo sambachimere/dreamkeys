@@ -1,154 +1,271 @@
 'use client';
 
-import * as React from 'react';
-
+import { HTMLAttributes, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Icons } from '@/components/ui/icons';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-
 import { usePathname, useRouter } from 'next/navigation';
-import { PasswordInput } from '@/components/ui/custom/password-input';
 import { Checkbox } from '@/components/ui/checkbox';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
+import { createClient } from '@/lib/supabase/client';
+import { UserTypes } from '@/types/database/UserTypes';
 
-interface UserSignUpFormProps extends React.HTMLAttributes<HTMLDivElement> {}
+const formSchema = z.object({
+  firstname: z.string().min(1, { message: 'Ce champ est requis' }),
+  lastname: z.string().min(1, { message: 'Ce champ est requis' }),
+  email: z.string().email().min(1, { message: 'Ce champ est requis' }),
+  password: z.string().min(8, { message: 'Le mot de passe doit contenir au moins 8 caractères' }),
+  phoneNumber: z
+    .string()
+    .regex(/^(\+33|0)[1-9](\d{2}){4}$/, { message: 'Le numéro de téléphone doit contenir 10 chiffres' }),
+});
 
+interface UserSignUpFormProps extends HTMLAttributes<HTMLDivElement> {}
 export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const [isLoading, setIsLoading] = React.useState<boolean>(false);
+  const supabase = createClient();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [isTenant, setIsTenant] = useState(true);
+  const [isConditionAccepted, setIsConditionAccepted] = useState(false);
 
-  async function onSubmit(event: React.SyntheticEvent) {
-    event.preventDefault();
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      firstname: '',
+      lastname: '',
+      phoneNumber: '',
+      email: '',
+      password: '',
+    },
+  });
 
+  async function onSignUpSubmit(values: z.infer<typeof formSchema>) {
     if (pathname === '/sign-up') {
       router.push('/sign-up/next');
     }
 
-    setIsLoading(true);
+    console.log('values', values);
 
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 3000);
+    const { data, error } = await supabase.auth.signUp({
+      email: values.email,
+      password: values.password,
+      options: {
+        emailRedirectTo: `${origin}/auth/callback`,
+        data: {
+          email: values.email,
+          first_name: values.firstname,
+          last_name: values.lastname,
+          phone_number: values.phoneNumber,
+          type: isTenant ? UserTypes.TENANT : UserTypes.OWNER,
+        },
+      },
+    });
+
+    if (error) {
+      console.error('[onSignUpSubmit] Error', error);
+      return;
+    }
+
+    console.log('[onSignUpSubmit] data', data);
+
+    if (data) {
+      router.push('/user');
+    }
   }
 
   return (
     <div className={cn('grid gap-6', className)} {...props}>
-      <form onSubmit={onSubmit}>
-        <div className="grid gap-6">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="grid gap-1">
-              <Label className="sr-only" htmlFor="email">
-                Prénom
-              </Label>
-              <Input
-                id="first_name"
-                placeholder="Prénom"
-                type="text"
-                autoCapitalize="none"
-                autoCorrect="off"
-                disabled={isLoading}
-                className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
-              />
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSignUpSubmit)}>
+          <div className="grid gap-6">
+            <div className="flex flex-col space-y-2 text-center">
+              <h1 className="text-2xl font-semibold tracking-tight ">Je suis un</h1>
             </div>
-            <div className="grid gap-1">
-              <Label className="sr-only" htmlFor="email">
-                Nom
-              </Label>
-              <Input
-                id="last_name"
-                placeholder="Nom"
-                type="text"
-                autoCapitalize="none"
-                autoCorrect="off"
-                disabled={isLoading}
-                className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
-              />
-            </div>
-          </div>
-          <div className="grid gap-1">
-            <Label className="sr-only" htmlFor="email">
-              Numéro de téléphone
-            </Label>
-            <Input
-              id="phone_number"
-              placeholder="Numéro de téléphone"
-              autoCapitalize="none"
-              autoCorrect="off"
-              disabled={isLoading}
-              className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
-            />
-          </div>
-          <div className="grid gap-1">
-            <Label className="sr-only" htmlFor="email">
-              Adresse email
-            </Label>
-            <Input
-              id="email"
-              placeholder="Adresse email"
-              type="email"
-              autoCapitalize="none"
-              autoComplete="email"
-              autoCorrect="off"
-              disabled={isLoading}
-              className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
-            />
-          </div>
-          <div className="grid gap-1">
-            <Label className="sr-only" htmlFor="email">
-              Password
-            </Label>
-            <PasswordInput
-              id="password"
-              placeholder="Mot de passe"
-              type="password"
-              disabled={isLoading}
-              className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
-            />
-          </div>
-          <div className="flex items-center space-x-2">
-            <Checkbox
-              id="partners_special_offers"
-              className="data-[state=checked]:bg-pinkDK data-[state=checked]:text-primary-foreground h-5 w-5 border-[#848484] md:h-6 md:w-6"
-            />
-            <label
-              htmlFor="partners_special_offers"
-              className="text-md font-light leading-none text-[#9E9E9E] peer-disabled:cursor-not-allowed peer-disabled:opacity-70 md:text-lg"
-            >
-              Je m'abonne aux bons plans partenaires
-            </label>
-          </div>
-          <div className="flex items-center space-x-2">
-            <Checkbox
-              id="terms"
-              className="data-[state=checked]:bg-pinkDK data-[state=checked]:text-primary-foreground h-5 w-5 border-[#848484] md:h-6 md:w-6"
-            />
-            <label
-              htmlFor="terms"
-              className="text-md font-light leading-none text-[#9E9E9E] peer-disabled:cursor-not-allowed peer-disabled:opacity-70 md:text-lg"
-            >
-              J'accepte les{' '}
-              <a
-                target="_blank"
-                href="/conditions-generales-utilisation"
-                className="text-pinkDK underline"
+            {/* <div className="flex items-center gap-2"> */}
+            <div className="grid grid-cols-2 gap-4">
+              <div
+                onClick={() => setIsTenant(true)}
+                className={cn(
+                  'cursor-pointer rounded-[11px] border-[2px] bg-white p-3 text-center',
+                  isTenant ? 'border-blackDK font-semibold text-blackDK' : 'border-[#A8A8A8] text-[#A8A8A8]',
+                )}
               >
-                conditions d'utilisation
-              </a>
-            </label>
+                Locataire
+              </div>
+              <div
+                onClick={() => setIsTenant(false)}
+                className={cn(
+                  'cursor-pointer rounded-[11px] border-[2px] bg-white p-3 text-center',
+                  isTenant ? 'border-[#A8A8A8] text-[#A8A8A8]' : 'border-blackDK font-semibold text-blackDK',
+                )}
+              >
+                Propriétaire
+              </div>
+            </div>
+
+            <div className="h-[1px] w-full bg-[#848484]" />
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="firstname"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input
+                        id="firstname"
+                        placeholder="Prénom"
+                        type="text"
+                        autoCorrect="off"
+                        disabled={isLoading}
+                        className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="lastname"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input
+                        id="lastname"
+                        placeholder="Nom"
+                        type="text"
+                        autoCorrect="off"
+                        disabled={isLoading}
+                        className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="grid gap-1">
+              <FormField
+                control={form.control}
+                name="phoneNumber"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input
+                        id="phoneNumber"
+                        placeholder="Numéro de téléphone"
+                        type="text"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        disabled={isLoading}
+                        className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="grid gap-1">
+              <FormField
+                control={form.control}
+                name="email"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input
+                        id="email"
+                        placeholder="Adresse email"
+                        type="email"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        disabled={isLoading}
+                        className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="grid gap-1">
+              <FormField
+                control={form.control}
+                name="password"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormControl>
+                      <Input
+                        id="password"
+                        placeholder="Mot de passe"
+                        type="password"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        disabled={isLoading}
+                        className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <Checkbox
+                id="partners_special_offers"
+                className="h-5 w-5 border-[#848484] data-[state=checked]:bg-pinkDK data-[state=checked]:text-primary-foreground md:h-6 md:w-6"
+              />
+              <label
+                htmlFor="partners_special_offers"
+                className="text-md font-light leading-none text-[#9E9E9E] peer-disabled:cursor-not-allowed peer-disabled:opacity-70 md:text-lg"
+              >
+                Je m'abonne aux bons plans partenaires
+              </label>
+            </div>
+
+            <div className="flex items-center space-x-2">
+              <Checkbox
+                id="terms"
+                checked={isConditionAccepted}
+                onCheckedChange={(e: boolean) => setIsConditionAccepted(e)}
+                className="h-5 w-5 border-[#848484] data-[state=checked]:bg-pinkDK data-[state=checked]:text-primary-foreground md:h-6 md:w-6"
+              />
+              <label
+                htmlFor="terms"
+                className="text-md font-light leading-none text-[#9E9E9E] peer-disabled:cursor-not-allowed peer-disabled:opacity-70 md:text-lg"
+              >
+                J'accepte les{' '}
+                <a target="_blank" href="/conditions-generales-utilisation" className="text-pinkDK underline">
+                  conditions d'utilisation
+                </a>
+              </label>
+            </div>
+
+            <Button
+              disabled={isLoading || !isConditionAccepted || !form.formState.isValid}
+              className="text-md rounded-[11px] bg-pinkDK py-6 hover:bg-pinkDK"
+            >
+              {isLoading && <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />}
+              Créer un compte
+            </Button>
           </div>
-          <Button
-            disabled={isLoading}
-            className="text-md bg-pinkDK hover:bg-pinkDK rounded-[11px] py-6"
-          >
-            {isLoading && (
-              <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
-            )}
-            Créer un compte
-          </Button>
-        </div>
-      </form>
+        </form>
+      </Form>
     </div>
   );
 }

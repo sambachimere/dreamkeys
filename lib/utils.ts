@@ -147,7 +147,8 @@ export const getURL = () => {
 export function redirectSignedInUser(user, router) {
   console.log("redirectSignedInUser", user);
   if (user?.first_connection) {
-    router.push("/user/premiere-connexion");
+    // * /user layout should handle the redirection to the corresponding onboarding page
+    router.push("/user");
   } else if (user?.last_active_dashboard === "owner" && !user?.onboarding_completed) {
     router.push("/user/owner/onboarding/your-property");
   } else if (user?.last_active_dashboard === "owner" && user?.onboarding_completed) {

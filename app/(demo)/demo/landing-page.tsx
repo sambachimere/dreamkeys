@@ -10,7 +10,7 @@ import { AuthModal } from '@/components/ui/custom/modals/auth-modal';
 import { Session } from '@supabase/supabase-js';
 import { redirectSignedInUser } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
-import { getCurrentProfile } from '@/services/client/profile-service';
+import { getProfileByUserId } from '@/services/client/profile-service';
 import { createClient } from '@/lib/supabase/client';
 
 export default function LandingPage({ session }: { session: Session | null }) {
@@ -27,7 +27,7 @@ export default function LandingPage({ session }: { session: Session | null }) {
     // initialLoad();
 
     (async () => {
-      const userProfile = await getCurrentProfile({
+      const userProfile = await getProfileByUserId({
         userId: session?.user?.id,
       });
       if (!userProfile) {
@@ -38,7 +38,7 @@ export default function LandingPage({ session }: { session: Session | null }) {
 
   async function initialLoad() {
     console.log('LandingPage -> session: ', session);
-    const userProfile = await getCurrentProfile({ userId: session?.user?.id });
+    const userProfile = await getProfileByUserId({ userId: session?.user?.id });
 
     // console.log("LandingPage -> initialLoad -> userProfile: ", userProfile);
 
@@ -57,7 +57,7 @@ export default function LandingPage({ session }: { session: Session | null }) {
   }
 
   async function handleDashboardAccess() {
-    const userProfile = await getCurrentProfile({ userId: session?.user?.id });
+    const userProfile = await getProfileByUserId({ userId: session?.user?.id });
     // console.log("handleDashboardAccess -> userProfile", userProfile);
     redirectSignedInUser(userProfile, router);
   }

@@ -2,7 +2,7 @@ import { UserTypes } from '../../types/database/UserTypes';
 import { Database } from '@/types/database/schema';
 import { SUPABASE_PUBLIC_STORAGE_URL } from '@/lib/supabase';
 import { createClient } from '@/lib/supabase/client';
-import { Profiles, getCurrentProfile, getProfileByUserId } from './profile-service';
+import { Profiles, getProfileByUserId } from './profile-service';
 import { Applications } from './application-service';
 import { TenantFiles } from './tenant-files-service';
 import { Tenants } from './tenant-service';
@@ -96,7 +96,7 @@ export async function getUserPropertiesByMandateId(params: { userId: string }) {
     return console.warn('Unable to retrieve user properties by mandate id: missing params');
   }
 
-  const userProfile = await getCurrentProfile({ userId: params.userId });
+  const userProfile = await getProfileByUserId({ userId: params.userId });
 
   // console.log("getUserPropertiesByMandateId -> userProfile:  ", userProfile);
 

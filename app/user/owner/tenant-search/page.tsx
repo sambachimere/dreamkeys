@@ -4,7 +4,7 @@ import {
   getOwnerPropertiesWithApplicationsSummaries,
 } from '@/services/server/application-service';
 import { OwnerTenantSearchPropertyCardLegacy } from './owner-tenant-search-property-card-legacy';
-import { getCurrentProfile } from '@/services/server/profile-service';
+import { getProfileByUserId } from '@/services/server/profile-service';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
@@ -14,7 +14,7 @@ import { OwnerFooterNavigation } from '@/components/views/owner/owner-footer-nav
 export default async function Page() {
   const session = await getSession();
 
-  const profile = await getCurrentProfile({ userId: session.user.id });
+  const profile = await getProfileByUserId({ userId: session.user.id });
 
   // const propertiesWithApplications = await getOwnerPropertiesWithApplications({ ownerId: session.user.id });
   // console.log("propertiesWithApplications", propertiesWithApplications);

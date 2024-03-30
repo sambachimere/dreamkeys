@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/client";
 
 import { Database } from "@/types/database/schema";
-import { getCurrentProfile, getProfileByUserId } from "./profile-service";
+import { getProfileByUserId } from "./profile-service";
 import { Properties } from "./properties-service";
 
 export type Mandates = Database["public"]["Tables"]["mandates"];
@@ -41,7 +41,7 @@ export async function getLastProfileMandate(params: {
     return;
   }
 
-  const userProfile = await getCurrentProfile({ userId: params.profileId });
+  const userProfile = await getProfileByUserId({ userId: params.profileId });
 
   // console.log("getLastProfileMandate -> userProfile:  ", userProfile);
 

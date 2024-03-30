@@ -1,7 +1,7 @@
 import { createClient } from "@/lib/supabase/client";
 
 import { Database } from "@/types/database/schema";
-import { getCurrentProfile, getProfileByUserId } from "./profile-service";
+import { getProfileByUserId } from "./profile-service";
 
 export type Mandates = Database["public"]["Tables"]["mandates"];
 export type Signatories = Database["public"]["Tables"]["signatories"];
@@ -40,7 +40,7 @@ export async function getSignatoriesByMandateId(params: { userId: string }) {
     return console.warn("Unable to retrieve signatories by mandate id: missing params");
   }
 
-  const userProfile = await getCurrentProfile({ userId: params.userId });
+  const userProfile = await getProfileByUserId({ userId: params.userId });
 
   if (!userProfile) {
     return console.warn("Unable to retrieve signatories by mandate id: missing user profile");
