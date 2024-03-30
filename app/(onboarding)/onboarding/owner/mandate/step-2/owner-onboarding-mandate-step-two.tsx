@@ -12,6 +12,7 @@ import { DreamKeysOffers, DreamKeysOffersLevels } from '@/types/database/dreamke
 import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { cn } from '@/lib/utils';
 import { useEffect } from 'react';
+import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
 
 export function OwnerOnboardingMandateStepTwo() {
   const { t } = useTranslation();
@@ -55,8 +56,17 @@ export function OwnerOnboardingMandateStepTwo() {
           <div className="flex items-center gap-4">
             <UserCircleIcon className="w-12 text-blackDK lg:w-14" />
             <div className="">
-              <p className="text-lg font-semibold lg:text-xl">Nom et prénom</p>
-              <p className="text-xl lg:text-2xl">{`${currentProfile.first_name} ${currentProfile.last_name}`}</p>
+              {currentProperty.property_manager_type === PropertyManagerTypes.AGENCY ? (
+                <>
+                  <p className="text-lg font-semibold lg:text-xl">Nom de l'agence</p>
+                  <p className="text-xl lg:text-2xl">{`${currentProperty.agency_name}`}</p>
+                </>
+              ) : (
+                <>
+                  <p className="text-lg font-semibold lg:text-xl">Nom et prénom</p>
+                  <p className="text-xl lg:text-2xl">{`${currentProfile.first_name} ${currentProfile.last_name}`}</p>
+                </>
+              )}
             </div>
           </div>
 
