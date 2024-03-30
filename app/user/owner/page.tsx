@@ -6,12 +6,12 @@ import {
   getOwnerMonthlyProfitByDatetime,
 } from "@/services/server/payments-service";
 import { subMonths } from "date-fns";
-import { getCurrentProfile } from "@/services/client/profile-service";
+import { getProfileByUserId } from "@/services/client/profile-service";
 
 export default async function Page() {
   const session = await getSession();
 
-  const userProfile = await getCurrentProfile({ userId: session?.user?.id });
+  const userProfile = await getProfileByUserId({ userId: session?.user?.id });
 
   const ownerAnnualBenefit = await getOwnerAnnualBenefit({ ownerId: session.user.id });
   // console.log("ownerAnnualBenefit", ownerAnnualBenefit);

@@ -11,11 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { AvatarImage, AvatarFallback, Avatar } from '@/components/ui/avatar';
 import { useToast } from '@/components/ui/use-toast';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { MenuIcon } from '@/components/ui/custom/svgs/menu-icon';
 import { AvatarComp } from '@/components/ui/custom/avatar-comp';
 
@@ -24,6 +20,7 @@ import MagnifyingGlassDark from '@/public/icons/magnifying-glass-dark.png';
 
 import { getPropertyByReference } from '@/services/client/properties-service';
 import { StyledLink } from '@/components/ui/custom/styled-link';
+import { createClient } from '@/lib/supabase/client';
 
 const navigation = [
   { name: 'Vous êtes propriétaire ?', href: '#', current: false },
@@ -35,14 +32,13 @@ function classNames(...classes) {
 }
 
 export function Navbar({ fullWidth = false, userProfile }) {
+  const supabase = createClient();
   const router = useRouter();
   const { toast } = useToast();
 
-  // TODO: to delete if not needed. Samba
-  // const [showModalSignInAccess, setShowModalSignInAcces] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const handleSearchSubmit = async (e) => {
+  async function handleSearchSubmit(e) {
     e.preventDefault();
 
     const referenceNumber = searchQuery.match(/\d+/)?.[0];
@@ -59,19 +55,19 @@ export function Navbar({ fullWidth = false, userProfile }) {
         variant: 'pink',
       });
     }
-  };
+  }
+
+  function handleLogout() {
+    supabase.auth.signOut();
+    window.location.reload();
+  }
 
   return (
     <>
-      <Disclosure
-        as="nav"
-        className="fixed top-0 z-50 h-header w-full bg-white drop-shadow-sm"
-      >
+      <Disclosure as="nav" className="fixed top-0 z-50 h-header w-full bg-white drop-shadow-sm">
         {({ open }) => (
           <>
-            <div
-              className={`mx-auto px-2 ${fullWidth ? 'w-full px-10 sm:px-5' : 'max-w-7xl px-5 2xl:px-0'}`}
-            >
+            <div className={`mx-auto px-2 ${fullWidth ? 'w-full px-10 sm:px-5' : 'max-w-7xl px-5 2xl:px-0'}`}>
               <div className="relative flex h-16 items-center justify-between">
                 <div className="flex flex-1 items-stretch justify-start">
                   <div className="flex flex-shrink-0 items-center">
@@ -107,7 +103,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
                     <StyledLink
                       href="/gestion-locative"
                       className={classNames(
-                        'bg-pinkDK hover:bg-pinkDK hidden h-10 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-white hover:text-white sm:flex',
+                        'hidden h-10 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:flex',
                       )}
                       name="Proposer mon logement"
                     />
@@ -139,6 +135,13 @@ export function Navbar({ fullWidth = false, userProfile }) {
                               >
                                 Voir mon profil
                               </Link>
+                              <button
+                                className="w-full px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                                role="menuitem"
+                                onClick={handleLogout}
+                              >
+                                <p>Deconnexion</p>
+                              </button>
                             </>
                           ) : (
                             <>
@@ -173,9 +176,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
                     as="a"
                     href={item.href}
                     className={classNames(
-                      item.current
-                        ? 'bg-greenDK text-white'
-                        : 'hover:bg-greenDK hover:text-white',
+                      item.current ? 'bg-greenDK text-white' : 'hover:bg-greenDK hover:text-white',
                       'block rounded-md px-3 py-2 text-base font-medium',
                     )}
                     aria-current={item.current ? 'page' : undefined}

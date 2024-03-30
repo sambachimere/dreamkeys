@@ -1,12 +1,12 @@
 import { getSession } from "@/services/server/auth-service";
 import { AppartmentsLayout } from "./appartments-layout";
-import { getCurrentProfile } from "@/services/client/profile-service";
+import { getProfileByUserId } from "@/services/client/profile-service";
 
 export default async function AppartmentLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
   // console.log("AppartmentLayout -> session", session);
 
-  const userProfile = await getCurrentProfile({ userId: session?.user?.id });
+  const userProfile = await getProfileByUserId({ userId: session?.user?.id });
   // console.log("AppartmentLayout -> userProfile", userProfile);
 
   return (

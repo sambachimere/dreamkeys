@@ -3,7 +3,7 @@ import { TenantHomePage } from "./tenant-home-page";
 import { getSession } from "@/services/server/auth-service";
 import { getTenantsByTenantFileId } from "@/services/client/tenant-service";
 import { getGuarantorsByTenant } from "@/services/client/guarantor-service";
-import { getCurrentProfile } from "@/services/client/profile-service";
+import { getProfileByUserId } from "@/services/client/profile-service";
 import { getApplicationsByTenantFileId } from "@/services/client/application-service";
 
 export default async function Page() {
@@ -30,7 +30,7 @@ export default async function Page() {
     applications = (await getApplicationsByTenantFileId({ tenantFileId: tenantFile.tenant_file_id })) || [];
   }
 
-  const profile = await getCurrentProfile({ userId: session.user.id });
+  const profile = await getProfileByUserId({ userId: session.user.id });
 
   // console.log("updatedTenants", updatedTenants);
 

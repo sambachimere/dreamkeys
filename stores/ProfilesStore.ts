@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-import { Profiles, createUserProfile, getCurrentProfile } from "@/services/client/profile-service";
+import { Profiles, createUserProfile, getProfileByUserId } from "@/services/client/profile-service";
 import { Profile, INITIAL_PROFILE_FORM_DATA } from "@/lib/ProfileUtils";
 import { devtools } from "zustand/middleware";
 
@@ -37,7 +37,7 @@ export const useProfilesStore = create<ProfilesStore>()(
       fetchUserProfile: async (params: { userId: Profiles["Row"]["profile_id"] }) => {
         set({ isUserProfileLoading: true });
 
-        const _userProfile = await getCurrentProfile({ userId: params.userId });
+        const _userProfile = await getProfileByUserId({ userId: params.userId });
 
         // console.log("userProfile", _userProfile);
 

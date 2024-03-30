@@ -4,14 +4,14 @@ import { PropertiesPage } from "./properties-page";
 import { getSession } from "@/services/server/auth-service";
 
 import { getUserPropertiesWithAllRelations } from "@/services/client/properties-service";
-import { getCurrentProfile } from "@/services/server/profile-service";
+import { getProfileByUserId } from "@/services/server/profile-service";
 import { getProfileLastUnsignedMandate } from "@/services/server/mandate-service";
 import { getLastCreatedPropertyReference } from "@/services/server/properties-service";
 
 export default async function Page() {
   const session = await getSession();
 
-  const profile = await getCurrentProfile({ userId: session.user.id });
+  const profile = await getProfileByUserId({ userId: session.user.id });
 
   if (!session?.user?.id) {
     return;

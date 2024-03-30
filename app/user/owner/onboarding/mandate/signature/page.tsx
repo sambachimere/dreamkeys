@@ -1,4 +1,4 @@
-import { getCurrentProfile } from "@/services/server/profile-service";
+import { getProfileByUserId } from "@/services/server/profile-service";
 import { OnboardingMandateSignaturePage } from "./onboarding-mandate-signature-page";
 import { getSession } from "@/services/server/auth-service";
 import { getProfileLastMandate } from "@/services/server/mandate-service";
@@ -8,7 +8,7 @@ import { getSignatoriesByMandateId } from "@/services/server/signatories-service
 export default async function Page() {
   const session = await getSession();
 
-  const profile = await getCurrentProfile({ userId: session.user.id });
+  const profile = await getProfileByUserId({ userId: session.user.id });
   // console.log("/user/owner/onboarding/your-property -> profile", profile);
 
   const lastProfileMandate = await getProfileLastMandate({

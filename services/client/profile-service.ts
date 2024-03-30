@@ -8,7 +8,7 @@ export type Profiles = Database["public"]["Tables"]["profiles"];
 
 const supabase = createClient();
 
-export async function getCurrentProfile(params: { userId: string }) {
+export async function getProfileByUserId(params: { userId: string }) {
   if (!params.userId) {
     console.warn("Unabled to retrieve user profile: Missing params");
     return;
@@ -24,31 +24,12 @@ export async function getCurrentProfile(params: { userId: string }) {
     .single();
 
   if (error && status !== 406) {
-    console.warn("[getCurrentProfile] Error :", error);
+    console.warn("[getProfileByUserId] Error :", error);
     throw error;
   }
 
   return data as Profiles["Row"];
   // return data;
-}
-
-export async function getProfileByUserId(params: { userId: string }) {
-  if (!params.userId) {
-    console.warn("Unabled to retrieve user profile: Missing params");
-    return;
-  }
-
-  const { data, error, status } = await supabase //
-    .from("profiles")
-    .select(`first_name, last_name, type, avatar_url`)
-    .eq("profile_id", params.userId)
-    .single();
-
-  if (error && status !== 406) {
-    throw error;
-  }
-
-  return data as Profiles["Row"];
 }
 
 export async function createUserProfile({ createParams }: { createParams: Profiles["Insert"] }) {

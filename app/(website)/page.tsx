@@ -1,5 +1,5 @@
 import { getSession } from '@/services/server/auth-service';
-import { getCurrentProfile } from '@/services/server/profile-service';
+import { getProfileByUserId } from '@/services/server/profile-service';
 import { getFeaturedProperties } from '@/services/server/properties-service';
 
 import { HomePage } from './home-page';
@@ -7,7 +7,7 @@ import { HomePage } from './home-page';
 export default async function Page() {
   const session = await getSession();
   const [userProfile, featuredProperties] = await Promise.all([
-    getCurrentProfile({ userId: session?.user?.id }),
+    getProfileByUserId({ userId: session?.user?.id }),
     getFeaturedProperties(),
   ]);
 

@@ -1,7 +1,9 @@
-import { getCurrentProfile } from "@/services/server/profile-service";
+import { getProfileByUserId } from "@/services/server/profile-service";
 import { FirstConnexionPage } from "./first-connexion-page";
 import { getSession } from "@/services/server/auth-service";
 import { getProfileLastMandate } from "@/services/server/mandate-service";
+
+// TODO dismiss legacy code
 
 export default async function Page() {
   const session = await getSession();
@@ -10,7 +12,7 @@ export default async function Page() {
     return;
   }
 
-  const profile = await getCurrentProfile({ userId: session.user.id });
+  const profile = await getProfileByUserId({ userId: session.user.id });
   // console.log("userProfile", profile);
 
   const lastProfileMandate = await getProfileLastMandate({

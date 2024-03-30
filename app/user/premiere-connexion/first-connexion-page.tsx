@@ -17,6 +17,8 @@ import { useToast } from '@/components/ui/use-toast';
 import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
 import { Lookup } from '@/types/lib/HERE/lookup';
 
+// TODO dismiss legacy code
+
 type FirstConnexionPageProps = {
   session: Session;
   profile: any;

@@ -13,7 +13,7 @@ import { AlternateFooter } from '@/components/views/website/alternate-footer';
 import { ReactQueryProvider } from '@/components/providers/react-query-provider';
 
 import { getSession } from '@/services/server/auth-service';
-import { getCurrentProfile } from '@/services/server/profile-service';
+import { getProfileByUserId } from '@/services/server/profile-service';
 
 export const metadata: Metadata = {
   title: siteConfig.name,
@@ -42,7 +42,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const session = await getSession();
-  const userProfile = await getCurrentProfile({ userId: session?.user?.id });
+  const userProfile = await getProfileByUserId({ userId: session?.user?.id });
 
   return (
     <div className={dmSans.className}>
