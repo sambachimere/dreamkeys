@@ -141,7 +141,7 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
 
       default:
         return (
-          <div className="right flex w-full items-center justify-end gap-2 sm:max-w-[30%]">
+          <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
             <Button
               className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:text-lg"
               disabled={!isValidForNextStep}
@@ -158,15 +158,15 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
     pathname !== onboardingOwnerFlattenSteps[onboardingOwnerFlattenSteps.length - 1].path && (
       <footer
         className={cn(
-          'onboarding-footer center relative z-30 flex h-fit min-h-fit w-full flex-col items-center justify-between bg-white pb-3 pt-6 sm:pt-4 sm:pb-5',
+          'onboarding-footer center relative z-30 flex h-fit min-h-fit w-full flex-col items-center justify-between bg-white pb-3 pt-6 sm:pb-5 sm:pt-4',
           'sm:h-onboarding-footer sm:min-h-onboarding-footer',
         )}
       >
         <OnboardingStepper />
 
-        <div className="flex h-fit min-h-fit w-full items-center justify-between sm:min-h-16 px-3 sm:px-8">
+        <div className="flex h-fit min-h-fit w-full items-center justify-between px-3 sm:min-h-16 sm:px-8">
           {previousStep && <_RenderBackButton />}
-          <div className="hidden md:block middle w-full text-black">
+          <div className="middle hidden w-full text-black md:block">
             <_RenderMessage />
           </div>
           {nextStep && <_RenderContinueButton />}
