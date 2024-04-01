@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Database } from "@/types/database/schema";
 import { getProfileByUserId } from "./profile-service";
 
-export type Mandates = Database["public"]["Tables"]["mandates"];
+export type Mandates = Database["public"]["Tables"]["mandates_legacy"];
 export type Signatories = Database["public"]["Tables"]["signatories"];
 export type Profiles = Database["public"]["Tables"]["profiles"];
 

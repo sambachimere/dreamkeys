@@ -14,7 +14,7 @@ export async function getProfileLastMandate(params: {
   }
 
   const { data, error, status } = await supabase //
-    .from('mandates')
+    .from('mandates_legacy')
     .select('*')
     .match({ profile_id: params.profileId, id: params.lastProfileMandateId })
     .single();
@@ -38,7 +38,7 @@ export async function getProfileLastUnsignedMandate(params: {
   }
 
   const { data, error, status } = await supabase //
-    .from('mandates')
+    .from('mandates_legacy')
     .select('*')
     .match({ profile_id: params.profileId, id: params.lastProfileMandateId, signed: false });
 
@@ -61,7 +61,7 @@ export async function createMandate(params: { profileId: string }) {
   }
 
   const { data, error, status } = await supabase //
-    .from('mandates')
+    .from('mandates_legacy')
     .insert({
       profile_id: params.profileId,
     })

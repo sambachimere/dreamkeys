@@ -4,7 +4,7 @@ import { Database } from "@/types/database/schema";
 import { getProfileByUserId } from "./profile-service";
 import { Properties } from "./properties-service";
 
-export type Mandates = Database["public"]["Tables"]["mandates"];
+export type Mandates = Database["public"]["Tables"]["mandates_legacy"];
 export type Profiles = Database["public"]["Tables"]["profiles"];
 
 const supabase = createClient();
@@ -16,7 +16,7 @@ export async function createMandate(params: { profileId: string; mandate: Mandat
   }
 
   const { data, error, status } = await supabase //
-    .from("mandates")
+    .from("mandates_legacy")
     .insert({
       profile_id: params.profileId,
       ...params.mandate,
@@ -50,7 +50,7 @@ export async function getLastProfileMandate(params: {
   }
 
   const { data, error, status } = await supabase //
-    .from("mandates")
+    .from("mandates_legacy")
     .select("*")
     .eq("profile_id", params.profileId)
     .eq("id", userProfile.last_mandate_id)
@@ -75,7 +75,7 @@ export async function getProfileLastUnsignedMandate(params: {
   }
 
   const { data, error, status } = await supabase //
-    .from("mandates")
+    .from("mandates_legacy")
     .select("*")
     .match({ profile_id: params.profileId, id: params.lastProfileMandateId, signed: false });
 
@@ -109,7 +109,7 @@ export async function updateMandate(params: {
   // console.log("updateMandate -> updates:  ", updates);
 
   const { error, status } = await supabase //
-    .from("mandates")
+    .from("mandates_legacy")
     .update(updates)
     .eq("profile_id", params.userId)
     .eq("id", params.lastProfileMandateId);
@@ -137,7 +137,7 @@ export async function updateUserMandate(params: {
   // console.log("updateMandate -> updates:  ", updates);
 
   const { error, status } = await supabase //
-    .from("mandates")
+    .from("mandates_legacy")
     .update(updates)
     .eq("profile_id", params.userId)
     .eq("id", params.mandateId);
@@ -168,7 +168,7 @@ export async function validateMandateSignature(params: {
   // console.log("validateMandateSignature -> updates:  ", updates);
 
   const { error, status } = await supabase //
-    .from("mandates")
+    .from("mandates_legacy")
     // .upsert(updates)
     .update(updates)
     .match({ profile_id: params.userId, id: params.lastProfileMandateId });

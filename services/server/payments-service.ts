@@ -79,7 +79,7 @@ export async function getOwnerMonthlyProfitByDatetime(params: {
 export async function getOwnerCurrentMonthlyBenefit(params: { ownerId }) {
   const supabase = createClient();
 
-  const { data, error, status } = await supabase.rpc("get_current_monthly_benefit_for_owner ", {
+  const { data, error, status } = await supabase.rpc("get_current_monthly_benefit_for_owner", {
     p_owner_id: params.ownerId,
   });
 
@@ -93,7 +93,7 @@ export async function getOwnerCurrentMonthlyBenefit(params: { ownerId }) {
 export async function getOwnerAnnualBenefit(params: { ownerId }) {
   const supabase = createClient();
 
-  const { data, error, status } = await supabase.rpc("get_annual_benefit_for_owner ", {
+  const { data, error, status } = await supabase.rpc("get_annual_benefit_for_owner", {
     p_owner_id: params.ownerId,
   });
 

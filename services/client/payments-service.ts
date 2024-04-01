@@ -1,14 +1,14 @@
-import { Database } from "@/types/database/schema";
-import { createClient } from "@/lib/supabase/client";
+import { Database } from '@/types/database/schema';
+import { createClient } from '@/lib/supabase/client';
 
-import { Profiles } from "./profile-service";
-import { Properties } from "./properties-service";
-import { TenantFiles } from "./tenant-files-service";
+import { Profiles } from './profile-service';
+import { Properties } from './properties-service';
+import { TenantFiles } from './tenant-files-service';
 
-export type Payments = Database["public"]["Tables"]["payments"];
-export type PaymentsWithAllRelations = Payments["Row"] & {
-  tenant_files: TenantFiles["Row"][];
-  properties: Properties["Row"][];
+export type Payments = Database['public']['Tables']['payments'];
+export type PaymentsWithAllRelations = Payments['Row'] & {
+  tenant_files: TenantFiles['Row'][];
+  properties: Properties['Row'][];
 };
 
 const supabase = createClient();
@@ -38,12 +38,12 @@ export async function getOwnerMonthlyGainsByProperty(params: { year; month; prop
   const currentMonthStart = `${currentMonthStr}-01`;
   const currentMonthEnd = `${currentMonthStr}-${lastDayOfMonth.getDate()}`;
   const { data, error, status } = await supabase //
-    .from("payments")
-    .select("*")
-    .eq("property_id", params.propertyId)
-    .eq("receiver", params.ownerId)
-    .gte("date", currentMonthStart)
-    .lte("date", currentMonthEnd);
+    .from('payments')
+    .select('*')
+    .eq('property_id', params.propertyId)
+    .eq('receiver', params.ownerId)
+    .gte('date', currentMonthStart)
+    .lte('date', currentMonthEnd);
 
   if (error && status !== 406) {
     console.warn(error);
@@ -78,12 +78,12 @@ export async function getOwnerMonthlySpendingsByProperty(params: { year; month; 
   const currentMonthStart = `${currentMonthStr}-01`;
   const currentMonthEnd = `${currentMonthStr}-${lastDayOfMonth.getDate()}`;
   const { data, error, status } = await supabase //
-    .from("payments")
-    .select("*")
-    .eq("property_id", params.propertyId)
-    .eq("sender", params.ownerId)
-    .gte("date", currentMonthStart)
-    .lte("date", currentMonthEnd);
+    .from('payments')
+    .select('*')
+    .eq('property_id', params.propertyId)
+    .eq('sender', params.ownerId)
+    .gte('date', currentMonthStart)
+    .lte('date', currentMonthEnd);
 
   if (error && status !== 406) {
     console.warn(error);
@@ -105,7 +105,7 @@ export async function getOwnerMonthlyProfitByProperty(params: { year; month; pro
   const currentMonth = `${currentMonthStr}-01`;
 
   const { data, error, status } = (await supabase
-    .rpc("get_user_monthly_profit_by_property", {
+    .rpc('get_user_monthly_profit_by_property', {
       p_user_id: params.ownerId,
       p_month: currentMonth,
       p_property_id: params.propertyId,
@@ -130,9 +130,9 @@ export type GetOwnerMonthlyProfitByDatetime = Awaited<ReturnType<typeof getOwner
 export async function getOwnerMonthlyProfitByDatetime(params: {
   startDate: string;
   endDate: string;
-  ownerId: Profiles["Row"]["profile_id"];
+  ownerId: Profiles['Row']['profile_id'];
 }) {
-  const { data, error, status } = await supabase.rpc("get_user_monthly_profit_by_datetime", {
+  const { data, error, status } = await supabase.rpc('get_user_monthly_profit_by_datetime', {
     p_user_id: params.ownerId,
     p_start_datetime: params.startDate,
     p_end_datetime: params.endDate,
@@ -149,9 +149,9 @@ export type GetOwnerAnnualProfitByDatetime = Awaited<ReturnType<typeof getOwnerA
 export async function getOwnerAnnualProfitByDatetime(params: {
   startDate: string;
   endDate: string;
-  ownerId: Profiles["Row"]["profile_id"];
+  ownerId: Profiles['Row']['profile_id'];
 }) {
-  const { data, error, status } = await supabase.rpc("get_user_annual_profit_by_datetime", {
+  const { data, error, status } = await supabase.rpc('get_user_annual_profit_by_datetime', {
     p_user_id: params.ownerId,
     p_start_datetime: params.startDate,
     p_end_datetime: params.endDate,
@@ -174,7 +174,7 @@ export async function getOwnerMonthlyProfit(params: { year; month; ownerId }) {
   const currentMonthStr = new Date(params.year, params.month).toISOString().slice(0, 7);
   const currentMonth = `${currentMonthStr}-01`;
 
-  const { data, error, status } = await supabase.rpc("get_user_monthly_profit", {
+  const { data, error, status } = await supabase.rpc('get_user_monthly_profit', {
     p_user_id: params.ownerId,
     p_month: currentMonth,
   });
@@ -199,7 +199,7 @@ export async function getOwnerAnnuallyProfit(params: { year: number; ownerId }) 
   const currentYearStr = new Date(params.year).toISOString().slice(0, 7);
   const currentYear = `${currentYearStr}-01`;
 
-  const { data, error, status } = await supabase.rpc("get_user_annually_profit", {
+  const { data, error, status } = await supabase.rpc('get_user_annually_profit', {
     p_user_id: params.ownerId,
     p_year: currentYear,
   });
@@ -221,16 +221,16 @@ export async function getOwnerAnnuallyProfit(params: { year: number; ownerId }) 
 export type GetOwnerGain = {
   date: string;
   amount: number;
-  status: string;
   type: string;
-  sender: string;
+  // status: string;
+  // sender: string;
   note: string;
   formattedDate?: string;
 };
 
 export async function getOwnerGains(params: { ownerId }) {
   // console.log("owner id: ", params.ownerId);
-  const { data, error, status } = await supabase.rpc("get_user_gains", {
+  const { data, error, status } = await supabase.rpc('get_user_gains', {
     p_user_id: params.ownerId,
   });
 
@@ -247,7 +247,7 @@ export async function getOwnerGains(params: { ownerId }) {
 
 export async function getOwnerSpendings(params: { ownerId }) {
   // console.log("owner id: ", params.ownerId);
-  const { data, error, status } = await supabase.rpc("get_user_spendings", {
+  const { data, error, status } = await supabase.rpc('get_user_spendings', {
     p_user_id: params.ownerId,
   });
 
@@ -262,12 +262,12 @@ export async function getOwnerSpendings(params: { ownerId }) {
   return data;
 }
 
-export async function getAllUserPayments(params: { userId: Profiles["Row"]["profile_id"] }) {
+export async function getAllUserPayments(params: { userId: Profiles['Row']['profile_id'] }) {
   const { data, error, status } = await supabase //
-    .from("payments")
-    .select("*")
+    .from('payments')
+    .select('*')
     .or(`sender.eq.${params.userId}, receiver.eq.${params.userId}`)
-    .order("date", { ascending: false });
+    .order('date', { ascending: false });
 
   if (error && status !== 406) {
     console.warn(error);
@@ -285,11 +285,11 @@ export type GetUserMonthlyProfitByPeriod = {
   total_profit: number;
 };
 export const getUserMonthlyProfitsByPeriod = async (params: {
-  userId: Profiles["Row"]["profile_id"];
+  userId: Profiles['Row']['profile_id'];
   startDate: string;
   endDate: string;
 }) => {
-  const { data, error, status } = await supabase.rpc("get_user_monthly_profits_by_period", {
+  const { data, error, status } = await supabase.rpc('get_user_monthly_profits_by_period', {
     user_id: params.userId,
     start_date: params.startDate,
     end_date: params.endDate,
@@ -310,11 +310,11 @@ export const getUserMonthlyProfitsByPeriod = async (params: {
 };
 
 // TODO: move to supabase-admin.ts - start
-export async function createPaymentAdmin(params: { payment: Payments["Insert"] }) {
-  console.log("createPaymentAdmin params: ", params);
+export async function createPaymentAdmin(params: { payment: Payments['Insert'] }) {
+  console.log('createPaymentAdmin params: ', params);
 
   const { data, error, status } = await supabase //
-    .from("payments")
+    .from('payments')
     .insert(params.payment)
     .select()
     .single();
@@ -324,32 +324,32 @@ export async function createPaymentAdmin(params: { payment: Payments["Insert"] }
     throw error;
   }
 
-  return data as Payments["Insert"];
+  return data as Payments['Insert'];
 }
 
 export async function getAllPaymentsByPropertyIdAdmin(params: { propertyId: number }) {
   // console.log("getPaymentsByPropertyIdAdmin params: ", params);
 
   const { data, error, status } = await supabase //
-    .from("payments")
-    .select("*")
-    .eq("property_id", params.propertyId);
+    .from('payments')
+    .select('*')
+    .eq('property_id', params.propertyId);
 
   if (error && status !== 406) {
     console.warn(error);
     throw error;
   }
 
-  return data as Payments["Row"][];
+  return data as Payments['Row'][];
 }
 
-export async function updatePaymentAdmin(params: { payment: Payments["Update"] }) {
+export async function updatePaymentAdmin(params: { payment: Payments['Update'] }) {
   // console.log("updatePaymentAdmin params: ", params);
 
   const { data, error, status } = await supabase //
-    .from("payments")
+    .from('payments')
     .update(params.payment)
-    .eq("payment_id", params.payment.payment_id)
+    .eq('payment_id', params.payment.payment_id)
     .select();
 
   if (error && status !== 406) {
@@ -357,16 +357,16 @@ export async function updatePaymentAdmin(params: { payment: Payments["Update"] }
     throw error;
   }
 
-  return data as Payments["Update"];
+  return data as Payments['Update'];
 }
 
 export async function deletePaymentAdmin(params: { paymentId: number }) {
   // console.log("deletePaymentAdmin params: ", params);
 
   const { error, status } = await supabase //
-    .from("payments")
+    .from('payments')
     .delete()
-    .eq("payment_id", params.paymentId);
+    .eq('payment_id', params.paymentId);
 
   if (error && status !== 406) {
     console.warn(error);
