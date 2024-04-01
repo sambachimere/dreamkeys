@@ -1,7 +1,7 @@
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { FirstConnexionPage } from "./first-connexion-page";
 import { getSession } from "@/services/server/auth-service";
-import { getProfileLastMandate } from "@/services/server/mandate-service";
+import { getProfileLastMandate } from "@/services/server/mandate-legacy-service";
 
 // TODO dismiss legacy code
 

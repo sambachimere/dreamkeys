@@ -208,13 +208,15 @@ export async function getPropertyBySlug(slug: string) {
 
 export async function createProperties(params: { userId: string; properties: Properties['Insert'][] }) {
   if (!params.properties || params.properties.length <= 0) {
-    return console.warn('No properties to create');
+    console.warn('No properties to create');
+    return [];
   }
 
   const userProfile = await getProfileByUserId({ userId: params.userId });
 
   if (userProfile && userProfile.type === UserTypes.TENANT) {
-    return console.warn(`Cannot create properties for current user type: ${userProfile.type}`);
+    console.warn(`Cannot create properties for current user type: ${userProfile.type}`);
+    return [];
   }
 
   const lastReferenceNumber = await getLastCreatedPropertyReference();
@@ -241,14 +243,18 @@ export async function createProperties(params: { userId: string; properties: Pro
 
   const { data, error, status } = await supabase //
     .from('properties')
-    .insert(properties);
+    .insert(properties)
+    .select();
 
   console.log('createProperties -> data', data);
   console.log('createProperties -> error', error);
 
   if (error && status !== 406) {
-    throw error;
+    console.error('Error creating properties: ', error);
+    return [];
   }
+
+  return data as Properties['Row'][];
 }
 
 export async function getLastCreatedPropertyReference() {

@@ -2,12 +2,36 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { StyledLink } from '@/components/ui/custom/styled-link';
 import DreamKeysMapPinLogo from '@/public/logos/dreamkeys-map-pin.svg';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
+import { updateUserProfileByUserId } from '@/services/client/profile-service';
+import toast from 'react-hot-toast';
+import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 
 export default function Page() {
   const { currentProfile } = useOnboardingOwnerStore();
+  const router = useRouter();
+
+  async function handleBegin() {
+    try {
+      await updateUserProfileByUserId({
+        userId: currentProfile.profile_id,
+        updateParams: {
+          first_connection: false,
+          onboarding_completed: true,
+          onboarding_metadata: null,
+        },
+      });
+
+      setTimeout(() => {
+        window.location.href = '/user/owner';
+      }, 500);
+    } catch (error) {
+      console.error('[OnboardingCongratulations] handleBegin(); ERROR', error);
+      toast.error('Une erreur est survenue, veuillez réessayer plus tard.');
+    }
+  }
 
   return (
     <div className="absolute left-0 top-0 flex h-full flex-col justify-end bg-[#222222] md:grid md:grid-cols-2">
@@ -46,13 +70,13 @@ export default function Page() {
           </div>
         </div>
 
-        <div className="flex w-full items-center justify-between border-t-[3px] border-[#6C6C6C] px-5 py-5 md:px-10 md:py-10 xl:px-20 xl:py-20">
-          <div />
-          <StyledLink
-            href=""
-            name="Commencer"
-            className="rounded-[17px] bg-gradient-to-r from-pinkDK to-[#BB4274] px-12 py-3 text-lg font-semibold text-white	sm:text-xl md:text-2xl"
-          />
+        <div className="flex w-full items-center justify-end border-t-[3px] border-[#6C6C6C] px-5 py-5 md:px-10 md:py-10 xl:px-20 xl:py-20">
+          <Button
+            className="rounded-xl bg-gradient-to-r from-pinkDK to-[#BB4274] px-12 py-6 text-lg font-semibold text-white	sm:text-xl md:text-2xl"
+            onClick={handleBegin}
+          >
+            Commencer
+          </Button>
         </div>
       </div>
     </div>

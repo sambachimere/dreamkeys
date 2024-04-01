@@ -344,6 +344,45 @@ export type Database = {
       }
       mandates: {
         Row: {
+          created_at: string
+          id: number
+          mandate_metadata: Json | null
+          profile_id: string | null
+          property_id: number | null
+        }
+        Insert: {
+          created_at?: string
+          id?: number
+          mandate_metadata?: Json | null
+          profile_id?: string | null
+          property_id?: number | null
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          mandate_metadata?: Json | null
+          profile_id?: string | null
+          property_id?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "public_properties_mandates_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["profile_id"]
+          },
+          {
+            foreignKeyName: "public_properties_mandates_property_id_fkey"
+            columns: ["property_id"]
+            isOneToOne: false
+            referencedRelation: "properties"
+            referencedColumns: ["property_id"]
+          },
+        ]
+      }
+      mandates_legacy: {
+        Row: {
           availability_to_discuss: string
           company_name: string
           company_postal_address: string
@@ -763,6 +802,7 @@ export type Database = {
           num_of_housings: number | null
           number_of_rooms: number | null
           onboarding_completed: boolean | null
+          onboarding_metadata: Json | null
           owner_status: string | null
           phone_number: string | null
           postal_address: string | null
@@ -813,6 +853,7 @@ export type Database = {
           num_of_housings?: number | null
           number_of_rooms?: number | null
           onboarding_completed?: boolean | null
+          onboarding_metadata?: Json | null
           owner_status?: string | null
           phone_number?: string | null
           postal_address?: string | null
@@ -863,6 +904,7 @@ export type Database = {
           num_of_housings?: number | null
           number_of_rooms?: number | null
           onboarding_completed?: boolean | null
+          onboarding_metadata?: Json | null
           owner_status?: string | null
           phone_number?: string | null
           postal_address?: string | null
@@ -886,7 +928,7 @@ export type Database = {
             foreignKeyName: "profiles_last_mandate_id_fkey"
             columns: ["last_mandate_id"]
             isOneToOne: false
-            referencedRelation: "mandates"
+            referencedRelation: "mandates_legacy"
             referencedColumns: ["id"]
           },
           {
@@ -1111,7 +1153,7 @@ export type Database = {
             foreignKeyName: "properties_mandate_id_fkey"
             columns: ["mandate_id"]
             isOneToOne: false
-            referencedRelation: "mandates"
+            referencedRelation: "mandates_legacy"
             referencedColumns: ["id"]
           },
           {
@@ -1482,7 +1524,7 @@ export type Database = {
             foreignKeyName: "signatories_mandate_id_fkey"
             columns: ["mandate_id"]
             isOneToOne: false
-            referencedRelation: "mandates"
+            referencedRelation: "mandates_legacy"
             referencedColumns: ["id"]
           },
         ]

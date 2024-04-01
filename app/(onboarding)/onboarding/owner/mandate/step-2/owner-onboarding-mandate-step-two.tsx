@@ -13,6 +13,7 @@ import { PropertyStates } from '@/types/database/owner-onboarding/property-state
 import { cn } from '@/lib/utils';
 import { useEffect } from 'react';
 import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
+import { getPropertyTAnnotation } from '@/lib/properties/properties-utils';
 
 export function OwnerOnboardingMandateStepTwo() {
   const { t } = useTranslation();
@@ -21,16 +22,6 @@ export function OwnerOnboardingMandateStepTwo() {
   useEffect(() => {
     setIsValidForNextStep(true);
   }, []);
-
-  function getPropertyTAnnotation() {
-    if (currentProperty.room_count === 1) {
-      return 'Studio';
-    } else if (currentProperty.room_count > 1 && currentProperty.room_count < 15) {
-      return `T${currentProperty.room_count}`;
-    } else {
-      return 'T14+';
-    }
-  }
 
   const _RenderDreamkeysOfferLabel = () => {
     switch (currentProperty.dreamkeys_offer_id) {
@@ -78,7 +69,7 @@ export function OwnerOnboardingMandateStepTwo() {
                 <p className="text-xl lg:text-2xl">{currentProperty.address}</p>
                 <div className="hidden items-center gap-2 text-center text-base font-semibold sm:flex lg:text-xl">
                   <p className="w-fit rounded-md bg-[#FFCF00] px-2 py-1">{currentProperty.surface || 'N/A'} M2</p>
-                  <p className="w-fit rounded-md bg-[#FA8388] px-2 py-1">{getPropertyTAnnotation()}</p>
+                  <p className="w-fit rounded-md bg-[#FA8388] px-2 py-1">{getPropertyTAnnotation(currentProperty.room_count)}</p>
                   <p className="w-fit rounded-md bg-[#83DDA4] px-2 py-1">
                     {currentProperty.furnished === PropertyStates.UNKNOWN
                       ? t(PropertyStates.NOT_FURNISHED)
@@ -91,7 +82,7 @@ export function OwnerOnboardingMandateStepTwo() {
 
             <div className="flex h-full items-center gap-2 text-center text-sm font-semibold sm:hidden sm:text-lg lg:text-xl">
               <p className="h-full w-fit rounded-md bg-[#FFCF00] px-2 py-1">{currentProperty.surface || 'N/A'} M2</p>
-              <p className="h-full w-fit rounded-md bg-[#FA8388] px-2 py-1">{getPropertyTAnnotation()}</p>
+              <p className="h-full w-fit rounded-md bg-[#FA8388] px-2 py-1">{getPropertyTAnnotation(currentProperty.room_count)}</p>
               <p className="h-full w-fit rounded-md bg-[#83DDA4] px-2 py-1">
                 {currentProperty.furnished === PropertyStates.UNKNOWN
                   ? t(PropertyStates.NOT_FURNISHED)

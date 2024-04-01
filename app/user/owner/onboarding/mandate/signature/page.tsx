@@ -1,7 +1,7 @@
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { OnboardingMandateSignaturePage } from "./onboarding-mandate-signature-page";
 import { getSession } from "@/services/server/auth-service";
-import { getProfileLastMandate } from "@/services/server/mandate-service";
+import { getProfileLastMandate } from "@/services/server/mandate-legacy-service";
 import { getUserPropertiesByMandateId } from "@/services/server/properties-service";
 import { getSignatoriesByMandateId } from "@/services/server/signatories-service";
 

@@ -1,12 +1,14 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import { OnboardingMandateModal } from '@/components/views/onboarding/mandate/onboarding-mandate-modal';
 import { OnboardingStepper } from '@/components/views/onboarding/onboarding-stepper';
 import { cn } from '@/lib/utils';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
 import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { usePathname, useRouter } from 'next/navigation';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { OnboardingMetadata } from '@/types/database/profiles/onboarding-metadata';
 
 export type OnboardingFooterProps = {};
 export function OnboardingFooter({}: OnboardingFooterProps) {
@@ -14,24 +16,35 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
   const pathname = usePathname();
   const [
     currentStep, //
+    nextStep, //
+    previousStep, //
     onboardingOwnerFlattenSteps,
-    currentProperty,
     isValidForNextStep,
+    currentProperty,
+    currentProfile,
+    saveOnboardingData,
+    setNextStep,
+    setPreviousStep,
   ] = useOnboardingOwnerStore((state) => [
     state.currentStep,
+    state.nextStep,
+    state.previousStep,
     state.onboardingOwnerFlattenSteps,
-    state.currentProperty,
     state.isValidForNextStep,
+    state.currentProperty,
+    state.currentProfile,
+    state.saveOnboardingData,
+    state.setNextStep,
+    state.setPreviousStep,
   ]);
 
-  const previousStep = useMemo(() => {
-    const flatStepIndex = onboardingOwnerFlattenSteps.findIndex((step) => step.path === currentStep.path);
-    return onboardingOwnerFlattenSteps[flatStepIndex - 1];
-  }, [currentStep, onboardingOwnerFlattenSteps]);
+  const [showMandateModal, setShowMandateModal] = useState(false);
 
-  const nextStep = useMemo(() => {
-    const flatStepIndex = onboardingOwnerFlattenSteps.findIndex((step) => step.path === currentStep.path);
-    return onboardingOwnerFlattenSteps[flatStepIndex + 1];
+  useEffect(() => {
+    const _currentFlatStepIndex = onboardingOwnerFlattenSteps.findIndex((step) => step.path === currentStep.path);
+
+    setNextStep(onboardingOwnerFlattenSteps[_currentFlatStepIndex + 1]);
+    setPreviousStep(onboardingOwnerFlattenSteps[_currentFlatStepIndex - 1]);
   }, [currentStep, onboardingOwnerFlattenSteps]);
 
   function handleBack() {
@@ -41,6 +54,8 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
   }
 
   function handleContinue() {
+    saveOnboardingData();
+
     if (nextStep) {
       router.push(nextStep.path);
     }
@@ -125,14 +140,13 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
             <Button
               className="min-w-52 text-nowrap rounded-full bg-black px-6 text-sm font-bold hover:bg-black sm:min-w-fit sm:text-lg"
               disabled={!isValidForNextStep}
-              onClick={handleContinue}
             >
               Contacter un conseiller
             </Button>
             <Button
               className="min-w-52 text-nowrap rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:min-w-fit sm:text-lg"
               disabled={!isValidForNextStep}
-              onClick={handleContinue}
+              onClick={() => setShowMandateModal(true)}
             >
               Consulter le mandat
             </Button>
@@ -156,22 +170,29 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
 
   return (
     pathname !== onboardingOwnerFlattenSteps[onboardingOwnerFlattenSteps.length - 1].path && (
-      <footer
-        className={cn(
-          'onboarding-footer center relative z-30 flex h-fit min-h-fit w-full flex-col items-center justify-between bg-white pb-3 pt-6 sm:pb-5 sm:pt-4',
-          'sm:h-onboarding-footer sm:min-h-onboarding-footer',
-        )}
-      >
-        <OnboardingStepper />
+      <>
+        <OnboardingMandateModal
+          show={showMandateModal}
+          setShow={setShowMandateModal}
+        />
 
-        <div className="flex h-fit min-h-fit w-full items-center justify-between px-3 sm:min-h-16 sm:px-8">
-          {previousStep && <_RenderBackButton />}
-          <div className="middle hidden w-full text-black md:block">
-            <_RenderMessage />
+        <footer
+          className={cn(
+            'onboarding-footer center relative z-30 flex h-fit min-h-fit w-full flex-col items-center justify-between bg-white pb-3 pt-6 sm:pb-5 sm:pt-4',
+            'sm:h-onboarding-footer sm:min-h-onboarding-footer',
+          )}
+        >
+          <OnboardingStepper />
+
+          <div className="flex h-fit min-h-fit w-full items-center justify-between px-3 sm:min-h-16 sm:px-8">
+            {previousStep && <_RenderBackButton />}
+            <div className="middle hidden w-full text-black md:block">
+              <_RenderMessage />
+            </div>
+            {nextStep && <_RenderContinueButton />}
           </div>
-          {nextStep && <_RenderContinueButton />}
-        </div>
-      </footer>
+        </footer>
+      </>
     )
   );
 }

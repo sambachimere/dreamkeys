@@ -2,7 +2,7 @@ import "server-only";
 
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { unstable_noStore } from "next/cache";
-import { Mandates } from "@/services/client/mandates-service";
+import { Mandates } from "@/services/client/mandates-legacy-service";
 import { Payments } from "@/services/client/payments-service";
 import { Properties, PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";

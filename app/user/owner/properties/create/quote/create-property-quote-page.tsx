@@ -29,7 +29,7 @@ import {
   deleteProperties,
   updateProperties,
 } from '@/services/client/properties-service';
-import { updateMandate } from '@/services/client/mandates-service';
+import { updateMandate } from '@/services/client/mandates-legacy-service';
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from '@/components/views/properties/create-property-form';
 import { CreatePropertyRoutes } from '../create-property-layout';
 import Link from 'next/link';

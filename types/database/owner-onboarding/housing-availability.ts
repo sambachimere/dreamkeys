@@ -1,6 +1,6 @@
 export enum HousingAvailability {
-  NOW = "Tout de suite",
-  LESS_THAN_A_MONTH = "Dans moins d'1 mois",
-  IN_THREE_MONTHS = "Dans les 3 prochains mois",
-  LATER = "Plus tard",
+  NOW = "NOW",
+  LESS_THAN_A_MONTH = "LESS_THAN_A_MONTH",
+  IN_THREE_MONTHS = "IN_THREE_MONTHS",
+  LATER = "LATER",
 }

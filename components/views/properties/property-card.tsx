@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 
 import { PropertiesWithAllRelations, getPropertyMediaSrc } from '@/services/client/properties-service';
-import { getProfileLastUnsignedMandate } from '@/services/client/mandates-service';
+import { getProfileLastUnsignedMandate } from '@/services/client/mandates-legacy-service';
 
 import { PropertyDocumentStatus } from './property-document-status';
 import { InfosStatusBadge } from './infos-status-badge';

@@ -27,7 +27,7 @@ import { getPropertyMediaSrc } from '@/services/client/properties-service';
 import { ContactModal } from '@/components/ui/custom/modals/contact-modal';
 import { PropertyMedia } from '@/types/database/Properties/property-medias/PropertyMedia';
 import { classNames } from '@/lib/classNames';
-import { updateUserMandate } from '@/services/client/mandates-service';
+import { updateUserMandate } from '@/services/client/mandates-legacy-service';
 import { useRouter } from 'next/navigation';
 import { DreamKeysServicesStates } from '@/types/database/dreamkeys-services-types';
 

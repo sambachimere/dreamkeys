@@ -30,9 +30,9 @@ export default async function UserPage() {
 
   // else redirect to correct dashboard depending on user type
   if (user.type === UserTypes.OWNER) {
-    return redirect('/dashboard/owner');
+    return redirect('/user/owner');
   }
 
   // in all other cases, redirect to tenant dashboard
-  return redirect('/dashboard/tenant');
+  return redirect('/user/tenant');
 }

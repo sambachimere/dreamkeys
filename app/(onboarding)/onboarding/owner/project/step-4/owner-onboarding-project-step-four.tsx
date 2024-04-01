@@ -5,6 +5,7 @@ import { HousingAvailability } from '@/types/database/owner-onboarding/housing-a
 import { cn } from '@/lib/utils';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 const tenantSearch = [
   { id: HousingAvailability.NOW, SVG: CalendarDaysIcon },
@@ -13,6 +14,7 @@ const tenantSearch = [
 ];
 
 export function OwnerOnboardingProjectStepFour() {
+  const { t } = useTranslation();
   const { currentProperty, setCurrentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
 
   useEffect(() => {
@@ -44,7 +46,7 @@ export function OwnerOnboardingProjectStepFour() {
           <SelectableCard
             key={id}
             onClick={() => handleSelectedHousingAvailability(id)}
-            name={id}
+            name={t(id)}
             isSelected={currentProperty.availability === id}
           >
             <SVG color={currentProperty.availability === id ? '#222222' : '#636373'} width="100%" height="100%" />

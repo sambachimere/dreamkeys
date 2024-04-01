@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -5,9 +7,23 @@ import MapPinIcon from '@/public/logos/dreamkeys-map-pin.svg';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { AvatarComp } from '@/components/ui/custom/avatar-comp';
+import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
+import toast from 'react-hot-toast';
 
 export type OnboardingHeaderProps = {};
 export function OnboardingHeader({}: OnboardingHeaderProps) {
+  const [_saveOnboardingData] = useOnboardingOwnerStore((state) => [state.saveOnboardingData]);
+
+  async function saveOnboardingData() {
+    try {
+      _saveOnboardingData();
+      toast.success('Vos données ont été sauvegardées');
+    } catch (error) {
+      console.error('[OnboardingHeader] saveOnboardingData();  ERROR', error);
+      toast.error('Une erreur est survenue lors de la sauvegarde de vos données');
+    }
+  }
+
   return (
     <div className="onboarding-header flex h-fit w-full items-center justify-between px-3 pb-2 pt-3 sm:px-5 sm:pt-5">
       <div className="left">
@@ -37,6 +53,7 @@ export function OnboardingHeader({}: OnboardingHeaderProps) {
             'sm:px-4 sm:py-6 sm:text-lg',
             'hover:bg-[white] hover:text-[#5B5B5B]',
           )}
+          onClick={saveOnboardingData}
         >
           Enregistrer et quitter
         </Button>

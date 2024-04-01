@@ -5,29 +5,16 @@ import {
   WhenToTerminateCurrentMandate,
 } from '@/lib/PropertyManagementTransferUtils';
 import { flattenOnboardingSteps } from '@/lib/onboarding/owner/owner-onboarding-utils';
-import { Profiles } from '@/services/client/profile-service';
+import { Profiles, updateUserProfileByUserId } from '@/services/client/profile-service';
 import { Properties } from '@/services/client/properties-service';
 import { OnboardingStep } from '@/types/core/onboarding/onboarding-step';
-import { DreamKeysOffers, DreamKeysServicesStates } from '@/types/database/dreamkeys-services-types';
-import { MandateSignatureDateWithOtherAgency } from '@/types/database/owner-onboarding';
-import { HomesManagers } from '@/types/database/owner-onboarding/home-managers';
 import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
-import { CancellationMandateStatus } from '@/types/database/owner-onboarding/cancellation-mandate-status';
 import { OwnerStatus } from '@/types/database/profiles/owner-status';
 import { create } from 'zustand';
 import { devtools } from 'zustand/middleware';
 import { HousingAvailability } from '@/types/database/owner-onboarding/housing-availability';
-
-export type OwnerOnboardingPropertyInfos = {
-  housings_managers: HomesManagers;
-};
-export type OwnerOnboardingProjectInfos = {
-  rental_offer: DreamKeysServicesStates;
-};
-export type OwnerOnboardingPropertyTransferInfos = {
-  agency_mandate_cancellation_step?: CancellationMandateStatus;
-  mandate_signature_date?: Date | MandateSignatureDateWithOtherAgency;
-};
+import { Mandates } from '@/services/client/mandate-service';
+import { MandateMetadata } from '@/types/database/profiles/mandata-metadata';
 
 export const ONBOARDING_OWNER_STEPS: OnboardingStep[] = [
   {
@@ -207,19 +194,20 @@ export type OnboardOwnerState = {
   onboardingOwnerSteps: OnboardingStep[];
   onboardingOwnerFlattenSteps: OnboardingStep[];
   currentStep: OnboardingStep;
+  nextStep: OnboardingStep;
+  previousStep: OnboardingStep;
   isValidForNextStep: boolean;
 
   currentProperty: Properties['Insert'];
   currentProfile: Profiles['Insert'];
-
-  ownerOnboardingPropertyInfos: OwnerOnboardingPropertyInfos; // TODO remove this
-  ownerOnboardingProjectInfos: OwnerOnboardingProjectInfos; // TODO remove this
-  ownerOnboardingPropertyTransferInfos: OwnerOnboardingPropertyTransferInfos; // TODO remove this
+  currentMandate: Mandates['Insert'] | { mandate_metadata: MandateMetadata };
 };
 export type OnboardOwnerActions = {
   setOnboardingOwnerSteps: (steps: OnboardingStep[]) => void;
   setOnboardingOwnerFlattenSteps: (steps: OnboardingStep[]) => void;
   setCurrentStep: (step: OnboardingStep) => void;
+  setNextStep: (step: OnboardingStep) => void;
+  setPreviousStep: (step: OnboardingStep) => void;
   setIsValidForNextStep: (isValid: boolean) => void;
 
   setOnboardingOwnerStepsWithoutTransfer: () => void;
@@ -227,80 +215,86 @@ export type OnboardOwnerActions = {
 
   setCurrentProperty: (property: Properties['Insert']) => void;
   setCurrentProfile: (profile: Profiles['Insert']) => void;
+  setCurrentMandate: (mandate: Mandates['Insert'] | { mandate_metadata: MandateMetadata }) => void;
 
-  setOwnerOnboardingPropertyInfos: (propertyInfos: OwnerOnboardingPropertyInfos) => void; // TODO remove this
-  setOwnerOnboardingPropertyTransferInfos: (propertyTransferInfos: OwnerOnboardingPropertyTransferInfos) => void; // TODO remove this
+  saveOnboardingData: () => void;
+  resetStoreDefaultValues: () => void;
 };
 export type OnboardOwnerActionsStore = OnboardOwnerState & OnboardOwnerActions;
 
+const ONBOARDING_OWNER_STORE_DEFAULT_VALUES: OnboardOwnerState = {
+  // state
+  onboardingOwnerSteps: ONBOARDING_OWNER_STEPS,
+  onboardingOwnerFlattenSteps: flattenOnboardingSteps(ONBOARDING_OWNER_STEPS),
+  currentStep: ONBOARDING_OWNER_FLATTEN_STEPS[0],
+  nextStep: ONBOARDING_OWNER_FLATTEN_STEPS[1],
+  previousStep: null,
+  isValidForNextStep: false,
+
+  currentProperty: {
+    owner_id: null,
+    reference: null,
+    address: null,
+    geo_coords: null,
+    room_count: 1,
+    surface: 15,
+    number_of_rooms: null,
+    furnished: PropertyStates.UNKNOWN,
+    property_manager_type: PropertyManagerTypes.NOBODY, // should prevent the needs for `ownerOnboardingPropertyInfos.housings_managers`
+    is_rented: false,
+    pinel: false,
+
+    // transfer
+    when_to_contact_previous_agency: WhenToContactPreviousAgency.NOW,
+    agency_name: null,
+    agency_address: null,
+    agency_mandate_cancellation_step: AgencyMandateCancellationSteps.TODO, // should prevent the needs for `ownerOnboardingPropertyTransferInfos.agency_mandate_cancellation_step`
+    when_to_terminate_current_mandate: WhenToTerminateCurrentMandate.ASAP,
+    mandate_signature_date: null, // should prevent the needs for `ownerOnboardingPropertyTransferInfos.mandate_signature_date`
+    forget_mandate_signature_date: false, // should prevent the needs for `ownerOnboardingPropertyTransferInfos.mandate_signature_date`
+
+    // project
+    rent: 1000,
+    dreamkeys_offer_id: 'RENTAL_ONLY_STANDARD', // should prevent the needs for `ownerOnboardingProjectInfos.rental_offer`
+    has_insurance: true,
+    availability: HousingAvailability.NOW,
+  },
+
+  currentProfile: {
+    profile_id: null,
+    email: null,
+    phone_number: null,
+    first_name: null,
+    last_name: null,
+
+    owner_status: OwnerStatus.MONO_PROPRIETAIRE,
+    postal_address: null,
+    company_postal_address: null,
+  },
+
+  currentMandate: {
+    id: null,
+    profile_id: null,
+    property_id: null,
+    mandate_metadata: {
+      document_id: null,
+      document_storage_path: null,
+      is_document_signed: false,
+    } as MandateMetadata,
+  },
+};
 export const useOnboardingOwnerStore = create<OnboardOwnerActionsStore>()(
   devtools(
     (set, get) => ({
       // state
-      onboardingOwnerSteps: ONBOARDING_OWNER_STEPS,
-      onboardingOwnerFlattenSteps: flattenOnboardingSteps(ONBOARDING_OWNER_STEPS),
-      currentStep: ONBOARDING_OWNER_FLATTEN_STEPS[0],
-      isValidForNextStep: false,
-
-      currentProperty: {
-        owner_id: null,
-        reference: null,
-        address: null,
-        geo_coords: null,
-        room_count: 1,
-        surface: 15,
-        number_of_rooms: null,
-        furnished: PropertyStates.UNKNOWN,
-        property_manager_type: PropertyManagerTypes.NOBODY, // should prevent the needs for `ownerOnboardingPropertyInfos.housings_managers`
-        is_rented: false,
-        pinel: false,
-
-        // transfer
-        when_to_contact_previous_agency: WhenToContactPreviousAgency.NOW,
-        agency_name: null,
-        agency_address: null,
-        agency_mandate_cancellation_step: AgencyMandateCancellationSteps.TODO, // should prevent the needs for `ownerOnboardingPropertyTransferInfos.agency_mandate_cancellation_step`
-        when_to_terminate_current_mandate: WhenToTerminateCurrentMandate.ASAP,
-        mandate_signature_date: null, // should prevent the needs for `ownerOnboardingPropertyTransferInfos.mandate_signature_date`
-        forget_mandate_signature_date: false, // should prevent the needs for `ownerOnboardingPropertyTransferInfos.mandate_signature_date`
-
-        // project
-        rent: 1000,
-        dreamkeys_offer_id: 'RENTAL_ONLY_STANDARD', // should prevent the needs for `ownerOnboardingProjectInfos.rental_offer`
-        has_insurance: true,
-        availability: HousingAvailability.NOW,
-      },
-
-      currentProfile: {
-        profile_id: null,
-        email: null,
-        phone_number: null,
-        first_name: null,
-        last_name: null,
-
-        owner_status: OwnerStatus.MONO_PROPRIETAIRE,
-        postal_address: null,
-        company_postal_address: null,
-      },
-
-      // TODO remove this
-      ownerOnboardingPropertyInfos: {
-        housings_managers: HomesManagers.NOBODY,
-      },
-      // TODO remove this
-      ownerOnboardingProjectInfos: {
-        rental_offer: DreamKeysServicesStates.STANDARD,
-      },
-      // TODO remove this
-      ownerOnboardingPropertyTransferInfos: {
-        agency_mandate_cancellation_step: CancellationMandateStatus.TO_DO,
-        mandate_signature_date: null,
-      },
+      ...ONBOARDING_OWNER_STORE_DEFAULT_VALUES,
 
       // actions
       setOnboardingOwnerSteps: (steps) => set({ onboardingOwnerSteps: steps }),
       setOnboardingOwnerFlattenSteps: (steps) => set({ onboardingOwnerFlattenSteps: steps }),
       setCurrentStep: (step) => set({ currentStep: step }),
+      setNextStep: (step) => set({ nextStep: step }),
+      setPreviousStep: (step) => set({ previousStep: step }),
       setIsValidForNextStep: (isValid) => set({ isValidForNextStep: isValid }),
 
       setOnboardingOwnerStepsWithoutTransfer: () => {
@@ -318,27 +312,33 @@ export const useOnboardingOwnerStore = create<OnboardOwnerActionsStore>()(
 
       setCurrentProperty: (property) => set({ currentProperty: property }),
       setCurrentProfile: (profile) => set({ currentProfile: profile }),
+      setCurrentMandate: (mandate) => set({ currentMandate: mandate }),
 
-      // TODO remove this
-      setOwnerOnboardingPropertyInfos: (propertyInfos) => {
-        set((state) => ({
-          ownerOnboardingPropertyInfos: {
-            ...state.ownerOnboardingPropertyInfos,
-            ...propertyInfos,
+      // effects
+      saveOnboardingData: async () => {
+        const currentProfile = get().currentProfile;
+        const currentProperty = get().currentProperty;
+        const currentMandate = get().currentMandate;
+
+        console.log('[OnboardingHeader] saveOnboardingData()', {
+          currentProfile,
+          currentProperty,
+          currentMandate,
+        });
+
+        await updateUserProfileByUserId({
+          userId: currentProfile.profile_id,
+          updateParams: {
+            onboarding_metadata: {
+              currentProfile,
+              currentProperty,
+              currentMandate,
+            },
           },
-        }));
-      },
-      // TODO remove this
-      setOwnerOnboardingPropertyTransferInfos: (propertyTransferInfos) => {
-        set((state) => ({
-          ownerOnboardingPropertyTransferInfos: {
-            ...state.ownerOnboardingPropertyTransferInfos,
-            ...propertyTransferInfos,
-          },
-        }));
+        });
       },
 
-      // effets
+      resetStoreDefaultValues: () => set(ONBOARDING_OWNER_STORE_DEFAULT_VALUES),
     }),
     {
       name: 'OnboardingOwnerStore',

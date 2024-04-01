@@ -22,16 +22,8 @@ import { ChangeEvent, useEffect, useState } from 'react';
 
 export function OwnerOnboardingYourPropertyStepFive() {
   const { currentProfile, setCurrentProfile, setIsValidForNextStep } = useOnboardingOwnerStore();
-  const [isEmailOrPhoneValid, setIsEmailOrPhoneValid] = useState(true);
-
-  // const form = useForm<z.infer<typeof formSchema>>({
-  //   resolver: zodResolver(formSchema),
-  //   defaultValues: {
-  //     emailOrPhone: '',
-  //     firstName: '',
-  //     lastName: '',
-  //   },
-  // });
+  const [isEmailValid, setIsEmailValid] = useState(true);
+  const [isPhoneValid, setIsPhoneValid] = useState(true);
 
   useEffect(() => {
     function validateStep() {
@@ -48,24 +40,22 @@ export function OwnerOnboardingYourPropertyStepFive() {
     validateStep();
   }, [currentProfile.email, currentProfile.phone_number, currentProfile.first_name, currentProfile.last_name]);
 
-  function handleEmailOrPhoneChange(e: ChangeEvent<HTMLInputElement>) {
-    const isEmail = e.target.value.match(/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/);
-    const isPhoneNumber = e.target.value.match(/^(\+33|0)[1-9](\d{2}){4}$/);
-
-    if (isEmail) {
-      console.log('isEmail', e.target.value);
-      setCurrentProfile({ ...currentProfile, email: e.target.value, phone_number: '' });
-    } else if (isPhoneNumber) {
-      console.log('isPhone', e.target.value);
-      setCurrentProfile({ ...currentProfile, phone_number: e.target.value, email: '' });
-    }
+  function handleEmailChange(e: ChangeEvent<HTMLInputElement>) {
+    setCurrentProfile({ ...currentProfile, email: e.target.value });
   }
 
-  function checkPhoneOrEmailValidity(e: ChangeEvent<HTMLInputElement>) {
-    const isEmail = e.target.value.match(/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/);
-    const isPhoneNumber = e.target.value.match(/^(\+33|0)[1-9](\d{2}){4}$/);
+  function handlePhoneChange(e: ChangeEvent<HTMLInputElement>) {
+    setCurrentProfile({ ...currentProfile, phone_number: e.target.value });
+  }
 
-    setIsEmailOrPhoneValid(Boolean(isEmail || isPhoneNumber));
+  function checkEmailValidity(e: ChangeEvent<HTMLInputElement>) {
+    const isEmail = e.target.value.match(/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/);
+    setIsEmailValid(Boolean(isEmail));
+  }
+
+  function checkPhoneValidity(e: ChangeEvent<HTMLInputElement>) {
+    const isPhoneNumber = e.target.value.match(/^(\+33|0)[1-9](\d{2}){4}$/);
+    setIsPhoneValid(Boolean(isPhoneNumber));
   }
 
   return (
@@ -76,16 +66,31 @@ export function OwnerOnboardingYourPropertyStepFive() {
       <div className="mt-5 w-full max-w-[800px] space-y-5">
         <Input
           autoFocus
-          placeholder="Email ou numéro de téléphone "
-          type="text"
+          placeholder="email"
+          type="email"
           className={cn(
             'text-md h-16 w-full rounded-[12px] border-[1px] border-[#A8A8A8] p-5 font-light',
             'cxl:text-2xl md:text-lg lg:text-xl',
             'focus:border-[2px] focus-visible:ring-offset-0',
-            isEmailOrPhoneValid ? 'focus:border-[#04A357] focus-visible:ring-[#04A357]/20' : 'border-[#FF0000]',
+            isEmailValid ? 'focus:border-[#04A357] focus-visible:ring-[#04A357]/20' : 'border-[#FF0000]',
           )}
-          onChange={handleEmailOrPhoneChange}
-          onBlur={checkPhoneOrEmailValidity}
+          value={currentProfile.email}
+          onChange={handleEmailChange}
+          onBlur={checkEmailValidity}
+        />
+        <Input
+          autoFocus
+          placeholder="Numero de téléphone (facultatif)"
+          type="email"
+          className={cn(
+            'text-md h-16 w-full rounded-[12px] border-[1px] border-[#A8A8A8] p-5 font-light',
+            'cxl:text-2xl md:text-lg lg:text-xl',
+            'focus:border-[2px] focus-visible:ring-offset-0',
+            isPhoneValid ? 'focus:border-[#04A357] focus-visible:ring-[#04A357]/20' : 'border-[#FF0000]',
+          )}
+          value={currentProfile.phone_number}
+          onChange={handlePhoneChange}
+          onBlur={checkPhoneValidity}
         />
         <Input
           placeholder="Votre prénom"

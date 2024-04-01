@@ -5,7 +5,7 @@ import 'server-only';
 
 // import type { Database } from "@/types/database/schema";
 // import { Properties, PropertiesWithAllRelations } from "@/services/client/properties-service";
-// import { Mandates } from "@/services/client/mandates-service";
+// import { Mandates } from "@/services/client/mandates-legacy-service";
 // import { Profiles } from "@/services/client/profile-service";
 // import { Signatories } from "@/services/client/signatories-service";
 // import { Payments } from "@/services/client/payments-service";

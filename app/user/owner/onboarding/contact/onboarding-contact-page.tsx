@@ -9,7 +9,7 @@ import { Profile } from "@/lib/ProfileUtils";
 
 import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { Properties, createProperties, updateProperties } from "@/services/client/properties-service";
-import { updateMandate } from "@/services/client/mandates-service";
+import { updateMandate } from "@/services/client/mandates-legacy-service";
 import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/views/properties/create-property-form";
 import { OnboardingRoutes } from "../onboarding-layout";
 

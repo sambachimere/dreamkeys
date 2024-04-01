@@ -1,7 +1,7 @@
 import { getSession } from "@/services/server/auth-service";
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { BankDetailsAndSubscriptions } from "./bank-details-and-subscriptions";
-import { getUserSignedMandatesWithProperties } from "@/services/server/mandate-service";
+import { getUserSignedMandatesWithProperties } from "@/services/server/mandate-legacy-service";
 
 export default async function Page() {
   const session = await getSession();

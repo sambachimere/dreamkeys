@@ -23,10 +23,17 @@ export default {
   WhenToTerminateCurrentMandate_ASAP: 'Dès que possible',
   WhenToTerminateCurrentMandate_LATER: 'À la fin de mon mandat actuel',
 
+  TO_BE_DEFINED: 'To be defined',
+
   FURNISHED: 'Furnised',
   NOT_FURNISHED: 'Not furnished',
   PARTIALLY_FURNISHED: 'Partially furnished',
   UNKNOWN: "I don't know",
+
+  NOW: 'Now',
+  LESS_THAN_A_MONTH: 'In a month',
+  IN_THREE_MONTHS: 'After the next 3 months',
+  LATER: 'Later',
 
   _PROPERTY_ASSETS_airConditioner: 'Air conditioner',
   _PROPERTY_ASSETS_balcony: 'Private balcony',

@@ -23,7 +23,7 @@ import {
   Properties,
   updateProperties,
 } from '@/services/client/properties-service';
-import { updateMandate } from '@/services/client/mandates-service';
+import { updateMandate } from '@/services/client/mandates-legacy-service';
 import { Lookup } from '@/types/lib/HERE/lookup';
 import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
 import { OnboardingRoutes } from '../onboarding-layout';

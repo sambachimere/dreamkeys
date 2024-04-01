@@ -50,3 +50,13 @@ export function trimPropertiesRelations(properties: PropertiesWithAllRelations):
 
   return _properties;
 }
+
+export function getPropertyTAnnotation(roomCount: number) {
+  if (roomCount === 1) {
+    return 'Studio';
+  } else if (roomCount > 1 && roomCount < 15) {
+    return `T${roomCount}`;
+  } else {
+    return 'T14+';
+  }
+}

@@ -5,7 +5,7 @@ import { getSession } from "@/services/server/auth-service";
 
 import { getUserPropertiesWithAllRelations } from "@/services/client/properties-service";
 import { getProfileByUserId } from "@/services/server/profile-service";
-import { getProfileLastUnsignedMandate } from "@/services/server/mandate-service";
+import { getProfileLastUnsignedMandate } from "@/services/server/mandate-legacy-service";
 import { getLastCreatedPropertyReference } from "@/services/server/properties-service";
 
 export default async function Page() {

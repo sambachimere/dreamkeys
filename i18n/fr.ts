@@ -26,10 +26,17 @@ export default {
   WhenToTerminateCurrentMandate_ASAP: 'Dès que possible',
   WhenToTerminateCurrentMandate_LATER: 'À la fin de mon mandat actuel',
 
+  TO_BE_DEFINED: 'À définir',
+
   FURNISHED: 'Meublé',
   NOT_FURNISHED: 'Non meublé',
   PARTIALLY_FURNISHED: 'Partiellement meublé',
   UNKNOWN: 'Je ne sais pas',
+
+  NOW: 'Tout de suite',
+  LESS_THAN_A_MONTH: "Dans moins d'1 mois",
+  IN_THREE_MONTHS: 'Dans les 3 prochains mois',
+  LATER: 'Plus tard',
 
   _TRANSFER_CANCEL_STEP_TODO: 'À faire',
   _TRANSFER_CANCEL_STEP_IN_PROGRESS: 'C’est en cours',

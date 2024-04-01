@@ -1,7 +1,7 @@
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { CreatePropertyQuotePage } from "./create-property-quote-page";
 import { getSession } from "@/services/server/auth-service";
-import { getProfileLastMandate } from "@/services/server/mandate-service";
+import { getProfileLastMandate } from "@/services/server/mandate-legacy-service";
 import { getUserPropertiesByMandateId } from "@/services/server/properties-service";
 
 export default async function Page() {

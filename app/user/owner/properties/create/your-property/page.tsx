@@ -1,9 +1,9 @@
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { CreateYourPropertyPage } from "./create-your-property-page";
 import { getSession } from "@/services/server/auth-service";
-import { getProfileLastUnsignedMandate } from "@/services/server/mandate-service";
+import { getProfileLastUnsignedMandate } from "@/services/server/mandate-legacy-service";
 import { initMandateProperty, getUserPropertiesByMandateId } from "@/services/server/properties-service";
-import { createMandate } from "@/services/server/mandate-service";
+import { createMandate } from "@/services/server/mandate-legacy-service";
 import { updateUserProfileByUserId } from "@/services/server/profile-service";
 import { Properties } from "@/services/client/properties-service";
 

@@ -22,7 +22,7 @@ import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
 import { classNames } from "@/lib/classNames";
 
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
-import { validateMandateSignature } from "@/services/client/mandates-service";
+import { validateMandateSignature } from "@/services/client/mandates-legacy-service";
 import { updateUserProfileByUserId, validateOnboarding } from "@/services/client/profile-service";
 import { CreatePropertyRoutes } from "@/app/user/owner/properties/create/create-property-layout";
 

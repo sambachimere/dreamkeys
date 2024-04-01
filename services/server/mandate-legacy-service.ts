@@ -1,21 +1,21 @@
-import { createClient } from "@/lib/supabase/server";
-import { Profiles } from "../client/profile-service";
-import { Mandates } from "../client/mandates-service";
+import { createClient } from '@/lib/supabase/server';
+import { Profiles } from '../client/profile-service';
+import { Mandates } from '@/services/client/mandates-legacy-service';
 
 export async function getProfileLastMandate(params: {
-  profileId: Profiles["Row"]["profile_id"];
-  lastProfileMandateId: Profiles["Row"]["last_mandate_id"];
+  profileId: Profiles['Row']['profile_id'];
+  lastProfileMandateId: Profiles['Row']['last_mandate_id'];
 }) {
   const supabase = createClient();
 
   if (!params.profileId || !params.lastProfileMandateId) {
-    console.warn("Unable to retrieve mandate: missing params");
+    console.warn('Unable to retrieve mandate: missing params');
     return;
   }
 
   const { data, error, status } = await supabase //
-    .from("mandates")
-    .select("*")
+    .from('mandates')
+    .select('*')
     .match({ profile_id: params.profileId, id: params.lastProfileMandateId })
     .single();
 
@@ -23,23 +23,23 @@ export async function getProfileLastMandate(params: {
     console.warn(error);
   }
 
-  return data as Mandates["Row"];
+  return data as Mandates['Row'];
 }
 
 export async function getProfileLastUnsignedMandate(params: {
-  profileId: Profiles["Row"]["profile_id"];
-  lastProfileMandateId: Profiles["Row"]["last_mandate_id"];
+  profileId: Profiles['Row']['profile_id'];
+  lastProfileMandateId: Profiles['Row']['last_mandate_id'];
 }) {
   const supabase = createClient();
 
   if (!params.profileId || !params.lastProfileMandateId) {
-    console.warn("Unable to retrieve mandate: missing params");
+    console.warn('Unable to retrieve mandate: missing params');
     return;
   }
 
   const { data, error, status } = await supabase //
-    .from("mandates")
-    .select("*")
+    .from('mandates')
+    .select('*')
     .match({ profile_id: params.profileId, id: params.lastProfileMandateId, signed: false });
 
   const lastProfileUnsignedMandate = data[0] ? data[0] : null;
@@ -49,19 +49,19 @@ export async function getProfileLastUnsignedMandate(params: {
   }
 
   // return data as Mandates["Row"][];
-  return lastProfileUnsignedMandate as Mandates["Row"];
+  return lastProfileUnsignedMandate as Mandates['Row'];
 }
 
 export async function createMandate(params: { profileId: string }) {
   const supabase = createClient();
 
   if (!params.profileId) {
-    console.warn("Unable to create mandates: Missing params");
+    console.warn('Unable to create mandates: Missing params');
     return;
   }
 
   const { data, error, status } = await supabase //
-    .from("mandates")
+    .from('mandates')
     .insert({
       profile_id: params.profileId,
     })
@@ -73,18 +73,18 @@ export async function createMandate(params: { profileId: string }) {
     throw error;
   }
 
-  return data as Mandates["Row"];
+  return data as Mandates['Row'];
 }
 
 export async function getUserSignedMandatesWithProperties(params: { userId: string }) {
   const supabase = createClient();
 
   if (!params.userId) {
-    console.warn("Unable to retrieve mandates: missing params");
+    console.warn('Unable to retrieve mandates: missing params');
     return;
   }
 
-  const { data, error, status } = await supabase.rpc("get_signed_mandates_with_properties", {
+  const { data, error, status } = await supabase.rpc('get_signed_mandates_with_properties', {
     p_profile_id: params.userId,
   });
   // .order("created_at", { ascending: false });
@@ -93,5 +93,5 @@ export async function getUserSignedMandatesWithProperties(params: { userId: stri
     console.warn(error);
   }
 
-  return data as Mandates["Row"][];
+  return data;
 }
