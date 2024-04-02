@@ -425,29 +425,6 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
     }
   }
 
-  async function test() {
-    const data = await downloadDocument({ documentId: 'sMbVP33be464cLT8T5XkVZ' });
-    const bufferData = Buffer.from(data, 'base64');
-    const file = new File(
-      [bufferData], //
-      `mandate-${new Date().toISOString()}.pdf`,
-      { type: 'application/pdf' },
-    );
-
-    console.log('TEST', { data, bufferData, file });
-    console.log('%c[OnboardingMandateModal] _saveSignedMandate() downloaded document', 'color: lightgreen');
-
-    // Upload/save signed document to storage /properties/{property_id}/mandates/{mandate_id}/signed-document.pdf
-    console.log('%c[OnboardingMandateModal] _saveSignedMandate() uploading document', 'color: lightgreen');
-    const uploadedPath = await uploadMandateDocument({
-      profileId: currentProfile.profile_id,
-      propertyId: 123456789,
-      file,
-    });
-
-    console.log('%c[OnboardingMandateModal] _saveSignedMandate() uploaded document', 'color: lightgreen', uploadedPath);
-  }
-
   return (
     <div
       className={cn('absolute h-screen w-screen items-center justify-center', show ? 'flex' : 'hidden')}
