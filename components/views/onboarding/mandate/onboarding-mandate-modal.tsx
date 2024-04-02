@@ -425,6 +425,16 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
     }
   }
 
+  if (!PANDADOC_ORGANIZATION_EMAIL) {
+    console.error('[OnboardingMandateModal] PANDADOC_ORGANIZATION_EMAIL not set');
+  }
+  if (!SUBSCRIPTION_TEMPLATE_ID) {
+    console.error('[OnboardingMandateModal] SUBSCRIPTION_TEMPLATE_ID not set');
+  }
+  if (!SIGNATURE_REQUEST_COMPLETE_DEBOUNCE_TIME) {
+    console.error('[OnboardingMandateModal] SIGNATURE_REQUEST_COMPLETE_DEBOUNCE_TIME not set');
+  }
+
   return (
     <div
       className={cn('absolute h-screen w-screen items-center justify-center', show ? 'flex' : 'hidden')}
