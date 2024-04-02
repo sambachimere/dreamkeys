@@ -147,6 +147,7 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
         (currentMandate?.mandate_metadata as MandateMetadata)?.document_id ||
         (await _createMandateDocument()).documentId;
       if (!documentId) {
+        toast.error('Une erreur est survenue lors de initialisation du mandat');
         throw new Error('[OnboardingMandateModal] _initiateSignatureRequest(); Failed to create mandate document');
       }
 
@@ -167,6 +168,9 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
       ]);
 
       if (!sessionId) {
+        toast.error(
+          'Une erreur est survenue lors de la création de la session de signature, veuillez reessayer plus tard.',
+        );
         throw new Error('[OnboardingMandateModal] _initiateSignatureRequest(); Failed to create signing session');
       }
 

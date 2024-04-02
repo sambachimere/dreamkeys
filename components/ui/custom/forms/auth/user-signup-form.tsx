@@ -259,6 +259,7 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
             <Button
               disabled={isLoading || !isConditionAccepted || !form.formState.isValid}
               className="text-md rounded-[11px] bg-pinkDK py-6 hover:bg-pinkDK"
+              type="submit"
             >
               {isLoading && <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />}
               Créer un compte
