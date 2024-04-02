@@ -441,7 +441,7 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
       onClick={() => setShow?.(false)}
     >
       <div
-        className="owner-property-mandate relative z-50 flex h-[95vh] flex-col gap-4 overflow-hidden rounded-3xl  bg-white p-4 shadow-shadowCardDK md:w-[85vw]"
+        className="owner-property-mandate relative z-50 flex h-[95svh] w-[90vw] flex-col gap-4 overflow-hidden rounded-3xl bg-white p-4 shadow-shadowCardDK md:h-[95vh] md:w-[85vw]"
         onClick={(e) => e.stopPropagation()}
       >
         {isLoading && (
