@@ -13,6 +13,7 @@ import { useForm } from 'react-hook-form';
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
 import { createClient } from '@/lib/supabase/client';
 import { UserTypes } from '@/types/database/UserTypes';
+import toast from 'react-hot-toast';
 
 const formSchema = z.object({
   firstname: z.string().min(1, { message: 'Ce champ est requis' }),
@@ -49,8 +50,6 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
       router.push('/sign-up/next');
     }
 
-    console.log('values', values);
-
     const { data, error } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
@@ -67,11 +66,10 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
     });
 
     if (error) {
+      toast.error('Une erreur est survenue lors de la creation du compte. Veuillez réessayer plus tard.');
       console.error('[onSignUpSubmit] Error', error);
       return;
     }
-
-    console.log('[onSignUpSubmit] data', data);
 
     if (data) {
       router.push('/user');
