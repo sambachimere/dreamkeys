@@ -6,7 +6,7 @@ import DreamkeysLogoWithoutBG from '@/public/logos/logo-no-bg.png';
 const navigation = {
   main: [
     { name: 'Blog', href: '/blog' },
-    { name: 'À propos', href: '/a-propos' },
+    // { name: 'À propos', href: '/a-propos' },
     { name: 'Gestion locative', href: '/gestion-locative' },
     { name: 'Mentions légales', href: '/conditions-generales-utilisation' },
     {
@@ -85,24 +85,14 @@ export function AlternateFooter() {
       <div className="mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8">
         <div className="mb-12 flex items-center justify-center">
           <Link href="/" className="flex h-8 shrink-0 items-center">
-            <Image
-              src={DreamkeysLogoWithoutBG}
-              alt="Logo DreamKeys"
-              className="w-52 lg:w-72"
-            />
+            <Image src={DreamkeysLogoWithoutBG} alt="Logo DreamKeys" className="w-52 lg:w-72" />
           </Link>
         </div>
 
-        <nav
-          className="-mb-6 columns-2 sm:flex sm:justify-center sm:space-x-12"
-          aria-label="Footer"
-        >
+        <nav className="-mb-6 columns-2 sm:flex sm:justify-center sm:space-x-12" aria-label="Footer">
           {navigation.main.map((item) => (
             <div key={item.name} className="pb-6">
-              <a
-                href={item.href}
-                className="text-sm leading-6 text-gray-600 hover:text-gray-900"
-              >
+              <a href={item.href} className="text-sm leading-6 text-gray-600 hover:text-gray-900">
                 {item.name}
               </a>
             </div>
@@ -110,21 +100,16 @@ export function AlternateFooter() {
         </nav>
         <div className="mt-10 flex justify-center space-x-10">
           {navigation.social.map((item) => (
-            <a
-              key={item.name}
-              href={item.href}
-              className="text-gray-400 hover:text-gray-500"
-            >
+            <a key={item.name} href={item.href} className="text-gray-400 hover:text-gray-500">
               <span className="sr-only">{item.name}</span>
               <item.icon className="h-6 w-6" aria-hidden="true" />
             </a>
           ))}
         </div>
         <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-5 text-gray-500">
-          &copy; DreamKeys, professionnel de l'immobilier titulaire de la carte
-          professionnelle n°xxxxxxx portant les mentions 'Transaction sur
-          Immeubles et fonds de commerce' et 'Gestion Immobilière' délivrée par
-          la CCI de Paris Île-de-France
+          &copy; DreamKeys, professionnel de l'immobilier titulaire de la carte professionnelle n°xxxxxxx portant les
+          mentions 'Transaction sur Immeubles et fonds de commerce' et 'Gestion Immobilière' délivrée par la CCI de
+          Paris Île-de-France
         </p>
       </div>
     </footer>

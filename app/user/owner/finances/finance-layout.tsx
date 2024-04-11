@@ -1,23 +1,23 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { classNames } from "@/lib/classNames";
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { classNames } from '@/lib/classNames';
 
 export function FinanceLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const financeRoutes = [
     {
-      label: "Récapitulatif",
-      href: "/user/owner/finances",
+      label: 'Récapitulatif',
+      href: '/user/owner/finances',
     },
     {
-      label: "Virements reçus",
-      href: "/user/owner/finances/received-transfers",
+      label: 'Virements reçus',
+      href: '/user/owner/finances/received-transfers',
     },
     {
-      label: "Prélèvements",
-      href: "/user/owner/finances/levies",
+      label: 'Prélèvements',
+      href: '/user/owner/finances/levies',
     },
   ];
 
@@ -31,8 +31,8 @@ export function FinanceLayout({ children }: { children: React.ReactNode }) {
             <Link
               href={route.href}
               className={classNames(
-                "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
-                pathname === route.href ? "border-greenDK text-greenDK" : "border-transparent hover:border-gray-200",
+                'border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg',
+                pathname === route.href ? 'border-greenDK text-greenDK' : 'border-transparent hover:border-gray-200',
               )}
             >
               {route.label}

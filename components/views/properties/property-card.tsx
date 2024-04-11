@@ -25,6 +25,7 @@ import { formatDate } from '@/lib/utils';
 
 import ProprietyCreationInProgress from '@/public/images/propriety-creation-in-progress.png';
 import { Profiles } from '@/services/client/profile-service';
+import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 
 export type PropertyCardProps = {
   property: PropertiesWithAllRelations;
@@ -147,7 +148,16 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
               <div className="flex items-center gap-6">
                 <HomeIcon className="w-5" />
                 <p className="text-md">
-                  T{property.number_of_rooms} - {property.furnished}
+                  {property.number_of_rooms
+                    ? property.number_of_rooms === '1'
+                      ? 'Studio'
+                      : 'T' + property.number_of_rooms + ' -'
+                    : null}{' '}
+                  {property.furnished
+                    ? property.furnished === PropertyStates.FURNISHED
+                      ? 'Meublé'
+                      : 'Non meublé'
+                    : null}
                 </p>
               </div>
               <div className="flex items-start gap-6">
@@ -193,7 +203,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
           ) : null} */}
         </div>
 
-        <div className="flex h-full flex-col justify-between gap-4 border-blackDK text-blackDK sm:w-2/3 sm:border-l sm:pl-6 md:pl-10 xl:w-2/3">
+        <div className="flex h-full flex-col justify-between gap-4 border-blackDK text-blackDK sm:w-2/3 sm:pl-6 md:pl-10 xl:w-2/3">
           <h2 className="text-center text-xl font-semibold lg:text-2xl">Statut du logement</h2>
           {property.is_rented ? (
             <>

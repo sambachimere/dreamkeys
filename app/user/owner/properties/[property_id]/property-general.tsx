@@ -1,21 +1,27 @@
-"use client";
+'use client';
 
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { formatDate, calculateAge } from "@/lib/utils";
-import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, HomeModernIcon, XCircleIcon } from "@heroicons/react/24/outline";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { PropertiesWithAllRelations } from "@/services/client/properties-service";
-import { InfosStatusBadge } from "../../../../../components/views/properties/infos-status-badge";
+import { InfosStatus, getPropertyInfosStatus } from '@/lib/properties/properties-utils';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { formatDate, calculateAge } from '@/lib/utils';
+import {
+  ChevronRightIcon,
+  ClockIcon,
+  ExclamationCircleIcon,
+  HomeModernIcon,
+  XCircleIcon,
+} from '@heroicons/react/24/outline';
+import Link from 'next/link';
+import { useEffect, useState } from 'react';
+import { PropertiesWithAllRelations } from '@/services/client/properties-service';
+import { InfosStatusBadge } from '../../../../../components/views/properties/infos-status-badge';
 import {
   DocumentStatus,
   getDocumentStatusCount,
   getPropertyDocumentsHighestStatus,
   getPropertyDocumentsStatusMap,
-} from "@/lib/PropertiesDocumentsUtils";
-import { useRouter } from "next/navigation";
-import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
+} from '@/lib/PropertiesDocumentsUtils';
+import { useRouter } from 'next/navigation';
+import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
 
 export function PropertyGeneral({ property, validatedApplication }: { property: any; validatedApplication?: any }) {
   // const router = useRouter();
@@ -54,7 +60,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
 
   function getCurrentPropertyDocumentsStatus(property: PropertiesWithAllRelations) {
     if (!property?.properties_documents?.[0]) {
-      console.warn("No property document found");
+      console.warn('No property document found');
       return;
     }
 

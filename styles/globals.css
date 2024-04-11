@@ -1,4 +1,4 @@
-@import "./embla.css";
+@import './embla.css';
 
 @tailwind base;
 @tailwind components;
@@ -94,8 +94,8 @@
 }
 
 html {
-  font-family: "Roboto", sans-serif;
-  color: #646464;
+  font-family: 'Roboto', sans-serif;
+  color: #222222;
 }
 
 /* Hide scrollbar for Chrome, Safari and Opera */

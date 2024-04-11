@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import Link from "next/link";
-import { ChevronRightIcon } from "@heroicons/react/20/solid";
-import { Cog6ToothIcon } from "@heroicons/react/24/outline";
-import { usePathname } from "next/navigation";
-import { classNames } from "@/lib/classNames";
+import Link from 'next/link';
+import { ChevronRightIcon } from '@heroicons/react/20/solid';
+import { Cog6ToothIcon } from '@heroicons/react/24/outline';
+import { usePathname } from 'next/navigation';
+import { classNames } from '@/lib/classNames';
 
 export const PropertyLayout = ({ children, properties, property }) => {
   const pathname = usePathname();
@@ -15,11 +15,11 @@ export const PropertyLayout = ({ children, properties, property }) => {
   }
 
   return (
-    <div className="m-4">
+    <div className="m-4 text-blackDK">
       <div>
         <div className="flex flex-col items-center justify-between md:flex-row">
           <div className="flex flex-col gap-2">
-            <h2 className="text-2xl md:text-3xl">Détails de ma propriété</h2>
+            <h2 className="text-2xl font-semibold md:text-3xl">Détails de ma propriété</h2>
             <div className="flex flex-wrap items-center">
               {numberOfProperties > 1 && (
                 <>
@@ -32,7 +32,7 @@ export const PropertyLayout = ({ children, properties, property }) => {
               <h2 className="text-md text-greenDK sm:text-2xl">{property?.address}</h2>
             </div>
             <h3 className="tex-md sm:text-2xl">
-              {property?.surface} m² - {displayNumberOfRooms()} - {property?.furnished ? "Meublé" : "Non meublé"} -{" "}
+              {property?.surface} m² - {displayNumberOfRooms()} - {property?.furnished ? 'Meublé' : 'Non meublé'} -{' '}
               {property?.rent}€ / mois
             </h3>
           </div>
@@ -53,10 +53,10 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property?.property_id}`}
             className={classNames(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
+              'border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg',
               pathname === `/user/owner/properties/${property.property_id}`
-                ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200",
+                ? 'border-greenDK text-greenDK'
+                : 'border-transparent hover:border-gray-200',
             )}
           >
             Général
@@ -64,10 +64,10 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property.property_id}/supporting-documents`}
             className={classNames(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
+              'border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg',
               pathname === `/user/owner/properties/${property.property_id}/supporting-documents`
-                ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200",
+                ? 'border-greenDK text-greenDK'
+                : 'border-transparent hover:border-gray-200',
             )}
           >
             Justificatifs
@@ -75,10 +75,10 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property.property_id}/finances`}
             className={classNames(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
+              'border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg',
               pathname === `/user/owner/properties/${property.property_id}/finances`
-                ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200",
+                ? 'border-greenDK text-greenDK'
+                : 'border-transparent hover:border-gray-200',
             )}
           >
             Finances
@@ -86,10 +86,10 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property.property_id}/documents`}
             className={classNames(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
+              'border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg',
               pathname === `/user/owner/properties/${property.property_id}/documents`
-                ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200",
+                ? 'border-greenDK text-greenDK'
+                : 'border-transparent hover:border-gray-200',
             )}
           >
             Documents

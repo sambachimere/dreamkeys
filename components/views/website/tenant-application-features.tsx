@@ -50,7 +50,7 @@ export function TenantApplicationFeatures() {
     } else if (applicationFeatures.application) {
       return (
         <Image
-          src="/images/application-2.svg"
+          src="/images/application.svg"
           width="500"
           height="300"
           alt="Tenant feature - application"
@@ -86,50 +86,40 @@ export function TenantApplicationFeatures() {
       <div className="flex flex-col justify-between gap-5 rounded-[50px] bg-white p-5 drop-shadow-sm">
         <Button
           className={`${
-            applicationFeatures.virtualTour
-              ? 'bg-blackDK text-white'
-              : 'text-blackDK bg-white'
-          } hover:bg-blackDK h-full w-full rounded-full py-5 hover:text-white md:text-xl lg:py-2`}
+            applicationFeatures.virtualTour ? 'bg-blackDK text-white' : 'bg-white text-blackDK'
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick('virtualTour')}
         >
           Visite virtuelle 100% immersive
         </Button>
         <Button
           className={`${
-            applicationFeatures.secureFile
-              ? 'bg-blackDK text-white'
-              : 'text-blackDK bg-white'
-          } hover:bg-blackDK h-full w-full rounded-full py-5 hover:text-white md:text-xl lg:py-2`}
+            applicationFeatures.secureFile ? 'bg-blackDK text-white' : 'bg-white text-blackDK'
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick('secureFile')}
         >
           Un dossier sécurisé
         </Button>
         <Button
           className={`${
-            applicationFeatures.application
-              ? 'bg-blackDK text-white'
-              : 'text-blackDK bg-white'
-          } hover:bg-blackDK h-full w-full rounded-full py-5 hover:text-white md:text-xl lg:py-2`}
+            applicationFeatures.application ? 'bg-blackDK text-white' : 'bg-white text-blackDK'
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick('application')}
         >
           Candidature en un clic
         </Button>
         <Button
           className={`${
-            applicationFeatures.onlineWorkTracking
-              ? 'bg-blackDK text-white'
-              : 'text-blackDK bg-white'
-          } hover:bg-blackDK h-full w-full rounded-full py-5 hover:text-white md:text-xl lg:py-2`}
+            applicationFeatures.onlineWorkTracking ? 'bg-blackDK text-white' : 'bg-white text-blackDK'
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick('onlineWorkTracking')}
         >
           Suivi des travaux en ligne
         </Button>
         <Button
           className={`${
-            applicationFeatures.assistance
-              ? 'bg-blackDK text-white'
-              : 'text-blackDK bg-white'
-          } hover:bg-blackDK h-full w-full rounded-full py-5 hover:text-white md:text-xl lg:py-2`}
+            applicationFeatures.assistance ? 'bg-blackDK text-white' : 'bg-white text-blackDK'
+          } h-full w-full rounded-full py-5 hover:bg-blackDK hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick('assistance')}
         >
           Une assistance 7/7j
