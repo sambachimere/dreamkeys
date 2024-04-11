@@ -1,5 +1,5 @@
-import { getPropertiesWithApplicationsSummaries } from "@/services/admin/application-service";
-import { AdminPropertyWithApplicationsCard } from "@/app/(admin)/admin/dashboard/applications/admin-property-with-applications-card";
+import { getPropertiesWithApplicationsSummaries } from '@/services/admin/application-service';
+import { AdminPropertyWithApplicationsCard } from '@/app/(admin)/admin/dashboard/applications/admin-property-with-applications-card';
 
 export default async function Page() {
   const propertiesWithApplicationsSummaries = await getPropertiesWithApplicationsSummaries();
@@ -19,7 +19,10 @@ export default async function Page() {
           </div>
         ) : (
           propertiesWithApplicationsSummaries.map((propertyWithApplication) => (
-            <AdminPropertyWithApplicationsCard key={propertyWithApplication.property_id} property={propertyWithApplication} />
+            <AdminPropertyWithApplicationsCard
+              key={propertyWithApplication.property_id}
+              property={propertyWithApplication}
+            />
           ))
         )}
       </div>
