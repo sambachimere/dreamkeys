@@ -1,8 +1,47 @@
-import Image from 'next/image';
+import Link from 'next/link';
+import { Suspense } from 'react';
+
+import Avatar from '@/components/views/website/blog/avatar';
+import CoverImage from '@/components/views/website/blog/cover-image';
+import MoreArticles from '@/components/views/website/blog/more-articles';
+
+import { sanityFetch } from '@/sanity/lib/fetch';
+import { HeroQueryResponse, Post, SettingsQueryResponse, heroQuery, settingsQuery } from '@/sanity/lib/queries';
 
 import { ProvenSuccess } from '@/components/views/website/proven-success';
 
-export default function Page() {
+function HeroPost({
+  title,
+  slug,
+  excerpt,
+  coverImage,
+  date,
+  author,
+}: Pick<Post, 'title' | 'coverImage' | 'date' | 'excerpt' | 'author' | 'slug'>) {
+  return (
+    <Link href={`/blog/${slug}`}>
+      <article className="block rounded-[3.875rem] px-4 sm:border sm:border-gray-200 sm:bg-gray-100 sm:p-12 dark:sm:border-gray-800 sm:dark:bg-gray-800/50 md:py-12">
+        <CoverImage image={coverImage} priority />
+        <div className="mt-8">
+          <h2 className="text-2xl font-bold text-gray-800 dark:text-white md:text-3xl">{title}</h2>
+          {excerpt && <p className="mt-4 text-gray-700 dark:text-gray-300">{excerpt}</p>}
+          <div className="mt-8">{author && <Avatar name={author.name} picture={author.picture} />}</div>
+        </div>
+      </article>
+    </Link>
+  );
+}
+
+export default async function Page() {
+  const [settings, heroPost] = await Promise.all([
+    sanityFetch<SettingsQueryResponse>({
+      query: settingsQuery,
+    }),
+    sanityFetch<HeroQueryResponse>({ query: heroQuery }),
+  ]);
+
+  // console.log('hero post: ', heroPost);
+
   return (
     <div className="pt-header md:pt-20">
       <section className="overflow-x-hidden">
@@ -161,45 +200,16 @@ export default function Page() {
                   </a>
                 </div>
               </div> */}
-              <div className="">
-                <a
-                  href="/blog/article-title"
-                  className="block rounded-[3.875rem] px-4 sm:border sm:border-gray-200 sm:bg-gray-100 sm:p-12 dark:sm:border-gray-800 sm:dark:bg-gray-800/50 md:py-12"
-                >
-                  <img
-                    className="rounded-3xl"
-                    src="./../images/blog/blog-cover2.webp"
-                    alt="blog cover"
-                    width="1556"
-                    height="778"
-                  />
-                  <div className="mt-8">
-                    <h2 className="text-2xl font-bold text-gray-800 dark:text-white md:text-3xl">
-                      Quam culpa, quia recusandae voluptatum tempora dolor quos facere exercitationem.
-                    </h2>
-                    <p className="mt-4 text-gray-700 dark:text-gray-300">
-                      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eaque, culpa expedita repellat minima
-                      adipisci voluptate alias nesciunt consequatur officia magni a architecto nisi tenetur sapiente
-                      dolore, porro deserunt perferendis accusantium!
-                    </p>
-
-                    <div className="mt-8 flex items-center gap-4">
-                      <img
-                        className="h-10 w-10 rounded-full"
-                        src="./../images/avatars/avatar-2.webp"
-                        alt="user avatar"
-                        width="200"
-                        height="200"
-                        loading="lazy"
-                      />
-                      <div>
-                        <h3 className="leading-0 text-lg font-medium text-gray-700 dark:text-white">Randy Doe</h3>
-                        <p className="leading-0 -mt-0.5 text-sm text-gray-500 dark:text-gray-400">Backend dev</p>
-                      </div>
-                    </div>
-                  </div>
-                </a>
-              </div>
+              {heroPost ? (
+                <HeroPost
+                  title={heroPost.title}
+                  slug={heroPost.slug}
+                  coverImage={heroPost.coverImage}
+                  excerpt={heroPost.excerpt}
+                  date={heroPost.date}
+                  author={heroPost.author}
+                />
+              ) : null}
             </div>
           </div>
         </div>
@@ -207,7 +217,14 @@ export default function Page() {
 
       <section className="mb-10 mt-32 md:mb-20">
         <div className="mx-auto px-4 sm:px-12 xl:max-w-6xl xl:px-0">
-          <div className="grid gap-y-20 md:grid-cols-2 md:gap-x-6 lg:gap-x-12">
+          {heroPost?._id && (
+            <aside>
+              <Suspense>
+                <MoreArticles skip={heroPost._id} limit={100} />
+              </Suspense>
+            </aside>
+          )}
+          {/* <div className="grid gap-y-20 md:grid-cols-2 md:gap-x-6 lg:gap-x-12">
             <div>
               <a href="/blog/article-title" className="group block">
                 <img
@@ -350,7 +367,7 @@ export default function Page() {
                 </div>
               </a>
             </div>
-          </div>
+          </div> */}
           {/* <div className="mt-20 grid gap-y-20 md:grid-cols-2 md:gap-x-6 xl:grid-cols-3">
             <div>
               <a href="/blog/article-title" className="group block">
