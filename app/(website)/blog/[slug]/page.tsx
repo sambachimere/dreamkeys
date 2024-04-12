@@ -1,14 +1,77 @@
-export default function Page() {
+import type { Metadata, ResolvingMetadata } from 'next';
+import { groq } from 'next-sanity';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
+
+import Avatar from '@/components/views/website/blog/avatar';
+import CoverImage from '@/components/views/website/blog/cover-image';
+import PortableText from '@/components/views/website/blog/portable-text';
+
+import { sanityFetch } from '@/sanity/lib/fetch';
+import { PostQueryResponse, SettingsQueryResponse, postQuery, settingsQuery } from '@/sanity/lib/queries';
+import { resolveOpenGraphImage } from '@/sanity/lib/utils';
+import { truncateSentence } from '@/lib/utils';
+import { MoreStoriesQueryResponse, moreStoriesQuery } from '@/sanity/lib/queries';
+import { format } from 'date-fns';
+import { fr } from 'date-fns/locale';
+
+type Props = {
+  params: { slug: string };
+};
+
+export async function generateStaticParams() {
+  return sanityFetch<{ slug: string }[]>({
+    query: groq`*[_type == "post" && defined(slug.current)]{"slug": slug.current}`,
+    perspective: 'published',
+    stega: false,
+  });
+}
+
+export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
+  const post = await sanityFetch<PostQueryResponse>({
+    query: postQuery,
+    params,
+    stega: false,
+  });
+  const previousImages = (await parent).openGraph?.images || [];
+  const ogImage = resolveOpenGraphImage(post?.coverImage);
+
+  return {
+    authors: post?.author?.name ? [{ name: post?.author?.name }] : [],
+    title: post?.title,
+    description: post?.excerpt,
+    openGraph: {
+      images: ogImage ? [ogImage, ...previousImages] : previousImages,
+    },
+  } satisfies Metadata;
+}
+
+export default async function Page({ params }: Props) {
+  const [post, settings] = await Promise.all([
+    sanityFetch<PostQueryResponse>({
+      query: postQuery,
+      params,
+    }),
+    sanityFetch<SettingsQueryResponse>({
+      query: settingsQuery,
+    }),
+  ]);
+
+  if (!post?._id) {
+    return notFound();
+  }
+
   return (
     <div className="pt-header md:pt-32">
       <div className="overflow-x-hidden border-b border-gray-100 dark:border-gray-800">
         <div className="mx-auto px-4 sm:px-12 xl:max-w-6xl xl:px-0">
           <div className="z-10">
             <h1 className="relative text-center text-4xl font-bold text-gray-900 dark:text-white sm:text-5xl md:text-6xl xl:mx-auto xl:w-4/5">
-              Labore non impedit officia quod, ducimus quasi sed culpa saepe blanditiis hic omnis rerum!
+              {post.title}
             </h1>
             <div className="mt-12 flex flex-wrap items-center justify-center gap-6 sm:mt-16 lg:mt-20">
-              <div className="flex h-12 w-12 rounded-xl border border-primary/20 bg-white shadow-md shadow-primary/10 dark:border-gray-700 dark:bg-gray-800">
+              {/* <div className="flex h-12 w-12 rounded-xl border border-primary/20 bg-white shadow-md shadow-primary/10 dark:border-gray-700 dark:bg-gray-800">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -23,31 +86,12 @@ export default function Page() {
                   />
                   <path d="M3 18.4v-2.796a4.3 4.3 0 00.713.31A26.226 26.226 0 0012 17.25c2.892 0 5.68-.468 8.287-1.335.252-.084.49-.189.713-.311V18.4c0 1.452-1.047 2.728-2.523 2.923-2.12.282-4.282.427-6.477.427a49.19 49.19 0 01-6.477-.427C4.047 21.128 3 19.852 3 18.4z" />
                 </svg>
-              </div>
-              <div className="flex items-center gap-4">
-                <img
-                  className="h-10 w-10 rounded-full"
-                  src="./../images/avatars/avatar-2.webp"
-                  alt="user avatar"
-                  width="200"
-                  height="200"
-                  loading="lazy"
-                />
-                <div>
-                  <h2 className="leading-0 text-lg font-medium text-gray-700 dark:text-white">Randy Doe</h2>
-                  <p className="leading-0 -mt-0.5 text-sm text-gray-500 dark:text-gray-400">22.11.2022</p>
-                </div>
-              </div>
+              </div> */}
+              {post.author && <Avatar name={post.author.name} picture={post.author.picture} />}
             </div>
           </div>
           <div className="-mx-4 mt-12 sm:-mx-12 sm:mt-16 md:mx-0 md:mt-20">
-            <img
-              className="md:rounded-3xl"
-              src="./../images/blog/blog-cover2.webp"
-              alt="blog cover"
-              width="1556"
-              height="778"
-            />
+            <CoverImage image={post.coverImage} priority className="rounded-none md:rounded-3xl" />
             <div className="flex items-center justify-center gap-4 py-6">
               <span className="font-medium text-gray-500 dark:text-gray-400">Share on :</span>
               <a
@@ -86,7 +130,9 @@ export default function Page() {
           </div>
           <div className="-mx-4 border-y border-gray-100 dark:border-gray-800 sm:-mx-12 lg:mx-0">
             <div className="mx-auto max-w-3xl space-y-12 px-4 py-12 text-gray-600 dark:text-gray-400 sm:px-12 xl:px-0">
-              <div className="space-y-4">
+              {post.content?.length && <PortableText className="space-y-5" value={post.content} />}
+
+              {/* <div className="space-y-4">
                 <p>
                   Lorem ipsum dolor sit amet consectetur adipisicing elit. Rem ducimus corporis dolores dolorem voluptas
                   expedita, nulla explicabo qui aliquid facilis quam, facere voluptatem accusantium minus recusandae,
@@ -98,7 +144,6 @@ export default function Page() {
                   exercitationem ipsam alias impedit.
                 </p>
               </div>
-
               <div className="space-y-6">
                 <h2 className="text-2xl font-bold text-gray-800 dark:text-white md:text-3xl">
                   Consectetur adipisicing elit. Rem ducimus corporis
@@ -121,7 +166,6 @@ export default function Page() {
                   </p>
                 </div>
               </div>
-
               <div className="space-y-6">
                 <h2 className="text-2xl font-bold text-gray-800 dark:text-white md:text-3xl">Rem ducimus corporis</h2>
                 <div className="space-y-4">
@@ -152,7 +196,6 @@ export default function Page() {
                   height="778"
                 />
               </div>
-
               <div className="space-y-6">
                 <h2 className="text-2xl font-bold text-gray-800 dark:text-white md:text-3xl">Our New Design System</h2>
                 <div className="space-y-4">
@@ -189,7 +232,6 @@ export default function Page() {
                   </p>
                 </div>
               </div>
-
               <div className="space-y-6">
                 <h2 className="text-2xl font-bold text-gray-800 dark:text-white md:text-3xl">Conclusion</h2>
                 <div className="space-y-4">
@@ -204,11 +246,13 @@ export default function Page() {
                     harum nam repellendus deleniti odio.
                   </p>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
           <div className="border-b border-gray-100 py-20 dark:border-gray-800">
-            <h3 className="text-center text-2xl font-semibold text-gray-800 dark:text-white">Don't miss an article</h3>
+            <h3 className="text-center text-2xl font-semibold text-gray-800 dark:text-white">
+              Ne ratez pas un article
+            </h3>
             <form
               action=""
               method="post"
@@ -259,8 +303,13 @@ export default function Page() {
           </div>
 
           <div className="mx-auto py-20 lg:w-3/5">
-            <h3 className="text-center text-2xl font-semibold text-gray-800 dark:text-white">Next article</h3>
+            <h3 className="text-center text-2xl font-semibold text-gray-800 dark:text-white">Prochain article</h3>
             <div className="mt-8">
+              <Suspense>
+                <MoreArticles skip={post._id} limit={1} />
+              </Suspense>
+            </div>
+            {/* <div className="mt-8">
               <a href="./blog_single.html">
                 <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-2xl shadow-gray-600/10 dark:border-gray-700 dark:bg-gray-800 dark:shadow-none sm:grid sm:grid-cols-3 sm:gap-8 sm:p-8">
                   <img
@@ -294,7 +343,7 @@ export default function Page() {
                   </div>
                 </div>
               </a>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
@@ -374,5 +423,46 @@ export default function Page() {
         </div>
       </div> */}
     </div>
+  );
+}
+
+async function MoreArticles(params: { skip: string; limit: number }) {
+  const data = await sanityFetch<MoreStoriesQueryResponse>({
+    query: moreStoriesQuery,
+    params,
+  });
+
+  return (
+    <>
+      {data?.map((post) => {
+        const { _id, title, slug, coverImage, excerpt, author } = post;
+        return (
+          <Link href={`/blog/${slug}`} className="group block">
+            <article
+              key={_id}
+              className="rounded-3xl border border-gray-100 bg-white p-6 shadow-2xl shadow-gray-600/10 dark:border-gray-700 dark:bg-gray-800 dark:shadow-none sm:grid sm:grid-cols-3 sm:gap-8 sm:p-8"
+            >
+              <CoverImage
+                image={coverImage}
+                priority={false}
+                className="h-56 w-full rounded-lg object-cover object-top transition duration-500 group-hover:scale-105 sm:col-span-1 sm:h-full"
+              />
+
+              <div className="sm:col-span-2 sm:p-2 sm:pl-0">
+                <time
+                  className="mb-2 mt-4 inline-block font-medium text-gray-400 dark:text-gray-500 sm:mt-0"
+                  dateTime={post.date}
+                >
+                  {format(new Date(post.date), 'PPP', { locale: fr })}
+                </time>
+                <h3 className="text-2xl font-bold text-gray-800 dark:text-white">{truncateSentence(title, 65)}</h3>
+                {excerpt && <p className="my-6 text-gray-600 dark:text-gray-300">{truncateSentence(excerpt, 90)}</p>}
+                <div className="mt-8">{author && <Avatar name={author.name} picture={author.picture} />}</div>
+              </div>
+            </article>
+          </Link>
+        );
+      })}
+    </>
   );
 }
