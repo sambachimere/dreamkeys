@@ -9,9 +9,9 @@ export type OnboardingLayoutProps = {
 export default async function OnboardingLayout({ children }: OnboardingLayoutProps) {
   const supabase = createClient();
   const { data } = await supabase.auth.getSession();
-  console.log('session', data.session.user);
+  // console.log('session', data.session?.user); // DEBUG
 
-  const user = await getProfileByUserId({ userId: data.session.user.id });
+  const user = await getProfileByUserId({ userId: data.session?.user?.id });
 
   // if user is not logged in, redirect to login page
   if (!user) {

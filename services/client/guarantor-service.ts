@@ -92,7 +92,12 @@ export async function getGuarantor(params: { guarantorId: Guarantors["Row"]["gua
 
 export async function createGuarantor(params: { guarantor: Guarantors["Insert"] }) {
   if (!params.guarantor) {
-    console.warn("No guarantor to create");
+    console.error("No guarantor to create");
+    return;
+  }
+
+  if (!params.guarantor.tenant_id) {
+    console.error("Unable to create guarantor: Missing tenant_id");
     return;
   }
 
@@ -101,9 +106,6 @@ export async function createGuarantor(params: { guarantor: Guarantors["Insert"] 
     .insert({ ...params.guarantor })
     .select()
     .single();
-
-  console.log("createGuarantor -> data", data);
-  console.log("createGuarantor -> error", error);
 
   if (error && status !== 406) {
     console.warn(error);

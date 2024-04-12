@@ -1,15 +1,15 @@
 'use client';
 
+import 'leaflet/dist/leaflet.css';
+
 import { cn } from '@/lib/utils';
 import { useEffect, useRef, useState } from 'react';
 import { MapContainer, Marker, TileLayer } from 'react-leaflet';
 
-import 'leaflet/dist/leaflet.css';
 import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
-import { Lookup, LookupResultType } from '@/types/lib/HERE/lookup';
+import { Lookup } from '@/types/lib/HERE/lookup';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
 import { PropertyGeoCoords } from '@/types/database/Properties/PropertyGeoCoords';
-import { TSXMarker } from '@/components/ui/custom/map/tsx-marker';
 import { Icon } from 'leaflet';
 import { MapPinIcon } from 'lucide-react';
 

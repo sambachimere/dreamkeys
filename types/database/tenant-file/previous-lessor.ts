@@ -1,5 +1,5 @@
 export enum PreviousLessor {
-  RELATIVE = 'Un proche',
-  AGENCY = 'Une agence',
-  PRIVATE_OWNER = 'Un propriétaire particulier',
+  RELATIVE = "RELATIVE", // 'Un proche',
+  AGENCY = "AGENCY", // 'Une agence',
+  PRIVATE_OWNER = "PRIVATE_OWNER", // 'Un propriétaire particulier',
 }

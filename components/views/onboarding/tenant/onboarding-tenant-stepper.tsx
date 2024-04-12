@@ -1,32 +1,21 @@
 'use client';
 
-import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
-import { computedStepIndex } from '@/lib/onboarding/owner/owner-onboarding-utils';
+import { computedStepIndex } from '@/lib/onboarding/onboarding-utils';
 import { cn } from '@/lib/utils';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
+import { useOnboardingTenantStore } from '@/stores/onboarding/onboarding-tenant-store';
 import { motion } from 'framer-motion';
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useState } from 'react';
 
 const STEPPER_OFFSET = 10;
 
-export type OnboardingStepperProps = {};
-export function OnboardingStepper({}: OnboardingStepperProps) {
+export type OnboardingTenantStepperProps = {};
+export function OnboardingTenantStepper({}: OnboardingTenantStepperProps) {
   const pathname = usePathname();
-  const [
-    currentProperty,
-    onboardingOwnerSteps,
-    onboardingOwnerFlattenSteps,
-    setCurrentProperty,
-    setCurrentStep,
-    setOnboardingOwnerStepsWithTransfer,
-  ] = useOnboardingOwnerStore((state) => [
-    state.currentProperty,
-    state.onboardingOwnerSteps,
-    state.onboardingOwnerFlattenSteps,
-    state.setCurrentProperty,
+  const [onboardingOwnerSteps, onboardingOwnerFlattenSteps, setCurrentStep] = useOnboardingTenantStore((state) => [
+    state.onboardingTenantSteps,
+    state.onboardingTenantFlattenSteps,
     state.setCurrentStep,
-    state.setOnboardingOwnerStepsWithTransfer,
   ]);
 
   const [currentRelativeStepIndex, setCurrentRelativeStepIndex] = useState(0);
@@ -40,23 +29,23 @@ export function OnboardingStepper({}: OnboardingStepperProps) {
 
     const currentFlatStep = onboardingOwnerFlattenSteps.find((step) => step.path === pathname);
 
-    if (!currentFlatStep && currentProperty.property_manager_type !== PropertyManagerTypes.AGENCY) {
-      // if not found, set the steps with transfer and re-iterate (useEffect will trigger again due to dependency changes (onboardingOwnerFlattenSteps))
-      setCurrentProperty({
-        ...currentProperty,
-        property_manager_type: PropertyManagerTypes.AGENCY,
-      });
-      setOnboardingOwnerStepsWithTransfer();
-      return;
-    }
+    // if (!currentFlatStep && currentProperty.property_manager_type !== PropertyManagerTypes.AGENCY) {
+    //   // if not found, set the steps with transfer and re-iterate (useEffect will trigger again due to dependency changes (onboardingOwnerFlattenSteps))
+    //   setCurrentProperty({
+    //     ...currentProperty,
+    //     property_manager_type: PropertyManagerTypes.AGENCY,
+    //   });
+    //   setOnboardingOwnerStepsWithTransfer();
+    //   return;
+    // }
 
-    if (!currentFlatStep && currentProperty.property_manager_type === PropertyManagerTypes.AGENCY) {
-      return;
-    }
+    // if (!currentFlatStep && currentProperty.property_manager_type === PropertyManagerTypes.AGENCY) {
+    //   return;
+    // }
 
     const currentRelativeStepIndex = computedStepIndex(onboardingOwnerSteps, currentFlatStep) || 0;
 
-    console.log('CHECK', { currentFlatStep, currentRelativeStepIndex });
+    // console.log('CHECK', { currentFlatStep, currentRelativeStepIndex });
 
     setCurrentStep(currentFlatStep || onboardingOwnerFlattenSteps[0]);
     setCurrentRelativeStepIndex(currentRelativeStepIndex);
@@ -66,7 +55,7 @@ export function OnboardingStepper({}: OnboardingStepperProps) {
     <div className="onboarding-stepper mb-4 flex h-fit w-full flex-col pt-4 sm:h-20 sm:pt-8">
       <div className="absolute left-0 top-0 flex w-full items-center justify-center pt-1 sm:hidden">
         <p className="text-base font-bold text-black sm:text-lg">
-          {onboardingOwnerSteps[Math.floor(currentRelativeStepIndex)].title}
+          {onboardingOwnerSteps[Math.floor(currentRelativeStepIndex)]?.title}
         </p>
       </div>
 
@@ -83,7 +72,7 @@ export function OnboardingStepper({}: OnboardingStepperProps) {
             >
               <p
                 className={cn(
-                  'hidden w-fit min-w-20 -translate-y-[100%] text-wrap text-center font-bold sm:block',
+                  'hidden w-fit sm:min-w-48 -translate-y-[100%] text-nowrap text-center font-bold sm:block',
                   index <= currentRelativeStepIndex ? 'text-black' : 'text-gray-300',
                 )}
               >

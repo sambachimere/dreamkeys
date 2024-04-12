@@ -1,13 +1,13 @@
 'use client';
 
 import { ClientSideWrapper } from '@/components/utils/client-side-wrapper';
-import { OnboardingFooter } from '@/components/views/onboarding/onboarding-footer';
-import { OnboardingHeader } from '@/components/views/onboarding/onboarding-header';
+import { OnboardingOwnerFooter } from '@/components/views/onboarding/owner/onboarding-owner-footer';
+import { OnboardingOwnerHeader } from '@/components/views/onboarding/owner/onboarding-owner-header';
 import { createClient } from '@/lib/supabase/client';
 import { getSession } from '@/services/client/auth-service';
 import { Profiles, getProfileByUserId } from '@/services/client/profile-service';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { OnboardingMetadata } from '@/types/database/profiles/onboarding-metadata';
+import { OnboardingOwnerMetadata } from '@/types/database/profiles/onboarding-metadata';
 import { useEffect } from 'react';
 
 export type OnboardingOwnerLayoutProps = {
@@ -53,7 +53,7 @@ export function OnboardingOwnerLayout({ children }: OnboardingOwnerLayoutProps) 
     }
     setCurrentProfile(userProfile);
 
-    const onboardingMetadata = userProfile.onboarding_metadata as OnboardingMetadata;
+    const onboardingMetadata = userProfile.onboarding_metadata as OnboardingOwnerMetadata;
 
     if (onboardingMetadata) {
       console.log('[OnboardingOwnerLayout] _initOnboardingData(); onboardingMetadata', onboardingMetadata);
@@ -76,13 +76,13 @@ export function OnboardingOwnerLayout({ children }: OnboardingOwnerLayoutProps) 
 
   return (
     <div className="onboarding-layout relative flex h-[100svh] w-full flex-col items-center justify-center">
-      <OnboardingHeader />
+      <OnboardingOwnerHeader />
 
       <div className="flex h-full w-full flex-col items-center justify-center overflow-y-auto">
         <ClientSideWrapper>{children}</ClientSideWrapper>
       </div>
 
-      <OnboardingFooter />
+      <OnboardingOwnerFooter />
     </div>
   );
 }

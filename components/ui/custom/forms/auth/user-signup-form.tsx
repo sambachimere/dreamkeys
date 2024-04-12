@@ -129,6 +129,7 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
                   </FormItem>
                 )}
               />
+
               <FormField
                 control={form.control}
                 name="lastname"

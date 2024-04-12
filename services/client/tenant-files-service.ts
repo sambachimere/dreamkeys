@@ -26,23 +26,24 @@ export type TenantFilesWithAllRelations = TenantFiles["Row"] & {
 
 const supabase = createClient();
 
-export async function createUserTenantFile({ createParams }: { createParams: TenantFiles["Insert"] }) {
-  if (!createParams.user_id) {
-    console.warn("Unable to create user's tenant file: Missing params");
+export async function createUserTenantFile({ tenantFile }: { tenantFile: TenantFiles["Insert"] }) {
+  if (!tenantFile.user_id) {
+    console.error("Unable to create user's tenant file: Missing params");
     return;
   }
 
-  const { error, status } = await supabase //
+  const { data, error, status } = await supabase //
     .from("tenant_files")
     .insert({
-      user_id: createParams.user_id,
-      rental_start_date: createParams.rental_start_date,
-      rental_end_date: createParams.rental_end_date,
-    });
+      ...tenantFile,
+    })
+    .select();
 
   if (error && status !== 406) {
     console.warn(error);
   }
+
+  return data[0] as TenantFiles["Row"];
 }
 
 export async function getUserTenantFile(params: { userId: string }) {
