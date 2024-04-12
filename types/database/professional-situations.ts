@@ -1,9 +1,9 @@
 export enum ProfessionalSituations {
-  CDI = "Salarié en CDI",
-  CDD = "Salarié en CDD",
-  INDEPENDANT = "Indépendant",
-  STUDENTORWORKSTUDY = "Étudiant / Alternant",
-  RETIRED = "Retraité",
-  UNEMPLOYED = "Sans emploi",
-  OTHER = "Autre",
+  CDI = "CDI", // "Salarié en CDI",
+  CDD = "CDD", // "Salarié en CDD",
+  INDEPENDANT = "INDEPENDANT", // "Indépendant",
+  STUDENTORWORKSTUDY = "STUDENTORWORKSTUDY", // "Étudiant / Alternant",
+  RETIRED = "RETIRED", // "Retraité",
+  UNEMPLOYED = "UNEMPLOYED", // "Sans emploi",
+  OTHER = "OTHER", // "Autre",
 }

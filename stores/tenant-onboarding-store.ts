@@ -51,7 +51,7 @@ export const initialTenant = {
   email: '',
   phone_number: '',
   professional_situation: '',
-  job_start_date: '',
+  job_start_date: null,
   salary: 2000,
   job_title: '',
   company_name: '',

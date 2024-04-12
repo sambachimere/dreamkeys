@@ -64,6 +64,7 @@ export function OwnerOnboardingMandateStepTwo() {
           <div className="flex flex-col space-y-1">
             <div className="flex items-center gap-4">
               <HomeIcon className="w-12 text-blackDK lg:w-14" />
+
               <div className="space-y-1">
                 <p className="text-lg font-semibold lg:text-xl">Désignation des biens</p>
                 <p className="text-xl lg:text-2xl">{currentProperty.address}</p>
@@ -94,6 +95,7 @@ export function OwnerOnboardingMandateStepTwo() {
 
           <div className="flex items-center gap-4">
             <MapPinIcon className="w-12 text-blackDK lg:w-14" />
+
             <div className="space-y-1">
               <p className="text-lg font-semibold lg:text-xl">Votre adresse résidentielle</p>
               <p className="text-xl lg:text-2xl">{currentProfile.postal_address}</p>

@@ -14,7 +14,6 @@ import {
   sendDocument,
 } from '@/services/pandadoc/pandadoc-service';
 import { updateUserProfileByUserId } from '@/services/client/profile-service';
-import { OnboardingMetadata } from '@/types/database/profiles/onboarding-metadata';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
 import { sleep } from '@/lib/core/js-utils';
 import { getPropertyTAnnotation } from '@/lib/properties/properties-utils';

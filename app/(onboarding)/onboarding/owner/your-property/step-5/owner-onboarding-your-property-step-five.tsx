@@ -1,24 +1,10 @@
-'use client';
+"use client";
 
-import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { ChangeEvent, useEffect, useState } from 'react';
-// import { zodResolver } from '@hookform/resolvers/zod';
-// import { set } from 'date-fns';
-// import { Form, useForm } from 'react-hook-form';
-// import { z } from 'zod';
-
-// const formSchema = z.object({
-//   emailOrPhone: z.string().refine(
-//     (v) => {
-//       return v.match(/^[0-9]{10}$/) || v.match(/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/);
-//     },
-//     { message: 'Veuillez renseigner un email ou numero de telephone valide.' },
-//   ),
-//   firstName: z.string(),
-//   lastName: z.string(),
-// });
+import { Input } from "@/components/ui/input";
+import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
+import { cn } from "@/lib/utils";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { ChangeEvent, useEffect, useState } from "react";
 
 export function OwnerOnboardingYourPropertyStepFive() {
   const { currentProfile, setCurrentProfile, setIsValidForNextStep } = useOnboardingOwnerStore();
@@ -49,12 +35,12 @@ export function OwnerOnboardingYourPropertyStepFive() {
   }
 
   function checkEmailValidity(e: ChangeEvent<HTMLInputElement>) {
-    const isEmail = e.target.value.match(/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/);
+    const isEmail = e.target.value.match(EMAIL_REGEX);
     setIsEmailValid(Boolean(isEmail));
   }
 
   function checkPhoneValidity(e: ChangeEvent<HTMLInputElement>) {
-    const isPhoneNumber = e.target.value.match(/^(\+33|0)[1-9](\d{2}){4}$/);
+    const isPhoneNumber = e.target.value.match(PHONE_REGEX);
     setIsPhoneValid(Boolean(isPhoneNumber));
   }
 
@@ -62,17 +48,16 @@ export function OwnerOnboardingYourPropertyStepFive() {
     <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-5 px-5 py-5 pb-10 text-blackDK sm:pb-0 lg:gap-10 lg:py-10 2xl:px-0">
       <h1 className="text-center text-4xl font-semibold lg:text-5xl">Maintenant, faisons connaissance</h1>
 
-      {/* <Form> */}
       <div className="mt-5 w-full max-w-[800px] space-y-5">
         <Input
           autoFocus
           placeholder="email"
           type="email"
           className={cn(
-            'text-md h-16 w-full rounded-[12px] border-[1px] border-[#A8A8A8] p-5 font-light',
-            'cxl:text-2xl md:text-lg lg:text-xl',
-            'focus:border-[2px] focus-visible:ring-offset-0',
-            isEmailValid ? 'focus:border-[#04A357] focus-visible:ring-[#04A357]/20' : 'border-[#FF0000]',
+            "text-md h-16 w-full rounded-[12px] border-[1px] border-[#A8A8A8] p-5 font-light",
+            "cxl:text-2xl md:text-lg lg:text-xl",
+            "focus:border-[2px] focus-visible:ring-offset-0",
+            isEmailValid ? "focus:border-[#04A357] focus-visible:ring-[#04A357]/20" : "border-[#FF0000]",
           )}
           value={currentProfile.email}
           onChange={handleEmailChange}
@@ -83,10 +68,10 @@ export function OwnerOnboardingYourPropertyStepFive() {
           placeholder="Numero de téléphone (facultatif)"
           type="email"
           className={cn(
-            'text-md h-16 w-full rounded-[12px] border-[1px] border-[#A8A8A8] p-5 font-light',
-            'cxl:text-2xl md:text-lg lg:text-xl',
-            'focus:border-[2px] focus-visible:ring-offset-0',
-            isPhoneValid ? 'focus:border-[#04A357] focus-visible:ring-[#04A357]/20' : 'border-[#FF0000]',
+            "text-md h-16 w-full rounded-[12px] border-[1px] border-[#A8A8A8] p-5 font-light",
+            "cxl:text-2xl md:text-lg lg:text-xl",
+            "focus:border-[2px] focus-visible:ring-offset-0",
+            isPhoneValid ? "focus:border-[#04A357] focus-visible:ring-[#04A357]/20" : "border-[#FF0000]",
           )}
           value={currentProfile.phone_number}
           onChange={handlePhoneChange}
@@ -107,7 +92,6 @@ export function OwnerOnboardingYourPropertyStepFive() {
           onChange={(e) => setCurrentProfile({ ...currentProfile, last_name: e.target.value })}
         />
       </div>
-      {/* </Form> */}
     </div>
   );
 }

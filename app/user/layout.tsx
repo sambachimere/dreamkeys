@@ -9,9 +9,10 @@ export type UserLayoutProps = {
 export default async function UserLayout({ children }: UserLayoutProps) {
   const supabase = createClient();
   const { data } = await supabase.auth.getSession();
-  console.log('session', data.session.user);
 
-  const user = await getProfileByUserId({ userId: data.session.user.id });
+  console.log('[UserLayout] getSession() data', data);
+
+  const user = await getProfileByUserId({ userId: data.session?.user?.id });
 
   // if user is not logged in, redirect to login page
   if (!user) {

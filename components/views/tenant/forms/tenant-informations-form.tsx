@@ -1,98 +1,69 @@
-'use client';
+"use client";
 
-import { UserIcon, BuildingOfficeIcon } from '@heroicons/react/24/solid';
-
-import { Separator } from '@/components/ui/custom/separator';
-import { PhysicalPersonTenantForm } from '@/components/views/tenant/forms/physical-person-tenant-form';
-import { CompanTenantForm } from './company-tenant-form';
-
-import { TenantTypes } from '@/types/database/tenant/tenant-types';
-
-import { cn } from '@/lib/utils';
-
-import { useTenantOnboardingStore } from '@/stores/tenant-onboarding-store';
+import { UserIcon, BuildingOfficeIcon } from "@heroicons/react/24/solid";
+import { Separator } from "@/components/ui/custom/separator";
+import { PhysicalPersonTenantForm } from "@/components/views/tenant/forms/physical-person-tenant-form";
+import { CompanTenantForm } from "./company-tenant-form";
+import { TenantTypes } from "@/types/database/tenant/tenant-types";
+import { cn } from "@/lib/utils";
+import { INITIAL_TENANT, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 export function TenantInformationsForm({ className }: { className?: string }) {
-  const [
-    currentTenant,
-    setCurrentTenant,
-    tenantOnboardingInfos,
-    setTenantOnboardingInfos,
-  ] = useTenantOnboardingStore((state) => [
-    state.currentTenant,
-    state.setCurrentTenant,
-    state.tenantOnboardingInfos,
-    state.setTenantOnboardingInfos,
-  ]);
-  // console.log('currentTenant :', currentTenant);
-  // console.log('tenantOnboardingInfos.tenants: ', tenantOnboardingInfos.tenants);
+  const { t } = useTranslation();
+  const { currentTenants, selectedTenantIndex, setSelectedTenant } = useOnboardingTenantStore();
 
-  function changeTenantType(tenantType: TenantTypes) {
-    console.log('changeTenantType -> tenantType :', tenantType);
-    // TODO: fix this
-    setTenantOnboardingInfos((state) => {
-      return {
-        ...state,
-        tenants: state.tenants.map((tenant) => {
-          if (tenant.id === currentTenant.id) {
-            return {
-              ...tenant,
-              tenant_type: tenantType,
-            };
-          }
-          return tenant;
-        }),
-      };
-    });
-    setCurrentTenant({
-      ...currentTenant,
+  const currentSelectedTenant = useMemo(() => {
+    return currentTenants[selectedTenantIndex];
+  }, [currentTenants, selectedTenantIndex, currentTenants[selectedTenantIndex]]);
+
+  function handleTenantTypeChange(tenantType: TenantTypes) {
+    setSelectedTenant({
+      ...INITIAL_TENANT,
       tenant_type: tenantType,
     });
   }
 
   return (
-    <div className={cn('grid gap-6', className)}>
+    <div className={cn("grid gap-6", className)}>
       <div className="flex flex-col space-y-2 text-center">
         <h1 className="text-2xl font-semibold tracking-tight ">Je suis une</h1>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div
-          onClick={() => changeTenantType(TenantTypes.PERSON)}
+          onClick={() => handleTenantTypeChange(TenantTypes.PERSON)}
           className={cn(
-            'flex cursor-pointer items-center justify-center gap-4 rounded-[11px] border-[2px] bg-white p-[10px]',
-            currentTenant.tenant_type === TenantTypes.PERSON
-              ? 'border-blackDK text-blackDK font-semibold'
-              : 'border-[#A8A8A8] text-[#A8A8A8]',
+            "flex cursor-pointer items-center justify-center gap-4 rounded-[11px] border-[2px] bg-white p-[10px]",
+            currentSelectedTenant.tenant_type === TenantTypes.PERSON
+              ? "border-blackDK font-semibold text-blackDK"
+              : "border-[#A8A8A8] text-[#A8A8A8]",
           )}
         >
           <UserIcon
             className={cn(
-              'w-7 rounded-full border p-[3px]',
-              currentTenant.tenant_type === TenantTypes.PERSON
-                ? 'border-blackDK'
-                : 'border-[#A8A8A8]',
+              "w-7 rounded-full border p-[3px]",
+              currentSelectedTenant.tenant_type === TenantTypes.PERSON ? "border-blackDK" : "border-[#A8A8A8]",
             )}
           />
-          Personne physique
+          {t(`_TenantTypes_${TenantTypes.PERSON}`)}
         </div>
         <div
-          onClick={() => changeTenantType(TenantTypes.COMPANY)}
+          onClick={() => handleTenantTypeChange(TenantTypes.COMPANY)}
           className={cn(
-            'flex cursor-pointer items-center justify-center gap-4 rounded-[11px] border-[2px] bg-white p-[10px]',
-            currentTenant.tenant_type === TenantTypes.COMPANY
-              ? 'border-blackDK text-blackDK font-semibold'
-              : 'border-[#A8A8A8] text-[#A8A8A8]',
+            "flex cursor-pointer items-center justify-center gap-4 rounded-[11px] border-[2px] bg-white p-[10px]",
+            currentSelectedTenant.tenant_type === TenantTypes.COMPANY
+              ? "border-blackDK font-semibold text-blackDK"
+              : "border-[#A8A8A8] text-[#A8A8A8]",
           )}
         >
           <BuildingOfficeIcon
             className={cn(
-              'w-7 rounded-full border p-[3px]',
-              currentTenant.tenant_type === TenantTypes.COMPANY
-                ? 'border-blackDK'
-                : 'border-[#A8A8A8]',
+              "w-7 rounded-full border p-[3px]",
+              currentSelectedTenant.tenant_type === TenantTypes.COMPANY ? "border-blackDK" : "border-[#A8A8A8]",
             )}
           />
-          Société
+          {t(`_TenantTypes_${TenantTypes.COMPANY}`)}
         </div>
       </div>
 
@@ -100,11 +71,7 @@ export function TenantInformationsForm({ className }: { className?: string }) {
         <Separator />
       </div>
 
-      {currentTenant.tenant_type === TenantTypes.PERSON ? (
-        <PhysicalPersonTenantForm />
-      ) : (
-        <CompanTenantForm />
-      )}
+      {currentSelectedTenant.tenant_type === TenantTypes.PERSON ? <PhysicalPersonTenantForm /> : <CompanTenantForm />}
     </div>
   );
 }

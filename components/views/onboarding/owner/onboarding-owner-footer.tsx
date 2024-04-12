@@ -1,17 +1,16 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { OnboardingMandateModal } from '@/components/views/onboarding/mandate/onboarding-mandate-modal';
-import { OnboardingStepper } from '@/components/views/onboarding/onboarding-stepper';
+import { OnboardingMandateModal } from '@/components/views/onboarding/owner/mandate/onboarding-mandate-modal';
+import { OnboardingOwnerStepper } from '@/components/views/onboarding/owner/onboarding-owner-stepper';
 import { cn } from '@/lib/utils';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
 import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useMemo, useState } from 'react';
-import { OnboardingMetadata } from '@/types/database/profiles/onboarding-metadata';
+import { useEffect, useState } from 'react';
 
-export type OnboardingFooterProps = {};
-export function OnboardingFooter({}: OnboardingFooterProps) {
+export type OnboardingOwnerFooterProps = {};
+export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [
@@ -139,13 +138,13 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
           <div className="right flex min-w-fit flex-col items-center justify-end gap-2 text-white sm:flex-row">
             <Button
               className="min-w-52 text-nowrap rounded-full bg-black px-6 text-sm font-bold hover:bg-black sm:min-w-fit sm:text-lg"
-              disabled={!isValidForNextStep}
+              // disabled={!isValidForNextStep}
             >
               Contacter un conseiller
             </Button>
             <Button
               className="min-w-52 text-nowrap rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:min-w-fit sm:text-lg"
-              disabled={!isValidForNextStep}
+              // disabled={!isValidForNextStep}
               onClick={() => setShowMandateModal(true)}
             >
               Consulter le mandat
@@ -158,7 +157,7 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
           <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
             <Button
               className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:text-lg"
-              disabled={!isValidForNextStep}
+              // disabled={!isValidForNextStep}
               onClick={handleContinue}
             >
               Continuer
@@ -182,7 +181,7 @@ export function OnboardingFooter({}: OnboardingFooterProps) {
             'sm:h-onboarding-footer sm:min-h-onboarding-footer',
           )}
         >
-          <OnboardingStepper />
+          <OnboardingOwnerStepper />
 
           <div className="flex h-fit min-h-fit w-full items-center justify-between px-3 sm:min-h-16 sm:px-8">
             {previousStep && <_RenderBackButton />}

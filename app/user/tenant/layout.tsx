@@ -2,34 +2,48 @@ import { redirect } from "next/navigation";
 
 import { getSession } from "@/services/server/auth-service";
 import { TenantDashboardLayout } from "./tenant-dashboard-layout";
-import { getApplicationsByTenantFileId, getLastValidatedApplicationForTenantFile } from "@/services/client/application-service";
+import {
+  getApplicationsByTenantFileId,
+  getLastValidatedApplicationForTenantFile,
+} from "@/services/client/application-service";
 import { getUserTenantFile } from "@/services/client/tenant-files-service";
+import { getProfileByUserId } from "@/services/server/profile-service";
+import { UserTypes } from "@/types/database/UserTypes";
 
 export default async function Layout({ children }) {
   const session = await getSession();
+  if (!session?.user?.id) {
+    redirect("/sign-in");
+  }
 
-  const tenantFile = await getUserTenantFile({ userId: session?.user?.id });
+  const [user, tenantFile] = await Promise.all([
+    getProfileByUserId({ userId: session?.user?.id }),
+    getUserTenantFile({ userId: session?.user?.id }),
+  ]);
+
+  // if wrong user type, redirect to re-routing page
+  if (user.type === UserTypes.OWNER) {
+    return redirect("/user");
+  }
 
   let applications = [];
   let lastValidatedApplication = null;
+
   if (tenantFile) {
     applications = (await getApplicationsByTenantFileId({ tenantFileId: tenantFile?.tenant_file_id })) || [];
-    // console.log("Layout -> applications", applications);
 
     lastValidatedApplication = await getLastValidatedApplicationForTenantFile({
       tenantFileId: tenantFile?.tenant_file_id,
     });
     lastValidatedApplication = lastValidatedApplication?.[0] || null;
-
-    // console.log("lastValidatedApplication: ", lastValidatedApplication);
-  }
-
-  if (!session) {
-    redirect("/");
   }
 
   return (
-    <TenantDashboardLayout session={session} applications={applications} lastValidatedApplication={lastValidatedApplication}>
+    <TenantDashboardLayout
+      session={session}
+      applications={applications}
+      lastValidatedApplication={lastValidatedApplication}
+    >
       {children}
     </TenantDashboardLayout>
   );

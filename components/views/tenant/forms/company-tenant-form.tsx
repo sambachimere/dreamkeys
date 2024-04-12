@@ -1,53 +1,99 @@
-'use client';
+"use client";
 
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import * as z from 'zod';
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import * as z from "zod";
 
-import { Input } from '@/components/ui/input';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
-import { Textarea } from '@/components/ui/textarea';
+import { Input } from "@/components/ui/input";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Textarea } from "@/components/ui/textarea";
 
-import { useTenantOnboardingStore } from '@/stores/tenant-onboarding-store';
+import { useTenantOnboardingStore } from "@/stores/tenant-onboarding-store";
+import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
+import { useEffect, useMemo } from "react";
+import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
 
 const formSchema = z.object({
-  company_name: z.string(),
-  rcs_number: z.string(),
-  email: z.string(),
-  phone_number: z.string(),
+  company_name: z.string().min(1, { message: "Ce champ est requis" }),
+  rcs_number: z.string().min(1, { message: "Ce champ est requis" }),
+  email: z.string().regex(EMAIL_REGEX, { message: "E-mail invalide" }).min(1, { message: "Ce champ est requis" }),
+  phone_number: z
+    .string()
+    .regex(PHONE_REGEX, { message: "Numéro de téléphone invalide" })
+    .min(1, { message: "Ce champ est requis" }),
   additional_informations: z.string(),
 });
 
 export function CompanTenantForm({}) {
-  const [currentTenant, tenantOnboardingInfos, setTenantOnboardingInfos] =
-    useTenantOnboardingStore((state) => [
-      state.currentTenant,
-      state.tenantOnboardingInfos,
-      state.setTenantOnboardingInfos,
-    ]);
-  // console.log('PhysicalPersonTenantForm -> currentTenant :', currentTenant);
-  // console.log('PhysicalPersonTenantForm -> tenantOnboardingInfos.tenants: ', tenantOnboardingInfos.tenants);
+  const { currentTenants, selectedTenantIndex, setSelectedTenant, setIsValidForNextStep } = useOnboardingTenantStore();
+
+  const currentSelectedTenant = useMemo(() => {
+    return currentTenants[selectedTenantIndex];
+  }, [currentTenants, selectedTenantIndex, currentTenants[selectedTenantIndex]]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
-    defaultValues: {},
+    defaultValues: {
+      company_name: currentSelectedTenant.company_name,
+      rcs_number: currentSelectedTenant.rcs_number,
+      email: currentSelectedTenant.email,
+      phone_number: currentSelectedTenant.phone_number,
+      additional_informations: currentSelectedTenant.additional_informations,
+    },
+    mode: "onChange",
   });
 
-  async function onSubmit(values: z.infer<typeof formSchema>, event: any) {
-    event.preventDefault();
-    console.log(values);
+  useEffect(() => {
+    const _watchSubscription = form.watch((values) => {
+      setSelectedTenant({
+        ...currentSelectedTenant,
+        company_name: values.company_name,
+        rcs_number: values.rcs_number,
+        email: values.email,
+        phone_number: values.phone_number,
+        additional_informations: values.additional_informations,
+      });
+    });
+
+    return () => {
+      _watchSubscription.unsubscribe();
+    };
+  }, [form, currentSelectedTenant]);
+
+  useEffect(() => {
+    console.log("[CompanTenantForm] check form validity", checkFormValidity());
+    if (checkFormValidity()) {
+      setIsValidForNextStep(true);
+    } else {
+      setIsValidForNextStep(false);
+    }
+  }, [currentSelectedTenant]);
+
+  function checkFormValidity() {
+    const { company_name, rcs_number, email, phone_number } = currentSelectedTenant;
+
+    console.log({
+      company_name,
+      rcs_number,
+      email,
+      phone_number,
+      company_name_check: Boolean(company_name),
+      rcs_number_check: Boolean(rcs_number),
+      email_check: Boolean(email?.match(EMAIL_REGEX)),
+      phone_number_check: Boolean(phone_number?.match(PHONE_REGEX)),
+    });
+
+    return (
+      Boolean(company_name) &&
+      Boolean(rcs_number) &&
+      Boolean(email?.match(EMAIL_REGEX)) &&
+      Boolean(phone_number?.match(PHONE_REGEX))
+    );
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <FormField
             control={form.control}
@@ -120,8 +166,7 @@ export function CompanTenantForm({}) {
           render={({ field }) => (
             <FormItem>
               <FormLabel className="text-md">
-                Informations supplémentaires{' '}
-                <span className="text-[#848484]">(optionnel)</span>
+                Informations supplémentaires <span className="text-[#848484]">(optionnel)</span>
               </FormLabel>
               <FormControl>
                 <Textarea

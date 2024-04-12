@@ -1,4 +1,4 @@
 export enum TenantTypes {
-  PERSON = 'Personne physique',
-  COMPANY = 'Société',
+  PERSON = "PERSON", // 'Personne physique',
+  COMPANY = "COMPANY", // 'Société',
 }

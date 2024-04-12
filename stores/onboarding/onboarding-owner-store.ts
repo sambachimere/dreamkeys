@@ -4,7 +4,7 @@ import {
   WhenToContactPreviousAgency,
   WhenToTerminateCurrentMandate,
 } from '@/lib/PropertyManagementTransferUtils';
-import { flattenOnboardingSteps } from '@/lib/onboarding/owner/owner-onboarding-utils';
+import { flattenOnboardingSteps } from '@/lib/onboarding/onboarding-utils';
 import { Profiles, updateUserProfileByUserId } from '@/services/client/profile-service';
 import { Properties } from '@/services/client/properties-service';
 import { OnboardingStep } from '@/types/core/onboarding/onboarding-step';
@@ -16,7 +16,7 @@ import { HousingAvailability } from '@/types/database/owner-onboarding/housing-a
 import { Mandates } from '@/services/client/mandate-service';
 import { MandateMetadata } from '@/types/database/profiles/mandata-metadata';
 
-export const ONBOARDING_OWNER_STEPS: OnboardingStep[] = [
+const ONBOARDING_OWNER_STEPS: OnboardingStep[] = [
   {
     title: 'Bienvenue',
     path: '/onboarding/owner',
@@ -97,7 +97,7 @@ export const ONBOARDING_OWNER_STEPS: OnboardingStep[] = [
   },
 ];
 
-export const ONBOARDING_OWNER_STEPS_WITH_TRANSFER: OnboardingStep[] = [
+const ONBOARDING_OWNER_STEPS_WITH_TRANSFER: OnboardingStep[] = [
   {
     title: 'Bienvenue',
     path: '/onboarding/owner',
@@ -190,7 +190,7 @@ export const ONBOARDING_OWNER_STEPS_WITH_TRANSFER: OnboardingStep[] = [
 
 const ONBOARDING_OWNER_FLATTEN_STEPS = flattenOnboardingSteps(ONBOARDING_OWNER_STEPS);
 
-export type OnboardOwnerState = {
+type OnboardingOwnerState = {
   onboardingOwnerSteps: OnboardingStep[];
   onboardingOwnerFlattenSteps: OnboardingStep[];
   currentStep: OnboardingStep;
@@ -202,7 +202,7 @@ export type OnboardOwnerState = {
   currentProfile: Profiles['Insert'];
   currentMandate: Mandates['Insert'] | { mandate_metadata: MandateMetadata };
 };
-export type OnboardOwnerActions = {
+type OnboardingOwnerActions = {
   setOnboardingOwnerSteps: (steps: OnboardingStep[]) => void;
   setOnboardingOwnerFlattenSteps: (steps: OnboardingStep[]) => void;
   setCurrentStep: (step: OnboardingStep) => void;
@@ -220,9 +220,9 @@ export type OnboardOwnerActions = {
   saveOnboardingData: () => void;
   resetStoreDefaultValues: () => void;
 };
-export type OnboardOwnerActionsStore = OnboardOwnerState & OnboardOwnerActions;
+type OnboardingOwnerActionsStore = OnboardingOwnerState & OnboardingOwnerActions;
 
-const ONBOARDING_OWNER_STORE_DEFAULT_VALUES: OnboardOwnerState = {
+const ONBOARDING_OWNER_STORE_DEFAULT_VALUES: OnboardingOwnerState = {
   // state
   onboardingOwnerSteps: ONBOARDING_OWNER_STEPS,
   onboardingOwnerFlattenSteps: flattenOnboardingSteps(ONBOARDING_OWNER_STEPS),
@@ -283,7 +283,7 @@ const ONBOARDING_OWNER_STORE_DEFAULT_VALUES: OnboardOwnerState = {
     } as MandateMetadata,
   },
 };
-export const useOnboardingOwnerStore = create<OnboardOwnerActionsStore>()(
+export const useOnboardingOwnerStore = create<OnboardingOwnerActionsStore>()(
   devtools(
     (set, get) => ({
       // state
@@ -320,7 +320,7 @@ export const useOnboardingOwnerStore = create<OnboardOwnerActionsStore>()(
         const currentProperty = get().currentProperty;
         const currentMandate = get().currentMandate;
 
-        console.log('[OnboardingHeader] saveOnboardingData()', {
+        console.log('[OnboardingOwnerHeader] saveOnboardingData()', {
           currentProfile,
           currentProperty,
           currentMandate,

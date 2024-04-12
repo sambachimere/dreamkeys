@@ -10,8 +10,8 @@ import { AvatarComp } from '@/components/ui/custom/avatar-comp';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
 import toast from 'react-hot-toast';
 
-export type OnboardingHeaderProps = {};
-export function OnboardingHeader({}: OnboardingHeaderProps) {
+export type OnboardingOwnerHeaderProps = {};
+export function OnboardingOwnerHeader({}: OnboardingOwnerHeaderProps) {
   const [_saveOnboardingData] = useOnboardingOwnerStore((state) => [state.saveOnboardingData]);
 
   async function saveOnboardingData() {
@@ -19,7 +19,7 @@ export function OnboardingHeader({}: OnboardingHeaderProps) {
       _saveOnboardingData();
       toast.success('Vos données ont été sauvegardées');
     } catch (error) {
-      console.error('[OnboardingHeader] saveOnboardingData();  ERROR', error);
+      console.error('[OnboardingOwnerHeader] saveOnboardingData();  ERROR', error);
       toast.error('Une erreur est survenue lors de la sauvegarde de vos données');
     }
   }
