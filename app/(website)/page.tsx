@@ -11,10 +11,5 @@ export default async function Page() {
     getFeaturedProperties(),
   ]);
 
-  return (
-    <HomePage
-      userProfile={userProfile}
-      featuredProperties={featuredProperties}
-    />
-  );
+  return <HomePage userProfile={userProfile} featuredProperties={featuredProperties} />;
 }

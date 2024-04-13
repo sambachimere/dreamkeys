@@ -12,13 +12,7 @@ export const metadata: Metadata = {
   title: siteConfig.name,
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.description,
-  keywords: [
-    'Location',
-    'Gestion Locative',
-    'Propriétaire',
-    'Locataire',
-    'Radix UI',
-  ],
+  keywords: ['Location', 'Gestion Locative', 'Propriétaire', 'Locataire', 'Radix UI'],
   icons: {
     icon: '/favicon.png',
   },
@@ -29,11 +23,7 @@ const dmSans = DM_Sans({
   display: 'swap',
 });
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={dmSans.className}>
       <body>
