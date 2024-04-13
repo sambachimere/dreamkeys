@@ -1,6 +1,6 @@
 "use client";
 
-import { HTMLAttributes, useState } from "react";
+import { HTMLAttributes, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Icons } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
@@ -14,15 +14,14 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from "@/component
 import { createClient } from "@/lib/supabase/client";
 import { UserTypes } from "@/types/database/UserTypes";
 import toast from "react-hot-toast";
+import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 
 const formSchema = z.object({
   firstname: z.string().min(1, { message: "Ce champ est requis" }),
   lastname: z.string().min(1, { message: "Ce champ est requis" }),
-  email: z.string().email().min(1, { message: "Ce champ est requis" }),
+  phoneNumber: z.string().regex(PHONE_REGEX, { message: "Numéro de téléphone invalide" }),
+  email: z.string().regex(EMAIL_REGEX, { message: "E-mail invalide" }).min(1, { message: "Ce champ est requis" }),
   password: z.string().min(8, { message: "Le mot de passe doit contenir au moins 8 caractères" }),
-  phoneNumber: z
-    .string()
-    .regex(/^(\+33|0)[1-9](\d{2}){4}$/, { message: "Le numéro de téléphone doit contenir 10 chiffres" }),
 });
 
 interface UserSignUpFormProps extends HTMLAttributes<HTMLDivElement> {}
@@ -45,6 +44,20 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
     },
     mode: "onChange",
   });
+
+  const isFormValid = useMemo(() => {
+    const { firstname, lastname, phoneNumber, email, password } = form.getValues();
+
+    return (
+      !isLoading &&
+      (isConditionAccepted &&
+        Boolean(firstname) &&
+        Boolean(lastname) &&
+        Boolean(phoneNumber.match(PHONE_REGEX)) &&
+        Boolean(email.match(EMAIL_REGEX)) &&
+        Boolean(password))
+    );
+  }, [isLoading, isConditionAccepted, form]);
 
   async function onSignUpSubmit(values: z.infer<typeof formSchema>) {
     if (pathname === "/sign-up") {
@@ -257,7 +270,7 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
             </div>
 
             <Button
-              disabled={isLoading || !isConditionAccepted || !form.formState.isValid}
+              disabled={!isFormValid}
               className="text-md rounded-[11px] bg-pinkDK py-6 hover:bg-pinkDK"
               type="submit"
             >

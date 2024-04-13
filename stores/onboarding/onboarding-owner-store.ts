@@ -3,137 +3,137 @@ import {
   PropertyManagerTypes,
   WhenToContactPreviousAgency,
   WhenToTerminateCurrentMandate,
-} from '@/lib/PropertyManagementTransferUtils';
-import { flattenOnboardingSteps } from '@/lib/onboarding/onboarding-utils';
-import { Profiles, updateUserProfileByUserId } from '@/services/client/profile-service';
-import { Properties } from '@/services/client/properties-service';
-import { OnboardingStep } from '@/types/core/onboarding/onboarding-step';
-import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
-import { OwnerStatus } from '@/types/database/profiles/owner-status';
-import { create } from 'zustand';
-import { devtools } from 'zustand/middleware';
-import { HousingAvailability } from '@/types/database/owner-onboarding/housing-availability';
-import { Mandates } from '@/services/client/mandate-service';
-import { MandateMetadata } from '@/types/database/profiles/mandata-metadata';
+} from "@/lib/PropertyManagementTransferUtils";
+import { flattenOnboardingSteps } from "@/lib/onboarding/onboarding-utils";
+import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-service";
+import { Properties } from "@/services/client/properties-service";
+import { OnboardingStep } from "@/types/core/onboarding/onboarding-step";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
+import { OwnerStatus } from "@/types/database/profiles/owner-status";
+import { create } from "zustand";
+import { devtools } from "zustand/middleware";
+import { HousingAvailability } from "@/types/database/owner-onboarding/housing-availability";
+import { Mandates } from "@/services/client/mandate-service";
+import { MandateMetadata } from "@/types/database/profiles/mandata-metadata";
 
 const ONBOARDING_OWNER_STEPS: OnboardingStep[] = [
   {
-    title: 'Bienvenue',
-    path: '/onboarding/owner',
+    title: "Bienvenue",
+    path: "/onboarding/owner",
   },
 
   {
-    title: 'Logement',
-    path: '/onboarding/owner/your-property',
+    title: "Logement",
+    path: "/onboarding/owner/your-property",
     children: [
       {
-        title: 'your-property/step-1 (property location)',
-        path: '/onboarding/owner/your-property/step-1',
+        title: "your-property/step-1 (property location)",
+        path: "/onboarding/owner/your-property/step-1",
       },
       {
-        title: 'your-property/step-2 (property quick details)',
-        path: '/onboarding/owner/your-property/step-2',
+        title: "your-property/step-2 (property quick details)",
+        path: "/onboarding/owner/your-property/step-2",
       },
       {
-        title: 'your-property/step-3 (property manager)',
-        path: '/onboarding/owner/your-property/step-3',
+        title: "your-property/step-3 (property manager)",
+        path: "/onboarding/owner/your-property/step-3",
       },
       {
-        title: 'your-property/step-4',
-        path: '/onboarding/owner/your-property/step-4',
+        title: "your-property/step-4",
+        path: "/onboarding/owner/your-property/step-4",
       },
       {
-        title: 'your-property/step-5',
-        path: '/onboarding/owner/your-property/step-5',
+        title: "your-property/step-5",
+        path: "/onboarding/owner/your-property/step-5",
       },
     ],
   },
 
   {
-    title: 'Project',
-    path: '/onboarding/owner/project',
+    title: "Project",
+    path: "/onboarding/owner/project",
     children: [
       {
-        title: 'project/step-1',
-        path: '/onboarding/owner/project/step-1',
+        title: "project/step-1",
+        path: "/onboarding/owner/project/step-1",
       },
       {
-        title: 'project/step-2',
-        path: '/onboarding/owner/project/step-2',
+        title: "project/step-2",
+        path: "/onboarding/owner/project/step-2",
       },
       {
-        title: 'project/step-3',
-        path: '/onboarding/owner/project/step-3',
+        title: "project/step-3",
+        path: "/onboarding/owner/project/step-3",
       },
       {
-        title: 'project/step-4',
-        path: '/onboarding/owner/project/step-4',
+        title: "project/step-4",
+        path: "/onboarding/owner/project/step-4",
       },
       {
-        title: 'project/step-5',
-        path: '/onboarding/owner/project/step-5',
+        title: "project/step-5",
+        path: "/onboarding/owner/project/step-5",
       },
     ],
   },
 
   {
-    title: 'Mandat',
-    path: '/onboarding/owner/mandate',
+    title: "Mandat",
+    path: "/onboarding/owner/mandate",
     children: [
       {
-        title: 'mandate/step-1',
-        path: '/onboarding/owner/mandate/step-1',
+        title: "mandate/step-1",
+        path: "/onboarding/owner/mandate/step-1",
       },
       {
-        title: 'mandate/step-2',
-        path: '/onboarding/owner/mandate/step-2',
+        title: "mandate/step-2",
+        path: "/onboarding/owner/mandate/step-2",
       },
     ],
   },
 
   {
-    title: 'Félicitations',
-    path: '/onboarding/owner/congratulations',
+    title: "Félicitations",
+    path: "/onboarding/owner/congratulations",
   },
 ];
 
 const ONBOARDING_OWNER_STEPS_WITH_TRANSFER: OnboardingStep[] = [
   {
-    title: 'Bienvenue',
-    path: '/onboarding/owner',
+    title: "Bienvenue",
+    path: "/onboarding/owner",
   },
 
   {
-    title: 'Logement',
-    path: '/onboarding/owner/your-property',
+    title: "Logement",
+    path: "/onboarding/owner/your-property",
     children: [
       {
-        title: 'your-property/step-1 (property location)',
-        path: '/onboarding/owner/your-property/step-1',
+        title: "your-property/step-1 (property location)",
+        path: "/onboarding/owner/your-property/step-1",
       },
       {
-        title: 'your-property/step-2 (property quick details)',
-        path: '/onboarding/owner/your-property/step-2',
+        title: "your-property/step-2 (property quick details)",
+        path: "/onboarding/owner/your-property/step-2",
       },
       {
-        title: 'your-property/step-3 (property manager)',
-        path: '/onboarding/owner/your-property/step-3',
+        title: "your-property/step-3 (property manager)",
+        path: "/onboarding/owner/your-property/step-3",
       },
       {
-        title: 'your-property/transfer/step-1',
-        path: '/onboarding/owner/your-property/transfer/step-1',
+        title: "your-property/transfer/step-1",
+        path: "/onboarding/owner/your-property/transfer/step-1",
         children: [
           {
-            title: 'your-property/transfer/step-2',
-            path: '/onboarding/owner/your-property/transfer/step-2',
+            title: "your-property/transfer/step-2",
+            path: "/onboarding/owner/your-property/transfer/step-2",
           },
           {
-            title: 'your-property/transfer/step-3',
-            path: '/onboarding/owner/your-property/transfer/step-3',
+            title: "your-property/transfer/step-3",
+            path: "/onboarding/owner/your-property/transfer/step-3",
           },
           {
-            title: 'your-property/transfer/step-4',
-            path: '/onboarding/owner/your-property/transfer/step-4',
+            title: "your-property/transfer/step-4",
+            path: "/onboarding/owner/your-property/transfer/step-4",
           },
         ],
       },
@@ -141,50 +141,50 @@ const ONBOARDING_OWNER_STEPS_WITH_TRANSFER: OnboardingStep[] = [
   },
 
   {
-    title: 'Project',
-    path: '/onboarding/owner/project',
+    title: "Project",
+    path: "/onboarding/owner/project",
     children: [
       {
-        title: 'project/step-1',
-        path: '/onboarding/owner/project/step-1',
+        title: "project/step-1",
+        path: "/onboarding/owner/project/step-1",
       },
       {
-        title: 'project/step-2',
-        path: '/onboarding/owner/project/step-2',
+        title: "project/step-2",
+        path: "/onboarding/owner/project/step-2",
       },
       {
-        title: 'project/step-3',
-        path: '/onboarding/owner/project/step-3',
+        title: "project/step-3",
+        path: "/onboarding/owner/project/step-3",
       },
       {
-        title: 'project/step-4',
-        path: '/onboarding/owner/project/step-4',
+        title: "project/step-4",
+        path: "/onboarding/owner/project/step-4",
       },
       {
-        title: 'project/step-5',
-        path: '/onboarding/owner/project/step-5',
+        title: "project/step-5",
+        path: "/onboarding/owner/project/step-5",
       },
     ],
   },
 
   {
-    title: 'Mandat',
-    path: '/onboarding/owner/mandate',
+    title: "Mandat",
+    path: "/onboarding/owner/mandate",
     children: [
       {
-        title: 'mandate/step-1',
-        path: '/onboarding/owner/mandate/step-1',
+        title: "mandate/step-1",
+        path: "/onboarding/owner/mandate/step-1",
       },
       {
-        title: 'mandate/step-2',
-        path: '/onboarding/owner/mandate/step-2',
+        title: "mandate/step-2",
+        path: "/onboarding/owner/mandate/step-2",
       },
     ],
   },
 
   {
-    title: 'Félicitations',
-    path: '/onboarding/owner/congratulations',
+    title: "Félicitations",
+    path: "/onboarding/owner/congratulations",
   },
 ];
 
@@ -198,9 +198,9 @@ type OnboardingOwnerState = {
   previousStep: OnboardingStep;
   isValidForNextStep: boolean;
 
-  currentProperty: Properties['Insert'];
-  currentProfile: Profiles['Insert'];
-  currentMandate: Mandates['Insert'] | { mandate_metadata: MandateMetadata };
+  currentProperty: Properties["Insert"];
+  currentProfile: Profiles["Insert"];
+  currentMandate: Mandates["Insert"] | { mandate_metadata: MandateMetadata };
 };
 type OnboardingOwnerActions = {
   setOnboardingOwnerSteps: (steps: OnboardingStep[]) => void;
@@ -213,11 +213,11 @@ type OnboardingOwnerActions = {
   setOnboardingOwnerStepsWithoutTransfer: () => void;
   setOnboardingOwnerStepsWithTransfer: () => void;
 
-  setCurrentProperty: (property: Properties['Insert']) => void;
-  setCurrentProfile: (profile: Profiles['Insert']) => void;
-  setCurrentMandate: (mandate: Mandates['Insert'] | { mandate_metadata: MandateMetadata }) => void;
+  setCurrentProperty: (property: Properties["Insert"]) => void;
+  setCurrentProfile: (profile: Profiles["Insert"]) => void;
+  setCurrentMandate: (mandate: Mandates["Insert"] | { mandate_metadata: MandateMetadata }) => void;
 
-  saveOnboardingData: () => void;
+  saveOnboardingData: () => Promise<void>;
   resetStoreDefaultValues: () => void;
 };
 type OnboardingOwnerActionsStore = OnboardingOwnerState & OnboardingOwnerActions;
@@ -255,7 +255,7 @@ const ONBOARDING_OWNER_STORE_DEFAULT_VALUES: OnboardingOwnerState = {
 
     // project
     rent: 1000,
-    dreamkeys_offer_id: 'RENTAL_ONLY_STANDARD', // should prevent the needs for `ownerOnboardingProjectInfos.rental_offer`
+    dreamkeys_offer_id: "RENTAL_ONLY_STANDARD", // should prevent the needs for `ownerOnboardingProjectInfos.rental_offer`
     has_insurance: true,
     availability: HousingAvailability.NOW,
   },
@@ -320,7 +320,7 @@ export const useOnboardingOwnerStore = create<OnboardingOwnerActionsStore>()(
         const currentProperty = get().currentProperty;
         const currentMandate = get().currentMandate;
 
-        console.log('[OnboardingOwnerHeader] saveOnboardingData()', {
+        console.log("[OnboardingOwnerHeader] saveOnboardingData()", {
           currentProfile,
           currentProperty,
           currentMandate,
@@ -341,8 +341,8 @@ export const useOnboardingOwnerStore = create<OnboardingOwnerActionsStore>()(
       resetStoreDefaultValues: () => set(ONBOARDING_OWNER_STORE_DEFAULT_VALUES),
     }),
     {
-      name: 'OnboardingOwnerStore',
-      store: 'OnboardingOwnerStore',
+      name: "OnboardingOwnerStore",
+      store: "OnboardingOwnerStore",
     },
   ),
 );

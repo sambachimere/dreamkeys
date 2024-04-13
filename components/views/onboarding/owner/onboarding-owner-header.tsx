@@ -1,26 +1,31 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Link from 'next/link';
+import Image from "next/image";
+import Link from "next/link";
 
-import MapPinIcon from '@/public/logos/dreamkeys-map-pin.svg';
-import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { AvatarComp } from '@/components/ui/custom/avatar-comp';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import toast from 'react-hot-toast';
+import MapPinIcon from "@/public/logos/dreamkeys-map-pin.svg";
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import { AvatarComp } from "@/components/ui/custom/avatar-comp";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import toast from "react-hot-toast";
+import { createClient } from "@/lib/supabase/client";
 
 export type OnboardingOwnerHeaderProps = {};
 export function OnboardingOwnerHeader({}: OnboardingOwnerHeaderProps) {
+  const supabase = createClient();
   const [_saveOnboardingData] = useOnboardingOwnerStore((state) => [state.saveOnboardingData]);
 
   async function saveOnboardingData() {
     try {
-      _saveOnboardingData();
-      toast.success('Vos données ont été sauvegardées');
+      await _saveOnboardingData();
+      toast.success("Vos données ont été sauvegardées");
+
+      await supabase.auth.signOut();
+      window.location.href = "/";
     } catch (error) {
-      console.error('[OnboardingOwnerHeader] saveOnboardingData();  ERROR', error);
-      toast.error('Une erreur est survenue lors de la sauvegarde de vos données');
+      console.error("[OnboardingOwnerHeader] saveOnboardingData();  ERROR", error);
+      toast.error("Une erreur est survenue lors de la sauvegarde de vos données");
     }
   }
 
@@ -35,7 +40,7 @@ export function OnboardingOwnerHeader({}: OnboardingOwnerHeaderProps) {
       <div className="right flex items-center justify-between gap-4">
         <Button
           className={cn(
-            'text-md hidden items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B] sm:flex sm:text-lg',
+            "text-md hidden items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B] sm:flex sm:text-lg",
           )}
         >
           <AvatarComp
@@ -49,9 +54,9 @@ export function OnboardingOwnerHeader({}: OnboardingOwnerHeaderProps) {
 
         <Button
           className={cn(
-            'text-md flex items-center gap-4 rounded-full border border-[#A8A8A8] bg-white font-semibold text-[#5B5B5B]',
-            'sm:px-4 sm:py-6 sm:text-lg',
-            'hover:bg-[white] hover:text-[#5B5B5B]',
+            "text-md flex items-center gap-4 rounded-full border border-[#A8A8A8] bg-white font-semibold text-[#5B5B5B]",
+            "sm:px-4 sm:py-6 sm:text-lg",
+            "hover:bg-[white] hover:text-[#5B5B5B]",
           )}
           onClick={saveOnboardingData}
         >
