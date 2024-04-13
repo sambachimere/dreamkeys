@@ -2,6 +2,7 @@ import { AdminTenantApplicantsPage } from "@/app/(admin)/admin/dashboard/rental-
 import { getGuarantorsByTenant } from "@/services/admin/guarantor-service";
 import { getTenantsByTenantFileId } from "@/services/admin/tenant-service";
 import { getTenantFileById } from "@/services/admin/tenant-files-service";
+import { ClientSideWrapper } from "@/components/utils/client-side-wrapper";
 
 export default async function Page({ params }) {
   let tenantFile = null;
@@ -30,5 +31,9 @@ export default async function Page({ params }) {
     console.error("An error occurred:", error);
   }
 
-  return <AdminTenantApplicantsPage tenantFile={tenantFile} tenants={updatedTenants} />;
+  return (
+    <ClientSideWrapper>
+      <AdminTenantApplicantsPage tenantFile={tenantFile} tenants={updatedTenants} />
+    </ClientSideWrapper>
+  );
 }

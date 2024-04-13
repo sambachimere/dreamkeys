@@ -1,18 +1,20 @@
-import { formatDate } from '@/lib/utils';
+import { formatDate } from "@/lib/utils";
 
-import { ProfessionalSituations } from '@/types/database/professional-situations';
+import { ProfessionalSituations } from "@/types/database/professional-situations";
+import { useTranslation } from "react-i18next";
 
 export function AdminProfessionalSituationForm({ formData }) {
+  const { t } = useTranslation();
+
   return (
     <>
       <div className="w-full space-y-2">
         <p className="font-semibold">Situation professionnelle</p>
-        <p>{formData?.professional_situation}</p>
+        <p>{t("_ProfessionalSituations_" + formData?.professional_situation)}</p>
       </div>
-      {formData?.professional_situation !== '' && (
+      {formData?.professional_situation !== "" && (
         <>
-          {formData?.professional_situation ===
-            ProfessionalSituations.STUDENTORWORKSTUDY && (
+          {formData?.professional_situation === ProfessionalSituations.STUDENT_OR_WORK_STUDY && (
             <div className="item-center flex space-x-10">
               <div className="w-full space-y-2">
                 <p className="font-semibold">Revenu net mensuel (€/mois)</p>
@@ -24,17 +26,14 @@ export function AdminProfessionalSituationForm({ formData }) {
               </div>
             </div>
           )}
-          {formData?.professional_situation !==
-            ProfessionalSituations.STUDENTORWORKSTUDY && (
+          {formData?.professional_situation !== ProfessionalSituations.STUDENT_OR_WORK_STUDY && (
             <div className="item-center flex space-x-10">
               <div className="w-full space-y-2">
                 <p className="font-semibold">
-                  {formData?.professional_situation ===
-                    ProfessionalSituations.RETIRED ||
-                  formData?.professional_situation ===
-                    ProfessionalSituations.UNEMPLOYED
-                    ? 'Dans la situation actuelle depuis le'
-                    : 'Dans le poste actuel depuis le'}
+                  {formData?.professional_situation === ProfessionalSituations.RETIRED ||
+                  formData?.professional_situation === ProfessionalSituations.UNEMPLOYED
+                    ? "Dans la situation actuelle depuis le"
+                    : "Dans le poste actuel depuis le"}
                 </p>
                 <p>{formatDate(formData?.job_start_date)}</p>
               </div>
@@ -44,11 +43,9 @@ export function AdminProfessionalSituationForm({ formData }) {
               </div>
             </div>
           )}
-          {formData?.professional_situation !==
-            ProfessionalSituations.STUDENTORWORKSTUDY &&
+          {formData?.professional_situation !== ProfessionalSituations.STUDENT_OR_WORK_STUDY &&
           formData?.professional_situation !== ProfessionalSituations.RETIRED &&
-          formData?.professional_situation !==
-            ProfessionalSituations.UNEMPLOYED ? (
+          formData?.professional_situation !== ProfessionalSituations.UNEMPLOYED ? (
             <div className="item-center flex space-x-10">
               <div className="w-full space-y-2">
                 <p className="font-semibold">Intitulé du poste</p>
@@ -64,7 +61,7 @@ export function AdminProfessionalSituationForm({ formData }) {
             <div className="w-full space-y-2">
               <div className="flex items-center space-x-2">
                 <p>La personne est en période d'essai ?</p>
-                <p>{formData?.trial_period ? 'Oui' : 'Non'}</p>
+                <p>{formData?.trial_period ? "Oui" : "Non"}</p>
               </div>
             </div>
           )}

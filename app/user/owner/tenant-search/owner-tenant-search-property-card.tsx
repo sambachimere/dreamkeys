@@ -43,7 +43,7 @@ export function OwnerTenantSearchPropertyCard({ property }) {
             </p>
           </div>
           <div className="w-full">
-            <Link href="">
+            <Link href="#">
               <button className="w-full rounded-md bg-[#FF385D] px-4 py-2 text-lg font-semibold text-white lg:text-xl">
                 Voir les candidatures
               </button>

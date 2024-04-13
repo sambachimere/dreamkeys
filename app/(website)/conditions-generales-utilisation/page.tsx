@@ -132,7 +132,7 @@ export default function Page() {
             électronique à l’adresse contact@dreamkeys.com.
           </p>
 
-          <a href="">
+          <a href="#">
             Cliquez-ici pour modifier vos préférences en matières de cookies
           </a>
         </div>

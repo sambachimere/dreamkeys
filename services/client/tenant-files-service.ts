@@ -60,13 +60,12 @@ export async function getUserTenantFile(params: { userId: string }) {
     .from("tenant_files")
     .select("*")
     .eq("user_id", params.userId)
-    .single();
-
+    .order("created_at", { ascending: false });
   if (error && status !== 406) {
     console.warn(error);
   }
 
-  return data as TenantFiles["Row"];
+  return data[0] as TenantFiles["Row"];
   // return data;
 }
 

@@ -234,7 +234,7 @@ export function OnboardingOwnerFooter({ display = true }) {
         return (
           <div className="flex items-center gap-4">
             <StyledLink
-              href=""
+              href="#"
               name="Contacter un conseiller"
               className="hidden rounded-full bg-blackDK px-6 py-3 text-lg font-semibold text-white md:block md:text-xl lg:text-2xl"
             />{' '}

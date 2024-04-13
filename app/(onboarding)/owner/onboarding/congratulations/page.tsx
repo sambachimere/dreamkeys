@@ -50,7 +50,7 @@ export default function Page() {
         <div className="flex w-full items-center justify-between border-t-[3px] border-[#6C6C6C] px-5 py-5 md:px-10 md:py-10 xl:px-20 xl:py-20">
           <div />
           <StyledLink
-            href=""
+            href="#"
             name="Commencer"
             className="bg-pinkDK rounded-[17px] px-12 py-3 text-lg font-semibold text-white	sm:text-xl md:text-2xl"
           />

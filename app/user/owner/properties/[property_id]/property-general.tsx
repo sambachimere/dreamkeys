@@ -234,7 +234,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
               <div className="flex items-center justify-between">
                 <div onClick={() => {}} className="flex items-center text-greenDK">
                   <ChevronRightIcon className="h-5 w-5 text-[#24b47e]" />
-                  <a href="" target="_blank" rel="noopener noreferrer">
+                  <a href="#" target="_blank" rel="noopener noreferrer">
                     Voir le mandat
                   </a>
                 </div>

@@ -28,8 +28,8 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
           <option value={ProfessionalSituations.INDEPENDANT}>
             {ProfessionalSituations.INDEPENDANT}
           </option>
-          <option value={ProfessionalSituations.STUDENTORWORKSTUDY}>
-            {ProfessionalSituations.STUDENTORWORKSTUDY}
+          <option value={ProfessionalSituations.STUDENT_OR_WORK_STUDY}>
+            {ProfessionalSituations.STUDENT_OR_WORK_STUDY}
           </option>
           <option value={ProfessionalSituations.RETIRED}>
             {ProfessionalSituations.RETIRED}
@@ -45,7 +45,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
       {formData?.professional_situation !== '' && (
         <>
           {formData?.professional_situation ===
-            ProfessionalSituations.STUDENTORWORKSTUDY && (
+            ProfessionalSituations.STUDENT_OR_WORK_STUDY && (
             <div className="item-center flex space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">
@@ -74,7 +74,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
             </div>
           )}
           {formData?.professional_situation !==
-            ProfessionalSituations.STUDENTORWORKSTUDY && (
+            ProfessionalSituations.STUDENT_OR_WORK_STUDY && (
             <div className="item-center flex space-x-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">
@@ -112,7 +112,7 @@ export function ProfessionalSituationForm({ formData, handleChange }) {
             </div>
           )}
           {formData?.professional_situation !==
-            ProfessionalSituations.STUDENTORWORKSTUDY &&
+            ProfessionalSituations.STUDENT_OR_WORK_STUDY &&
           formData?.professional_situation !== ProfessionalSituations.RETIRED &&
           formData?.professional_situation !==
             ProfessionalSituations.UNEMPLOYED ? (

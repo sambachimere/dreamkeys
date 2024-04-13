@@ -160,7 +160,7 @@ function HelpTab() {
               questions les plus fréquentes.
             </p>
             <Link
-              href=""
+              href="#"
               className="w-60 rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:text-base"
             >
               CONSULTER LA FAQ
@@ -175,7 +175,7 @@ function HelpTab() {
               9:00 à 22:00 et tout le week-end de 10:00 à 18:00.
             </p>
             <Link
-              href=""
+              href="#"
               className="w-60 rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:text-base"
             >
               OUVRIR LE CHAT
@@ -314,7 +314,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
           <Link
             // TODO:
             // href={userProfile.current_create_property_page}
-            href=""
+            href="#"
             className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
           >
             Ajouter un logement
@@ -474,7 +474,7 @@ function Sponsorship({ goBack }) {
 
               <div className="mx-auto">
                 <Link
-                  href=""
+                  href="#"
                   className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
                 >
                   Je veux changer les choses

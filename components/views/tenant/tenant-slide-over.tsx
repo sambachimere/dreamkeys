@@ -167,7 +167,7 @@ function HelpTab() {
               questions les plus fréquentes.
             </p>
             <Link
-              href=""
+              href="#"
               className="bg-pinkDK hover:bg-pinkDK w-60 rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:text-white lg:text-base"
             >
               CONSULTER LA FAQ
@@ -182,7 +182,7 @@ function HelpTab() {
               9:00 à 22:00 et tout le week-end de 10:00 à 18:00.
             </p>
             <Link
-              href=""
+              href="#"
               className="bg-pinkDK hover:bg-pinkDK w-60 rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:text-white lg:text-base"
             >
               OUVRIR LE CHAT
@@ -318,7 +318,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
         </div>
 
         {/* <div className="mx-auto">
-          <Link href="" className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl">
+          <Link href="#" className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl">
             Ajouter un logement
           </Link>
         </div> */}
@@ -477,7 +477,7 @@ function Sponsorship({ goBack }) {
 
               <div className="mx-auto">
                 <Link
-                  href=""
+                  href="#"
                   className="bg-pinkDK rounded-full px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
                 >
                   Je veux changer les choses

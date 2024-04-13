@@ -1,4 +1,4 @@
 export enum GuarantorNationalities {
-  EU = "Pays de l'UE",
-  OTHER = "Autre pays",
+  EU = "EU", // "Pays de l'UE",
+  OTHER = "OTHER", // "Autre pays",
 }

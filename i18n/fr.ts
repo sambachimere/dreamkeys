@@ -62,7 +62,7 @@ export default {
   _ProfessionalSituations_CDI: "Salarié en CDI",
   _ProfessionalSituations_CDD: "Salarié en CDD",
   _ProfessionalSituations_INDEPENDANT: "Indépendant",
-  _ProfessionalSituations_STUDENTORWORKSTUDY: "Étudiant / Alternant",
+  _ProfessionalSituations_STUDENT_OR_WORK_STUDY: "Étudiant / Alternant",
   _ProfessionalSituations_RETIRED: "Retraité",
   _ProfessionalSituations_UNEMPLOYED: "Sans emploi",
   _ProfessionalSituations_OTHER: "Autre",
@@ -79,6 +79,17 @@ export default {
   _GuarantorTypes_PRIVATE: "Garant privé",
   _GuarantorTypes_NO_GUARANTOR: "Je n'ai pas de garant",
   _GuarantorTypes_THIRDPARTY: "Visale / Garantme",
+
+  _TenantSituations_TENANT: "Locataire de son logement",
+  _TenantSituations_OWNER: "Propriétaire de son logement",
+  _TenantSituations_RENT_FREE: "Hébergé gratuitement",
+
+  _GuarantorSituations_TENANT: "Locataire de son logement",
+  _GuarantorSituations_OWNER: "Propriétaire de son logement",
+  _GuarantorSituations_RENT_FREE: "Hébergé gratuitement",
+
+  _GuarantorNationalities_EU: "Pays de l'UE",
+  _GuarantorNationalities_OTHER: "Autre pays",
 
   _ONBOARDING_PROPERTY_MANAGER_TYPES_PERSON: "Moi ou un proche",
   _ONBOARDING_PROPERTY_MANAGER_TYPES_AGENCY: "Une agence",

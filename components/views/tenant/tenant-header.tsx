@@ -34,7 +34,7 @@ export function TenantHeader({
         <Bars3Icon className="h-6 w-6" aria-hidden="true" />
       </button>
       <Link
-        href=""
+        href="#"
         className="hidden rounded-full bg-pinkDK px-4 py-2 font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:block"
       >
         Économisez 400€ sur votre loyer

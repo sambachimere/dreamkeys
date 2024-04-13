@@ -125,7 +125,7 @@ export function GestionLocativePage() {
                 onValueChange={handleSliderChange}
               />
               <Link
-                href=""
+                href="#"
                 className="text-md my-3 text-center font-medium text-blackDK underline sm:text-lg lg:my-5"
               >
                 Découvrez comment nous estimons vos revenus{' '}
@@ -470,7 +470,7 @@ export function GestionLocativePage() {
             du loyer.
           </h1>
           <StyledLink
-            href=""
+            href="#"
             className={classNames(
               'flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-5 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-xl',
             )}
