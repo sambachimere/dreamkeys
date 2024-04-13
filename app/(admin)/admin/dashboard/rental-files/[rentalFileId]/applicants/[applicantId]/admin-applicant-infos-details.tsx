@@ -1110,7 +1110,10 @@ export const AdminApplicantInfosDetails = () => {
     <>
       <div className="m-5 mb-36 space-y-10">
         <div className="space-y-3">
-          <Link href={`/admin/dashboard/rental-files/${params.rentalFileId}/applicants`} className="text-grayDK">
+          <Link
+            href={`/admin/dashboard/rental-files/${params.rentalFileId}/applicants`}
+            className="font-semibold text-black hover:text-pinkDK"
+          >
             ← Revenir au dossier locatif
           </Link>
           <h1 className="text-3xl font-semibold sm:text-5xl">Informations</h1>

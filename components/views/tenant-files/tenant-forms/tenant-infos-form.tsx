@@ -46,6 +46,7 @@ export function TenantInfosForm({
           handleOnSelectableTenantCardClick={handleOnSelectableTenantCardClick}
         />
       )}
+
       {currentTenantForm.tenant_type === TenantTypes.COMPANY && (
         <CompanyTenantForm
           formData={currentTenantForm}

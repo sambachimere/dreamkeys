@@ -2,6 +2,7 @@ import { SelectableCard } from '@/components/ui/custom/selectable-card-legacy';
 import { ProfessionalSituationForm } from './professional-situation-form';
 
 import { formatDateFromDbToInput } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 type Props = {
   formData: any;
@@ -20,6 +21,8 @@ export function PhysicalPersonTenantForm({
   handleTenantChange,
   handleOnSelectableTenantCardClick,
 }: Props) {
+  const { t } = useTranslation()
+
   return (
     <>
       <div className="space-y-5 px-10 pb-10">
@@ -139,7 +142,7 @@ export function PhysicalPersonTenantForm({
                   flatTenantSituation.id,
                 )
               }
-              name={flatTenantSituation?.name}
+              name={t('_TenantSituations_' + flatTenantSituation?.name)}
               selected={flatTenantSituation?.selected}
               SVGWidth={flatTenantSituation?.SVGWidth}
               useTailwind={flatTenantSituation.useTailwind}

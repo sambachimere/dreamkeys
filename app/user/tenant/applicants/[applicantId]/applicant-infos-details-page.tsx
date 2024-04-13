@@ -1475,7 +1475,7 @@ export const ApplicantInfosDetailsPage = () => {
     <>
       <div className="m-5 mb-36 space-y-10">
         <div className="space-y-3">
-          <Link href="/user/tenant/applicants" className="text-grayDK">
+          <Link href="/user/tenant/applicants" className="text-black font-semibold hover:text-pinkDK">
             ← Revenir à mon dossier locatif
           </Link>
           <h1 className="text-3xl font-semibold sm:text-5xl">Informations</h1>
