@@ -1,28 +1,28 @@
-'use client';
+"use client";
 
-import { HTMLAttributes, useState } from 'react';
-import { cn } from '@/lib/utils';
-import { Icons } from '@/components/ui/icons';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { usePathname, useRouter } from 'next/navigation';
-import { Checkbox } from '@/components/ui/checkbox';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
-import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form';
-import { createClient } from '@/lib/supabase/client';
-import { UserTypes } from '@/types/database/UserTypes';
-import toast from 'react-hot-toast';
+import { HTMLAttributes, useState } from "react";
+import { cn } from "@/lib/utils";
+import { Icons } from "@/components/ui/icons";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { usePathname, useRouter } from "next/navigation";
+import { Checkbox } from "@/components/ui/checkbox";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
+import { createClient } from "@/lib/supabase/client";
+import { UserTypes } from "@/types/database/UserTypes";
+import toast from "react-hot-toast";
 
 const formSchema = z.object({
-  firstname: z.string().min(1, { message: 'Ce champ est requis' }),
-  lastname: z.string().min(1, { message: 'Ce champ est requis' }),
-  email: z.string().email().min(1, { message: 'Ce champ est requis' }),
-  password: z.string().min(8, { message: 'Le mot de passe doit contenir au moins 8 caractères' }),
+  firstname: z.string().min(1, { message: "Ce champ est requis" }),
+  lastname: z.string().min(1, { message: "Ce champ est requis" }),
+  email: z.string().email().min(1, { message: "Ce champ est requis" }),
+  password: z.string().min(8, { message: "Le mot de passe doit contenir au moins 8 caractères" }),
   phoneNumber: z
     .string()
-    .regex(/^(\+33|0)[1-9](\d{2}){4}$/, { message: 'Le numéro de téléphone doit contenir 10 chiffres' }),
+    .regex(/^(\+33|0)[1-9](\d{2}){4}$/, { message: "Le numéro de téléphone doit contenir 10 chiffres" }),
 });
 
 interface UserSignUpFormProps extends HTMLAttributes<HTMLDivElement> {}
@@ -37,17 +37,18 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      firstname: '',
-      lastname: '',
-      phoneNumber: '',
-      email: '',
-      password: '',
+      firstname: "",
+      lastname: "",
+      phoneNumber: "",
+      email: "",
+      password: "",
     },
+    mode: "onChange",
   });
 
   async function onSignUpSubmit(values: z.infer<typeof formSchema>) {
-    if (pathname === '/sign-up') {
-      router.push('/sign-up/next');
+    if (pathname === "/sign-up") {
+      router.push("/sign-up/next");
     }
 
     const { data, error } = await supabase.auth.signUp({
@@ -66,18 +67,18 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
     });
 
     if (error) {
-      toast.error('Une erreur est survenue lors de la creation du compte. Veuillez réessayer plus tard.');
-      console.error('[onSignUpSubmit] Error', error);
+      toast.error("Une erreur est survenue lors de la creation du compte. Veuillez réessayer plus tard.");
+      console.error("[onSignUpSubmit] Error", error);
       return;
     }
 
     if (data) {
-      router.push('/user');
+      router.push("/user");
     }
   }
 
   return (
-    <div className={cn('grid gap-6', className)} {...props}>
+    <div className={cn("grid gap-6", className)} {...props}>
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSignUpSubmit)}>
           <div className="grid gap-6">
@@ -89,8 +90,8 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
               <div
                 onClick={() => setIsTenant(true)}
                 className={cn(
-                  'cursor-pointer rounded-[11px] border-[2px] bg-white p-3 text-center',
-                  isTenant ? 'border-blackDK font-semibold text-blackDK' : 'border-[#A8A8A8] text-[#A8A8A8]',
+                  "cursor-pointer rounded-[11px] border-[2px] bg-white p-3 text-center",
+                  isTenant ? "border-blackDK font-semibold text-blackDK" : "border-[#A8A8A8] text-[#A8A8A8]",
                 )}
               >
                 Locataire
@@ -98,8 +99,8 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
               <div
                 onClick={() => setIsTenant(false)}
                 className={cn(
-                  'cursor-pointer rounded-[11px] border-[2px] bg-white p-3 text-center',
-                  isTenant ? 'border-[#A8A8A8] text-[#A8A8A8]' : 'border-blackDK font-semibold text-blackDK',
+                  "cursor-pointer rounded-[11px] border-[2px] bg-white p-3 text-center",
+                  isTenant ? "border-[#A8A8A8] text-[#A8A8A8]" : "border-blackDK font-semibold text-blackDK",
                 )}
               >
                 Propriétaire
@@ -248,7 +249,7 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
                 htmlFor="terms"
                 className="text-md font-light leading-none text-[#9E9E9E] peer-disabled:cursor-not-allowed peer-disabled:opacity-70 md:text-lg"
               >
-                J'accepte les{' '}
+                J'accepte les{" "}
                 <a target="_blank" href="/conditions-generales-utilisation" className="text-pinkDK underline">
                   conditions d'utilisation
                 </a>

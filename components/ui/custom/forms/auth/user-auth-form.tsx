@@ -81,15 +81,8 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
     // setIsLoading(true);
   }
 
-  async function test() {
-    const { data: dataSession } = await supabase.auth.getSession();
-    const { data: dataUser } = await supabase.auth.getUser();
-    console.log('test', dataSession, dataUser);
-  }
-
   return (
     <div className={cn('grid gap-6', className)} {...props}>
-      <button onClick={test}>test</button>
 
       <form action={formAction}>
         <div className="grid gap-2">
