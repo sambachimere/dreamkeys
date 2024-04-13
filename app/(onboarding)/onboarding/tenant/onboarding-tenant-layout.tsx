@@ -74,10 +74,10 @@ export function OnboardingTenantLayout({ children }: OnboardingTenantLayoutProps
   }
 
   return (
-    <div className="onboarding-layout relative flex h-[100svh] w-full flex-col items-center justify-center overflow-hidden">
+    <div className="onboarding-layout relative flex h-[100svh] w-full flex-col items-center justify-start overflow-hidden">
       <OnboardingTenantHeader />
 
-      <div className="flex h-full w-full flex-col items-center justify-center overflow-y-auto">
+      <div className="relative flex h-full w-full flex-col items-center justify-center overflow-y-auto">
         <ClientSideWrapper>{children}</ClientSideWrapper>
       </div>
 
