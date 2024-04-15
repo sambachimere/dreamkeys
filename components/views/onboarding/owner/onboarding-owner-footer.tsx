@@ -1,13 +1,14 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
-import { OnboardingMandateModal } from '@/components/views/onboarding/owner/mandate/onboarding-mandate-modal';
-import { OnboardingOwnerStepper } from '@/components/views/onboarding/owner/onboarding-owner-stepper';
-import { cn } from '@/lib/utils';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
-import { usePathname, useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
+import { OnboardingMandateModal } from "@/components/views/onboarding/owner/mandate/onboarding-mandate-modal";
+import { OnboardingOwnerStepper } from "@/components/views/onboarding/owner/onboarding-owner-stepper";
+import { cn } from "@/lib/utils";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export type OnboardingOwnerFooterProps = {};
 export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
@@ -38,6 +39,7 @@ export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
   ]);
 
   const [showMandateModal, setShowMandateModal] = useState(false);
+  const [showContactModal, setShowContactModal] = useState(false);
 
   useEffect(() => {
     const _currentFlatStepIndex = onboardingOwnerFlattenSteps.findIndex((step) => step.path === currentStep.path);
@@ -66,12 +68,12 @@ export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
     }
 
     switch (currentStep.path) {
-      case '/onboarding/owner':
+      case "/onboarding/owner":
         return (
           <p className="text-center text-lg font-bold">Bienvenue sur Dreamkeys, votre nouvel espace propriétaire.</p>
         );
       // /your-property
-      case '/onboarding/owner/your-property/step-1':
+      case "/onboarding/owner/your-property/step-1":
         // TODO Add actual number of properties rented in currentProperty area
         return (
           <p className="text-center text-lg">
@@ -79,18 +81,18 @@ export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
             candidatures
           </p>
         );
-      case '/onboarding/owner/your-property/step-2':
+      case "/onboarding/owner/your-property/step-2":
         return (
           <p className="text-center text-lg">
             <span className="font-bold">
-              {currentProperty.furnished === PropertyStates.FURNISHED ? 'Bonne nouvelle : ' : 'Conseil : '}
+              {currentProperty.furnished === PropertyStates.FURNISHED ? "Bonne nouvelle : " : "Conseil : "}
             </span>
             Louez meublé et percevez un loyer plus élevé.
           </p>
         );
 
       // /project
-      case '/onboarding/owner/project/step-2':
+      case "/onboarding/owner/project/step-2":
         return (
           <p className="text-center text-lg">
             <span className="font-bold">Bonne nouvelle:</span> Tous nos frais sont déductibles des impôts.
@@ -133,12 +135,13 @@ export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
     }
 
     switch (pathname) {
-      case '/onboarding/owner/mandate/step-2':
+      case "/onboarding/owner/mandate/step-2":
         return (
           <div className="right flex min-w-fit flex-col items-center justify-end gap-2 text-white sm:flex-row">
             <Button
               className="min-w-52 text-nowrap rounded-full bg-black px-6 text-sm font-bold hover:bg-black sm:min-w-fit sm:text-lg"
               // disabled={!isValidForNextStep}
+              onClick={() => setShowContactModal(true)}
             >
               Contacter un conseiller
             </Button>
@@ -170,15 +173,12 @@ export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
   return (
     pathname !== onboardingOwnerFlattenSteps[onboardingOwnerFlattenSteps.length - 1].path && (
       <>
-        <OnboardingMandateModal
-          show={showMandateModal}
-          setShow={setShowMandateModal}
-        />
+        <OnboardingMandateModal show={showMandateModal} setShow={setShowMandateModal} />
 
         <footer
           className={cn(
-            'onboarding-footer center relative z-30 flex h-fit min-h-fit w-full flex-col items-center justify-between bg-white pb-3 pt-6 sm:pb-5 sm:pt-4',
-            'sm:h-onboarding-footer sm:min-h-onboarding-footer',
+            "onboarding-footer center relative z-30 flex h-fit min-h-fit w-full flex-col items-center justify-between bg-white pb-3 pt-6 sm:pb-5 sm:pt-4",
+            "sm:h-onboarding-footer sm:min-h-onboarding-footer",
           )}
         >
           <OnboardingOwnerStepper />
@@ -190,6 +190,10 @@ export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
             </div>
             {nextStep && <_RenderContinueButton />}
           </div>
+          <ContactModal
+            openContactModal={showContactModal}
+            setOpenContactModal={() => setShowContactModal(!showContactModal)}
+          />
         </footer>
       </>
     )
