@@ -1,22 +1,24 @@
-import { getSession } from '@/services/server/auth-service';
-import { Appartement } from './appartement';
-import { getPropertyBySlug } from '@/services/client/properties-service';
-import { getUserTenantFile } from '@/services/client/tenant-files-service';
-import { getUserApplicationForProperty } from '@/services/client/application-service';
-import { Metadata, ResolvingMetadata } from 'next';
-import { getPropertyImagePublicUrl } from '@/services/admin/properties-service';
-import { PropertyPhoto } from '@/types/database/Properties/PropertyPhoto';
+import { getSession } from "@/services/server/auth-service";
+import { Appartement } from "./appartement";
+import { getPropertyBySlug } from "@/services/client/properties-service";
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
+import { getUserApplicationForProperty } from "@/services/client/application-service";
+import { Metadata, ResolvingMetadata } from "next";
+import { getPropertyImagePublicUrl } from "@/services/admin/properties-service";
+import { PropertyPhoto } from "@/types/database/Properties/PropertyPhoto";
+import { Profiles, getProfileByUserId } from "@/services/server/profile-service";
+import { TenantFiles } from "@/services/server/tenantfile-service";
+import { Applications } from "@/services/server/application-service";
+
+export const dynamic = "force-dynamic";
 
 type Props = {
   params: { address: string };
 };
-
-export const dynamic = 'force-dynamic';
-
 export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
   const property = await getPropertyBySlug(params.address);
   const propertyImagePublicUrl = getPropertyImagePublicUrl(
-    (property.property_photos as PropertyPhoto[])?.[0]?.image_filepath || '',
+    (property.property_photos as PropertyPhoto[])?.[0]?.image_filepath || "",
   );
 
   const metadata: Metadata = {
@@ -45,12 +47,36 @@ export default async function Page({ params }: Props) {
     getPropertyBySlug(params.address),
   ]);
 
-  const tenantFile = session?.user?.id ? await getUserTenantFile({ userId: session?.user?.id }) : null;
+  let profile: Profiles["Row"] = null;
+  let tenantFile: TenantFiles["Row"] = null;
 
-  const application = await getUserApplicationForProperty({
+  if (session?.user?.id) {
+    [profile, tenantFile] = await Promise.all([
+      getProfileByUserId({ userId: session?.user?.id }),
+      getUserTenantFile({ userId: session?.user?.id }), //
+    ]);
+  }
+
+  const application: Applications["Row"] = await getUserApplicationForProperty({
     propertyId: property?.property_id,
     tenantFileId: tenantFile?.tenant_file_id,
   });
 
-  return <Appartement session={session} property={property} tenantFile={tenantFile} application={application} />;
+  console.log("[Address Page] check", {
+    session,
+    property,
+    tenantFile,
+    profile,
+    application,
+  });
+
+  return (
+    <Appartement
+      session={session}
+      property={property}
+      profile={profile}
+      tenantFile={tenantFile}
+      application={application}
+    />
+  );
 }

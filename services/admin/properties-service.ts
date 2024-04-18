@@ -13,6 +13,7 @@ export async function getPropertiesWithAllRelations() {
     .select(
       `
         *
+        , profiles(*)
         , properties_documents(*)
         , applications(*,
             tenant_files(*,
@@ -24,7 +25,37 @@ export async function getPropertiesWithAllRelations() {
           )
       `,
     )
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: true })
+    .order("created_at", { referencedTable: "applications", ascending: false });
+
+  if (error && status !== 406) {
+    throw error;
+  }
+
+  return data as PropertiesWithAllRelations[];
+}
+
+export async function getPropertiesWithAllRelationsFiltered(filters: { published?: boolean } = {}) {
+  const { data, error, status } = await supabaseAdmin //
+    .from("properties")
+    .select(
+      `
+        *
+        , profiles(*)
+        , properties_documents(*)
+        , applications(*,
+            tenant_files(*,
+              profiles(*),
+              tenants(*,
+                guarantors(*)
+              )
+            )
+          )
+      `,
+    )
+    .eq("published", filters.published ?? true)
+    .order("created_at", { ascending: true })
+    .order("created_at", { referencedTable: "applications", ascending: false });
 
   if (error && status !== 406) {
     throw error;

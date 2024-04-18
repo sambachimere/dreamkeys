@@ -1,36 +1,41 @@
-'use client';
+"use client";
 
-import { memo, useEffect, useState } from 'react';
-import { ClockIcon } from '@heroicons/react/24/outline';
-import { XMarkIcon } from '@heroicons/react/24/outline';
+import { memo, useEffect, useMemo, useState } from "react";
+import { ClockIcon } from "@heroicons/react/24/outline";
+import { XMarkIcon } from "@heroicons/react/24/outline";
 
-import { Modal } from '@/components/ui/custom/modals/modal';
-import { AuthModal } from '@/components/ui/custom/modals/auth-modal';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Separator } from '@/components/ui/separator';
-import { Card } from '@/components/ui/card';
-import { AlternateFooter } from '@/components/views/website/alternate-footer';
-import { Applications, createApplication } from '@/services/client/application-service';
-import { toast } from '@/components/ui/use-toast';
-import Link from 'next/link';
-import { ApplicationStatuses } from '@/types/database/ApplicationStatuses';
-import { formatDateFromDbToInput } from '@/lib/utils';
-import { Session } from '@supabase/supabase-js';
-import { Properties, getAvailablePropertiesByCoordinates } from '@/services/client/properties-service';
-import { TenantFiles } from '@/services/client/tenant-files-service';
-import { AppartmentGalerySummary } from '@/components/views/appartments/appartment-details/appartment-galery-summary';
-import { usePropertiesStore } from '@/stores/PropertiesStore';
-import { PropertyFeeDetails } from '@/components/views/appartments/appartment-details/property-fee-details';
-import { PropertyEnergyCosts } from '@/components/views/appartments/appartment-details/property-energy-costs';
-import { PropertyCharacteristics } from '@/components/views/appartments/appartment-details/property-characteristics';
-import { PropertyGeneralFeatures } from '@/types/database/Properties/PropertyGeneralFeatures';
-import { PropertyAssetsList } from '@/components/views/appartments/appartment-details/property-assets';
-import { MapContainer, TileLayer } from 'react-leaflet';
-import { PropertyGeoCoords } from '@/types/database/Properties/PropertyGeoCoords';
-import { CustomMarker } from '@/components/ui/custom/map/custom-marker';
-import { PropertySmallCard } from '@/components/views/properties/property-small-card';
-import { LatLngBounds } from '@/types/core/map/lat-lng-bounds';
-import { metersToCoordDegs } from '@/lib/geo-coords/geo-coords-utils';
+import { Modal } from "@/components/ui/custom/modals/modal";
+import { AuthModal } from "@/components/ui/custom/modals/auth-modal";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Separator } from "@/components/ui/separator";
+import { Card } from "@/components/ui/card";
+import { AlternateFooter } from "@/components/views/website/alternate-footer";
+import { Applications, createApplication } from "@/services/client/application-service";
+import { toast } from "@/components/ui/use-toast";
+import Link from "next/link";
+import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { cn, formatDateFromDbToInput } from "@/lib/utils";
+import { Session } from "@supabase/supabase-js";
+import {
+  Properties,
+  getAvailablePropertiesByCoordinates,
+  getIsCurrentPropertyOccupied,
+} from "@/services/client/properties-service";
+import { TenantFiles } from "@/services/client/tenant-files-service";
+import { AppartmentGalerySummary } from "@/components/views/appartments/appartment-details/appartment-galery-summary";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { PropertyFeeDetails } from "@/components/views/appartments/appartment-details/property-fee-details";
+import { PropertyEnergyCosts } from "@/components/views/appartments/appartment-details/property-energy-costs";
+import { PropertyCharacteristics } from "@/components/views/appartments/appartment-details/property-characteristics";
+import { PropertyGeneralFeatures } from "@/types/database/Properties/PropertyGeneralFeatures";
+import { PropertyAssetsList } from "@/components/views/appartments/appartment-details/property-assets";
+import { MapContainer, TileLayer } from "react-leaflet";
+import { PropertyGeoCoords } from "@/types/database/Properties/PropertyGeoCoords";
+import { CustomMarker } from "@/components/ui/custom/map/custom-marker";
+import { PropertySmallCard } from "@/components/views/properties/property-small-card";
+import { LatLngBounds } from "@/types/core/map/lat-lng-bounds";
+import { metersToCoordDegs } from "@/lib/geo-coords/geo-coords-utils";
+import { Profiles } from "@/services/client/profile-service";
 
 /** In meters */
 const NEARBY_PROPERTIES_RADIUS = 2000;
@@ -38,11 +43,12 @@ const NEARBY_PROPERTIES_RADIUS = 2000;
 export type AppartementProps = {
   children?: React.ReactNode;
   session: Session;
-  property: Properties['Row'];
-  tenantFile: TenantFiles['Row'];
-  application: Applications['Row'];
+  property: Properties["Row"];
+  profile: Profiles["Row"];
+  tenantFile: TenantFiles["Row"];
+  application: Applications["Row"];
 };
-export function Appartement({ session, property, tenantFile, application }: AppartementProps) {
+export function Appartement({ session, property, profile, tenantFile, application }: AppartementProps) {
   const propertyGeneralFeatures = property?.general_features as PropertyGeneralFeatures;
 
   const [selectedProperty, setSelectedProperty] = usePropertiesStore((state) => [
@@ -54,12 +60,14 @@ export function Appartement({ session, property, tenantFile, application }: Appa
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showApplicationModal, setShowApplicationModal] = useState(false);
   const [mapBounds, setMapBounds] = useState<L.LatLngBounds>(null);
-  const [nearbyProperties, setNearbyProperties] = useState<Properties['Row'][]>([]);
+  const [nearbyProperties, setNearbyProperties] = useState<Properties["Row"][]>([]);
+  const [isPropertyOccupied, setIsPropertyOccupied] = useState(false);
 
   useEffect(() => {
     if (!property) return;
 
     setSelectedProperty(property);
+    initIsPropertyOccupied();
   }, [property]);
 
   useEffect(() => {
@@ -67,6 +75,11 @@ export function Appartement({ session, property, tenantFile, application }: Appa
 
     getNearbyProperties();
   }, [mapBounds]);
+
+  async function initIsPropertyOccupied() {
+    const isOccupied = await getIsCurrentPropertyOccupied({ propertyId: property.property_id });
+    setIsPropertyOccupied(isOccupied);
+  }
 
   async function getNearbyProperties() {
     const currentPropertyCoords = property.geo_coords as PropertyGeoCoords;
@@ -85,7 +98,7 @@ export function Appartement({ session, property, tenantFile, application }: Appa
       mapBounds: searAreaMapBounds,
     });
 
-    console.log('properties: ', properties);
+    console.log("properties: ", properties);
 
     const threeClosestProperties = properties
       .filter((p) => p.property_id !== property.property_id)
@@ -104,13 +117,20 @@ export function Appartement({ session, property, tenantFile, application }: Appa
       })
       .slice(0, 3);
 
-    console.log('threeClosestProperties: ', threeClosestProperties);
+    console.log("threeClosestProperties: ", threeClosestProperties);
     setNearbyProperties(threeClosestProperties);
   }
 
   async function handleApplicationCreation() {
     try {
-      const applicationName = session?.user?.user_metadata?.first_name + ' ' + session?.user?.user_metadata?.last_name;
+      const applicationName = profile?.first_name + " " + profile?.last_name;
+      console.log("[Appartement] handleApplicationCreation() start", {
+        tenantFile: tenantFile,
+        property: property,
+        rentalStartDate: applicationData?.rental_start_date,
+        name: applicationName,
+      });
+
       const application = await createApplication({
         tenantFile: tenantFile,
         property: property,
@@ -122,8 +142,8 @@ export function Appartement({ session, property, tenantFile, application }: Appa
       setShowApplicationModal(false);
 
       toast({
-        title: 'Candidature envoyée !',
-        description: 'Votre candidature a bien été envoyée, nous vous recontacterons rapidement.',
+        title: "Candidature envoyée !",
+        description: "Votre candidature a bien été envoyée, nous vous recontacterons rapidement.",
       });
 
       setApplicationData(application || null);
@@ -131,23 +151,37 @@ export function Appartement({ session, property, tenantFile, application }: Appa
       console.error(err);
 
       toast({
-        title: 'Erreur',
-        description: 'Une erreur est survenue, veuillez réessayer.',
-        variant: 'orange',
+        title: "Erreur",
+        description: "Une erreur est survenue, veuillez réessayer.",
+        variant: "orange",
       });
 
-      throw new Error('Could not create application');
+      throw new Error("Could not create application");
     }
   }
 
   const _ApplicationButton = () => {
     if (!session) {
       return (
+        <>
+          <button
+            onClick={() => setShowAuthModal(true)}
+            className="w-full rounded-full bg-pinkDK py-3 font-bold text-white"
+          >
+            Déposer ma candidature
+          </button>
+          <p className="px-14 text-center text-xs text-gray-500">Aucun montant ne vous sera débité pour le moment</p>
+        </>
+      );
+    }
+
+    if (isPropertyOccupied) {
+      return (
         <button
-          onClick={() => setShowAuthModal(true)}
-          className="w-full rounded-full bg-pinkDK py-3 font-bold text-white"
+          disabled
+          className="w-full rounded-lg bg-pinkDK py-3 font-bold text-white hover:brightness-105 disabled:opacity-70"
         >
-          Déposer ma candidature
+          Logement déjà loué
         </button>
       );
     }
@@ -169,12 +203,27 @@ export function Appartement({ session, property, tenantFile, application }: Appa
       );
     } else {
       return (
-        <button
-          onClick={() => setShowApplicationModal(true)}
-          className="w-full rounded-lg bg-pinkDK py-3 font-bold text-white"
-        >
-          Déposer ma candidature
-        </button>
+        <>
+          {!tenantFile?.file_is_complete ? (
+            <p className="w-full text-center text-xs">
+              Votre dossier est introuvable ou incomplet, veuillez le completer depuis{" "}
+              <a className="font-semibold text-pinkDK underline" href="/user/tenant/applicants" target="_blank">
+                votre espace utilisateur
+              </a>{" "}
+              pour continuer
+            </p>
+          ) : null}
+
+          <button
+            onClick={() => setShowApplicationModal(true)}
+            disabled={!tenantFile?.file_is_complete}
+            className="w-full rounded-lg bg-pinkDK py-3 font-bold text-white hover:brightness-105 disabled:opacity-70"
+          >
+            Déposer ma candidature
+          </button>
+
+          <p className="px-14 text-center text-xs text-gray-500">Aucun montant ne vous sera débité pour le moment</p>
+        </>
       );
     }
   };
@@ -230,44 +279,45 @@ export function Appartement({ session, property, tenantFile, application }: Appa
           </div> */}
 
           <div className="description-mobile mb-8 h-fit flex-col lg:hidden">
-            <Card className="mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">
-              <div className="w-10">
-                <ClockIcon className="h-10 w-10 text-pinkDK" />
-              </div>
-              <div className="flex w-full flex-col">
-                <p className="mb-1 text-xl font-bold">3 jours restant</p>
-                <p className="text-xs">Ce propriétaire va bientôt sélectionner son futur locataire.</p>
-              </div>
-            </Card>
+            {!isPropertyOccupied ? (
+              <Card className="mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">
+                <div className="w-10">
+                  <ClockIcon className="h-10 w-10 text-pinkDK" />
+                </div>
+                <div className="flex w-full flex-col">
+                  <p className="mb-1 text-xl font-bold">3 jours restant</p>
+                  <p className="text-xs">Ce propriétaire va bientôt sélectionner son futur locataire.</p>
+                </div>
+              </Card>
+            ) : null}
 
             <Card className="mb-6 rounded-2xl p-5 shadow-shadowCardDK">
               <div className="mb-5 flex flex-col pl-1 text-black">
-                <p className="ml-4 text-lg font-bold">{property.rent || 'N/A'}€ cc / mois</p>
-                <div className="flex items-center">
-                  <span className="mr-2 h-2 w-2 rounded-full bg-greenDK shadow-[0px_0px_4px_1px_#50FB94]"></span>
-                  <p className="text-sm">Disponibilité {property.availability.toLowerCase()}</p>
-                </div>
+                <p className="ml-4 text-lg font-bold">{property.rent || "N/A"}€ cc / mois</p>
+                {!isPropertyOccupied ? (
+                  <div className="flex items-center">
+                    <span className="mr-2 h-2 w-2 rounded-full bg-greenDK shadow-[0px_0px_4px_1px_#50FB94]"></span>
+                    <p className="text-sm">Disponibilité {property.availability.toLowerCase()}</p>
+                  </div>
+                ) : null}
               </div>
 
               <div className="mb-5 flex flex-col justify-center gap-2">
                 <_ApplicationButton />
-                <p className="px-14 text-center text-xs text-gray-500">
-                  Aucun montant ne vous sera débité pour le moment
-                </p>
               </div>
 
               <div className="mb-4 flex flex-col gap-2 pl-1">
                 <div className="flex justify-between">
                   <p className="text-sm font-semibold underline">Dépot de garantie</p>
-                  <p className="text-sm">{propertyGeneralFeatures?.security_deposit || 'N/A'}€</p>
+                  <p className="text-sm">{propertyGeneralFeatures?.security_deposit || "N/A"}€</p>
                 </div>
                 <div className="flex justify-between">
                   <p className="text-sm font-semibold underline">Honoraires de location</p>
-                  <p className="text-sm">{propertyGeneralFeatures?.rental_fees || 'N/A'}€</p>
+                  <p className="text-sm">{propertyGeneralFeatures?.rental_fees || "N/A"}€</p>
                 </div>
                 <div className="flex justify-between">
                   <p className="text-sm font-semibold underline">Loyer mensuel</p>
-                  <p className="text-sm">{property.rent || 'N/A'}€</p>
+                  <p className="text-sm">{property.rent || "N/A"}€</p>
                 </div>
               </div>
 
@@ -278,24 +328,27 @@ export function Appartement({ session, property, tenantFile, application }: Appa
                   <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
                     <p className="mb-2 text-sm font-semibold">Premier mois</p>
                     <p className="text-lg font-bold">
-                      {propertyGeneralFeatures?.rental_fees + property.rent || 'N/A'}€
+                      {propertyGeneralFeatures?.rental_fees + property.rent || "N/A"}€
                     </p>
                   </div>
                   <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
                     <p className="mb-2 text-sm font-semibold">Les mois suivants</p>
-                    <p className="text-lg font-bold">{property.rent || 'N/A'}€</p>
+                    <p className="text-lg font-bold">{property.rent || "N/A"}€</p>
                   </div>
                 </div>
               </div>
 
-              <Separator className="mb-3 mt-5" />
-
-              <div className="flex flex-col text-center">
-                <p className="mb-2 text-xl font-bold">
-                  <span className="text-pinkDK">3</span> jours restant
-                </p>
-                <p className="text-sm">Ce logement ne sera bientôt plus disponible</p>
-              </div>
+              {!isPropertyOccupied ? (
+                <>
+                  <Separator className="mb-3 mt-5" />
+                  <div className="flex flex-col text-center">
+                    <p className="mb-2 text-xl font-bold">
+                      <span className="text-pinkDK">3</span> jours restant
+                    </p>
+                    <p className="text-sm">Ce logement ne sera bientôt plus disponible</p>
+                  </div>
+                </>
+              ) : null}
             </Card>
 
             <div className="flex flex-col">
@@ -321,9 +374,11 @@ export function Appartement({ session, property, tenantFile, application }: Appa
           </div>
 
           <div>
-            <h3 className="mb-5 ml-8 text-xl font-bold text-black">Description</h3>
+            <h3 className="mb-5 ml-8 text-xl font-bold text-black">
+              Description <span className="text-white">- DK-{property.reference}</span>
+            </h3>
             <p className="text-sm lg:text-base">
-              {property?.webpage_description ? property?.webpage_description : 'Description à venir'}
+              {property?.webpage_description ? property?.webpage_description : "Description à venir"}
             </p>
           </div>
 
@@ -349,44 +404,53 @@ export function Appartement({ session, property, tenantFile, application }: Appa
         </div>
 
         <div className="description-desktop sticky top-20 hidden h-fit min-w-[350px] flex-col lg:flex">
-          <Card className="mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">
-            <div className="w-10">
-              <ClockIcon className="h-10 w-10 text-pinkDK" />
-            </div>
-            <div className="flex w-full flex-col">
-              <p className="mb-1 text-xl font-bold">3 jours restant</p>
-              <p className="text-xs">Ce propriétaire va bientôt sélectionner son futur locataire.</p>
-            </div>
-          </Card>
+          {!isPropertyOccupied ? (
+            <Card className="mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">
+              <div className="w-10">
+                <ClockIcon className="h-10 w-10 text-pinkDK" />
+              </div>
+
+              <div className="flex w-full flex-col">
+                <p className="mb-1 text-xl font-bold">3 jours restant</p>
+                <p className="text-xs">Ce propriétaire va bientôt sélectionner son futur locataire.</p>
+              </div>
+            </Card>
+          ) : null}
 
           <Card className="mb-6 rounded-2xl p-5 shadow-shadowCardDK">
             <div className="mb-5 flex flex-col pl-1 text-black">
-              <p className="ml-4 text-lg font-bold">{property.rent || 'N/A'}€ cc / mois</p>
+              <p className="ml-4 text-lg font-bold">{property.rent || "N/A"}€ cc / mois</p>
               <div className="flex items-center">
-                <span className="mr-2 h-2 w-2 rounded-full bg-greenDK shadow-[0px_0px_4px_1px_#50FB94]"></span>
-                <p className="text-sm">Disponibilité {property.availability.toLowerCase()}</p>
+                {isPropertyOccupied ? (
+                  <>
+                    <span className="mr-2 h-2 w-2 rounded-full bg-pinkDK shadow-[0px_0px_4px_1px_#FF385D]"></span>
+                    <p className="text-sm">Location en cours</p>
+                  </>
+                ) : (
+                  <>
+                    <span className="mr-2 h-2 w-2 rounded-full bg-greenDK shadow-[0px_0px_4px_1px_#50FB94]"></span>
+                    <p className="text-sm">Disponibilité {property.availability.toLowerCase()}</p>
+                  </>
+                )}
               </div>
             </div>
 
             <div className="mb-5 flex flex-col justify-center gap-2">
               <_ApplicationButton />
-              <p className="px-14 text-center text-xs text-gray-500">
-                Aucun montant ne vous sera débité pour le moment
-              </p>
             </div>
 
             <div className="mb-4 flex flex-col gap-2 pl-1">
               <div className="flex justify-between">
                 <p className="text-sm font-semibold underline">Dépot de garantie</p>
-                <p className="text-sm">{propertyGeneralFeatures?.security_deposit || 'N/A'}€</p>
+                <p className="text-sm">{propertyGeneralFeatures?.security_deposit || "N/A"}€</p>
               </div>
               <div className="flex justify-between">
                 <p className="text-sm font-semibold underline">Honoraires de location</p>
-                <p className="text-sm">{propertyGeneralFeatures?.rental_fees || 'N/A'}€</p>
+                <p className="text-sm">{propertyGeneralFeatures?.rental_fees || "N/A"}€</p>
               </div>
               <div className="flex justify-between">
                 <p className="text-sm font-semibold underline">Loyer mensuel</p>
-                <p className="text-sm">{property.rent || 'N/A'}€</p>
+                <p className="text-sm">{property.rent || "N/A"}€</p>
               </div>
             </div>
 
@@ -396,23 +460,26 @@ export function Appartement({ session, property, tenantFile, application }: Appa
               <div className="flex gap-2">
                 <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
                   <p className="mb-2 text-sm font-semibold">Premier mois</p>
-                  <p className="text-lg font-bold">{propertyGeneralFeatures?.rental_fees + property.rent || 'N/A'}€</p>
+                  <p className="text-lg font-bold">{propertyGeneralFeatures?.rental_fees + property.rent || "N/A"}€</p>
                 </div>
                 <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
                   <p className="mb-2 text-sm font-semibold">Les mois suivants</p>
-                  <p className="text-lg font-bold">{property.rent || 'N/A'}€</p>
+                  <p className="text-lg font-bold">{property.rent || "N/A"}€</p>
                 </div>
               </div>
             </div>
 
-            <Separator className="mb-3 mt-5" />
-
-            <div className="flex flex-col text-center">
-              <p className="mb-2 text-xl font-bold">
-                <span className="text-pinkDK">3</span> jours restant
-              </p>
-              <p className="text-sm">Ce logement ne sera bientôt plus disponible</p>
-            </div>
+            {!isPropertyOccupied ? (
+              <>
+                <Separator className="mb-3 mt-5" />
+                <div className="flex flex-col text-center">
+                  <p className="mb-2 text-xl font-bold">
+                    <span className="text-pinkDK">3</span> jours restant
+                  </p>
+                  <p className="text-sm">Ce logement ne sera bientôt plus disponible</p>
+                </div>
+              </>
+            ) : null}
           </Card>
 
           <div className="flex flex-col">
@@ -455,7 +522,7 @@ export function Appartement({ session, property, tenantFile, application }: Appa
       <div className="property-location">
         <p className="mb-2 text-xl font-bold text-black">Nos autres logements à proximité de {property.address}</p>
 
-        <div className="flex flex-wrap items-center justify-center lg:justify-start gap-8">
+        <div className="flex flex-wrap items-center justify-center gap-8 lg:justify-start">
           {nearbyProperties.map((property) => (
             <PropertySmallCard property={property} />
           ))}
@@ -463,14 +530,14 @@ export function Appartement({ session, property, tenantFile, application }: Appa
       </div>
 
       {/* FOOTER START */}
-      <div className="mobile-footer fixed bottom-0 left-0 z-30 flex h-20 w-full items-center justify-between border-t bg-white p-5 lg:hidden">
-        <button className="rounded-full border border-greenDK px-5 py-3 text-greenDK" onClick={() => {}}>
+      {/* <div className="mobile-footer fixed bottom-0 left-0 z-30 flex h-20 w-full items-center justify-between border-t bg-white p-5 lg:hidden">
+        <button className="rounded-full border border-pinkDK px-5 py-3 text-pinkDK" onClick={() => {}}>
           Visite virtuelle
         </button>
-        <button className="rounded-full bg-greenDK px-5 py-3 text-white" onClick={() => setShowApplicationModal(true)}>
+        <button className="rounded-full bg-pinkDK px-5 py-3 text-white" onClick={() => setShowApplicationModal(true)}>
           Candidater
         </button>
-      </div>
+      </div> */}
 
       <AlternateFooter />
       {/* FOOTER END */}
@@ -489,7 +556,7 @@ export function Appartement({ session, property, tenantFile, application }: Appa
 }
 
 type PropertyMapLocationProps = {
-  property: Properties['Row'];
+  property: Properties["Row"];
   onBoundsLoaded?: (bounds: L.LatLngBounds) => void;
 };
 const PropertyMapLocation = memo(({ property, onBoundsLoaded }: PropertyMapLocationProps) => {
@@ -501,7 +568,7 @@ const PropertyMapLocation = memo(({ property, onBoundsLoaded }: PropertyMapLocat
         className="z-0 h-full w-full"
         ref={(map) => {
           if (!map) return;
-          console.log('[PropertyMapLocation] setting bounds', map.getBounds());
+          console.log("[PropertyMapLocation] setting bounds", map.getBounds());
           onBoundsLoaded?.(map.getBounds());
         }}
         center={[propertyGeoCoords.lat, propertyGeoCoords.lng]}
@@ -522,6 +589,14 @@ const PropertyMapLocation = memo(({ property, onBoundsLoaded }: PropertyMapLocat
   );
 });
 
+export type ApplicationModalProps = {
+  showApplicationModal: boolean;
+  setShowApplicationModal: (show: boolean) => void;
+  address: string;
+  rentalStartDate: string;
+  onChangeRentalStartDate: (date: string) => void;
+  apply: () => void;
+};
 export function ApplicationModal({
   showApplicationModal,
   setShowApplicationModal,
@@ -529,31 +604,31 @@ export function ApplicationModal({
   rentalStartDate,
   onChangeRentalStartDate,
   apply,
-}) {
+}: ApplicationModalProps) {
   return (
     <Modal
       showModal={showApplicationModal}
       setShowModal={setShowApplicationModal}
       backdropClassnames=""
-      className="flex h-[calc(100%-100px)] w-full flex-col gap-8 overflow-y-scroll bg-white p-4 sm:w-2/3 md:h-fit xl:w-1/3"
+      className="flex h-[calc(100%-100px)] w-full flex-col gap-8 overflow-y-auto rounded-xl bg-white p-4 sm:w-2/3 md:h-fit xl:w-1/3"
     >
       <div className="h-full w-full">
         <div className="flex justify-end px-5">
           <XMarkIcon
-            onClick={setShowApplicationModal}
-            className="h-6 w-6 shrink-0 cursor-pointer text-gray-400 group-hover:text-secondary"
+            onClick={() => setShowApplicationModal(false)}
+            className="h-6 w-6 shrink-0 cursor-pointer overflow-hidden text-gray-400 group-hover:text-secondary"
             aria-hidden="true"
           />
         </div>
         <div className="space-y-10 px-5 pb-10 text-center sm:pb-5">
-          <p className="text-2xl text-greenDK">Envoyer ma fiche</p>
+          <p className="text-2xl font-semibold text-black">Envoyer ma fiche</p>
           <p className="">
             Nous vous fournirons une réponse d'ici 24h. Si la réponse est positive, les prochaines étapes seront les
             suivantes :
           </p>
 
           <div>
-            <ol style={{ listStyleType: 'decimal', paddingLeft: '10px' }}>
+            <ol className="list-decimal space-y-2 pl-3 text-left">
               <li>
                 Vous nous transmettrez les <strong>pièces justificatives de votre dossier</strong> sur la plateforme.
               </li>
@@ -573,12 +648,12 @@ export function ApplicationModal({
             bien. Les logements présentés sur la plateforme ont été vérifiés par nos soins.
           </p>
 
-          <div className="w-full space-y-2">
+          <div className="relative flex w-full flex-col space-y-2">
             <label className="font-semibold">Date souhaitée d'emménagement</label>
             <input
               type="date"
               name="rental_start_date"
-              value={rentalStartDate ? formatDateFromDbToInput(rentalStartDate) : ''}
+              value={rentalStartDate ? formatDateFromDbToInput(rentalStartDate) : ""}
               onChange={(e) => onChangeRentalStartDate(e.target.value)}
               className="w-full rounded-full border border-grayDK"
             />
@@ -586,10 +661,10 @@ export function ApplicationModal({
 
           <div>
             {!rentalStartDate ? (
-              <p className="text-greenDK">Veuillez indiquer une date souhaitée d'emménagement</p>
+              <p className="text-pinkDK">Veuillez indiquer une date souhaitée d'emménagement</p>
             ) : null}
             <button
-              className="w-full rounded-full bg-greenDK py-3 text-white disabled:cursor-not-allowed disabled:bg-greenDK/50"
+              className="w-full rounded-full bg-pinkDK py-3 text-white disabled:cursor-not-allowed disabled:bg-pinkDK/50"
               onClick={apply}
               disabled={!rentalStartDate}
               aria-disabled={!rentalStartDate}

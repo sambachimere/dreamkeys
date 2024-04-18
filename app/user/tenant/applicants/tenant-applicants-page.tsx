@@ -109,11 +109,9 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
             </ul> */}
           </div>
           {tenantFile?.file_is_complete && (
-            <div>
-              <Link href="/user/tenant/applications" className="mt-5 rounded-full bg-pinkDK px-4 py-2 text-white">
-                Rechercher un logement
-              </Link>
-            </div>
+            <Link href="/user/tenant/applications" className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
+              <button>Rechercher un logement</button>
+            </Link>
           )}
         </div>
 
@@ -129,19 +127,21 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
               </div>
               <div className="space-y-5">
                 {tenantFile?.rental_composition ? (
-                  <p className="text-greenDK">{t("_RentalCompositions_" + tenantFile?.rental_composition)}</p>
+                  <p className="font-semibold text-black">
+                    {t("_RentalCompositions_" + tenantFile?.rental_composition)}
+                  </p>
                 ) : (
                   <p className="text-pinkDK">À compléter</p>
                 )}
                 {tenantFile?.prefered_move_in_timescope ? (
-                  <p className="text-greenDK">
+                  <p className="font-semibold text-black">
                     {t("_PreferedMoveInTimescopes_" + tenantFile?.prefered_move_in_timescope)}
                   </p>
                 ) : (
                   <p className="text-pinkDK">À compléter</p>
                 )}
                 {tenantFile?.prefered_rental_duration ? (
-                  <p className="text-greenDK">
+                  <p className="font-semibold text-black">
                     {t("_PreferedRentalDurations_" + tenantFile?.prefered_rental_duration)}
                   </p>
                 ) : (
@@ -164,7 +164,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
         <div className="space-y-5">
           <h3 className="text-2xl font-semibold text-black">Dossier locatif</h3>
 
-          <div>
+          <div className="flex flex-col gap-4">
             {tenants?.map((tenant) => {
               return (
                 <div
@@ -219,9 +219,9 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
                     }}
                     className="flex h-full w-full grow items-center justify-center rounded-[8px] border border-dashed p-5"
                   >
-                    <div className="flex h-full items-center space-x-1">
-                      <PlusCircleIcon className="h-10 w-10 text-grayDK" aria-hidden="true" />
-                      <p className="text-grayDK">Ajouter un garant</p>
+                    <div className="group flex h-full items-center space-x-1">
+                      <PlusCircleIcon className="h-10 w-10 text-grayDK group-hover:text-pinkDK" aria-hidden="true" />
+                      <p className="text-grayDK group-hover:text-black">Ajouter un garant</p>
                     </div>
                   </Link>
                 </div>

@@ -1,29 +1,34 @@
-'use client';
+"use client";
 
-import { InfosStatus, getPropertyInfosStatus } from '@/lib/properties/properties-utils';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { formatDate, calculateAge } from '@/lib/utils';
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { formatDate, calculateAge } from "@/lib/utils";
 import {
   ChevronRightIcon,
   ClockIcon,
   ExclamationCircleIcon,
   HomeModernIcon,
   XCircleIcon,
-} from '@heroicons/react/24/outline';
-import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { PropertiesWithAllRelations } from '@/services/client/properties-service';
-import { InfosStatusBadge } from '../../../../../components/views/properties/infos-status-badge';
+} from "@heroicons/react/24/outline";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
+import { InfosStatusBadge } from "../../../../../components/views/properties/infos-status-badge";
 import {
   DocumentStatus,
   getDocumentStatusCount,
   getPropertyDocumentsHighestStatus,
   getPropertyDocumentsStatusMap,
-} from '@/lib/PropertiesDocumentsUtils';
-import { useRouter } from 'next/navigation';
-import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
+} from "@/lib/PropertiesDocumentsUtils";
+import { useRouter } from "next/navigation";
+import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
+import { Database } from "@/types/database/schema";
 
-export function PropertyGeneral({ property, validatedApplication }: { property: any; validatedApplication?: any }) {
+export type PropertyGeneralProps = {
+  property: PropertiesWithAllRelations;
+  validatedApplication?: Database["public"]["Functions"]["get_validated_application_for_property"]["Returns"][0];
+};
+export function PropertyGeneral({ property, validatedApplication }: PropertyGeneralProps) {
   // const router = useRouter();
 
   const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
@@ -60,7 +65,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
 
   function getCurrentPropertyDocumentsStatus(property: PropertiesWithAllRelations) {
     if (!property?.properties_documents?.[0]) {
-      console.warn('No property document found');
+      console.warn("No property document found");
       return;
     }
 
@@ -162,7 +167,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {validatedApplication.tenants
+                    {(validatedApplication.tenants as any[])
                       .filter((tenant) => tenant !== null)
                       .map((tenant) => (
                         <TableRow key={tenant.firstname}>
@@ -189,7 +194,7 @@ export function PropertyGeneral({ property, validatedApplication }: { property: 
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {validatedApplication.guarantors
+                    {(validatedApplication.guarantors as any[])
                       .filter((guarantor) => guarantor !== null)
                       .map((guarantor) => (
                         <TableRow key={guarantor.firstname}>

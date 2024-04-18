@@ -1,18 +1,23 @@
-import { useState } from 'react';
-import { getPublicPropertyPhotosFromStorage } from '@/services/client/properties-service';
-import { useQuery } from '@tanstack/react-query';
-import { AppartementGaleryViewer, AppartmentGalerySummaryTabs } from './appartment-galery-viewer';
-import { usePropertiesStore } from '@/stores/PropertiesStore';
-import { Button } from '@/components/ui/button';
-import Image from 'next/image';
-import { PlayCircleIcon } from '@heroicons/react/24/solid';
-import { cn } from '@/lib/utils';
+import { useMemo, useState } from "react";
+import { getPublicPropertyPhotosFromStorage } from "@/services/client/properties-service";
+import { useQuery } from "@tanstack/react-query";
+import { AppartementGaleryViewer, AppartmentGalerySummaryTabs } from "./appartment-galery-viewer";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+import { PlayCircleIcon } from "@heroicons/react/24/solid";
+import { cn } from "@/lib/utils";
 
 export type AppartmentGalerySummaryProps = {};
 export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
   const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
   const [showGalery, setShowGalery] = useState(false);
-  const [defaultTab, setDefaultTab] = useState<AppartmentGalerySummaryTabs>('photos');
+  const [defaultTab, setDefaultTab] = useState<AppartmentGalerySummaryTabs>("photos");
+
+  const hasVirtualVisit = useMemo(
+    () => Boolean(selectedProperty.property_virtual_visits && selectedProperty.property_virtual_visits.length > 0),
+    [selectedProperty.property_virtual_visits],
+  );
 
   const fetchStoragePhotosQuery = useQuery({
     queryKey: [`fetchStoragePhotosQuery${selectedProperty.property_id}`],
@@ -27,17 +32,17 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
 
   function handleGaleryPhotoClick(index: number) {
     // TODO : handle galery photo click with index
-    setDefaultTab('photos');
+    setDefaultTab("photos");
     setShowGalery(true);
   }
 
   function handleVirtualVisitClick() {
-    setDefaultTab('virtual-visits');
+    setDefaultTab("virtual-visits");
     setShowGalery(true);
   }
 
   function handleVideoClick() {
-    setDefaultTab('videos');
+    setDefaultTab("videos");
     setShowGalery(true);
   }
 
@@ -87,8 +92,8 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
 
           <div
             className={cn(
-              'flex h-full w-full cursor-pointer flex-col items-center justify-center bg-black bg-opacity-50 p-4 text-center text-white',
-              'hover:bg-opacity-70',
+              "flex h-full w-full cursor-pointer flex-col items-center justify-center bg-black bg-opacity-50 p-4 text-center text-white",
+              "hover:bg-opacity-70",
             )}
             onClick={() => {
               handleVideoClick();
@@ -117,19 +122,24 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
       </div>
 
       <div className="flex flex-col items-center justify-center">
-        <div className="mb-4 flex items-center justify-center gap-4 sm:gap-3 px-8 text-black md:px-0">
+        <div className="mb-4 flex items-center justify-center gap-4 px-8 text-black sm:gap-3 md:px-0">
           <span className="aspect-square w-3 rounded-full bg-[#50FB94] shadow-[0px_0px_4px_1px_#50FB94]"></span>
           <p className="font-semibold">29 personnes visitent ce logement en ce moment</p>
         </div>
 
         <Button
           className="rounded-full border-2 border-black bg-white py-6 text-black hover:bg-white hover:invert"
+          disabled={!hasVirtualVisit}
           onClick={handleVirtualVisitClick}
         >
           <Image src="/logos/properties/360-logo.png" alt="Visite virtuelle" width={30} height={30} className="mr-2" />
           <p className="mx-4 text-lg font-semibold">Visite Virtuelle</p>
         </Button>
-        <p className="mt-1 text-[10px]">Une visite comme vous n’avez jamais vu auparavent</p>
+        <p className="mt-1 text-[10px]">
+          {hasVirtualVisit
+            ? "Une visite comme vous n’avez jamais vu auparavent"
+            : "La visite virtuelle n'est pas actuellement disponible pour ce logement."}
+        </p>
       </div>
     </div>
   );

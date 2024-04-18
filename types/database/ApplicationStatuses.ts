@@ -1,5 +1,7 @@
 export enum ApplicationStatuses {
   PENDING = "PENDING",
-  VALIDATED = "VALIDATED",
   REFUSED = "REFUSED",
+  VALIDATED = "VALIDATED",
+  CONFIRMED = "CONFIRMED",
+  CANCELED = "CANCELED",
 }

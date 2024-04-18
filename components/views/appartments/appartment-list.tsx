@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { getPropertyMediaSrc, Properties } from '@/services/client/properties-service';
-import { PropertyMedia } from '@/types/database/Properties/property-medias/PropertyMedia';
+import { getPropertyMediaSrc, Properties } from "@/services/client/properties-service";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import {
   Select,
   SelectContent,
@@ -10,20 +10,20 @@ import {
   SelectLabel,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { PropertiesSortBy } from '@/types/core/properties/PropertiesSortBy';
-import { useState } from 'react';
-import { initI18n } from '@/i18n/i18n';
-import { useTranslation } from 'react-i18next';
-import { PropertyFurnitures } from '@/types/database/Properties/PropertyFurnitures';
-import Link from 'next/link';
-import { CustomSwiper } from '@/components/ui/custom/custom-swiper';
+} from "@/components/ui/select";
+import { PropertiesSortBy } from "@/types/core/properties/PropertiesSortBy";
+import { useState } from "react";
+import { initI18n } from "@/i18n/i18n";
+import { useTranslation } from "react-i18next";
+import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
+import Link from "next/link";
+import { CustomSwiper } from "@/components/ui/custom/custom-swiper";
 
 initI18n();
 
 export type AppartementSearchProps = {
   children?: React.ReactNode;
-  properties?: Properties['Row'][];
+  properties?: Properties["Row"][];
 };
 export function AppartmentList({ children, properties }: AppartementSearchProps) {
   const { t } = useTranslation();
@@ -35,7 +35,7 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
    * @param propertyB Properties["Row"]
    * @returns number -1, 0, 1
    */
-  function _propertiesCompareFn(propertyA: Properties['Row'], propertyB: Properties['Row']): number {
+  function _propertiesCompareFn(propertyA: Properties["Row"], propertyB: Properties["Row"]): number {
     switch (sortBy) {
       case PropertiesSortBy.PRICE_ASC:
         return propertyA.rent - propertyB.rent;
@@ -103,21 +103,28 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
                 href={`/appartements/${property.webpage_slug}`}
                 className="flex h-full w-full flex-col justify-between px-3 py-2"
               >
-                <h4 className="text-sm uppercase text-grayDK">{property.address}</h4>
+                <h4 className="text-sm font-semibold uppercase text-black">{property.address}</h4>
                 <div className="text-sm">
-                  <p className="font-semibold text-greenDK">
-                    {property.rent}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²
+                  <p className="font-semibold text-pinkDK">
+                    {property.rent}€cc <span className="text-black">-</span> {property.surface}m²
                   </p>
                   <div className="flex items-center gap-2 ">
                     <p>{property.number_of_rooms} pièces</p>
+
                     <span className="rounded-full bg-grayDK p-[3px]"></span>
+
                     <p>{property.furnished ? t(property.furnished) : t(PropertyFurnitures.NOT_FURNISHED)}</p>
-                    <span className="rounded-full bg-grayDK p-[3px]"></span>
-                    <p>
-                      {property.floor_nb === 0 //
-                        ? 'RDC'
-                        : `${property.floor_nb}e étage`}
-                    </p>
+
+                    {property.floor_nb !== null && (
+                      <>
+                        <span className="rounded-full bg-grayDK p-[3px]"></span>
+                        <p>
+                          {property.floor_nb === 0 //
+                            ? "RDC"
+                            : `${property.floor_nb}e étage`}
+                        </p>
+                      </>
+                    )}
                   </div>
                 </div>
               </Link>

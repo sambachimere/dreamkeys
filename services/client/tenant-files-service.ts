@@ -47,26 +47,22 @@ export async function createUserTenantFile({ tenantFile }: { tenantFile: TenantF
 }
 
 export async function getUserTenantFile(params: { userId: string }) {
-  // console.log("getUserTenantFile params", params);
-
   if (!params.userId) {
     console.warn("Unable to retrieve tenant file: Missing params");
     return;
   }
-
-  // console.log("params.userId", params.userId);
 
   const { data, error, status } = await supabase //
     .from("tenant_files")
     .select("*")
     .eq("user_id", params.userId)
     .order("created_at", { ascending: false });
+
   if (error && status !== 406) {
-    console.warn(error);
+    console.warn("[Tenant Files Service] getUserTenantFile() ERROR", error);
   }
 
-  return data[0] as TenantFiles["Row"];
-  // return data;
+  return data?.[0] as TenantFiles["Row"];
 }
 
 export async function getTenantFileById(params: { tenantFileId: TenantFiles["Row"]["tenant_file_id"] }) {
