@@ -1,9 +1,9 @@
+import { TenantFilesWithAllRelations } from "@/services/client/tenant-files-service";
 import { useTranslation } from "react-i18next";
 
 export type AdminRentalFileCardProps = {
-  tenantFile: any;
+  tenantFile: TenantFilesWithAllRelations;
 };
-
 export function AdminRentalFileCard({ tenantFile }: AdminRentalFileCardProps) {
   const { t } = useTranslation();
   console.log("tenantFile", tenantFile);
@@ -16,9 +16,17 @@ export function AdminRentalFileCard({ tenantFile }: AdminRentalFileCardProps) {
         <h1 className="text-xl text-greenDK">Informations générales</h1>
 
         <div className="flex items-center gap-2">
+          <p className="font-semibold">User :</p>
+          <p>
+            {tenantFile.profiles.first_name} {tenantFile.profiles.last_name}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2">
           <p className="font-semibold">Composition de la location:</p>
           <p>{tenantFile.rental_composition ? t("_RentalCompositions_" + tenantFile.rental_composition) : "N/A"}</p>
         </div>
+
         <div className="flex items-center gap-2">
           <p className="font-semibold">Emménagement souhaité:</p>
           <p>
@@ -27,6 +35,7 @@ export function AdminRentalFileCard({ tenantFile }: AdminRentalFileCardProps) {
               : "N/A"}
           </p>
         </div>
+
         <div className="flex items-center gap-2">
           <p className="font-semibold">Durée souhaitée:</p>
           <p>

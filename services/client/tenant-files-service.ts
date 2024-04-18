@@ -2,6 +2,7 @@ import { Tenants } from "@/services/client/tenant-service";
 import { Database } from "@/types/database/schema";
 import { createClient } from "@/lib/supabase/client";
 import { Guarantors } from "./guarantor-service";
+import { Profiles } from "@/services/client/profile-service";
 
 export type TenantFiles = Database["public"]["Tables"]["tenant_files"];
 export type TenantFile = {
@@ -19,6 +20,7 @@ export type TenantFile = {
   user_id: string;
 };
 export type TenantFilesWithAllRelations = TenantFiles["Row"] & {
+  profiles?: Profiles["Row"];
   tenants?: (Tenants["Row"] & {
     guarantors?: Guarantors["Row"][];
   })[];

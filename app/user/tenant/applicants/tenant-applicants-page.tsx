@@ -48,13 +48,13 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
 
         <div
           className={`border-l-8 ${
-            tenantFile?.file_is_complete ? "border-greenDK" : "border-orangeDK"
+            tenantFile?.file_is_complete ? "border-pinkDK" : "border-orangeDK"
           } mb-8 flex items-center justify-between rounded-md p-4 pr-7 shadow-shadowDK`}
         >
           <div>
             {tenantFile?.file_is_complete ? (
               <>
-                <h2 className="mb-2 text-lg font-medium text-greenDK">Votre dossier locatif est désormais complet</h2>
+                <h2 className="mb-2 text-lg font-medium text-black">Votre dossier locatif est désormais complet</h2>
                 <p>
                   Vous pouvez suivre l'avancée de vos candidatures ou postuler à d'autres logements qui vous intéressent
                   sur la plateforme.
@@ -109,7 +109,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
             </ul> */}
           </div>
           {tenantFile?.file_is_complete && (
-            <Link href="/user/tenant/applications" className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
+            <Link href="/user/tenant/applications" className="mt-5 rounded-full bg-pinkDK px-4 py-2 text-white">
               <button>Rechercher un logement</button>
             </Link>
           )}

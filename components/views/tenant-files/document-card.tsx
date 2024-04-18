@@ -36,19 +36,19 @@ export function DocumentCard({ children }: DocumentCardProps) {
           </div>
         </div>
         <p className="text-md">
-          Carte d'identité <span className="text-greenDK">(recto-verso)</span>{' '}
-          OU passeport <span className="text-greenDK">(double page)</span> OU
-          permis de conduire <span className="text-greenDK">(recto-verso)</span>{' '}
+          Carte d'identité <span className="text-pinkDK">(recto-verso)</span>{' '}
+          OU passeport <span className="text-pinkDK">(double page)</span> OU
+          permis de conduire <span className="text-pinkDK">(recto-verso)</span>{' '}
         </p>
       </div>
 
       {/* upload input */}
       <div className="flex h-full w-1/4 min-w-[180px] items-center justify-center">
-        <div className="hover:text-greenDK flex w-full items-center justify-center text-gray-500">
+        <div className="hover:text-pinkDK flex w-full items-center justify-center text-gray-500">
           <label
             className={classNames(
               'flex h-full w-full cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-gray-400 p-4 text-center text-gray-400',
-              'hover:border-greenDK hover:text-greenDK',
+              'hover:border-pinkDK hover:text-pinkDK',
             )}
             htmlFor="documentName"
           >

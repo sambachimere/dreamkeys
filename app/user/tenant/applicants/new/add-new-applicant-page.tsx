@@ -1429,7 +1429,7 @@ export const AddNewApplicantPage = () => {
             ← Revenir à mon dossier locatif
           </Link>
           <h1 className="text-3xl font-semibold sm:text-5xl">Informations</h1>
-          <p className="text-greenDK text-2xl">
+          <p className="text-pinkDK text-2xl">
             Mes informations complémentaires
           </p>
         </div>
@@ -1470,7 +1470,7 @@ export const AddNewApplicantPage = () => {
             currentTenantForm.tenant_type !== null && (
               <div className="space-y-1">
                 {numberOfIncompleteDocuments === 0 ? (
-                  <h3 className="text-greenDK text-2xl font-semibold">
+                  <h3 className="text-pinkDK text-2xl font-semibold">
                     Tous vos documents ont été envoyés.
                   </h3>
                 ) : (
@@ -1492,7 +1492,7 @@ export const AddNewApplicantPage = () => {
             currentGuarantorForm.guarantor_type !== null && (
               <div className="space-y-1">
                 {numberOfIncompleteDocuments === 0 ? (
-                  <h3 className="text-greenDK text-2xl font-semibold">
+                  <h3 className="text-pinkDK text-2xl font-semibold">
                     Tous vos documents ont été envoyés.
                   </h3>
                 ) : (
@@ -2155,14 +2155,14 @@ export const AddNewApplicantPage = () => {
             !currentTenantForm?.tenant_id ? (
               <button
                 onClick={addNewTenant}
-                className="bg-greenDK rounded-full px-4 py-2 text-white"
+                className="bg-pinkDK rounded-full px-4 py-2 text-white"
               >
                 Créer un nouveau locataire
               </button>
             ) : (
               <button
                 onClick={updateCurrentTenant}
-                className="bg-greenDK rounded-full px-4 py-2 text-white"
+                className="bg-pinkDK rounded-full px-4 py-2 text-white"
               >
                 Enregistrer mes informations
               </button>
@@ -2170,14 +2170,14 @@ export const AddNewApplicantPage = () => {
           ) : !currentGuarantorForm?.guarantor_id ? (
             <button
               onClick={addNewGuarantor}
-              className="bg-greenDK rounded-full px-4 py-2 text-white"
+              className="bg-pinkDK rounded-full px-4 py-2 text-white"
             >
               Créer un nouveau garant
             </button>
           ) : (
             <button
               onClick={updateCurrentGuarantor}
-              className="bg-greenDK rounded-full px-4 py-2 text-white"
+              className="bg-pinkDK rounded-full px-4 py-2 text-white"
             >
               Enregistrer mes informations
             </button>

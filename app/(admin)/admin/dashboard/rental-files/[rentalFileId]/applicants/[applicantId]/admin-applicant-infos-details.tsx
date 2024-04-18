@@ -1117,7 +1117,7 @@ export const AdminApplicantInfosDetails = () => {
             ← Revenir au dossier locatif
           </Link>
           <h1 className="text-3xl font-semibold sm:text-5xl">Informations</h1>
-          <p className="text-2xl text-greenDK">Informations complémentaires</p>
+          <p className="text-2xl text-pinkDK">Informations complémentaires</p>
         </div>
 
         {guarantor === "false" ? (

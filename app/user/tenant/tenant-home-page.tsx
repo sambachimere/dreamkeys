@@ -91,7 +91,7 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                 className="mx-auto flex w-fit items-center justify-between gap-2 rounded-full bg-[#EFEFF2] px-4 py-2 font-semibold text-blackDK"
               >
                 <span>Détails</span>
-                <PlusCircleIcon className="w-6 text-[#04A357]" />
+                <PlusCircleIcon className="w-6 text-pinkDK" />
               </Link>
             </div>
 
@@ -161,7 +161,7 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                                 </div>
                                 <div className="w-full">
                                   <button
-                                    className="rounded-full bg-greenDK px-4 py-2 text-white"
+                                    className="rounded-full bg-pinkDK px-4 py-2 text-white"
                                     onClick={() =>
                                       router.push(`/user/tenant/applicants/${tenant.tenant_id}?guarantor=false`)
                                     }
@@ -224,7 +224,7 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                                     </div>
                                     <div className="w-full">
                                       <button
-                                        className="rounded-full bg-greenDK px-4 py-2 text-white"
+                                        className="rounded-full bg-pinkDK px-4 py-2 text-white"
                                         onClick={() =>
                                           router.push(
                                             `/user/tenant/applicants/${guarantor.guarantor_id}?guarantor=true`,

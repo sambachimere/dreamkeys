@@ -1,13 +1,8 @@
-export function PreviousLandlordForm({
-  previousLandlordformData,
-  handlePreviousLandlordFormChange,
-}) {
+export function PreviousLandlordForm({ previousLandlordformData, handlePreviousLandlordFormChange }) {
   return (
-    <form className="shadow-shadowDK rounded-[8px]">
+    <form className="rounded-[8px] shadow-shadowDK">
       <div className="space-y-5 p-10">
-        <p className="text-greenDK text-xl leading-none">
-          Coordonnées du précédent bailleur
-        </p>
+        <p className="text-xl leading-none text-black">Coordonnées du précédent bailleur</p>
         <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Prénom</label>
@@ -16,7 +11,7 @@ export function PreviousLandlordForm({
               name="previous_lessor_firstname"
               value={previousLandlordformData.previous_lessor_firstname}
               onChange={handlePreviousLandlordFormChange}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -26,7 +21,7 @@ export function PreviousLandlordForm({
               name="previous_lessor_lastname"
               value={previousLandlordformData.previous_lessor_lastname}
               onChange={handlePreviousLandlordFormChange}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
@@ -38,7 +33,7 @@ export function PreviousLandlordForm({
               name="previous_lessor_email"
               value={previousLandlordformData.previous_lessor_email}
               onChange={handlePreviousLandlordFormChange}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -48,7 +43,7 @@ export function PreviousLandlordForm({
               name="previous_lessor_phone_number"
               value={previousLandlordformData.previous_lessor_phone_number}
               onChange={handlePreviousLandlordFormChange}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>

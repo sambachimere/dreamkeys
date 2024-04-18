@@ -260,7 +260,7 @@ function TenantApplicationCard({ application }: TenantApplicationCardProps) {
             {_DisplayApplicationStatus(application)}
           </div>
 
-          {application.status === ApplicationStatuses.PENDING ? (
+          {application.status === ApplicationStatuses.VALIDATED ? (
             <button
               onClick={() => setShowDeleteApplicationModal(true)}
               className="w-full rounded-full bg-red-500 px-5 py-3 text-center text-white"
@@ -269,7 +269,7 @@ function TenantApplicationCard({ application }: TenantApplicationCardProps) {
             </button>
           ) : null}
 
-          {application?.status === ApplicationStatuses.VALIDATED ? (
+          {application?.status === ApplicationStatuses.PENDING ? (
             <>
               <p className="font-semibold">
                 Votre candidature à été validée pour une entrée le
@@ -282,13 +282,13 @@ function TenantApplicationCard({ application }: TenantApplicationCardProps) {
               <div className="flex gap-2">
                 <button
                   onClick={() => setShowDeleteApplicationModal(true)}
-                  className="w-full rounded-full bg-red-500 px-5 py-3 text-center text-white"
+                  className="w-full rounded-xl bg-red-500 px-5 py-3 text-center text-white"
                 >
                   Supprimer votre candidature
                 </button>
                 <button
                   onClick={() => handleConfirmApplication(application.application_id)}
-                  className="w-full rounded-full bg-[#21B86E] px-5 py-3 text-center text-white"
+                  className="w-full rounded-xl bg-[#21B86E] px-5 py-3 text-center text-white"
                 >
                   Confirmer votre candidature
                 </button>
