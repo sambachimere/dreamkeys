@@ -10,8 +10,7 @@ import { getLastCreatedPropertyReference } from "@/services/server/properties-se
 
 export default async function Page() {
   const session = await getSession();
-
-  const profile = await getProfileByUserId({ userId: session.user.id });
+  const profile = await getProfileByUserId({ userId: session?.user?.id });
 
   if (!session?.user?.id) {
     return;
@@ -28,7 +27,11 @@ export default async function Page() {
 
   // console.log("/user/owner/properties -> properties", properties);
 
-  if (!properties) return;
+  if (!properties) {
+    return (<div>
+      No properties found
+    </div>);
+  }
 
   if (properties?.length === 1) {
     redirect(`/user/owner/properties/${properties[0].property_id}`);

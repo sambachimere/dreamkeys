@@ -2,10 +2,8 @@ import { TenantApplicantsPage } from "./tenant-applicants-page";
 import { getSession } from "@/services/server/auth-service";
 import {
   getGuarantorsByTenant,
-  getGuarantorsByTenantFileId,
-  getGuarantorsByTenantIds,
 } from "@/services/client/guarantor-service";
-import { getTenantFilesByUserId, getUserTenantFile } from "@/services/client/tenant-files-service";
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
 import { getTenantsByTenantFileId } from "@/services/client/tenant-service";
 import { ClientSideWrapper } from "@/components/utils/client-side-wrapper";
 

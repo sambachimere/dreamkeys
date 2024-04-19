@@ -3,8 +3,12 @@
 import Link from 'next/link';
 
 import { AdminRentalFileCard } from '@/components/views/rental-files/admin/admin-rental-file-card';
+import { TenantFilesWithAllRelations } from '@/services/client/tenant-files-service';
 
-export const AdminRentalFiles = ({ tenantFiles }) => {
+export type AdminRentalFilesProps = {
+  tenantFiles: TenantFilesWithAllRelations[];
+};
+export const AdminRentalFiles = ({ tenantFiles }: AdminRentalFilesProps) => {
   return (
     <div className="p-4">
       <header className="mb-8">

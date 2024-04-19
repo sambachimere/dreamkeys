@@ -64,6 +64,21 @@ export function AdminSmallPropertyCard({ property }: PropertyCardProps) {
               <p className="text-sm text-grayDK">
                 {property.floor_nb}e {property.floor_nb ? "étage" : ""}
               </p>
+
+              <div className="mt-2 text-sm">
+                <p>
+                  ID / Ref :{" "}
+                  <span className="font-semibold">
+                    {property.property_id} / {property.reference}
+                  </span>
+                </p>
+                <p>
+                  Propriétaire :{" "}
+                  <span className="font-semibold">
+                    {property.profiles.first_name} {property.profiles.last_name}
+                  </span>
+                </p>
+              </div>
             </div>
 
             {/* Properties notif/alerts ("missing information/documents") */}

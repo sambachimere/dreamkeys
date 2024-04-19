@@ -1,18 +1,21 @@
-import { getSession } from '@/services/server/auth-service';
-import { OwnerHomePage } from './owner-home-page';
+import { getSession } from "@/services/server/auth-service";
+import { OwnerHomePage } from "./owner-home-page";
 import {
   getOwnerAnnualBenefit,
   getOwnerCurrentMonthlyBenefit,
   getOwnerMonthlyProfitByDatetime,
-} from '@/services/server/payments-service';
-import { subMonths } from 'date-fns';
-import { getProfileByUserId } from '@/services/client/profile-service';
+} from "@/services/server/payments-service";
+import { subMonths } from "date-fns";
+import { getProfileByUserId } from "@/services/client/profile-service";
 
 export default async function Page() {
   const session = await getSession();
 
-  const userProfile = await getProfileByUserId({ userId: session?.user?.id });
+  if (!session?.user?.id) {
+    return { redirect: "/login" };
+  }
 
+  const userProfile = await getProfileByUserId({ userId: session.user.id });
   const ownerAnnualBenefit = await getOwnerAnnualBenefit({ ownerId: session.user.id });
   // console.log("ownerAnnualBenefit", ownerAnnualBenefit);
   const currentYear = new Date().getFullYear();
@@ -21,7 +24,7 @@ export default async function Page() {
     const resultYear = new Date(result.year).getFullYear();
     return resultYear === currentYear;
   })[0];
-  console.log('currentYearBenefit: ', currentYearBenefit);
+  console.log("currentYearBenefit: ", currentYearBenefit);
 
   // TODO check - this might be wrong
   let currentMonthlyBenefit: any = await getOwnerCurrentMonthlyBenefit({ ownerId: session.user.id });

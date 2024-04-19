@@ -104,7 +104,7 @@ export function TenantOnboardingGuarantorsInformations() {
                   className="mr-5 mt-5 flex cursor-pointer items-center justify-end gap-2 text-[#848484] sm:mr-0 sm:mt-0"
                 >
                   <PencilIcon className="h-7 w-7" />
-                  <p className="hidden md:block">Modifer</p>
+                  <p className="hidden md:block">Modifier</p>
                 </div>
                 <div
                   onClick={() => handleRemoveGuarantor(index)}

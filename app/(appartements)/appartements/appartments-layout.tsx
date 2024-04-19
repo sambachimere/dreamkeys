@@ -1,12 +1,17 @@
-'use client';
+"use client";
 
-import { Navbar } from '@/components/views/website/navbar';
-import { ClientSideWrapper } from '@/components/utils/client-side-wrapper';
-import { initI18n } from '@/i18n/i18n';
+import { Navbar } from "@/components/views/website/navbar";
+import { ClientSideWrapper } from "@/components/utils/client-side-wrapper";
+import { initI18n } from "@/i18n/i18n";
+import { Profiles } from "@/services/client/profile-service";
 
 initI18n();
 
-export function AppartmentsLayout({ children, userProfile }: { children: React.ReactNode; userProfile: any }) {
+export type AppartmentsLayoutProps = {
+  children: React.ReactNode;
+  userProfile: Profiles["Row"];
+};
+export function AppartmentsLayout({ children, userProfile }: AppartmentsLayoutProps) {
   return (
     <div className="pt-header">
       <Navbar fullWidth userProfile={userProfile} />

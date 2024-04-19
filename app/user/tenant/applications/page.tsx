@@ -1,22 +1,27 @@
 import { getSession } from "@/services/server/auth-service";
 import { UserTenantApplicationsPage } from "./UserTenantApplicationsPage";
 import { getUserTenantFile } from "@/services/client/tenant-files-service";
-import { getApplicationsByTenantFileId, getLastValidatedApplicationForTenantFile } from "@/services/client/application-service";
+import {
+  ApplicationWithProperties,
+  getApplicationsByTenantFileId,
+  getLastValidatedApplicationForTenantFile,
+} from "@/services/client/application-service";
+import { TenantFiles } from "@/services/server/tenantfile-service";
 
 export default async function Page() {
   const session = await getSession();
 
-  const tenantFile = await getUserTenantFile({ userId: session.user.id });
+  const tenantFile: TenantFiles["Row"] = await getUserTenantFile({ userId: session.user.id });
 
-  let applications = [];
-  let lastValidatedApplication = null;
+  let applications: ApplicationWithProperties[] = [];
+  let lastValidatedApplication: ApplicationWithProperties = null;
+
   if (tenantFile) {
     applications = (await getApplicationsByTenantFileId({ tenantFileId: tenantFile.tenant_file_id })) || [];
 
     lastValidatedApplication = await getLastValidatedApplicationForTenantFile({
       tenantFileId: tenantFile?.tenant_file_id,
-    });
-    lastValidatedApplication = lastValidatedApplication?.[0] || null;
+    })[0];
   }
 
   // console.log("lastValidatedApplication: ", lastValidatedApplication);

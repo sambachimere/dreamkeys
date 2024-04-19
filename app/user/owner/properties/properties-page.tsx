@@ -1,27 +1,36 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 
-import { PlusIcon } from '@heroicons/react/24/outline';
-import { PlusCircleIcon } from '@heroicons/react/24/solid';
+import { PlusIcon } from "@heroicons/react/24/outline";
+import { PlusCircleIcon } from "@heroicons/react/24/solid";
 
-import { PropertyCard } from '@/components/views/properties/property-card';
-import { usePropertiesStore } from '@/stores/PropertiesStore';
+import { PropertyCard } from "@/components/views/properties/property-card";
+import { usePropertiesStore } from "@/stores/PropertiesStore";
 
-import PinkKey from '@/public/icons/pink-key.png';
-import { OwnerFooterNavigation } from '@/components/views/owner/owner-footer-navigation';
+import PinkKey from "@/public/icons/pink-key.png";
+import { OwnerFooterNavigation } from "@/components/views/owner/owner-footer-navigation";
+import { Session } from "@supabase/supabase-js";
+import { Profiles } from "@/services/client/profile-service";
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 
-export const PropertiesPage = ({ session, profile, userProperties }) => {
-  const [fetchUserProperties, isUserPropertiesLoading] = usePropertiesStore(
-    (state) => [state.fetchUserProperties, state.isUserPropertiesLoading],
-  );
+export type PropertiesPageProps = {
+  session: Session;
+  profile: Profiles["Row"];
+  userProperties: PropertiesWithAllRelations[];
+};
+export const PropertiesPage = ({ session, profile, userProperties }: PropertiesPageProps) => {
+  const [fetchUserProperties, isUserPropertiesLoading] = usePropertiesStore((state) => [
+    state.fetchUserProperties,
+    state.isUserPropertiesLoading,
+  ]);
   const [openCreatePropertyModal, setOpenCreatePropertyModal] = useState(false);
   const [status, setStatus] = useState([
     {
-      id: 'toComplete',
-      name: 'À compléter',
+      id: "toComplete",
+      name: "À compléter",
       checked: false,
     },
   ]);
@@ -55,7 +64,7 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
 
   async function retrieveUserProperties() {
     if (!session?.user?.id) {
-      console.warn('No active user');
+      console.warn("No active user");
       return;
     }
 
@@ -63,23 +72,16 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
   }
 
   return (
-    <div className="text-blackDK p-5 lg:p-10">
+    <div className="p-5 text-blackDK lg:p-10">
       <header className="mb-8 flex items-center gap-2 font-semibold md:gap-4">
-        <h2 className="text-2xl md:text-3xl lg:text-4xl">
-          Information sur mes logements
-        </h2>
+        <h2 className="text-2xl md:text-3xl lg:text-4xl">Information sur mes logements</h2>
         <Image src={PinkKey} alt="Clef rose icon" className="w-8" />
       </header>
 
       <div className="mb-6">
-        <Link
-          className="flex items-center gap-2"
-          href={profile.current_create_property_page}
-        >
-          <PlusCircleIcon className="text-pinkDK w-12" />
-          <p className="text-left text-xl font-semibold">
-            Confier un logement en location ou gestion à Dreamkeys
-          </p>
+        <Link className="flex items-center gap-2" href={profile.current_create_property_page}>
+          <PlusCircleIcon className="w-12 text-pinkDK" />
+          <p className="text-left text-xl font-semibold">Confier un logement en location ou gestion à Dreamkeys</p>
         </Link>
       </div>
 
@@ -112,7 +114,7 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
                 )}
               </button> */}
           {displayStatus && (
-            <div className="shadow-shadowDK absolute space-y-2 rounded-[8px] bg-white p-4 ">
+            <div className="absolute space-y-2 rounded-[8px] bg-white p-4 shadow-shadowDK ">
               {status.map((flat) => (
                 <div className="flex items-center space-x-2" key={flat.id}>
                   <input
@@ -120,8 +122,8 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
                     type="checkbox"
                     checked={flat.checked}
                     onChange={(e) => handleStatusChange(e)}
-                    style={{ appearance: 'none' }}
-                    className="border-greenDK text-greenDK cursor-pointer border-2 p-1 outline-none"
+                    style={{ appearance: "none" }}
+                    className="cursor-pointer border-2 border-greenDK p-1 text-greenDK outline-none"
                   />
                   <label htmlFor={flat.id}>{flat.name}</label>
                 </div>
@@ -146,11 +148,7 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
       {/* Properties list */}
       <div className="flex flex-col gap-4 py-8">
         {userProperties?.map((property) => (
-          <PropertyCard
-            key={property.property_id}
-            property={property}
-            profile={profile}
-          />
+          <PropertyCard key={property.property_id} property={property} profile={profile} />
         ))}
       </div>
 

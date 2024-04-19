@@ -1,10 +1,11 @@
-import { getUserTenantFile } from '@/services/client/tenant-files-service';
-import { TenantHomePage } from './tenant-home-page';
-import { getSession } from '@/services/server/auth-service';
-import { getTenantsByTenantFileId } from '@/services/client/tenant-service';
-import { getGuarantorsByTenant } from '@/services/client/guarantor-service';
-import { getProfileByUserId } from '@/services/client/profile-service';
-import { getApplicationsByTenantFileId } from '@/services/client/application-service';
+import { getUserTenantFile } from "@/services/client/tenant-files-service";
+import { TenantHomePage } from "./tenant-home-page";
+import { getSession } from "@/services/server/auth-service";
+import { getTenantsByTenantFileId } from "@/services/client/tenant-service";
+import { getGuarantorsByTenant } from "@/services/client/guarantor-service";
+import { getProfileByUserId } from "@/services/client/profile-service";
+import { getApplicationsByTenantFileId } from "@/services/client/application-service";
+import { ClientSideWrapper } from "@/components/utils/client-side-wrapper";
 
 export default async function Page() {
   const session = await getSession();
@@ -35,11 +36,13 @@ export default async function Page() {
   // console.log("updatedTenants", updatedTenants);
 
   return (
-    <TenantHomePage
-      tenantFile={tenantFile}
-      tenants={updatedTenants}
-      userProfile={profile}
-      applications={applications}
-    />
+    <ClientSideWrapper>
+      <TenantHomePage
+        tenantFile={tenantFile}
+        tenants={updatedTenants}
+        userProfile={profile}
+        applications={applications}
+      />
+    </ClientSideWrapper>
   );
 }

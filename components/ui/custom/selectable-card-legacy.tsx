@@ -15,7 +15,7 @@ export function SelectableCard({
     <div
       onClick={handleOnCardClick}
       className={`border ${
-        selected ? "border-greenDK text-greenDK" : "border-dashed border-grayDK "
+        selected ? "border-pinkDK font-semibold text-black" : "border-dashed border-grayDK "
       }  flex h-40 cursor-pointer flex-col items-center justify-center gap-5 rounded-[8px] p-5 text-center lg:h-48 lg:p-10`}
     >
       {useTailwind ? (

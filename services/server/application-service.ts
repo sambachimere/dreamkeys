@@ -1,19 +1,21 @@
-'use server';
-import 'server-only';
+"use server";
+import "server-only";
 
-import { createClient } from '@/lib/supabase/server';
-import { Database } from '@/types/database/schema';
+import { createClient } from "@/lib/supabase/server";
+import { Database } from "@/types/database/schema";
+import { Properties } from "@/services/server/properties-service";
 
-export type Applications = Database['public']['Tables']['applications'];
+export type Applications = Database["public"]["Tables"]["applications"];
+export type ApplicationWithProperties = Applications["Row"] & { properties: Properties["Row"] };
 
 export async function getOwnerPropertiesWithApplications(params: { ownerId: string }) {
   const supabase = createClient();
 
   const { data, error } = await supabase
-    .rpc('get_owner_properties_with_applications', {
+    .rpc("get_owner_properties_with_applications", {
       owner_uuid: params.ownerId,
     })
-    .order('created_at', { ascending: false });
+    .order("created_at", { ascending: false });
 
   if (error) {
     throw error;
@@ -26,13 +28,13 @@ export async function getOwnerPropertiesWithApplicationsSummaries(params: { owne
   const supabase = createClient();
 
   const { data, error } = await supabase
-    .rpc('get_owner_properties_with_applications_summaries', {
+    .rpc("get_owner_properties_with_applications_summaries", {
       owner_uuid: params.ownerId,
     })
-    .not('publication_date', 'is', null)
-    .order('created_at', { ascending: false });
+    .not("publication_date", "is", null)
+    .order("created_at", { ascending: false });
 
-  console.log('getOwnerPropertiesWithApplicationsSummaries -> data', data);
+  console.log("getOwnerPropertiesWithApplicationsSummaries -> data", data);
 
   if (error) {
     throw error;
@@ -44,7 +46,7 @@ export async function getOwnerPropertiesWithApplicationsSummaries(params: { owne
 export async function getOwnerApplicationsByProperty(params: { webpageSlug; ownerId: string }) {
   const supabase = createClient();
 
-  const { data, error } = await supabase.rpc('get_owner_applications_by_property', {
+  const { data, error } = await supabase.rpc("get_owner_applications_by_property", {
     p_webpage_slug: params.webpageSlug,
     p_owner_id: params.ownerId,
   });
@@ -60,11 +62,11 @@ export async function getOwnerApplicationByProperty(params: { webpageSlug; owner
   const supabase = createClient();
 
   const { data, error } = await supabase
-    .rpc('get_owner_applications_by_property', {
+    .rpc("get_owner_applications_by_property", {
       p_webpage_slug: params.webpageSlug,
       p_owner_id: params.ownerId,
     })
-    .eq('application_id', params.applicationId)
+    .eq("application_id", params.applicationId)
     .single();
 
   // console.log("getOwnerApplicationByProperty -> data", data);
@@ -81,9 +83,9 @@ export async function updateApplicationStatus(params: { applicationId: string; s
   const supabase = createClient();
 
   const { data, error } = await supabase
-    .from('applications')
+    .from("applications")
     .update({ status: params.status })
-    .eq('application_id', params.applicationId);
+    .eq("application_id", params.applicationId);
 
   if (error) {
     throw error;
@@ -95,7 +97,7 @@ export async function updateApplicationStatus(params: { applicationId: string; s
 export async function getValidatedApplicationForProperty(params: { propertyId: string; ownerId: string }) {
   const supabase = createClient();
 
-  const { data, error } = await supabase.rpc('get_validated_application_for_property', {
+  const { data, error } = await supabase.rpc("get_validated_application_for_property", {
     p_property_id: Number(params.propertyId),
     p_owner_id: params.ownerId,
   });

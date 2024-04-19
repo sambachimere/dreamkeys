@@ -7,7 +7,6 @@ import { SelectableCard } from "@/components/ui/custom/selectable-card-legacy";
 import { PreviousLandlordForm } from "@/components/views/tenant/forms/previous-landlord-form";
 import { RentalCompositions } from "@/types/database/tenant-file/rental-compositions";
 import {
-  INITIAL_TENANT_FILE_GENERAL_INFO_FORM,
   landlordTypesData,
   leaseDurationsData,
   moveInPeriodsData,
@@ -15,15 +14,19 @@ import {
   trimTenantFile,
 } from "@/lib/TenantFileUtils";
 import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/client/tenant-files-service";
-import { useUser } from "@supabase/auth-helpers-react";
-// import toast from "react-hot-toast";
+import { Session } from "@supabase/auth-helpers-react";
 
 import { useToast } from "@/components/ui/use-toast";
 import { useRouter } from "next/navigation";
+import { useTranslation } from "react-i18next";
 
+export type UserInformationsGeneralesPageProps = {
+  session: Session;
+  tenantFile: TenantFiles["Update"];
+};
 export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
   const router = useRouter();
-
+  const { t } = useTranslation();
   const { toast } = useToast();
 
   // const [currentTenantFile, setCurrentTenantFile] = useState<TenantFiles["Update"]>({
@@ -242,7 +245,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
                 <SelectableCard
                   key={rentalComposition.id}
                   handleOnCardClick={() => handleOnSelectableCardClick("rentalComposition", rentalComposition.id)}
-                  name={rentalComposition.name}
+                  name={t("_RentalCompositions_" + rentalComposition.name)}
                   selected={rentalComposition.selected}
                   SVGWidth={rentalComposition.SVGWidth}
                   useTailwind={rentalComposition.useTailwind}
@@ -281,7 +284,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
               <SelectableCard
                 key={moveInPeriod.id}
                 handleOnCardClick={() => handleOnSelectableCardClick("moveInPeriod", moveInPeriod.id)}
-                name={moveInPeriod.name}
+                name={t("_PreferedMoveInTimescopes_" + moveInPeriod.name)}
                 selected={moveInPeriod.selected}
                 SVGWidth={moveInPeriod.SVGWidth}
                 useTailwind={moveInPeriod.useTailwind}
@@ -310,7 +313,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
               <SelectableCard
                 key={leaseDuration.id}
                 handleOnCardClick={() => handleOnSelectableCardClick("leaseDuration", leaseDuration.id)}
-                name={leaseDuration.name}
+                name={t("_PreferedRentalDurations_" + leaseDuration.name)}
                 selected={leaseDuration.selected}
                 SVGWidth={leaseDuration.SVGWidth}
                 useTailwind={leaseDuration.useTailwind}
@@ -327,7 +330,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
               name="previous_city"
               value={currentTenantFile.previous_city ? currentTenantFile.previous_city : ""}
               onChange={(e) => handleChange(e)}
-              className="w-full rounded-full border border-greenDK"
+              className="w-full rounded-full border border-black"
             />
           </div>
           <hr />
@@ -355,7 +358,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
                   <SelectableCard
                     key={landlordType.id}
                     handleOnCardClick={() => handleOnSelectableCardClick("landlord", landlordType.id)}
-                    name={landlordType.name}
+                    name={t("_PreviousLessor_" + landlordType.name)}
                     selected={landlordType.selected}
                     SVGWidth={landlordType.SVGWidth}
                   >
@@ -372,7 +375,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
         </div>
       </div>
       <div className="fixed bottom-0 left-0 z-50 flex h-20 w-full items-center border-t bg-white pl-5 sm:h-28 sm:pl-10 lg:left-60">
-        <button onClick={handleSubmit} className="rounded-full bg-greenDK px-4 py-2 text-white">
+        <button onClick={handleSubmit} className="rounded-full bg-pinkDK px-4 py-2 text-white">
           Enregistrer mes informations
         </button>
       </div>
@@ -395,7 +398,7 @@ function FamilyNumberOfTenants({
         <div className="flex items-center justify-center space-x-2">
           <MinusCircleIcon
             onClick={handleOnSubtractNumOfAdultsClick}
-            className="h-10 w-10 cursor-pointer text-greenDK"
+            className="h-10 w-10 cursor-pointer text-pinkDK"
             aria-hidden="true"
           />
           <div className="relative flex w-[120px] items-center">
@@ -412,7 +415,7 @@ function FamilyNumberOfTenants({
           </div>
           <PlusCircleIcon
             onClick={handleOnAddNumOfAdultsClick}
-            className="h-10 w-10 cursor-pointer text-greenDK"
+            className="h-10 w-10 cursor-pointer text-pinkDK"
             aria-hidden="true"
           />
         </div>
@@ -422,7 +425,7 @@ function FamilyNumberOfTenants({
         <div className="flex items-center justify-center space-x-2">
           <MinusCircleIcon
             onClick={handleOnSubtractNumOfChildrenClick}
-            className="h-10 w-10 cursor-pointer text-greenDK"
+            className="h-10 w-10 cursor-pointer text-pinkDK"
             aria-hidden="true"
           />
           <div className="relative flex w-[120px] items-center">
@@ -439,7 +442,7 @@ function FamilyNumberOfTenants({
           </div>
           <PlusCircleIcon
             onClick={handleOnAddNumOfChildrenClick}
-            className="h-10 w-10 cursor-pointer text-greenDK"
+            className="h-10 w-10 cursor-pointer text-pinkDK"
             aria-hidden="true"
           />
         </div>
@@ -456,7 +459,7 @@ function NumberOfFlatmates({ tenantType, handleChange, handleOnSubtractClick, ha
         <div className="flex items-center justify-center space-x-2">
           <MinusCircleIcon
             onClick={handleOnSubtractClick}
-            className="h-10 w-10 cursor-pointer text-greenDK"
+            className="h-10 w-10 cursor-pointer text-pinkDK"
             aria-hidden="true"
           />
           <div className="relative flex w-[120px] items-center">
@@ -473,7 +476,7 @@ function NumberOfFlatmates({ tenantType, handleChange, handleOnSubtractClick, ha
           </div>
           <PlusCircleIcon
             onClick={handleOnAddClick}
-            className="h-10 w-10 cursor-pointer text-greenDK"
+            className="h-10 w-10 cursor-pointer text-pinkDK"
             aria-hidden="true"
           />
         </div>

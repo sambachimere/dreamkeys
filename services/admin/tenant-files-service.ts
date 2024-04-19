@@ -1,6 +1,7 @@
 import "server-only";
 
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { TenantFilesWithAllRelations } from "@/services/client/tenant-files-service";
 
 export async function getTenantFilesWithAllRelations() {
   const { data, error, status } = await supabaseAdmin
@@ -20,7 +21,7 @@ export async function getTenantFilesWithAllRelations() {
     throw error;
   }
 
-  return data as any[];
+  return data as TenantFilesWithAllRelations[];
 }
 
 export async function getTenantFileById(params: { tenantFileId: number }) {

@@ -155,7 +155,8 @@ export async function getUserPropertyByIdWithAllRelations(params: {
   const supabase = createClient();
 
   if (!params.userId) {
-    return console.warn("Unable to retrieve user properties: Missing params");
+    console.warn("Unable to retrieve user properties: Missing params");
+    return;
   }
 
   const { data, error, status } = await supabase //
@@ -177,14 +178,13 @@ export async function getUserPropertyByIdWithAllRelations(params: {
     .match({
       owner_id: params.userId,
       property_id: params.propertyId,
-    })
-    .single();
+    });
 
   if (error && status !== 406) {
     throw error;
   }
 
-  return data as PropertiesWithAllRelations;
+  return data?.[0] as PropertiesWithAllRelations;
 }
 
 export async function getPropertyImagesUrlsFromStorage(propertyId: Properties["Row"]["property_id"]) {
