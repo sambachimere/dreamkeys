@@ -1,0 +1,71 @@
+.container {
+    overflow: scroll;
+    overflow-x: hidden;
+    max-height: 50vh;
+}
+
+.container::-webkit-scrollbar {
+    display: none;
+}
+
+.divider {
+    color: var(--gray-DK);
+    height: 2px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.badge {
+    background-color: var(--system-green-DK);
+    color: white;
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: 12px;
+    display: none;
+}
+
+.list {
+    list-style-type: disc;
+    text-decoration: var(--system-green-DK);
+    margin: 12px 0 0 0;
+    padding-left: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    width: 100%;
+}
+
+.itemList {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: start;
+    padding-left: 5px;
+}
+
+.itemList::marker {
+    font-size: 22px;
+    color: var(--system-green-DK);
+}
+
+@media (min-width: 601px) {
+    .badge {
+        padding: 3px 13px;
+        font-size: 14px;
+        display: block;
+    }
+
+    .itemList {
+        font-size: 16px;
+        padding-left: 15px;
+    }
+
+    .list {
+        /*max-width: 90%;*/
+        padding-left: 32px;
+    }
+
+}
+
+@media (min-width: 1024px) {
+
+}

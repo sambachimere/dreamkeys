@@ -1,0 +1,96 @@
+.ButtonPrimary{
+    color: #000;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    border-radius: 10px;
+    border: 1px solid var(--black-DK);
+    cursor: pointer;
+    padding: 8px 20px;
+    transition: all 0.3s;
+    background: #fff;
+    gap: 5px;
+    font-weight: 700;
+    font-size: 13px;
+    max-width: fit-content;
+    max-height: 2.1rem;
+    min-height: 2.1rem;
+}
+
+.ButtonPrimary:hover {
+    background: var(--pink-DK);
+    border: 1px solid var(--pink-DK);
+    color: #fff;
+}
+
+
+.ButtonSecondary{
+    color: #000;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    gap: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 8px 26px;
+    transition: all 0.3s;
+    background: var(--yellow-DK);
+    font-weight: 700;
+    font-size: 13px;
+    max-width: fit-content;
+    max-height: 2.1rem;
+    min-height: 2.1rem;
+}
+
+.ButtonSecondary:hover {
+    opacity: 0.8;
+}
+.ButtonGradientPink:hover{
+    opacity: 0.8;
+}
+
+.ButtonGradientPink{
+    background-image: linear-gradient(to right, #d4165d, #de1363, #e80f6a, #f20971, #fc0278);
+    color: white;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    display: flex;
+    gap: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    padding: 22px 60px;
+    transition: all 0.3s;
+    font-weight: 700;
+    font-size: 13px;
+    max-width: fit-content;
+    max-height: 2.1rem;
+    min-height: 2.1rem;
+}
+
+@media (min-width: 601px) {
+    .ButtonPrimary{
+        padding: 8px 20px;
+        font-size: 15px;
+        max-width: fit-content;
+        min-width: 13rem;
+    }
+
+    .ButtonSecondary{
+        padding: 8px 20px;
+        font-size: 15px;
+        max-width: fit-content;
+        min-width: 13rem;
+    }
+
+    .ButtonGradientPink{
+        padding: 28px 101px;
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+
+}

@@ -16,6 +16,12 @@
     --gray-DK: hsl(0, 0%, 74%);
     --lightgray-DK: hsl(220, 13%, 91%);
 
+    --black-DK: #000;
+    --pink-DK: #ff385d;
+    --yellow-DK: #fad94b;
+
+    --system-green-DK: #04a357;
+
     --background: 0 0% 100%;
     /* --foreground: 222.2 84% 4.9%; */
     --foreground: #646464;
@@ -124,4 +130,59 @@ textarea::placeholder {
 
 .a-vendre-a-louer {
   fill: #26ccc3;
+}
+
+/*Redix ui*/
+.DialogOverlay {
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  z-index: 100
+}
+
+.DialogContent {
+  min-width: 300px;
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  max-height: 78vh;
+  position: absolute;
+  bottom: 0;
+}
+
+.DialogTitle {
+  margin: 0;
+  font-weight: 500;
+  color: #000;
+  font-size: 17px;
+  text-align: center;
+}
+
+.DialogTitleH2 {
+  margin: 0;
+  font-weight: 600;
+  color: #000;
+  font-size: 22px;
+  text-align: center;
+}
+
+@media (min-width: 601px) {
+  .DialogContent {
+    min-width: 500px;
+    max-width: 700px;
+    background: white;
+    padding: 30px;
+    height: auto;
+    position: relative;
+    bottom: 0;
+    top: 0;
+    max-height: 80vh;
+  }
 }

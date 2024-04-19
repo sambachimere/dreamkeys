@@ -1,52 +1,59 @@
 "use client";
 
-import { useState } from "react";
+import globalsStyles from "@/styles/globals.module.css"
+import Link from "next/link";
+import Card from "@/components/ui/custom/card/card"
+import Image from "next/image";
+import { DiscoverPremiumModal } from "@/components/ui/custom/modals/discover-premium-modal";
+import DiscussContactModal from "@/components/ui/custom/modals/discuss-contact-modal";
 
-import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
-import { ModalCompleteRentalManagementService } from "./modal-complete-rental-management-service";
-
-// export default async function Page() {
 export default function Page() {
-  const [openServiceModal, setOpenServiceModal] = useState(false);
-  const [openContactModal, setOpenContactModal] = useState(false);
-
-  return (
-    <>
-      <div className="m-5 space-y-10">
-        <h1 className="text-3xl font-semibold sm:text-5xl">Fiscalité et comptabilité</h1>
-
-        <div className="flex flex-col gap-3 border border-greenDK p-5 shadow-shadowDK">
-          <h4 className="text-xl text-greenDK">Offre Gestion locative Premium</h4>
-          <p className="text-base">
-            Passez à notre nouvelle offre de <strong>Gestion locative Premium</strong>, pour bénéficier d’une aide à la
-            déclaration d'impôts et du dossier comptable de l'année, en moins de 5 minutes.
-          </p>
-          <button
-            onClick={() => {
-              setOpenServiceModal(true);
-            }}
-            className="text-start text-lg text-greenDK underline"
-          >
-            Découvrez l'offre Premium
-          </button>
-        </div>
-
-        <div>
-          <button
-            onClick={() => setOpenContactModal(true)}
-            className="w-fit rounded-full  bg-greenDK px-6 py-4 text-lg text-white"
-          >
-            En discuter avec un conseiller
-          </button>
-        </div>
-      </div>
-      <ModalCompleteRentalManagementService
-        openServiceModal={openServiceModal}
-        setOpenServiceModal={() => {
-          setOpenServiceModal(!openServiceModal);
-        }}
-      />
-      <ContactModal openContactModal={openContactModal} setOpenContactModal={() => setOpenContactModal(!openContactModal)} />
-    </>
-  );
+	return (
+		<div className={ "h-screen bg-[#efeff2] relative" }>
+			<div className="pt-12 mx-6 xl:mx-12 space-y-5">
+				<div>
+					<p className="text-xl font-normal mb-2 md:mb-5">Fiscalité</p>
+					<div className="sm:flex justify-between gap-x-4 items-center">
+						<h1 className="mb-2 md:mb-0 text-[1.5rem] sm:text-[2.5rem] font-semibold sm:text-5xl">Fiscalité et
+							comptabilité</h1>
+						<Link
+							className={ globalsStyles.ButtonPrimary }
+							href={ "https://www.impots.gouv.fr/accueil" }
+							target={ "_blank" }
+						>
+							Déclarer ma fiscalité
+						</Link>
+					</div>
+				</div>
+				
+				<Card title={ "Offre de gestion locative" }>
+					<p className={ "text-md text-start my-3" }>
+						{ "Passez à notre nouvelle offre de gestion locative premium pour bénéficier d’une aide à la déclaration d’impôts et du dossier comptable de l’année, en moins de 5 minutes." }
+					</p>
+					
+					<div className={ "md:flex gap-x-4 space-y-2 md:space-y-0" }>
+						
+						<DiscussContactModal>
+							<button className={ globalsStyles.ButtonSecondary }>
+								{ "Découvrir l’offre premium" }
+							</button>
+						</DiscussContactModal>
+						
+						<DiscoverPremiumModal>
+							<button className={ globalsStyles.ButtonPrimary }>
+								<Image
+									className={ "hidden sm:block" }
+									src={ "/images/advise.webp" }
+									alt={ "advise-img" }
+									height={ 25 }
+									width={ 25 }
+								/>
+								{ "Discuter avec un conseiller" }
+							</button>
+						</DiscoverPremiumModal>
+					</div>
+				</Card>
+			</div>
+		</div>
+	);
 }
