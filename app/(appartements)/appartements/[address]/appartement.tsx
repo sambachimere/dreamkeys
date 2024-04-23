@@ -23,7 +23,7 @@ import {
 } from "@/services/client/properties-service";
 import { TenantFiles } from "@/services/client/tenant-files-service";
 import { AppartmentGalerySummary } from "@/components/views/appartments/appartment-details/appartment-galery-summary";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { PropertyFeeDetails } from "@/components/views/appartments/appartment-details/property-fee-details";
 import { PropertyEnergyCosts } from "@/components/views/appartments/appartment-details/property-energy-costs";
 import { PropertyCharacteristics } from "@/components/views/appartments/appartment-details/property-characteristics";

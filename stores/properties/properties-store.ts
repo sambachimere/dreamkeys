@@ -4,7 +4,7 @@ import {
   PropertyManagerTypes,
   WhenToContactPreviousAgency,
   WhenToTerminateCurrentMandate,
-} from "../lib/PropertyManagementTransferUtils";
+} from "@/lib/PropertyManagementTransferUtils";
 import { Profiles } from "@/services/client/profile-service";
 import {
   Properties,
@@ -47,7 +47,9 @@ export type PropertiesActions = {
   setUserPropertiesByMandateId: (userPropertiesByMandateId: Properties["Row"][]) => void;
   setSelectedProperty: (selectedProperty: PropertiesWithAllRelations) => void;
   setPropertyManagementTransferForm: (propertyManagementTransferForm: PropertyManagementTransferForm) => void;
-  setPropertyManagementTransferDocuments: (propertyManagementTransferDocuments: PropertyManagementTransferDocuments) => void;
+  setPropertyManagementTransferDocuments: (
+    propertyManagementTransferDocuments: PropertyManagementTransferDocuments,
+  ) => void;
   setCurrentPropertyTabIndex: (currentPropertyTabIndex: number) => void;
 
   fetchPropertiesByCoords: (params: { lat: number; lon: number }) => Promise<void>;
@@ -115,7 +117,9 @@ export const usePropertiesStore = create<PropertiesStore>()(
         set({ propertyManagementTransferForm });
       },
 
-      setPropertyManagementTransferDocuments: (propertyManagementTransferDocuments: PropertyManagementTransferDocuments) => {
+      setPropertyManagementTransferDocuments: (
+        propertyManagementTransferDocuments: PropertyManagementTransferDocuments,
+      ) => {
         set({ propertyManagementTransferDocuments });
       },
 
@@ -211,9 +215,12 @@ export const usePropertiesStore = create<PropertiesStore>()(
           agent_fullname: _selectedProperty.agent_fullname || "",
           agent_phone_number: _selectedProperty.agent_phone_number || "",
           agent_email: _selectedProperty.agent_email || "",
-          agency_mandate_cancellation_step: _selectedProperty.agency_mandate_cancellation_step as AgencyMandateCancellationSteps,
-          when_to_contact_previous_agency: _selectedProperty.when_to_contact_previous_agency as WhenToContactPreviousAgency,
-          when_to_terminate_current_mandate: _selectedProperty.when_to_terminate_current_mandate as WhenToTerminateCurrentMandate,
+          agency_mandate_cancellation_step:
+            _selectedProperty.agency_mandate_cancellation_step as AgencyMandateCancellationSteps,
+          when_to_contact_previous_agency:
+            _selectedProperty.when_to_contact_previous_agency as WhenToContactPreviousAgency,
+          when_to_terminate_current_mandate:
+            _selectedProperty.when_to_terminate_current_mandate as WhenToTerminateCurrentMandate,
           mandate_signature_date: _selectedProperty.mandate_signature_date || "",
           forget_mandate_signature_date: Boolean(_selectedProperty.forget_mandate_signature_date),
         };

@@ -1,8 +1,8 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { getPublicPropertyPhotosFromStorage } from "@/services/client/properties-service";
 import { useQuery } from "@tanstack/react-query";
 import { AppartementGaleryViewer, AppartmentGalerySummaryTabs } from "./appartment-galery-viewer";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { PlayCircleIcon } from "@heroicons/react/24/solid";
@@ -13,11 +13,6 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
   const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
   const [showGalery, setShowGalery] = useState(false);
   const [defaultTab, setDefaultTab] = useState<AppartmentGalerySummaryTabs>("photos");
-
-  const hasVirtualVisit = useMemo(
-    () => Boolean(selectedProperty.property_virtual_visits && selectedProperty.property_virtual_visits.length > 0),
-    [selectedProperty.property_virtual_visits],
-  );
 
   const fetchStoragePhotosQuery = useQuery({
     queryKey: [`fetchStoragePhotosQuery${selectedProperty.property_id}`],
@@ -129,17 +124,12 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
 
         <Button
           className="rounded-full border-2 border-black bg-white py-6 text-black hover:bg-white hover:invert"
-          disabled={!hasVirtualVisit}
           onClick={handleVirtualVisitClick}
         >
           <Image src="/logos/properties/360-logo.png" alt="Visite virtuelle" width={30} height={30} className="mr-2" />
           <p className="mx-4 text-lg font-semibold">Visite Virtuelle</p>
         </Button>
-        <p className="mt-1 text-[10px]">
-          {hasVirtualVisit
-            ? "Une visite comme vous n’avez jamais vu auparavent"
-            : "La visite virtuelle n'est pas actuellement disponible pour ce logement."}
-        </p>
+        <p className="mt-1 text-[10px]">Une visite comme vous n’avez jamais vu auparavent</p>
       </div>
     </div>
   );

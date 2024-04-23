@@ -9,8 +9,11 @@ import { PropertyManagerInfosForm } from "@/components/views/properties/transfer
 
 import { MandatesTermination } from "@/components/views/properties/transfer/mandates-termination";
 import { SendingDocuments } from "@/components/views/properties/transfer/sending-documents";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
-import { updatePropertyDocuments, uploadPropertyDocumentMediaFile } from "@/services/client/properties-documents-service";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
+import {
+  updatePropertyDocuments,
+  uploadPropertyDocumentMediaFile,
+} from "@/services/client/properties-documents-service";
 import { PropertiesWithAllRelations, updateProperties } from "@/services/client/properties-service";
 import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 
@@ -157,7 +160,9 @@ export const TransferPage = ({ propertyId, session }) => {
             >
               1
             </div>
-            <p className={`hidden text-lg md:block 2xl:text-xl ${onboardingStep.step === 1 ? "text-greenDK" : "text-grayDK"}`}>
+            <p
+              className={`hidden text-lg md:block 2xl:text-xl ${onboardingStep.step === 1 ? "text-greenDK" : "text-grayDK"}`}
+            >
               Gestion actuelle de votre bien
             </p>
           </div>

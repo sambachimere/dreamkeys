@@ -9,7 +9,7 @@ import {
 import { ChangeEvent, Fragment, useEffect, useState } from 'react';
 import { Loader } from '@/components/ui/custom/loader/loader';
 import { useTranslation } from 'react-i18next';
-import { usePropertiesStore } from '@/stores/PropertiesStore';
+import { usePropertiesStore } from '@/stores/properties/properties-store';
 
 export type PropertyManagerInfosFormProps = {
   children?: React.ReactNode;

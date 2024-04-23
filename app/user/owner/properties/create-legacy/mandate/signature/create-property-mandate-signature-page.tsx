@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
-import toast from 'react-hot-toast';
+import { useEffect, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import {
   CheckIcon,
   MinusCircleIcon,
@@ -10,92 +10,67 @@ import {
   PlusCircleIcon,
   TrashIcon,
   XMarkIcon,
-} from '@heroicons/react/24/outline';
+} from "@heroicons/react/24/outline";
 
-import { Profile } from '@/lib/ProfileUtils';
+import { Profile } from "@/lib/ProfileUtils";
 
-import { updateUserProfileByUserId } from '@/services/client/profile-service';
-import {
-  Properties,
-  createProperties,
-  deleteProperties,
-  updateProperties,
-} from '@/services/client/properties-service';
-import {
-  createMandate,
-  updateMandate,
-} from '@/services/client/mandates-legacy-service';
-import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from '@/components/views/properties/create-property-form';
-import { CreatePropertyRoutes } from '@/app/user/owner/properties/create/create-property-layout';
-import Link from 'next/link';
-import { TenantSearch } from '@/types/database/owner-onboarding/TenantSearch';
-import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { Properties, createProperties, deleteProperties, updateProperties } from "@/services/client/properties-service";
+import { createMandate, updateMandate } from "@/services/client/mandates-legacy-service";
+import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/views/properties/create-property-form";
+import { CreatePropertyRoutes } from "@/app/user/owner/properties/create-legacy/create-property-layout";
+import Link from "next/link";
+import { TenantSearch } from "@/types/database/owner-onboarding/TenantSearch";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 
 import {
   Keys,
   SVGCompleteRentalManagementService,
   SVGUnpaidRentInsurance,
-} from '@/components/ui/custom/svgs/svg-icons';
-import { ModalTenantSearchService } from '@/components/ui/custom/modals/modal-tenant-search-service';
-import { ModalCompleteRentalManagementService } from '../../../../fiscalite/modal-complete-rental-management-service';
+} from "@/components/ui/custom/svgs/svg-icons";
+import { ModalTenantSearchService } from "@/components/ui/custom/modals/modal-tenant-search-service";
+import { ModalCompleteRentalManagementService } from "../../../../fiscalite/modal-complete-rental-management-service";
 import {
   Signatories,
   createSignatories,
   deleteSignatory,
   updateSignatory,
-} from '@/services/client/signatories-service';
-import { ContactModal } from '@/components/ui/custom/modals/contact-modal';
-import { createEmbeddedSignatureRequest } from '@/app/actions';
+} from "@/services/client/signatories-service";
+import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
+import { createEmbeddedSignatureRequest } from "@/app/actions";
 
-export function CreatePropertyMandateSignaturePage({
-  session,
-  profile,
-  lastProfileMandate,
-  properties,
-  signatories,
-}) {
+export function CreatePropertyMandateSignaturePage({ session, profile, lastProfileMandate, properties, signatories }) {
   const router = useRouter();
   const pathname = usePathname();
 
   const [userProfile, setUserProfile] = useState<Profile | null>(profile);
   const [mandate, setMandate] = useState(lastProfileMandate);
-  const [userPropertiesByMandateId, setUserPropertiesByMandateId] =
-    useState<Properties['Row'][]>(properties);
-  const [signatoriesByMandateId, setSignatoriesByMandateId] =
-    useState<Signatories['Row'][]>(signatories);
+  const [userPropertiesByMandateId, setUserPropertiesByMandateId] = useState<Properties["Row"][]>(properties);
+  const [signatoriesByMandateId, setSignatoriesByMandateId] = useState<Signatories["Row"][]>(signatories);
 
-  const [createPropertyForm, setCreatePropertyForm] = useState<
-    Properties['Insert']
-  >({
+  const [createPropertyForm, setCreatePropertyForm] = useState<Properties["Insert"]>({
     ...INITIAL_CREATE_PROPERTY_FORM_VALUE,
   });
-  const [createSignatoryForm, setCreateSignatoryForm] = useState<
-    Signatories['Insert']
-  >({});
+  const [createSignatoryForm, setCreateSignatoryForm] = useState<Signatories["Insert"]>({});
 
   const [displayPropertiesForms, setDisplayPropertiesForms] = useState<{}>({});
   const [displayCompanyForm, setDisplayCompanyForm] = useState(false);
-  const [displayMainSignatoryForm, setDisplayMainSignatoryForm] =
-    useState(false);
-  const [displaySignatoriesForms, setDisplaySignatoriesForms] = useState<{}>(
-    {},
-  );
+  const [displayMainSignatoryForm, setDisplayMainSignatoryForm] = useState(false);
+  const [displaySignatoriesForms, setDisplaySignatoriesForms] = useState<{}>({});
   const [openContactModal, setOpenContactModal] = useState(false);
 
   useEffect(() => {
-    console.log('Profile user profile: ', userProfile);
+    console.log("Profile user profile: ", userProfile);
   }, [userProfile]);
 
   function handleChangePropertiesByMandateId(e, propertyId) {
-    const _userPropertiesByMandateId = userPropertiesByMandateId.map(
-      (property) => {
-        if (property.property_id === propertyId) {
-          return { ...property, [e.target.name]: e.target.value };
-        } else {
-          return property;
-        }
-      },
-    );
+    const _userPropertiesByMandateId = userPropertiesByMandateId.map((property) => {
+      if (property.property_id === propertyId) {
+        return { ...property, [e.target.name]: e.target.value };
+      } else {
+        return property;
+      }
+    });
 
     // console.log("_userPropertiesByMandateId: ", _userPropertiesByMandateId);
 
@@ -103,16 +78,14 @@ export function CreatePropertyMandateSignaturePage({
   }
 
   function handleChangePropertyNumberOfRooms(propertyId, value) {
-    const _userPropertiesByMandateId = userPropertiesByMandateId.map(
-      (property) => {
-        if (property.property_id === propertyId) {
-          console.log('property: ', property);
-          return { ...property, number_of_rooms: value };
-        } else {
-          return property;
-        }
-      },
-    );
+    const _userPropertiesByMandateId = userPropertiesByMandateId.map((property) => {
+      if (property.property_id === propertyId) {
+        console.log("property: ", property);
+        return { ...property, number_of_rooms: value };
+      } else {
+        return property;
+      }
+    });
 
     setUserPropertiesByMandateId(_userPropertiesByMandateId);
   }
@@ -146,7 +119,7 @@ export function CreatePropertyMandateSignaturePage({
       }
     });
 
-    console.log('_updateSignatoriesByMandateId: ', _signatoriesByMandateId);
+    console.log("_updateSignatoriesByMandateId: ", _signatoriesByMandateId);
 
     setSignatoriesByMandateId(_signatoriesByMandateId);
   }
@@ -175,10 +148,7 @@ export function CreatePropertyMandateSignaturePage({
         userId: session?.user?.id,
         updateParams: {
           ...mandate,
-          total_rent: userPropertiesByMandateId.reduce(
-            (acc, property) => acc + Number(property.rent),
-            0,
-          ),
+          total_rent: userPropertiesByMandateId.reduce((acc, property) => acc + Number(property.rent), 0),
         },
         lastProfileMandateId: userProfile?.last_mandate_id,
       });
@@ -197,9 +167,7 @@ export function CreatePropertyMandateSignaturePage({
       try {
         await createProperties({
           userId: session?.user?.id,
-          properties: [
-            { ...createPropertyForm, mandate_id: userProfile?.last_mandate_id },
-          ],
+          properties: [{ ...createPropertyForm, mandate_id: userProfile?.last_mandate_id }],
         });
       } catch (error) {
         console.error(error);
@@ -225,16 +193,16 @@ export function CreatePropertyMandateSignaturePage({
   }
 
   async function handleDeleteProperty(propertyId) {
-    alert('Êtes-vous sûr de vouloir supprimer ce bien ?');
+    alert("Êtes-vous sûr de vouloir supprimer ce bien ?");
 
     try {
       await deleteProperties({ propertyId: propertyId });
-      toast.success('Le bien a été supprimé avec succès');
+      toast.success("Le bien a été supprimé avec succès");
 
       router.refresh();
     } catch (error) {
       console.error(error);
-      toast.error('Une erreur est survenue lors de la suppression du bien');
+      toast.error("Une erreur est survenue lors de la suppression du bien");
     }
   }
 
@@ -284,20 +252,16 @@ export function CreatePropertyMandateSignaturePage({
   }
 
   async function handleDeleteSignatory(signatoryId) {
-    alert('Êtes-vous sûr de vouloir supprimer ce signataire ?');
+    alert("Êtes-vous sûr de vouloir supprimer ce signataire ?");
 
     try {
       await deleteSignatory({ signatoryId: signatoryId });
-      toast.success('Le signataire a bien été supprimé');
+      toast.success("Le signataire a bien été supprimé");
 
-      setSignatoriesByMandateId((prevState) =>
-        prevState.filter((signatory) => signatory.id !== signatoryId),
-      );
+      setSignatoriesByMandateId((prevState) => prevState.filter((signatory) => signatory.id !== signatoryId));
     } catch (error) {
       console.error(error);
-      toast.error(
-        'Une erreur est survenue lors de la suppression du signataire',
-      );
+      toast.error("Une erreur est survenue lors de la suppression du signataire");
     }
   }
 
@@ -306,14 +270,14 @@ export function CreatePropertyMandateSignaturePage({
       return;
     }
 
-    alert('Êtes-vous sûr de vouloir supprimer cette société ?');
+    alert("Êtes-vous sûr de vouloir supprimer cette société ?");
 
     setMandate({
       ...mandate,
-      company_name: '',
-      siren_number: '',
-      company_postal_address: '',
-      owner_status: 'Mono-propriétaire',
+      company_name: "",
+      siren_number: "",
+      company_postal_address: "",
+      owner_status: "Mono-propriétaire",
     });
   }
 
@@ -345,7 +309,7 @@ export function CreatePropertyMandateSignaturePage({
       updateUserProfile();
       updateUserMandate();
       updateUserProperties();
-      toast.success('Vos informations ont bien été mises à jour');
+      toast.success("Vos informations ont bien été mises à jour");
 
       router.push(CreatePropertyRoutes.END);
     } catch (error) {
@@ -358,36 +322,28 @@ export function CreatePropertyMandateSignaturePage({
 
   function numberOfRoomsConverter(numberOfRooms) {
     if (numberOfRooms === 1) {
-      return 'T1';
+      return "T1";
     } else if (numberOfRooms === 2) {
-      return 'T2';
+      return "T2";
     } else if (numberOfRooms === 3) {
-      return 'T3';
+      return "T3";
     } else if (numberOfRooms === 4) {
-      return 'T4';
+      return "T4";
     } else if (numberOfRooms >= 5) {
-      return 'T5';
+      return "T5";
     }
   }
 
   function displayTenantSearchBadge(tenantSearch) {
     if (tenantSearch === TenantSearch.RESEARCHED) {
-      return (
-        <span className={`bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK`}>
-          Besoin d'un locataire
-        </span>
-      );
+      return <span className={`bg-greenDK/[0.2] px-2 py-1 text-sm text-greenDK`}>Besoin d'un locataire</span>;
     } else if (tenantSearch === TenantSearch.NOT_RESEARCHED) {
-      return (
-        <span className={`bg-grayDK/[0.5] px-2 py-1 text-sm text-black/[0.3]`}>
-          Pas besoin d'un locataire
-        </span>
-      );
+      return <span className={`bg-grayDK/[0.5] px-2 py-1 text-sm text-black/[0.3]`}>Pas besoin d'un locataire</span>;
     }
   }
 
   function displayPropertyCardDetails(property) {
-    if (property.address.trim() === '') {
+    if (property.address.trim() === "") {
       return <p className="">À compléter</p>;
     } else {
       return (
@@ -425,7 +381,7 @@ export function CreatePropertyMandateSignaturePage({
   }
 
   function displayCompanyCardDetails(mandate) {
-    if (mandate.company_postal_address.trim() === '') {
+    if (mandate.company_postal_address.trim() === "") {
       return <p className="">À compléter</p>;
     } else {
       return (
@@ -439,10 +395,7 @@ export function CreatePropertyMandateSignaturePage({
   }
 
   function displayMainSignatoryCardDetails() {
-    if (
-      userProfile?.postal_address?.trim() === '' ||
-      userProfile?.postal_address === null
-    ) {
+    if (userProfile?.postal_address?.trim() === "" || userProfile?.postal_address === null) {
       return <p className="font-semibold text-orangeDK">À compléter</p>;
     } else {
       return (
@@ -459,10 +412,7 @@ export function CreatePropertyMandateSignaturePage({
   }
 
   function displaySignatoryCardDetails(signatory) {
-    if (
-      signatory?.postal_address?.trim() === '' ||
-      signatory?.postal_address === null
-    ) {
+    if (signatory?.postal_address?.trim() === "" || signatory?.postal_address === null) {
       return <p className="">À compléter</p>;
     } else {
       return (
@@ -480,7 +430,7 @@ export function CreatePropertyMandateSignaturePage({
 
   async function consultMandate() {
     const res = await createEmbeddedSignatureRequest();
-    console.log('consultMandate -> createEmbeddedSignatureRequest -> res', res);
+    console.log("consultMandate -> createEmbeddedSignatureRequest -> res", res);
   }
 
   return (
@@ -488,20 +438,13 @@ export function CreatePropertyMandateSignaturePage({
       <div className="mt-16 pb-20 2xl:ml-[200px] 2xl:mt-0 2xl:border-l">
         <div className="flex flex-col gap-5 p-5 md:gap-10 2xl:min-h-screen 2xl:p-0 2xl:pb-10 2xl:pl-7 2xl:pt-5">
           <div className="flex flex-col gap-3">
-            <p className="text-2xl text-greenDK 2xl:text-4xl">
-              Complétez les informations de votre mandat DreamKeys
-            </p>
-            <p className="text-xl">
-              Nous générons un mandat que vous pourrez consulter et signer en
-              ligne.
-            </p>
+            <p className="text-2xl text-greenDK 2xl:text-4xl">Complétez les informations de votre mandat DreamKeys</p>
+            <p className="text-xl">Nous générons un mandat que vous pourrez consulter et signer en ligne.</p>
           </div>
 
           <div className="space-y-5">
             <h2 className="text-xl 2xl:text-3xl">Propriétaire(s)</h2>
-            <p className="font-semibold sm:leading-none">
-              Quel est votre statut ?
-            </p>
+            <p className="font-semibold sm:leading-none">Quel est votre statut ?</p>
             <div className="flex items-center gap-3 sm:gap-5">
               <div className="flex items-center gap-2">
                 <input
@@ -511,7 +454,7 @@ export function CreatePropertyMandateSignaturePage({
                   className="cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                   value="Mono-propriétaire"
                   onChange={handleChangeMandate}
-                  checked={mandate?.owner_status === 'Mono-propriétaire'}
+                  checked={mandate?.owner_status === "Mono-propriétaire"}
                 />
                 <label htmlFor="mono_propriétaire" className="cursor-pointer">
                   Mono-propriétaire
@@ -539,14 +482,14 @@ export function CreatePropertyMandateSignaturePage({
                   className="cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                   value="Société"
                   onChange={handleChangeMandate}
-                  checked={mandate?.owner_status === 'Société'}
+                  checked={mandate?.owner_status === "Société"}
                 />
                 <label htmlFor="company" className="cursor-pointer">
                   Société
                 </label>
               </div>
             </div>
-            {mandate?.owner_status === 'Société' && (
+            {mandate?.owner_status === "Société" && (
               <div className="rounded-[8px] p-5 shadow-shadowDK">
                 <div className="flex items-center justify-between text-lg">
                   <p className="text-greenDK">Société</p>
@@ -557,15 +500,10 @@ export function CreatePropertyMandateSignaturePage({
                     {!displayCompanyForm && (
                       <PencilSquareIcon
                         className="h-8 w-8 cursor-pointer text-grayDK"
-                        onClick={() =>
-                          setDisplayCompanyForm(!displayCompanyForm)
-                        }
+                        onClick={() => setDisplayCompanyForm(!displayCompanyForm)}
                       />
                     )}
-                    <TrashIcon
-                      className="h-8 w-8 cursor-pointer text-grayDK"
-                      onClick={handleDeleteCompany}
-                    />
+                    <TrashIcon className="h-8 w-8 cursor-pointer text-grayDK" onClick={handleDeleteCompany} />
                   </div>
                 </div>
                 {displayCompanyForm && (
@@ -598,9 +536,7 @@ export function CreatePropertyMandateSignaturePage({
                         </div>
                       </div>
                       <div className="space-y-3">
-                        <p className="font-semibold sm:leading-none">
-                          Adresse postale
-                        </p>
+                        <p className="font-semibold sm:leading-none">Adresse postale</p>
                         <div className="space-y-2">
                           <input
                             type="text"
@@ -636,9 +572,7 @@ export function CreatePropertyMandateSignaturePage({
                   {!displayCompanyForm && (
                     <PencilSquareIcon
                       className="h-8 w-8 cursor-pointer text-grayDK"
-                      onClick={() =>
-                        setDisplayMainSignatoryForm(!displayMainSignatoryForm)
-                      }
+                      onClick={() => setDisplayMainSignatoryForm(!displayMainSignatoryForm)}
                     />
                   )}
                 </div>
@@ -654,7 +588,7 @@ export function CreatePropertyMandateSignaturePage({
                           name="first_name"
                           placeholder="Charles"
                           onChange={handleChangeUserProfile}
-                          value={userProfile?.first_name || ''}
+                          value={userProfile?.first_name || ""}
                           className="w-full rounded-full border border-grayDK px-4 py-2"
                         />
                       </div>
@@ -667,20 +601,18 @@ export function CreatePropertyMandateSignaturePage({
                           name="last_name"
                           placeholder="Dupont"
                           onChange={handleChangeUserProfile}
-                          value={userProfile?.last_name || ''}
+                          value={userProfile?.last_name || ""}
                           className="w-full rounded-full border border-grayDK px-4 py-2"
                         />
                       </div>
                     </div>
                     <div className="space-y-3">
-                      <p className="font-semibold sm:leading-none">
-                        Adresse email
-                      </p>
+                      <p className="font-semibold sm:leading-none">Adresse email</p>
                       <div className="space-y-2">
                         <input
                           name="email"
                           onChange={handleChangeUserProfile}
-                          value={userProfile?.email || ''}
+                          value={userProfile?.email || ""}
                           disabled={true}
                           className="w-full rounded-full border border-grayDK bg-grayDK/[0.3] px-4 py-2"
                         />
@@ -693,27 +625,22 @@ export function CreatePropertyMandateSignaturePage({
                       </div>
                     </div>
                     <div className="space-y-3">
-                      <p className="font-semibold sm:leading-none">
-                        Adresse postale
-                      </p>
+                      <p className="font-semibold sm:leading-none">Adresse postale</p>
                       <div className="space-y-2">
                         <input
                           type="text"
                           name="postal_address"
                           onChange={handleChangeUserProfile}
-                          value={userProfile?.postal_address || ''}
+                          value={userProfile?.postal_address || ""}
                           className={`${
-                            userProfile?.postal_address?.trim()?.length === 0 ||
-                            userProfile?.postal_address === null
-                              ? 'border border-red-500'
-                              : 'border border-grayDK'
+                            userProfile?.postal_address?.trim()?.length === 0 || userProfile?.postal_address === null
+                              ? "border border-red-500"
+                              : "border border-grayDK"
                           } w-full rounded-full px-4 py-2`}
                         />
                         {(userProfile?.postal_address?.trim()?.length === 0 ||
                           userProfile?.postal_address === null) && (
-                          <p className="text-sm text-red-500">
-                            Merci d'indiquer une adresse valide.
-                          </p>
+                          <p className="text-sm text-red-500">Merci d'indiquer une adresse valide.</p>
                         )}
                       </div>
                     </div>
@@ -742,8 +669,7 @@ export function CreatePropertyMandateSignaturePage({
                     {/* <p className="text-greenDK">N°{index === 0 ? "1" : index + 1}</p> */}
                     <p className="text-greenDK">N°{index + 2}</p>
 
-                    {!displaySignatoriesForms[signatory.id] &&
-                      displaySignatoryCardDetails(signatory)}
+                    {!displaySignatoriesForms[signatory.id] && displaySignatoryCardDetails(signatory)}
 
                     <div className="flex items-center gap-2">
                       {!displaySignatoriesForms[signatory.id] && (
@@ -752,8 +678,7 @@ export function CreatePropertyMandateSignaturePage({
                           onClick={() =>
                             setDisplaySignatoriesForms({
                               ...displaySignatoriesForms,
-                              [signatory.id]:
-                                !displaySignatoriesForms[signatory.id],
+                              [signatory.id]: !displaySignatoriesForms[signatory.id],
                             })
                           }
                         />
@@ -768,21 +693,14 @@ export function CreatePropertyMandateSignaturePage({
                     <>
                       <div className="flex flex-col gap-5 py-5">
                         <div className="space-y-3">
-                          <p className="font-semibold sm:leading-none">
-                            Prénom
-                          </p>
+                          <p className="font-semibold sm:leading-none">Prénom</p>
 
                           <div className="space-y-2">
                             <input
                               type="text"
                               name="first_name"
                               placeholder="Charles"
-                              onChange={(e) =>
-                                handleChangeSignatoriesByMandateId(
-                                  e,
-                                  signatory.id,
-                                )
-                              }
+                              onChange={(e) => handleChangeSignatoriesByMandateId(e, signatory.id)}
                               value={signatory.first_name}
                               className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
@@ -795,49 +713,30 @@ export function CreatePropertyMandateSignaturePage({
                               type="text"
                               name="last_name"
                               placeholder="Dupont"
-                              onChange={(e) =>
-                                handleChangeSignatoriesByMandateId(
-                                  e,
-                                  signatory.id,
-                                )
-                              }
+                              onChange={(e) => handleChangeSignatoriesByMandateId(e, signatory.id)}
                               value={signatory.last_name}
                               className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
                           </div>
                         </div>
                         <div className="space-y-3">
-                          <p className="font-semibold sm:leading-none">
-                            Adresse email
-                          </p>
+                          <p className="font-semibold sm:leading-none">Adresse email</p>
                           <div className="space-y-2">
                             <input
                               name="email"
-                              onChange={(e) =>
-                                handleChangeSignatoriesByMandateId(
-                                  e,
-                                  signatory.id,
-                                )
-                              }
+                              onChange={(e) => handleChangeSignatoriesByMandateId(e, signatory.id)}
                               value={signatory.email}
                               className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
                           </div>
                         </div>
                         <div className="space-y-3">
-                          <p className="font-semibold sm:leading-none">
-                            Adresse postale
-                          </p>
+                          <p className="font-semibold sm:leading-none">Adresse postale</p>
                           <div className="space-y-2">
                             <input
                               type="text"
                               name="postal_address"
-                              onChange={(e) =>
-                                handleChangeSignatoriesByMandateId(
-                                  e,
-                                  signatory.id,
-                                )
-                              }
+                              onChange={(e) => handleChangeSignatoriesByMandateId(e, signatory.id)}
                               value={signatory.postal_address}
                               className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
@@ -850,8 +749,7 @@ export function CreatePropertyMandateSignaturePage({
                           updateMandateSignatories();
                           setDisplaySignatoriesForms({
                             ...displaySignatoriesForms,
-                            [signatory.id]:
-                              !displaySignatoriesForms[signatory.id],
+                            [signatory.id]: !displaySignatoriesForms[signatory.id],
                           });
                         }}
                         className="rounded-full border border-greenDK px-4 py-2 text-greenDK hover:bg-greenDK hover:text-white"
@@ -864,14 +762,8 @@ export function CreatePropertyMandateSignaturePage({
               ))}
             </div>
 
-            <button
-              className="flex items-center space-x-1"
-              onClick={createMandateSignatories}
-            >
-              <PlusCircleIcon
-                className="h-10 w-10 text-greenDK"
-                aria-hidden="true"
-              />
+            <button className="flex items-center space-x-1" onClick={createMandateSignatories}>
+              <PlusCircleIcon className="h-10 w-10 text-greenDK" aria-hidden="true" />
               <p className="">Ajouter un signataire</p>
             </button>
           </div>
@@ -882,10 +774,7 @@ export function CreatePropertyMandateSignaturePage({
 
             <div className="space-y-5">
               {userPropertiesByMandateId.map((property, index) => (
-                <div
-                  className="rounded-[8px] p-5 shadow-shadowDK"
-                  key={`property-${property.property_id}`}
-                >
+                <div className="rounded-[8px] p-5 shadow-shadowDK" key={`property-${property.property_id}`}>
                   <div
                     className="flex flex-col items-center justify-between gap-3 text-lg sm:flex-row"
                     key={`housing-${property.property_id}`}
@@ -893,8 +782,7 @@ export function CreatePropertyMandateSignaturePage({
                     <p className="text-greenDK">N°{index + 1}</p>
                     {/* {!displayPropertiesForms[property.property_id] && <p className="text-lg">À compléter</p>} */}
 
-                    {!displayPropertiesForms[property.property_id] &&
-                      displayPropertyCardDetails(property)}
+                    {!displayPropertiesForms[property.property_id] && displayPropertyCardDetails(property)}
 
                     <div className="flex items-center gap-2">
                       {!displayPropertiesForms[property.property_id] && (
@@ -903,17 +791,14 @@ export function CreatePropertyMandateSignaturePage({
                           onClick={() =>
                             setDisplayPropertiesForms({
                               ...displayPropertiesForms,
-                              [property.property_id]:
-                                !displayPropertiesForms[property.property_id],
+                              [property.property_id]: !displayPropertiesForms[property.property_id],
                             })
                           }
                         />
                       )}
                       <TrashIcon
                         className="h-8 w-8 cursor-pointer text-grayDK"
-                        onClick={() =>
-                          handleDeleteProperty(property.property_id)
-                        }
+                        onClick={() => handleDeleteProperty(property.property_id)}
                       />
                     </div>
                   </div>
@@ -921,61 +806,44 @@ export function CreatePropertyMandateSignaturePage({
                     <>
                       <div className="flex flex-col gap-5 py-5">
                         <div className="space-y-3">
-                          <p className="font-semibold sm:leading-none">
-                            Adresse du logement
-                          </p>
+                          <p className="font-semibold sm:leading-none">Adresse du logement</p>
 
                           <div className="space-y-2">
                             <input
                               type="text"
                               name="address"
                               placeholder="Adresse du logement"
-                              onChange={(e) =>
-                                handleChangePropertiesByMandateId(
-                                  e,
-                                  property.property_id,
-                                )
-                              }
+                              onChange={(e) => handleChangePropertiesByMandateId(e, property.property_id)}
                               value={property.address}
                               className="w-full rounded-full border border-grayDK px-4 py-2"
                             />
                           </div>
                         </div>
                         <div className="space-y-3">
-                          <p className="font-semibold sm:leading-none">
-                            Nombre de pièces
-                          </p>
+                          <p className="font-semibold sm:leading-none">Nombre de pièces</p>
 
                           <div className="flex items-center gap-2">
                             {[...Array(5)].map((_, index) => (
                               <button
                                 key={`number-of-rooms-${index + 1}`}
-                                onClick={() =>
-                                  handleChangePropertyNumberOfRooms(
-                                    property.property_id,
-                                    index + 1,
-                                  )
-                                }
+                                onClick={() => handleChangePropertyNumberOfRooms(property.property_id, index + 1)}
                                 className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
                                   Number(property.number_of_rooms) === index + 1
-                                    ? 'border-greenDK bg-[#f0faf8] text-greenDK'
-                                    : ''
+                                    ? "border-greenDK bg-[#f0faf8] text-greenDK"
+                                    : ""
                                 }`}
                               >
                                 {index + 1 === 1 ? (
                                   <span>Studio</span>
                                 ) : (
-                                  (index + 1 === 5 && <span>5+</span>) ||
-                                  index + 1
+                                  (index + 1 === 5 && <span>5+</span>) || index + 1
                                 )}
                               </button>
                             ))}
                           </div>
                         </div>
                         <div className="space-y-3">
-                          <p className="font-semibold sm:leading-none">
-                            Surface
-                          </p>
+                          <p className="font-semibold sm:leading-none">Surface</p>
                           <div className="flex">
                             <input
                               id="surface"
@@ -987,25 +855,17 @@ export function CreatePropertyMandateSignaturePage({
                               max="5000"
                               value={property.surface}
                               onChange={(e) => {
-                                const _updatePropertiesByMandateId =
-                                  userPropertiesByMandateId.map(
-                                    (updateProperty) => {
-                                      if (
-                                        updateProperty.property_id ===
-                                        property.property_id
-                                      ) {
-                                        return {
-                                          ...updateProperty,
-                                          surface: Number(e.target.value),
-                                        };
-                                      } else {
-                                        return updateProperty;
-                                      }
-                                    },
-                                  );
-                                setUserPropertiesByMandateId(
-                                  _updatePropertiesByMandateId,
-                                );
+                                const _updatePropertiesByMandateId = userPropertiesByMandateId.map((updateProperty) => {
+                                  if (updateProperty.property_id === property.property_id) {
+                                    return {
+                                      ...updateProperty,
+                                      surface: Number(e.target.value),
+                                    };
+                                  } else {
+                                    return updateProperty;
+                                  }
+                                });
+                                setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
                               className={`text-md w-52 rounded-l-full border-l border-greenDK`}
                             />
@@ -1016,69 +876,49 @@ export function CreatePropertyMandateSignaturePage({
                           </div>
                         </div>
                         <div className="space-y-3">
-                          <p className="font-semibold sm:leading-none">
-                            Meublé?
-                          </p>
+                          <p className="font-semibold sm:leading-none">Meublé?</p>
 
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => {
-                                const _updatePropertiesByMandateId =
-                                  userPropertiesByMandateId.map(
-                                    (updateProperty) => {
-                                      if (
-                                        updateProperty.property_id ===
-                                        property.property_id
-                                      ) {
-                                        return {
-                                          ...updateProperty,
-                                          furnished: PropertyStates.FURNISHED,
-                                        };
-                                      } else {
-                                        return updateProperty;
-                                      }
-                                    },
-                                  );
-                                setUserPropertiesByMandateId(
-                                  _updatePropertiesByMandateId,
-                                );
+                                const _updatePropertiesByMandateId = userPropertiesByMandateId.map((updateProperty) => {
+                                  if (updateProperty.property_id === property.property_id) {
+                                    return {
+                                      ...updateProperty,
+                                      furnished: PropertyStates.FURNISHED,
+                                    };
+                                  } else {
+                                    return updateProperty;
+                                  }
+                                });
+                                setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
                               className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
                                 property.furnished === PropertyStates.FURNISHED
-                                  ? 'border-greenDK bg-[#f0faf8] text-greenDK'
-                                  : ''
+                                  ? "border-greenDK bg-[#f0faf8] text-greenDK"
+                                  : ""
                               }`}
                             >
                               Oui
                             </button>
                             <button
                               onClick={() => {
-                                const _updatePropertiesByMandateId =
-                                  userPropertiesByMandateId.map(
-                                    (updateProperty) => {
-                                      if (
-                                        updateProperty.property_id ===
-                                        property.property_id
-                                      ) {
-                                        return {
-                                          ...updateProperty,
-                                          furnished:
-                                            PropertyStates.NOT_FURNISHED,
-                                        };
-                                      } else {
-                                        return updateProperty;
-                                      }
-                                    },
-                                  );
-                                setUserPropertiesByMandateId(
-                                  _updatePropertiesByMandateId,
-                                );
+                                const _updatePropertiesByMandateId = userPropertiesByMandateId.map((updateProperty) => {
+                                  if (updateProperty.property_id === property.property_id) {
+                                    return {
+                                      ...updateProperty,
+                                      furnished: PropertyStates.NOT_FURNISHED,
+                                    };
+                                  } else {
+                                    return updateProperty;
+                                  }
+                                });
+                                setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
                               className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
-                                property.furnished ===
-                                PropertyStates.NOT_FURNISHED
-                                  ? 'border-greenDK bg-[#f0faf8] text-greenDK'
-                                  : ''
+                                property.furnished === PropertyStates.NOT_FURNISHED
+                                  ? "border-greenDK bg-[#f0faf8] text-greenDK"
+                                  : ""
                               }`}
                             >
                               Non
@@ -1086,9 +926,7 @@ export function CreatePropertyMandateSignaturePage({
                           </div>
                         </div>
                         <div className="space-y-3">
-                          <p className="font-semibold sm:leading-none">
-                            Loyer charges comprises
-                          </p>
+                          <p className="font-semibold sm:leading-none">Loyer charges comprises</p>
                           <div className="flex">
                             <input
                               id="rent"
@@ -1099,25 +937,17 @@ export function CreatePropertyMandateSignaturePage({
                               min="100"
                               value={property.rent}
                               onChange={(e) => {
-                                const _updatePropertiesByMandateId =
-                                  userPropertiesByMandateId.map(
-                                    (updateProperty) => {
-                                      if (
-                                        updateProperty.property_id ===
-                                        property.property_id
-                                      ) {
-                                        return {
-                                          ...updateProperty,
-                                          rent: Number(e.target.value),
-                                        };
-                                      } else {
-                                        return updateProperty;
-                                      }
-                                    },
-                                  );
-                                setUserPropertiesByMandateId(
-                                  _updatePropertiesByMandateId,
-                                );
+                                const _updatePropertiesByMandateId = userPropertiesByMandateId.map((updateProperty) => {
+                                  if (updateProperty.property_id === property.property_id) {
+                                    return {
+                                      ...updateProperty,
+                                      rent: Number(e.target.value),
+                                    };
+                                  } else {
+                                    return updateProperty;
+                                  }
+                                });
+                                setUserPropertiesByMandateId(_updatePropertiesByMandateId);
 
                                 calculateTotalRent();
                               }}
@@ -1125,77 +955,55 @@ export function CreatePropertyMandateSignaturePage({
                             />
 
                             <p className="text-md flex items-center rounded-r-full border border-l-0 border-greenDK pl-3 pr-4">
-                              {' '}
-                              €{' '}
+                              {" "}
+                              €{" "}
                             </p>
                           </div>
                         </div>
                         <div className="space-y-3">
-                          <p className="font-semibold sm:leading-none">
-                            Besoin d'un locataire ?
-                          </p>
+                          <p className="font-semibold sm:leading-none">Besoin d'un locataire ?</p>
 
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => {
-                                const _updatePropertiesByMandateId =
-                                  userPropertiesByMandateId.map(
-                                    (updateProperty) => {
-                                      if (
-                                        updateProperty.property_id ===
-                                        property.property_id
-                                      ) {
-                                        return {
-                                          ...updateProperty,
-                                          tenant_search:
-                                            TenantSearch.RESEARCHED,
-                                        };
-                                      } else {
-                                        return updateProperty;
-                                      }
-                                    },
-                                  );
-                                setUserPropertiesByMandateId(
-                                  _updatePropertiesByMandateId,
-                                );
+                                const _updatePropertiesByMandateId = userPropertiesByMandateId.map((updateProperty) => {
+                                  if (updateProperty.property_id === property.property_id) {
+                                    return {
+                                      ...updateProperty,
+                                      tenant_search: TenantSearch.RESEARCHED,
+                                    };
+                                  } else {
+                                    return updateProperty;
+                                  }
+                                });
+                                setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
                               className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
-                                property.tenant_search ===
-                                TenantSearch.RESEARCHED
-                                  ? 'border-greenDK bg-[#f0faf8] text-greenDK'
-                                  : ''
+                                property.tenant_search === TenantSearch.RESEARCHED
+                                  ? "border-greenDK bg-[#f0faf8] text-greenDK"
+                                  : ""
                               }`}
                             >
                               Oui
                             </button>
                             <button
                               onClick={() => {
-                                const _updatePropertiesByMandateId =
-                                  userPropertiesByMandateId.map(
-                                    (updateProperty) => {
-                                      if (
-                                        updateProperty.property_id ===
-                                        property.property_id
-                                      ) {
-                                        return {
-                                          ...updateProperty,
-                                          tenant_search:
-                                            TenantSearch.NOT_RESEARCHED,
-                                        };
-                                      } else {
-                                        return updateProperty;
-                                      }
-                                    },
-                                  );
-                                setUserPropertiesByMandateId(
-                                  _updatePropertiesByMandateId,
-                                );
+                                const _updatePropertiesByMandateId = userPropertiesByMandateId.map((updateProperty) => {
+                                  if (updateProperty.property_id === property.property_id) {
+                                    return {
+                                      ...updateProperty,
+                                      tenant_search: TenantSearch.NOT_RESEARCHED,
+                                    };
+                                  } else {
+                                    return updateProperty;
+                                  }
+                                });
+                                setUserPropertiesByMandateId(_updatePropertiesByMandateId);
                               }}
                               className={`flex items-center rounded-full border border-dashed border-grayDK px-4 py-2 transition duration-300 ease-in-out hover:border-greenDK hover:bg-[#f0faf8] hover:text-greenDK ${
-                                property.tenant_search ===
-                                TenantSearch.NOT_RESEARCHED
-                                  ? 'border-greenDK bg-[#f0faf8] text-greenDK'
-                                  : ''
+                                property.tenant_search === TenantSearch.NOT_RESEARCHED
+                                  ? "border-greenDK bg-[#f0faf8] text-greenDK"
+                                  : ""
                               }`}
                             >
                               Non
@@ -1209,8 +1017,7 @@ export function CreatePropertyMandateSignaturePage({
                           updateUserProperties();
                           setDisplayPropertiesForms({
                             ...displayPropertiesForms,
-                            [property.property_id]:
-                              !displayPropertiesForms[property.property_id],
+                            [property.property_id]: !displayPropertiesForms[property.property_id],
                           });
                         }}
                         className="rounded-full border border-greenDK px-4 py-2 text-greenDK hover:bg-greenDK hover:text-white"
@@ -1222,14 +1029,8 @@ export function CreatePropertyMandateSignaturePage({
                 </div>
               ))}
             </div>
-            <button
-              className="flex items-center space-x-1"
-              onClick={() => createUserProperties(1)}
-            >
-              <PlusCircleIcon
-                className="h-10 w-10 text-greenDK"
-                aria-hidden="true"
-              />
+            <button className="flex items-center space-x-1" onClick={() => createUserProperties(1)}>
+              <PlusCircleIcon className="h-10 w-10 text-greenDK" aria-hidden="true" />
               <p className="">Ajouter un logement</p>
             </button>
           </div>
@@ -1240,16 +1041,8 @@ export function CreatePropertyMandateSignaturePage({
             <h2 className="text-xl 2xl:text-3xl">Offre choisie</h2>
 
             <div className="grid gap-5 sm:grid-cols-3">
-              <TenantSearchService
-                handleChange={handleChangeMandate}
-                mandate={mandate}
-                shortVersion
-              />
-              <CompleteRentalManagementService
-                handleChange={handleChangeMandate}
-                mandate={mandate}
-                shortVersion
-              />
+              <TenantSearchService handleChange={handleChangeMandate} mandate={mandate} shortVersion />
+              <CompleteRentalManagementService handleChange={handleChangeMandate} mandate={mandate} shortVersion />
               <UnpaidRentInsurance
                 handleChange={handleChangeMandate}
                 mandate={mandate}
@@ -1257,7 +1050,7 @@ export function CreatePropertyMandateSignaturePage({
                 setMandate={() =>
                   setMandate({
                     ...mandate,
-                    quote_unpaid_rent_insurance_service: 'NON CHOISI',
+                    quote_unpaid_rent_insurance_service: "NON CHOISI",
                   })
                 }
               />
@@ -1282,16 +1075,13 @@ export function CreatePropertyMandateSignaturePage({
                     className="cursor-pointer border-2 border-greenDK p-2 text-greenDK outline-none"
                   />
                   <label htmlFor="execute_contract" className="cursor-pointer">
-                    Faire exécuter le contrat sans attendre l'issue du délais de
-                    rétraction de 14 jours
+                    Faire exécuter le contrat sans attendre l'issue du délais de rétraction de 14 jours
                   </label>
                 </div>
                 <p className="ml-7 text-xs italic sm:text-sm">
-                  Si vous souhaitez bénéficier de ce délai de rétractation, les
-                  prestations du contrat ne commenceront qu'après 14 jours. Les
-                  services de reportage photo et la mise en ligne de l'annonce
-                  ne pourront pas être effectués pendant ce temps. Aussi, si
-                  vous souhaitez renoncer à ce délai de rétractation, vous
+                  Si vous souhaitez bénéficier de ce délai de rétractation, les prestations du contrat ne commenceront
+                  qu'après 14 jours. Les services de reportage photo et la mise en ligne de l'annonce ne pourront pas
+                  être effectués pendant ce temps. Aussi, si vous souhaitez renoncer à ce délai de rétractation, vous
                   pourrez prévenir votre agent DreamKeys par mail.
                 </p>
               </div>
@@ -1299,10 +1089,7 @@ export function CreatePropertyMandateSignaturePage({
           </div>
 
           <div className="fixed bottom-0 left-0 z-40 flex h-20 w-full items-center gap-5 border-t  bg-white pl-5 lg:left-60 2xl:left-[473px]">
-            <Link
-              href={CreatePropertyRoutes.QUOTE}
-              className="rounded-full border border-grayDK px-4 py-2 text-grayDK"
-            >
+            <Link href={CreatePropertyRoutes.QUOTE} className="rounded-full border border-grayDK px-4 py-2 text-grayDK">
               Retour
             </Link>
             <button
@@ -1315,10 +1102,7 @@ export function CreatePropertyMandateSignaturePage({
               Consulter le mandat
             </button> */}
             <form action={consultMandate}>
-              <button
-                type="submit"
-                className="rounded-full bg-greenDK px-4 py-2 text-white"
-              >
+              <button type="submit" className="rounded-full bg-greenDK px-4 py-2 text-white">
                 Consulter le mandat
               </button>
             </form>
@@ -1334,11 +1118,11 @@ export function CreatePropertyMandateSignaturePage({
 }
 
 const tenantSearchPremiumServices = [
-  'DreamKeys récupère vos clés où vous le souhaitez',
-  'Confiez-nous les travaux et l’ameublement pré-location',
-  'Déléguez la réception de votre logement neuf (VEFA)',
-  'Maintenez en permanence votre annonce sur nos emplacements les plus premiums',
-  'Boostez la visiblité de votre appartement sur SeLoger',
+  "DreamKeys récupère vos clés où vous le souhaitez",
+  "Confiez-nous les travaux et l’ameublement pré-location",
+  "Déléguez la réception de votre logement neuf (VEFA)",
+  "Maintenez en permanence votre annonce sur nos emplacements les plus premiums",
+  "Boostez la visiblité de votre appartement sur SeLoger",
 ];
 
 function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
@@ -1348,11 +1132,11 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
     <>
       <div
         className={`${
-          mandate.quote_tenant_search_service === 'STANDARD'
-            ? 'border'
-            : mandate.quote_tenant_search_service === 'PREMIUM'
-              ? 'border-2'
-              : ''
+          mandate.quote_tenant_search_service === "STANDARD"
+            ? "border"
+            : mandate.quote_tenant_search_service === "PREMIUM"
+              ? "border-2"
+              : ""
         } flex flex-col justify-between rounded-[3px] border-greenDK shadow-shadowDK`}
       >
         <div>
@@ -1365,12 +1149,9 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
                 className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="NON CHOISI"
                 onChange={handleChange}
-                checked={mandate.quote_tenant_search_service === 'NON CHOISI'}
+                checked={mandate.quote_tenant_search_service === "NON CHOISI"}
               />
-              <label
-                htmlFor="quote_tenant_search_service_not_chosen"
-                className="cursor-pointer"
-              >
+              <label htmlFor="quote_tenant_search_service_not_chosen" className="cursor-pointer">
                 NON CHOISI
               </label>
             </div>
@@ -1382,12 +1163,9 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
                 className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="STANDARD"
                 onChange={handleChange}
-                checked={mandate.quote_tenant_search_service === 'STANDARD'}
+                checked={mandate.quote_tenant_search_service === "STANDARD"}
               />
-              <label
-                htmlFor="quote_tenant_search_service_standard"
-                className="cursor-pointer"
-              >
+              <label htmlFor="quote_tenant_search_service_standard" className="cursor-pointer">
                 STANDARD
               </label>
             </div>
@@ -1399,19 +1177,14 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
                 className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="PREMIUM"
                 onChange={handleChange}
-                checked={mandate.quote_tenant_search_service === 'PREMIUM'}
+                checked={mandate.quote_tenant_search_service === "PREMIUM"}
               />
-              <label
-                htmlFor="quote_tenant_search_service_premium"
-                className="cursor-pointer"
-              >
+              <label htmlFor="quote_tenant_search_service_premium" className="cursor-pointer">
                 PREMIUM
               </label>
             </div>
           </div>
-          <div
-            className={`${mandate.quote_tenant_search_service === 'NON CHOISI' && 'opacity-50'}`}
-          >
+          <div className={`${mandate.quote_tenant_search_service === "NON CHOISI" && "opacity-50"}`}>
             <div className="py-5 text-center">
               <div className="flex items-center justify-center">
                 <div className="mb-5 w-16">
@@ -1420,26 +1193,20 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
               </div>
               <p className="text-2xl text-greenDK">Recherche de locataire</p>
               <p className="text-xl">
-                {mandate?.quote_tenant_search_service === 'PREMIUM'
-                  ? '100 % d’un mois de loyer'
-                  : '75 % d’un mois de loyer'}
+                {mandate?.quote_tenant_search_service === "PREMIUM"
+                  ? "100 % d’un mois de loyer"
+                  : "75 % d’un mois de loyer"}
               </p>
               <p className="text-grayDK">charges comprises TTC</p>
-              {mandate.quote_tenant_search_service === 'PREMIUM' ? (
+              {mandate.quote_tenant_search_service === "PREMIUM" ? (
                 <p className="text-xl text-grayDK">
                   soit
-                  <span className="text-greenDK">
-                    {' '}
-                    ~ {mandate.total_rent} € / loc.
-                  </span>
+                  <span className="text-greenDK"> ~ {mandate.total_rent} € / loc.</span>
                 </p>
               ) : (
                 <p className="text-xl text-grayDK">
                   soit
-                  <span className="text-greenDK">
-                    {' '}
-                    ~ {Math.floor((mandate.total_rent * 75) / 100)} € / loc.
-                  </span>
+                  <span className="text-greenDK"> ~ {Math.floor((mandate.total_rent * 75) / 100)} € / loc.</span>
                 </p>
               )}
             </div>
@@ -1449,61 +1216,45 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
                   <div className="w-fit">
                     <CheckIcon className="w-[30px] text-greenDK" />
                   </div>
-                  <p>
-                    Échangez avec des experts qui vous accompagneront dans votre
-                    projet
-                  </p>
+                  <p>Échangez avec des experts qui vous accompagneront dans votre projet</p>
                 </div>
                 <div className="flex items-center gap-5">
                   <div className="w-fit">
                     <CheckIcon className="w-[30px] text-greenDK" />
                   </div>
-                  <p>
-                    Bénéficiez d’un reportage professionnel avec visite
-                    virtuelle
-                  </p>
+                  <p>Bénéficiez d’un reportage professionnel avec visite virtuelle</p>
                 </div>
                 <div className="flex items-center gap-5">
                   <div className="w-fit">
                     <CheckIcon className="w-[30px] text-greenDK" />
                   </div>
-                  <p>
-                    Faites votre choix parmi des dossiers de qualité validés par
-                    nos technologies et nos équipes
-                  </p>
+                  <p>Faites votre choix parmi des dossiers de qualité validés par nos technologies et nos équipes</p>
                 </div>
                 <div className="flex items-center gap-5">
                   <div className="w-fit">
                     <CheckIcon className="w-[30px] text-greenDK" />
                   </div>
-                  <p>
-                    Déléguez la rédaction des contrats et de l'état des lieux
-                  </p>
+                  <p>Déléguez la rédaction des contrats et de l'état des lieux</p>
                 </div>
                 {tenantSearchPremiumServices.map((service, index) => (
-                  <div
-                    className="flex items-center gap-5"
-                    key={`tenant-search-premium-service-${index}`}
-                  >
+                  <div className="flex items-center gap-5" key={`tenant-search-premium-service-${index}`}>
                     <div className="w-fit">
-                      {mandate.quote_tenant_search_service === 'PREMIUM' ? (
+                      {mandate.quote_tenant_search_service === "PREMIUM" ? (
                         <CheckIcon className="w-[30px] text-greenDK" />
                       ) : (
                         <XMarkIcon className="w-[30px] text-grayDK" />
                       )}
                     </div>
-                    <p
-                      className={`${mandate.quote_tenant_search_service === 'PREMIUM' ? '' : 'text-grayDK'}`}
-                    >
+                    <p className={`${mandate.quote_tenant_search_service === "PREMIUM" ? "" : "text-grayDK"}`}>
                       <span
                         className={`${
-                          mandate.quote_tenant_search_service === 'PREMIUM'
-                            ? 'bg-greenDK/[0.2] text-greenDK'
-                            : 'bg-grayDK/[0.5] text-black/[0.3]'
+                          mandate.quote_tenant_search_service === "PREMIUM"
+                            ? "bg-greenDK/[0.2] text-greenDK"
+                            : "bg-grayDK/[0.5] text-black/[0.3]"
                         } px-2 py-1 text-xs`}
                       >
                         Premium
-                      </span>{' '}
+                      </span>{" "}
                       {service}
                     </p>
                   </div>
@@ -1512,13 +1263,8 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
             )}
           </div>
         </div>
-        <div
-          className={`${mandate.quote_tenant_search_service === 'NON CHOISI' && 'opacity-50'} p-5`}
-        >
-          <button
-            className="w-full rounded-full bg-greenDK py-3 text-white"
-            onClick={() => setOpenServiceModal(true)}
-          >
+        <div className={`${mandate.quote_tenant_search_service === "NON CHOISI" && "opacity-50"} p-5`}>
+          <button className="w-full rounded-full bg-greenDK py-3 text-white" onClick={() => setOpenServiceModal(true)}>
             En savoir plus
           </button>
         </div>
@@ -1532,30 +1278,26 @@ function TenantSearchService({ handleChange, mandate, shortVersion = false }) {
 }
 
 const completeRentalManagementPremiumServices = [
-  'Laissez DreamKeys payer vos charges de copropriété',
-  'Relocation offerte si votre locataire reste moins de 6 mois',
-  'Laissez-nous gérer vos chantiers supérieurs à 2 000 € TTC',
-  'En cas d’impayé : laissez-nous gérer intégralement votre contentieux',
-  'Aide à la déclaration fiscale complète',
-  'Profitez des offres et réductions du Club DreamKeys',
+  "Laissez DreamKeys payer vos charges de copropriété",
+  "Relocation offerte si votre locataire reste moins de 6 mois",
+  "Laissez-nous gérer vos chantiers supérieurs à 2 000 € TTC",
+  "En cas d’impayé : laissez-nous gérer intégralement votre contentieux",
+  "Aide à la déclaration fiscale complète",
+  "Profitez des offres et réductions du Club DreamKeys",
 ];
 
-function CompleteRentalManagementService({
-  handleChange,
-  mandate,
-  shortVersion = false,
-}) {
+function CompleteRentalManagementService({ handleChange, mandate, shortVersion = false }) {
   const [openServiceModal, setOpenServiceModal] = useState(false);
 
   return (
     <>
       <div
         className={`${
-          mandate.quote_complete_rental_management_service === 'STANDARD'
-            ? 'border'
-            : mandate.quote_complete_rental_management_service === 'PREMIUM'
-              ? 'border-2'
-              : ''
+          mandate.quote_complete_rental_management_service === "STANDARD"
+            ? "border"
+            : mandate.quote_complete_rental_management_service === "PREMIUM"
+              ? "border-2"
+              : ""
         } flex flex-col justify-between rounded-[3px] border-greenDK shadow-shadowDK`}
       >
         <div>
@@ -1568,15 +1310,9 @@ function CompleteRentalManagementService({
                 className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="NON CHOISI"
                 onChange={handleChange}
-                checked={
-                  mandate.quote_complete_rental_management_service ===
-                  'NON CHOISI'
-                }
+                checked={mandate.quote_complete_rental_management_service === "NON CHOISI"}
               />
-              <label
-                htmlFor="quote_complete_rental_management_service_not_chosen"
-                className="cursor-pointer"
-              >
+              <label htmlFor="quote_complete_rental_management_service_not_chosen" className="cursor-pointer">
                 NON CHOISI
               </label>
             </div>
@@ -1588,15 +1324,9 @@ function CompleteRentalManagementService({
                 className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="STANDARD"
                 onChange={handleChange}
-                checked={
-                  mandate.quote_complete_rental_management_service ===
-                  'STANDARD'
-                }
+                checked={mandate.quote_complete_rental_management_service === "STANDARD"}
               />
-              <label
-                htmlFor="quote_complete_rental_management_service_standard"
-                className="cursor-pointer"
-              >
+              <label htmlFor="quote_complete_rental_management_service_standard" className="cursor-pointer">
                 STANDARD
               </label>
             </div>
@@ -1608,21 +1338,14 @@ function CompleteRentalManagementService({
                 className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
                 value="PREMIUM"
                 onChange={handleChange}
-                checked={
-                  mandate.quote_complete_rental_management_service === 'PREMIUM'
-                }
+                checked={mandate.quote_complete_rental_management_service === "PREMIUM"}
               />
-              <label
-                htmlFor="quote_complete_rental_management_service_premium"
-                className="cursor-pointer"
-              >
+              <label htmlFor="quote_complete_rental_management_service_premium" className="cursor-pointer">
                 PREMIUM
               </label>
             </div>
           </div>
-          <div
-            className={`${mandate.quote_complete_rental_management_service === 'NON CHOISI' && 'opacity-50'}`}
-          >
+          <div className={`${mandate.quote_complete_rental_management_service === "NON CHOISI" && "opacity-50"}`}>
             <div className="py-5 text-center">
               <div className="mb-5 flex items-center justify-center">
                 <div className="w-16">
@@ -1631,17 +1354,14 @@ function CompleteRentalManagementService({
               </div>
               <p className="text-2xl text-greenDK">Gestion locative complète</p>
               <p className="text-xl">
-                {mandate.quote_complete_rental_management_service === 'PREMIUM'
-                  ? '5,9 % du loyer'
-                  : '3,9 % du loyer'}
+                {mandate.quote_complete_rental_management_service === "PREMIUM" ? "5,9 % du loyer" : "3,9 % du loyer"}
               </p>
               <p className="text-grayDK">charges comprises TTC / mois</p>
-              {mandate.quote_complete_rental_management_service ===
-              'PREMIUM' ? (
+              {mandate.quote_complete_rental_management_service === "PREMIUM" ? (
                 <p className="text-grayDK">
                   soit
                   <span className="text-xl text-greenDK">
-                    {' '}
+                    {" "}
                     ~ {Math.floor((mandate.total_rent * 5.9) / 100)} € / loc.
                   </span>
                 </p>
@@ -1649,7 +1369,7 @@ function CompleteRentalManagementService({
                 <p className="text-grayDK">
                   soit
                   <span className="text-xl text-greenDK">
-                    {' '}
+                    {" "}
                     ~ {Math.floor((mandate.total_rent * 3.9) / 100)} € / loc.
                   </span>
                 </p>
@@ -1661,18 +1381,14 @@ function CompleteRentalManagementService({
                   <div className="w-fit">
                     <CheckIcon className="w-[30px] text-greenDK" />
                   </div>
-                  <p>
-                    Déléguez la relation avec votre locataire, votre syndic, vos
-                    assureurs et les impôts
-                  </p>
+                  <p>Déléguez la relation avec votre locataire, votre syndic, vos assureurs et les impôts</p>
                 </div>
                 <div className="flex items-center gap-5">
                   <div className="w-fit">
                     <CheckIcon className="w-[30px] text-greenDK" />
                   </div>
                   <p>
-                    Laissez-nous éditer vos avis d’échéances / quittances,
-                    indexer vos loyers et réviser vos charges
+                    Laissez-nous éditer vos avis d’échéances / quittances, indexer vos loyers et réviser vos charges
                   </p>
                 </div>
                 <div className="flex items-center gap-5">
@@ -1685,71 +1401,51 @@ function CompleteRentalManagementService({
                   <div className="w-fit">
                     <CheckIcon className="w-[30px] text-greenDK" />
                   </div>
-                  <p>
-                    Suivez votre gestion en temps réel (comptabilité, incidents)
-                    sur votre espace
-                  </p>
+                  <p>Suivez votre gestion en temps réel (comptabilité, incidents) sur votre espace</p>
                 </div>
                 <div className="flex items-center gap-5">
                   <div className="w-fit">
                     <CheckIcon className="w-[30px] text-greenDK" />
                   </div>
-                  <p>
-                    Confiez-nous la gestion de vos travaux jusqu’à 2 000 € TTC
-                  </p>
+                  <p>Confiez-nous la gestion de vos travaux jusqu’à 2 000 € TTC</p>
                 </div>
                 <div className="flex items-center gap-5">
                   <div className="w-fit">
                     <CheckIcon className="w-[30px] text-greenDK" />
                   </div>
-                  <p>
-                    En cas d’impayé : laissez-nous gérer les relances jusqu’au
-                    contentieux
-                  </p>
+                  <p>En cas d’impayé : laissez-nous gérer les relances jusqu’au contentieux</p>
                 </div>
-                {completeRentalManagementPremiumServices.map(
-                  (service, index) => (
-                    <div
-                      className="flex items-center gap-5"
-                      key={`complete-rental-management-premium-service-${index}`}
-                    >
-                      <div className="w-fit">
-                        {mandate.quote_complete_rental_management_service ===
-                        'PREMIUM' ? (
-                          <CheckIcon className="w-[30px] text-greenDK" />
-                        ) : (
-                          <XMarkIcon className="w-[30px] text-grayDK" />
-                        )}
-                      </div>
-                      <p
-                        className={`${mandate.quote_complete_rental_management_service === 'PREMIUM' ? '' : 'text-grayDK'}`}
-                      >
-                        <span
-                          className={`${
-                            mandate.quote_complete_rental_management_service ===
-                            'PREMIUM'
-                              ? 'bg-greenDK/[0.2] text-greenDK'
-                              : 'bg-grayDK/[0.5] text-black/[0.3]'
-                          } px-2 py-1 text-xs`}
-                        >
-                          Premium
-                        </span>{' '}
-                        {service}
-                      </p>
+                {completeRentalManagementPremiumServices.map((service, index) => (
+                  <div className="flex items-center gap-5" key={`complete-rental-management-premium-service-${index}`}>
+                    <div className="w-fit">
+                      {mandate.quote_complete_rental_management_service === "PREMIUM" ? (
+                        <CheckIcon className="w-[30px] text-greenDK" />
+                      ) : (
+                        <XMarkIcon className="w-[30px] text-grayDK" />
+                      )}
                     </div>
-                  ),
-                )}
+                    <p
+                      className={`${mandate.quote_complete_rental_management_service === "PREMIUM" ? "" : "text-grayDK"}`}
+                    >
+                      <span
+                        className={`${
+                          mandate.quote_complete_rental_management_service === "PREMIUM"
+                            ? "bg-greenDK/[0.2] text-greenDK"
+                            : "bg-grayDK/[0.5] text-black/[0.3]"
+                        } px-2 py-1 text-xs`}
+                      >
+                        Premium
+                      </span>{" "}
+                      {service}
+                    </p>
+                  </div>
+                ))}
               </div>
             )}
           </div>
         </div>
-        <div
-          className={`${mandate.quote_complete_rental_management_service === 'NON CHOISI' && 'opacity-50'} p-5`}
-        >
-          <button
-            className="w-full rounded-full bg-greenDK py-3 text-white"
-            onClick={() => setOpenServiceModal(true)}
-          >
+        <div className={`${mandate.quote_complete_rental_management_service === "NON CHOISI" && "opacity-50"} p-5`}>
+          <button className="w-full rounded-full bg-greenDK py-3 text-white" onClick={() => setOpenServiceModal(true)}>
             En savoir plus
           </button>
         </div>
@@ -1761,38 +1457,26 @@ function CompleteRentalManagementService({
     </>
   );
 }
-function UnpaidRentInsurance({
-  handleChange,
-  mandate,
-  setMandate,
-  shortVersion = false,
-}) {
+function UnpaidRentInsurance({ handleChange, mandate, setMandate, shortVersion = false }) {
   // const [setMandate] = useMandateStore((state) => [state.setMandate]);
 
   useEffect(() => {
-    if (mandate.quote_complete_rental_management_service === 'STANDARD') {
+    if (mandate.quote_complete_rental_management_service === "STANDARD") {
       return;
-    } else if (mandate.quote_complete_rental_management_service === 'PREMIUM') {
+    } else if (mandate.quote_complete_rental_management_service === "PREMIUM") {
       return;
-    } else if (
-      mandate.quote_complete_rental_management_service === 'NON CHOISI'
-    ) {
+    } else if (mandate.quote_complete_rental_management_service === "NON CHOISI") {
       // setMandate({ ...mandate, quote_unpaid_rent_insurance_service: "NON CHOISI" });
       setMandate;
     }
     // console.log("quote_complete_rental_management_service: ", mandate.quote_complete_rental_management_service);
     // console.log("quote_unpaid_rent_insurance_service: ", mandate.quote_unpaid_rent_insurance_service);
-  }, [
-    mandate.quote_complete_rental_management_service,
-    mandate.quote_unpaid_rent_insurance_service,
-  ]);
+  }, [mandate.quote_complete_rental_management_service, mandate.quote_unpaid_rent_insurance_service]);
 
   return (
     <div
       className={`${
-        mandate.quote_unpaid_rent_insurance_service === 'STANDARD'
-          ? 'border'
-          : ''
+        mandate.quote_unpaid_rent_insurance_service === "STANDARD" ? "border" : ""
       } flex flex-col justify-between rounded-[3px] border-greenDK shadow-shadowDK`}
     >
       <div>
@@ -1805,22 +1489,15 @@ function UnpaidRentInsurance({
               className="h-5 w-5 cursor-pointer checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK"
               value="NON CHOISI"
               onChange={handleChange}
-              checked={
-                mandate.quote_unpaid_rent_insurance_service === 'NON CHOISI'
-              }
+              checked={mandate.quote_unpaid_rent_insurance_service === "NON CHOISI"}
             />
-            <label
-              htmlFor="quote_unpaid_rent_insurance_service_not_chosen"
-              className="cursor-pointer"
-            >
+            <label htmlFor="quote_unpaid_rent_insurance_service_not_chosen" className="cursor-pointer">
               NON CHOISI
             </label>
           </div>
           <div
             className={`${
-              mandate.quote_complete_rental_management_service === 'NON CHOISI'
-                ? 'opacity-50'
-                : ''
+              mandate.quote_complete_rental_management_service === "NON CHOISI" ? "opacity-50" : ""
             } flex flex-col items-center gap-3 border-r py-3 text-center text-sm`}
           >
             <input
@@ -1828,30 +1505,22 @@ function UnpaidRentInsurance({
               name="quote_unpaid_rent_insurance_service"
               id="quote_unpaid_rent_insurance_service_standard"
               className={`${
-                mandate.quote_complete_rental_management_service !==
-                  'NON CHOISI' && 'cursor-pointer'
+                mandate.quote_complete_rental_management_service !== "NON CHOISI" && "cursor-pointer"
               } h-5 w-5 checked:bg-greenDK hover:text-greenDK focus:text-greenDK focus:ring-greenDK`}
               value="STANDARD"
-              disabled={
-                mandate.quote_complete_rental_management_service ===
-                'NON CHOISI'
-              }
+              disabled={mandate.quote_complete_rental_management_service === "NON CHOISI"}
               onChange={handleChange}
-              checked={
-                mandate.quote_unpaid_rent_insurance_service === 'STANDARD'
-              }
+              checked={mandate.quote_unpaid_rent_insurance_service === "STANDARD"}
             />
             <label
               htmlFor="quote_unpaid_rent_insurance_service_standard"
-              className={`${mandate.quote_complete_rental_management_service !== 'NON CHOISI' && 'cursor-pointer'}`}
+              className={`${mandate.quote_complete_rental_management_service !== "NON CHOISI" && "cursor-pointer"}`}
             >
               STANDARD
             </label>
           </div>
         </div>
-        <div
-          className={`${mandate.quote_unpaid_rent_insurance_service === 'NON CHOISI' ? 'opacity-50' : ''}`}
-        >
+        <div className={`${mandate.quote_unpaid_rent_insurance_service === "NON CHOISI" ? "opacity-50" : ""}`}>
           <div className="py-5 text-center">
             <div className="flex items-center justify-center">
               <div className="mb-5 w-16">
@@ -1863,10 +1532,7 @@ function UnpaidRentInsurance({
             <p className="text-grayDK">charges comprises TTC / mois</p>
             <p className="text-grayDK">
               soit
-              <span className="text-xl text-greenDK">
-                {' '}
-                ~ {Math.floor((mandate.total_rent * 2.5) / 100)} € / loc.
-              </span>
+              <span className="text-xl text-greenDK"> ~ {Math.floor((mandate.total_rent * 2.5) / 100)} € / loc.</span>
             </p>
           </div>
           {!shortVersion && (
@@ -1876,8 +1542,8 @@ function UnpaidRentInsurance({
                   <CheckIcon className="w-[30px] text-greenDK" />
                 </div>
                 <p>
-                  Couvrez les loyers impayés, les détériorations immobilières,
-                  votre protection juridique et le taux d’effort locataire
+                  Couvrez les loyers impayés, les détériorations immobilières, votre protection juridique et le taux
+                  d’effort locataire
                 </p>
               </div>
               <div className="flex items-center gap-5">
@@ -1888,21 +1554,19 @@ function UnpaidRentInsurance({
                   <p className="font-semibold">Plafonds :</p>
                   <ul>
                     <li>
-                      <span className="text-greenDK">•</span> Loyers impayés :
-                      aucune limite de montant ni de durée (sans franchise)
+                      <span className="text-greenDK">•</span> Loyers impayés : aucune limite de montant ni de durée
+                      (sans franchise)
                     </li>
                     <li>
-                      <span className="text-greenDK">•</span> Détériorations
-                      immobilières : 10 000€ par sinistre et par lot (sans
+                      <span className="text-greenDK">•</span> Détériorations immobilières : 10 000€ par sinistre et par
+                      lot (sans franchise)
+                    </li>
+                    <li>
+                      <span className="text-greenDK">•</span> Protection juridique : 16 000€ TTC maximum (200€ de
                       franchise)
                     </li>
                     <li>
-                      <span className="text-greenDK">•</span> Protection
-                      juridique : 16 000€ TTC maximum (200€ de franchise)
-                    </li>
-                    <li>
-                      <span className="text-greenDK">•</span> Taux d’effort
-                      locataire : maximum 40
+                      <span className="text-greenDK">•</span> Taux d’effort locataire : maximum 40
                     </li>
                   </ul>
                 </div>
@@ -1911,10 +1575,7 @@ function UnpaidRentInsurance({
                 <div className="w-fit">
                   <CheckIcon className="w-[30px] text-greenDK" />
                 </div>
-                <p>
-                  DreamKeys présente et fait valider les dossiers locatifs
-                  auprès de votre assureur
-                </p>
+                <p>DreamKeys présente et fait valider les dossiers locatifs auprès de votre assureur</p>
               </div>
             </div>
           )}

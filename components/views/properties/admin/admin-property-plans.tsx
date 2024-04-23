@@ -5,7 +5,7 @@ import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { AttributesOfProperties, Properties } from "@/services/client/properties-service";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { UppyUploader } from "../../uppy-uploader";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import { PropertyPlan } from "@/types/database/Properties/property-medias/PropertyPlan";
@@ -165,7 +165,9 @@ export function AdminPropertyPlans({}: AdminPropertyPlansProps) {
 export type FileImagesFormProps = {
   plansFilepathToDataMap: { [filepath: string]: PropertyPlan };
   fetchPropertyPlansQuery: ReturnType<typeof useQuery<HandlePropertyPlansGET>>;
-  updatePropertyPlanMutation?: ReturnType<typeof useMutation<Properties["Row"], Error, AttributesOfProperties, unknown>>;
+  updatePropertyPlanMutation?: ReturnType<
+    typeof useMutation<Properties["Row"], Error, AttributesOfProperties, unknown>
+  >;
 };
 export function FileImagesForm({
   plansFilepathToDataMap,
@@ -173,7 +175,9 @@ export function FileImagesForm({
   updatePropertyPlanMutation,
 }: FileImagesFormProps) {
   const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
-  const [tmpPlansFilepathToDescriptionMap, setTmpPlansFilepathToDescriptionMap] = useState({} as typeof plansFilepathToDataMap);
+  const [tmpPlansFilepathToDescriptionMap, setTmpPlansFilepathToDescriptionMap] = useState(
+    {} as typeof plansFilepathToDataMap,
+  );
 
   const [lightboxController, setLightboxController] = useState({
     toggler: false,
@@ -201,7 +205,9 @@ export function FileImagesForm({
         throw new Error("Failed to delete media");
       }
 
-      const updatedMedias = selectedProperty.property_plans?.filter((media: PropertyPlan) => media.image_filepath !== filePath);
+      const updatedMedias = selectedProperty.property_plans?.filter(
+        (media: PropertyPlan) => media.image_filepath !== filePath,
+      );
       updatePropertyPlanMutation.mutate({ property_plans: updatedMedias });
     } catch (error) {
       toast.error("Error deleting media");

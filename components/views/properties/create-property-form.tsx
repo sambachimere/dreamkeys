@@ -1,7 +1,7 @@
 "use client";
 
 import { Properties, createProperties, uploadPropertyMediaFiles } from "@/services/client/properties-service";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { classNames } from "@/lib/classNames";
 import { PlusIcon } from "@heroicons/react/24/outline";

@@ -7,7 +7,7 @@ import { VirtualVisitIcon } from '@/components/ui/custom/svgs/virtual-visit-icon
 import { VirtualVisit } from '@/components/ui/custom/virtual-visit/virtual-visit';
 import { ChevronDownIcon } from '@heroicons/react/24/solid';
 import { CustomCarousel, CustomCarouselSlide } from '@/components/ui/custom/custom-carousel/custom-carousel';
-import { usePropertiesStore } from '@/stores/PropertiesStore';
+import { usePropertiesStore } from '@/stores/properties/properties-store';
 import { PropertyPhoto } from '@/types/database/Properties/property-medias/PropertyPhoto';
 import { PropertyPlan } from '@/types/database/Properties/property-medias/PropertyPlan';
 import { VideoViewer } from './video-viewer';

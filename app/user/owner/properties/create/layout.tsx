@@ -1,11 +1,8 @@
-import { getSession } from "@/services/server/auth-service";
-import { CreatePropertyLayout } from "./create-property-layout";
-import { getProfileByUserId } from "@/services/server/profile-service";
+import { OwnerCreatePropertyLayout } from "@/app/user/owner/properties/create/owner-create-property-layout";
 
-export default async function Layout({ children }: { children: React.ReactNode }) {
-  const session = await getSession();
-
-  const profile = await getProfileByUserId({ userId: session.user.id });
-
-  return <CreatePropertyLayout profile={profile}>{children}</CreatePropertyLayout>;
+export type OnboardingProps = {
+  children?: React.ReactNode; // will be a page or nested layout
+};
+export default function OnboardingLayout({ children }: OnboardingProps) {
+  return <OwnerCreatePropertyLayout>{children}</OwnerCreatePropertyLayout>;
 }

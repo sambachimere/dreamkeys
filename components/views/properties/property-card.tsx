@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
 
-import { PropertiesWithAllRelations, getPropertyMediaSrc } from '@/services/client/properties-service';
-import { getProfileLastUnsignedMandate } from '@/services/client/mandates-legacy-service';
+import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
+import { getProfileLastUnsignedMandate } from "@/services/client/mandates-legacy-service";
 
-import { PropertyDocumentStatus } from './property-document-status';
-import { InfosStatusBadge } from './infos-status-badge';
-import { PropertyMedia } from '@/types/database/Properties/property-medias/PropertyMedia';
+import { PropertyDocumentStatus } from "./property-document-status";
+import { InfosStatusBadge } from "./infos-status-badge";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,
@@ -18,20 +18,21 @@ import {
   Cog6ToothIcon,
   CreditCardIcon,
   ArrowsPointingOutIcon,
-} from '@heroicons/react/24/outline';
-import { ApplicationStatuses } from '@/types/database/ApplicationStatuses';
-import { InfosStatus, getPropertyInfosStatus } from '@/lib/properties/properties-utils';
-import { formatDate } from '@/lib/utils';
+} from "@heroicons/react/24/outline";
+import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
+import { formatDate } from "@/lib/utils";
 
-import ProprietyCreationInProgress from '@/public/images/propriety-creation-in-progress.png';
-import { Profiles } from '@/services/client/profile-service';
-import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
+import ProprietyCreationInProgress from "@/public/images/propriety-creation-in-progress.png";
+import { Profiles } from "@/services/client/profile-service";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 
 export type PropertyCardProps = {
   property: PropertiesWithAllRelations;
-  profile: Profiles['Row'];
+  profile: Profiles["Row"];
 };
 export function PropertyCard({ property, profile }: PropertyCardProps) {
+  console.log("PropertyCard -> property: ", property);
   const [infosStatus, setInfosStatus] = useState<InfosStatus>({
     documents: false,
     medias: false,
@@ -49,12 +50,12 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
         profileId: profile.profile_id,
         lastProfileMandateId: profile.last_mandate_id,
       });
-      console.log('PropertyCard -> lastUnsignedMandate', lastUnsignedMandate);
+      console.log("PropertyCard -> lastUnsignedMandate", lastUnsignedMandate);
 
       if (!lastUnsignedMandate) return;
 
-      console.log('Property id : ', property.mandate_id);
-      console.log('lastUnsignedMandate.id : ', lastUnsignedMandate.id);
+      console.log("Property id : ", property.mandate_id);
+      console.log("lastUnsignedMandate.id : ", lastUnsignedMandate.id);
       if (lastUnsignedMandate.id === property.mandate_id) {
         setMandateHasBeenSigned(false);
         return;
@@ -99,7 +100,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
     <div className="overflow-hidden rounded-[16px] bg-[#EFEFF2] xl:h-[275px]">
       <div className="flex h-full flex-col items-center gap-6 p-6 sm:flex-row">
         {/* Properties details */}
-        <div className="flex h-full w-full flex-col justify-center gap-4 border-b border-blackDK pb-5 sm:border-b-0 sm:pb-0">
+        <div className="flex h-full w-full flex-col justify-center gap-4 border-b border-blackDK pb-5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
           <div className="flex flex-col gap-5 sm:flex-row lg:gap-10">
             <div className="flex aspect-[4/3] overflow-hidden sm:w-64">
               {/* Properties photos */}
@@ -149,14 +150,14 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                 <HomeIcon className="w-5" />
                 <p className="text-md">
                   {property.number_of_rooms
-                    ? property.number_of_rooms === '1'
-                      ? 'Studio'
-                      : 'T' + property.number_of_rooms + ' -'
-                    : null}{' '}
+                    ? property.number_of_rooms === "1"
+                      ? "Studio"
+                      : "T" + property.number_of_rooms + " -"
+                    : null}{" "}
                   {property.furnished
                     ? property.furnished === PropertyStates.FURNISHED
-                      ? 'Meublé'
-                      : 'Non meublé'
+                      ? "Meublé"
+                      : "Non meublé"
                     : null}
                 </p>
               </div>
@@ -169,7 +170,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
               </div>
               <div className="flex items-center gap-6">
                 <ArrowsPointingOutIcon className="w-5" />
-                <p className="text-md">{property.surface?.toLocaleString('fr')} m²</p>
+                <p className="text-md">{property.surface?.toLocaleString("fr")} m²</p>
               </div>
               {mandateHasBeenSigned && (
                 // <div className="mt-2 w-full">
@@ -256,7 +257,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                   <div className="w-full">
                     <Link href={profile.current_create_property_page}>
                       <button className="w-full rounded-md bg-[#FF385D] px-4 py-2 text-lg font-semibold text-white lg:text-xl">
-                        Terminer la création{' '}
+                        Terminer la création{" "}
                       </button>
                     </Link>
                   </div>

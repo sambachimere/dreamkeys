@@ -1,44 +1,29 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { format } from 'date-fns';
-import Image from 'next/image';
-import Link from 'next/link';
-import {
-  HomeModernIcon,
-  ChevronRightIcon,
-  Cog6ToothIcon,
-} from '@heroicons/react/24/outline';
-import { PlusCircleIcon } from '@heroicons/react/24/solid';
+import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
+import { format } from "date-fns";
+import Image from "next/image";
+import Link from "next/link";
+import { HomeModernIcon, ChevronRightIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
+import { PlusCircleIcon } from "@heroicons/react/24/solid";
 
-import { getUserCurrentApplicationCount } from '@/services/client/application-service';
-import { getUserCurrentInterventionCount } from '@/services/client/intervention-service';
-import { Profiles } from '@/services/client/profile-service';
-import { usePropertiesStore } from '@/stores/PropertiesStore';
-import {
-  Compte,
-  Incident,
-  Logement,
-  Parrainage,
-  Virement,
-} from '@/components/ui/custom/liens-rapides';
-import { useProfilesStore } from '@/stores/ProfilesStore';
-import { displayCurrentOrPreviousMonth, truncateSentence } from '@/lib/utils';
-import { getPropertyMediaSrc } from '@/services/client/properties-service';
-import { PropertyMedia } from '@/types/database/Properties/property-medias/PropertyMedia';
+import { getUserCurrentApplicationCount } from "@/services/client/application-service";
+import { getUserCurrentInterventionCount } from "@/services/client/intervention-service";
+import { Profiles } from "@/services/client/profile-service";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
+import { Compte, Incident, Logement, Parrainage, Virement } from "@/components/ui/custom/liens-rapides";
+import { useProfilesStore } from "@/stores/ProfilesStore";
+import { displayCurrentOrPreviousMonth, truncateSentence } from "@/lib/utils";
+import { getPropertyMediaSrc } from "@/services/client/properties-service";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 
-import GreenCoins from '@/public/icons/green-coins.png';
-import ProprietyCreationInProgress from '@/public/images/propriety-creation-in-progress.png';
-import { PropertyWithManagerCard } from '@/components/ui/custom/properties/property-with-manager-card';
-import { OwnerFooterNavigation } from '@/components/views/owner/owner-footer-navigation';
+import GreenCoins from "@/public/icons/green-coins.png";
+import ProprietyCreationInProgress from "@/public/images/propriety-creation-in-progress.png";
+import { PropertyWithManagerCard } from "@/components/ui/custom/properties/property-with-manager-card";
+import { OwnerFooterNavigation } from "@/components/views/owner/owner-footer-navigation";
 
-export function OwnerHomePage({
-  session,
-  userProfile,
-  currentMonthlyBenefit,
-  currentYearBenefit,
-}) {
+export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, currentYearBenefit }) {
   const router = useRouter();
   const [fetchUserProperties, userProperties] = usePropertiesStore((state) => [
     state.fetchUserProperties,
@@ -50,7 +35,7 @@ export function OwnerHomePage({
 
   useEffect(() => {
     if (!session?.user?.id) {
-      console.log('No session found');
+      console.log("No session found");
       return;
     }
 
@@ -63,33 +48,27 @@ export function OwnerHomePage({
     fetchUserPropertyInterventionCount(session?.user.id);
   }
 
-  async function fetchUserPropertyApplicationCount(
-    userId: Profiles['Row']['profile_id'],
-  ) {
-    const applicationCount =
-      (await getUserCurrentApplicationCount({ userId })) || 0;
+  async function fetchUserPropertyApplicationCount(userId: Profiles["Row"]["profile_id"]) {
+    const applicationCount = (await getUserCurrentApplicationCount({ userId })) || 0;
     setApplicationCount(applicationCount);
   }
 
-  async function fetchUserPropertyInterventionCount(
-    userId: Profiles['Row']['profile_id'],
-  ) {
-    const interventionCount =
-      (await getUserCurrentInterventionCount({ userId })) || 0;
+  async function fetchUserPropertyInterventionCount(userId: Profiles["Row"]["profile_id"]) {
+    const interventionCount = (await getUserCurrentInterventionCount({ userId })) || 0;
     setInterventionCount(interventionCount);
   }
 
   return (
     <>
-      <div className="text-blackDK space-y-10 p-5 lg:p-10">
+      <div className="space-y-10 p-5 text-blackDK lg:p-10">
         <h1 className="text-4xl font-semibold sm:text-5xl">
           Bonjour <span className="text-pinkDK">{userProfile?.first_name}</span>
         </h1>
 
         <div className="items-center space-y-20 sm:flex sm:space-x-6 sm:space-y-0">
-          <div className="border-blackDK relative w-full space-y-5 rounded-[24px] border-[3px] p-5 text-center sm:w-[343px]">
+          <div className="relative w-full space-y-5 rounded-[24px] border-[3px] border-blackDK p-5 text-center sm:w-[343px]">
             <p>Montant viré sur votre compte</p>
-            <div className="text-greenDK flex items-center justify-between">
+            <div className="flex items-center justify-between text-greenDK">
               <Image src={GreenCoins} alt="Green coins icon" className="w-8" />
               {/* <p className="text-4xl font-bold">{currentMonthlyProfit}€</p> */}
               <p className="text-4xl font-semibold text-[#04A357] lg:text-5xl">
@@ -99,7 +78,7 @@ export function OwnerHomePage({
             </div>
             <Link
               href="owner/finances"
-              className="text-blackDK absolute -bottom-14 left-1/2 flex -translate-x-1/2 items-center justify-between gap-2 rounded-full bg-[#EFEFF2] px-4 py-2 font-semibold"
+              className="absolute -bottom-14 left-1/2 flex -translate-x-1/2 items-center justify-between gap-2 rounded-full bg-[#EFEFF2] px-4 py-2 font-semibold text-blackDK"
             >
               <span>Détails</span>
               <PlusCircleIcon className="w-6 text-[#04A357]" />
@@ -110,16 +89,13 @@ export function OwnerHomePage({
               Pas d'intervention en {displayCurrentOrPreviousMonth(0)} {getCurrentYear}
             </p> */}
           </div>
-          <div className="border-blackDK w-full space-y-5 rounded-[24px] border-[3px] p-5 text-center sm:w-[343px]">
-            <p>Total depuis le début de {format(new Date(), 'yyyy')}</p>
-            <div className="text-greenDK flex items-center justify-between">
+          <div className="w-full space-y-5 rounded-[24px] border-[3px] border-blackDK p-5 text-center sm:w-[343px]">
+            <p>Total depuis le début de {format(new Date(), "yyyy")}</p>
+            <div className="flex items-center justify-between text-greenDK">
               <Image src={GreenCoins} alt="Green coins icon" className="w-8" />
               {/* <p className="text-4xl font-bold">{currentYearProfit}€</p> */}
-              <p className="text-blackDK text-4xl font-semibold lg:text-5xl">
-                {currentYearBenefit?.annual_benefit
-                  ? currentYearBenefit.annual_benefit
-                  : 0}
-                €
+              <p className="text-4xl font-semibold text-blackDK lg:text-5xl">
+                {currentYearBenefit?.annual_benefit ? currentYearBenefit.annual_benefit : 0}€
               </p>
               <div className="w-4" />
             </div>
@@ -199,20 +175,15 @@ export function OwnerHomePage({
             <div className="flex items-center gap-5 overflow-x-scroll border-t pt-10 sm:mt-20">
               {userProperties.map((property) => (
                 <>
-                  {property.property_medias?.length === 0 ||
-                  !property.property_medias ? (
+                  {property.property_medias?.length === 0 || !property.property_medias ? (
                     <Link
                       href={`/user/owner/properties/${property.property_id}`}
-                      className="text-blackDK flex h-[298px] min-w-[300px] max-w-[600px] flex-col items-center rounded-[16px] bg-[#EFEFF2] p-5 px-5 2xl:min-w-[600px] 2xl:flex-row 2xl:p-0 2xl:px-10"
+                      className="flex h-[298px] min-w-[300px] max-w-[600px] flex-col items-center rounded-[16px] bg-[#EFEFF2] p-5 px-5 text-blackDK 2xl:min-w-[600px] 2xl:flex-row 2xl:p-0 2xl:px-10"
                       key={property.address}
                     >
                       <div className="flex h-2/3 flex-col justify-around gap-2">
-                        <p className="text-md font-semibold 2xl:text-lg">
-                          Votre logement est en cours de création
-                        </p>
-                        <p className="2xl:text-md text-sm">
-                          {property.address}
-                        </p>
+                        <p className="text-md font-semibold 2xl:text-lg">Votre logement est en cours de création</p>
+                        <p className="2xl:text-md text-sm">{property.address}</p>
                         <p className="2xl:text-md text-sm font-medium text-[#04A357]">
                           {property.surface} m² - {property.rent} €
                         </p>

@@ -5,7 +5,7 @@ import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { AttributesOfProperties, Properties } from "@/services/client/properties-service";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { UppyUploader } from "../../uppy-uploader";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import { PropertyPhoto } from "@/types/database/Properties/property-medias/PropertyPhoto";

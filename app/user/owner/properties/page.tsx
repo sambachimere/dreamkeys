@@ -1,12 +1,10 @@
 import { redirect } from "next/navigation";
 
-import { PropertiesPage } from "./properties-page";
 import { getSession } from "@/services/server/auth-service";
-
 import { getUserPropertiesWithAllRelations } from "@/services/client/properties-service";
 import { getProfileByUserId } from "@/services/server/profile-service";
-import { getProfileLastUnsignedMandate } from "@/services/server/mandate-legacy-service";
-import { getLastCreatedPropertyReference } from "@/services/server/properties-service";
+
+import { PropertiesPage } from "./properties-page";
 
 export default async function Page() {
   const session = await getSession();
@@ -16,21 +14,11 @@ export default async function Page() {
     return;
   }
 
-  // const lastUnsignedMandate = await getProfileLastUnsignedMandate({
-  //   profileId: profile.profile_id,
-  //   lastProfileMandateId: profile.last_mandate_id,
-  // });
-
-  // console.log("/user/owner/properties -> lastUnsignedMandate", lastUnsignedMandate);
-
   const properties = await getUserPropertiesWithAllRelations({ userId: session.user.id });
-
   // console.log("/user/owner/properties -> properties", properties);
 
   if (!properties) {
-    return (<div>
-      No properties found
-    </div>);
+    return <div>No properties found</div>;
   }
 
   if (properties?.length === 1) {

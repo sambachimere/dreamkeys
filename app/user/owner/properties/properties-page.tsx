@@ -8,20 +8,12 @@ import { PlusIcon } from "@heroicons/react/24/outline";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
 
 import { PropertyCard } from "@/components/views/properties/property-card";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
 
 import PinkKey from "@/public/icons/pink-key.png";
 import { OwnerFooterNavigation } from "@/components/views/owner/owner-footer-navigation";
-import { Session } from "@supabase/supabase-js";
-import { Profiles } from "@/services/client/profile-service";
-import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 
-export type PropertiesPageProps = {
-  session: Session;
-  profile: Profiles["Row"];
-  userProperties: PropertiesWithAllRelations[];
-};
-export const PropertiesPage = ({ session, profile, userProperties }: PropertiesPageProps) => {
+export const PropertiesPage = ({ session, profile, userProperties }) => {
   const [fetchUserProperties, isUserPropertiesLoading] = usePropertiesStore((state) => [
     state.fetchUserProperties,
     state.isUserPropertiesLoading,
@@ -79,7 +71,11 @@ export const PropertiesPage = ({ session, profile, userProperties }: PropertiesP
       </header>
 
       <div className="mb-6">
-        <Link className="flex items-center gap-2" href={profile.current_create_property_page}>
+        <Link
+          className="flex items-center gap-2"
+          // href={profile.current_create_property_page}
+          href="/user/owner/properties/create/your-property/step-1"
+        >
           <PlusCircleIcon className="w-12 text-pinkDK" />
           <p className="text-left text-xl font-semibold">Confier un logement en location ou gestion à Dreamkeys</p>
         </Link>

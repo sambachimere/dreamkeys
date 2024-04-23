@@ -1,34 +1,34 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
-import { MinusCircleIcon, PlusCircleIcon } from '@heroicons/react/24/outline';
+import { MinusCircleIcon, PlusCircleIcon } from "@heroicons/react/24/outline";
 
-import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
-import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
-import { Card } from '@/components/ui/card';
-import { Switch } from '@/components/ui/switch';
-import { AdminPropertyPhotos } from '@/components/views/properties/admin/admin-property-photos';
-import { AdminPropertyVirtualVisit } from '@/components/views/properties/admin/admin-property-virtual-visit';
-import { AdminPropertyPlans } from '@/components/views/properties/admin/admin-property-plans';
-import { AdminPropertyVideo } from '@/components/views/properties/admin/admin-property-videos';
+import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { Card } from "@/components/ui/card";
+import { Switch } from "@/components/ui/switch";
+import { AdminPropertyPhotos } from "@/components/views/properties/admin/admin-property-photos";
+import { AdminPropertyVirtualVisit } from "@/components/views/properties/admin/admin-property-virtual-visit";
+import { AdminPropertyPlans } from "@/components/views/properties/admin/admin-property-plans";
+import { AdminPropertyVideo } from "@/components/views/properties/admin/admin-property-videos";
 
-import { PropertyGeneralFeatures } from '@/types/database/Properties/PropertyGeneralFeatures';
-import { PropertyChargesDetails } from '@/types/database/Properties/PropertyChargesDetails';
-import { PropertyFurnitureAndEquipment } from '@/types/database/Properties/PropertyFurnitureAndEquipment';
-import { PropertyEnergyExpenses } from '@/types/database/Properties/PropertyEnergyExpenses';
-import { PropertyMeasures } from '@/types/database/Properties/PropertyMeasures';
-import { PropertyNearbyTransports, PropertyTransportTypes } from '@/types/database/Properties/PropertyNearbyTransports';
-import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
-import { Lookup } from '@/types/lib/HERE/lookup';
+import { PropertyGeneralFeatures } from "@/types/database/Properties/PropertyGeneralFeatures";
+import { PropertyChargesDetails } from "@/types/database/Properties/PropertyChargesDetails";
+import { PropertyFurnitureAndEquipment } from "@/types/database/Properties/PropertyFurnitureAndEquipment";
+import { PropertyEnergyExpenses } from "@/types/database/Properties/PropertyEnergyExpenses";
+import { PropertyMeasures } from "@/types/database/Properties/PropertyMeasures";
+import { PropertyNearbyTransports, PropertyTransportTypes } from "@/types/database/Properties/PropertyNearbyTransports";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
+import { Lookup } from "@/types/lib/HERE/lookup";
 
-import { generatePropertySlug } from '@/lib/utils';
-import { classNames } from '@/lib/classNames';
-import { trimPropertiesRelations } from '@/lib/properties/properties-utils';
+import { generatePropertySlug } from "@/lib/utils";
+import { classNames } from "@/lib/classNames";
+import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 
-import { PropertiesWithAllRelations } from '@/services/client/properties-service';
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 
-import { usePropertiesStore } from '@/stores/PropertiesStore';
+import { usePropertiesStore } from "@/stores/properties/properties-store";
 
 export function AdminPropertyWebpage({ property }: { property: PropertiesWithAllRelations }) {
   const [selectedProperty, setSelectedProperty] = usePropertiesStore((state) => [
@@ -66,7 +66,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
   async function updatePropertyData(overrides = {}) {
     try {
       const _webpage_slug =
-        propertyData.webpage_slug === null || propertyData.webpage_slug.trim() === ''
+        propertyData.webpage_slug === null || propertyData.webpage_slug.trim() === ""
           ? generatePropertySlug(propertyData.address, propertyData.furnished)
           : propertyData.webpage_slug;
 
@@ -82,22 +82,22 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
         ...overrides,
       };
 
-      const response = await fetch('/api/admin/update-property', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      const response = await fetch("/api/admin/update-property", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ property: updatedData }),
       });
 
       if (!response.ok) {
-        throw new Error('Failed to update property');
+        throw new Error("Failed to update property");
       }
 
       const { updatedProperty } = await response.json();
       setPropertyData(updatedProperty);
-      alert('Property updated');
+      alert("Property updated");
     } catch (error) {
-      console.error('Error updating property: ', error);
-      alert('Error updating property');
+      console.error("Error updating property: ", error);
+      alert("Error updating property");
     }
   }
 
@@ -140,7 +140,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <input
                         type="text"
                         name="webpage_title"
-                        value={propertyData?.webpage_title || ''}
+                        value={propertyData?.webpage_title || ""}
                         onChange={(e) => {
                           setPropertyData((curr) => ({ ...curr, webpage_title: e.target.value }));
                         }}
@@ -157,7 +157,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <label className="font-semibold">Description</label>
                       <textarea
                         name="webpage_description"
-                        value={propertyData?.webpage_description || ''}
+                        value={propertyData?.webpage_description || ""}
                         onChange={(e) => {
                           setPropertyData((curr) => ({ ...curr, webpage_description: e.target.value }));
                         }}
@@ -173,60 +173,60 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="flex gap-2">
                         <button
                           className={classNames(
-                            'flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK',
-                            propertyData?.number_of_rooms === '1'
-                              ? 'border-greenDK text-greenDK'
-                              : 'border-dashed border-gray-400',
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            propertyData?.number_of_rooms === "1"
+                              ? "border-greenDK text-greenDK"
+                              : "border-dashed border-gray-400",
                           )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: '1' }))}
+                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "1" }))}
                           type="button"
                         >
                           <p>studio</p>
                         </button>
                         <button
                           className={classNames(
-                            'flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK',
-                            propertyData?.number_of_rooms === '2'
-                              ? 'border-greenDK text-greenDK'
-                              : 'border-dashed border-gray-400',
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            propertyData?.number_of_rooms === "2"
+                              ? "border-greenDK text-greenDK"
+                              : "border-dashed border-gray-400",
                           )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: '2' }))}
+                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "2" }))}
                           type="button"
                         >
                           <p>2</p>
                         </button>
                         <button
                           className={classNames(
-                            'flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK',
-                            propertyData?.number_of_rooms === '3'
-                              ? 'border-greenDK text-greenDK'
-                              : 'border-dashed border-gray-400',
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            propertyData?.number_of_rooms === "3"
+                              ? "border-greenDK text-greenDK"
+                              : "border-dashed border-gray-400",
                           )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: '3' }))}
+                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "3" }))}
                           type="button"
                         >
                           <p>3</p>
                         </button>
                         <button
                           className={classNames(
-                            'flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK',
-                            propertyData?.number_of_rooms === '4'
-                              ? 'border-greenDK text-greenDK'
-                              : 'border-dashed border-gray-400',
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            propertyData?.number_of_rooms === "4"
+                              ? "border-greenDK text-greenDK"
+                              : "border-dashed border-gray-400",
                           )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: '4' }))}
+                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "4" }))}
                           type="button"
                         >
                           <p>4</p>
                         </button>
                         <button
                           className={classNames(
-                            'flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK',
-                            propertyData?.number_of_rooms === '5+'
-                              ? 'border-greenDK text-greenDK'
-                              : 'border-dashed border-gray-400',
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
+                            propertyData?.number_of_rooms === "5+"
+                              ? "border-greenDK text-greenDK"
+                              : "border-dashed border-gray-400",
                           )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: '5+' }))}
+                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "5+" }))}
                           type="button"
                         >
                           <p>5+</p>
@@ -238,10 +238,10 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <div className="flex gap-2">
                         <button
                           className={classNames(
-                            'flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK',
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData.furnished === PropertyStates.FURNISHED
-                              ? 'border-greenDK text-greenDK'
-                              : 'border-dashed border-gray-400',
+                              ? "border-greenDK text-greenDK"
+                              : "border-dashed border-gray-400",
                           )}
                           onClick={() => {
                             setPropertyData({ ...propertyData, furnished: PropertyStates.FURNISHED });
@@ -252,10 +252,10 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         </button>
                         <button
                           className={classNames(
-                            'flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK',
+                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData.furnished === PropertyStates.NOT_FURNISHED
-                              ? 'border-greenDK text-greenDK'
-                              : 'border-dashed border-gray-400',
+                              ? "border-greenDK text-greenDK"
+                              : "border-dashed border-gray-400",
                           )}
                           onClick={() => {
                             setPropertyData({ ...propertyData, furnished: PropertyStates.NOT_FURNISHED });
@@ -288,7 +288,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             min="0"
                             type="number"
                             name="surface"
-                            value={propertyData?.surface || ''}
+                            value={propertyData?.surface || ""}
                             onChange={(e) => {
                               setPropertyData((curr) => ({ ...curr, surface: Number(e.target.value) }));
                             }}
@@ -318,7 +318,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             min="0"
                             type="number"
                             name="rent"
-                            value={propertyData?.rent || ''}
+                            value={propertyData?.rent || ""}
                             onChange={(e) => {
                               setPropertyData((curr) => ({ ...curr, rent: Number(e.target.value) }));
                             }}
@@ -346,7 +346,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             min="0"
                             type="number"
                             name="charges"
-                            value={propertyData?.charges || ''}
+                            value={propertyData?.charges || ""}
                             onChange={(e) => {
                               setPropertyData((curr) => ({ ...curr, charges: Number(e.target.value) }));
                             }}
@@ -367,7 +367,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <input
                         type="text"
                         name="availability"
-                        value={propertyData?.availability || ''}
+                        value={propertyData?.availability || ""}
                         onChange={(e) => {
                           setPropertyData((curr) => ({ ...curr, availability: e.target.value }));
                         }}
@@ -431,7 +431,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         type="text"
                         name="floor"
                         placeholder="5 / 6"
-                        value={generalFeatures?.floor || ''}
+                        value={generalFeatures?.floor || ""}
                         onChange={(e) => setGeneralFeatures((curr) => ({ ...curr, floor: e.target.value }))}
                       />
                     </TableCell>
@@ -581,7 +581,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         type="text"
                         name="charges_types"
                         placeholder="Provision"
-                        value={chargesDetails?.charges_types || ''}
+                        value={chargesDetails?.charges_types || ""}
                         onChange={(e) => setChargesDetails((curr) => ({ ...curr, charges_types: e.target.value }))}
                       />
                     </TableCell>
@@ -591,7 +591,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Ordures</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.garbage ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.garbage ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.garbage}
                           onCheckedChange={() => setChargesDetails((curr) => ({ ...curr, garbage: !curr.garbage }))}
@@ -602,7 +602,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Entretien parties communes</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.maintenance_of_common_areas ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.maintenance_of_common_areas ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.maintenance_of_common_areas}
                           onCheckedChange={() =>
@@ -620,7 +620,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Gardien</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.janitor ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.janitor ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.janitor}
                           onCheckedChange={() => setChargesDetails((curr) => ({ ...curr, janitor: !curr.janitor }))}
@@ -631,7 +631,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Ascenseur</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.elevator ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.elevator ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.elevator}
                           onCheckedChange={() =>
@@ -649,7 +649,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Chauffage</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.heating ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.heating ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.heating}
                           onCheckedChange={() => setChargesDetails((curr) => ({ ...curr, heating: !curr.heating }))}
@@ -660,7 +660,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Eau courante</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.running_water ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.running_water ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.running_water}
                           onCheckedChange={() =>
@@ -678,7 +678,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Ménage</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.household ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.household ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.household}
                           onCheckedChange={() => setChargesDetails((curr) => ({ ...curr, household: !curr.household }))}
@@ -689,7 +689,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Eau chaude</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.hot_water ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.hot_water ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.hot_water}
                           onCheckedChange={() =>
@@ -707,7 +707,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Gaz</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.gas ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.gas ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.gas}
                           onCheckedChange={() => setChargesDetails((curr) => ({ ...curr, gas: !curr.gas }))}
@@ -718,7 +718,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Internet</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.internet ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.internet ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.internet}
                           onCheckedChange={() =>
@@ -736,7 +736,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <p>Électricité</p>
 
                       <div className="flex items-center gap-2">
-                        <p>{chargesDetails.electricity ? 'Inclus' : 'Non inclus'}</p>
+                        <p>{chargesDetails.electricity ? "Inclus" : "Non inclus"}</p>
                         <Switch
                           checked={chargesDetails?.electricity}
                           onCheckedChange={() =>
@@ -766,7 +766,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Boîte aux lettres</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.equipement?.letter_box ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.equipement?.letter_box ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.equipement?.letter_box}
                                 onCheckedChange={() =>
@@ -785,7 +785,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Raccordement machine</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.equipement?.machine_connection ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.equipement?.machine_connection ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.equipement?.machine_connection}
                                 onCheckedChange={() =>
@@ -806,7 +806,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Interphone</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.equipement?.intercom ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.equipement?.intercom ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.equipement?.intercom}
                                 onCheckedChange={() =>
@@ -825,7 +825,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Machine à laver</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.equipement?.washing_machine ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.equipement?.washing_machine ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.equipement?.washing_machine}
                                 onCheckedChange={() =>
@@ -846,7 +846,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Toilettes séparées</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.equipement?.separate_toilet ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.equipement?.separate_toilet ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.equipement?.separate_toilet}
                                 onCheckedChange={() =>
@@ -876,7 +876,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Lit double</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.bedding?.double_bed ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.bedding?.double_bed ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.bedding?.double_bed}
                                 onCheckedChange={() =>
@@ -895,7 +895,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Canapé lit</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.bedding?.sofa_bed ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.bedding?.sofa_bed ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.bedding?.sofa_bed}
                                 onCheckedChange={() =>
@@ -916,7 +916,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Lit simple</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.bedding?.single_bed ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.bedding?.single_bed ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.bedding?.single_bed}
                                 onCheckedChange={() =>
@@ -946,7 +946,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Congélateur</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.kitchen?.freezer ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.kitchen?.freezer ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.kitchen?.freezer}
                                 onCheckedChange={() =>
@@ -965,7 +965,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Réfrigérateur</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.kitchen?.refrigerator ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.kitchen?.refrigerator ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.kitchen?.refrigerator}
                                 onCheckedChange={() =>
@@ -986,7 +986,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Lave vaisselle</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.kitchen?.dishwasher ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.kitchen?.dishwasher ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.kitchen?.dishwasher}
                                 onCheckedChange={() =>
@@ -1005,7 +1005,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Plaques</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.kitchen?.plates ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.kitchen?.plates ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.kitchen?.plates}
                                 onCheckedChange={() =>
@@ -1026,7 +1026,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Four</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.kitchen?.oven ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.kitchen?.oven ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.kitchen?.oven}
                                 onCheckedChange={() =>
@@ -1042,7 +1042,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Micro-ondes</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.kitchen?.microwave ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.kitchen?.microwave ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.kitchen?.microwave}
                                 onCheckedChange={() =>
@@ -1070,7 +1070,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Chaises</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.furnishings?.chairs ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.furnishings?.chairs ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.furnishings?.chairs}
                                 onCheckedChange={() =>
@@ -1089,7 +1089,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Dressing</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.furnishings?.dressing_room ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.furnishings?.dressing_room ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.furnishings?.dressing_room}
                                 onCheckedChange={() =>
@@ -1110,7 +1110,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Bureau</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.furnishings?.desk ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.furnishings?.desk ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.furnishings?.desk}
                                 onCheckedChange={() =>
@@ -1126,7 +1126,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>TV</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.furnishings?.tv ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.furnishings?.tv ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.furnishings?.tv}
                                 onCheckedChange={() =>
@@ -1144,7 +1144,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Table</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.furnishings?.table ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.furnishings?.table ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.furnishings?.table}
                                 onCheckedChange={() =>
@@ -1160,7 +1160,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             <p>Canapé</p>
 
                             <div className="flex items-center gap-2">
-                              <p>{furnitureAndEquipment?.furnishings?.sofa ? 'Inclus' : 'Non inclus'}</p>
+                              <p>{furnitureAndEquipment?.furnishings?.sofa ? "Inclus" : "Non inclus"}</p>
                               <Switch
                                 checked={furnitureAndEquipment?.furnishings?.sofa}
                                 onCheckedChange={() =>
@@ -1192,7 +1192,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         type="text"
                         name="heating_system"
                         placeholder="Fioul"
-                        value={energyExpenses?.heating_system || ''}
+                        value={energyExpenses?.heating_system || ""}
                         onChange={(e) => setEnergyExpenses((curr) => ({ ...curr, heating_system: e.target.value }))}
                       />
                     </TableCell>
@@ -1203,7 +1203,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         type="text"
                         name="type_of_heating"
                         placeholder="Collectif"
-                        value={energyExpenses?.type_of_heating || ''}
+                        value={energyExpenses?.type_of_heating || ""}
                         onChange={(e) => setEnergyExpenses((curr) => ({ ...curr, type_of_heating: e.target.value }))}
                       />
                     </TableCell>
@@ -1221,7 +1221,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                               type="text"
                               name="consumption_letter"
                               placeholder="C"
-                              value={energyExpenses?.consumption?.letter || ''}
+                              value={energyExpenses?.consumption?.letter || ""}
                               onChange={(e) =>
                                 setEnergyExpenses((curr) => ({
                                   ...curr,
@@ -1238,7 +1238,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                               type="number"
                               name="consumption_number"
                               placeholder="230"
-                              value={energyExpenses?.consumption?.number || ''}
+                              value={energyExpenses?.consumption?.number || ""}
                               onChange={(e) =>
                                 setEnergyExpenses((curr) => ({
                                   ...curr,
@@ -1264,7 +1264,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                               type="text"
                               name="emission_letter"
                               placeholder="D"
-                              value={energyExpenses?.emission?.letter || ''}
+                              value={energyExpenses?.emission?.letter || ""}
                               onChange={(e) =>
                                 setEnergyExpenses((curr) => ({
                                   ...curr,
@@ -1281,7 +1281,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                               type="number"
                               name="emission_number"
                               placeholder="38"
-                              value={energyExpenses?.emission?.number || ''}
+                              value={energyExpenses?.emission?.number || ""}
                               onChange={(e) =>
                                 setEnergyExpenses((curr) => ({
                                   ...curr,
@@ -1324,7 +1324,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="number"
                           name="sound_intensity_with_windows_open"
                           placeholder="40"
-                          value={measures?.sound_intensity_with_windows_open || ''}
+                          value={measures?.sound_intensity_with_windows_open || ""}
                           onChange={(e) =>
                             setMeasures((curr) => ({
                               ...curr,
@@ -1346,7 +1346,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="number"
                           name="sound_intensity_with_windows_closed"
                           placeholder="36"
-                          value={measures?.sound_intensity_with_windows_closed || ''}
+                          value={measures?.sound_intensity_with_windows_closed || ""}
                           onChange={(e) =>
                             setMeasures((curr) => ({
                               ...curr,
@@ -1374,7 +1374,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         type="text"
                         name="main_orientation"
                         placeholder="280° - Ouest"
-                        value={measures?.main_orientation || ''}
+                        value={measures?.main_orientation || ""}
                         onChange={(e) => setMeasures((curr) => ({ ...curr, main_orientation: e.target.value }))}
                       />
                     </TableCell>
@@ -1387,7 +1387,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="number"
                           name="num_of_windows"
                           placeholder="4"
-                          value={measures?.num_of_windows || ''}
+                          value={measures?.num_of_windows || ""}
                           onChange={(e) => setMeasures((curr) => ({ ...curr, num_of_windows: Number(e.target.value) }))}
                         />
                       </div>
@@ -1420,7 +1420,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         type="text"
                         name="opposite_side_nature"
                         placeholder="Rue"
-                        value={measures?.opposite_side_nature || ''}
+                        value={measures?.opposite_side_nature || ""}
                         onChange={(e) => setMeasures((curr) => ({ ...curr, opposite_side_nature: e.target.value }))}
                       />
                     </TableCell>
@@ -1433,7 +1433,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="number"
                           name="ceiling_height"
                           placeholder="280"
-                          value={measures?.ceiling_height || ''}
+                          value={measures?.ceiling_height || ""}
                           onChange={(e) => setMeasures((curr) => ({ ...curr, ceiling_height: Number(e.target.value) }))}
                         />
                         <p className="absolute left-[60px]">cm</p>
@@ -1450,7 +1450,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="number"
                           name="distance_from_opposite_side"
                           placeholder="10"
-                          value={measures?.distance_from_opposite_side || ''}
+                          value={measures?.distance_from_opposite_side || ""}
                           onChange={(e) =>
                             setMeasures((curr) => ({ ...curr, distance_from_opposite_side: Number(e.target.value) }))
                           }
@@ -1465,7 +1465,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         type="text"
                         name="floor"
                         placeholder="5 / 6"
-                        value={generalFeatures?.floor || ''}
+                        value={generalFeatures?.floor || ""}
                         onChange={(e) => setGeneralFeatures((curr) => ({ ...curr, floor: e.target.value }))}
                       />
                     </TableCell>
@@ -1487,7 +1487,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="number"
                           name="Taux d'humidité"
                           placeholder="49"
-                          value={measures?.humidity_level || ''}
+                          value={measures?.humidity_level || ""}
                           onChange={(e) => setMeasures((curr) => ({ ...curr, humidity_level: Number(e.target.value) }))}
                         />
                         <p className="absolute left-[60px]">%</p>
@@ -1548,7 +1548,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="text"
                           name="metro_line"
                           placeholder="1"
-                          value={metro.line || ''}
+                          value={metro.line || ""}
                           onChange={(e) => setMetro((curr) => ({ ...curr, line: e.target.value }))}
                         />
                       </div>
@@ -1559,7 +1559,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="text"
                           name="metro_station"
                           placeholder="Rambuteau"
-                          value={metro.station || ''}
+                          value={metro.station || ""}
                           onChange={(e) => setMetro((curr) => ({ ...curr, station: e.target.value }))}
                         />
                       </div>
@@ -1572,7 +1572,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             type="number"
                             name="metro_distance"
                             placeholder="100"
-                            value={metro.distance || ''}
+                            value={metro.distance || ""}
                             onChange={(e) => setMetro((curr) => ({ ...curr, distance: Number(e.target.value) }))}
                           />
                           <p className="absolute left-[60px]">m</p>
@@ -1632,7 +1632,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="text"
                           name="bus_line"
                           placeholder="1"
-                          value={bus.line || ''}
+                          value={bus.line || ""}
                           onChange={(e) => setBus((curr) => ({ ...curr, line: e.target.value }))}
                         />
                       </div>
@@ -1643,7 +1643,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="text"
                           name="bus_station"
                           placeholder="Rambuteau"
-                          value={bus.station || ''}
+                          value={bus.station || ""}
                           onChange={(e) => setBus((curr) => ({ ...curr, station: e.target.value }))}
                         />
                       </div>
@@ -1656,7 +1656,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             type="number"
                             name="bus_distance"
                             placeholder="100"
-                            value={bus.distance || ''}
+                            value={bus.distance || ""}
                             onChange={(e) => setBus((curr) => ({ ...curr, distance: Number(e.target.value) }))}
                           />
                           <p className="absolute left-[60px]">m</p>
@@ -1719,7 +1719,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="text"
                           name="train_type"
                           placeholder="RER"
-                          value={train.train_type || ''}
+                          value={train.train_type || ""}
                           onChange={(e) => setTrain((curr) => ({ ...curr, train_type: e.target.value }))}
                         />
                       </div>
@@ -1731,7 +1731,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="text"
                           name="train_line"
                           placeholder="1"
-                          value={train.line || ''}
+                          value={train.line || ""}
                           onChange={(e) => setTrain((curr) => ({ ...curr, line: e.target.value }))}
                         />
                       </div>
@@ -1742,7 +1742,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           type="text"
                           name="train_station"
                           placeholder="Châtelet–Les Halles"
-                          value={train.station || ''}
+                          value={train.station || ""}
                           onChange={(e) => setTrain((curr) => ({ ...curr, station: e.target.value }))}
                         />
                       </div>
@@ -1755,7 +1755,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             type="number"
                             name="train_distance"
                             placeholder="100"
-                            value={train.distance || ''}
+                            value={train.distance || ""}
                             onChange={(e) => setTrain((curr) => ({ ...curr, distance: Number(e.target.value) }))}
                           />
                           <p className="absolute left-[60px]">m</p>
@@ -1791,14 +1791,14 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
             ) : null}
             <button
               className={classNames(
-                'w-full rounded-full bg-greenDK py-3 text-white',
-                propertyData?.published ? 'bg-orangeDK text-white' : 'bg-greenDK text-white',
+                "w-full rounded-full bg-greenDK py-3 text-white",
+                propertyData?.published ? "bg-orangeDK text-white" : "bg-greenDK text-white",
               )}
               onClick={publishProperty}
             >
-              {propertyData?.published ? 'Dépublier' : 'Publier'}
+              {propertyData?.published ? "Dépublier" : "Publier"}
             </button>
-            <button className={classNames('w-full rounded-full bg-greenDK py-3 text-white')} onClick={updateProperty}>
+            <button className={classNames("w-full rounded-full bg-greenDK py-3 text-white")} onClick={updateProperty}>
               Mettre à jour
             </button>
           </Card>

@@ -7,7 +7,7 @@ import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { AttributesOfProperties, KeyOfProperties, Properties } from "@/services/client/properties-service";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { UppyUploader } from "../../uppy-uploader";
-import { usePropertiesStore } from "@/stores/PropertiesStore";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import { HandlePropertyVirtualVisitsGET } from "@/app/api/admin/handle-property-virtual-visits/route";
@@ -151,7 +151,9 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
     <section className="admin-property-virtual-visit">
       <header className="flex items-center gap-4">
         <p className="mb-2 text-2xl text-greenDK">Visites virtuelles de la propriété</p>
-        <span>{updatePropertyVirtualVisitMutation.isPending && <p className="text-gray-500">Updating property...</p>}</span>
+        <span>
+          {updatePropertyVirtualVisitMutation.isPending && <p className="text-gray-500">Updating property...</p>}
+        </span>
       </header>
 
       <UppyUploader
@@ -174,7 +176,9 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
 export type FileImagesFormProps = {
   virtualVisitsFilepathToDataMap: { [filepath: string]: PropertyVirtualVisit };
   fetchPropertyVirtualVisitsQuery: ReturnType<typeof useQuery<HandlePropertyVirtualVisitsGET>>;
-  updatePropertyVirtualVisitMutation?: ReturnType<typeof useMutation<Properties["Row"], Error, AttributesOfProperties, unknown>>;
+  updatePropertyVirtualVisitMutation?: ReturnType<
+    typeof useMutation<Properties["Row"], Error, AttributesOfProperties, unknown>
+  >;
 };
 export function FileImagesForm({
   virtualVisitsFilepathToDataMap,

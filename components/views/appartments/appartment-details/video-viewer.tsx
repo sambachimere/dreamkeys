@@ -1,15 +1,15 @@
-import { RoomIconMap } from '@/lib/properties/room-icons/room-icon';
-import { cn } from '@/lib/utils';
-import { usePropertiesStore } from '@/stores/PropertiesStore';
-import { PropertyVideo } from '@/types/database/Properties/property-medias/PropertyVideo';
-import { VideoOrigin } from '@/types/database/Properties/property-medias/VideoOrigin';
-import { RoomType } from '@/types/database/Properties/RoomType';
-import { PublicMediaFile } from '@/types/database/storage/public-media-storage';
-import { ChevronUpIcon } from '@heroicons/react/24/solid';
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ReactPhotoSphereViewer } from 'react-photo-sphere-viewer';
-import ReactPlayer from 'react-player';
-import PulseLoader from 'react-spinners/PulseLoader';
+import { RoomIconMap } from "@/lib/properties/room-icons/room-icon";
+import { cn } from "@/lib/utils";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
+import { PropertyVideo } from "@/types/database/Properties/property-medias/PropertyVideo";
+import { VideoOrigin } from "@/types/database/Properties/property-medias/VideoOrigin";
+import { RoomType } from "@/types/database/Properties/RoomType";
+import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
+import { ChevronUpIcon } from "@heroicons/react/24/solid";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ReactPhotoSphereViewer } from "react-photo-sphere-viewer";
+import ReactPlayer from "react-player";
+import PulseLoader from "react-spinners/PulseLoader";
 
 type VideoViewerNavigationItem = {
   filePath: string;
@@ -91,8 +91,8 @@ export function VideoViewer({ videos = [], isError = false, isLoading = false }:
               },
             },
           }}
-          width={'100%'}
-          height={'100%'}
+          width={"100%"}
+          height={"100%"}
         />
       </div>
     );
@@ -118,8 +118,8 @@ export function VideoViewer({ videos = [], isError = false, isLoading = false }:
         <button
           key={`video-navigation-${video.url}`}
           className={cn(
-            'grid w-full grid-cols-[1fr_4fr] items-center gap-2 text-center',
-            isCurrentVideoUrl(video.url) ? 'fill-greenDK text-greenDK' : '',
+            "grid w-full grid-cols-[1fr_4fr] items-center gap-2 text-center",
+            isCurrentVideoUrl(video.url) ? "fill-greenDK text-greenDK" : "",
           )}
           onClick={() => changeVideo(video.url)}
         >

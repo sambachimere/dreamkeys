@@ -24,7 +24,7 @@ import { classNames } from "@/lib/classNames";
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { validateMandateSignature } from "@/services/client/mandates-legacy-service";
 import { updateUserProfileByUserId, validateOnboarding } from "@/services/client/profile-service";
-import { CreatePropertyRoutes } from "@/app/user/owner/properties/create/create-property-layout";
+import { CreatePropertyRoutes } from "@/app/user/owner/properties/create-legacy/create-property-layout";
 
 export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, profile, signatories }) => {
   const { toast } = useToast();
@@ -200,11 +200,11 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
           <p className="mb-2 text-lg font-semibold">Statut du logement</p>
           {property.is_rented ? (
             <div className="flex flex-col gap-4">
-              <h1 className="text-greenDK text-lg underline">
+              <h1 className="text-lg text-greenDK underline">
                 Ce logement est en location depuis le {formatDate(validatedApplication.application_rental_start_date)}
               </h1>
               <div className="flex flex-col justify-between gap-4 lg:flex-row">
-                <div className="shadow-shadowDK flex w-full flex-col gap-2 rounded-md p-4">
+                <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">
                   <p className="text-greenDK">Locataires</p>
                   <Table className="border">
                     <TableHeader>
@@ -231,7 +231,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
                     </TableBody>
                   </Table>
                 </div>
-                <div className="shadow-shadowDK flex w-full flex-col gap-2 rounded-md p-4">
+                <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">
                   <p className="text-greenDK">Garants</p>
                   <Table className="border">
                     <TableHeader>
@@ -261,14 +261,14 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
               </div>
               <Link
                 href={`/admin/dashboard/rental-files/${validatedApplication.tenant_file_id}/applicants`}
-                className="bg-greenDK w-fit rounded-full border px-4 py-2 text-white"
+                className="w-fit rounded-full border bg-greenDK px-4 py-2 text-white"
               >
                 Voir le dossier locatif
               </Link>
             </div>
           ) : (
             <div className="flex flex-col gap-3 sm:flex-row sm:gap-5">
-              <div className="shadow-shadowDK flex flex-col justify-between gap-3 rounded-[8px] p-5 sm:w-[500px]">
+              <div className="flex flex-col justify-between gap-3 rounded-[8px] p-5 shadow-shadowDK sm:w-[500px]">
                 <div className="flex justify-between gap-2">
                   <p className="">Statut du dossier</p>
                   <_DocumentStatusBadge />
@@ -285,21 +285,22 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
                       {documentStatusCounts[DocumentStatus.PENDING]} Documents en verifications
                     </p>
                   )}
-                  {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 && (
-                    <p className="h-full border-l-2 border-red-500 pl-4">
-                      {documentStatusCounts[DocumentStatus.REJECTED]} Documents rejectés
-                    </p>
-                  )}
+                  {documentStatusCounts[DocumentStatus.REJECTED] &&
+                    documentStatusCounts[DocumentStatus.REJECTED] > 0 && (
+                      <p className="h-full border-l-2 border-red-500 pl-4">
+                        {documentStatusCounts[DocumentStatus.REJECTED]} Documents rejectés
+                      </p>
+                    )}
                 </div>
 
-                <div onClick={() => {}} className="text-greenDK flex items-center">
+                <div onClick={() => {}} className="flex items-center text-greenDK">
                   <ChevronRightIcon className="h-5 w-5 text-[#24b47e]" />
                   <a href="" target="_blank" rel="noopener noreferrer">
                     Voir le mandat
                   </a>
                 </div>
               </div>
-              <div className="shadow-shadowDK flex flex-col justify-between gap-3 rounded-[8px] p-5 sm:w-[500px]">
+              <div className="flex flex-col justify-between gap-3 rounded-[8px] p-5 shadow-shadowDK sm:w-[500px]">
                 <div className="flex justify-between gap-2">
                   <p className="">Informations sur le logement</p>
                   <InfosStatusBadge infosStatus={infosStatus} />
@@ -312,18 +313,18 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
         {!mandate?.signed ? (
           <button
             onClick={handleValidateMandateSignature}
-            className="bg-greenDK mb-4 rounded-full border-2 px-4 py-2 text-lg font-semibold text-white"
+            className="mb-4 rounded-full border-2 bg-greenDK px-4 py-2 text-lg font-semibold text-white"
           >
             Valider la signature du mandat
           </button>
         ) : null}
 
         {!profile.onboarding_completed ? (
-          <div className="border-orangeDK mb-5 w-fit space-y-3 border p-5">
-            <p className="text-orangeDK text-xl">Le propriétaire de ce bien n'a pas accès à son dashboard</p>
+          <div className="mb-5 w-fit space-y-3 border border-orangeDK p-5">
+            <p className="text-xl text-orangeDK">Le propriétaire de ce bien n'a pas accès à son dashboard</p>
             <button
               onClick={handleOnboardingValidation}
-              className="border-greenDK text-greenDK hover:bg-greenDK rounded-full border-2 px-4 py-2 font-semibold transition hover:text-white"
+              className="rounded-full border-2 border-greenDK px-4 py-2 font-semibold text-greenDK transition hover:bg-greenDK hover:text-white"
             >
               Valider son onboarding
             </button>
@@ -334,25 +335,45 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
           <p className="mb-2 text-lg font-semibold">Besoin et informations générales</p>
           <div className="flex items-center gap-7 overflow-x-scroll py-2">
             <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(1)}>
-              <div className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 1 ? "bg-greenDK" : "bg-grayDK")}>
+              <div
+                className={classNames(
+                  "rounded-full px-[14px] py-[5px] text-white",
+                  step === 1 ? "bg-greenDK" : "bg-grayDK",
+                )}
+              >
                 1
               </div>
               <p>Logement</p>
             </div>
             <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(2)}>
-              <div className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 2 ? "bg-greenDK" : "bg-grayDK")}>
+              <div
+                className={classNames(
+                  "rounded-full px-[14px] py-[5px] text-white",
+                  step === 2 ? "bg-greenDK" : "bg-grayDK",
+                )}
+              >
                 2
               </div>
               <p>Contact</p>
             </div>
             <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(3)}>
-              <div className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 3 ? "bg-greenDK" : "bg-grayDK")}>
+              <div
+                className={classNames(
+                  "rounded-full px-[14px] py-[5px] text-white",
+                  step === 3 ? "bg-greenDK" : "bg-grayDK",
+                )}
+              >
                 3
               </div>
               <p>Projet</p>
             </div>
             <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(4)}>
-              <div className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 4 ? "bg-greenDK" : "bg-grayDK")}>
+              <div
+                className={classNames(
+                  "rounded-full px-[14px] py-[5px] text-white",
+                  step === 4 ? "bg-greenDK" : "bg-grayDK",
+                )}
+              >
                 4
               </div>
               <p>Devis</p>
@@ -360,7 +381,10 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
             <div>
               <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(5)}>
                 <div
-                  className={classNames("rounded-full px-[14px] py-[5px] text-white", step === 5 ? "bg-greenDK" : "bg-grayDK")}
+                  className={classNames(
+                    "rounded-full px-[14px] py-[5px] text-white",
+                    step === 5 ? "bg-greenDK" : "bg-grayDK",
+                  )}
                 >
                   5
                 </div>

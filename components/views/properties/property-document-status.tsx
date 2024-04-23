@@ -80,7 +80,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   };
 
   return (
-    <div className="flex flex-col justify-between border-b-2 border-lightGrayDK sm:w-1/2 sm:border-l-2">
+    <div className="flex flex-col justify-between sm:w-1/2">
       <div className="flex items-center justify-between">
         <p className="font-semibold">Statut du dossier</p>
         <_DocumentStatusBadge />
@@ -114,7 +114,9 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
         <Link href={`/user/owner/properties/${property.property_id}/supporting-documents`}>
           {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
             // STATUS MISSING OR REJECTED
-            <button className="w-full rounded-full bg-orange-500 px-4 py-2 text-white">Uploader justificatifs</button>
+            <button className="w-full rounded-full bg-orange-500 px-4 py-2 text-white">
+              Télécharger les justificatifs
+            </button>
           ) : (
             // STATUS APPROVED OR PENDING
             <button className="w-full rounded-full bg-greenDK px-4 py-2 text-white">Voir les justificatifs</button>

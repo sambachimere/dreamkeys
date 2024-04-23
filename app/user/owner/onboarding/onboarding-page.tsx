@@ -22,7 +22,7 @@ import { useProfilesStore } from '@/stores/ProfilesStore';
 import { Profile } from '@/lib/ProfileUtils';
 import { useMandateStore } from '@/stores/MandatesStore';
 import { useSignatoriesStore } from '@/stores/SignatoriesStore';
-import { usePropertiesStore } from '@/stores/PropertiesStore';
+import { usePropertiesStore } from '@/stores/properties/properties-store';
 import { SelectableCard } from '@/components/ui/custom/selectable-card-legacy';
 import {
   propertyStatesData,
