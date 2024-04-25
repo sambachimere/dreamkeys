@@ -361,13 +361,13 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
   const _IconByDocumentStatus = ({ documentStatus }: any) => {
     switch (documentStatus) {
       case DocumentStatus.APPROVED:
-        return <CheckCircleIcon className="w-6 text-greenDK" />;
+        return <CheckCircleIcon className="w-5 min-w-5 text-greenDK sm:w-6" />;
       case DocumentStatus.MISSING:
-        return <ExclamationCircleIcon className="w-6 text-[#E71B60]" />;
+        return <ExclamationCircleIcon className="w-5 min-w-5 text-[#E71B60] sm:w-6" />;
       case DocumentStatus.PENDING:
-        return <ClockIcon className="w-6 text-yellow-500" />;
+        return <ClockIcon className="w-5 min-w-5 text-yellow-500 sm:w-6" />;
       case DocumentStatus.REJECTED:
-        return <ExclamationTriangleIcon className="w-6 text-red-500" />;
+        return <ExclamationTriangleIcon className="w-5 min-w-5 text-red-500 sm:w-6" />;
     }
 
     // temp-error-type-fix?
@@ -431,27 +431,30 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
       // <div className={classNames("grid grid-cols-5 gap-4")}>
       <div className={classNames("flex justify-between gap-4 overflow-x-auto")}>
         {_groupedDocumentsStatus.map((group, index) => (
-          <div key={`grouped-document-status-${group.title}`} className="flex w-full flex-col">
+          <div key={`grouped-document-status-${group.title}`} className="flex w-full min-w-28 flex-col sm:min-w-40">
             <div
               className={classNames(
-                "flex w-full cursor-pointer justify-center rounded-md px-10 py-4",
+                "flex w-full cursor-pointer justify-center rounded-md py-4 sm:px-5 md:px-10",
                 // isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
                 selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200",
               )}
               onClick={() => setSelectedGroupedDocumentsIndex(index)}
             >
-              <h2 className="">{group.title}</h2>
+              <h2 className="text-nowrap text-sm sm:text-base">{group.title}</h2>
             </div>
-            <div className="flex flex-col p-2">
+            <div className="flex flex-col gap-2 p-2">
               {/* temp-error-type-fix? */}
               {Object.entries(group.documents)
                 .filter(([documentName]) => filterDocumentStatus(documentName))
                 .map(([documentName, documentInfo]: any) => (
-                  <div key={`document-status-${documentName}`} className="flex items-center gap-2">
-                    <div className="min-w-6">
+                  <div
+                    key={`document-status-${documentName}`}
+                    className="flex flex-col items-center justify-center text-center sm:gap-2 md:flex-row md:justify-start md:text-left"
+                  >
+                    <div className="min-w-5 sm:min-w-6">
                       <_IconByDocumentStatus documentStatus={documentInfo.status} />
                     </div>
-                    <p className="text-sm">{DOCUMENT_FIELD_LABEL_MAP[documentName].short}</p>
+                    <p className="min-w-32 text-xs md:text-sm">{DOCUMENT_FIELD_LABEL_MAP[documentName].short}</p>
                   </div>
                 ))}
             </div>
@@ -766,7 +769,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
-        className="sm:h-38 grid gap-8 border-b p-4 sm:grid-cols-[2fr_5fr_1fr_1fr]"
+        className="sm:h-38 grid w-10 gap-8 border-b p-4 sm:grid-cols-[2fr_5fr_1fr_1fr]"
       >
         {/* File image */}
         {displayDocumentUploader() ? (
@@ -970,7 +973,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
       {/* Alert div if documents are missing or invalid */}
       {!propertyInfosStatus.documents && (
         <div className="mb-8 rounded-md border-l-8 border-orange-600 p-4 shadow-shadowDK">
-          <h2 className="text-md">
+          <h2 className="text-sm sm:text-base">
             Vos documents sont obligatoires pour la mise en location et la gestion de votre bien. Nous ne procéderons
             pas à la mise en location sans ces documents
           </h2>
@@ -985,8 +988,8 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
       {/* Tips div for documents updloads */}
       <div className="mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK">
         <h2 className="mb-1 text-lg text-greenDK">Ajout des documents</h2>
-        <h3 className="text-md">
-          La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la
+        <h3 className="text-sm md:text-base">
+          La taille des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la
           taille de vos documents, vous pouvez utilisez le service{" "}
           <a
             rel="noopener"
@@ -1016,9 +1019,9 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           <h3 className="justify-self-center">Modifier</h3>
           <h3 className="justify-self-center">Supprimer</h3>
         </header>
-        <div className="flex flex-col">
-          {/* Display all documents with no filter */}
-          {/* {groupedDocumentsStatus.flatMap((group) => {
+        {/* <div className="flex flex-col"> */}
+        {/* Display all documents with no filter */}
+        {/* {groupedDocumentsStatus.flatMap((group) => {
                 return Object.entries(group.documents).map(([documentName, documentInfo]) => (
                   <_DocumentRow
                     key={`property-document-${documentName}-${documentInfo.status}`}
@@ -1028,18 +1031,18 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
                 ));
               })} */}
 
-          {/* Display only selected group of documents */}
-          {groupedDocumentsStatus[selectedGroupedDocumentsIndex] &&
-            Object.entries(groupedDocumentsStatus[selectedGroupedDocumentsIndex].documents).map(
-              ([documentName, documentInfo]: any) => (
-                <_DocumentRow
-                  key={`property-document-${documentName}-${documentInfo.status}`}
-                  documentName={documentName}
-                  documentInfo={documentInfo}
-                />
-              ),
-            )}
-        </div>
+        {/* Display only selected group of documents */}
+        {groupedDocumentsStatus[selectedGroupedDocumentsIndex] &&
+          Object.entries(groupedDocumentsStatus[selectedGroupedDocumentsIndex].documents).map(
+            ([documentName, documentInfo]: any) => (
+              <_DocumentRow
+                key={`property-document-${documentName}-${documentInfo.status}`}
+                documentName={documentName}
+                documentInfo={documentInfo}
+              />
+            ),
+          )}
+        {/* </div> */}
       </div>
     </div>
   );
