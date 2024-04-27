@@ -119,7 +119,8 @@ export async function getUserPropertiesWithAllRelations(params: { userId: Proper
   const supabase = createClient();
 
   if (!params.userId) {
-    return console.warn("Unable to retrieve user properties: Missing params");
+    console.warn("Unable to retrieve user properties: Missing params");
+    return [];
   }
 
   const { data, error, status } = await supabase //
@@ -142,7 +143,8 @@ export async function getUserPropertiesWithAllRelations(params: { userId: Proper
     .order("created_at", { ascending: false });
 
   if (error && status !== 406) {
-    throw error;
+    console.error("Error fetching user properties: ", error);
+    return [];
   }
 
   return data as PropertiesWithAllRelations[];

@@ -34,6 +34,7 @@ export type Database = {
         Row: {
           application_id: number
           created_at: string | null
+          lease_document_metadata: Json | null
           name: string | null
           property_id: number
           rental_end_date: string | null
@@ -45,6 +46,7 @@ export type Database = {
         Insert: {
           application_id?: number
           created_at?: string | null
+          lease_document_metadata?: Json | null
           name?: string | null
           property_id: number
           rental_end_date?: string | null
@@ -56,6 +58,7 @@ export type Database = {
         Update: {
           application_id?: number
           created_at?: string | null
+          lease_document_metadata?: Json | null
           name?: string | null
           property_id?: number
           rental_end_date?: string | null

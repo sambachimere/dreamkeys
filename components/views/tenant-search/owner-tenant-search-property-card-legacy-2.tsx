@@ -13,11 +13,6 @@ import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 export function OwnerTenantSearchPropertyCard({ property }) {
   const [validatedApplication, setValidatedApplication] = useState(null);
 
-  // useEffect(() => {
-  //   console.log("Validated application: ", validatedApplication);
-  // }, [validatedApplication]);
-
-  // TODO: replace par useQuery
   useEffect(() => {
     getValidatedApplication();
     console.log("OwnerTenantSearchPropertyCard: ", property);

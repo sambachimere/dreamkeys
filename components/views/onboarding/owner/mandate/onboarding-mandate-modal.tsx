@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useEffect, useMemo, useState } from 'react';
-import { format } from 'date-fns';
-import { useTranslation } from 'react-i18next';
-import { useRouter } from 'next/navigation';
-import toast from 'react-hot-toast';
+import { useEffect, useMemo, useState } from "react";
+import { format } from "date-fns";
+import { useTranslation } from "react-i18next";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import {
   createDocumentFromTemplate,
   createDocumentSession,
@@ -12,17 +12,17 @@ import {
   getDocumentDetails,
   getDocumentStatus,
   sendDocument,
-} from '@/services/pandadoc/pandadoc-service';
-import { updateUserProfileByUserId } from '@/services/client/profile-service';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { sleep } from '@/lib/core/js-utils';
-import { getPropertyTAnnotation } from '@/lib/properties/properties-utils';
-import { HousingAvailability } from '@/types/database/owner-onboarding/housing-availability';
-import { MandateMetadata } from '@/types/database/profiles/mandata-metadata';
-import { Button } from '@/components/ui/button';
-import { createProperties } from '@/services/client/properties-service';
-import { createMandate, uploadMandateDocument } from '@/services/client/mandate-service';
-import { cn } from '@/lib/utils';
+} from "@/services/pandadoc/pandadoc-service";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { sleep } from "@/lib/core/js-utils";
+import { getPropertyTAnnotation } from "@/lib/properties/properties-utils";
+import { HousingAvailability } from "@/types/database/owner-onboarding/housing-availability";
+import { MandateMetadata } from "@/types/database/profiles/mandata-metadata";
+import { Button } from "@/components/ui/button";
+import { createProperties } from "@/services/client/properties-service";
+import { createMandate, uploadMandateDocument } from "@/services/client/mandate-service";
+import { cn } from "@/lib/utils";
 
 const PANDADOC_ORGANIZATION_EMAIL = process.env.NEXT_PUBLIC_PANDADOC_ORGANIZATION_EMAIL;
 const SUBSCRIPTION_TEMPLATE_ID = process.env.NEXT_PUBLIC_PANDADOC_SUBSCRIPTION_TEMPLATE_ID;
@@ -61,7 +61,7 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
 
   const [iFrameSessionId, setIFrameSessionId] = useState<string>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [loadingMessage, setLoadingMessage] = useState('Chargement...');
+  const [loadingMessage, setLoadingMessage] = useState("Chargement...");
 
   const documentName = useMemo(() => {
     return `Mandat - ${currentProperty.address} - ${currentProfile.first_name} ${currentProfile.last_name}`;
@@ -93,28 +93,28 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
    * * Listen to messages from the iframe
    */
   function _initMessageListener() {
-    console.log('[Subscription Document Signature] _initMessageListener()');
-    window.addEventListener('message', _handleIFrameMessage);
+    console.log("[Subscription Document Signature] _initMessageListener()");
+    window.addEventListener("message", _handleIFrameMessage);
   }
   function _clearMessageListener() {
-    console.log('[Subscription Document Signature] _clearMessageListener()');
-    window.removeEventListener('message', _handleIFrameMessage);
+    console.log("[Subscription Document Signature] _clearMessageListener()");
+    window.removeEventListener("message", _handleIFrameMessage);
   }
   const _handleIFrameMessage = (event: MessageEvent<any>) => {
     const type = event.data && event.data.type;
     const payload = event.data && event.data.payload;
 
     switch (type) {
-      case 'session_view.document.loaded':
-        console.log('Session view is loaded');
+      case "session_view.document.loaded":
+        console.log("Session view is loaded");
         setIsLoading(false);
         break;
-      case 'session_view.document.completed':
-        console.log('Document is completed');
+      case "session_view.document.completed":
+        console.log("Document is completed");
         handleDocumentCompleted(payload);
         break;
-      case 'session_view.document.exception':
-        console.log('Exception during document finalization');
+      case "session_view.document.exception":
+        console.log("Exception during document finalization");
         console.log(payload);
     }
   };
@@ -123,14 +123,14 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
    * * Handle document completed event
    */
   async function handleDocumentCompleted(payload: CompletedPayload) {
-    setLoadingMessage('Traitement du mandat...');
+    setLoadingMessage("Traitement du mandat...");
     setIsLoading(true);
     if (debounceSignatureCompleteTimeout) {
       clearTimeout(debounceSignatureCompleteTimeout);
     }
 
     debounceSignatureCompleteTimeout = setTimeout(() => {
-      console.log('SIGNATURE_REQUEST_COMPLETE_DEBOUNCE_TIME Document is completed EXECUTE', payload);
+      console.log("SIGNATURE_REQUEST_COMPLETE_DEBOUNCE_TIME Document is completed EXECUTE", payload);
       _saveSignedMandate({ documentId: payload.uuid });
     }, SIGNATURE_REQUEST_COMPLETE_DEBOUNCE_TIME);
   }
@@ -146,8 +146,8 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
         (currentMandate?.mandate_metadata as MandateMetadata)?.document_id ||
         (await _createMandateDocument()).documentId;
       if (!documentId) {
-        toast.error('Une erreur est survenue lors de initialisation du mandat');
-        throw new Error('[OnboardingMandateModal] _initiateSignatureRequest(); Failed to create mandate document');
+        toast.error("Une erreur est survenue lors de initialisation du mandat");
+        throw new Error("[OnboardingMandateModal] _initiateSignatureRequest(); Failed to create mandate document");
       }
 
       // checkpoint save - document id
@@ -168,9 +168,9 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
 
       if (!sessionId) {
         toast.error(
-          'Une erreur est survenue lors de la création de la session de signature, veuillez reessayer plus tard.',
+          "Une erreur est survenue lors de la création de la session de signature, veuillez reessayer plus tard.",
         );
-        throw new Error('[OnboardingMandateModal] _initiateSignatureRequest(); Failed to create signing session');
+        throw new Error("[OnboardingMandateModal] _initiateSignatureRequest(); Failed to create signing session");
       }
 
       // checkpoint save - is document signed
@@ -200,8 +200,8 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
         _saveSignedMandate({ documentId });
       }
     } catch (error) {
-      console.error('[OnboardingMandateModal] _initiateSignatureRequest();  ERROR', error);
-      toast.error('Une erreur est survenue lors de la création du mandat');
+      console.error("[OnboardingMandateModal] _initiateSignatureRequest();  ERROR", error);
+      toast.error("Une erreur est survenue lors de la création du mandat");
       setIsLoading(false);
     }
   }
@@ -209,8 +209,8 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
   async function _createMandateDocument() {
     // Create a document from a template
     console.log(
-      '%c[Subscription Document Signature] _createDocument() 1. createDocumentFromTemplate START',
-      'color: purple',
+      "%c[Subscription Document Signature] _createDocument() 1. createDocumentFromTemplate START",
+      "color: purple",
     );
 
     const createResult = await createDocumentFromTemplate({
@@ -220,37 +220,37 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
           email: PANDADOC_ORGANIZATION_EMAIL,
           first_name: currentProfile.first_name,
           last_name: currentProfile.last_name,
-          role: 'Client',
+          role: "Client",
         },
       ],
       tokens: [
         {
-          name: 'Profile.Fullname',
+          name: "Profile.Fullname",
           value: `${currentProfile.first_name} ${currentProfile.last_name}`,
         },
         {
-          name: 'Profile.Address',
+          name: "Profile.Address",
           value: currentProfile.postal_address,
         },
         {
-          name: 'Property.Address',
+          name: "Property.Address",
           value: currentProperty.address,
         },
         {
-          name: 'Property.AvailabilityDate',
-          value: `Disponibilité: ${currentProperty.availability !== HousingAvailability.LATER ? t(currentProperty.availability) : t('TO_BE_DEFINED')}`,
+          name: "Property.AvailabilityDate",
+          value: `Disponibilité: ${currentProperty.availability !== HousingAvailability.LATER ? t(currentProperty.availability) : t("TO_BE_DEFINED")}`,
         },
         {
-          name: 'Property.Rent',
+          name: "Property.Rent",
           value: `${currentProperty.rent.toString()}€/mois`,
         },
         {
-          name: 'Property.SurfaceFurnitureSize',
+          name: "Property.SurfaceFurnitureSize",
           value: `${getPropertyTAnnotation(currentProperty.room_count)} • ${t(currentProperty.furnished)} • ${currentProperty.surface}m²`,
         },
         {
-          name: 'Document.SignatureDate',
-          value: format(new Date(), 'dd/MM/yyyy'),
+          name: "Document.SignatureDate",
+          value: format(new Date(), "dd/MM/yyyy"),
         },
       ],
       templateId: SUBSCRIPTION_TEMPLATE_ID,
@@ -258,37 +258,37 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
     const _documentId = createResult.id;
 
     if (!_documentId) {
-      throw new Error('Document creation failed: Missing documentId');
+      throw new Error("Document creation failed: Missing documentId");
     }
 
-    console.log('%c[Subscription Document Signature] _createDocument() 2. check start', 'color: purple');
+    console.log("%c[Subscription Document Signature] _createDocument() 2. check start", "color: purple");
     let documentStatus = await getDocumentStatus({ documentId: _documentId });
 
     // while not draft recheck status
     let retryCount = 3;
-    while (documentStatus.status !== 'document.draft' && retryCount >= 0) {
+    while (documentStatus.status !== "document.draft" && retryCount >= 0) {
       if (retryCount === 0) {
-        throw new Error('Document creation failed : Document not yet in draft');
+        throw new Error("Document creation failed : Document not yet in draft");
       }
       documentStatus = await getDocumentStatus({ documentId: _documentId });
       retryCount--;
       await sleep(RETRY_TIMEOUT); // wait before retry
     }
 
-    console.log('%c[Subscription Document Signature] _createDocument() 3. sendDocument start', 'color: purple');
+    console.log("%c[Subscription Document Signature] _createDocument() 3. sendDocument start", "color: purple");
     await sendDocument({
       documentId: _documentId, //
       silent: true,
     });
 
-    console.log('%c[Subscription Document Signature] _createDocument() 3. check start', 'color: purple');
+    console.log("%c[Subscription Document Signature] _createDocument() 3. check start", "color: purple");
     documentStatus = await getDocumentStatus({ documentId: _documentId });
 
     // while not sent recheck status
     retryCount = 3;
-    while (documentStatus.status !== 'document.sent' && retryCount >= 0) {
+    while (documentStatus.status !== "document.sent" && retryCount >= 0) {
       if (retryCount === 0) {
-        throw new Error('Document sending failed : Document not sent yet');
+        throw new Error("Document sending failed : Document not sent yet");
       }
       documentStatus = await getDocumentStatus({ documentId: _documentId });
       retryCount--;
@@ -297,8 +297,8 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
 
     // * Document created and sent
     console.log(
-      '%c[Subscription Document Signature] _createDocument() 1. createDocumentFromTemplate DONE',
-      'color: purple',
+      "%c[Subscription Document Signature] _createDocument() 1. createDocumentFromTemplate DONE",
+      "color: purple",
       { documentId: _documentId },
     );
     return { documentId: _documentId };
@@ -331,15 +331,15 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
   async function _saveSignedMandate({ documentId }: { documentId: string }) {
     try {
       setIsLoading(true);
-      setLoadingMessage('Sauvegarde du mandat...');
-      console.log('%c[OnboardingMandateModal] _saveSignedMandate() start', 'color: lightgreen', {
+      setLoadingMessage("Sauvegarde du mandat...");
+      console.log("%c[OnboardingMandateModal] _saveSignedMandate() start", "color: lightgreen", {
         documentId,
         currentProfile,
         currentProperty,
         currentMandate,
       });
 
-      console.log('%c[OnboardingMandateModal] _saveSignedMandate() creating Property', 'color: lightgreen');
+      console.log("%c[OnboardingMandateModal] _saveSignedMandate() creating Property", "color: lightgreen");
       // Create corresponding property after signature
       const [createdProperty] = await createProperties({
         userId: currentProfile.profile_id,
@@ -347,26 +347,26 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
       });
 
       console.log(
-        '%c[OnboardingMandateModal] _saveSignedMandate() created Property',
-        'color: lightgreen',
+        "%c[OnboardingMandateModal] _saveSignedMandate() created Property",
+        "color: lightgreen",
         createdProperty,
       );
 
       // Download signed document
-      console.log('%c[OnboardingMandateModal] _saveSignedMandate() downloading document', 'color: lightgreen');
+      console.log("%c[OnboardingMandateModal] _saveSignedMandate() downloading document", "color: lightgreen");
 
       const data = await downloadDocument({ documentId });
-      const bufferData = Buffer.from(data, 'base64');
+      const bufferData = Buffer.from(data, "base64");
       const file = new File(
         [bufferData], //
         `mandate-${new Date().toISOString()}.pdf`,
-        { type: 'application/pdf' },
+        { type: "application/pdf" },
       );
 
-      console.log('%c[OnboardingMandateModal] _saveSignedMandate() downloaded document', 'color: lightgreen');
+      console.log("%c[OnboardingMandateModal] _saveSignedMandate() downloaded document", "color: lightgreen");
 
       // Upload/save signed document to storage /properties/{property_id}/mandates/{mandate_id}/signed-document.pdf
-      console.log('%c[OnboardingMandateModal] _saveSignedMandate() uploading document', 'color: lightgreen');
+      console.log("%c[OnboardingMandateModal] _saveSignedMandate() uploading document", "color: lightgreen");
       const uploadedPath = await uploadMandateDocument({
         profileId: currentProfile.profile_id,
         propertyId: createdProperty.property_id,
@@ -374,13 +374,13 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
       });
 
       console.log(
-        '%c[OnboardingMandateModal] _saveSignedMandate() uploaded document',
-        'color: lightgreen',
+        "%c[OnboardingMandateModal] _saveSignedMandate() uploaded document",
+        "color: lightgreen",
         uploadedPath,
       );
 
       // Create mandate record with current profile, property and metadata (mandate_metadata)
-      console.log('%c[OnboardingMandateModal] _saveSignedMandate() creating Mandate', 'color: lightgreen');
+      console.log("%c[OnboardingMandateModal] _saveSignedMandate() creating Mandate", "color: lightgreen");
       const createdMandate = await createMandate({
         profileId: currentProfile.profile_id,
         mandate: {
@@ -395,8 +395,8 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
       });
 
       console.log(
-        '%c[OnboardingMandateModal] _saveSignedMandate() created Mandate',
-        'color: lightgreen',
+        "%c[OnboardingMandateModal] _saveSignedMandate() created Mandate",
+        "color: lightgreen",
         createdMandate,
       );
 
@@ -408,10 +408,10 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
       });
       setIsLoading(false);
       saveOnboardingData();
-      toast.success('Mandat signé et enregistré avec succès');
-      console.log('%c[OnboardingMandateModal] _saveSignedMandate() done', 'color: lightgreen');
+      toast.success("Mandat signé et enregistré avec succès");
+      console.log("%c[OnboardingMandateModal] _saveSignedMandate() done", "color: lightgreen");
     } catch (error) {
-      console.error('[OnboardingMandateModal] _saveSignedMandate() ERROR', error);
+      console.error("[OnboardingMandateModal] _saveSignedMandate() ERROR", error);
     }
   }
 
@@ -425,18 +425,18 @@ export function OnboardingMandateModal({ show = false, setShow }: OnboardingMand
   }
 
   if (!PANDADOC_ORGANIZATION_EMAIL) {
-    console.error('[OnboardingMandateModal] PANDADOC_ORGANIZATION_EMAIL not set');
+    console.error("[OnboardingMandateModal] PANDADOC_ORGANIZATION_EMAIL not set");
   }
   if (!SUBSCRIPTION_TEMPLATE_ID) {
-    console.error('[OnboardingMandateModal] SUBSCRIPTION_TEMPLATE_ID not set');
+    console.error("[OnboardingMandateModal] SUBSCRIPTION_TEMPLATE_ID not set");
   }
   if (!SIGNATURE_REQUEST_COMPLETE_DEBOUNCE_TIME) {
-    console.error('[OnboardingMandateModal] SIGNATURE_REQUEST_COMPLETE_DEBOUNCE_TIME not set');
+    console.error("[OnboardingMandateModal] SIGNATURE_REQUEST_COMPLETE_DEBOUNCE_TIME not set");
   }
 
   return (
     <div
-      className={cn('absolute h-screen w-screen items-center justify-center', show ? 'flex' : 'hidden')}
+      className={cn("absolute h-screen w-screen items-center justify-center", show ? "flex" : "hidden")}
       onClick={() => setShow?.(false)}
     >
       <div

@@ -56,7 +56,7 @@ export async function getApplicationsByUserId(params: { userId: Profiles["Row"][
     console.warn("error", error);
   }
 
-  return data;
+  return data as ApplicationWithAllRelations[];
 }
 
 export async function getApplicationsByOwnerId(params: { ownerId: Profiles["Row"]["profile_id"] }) {
@@ -86,7 +86,7 @@ export async function getApplicationsByPropertyIds(params: { propertyIds: Proper
     console.warn("error", error);
   }
 
-  return data;
+  return data as ApplicationWithAllRelations[];
 }
 
 export async function getUserApplicationForProperty(params: {
@@ -116,7 +116,7 @@ export async function getApplicationsByTenantFileId(params: { tenantFileId: Tena
 
   const { data, error } = await supabase //
     .from("applications")
-    .select(`*, properties(*)`)
+    .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
     .eq("tenant_file_id", params.tenantFileId)
     .order("application_id", { ascending: true });
 
@@ -124,7 +124,7 @@ export async function getApplicationsByTenantFileId(params: { tenantFileId: Tena
     console.warn("error", error);
   }
 
-  return data as ApplicationWithProperties[];
+  return data as ApplicationWithAllRelations[];
 }
 
 export async function createApplication(params: {
@@ -177,6 +177,27 @@ export async function updateApplication(params: { application: Applications["Upd
   return data as Applications["Row"];
 }
 
+export async function updateApplicationByApplicationId(params: {
+  applicationId: Applications["Update"]["application_id"];
+  application: Applications["Update"];
+}) {
+  if (!params.application) {
+    return console.warn("[Application Service] Unable to update application: Missing params");
+  }
+
+  const { data, error, status } = await supabase //
+    .from("applications")
+    .update(params.application)
+    .eq("application_id", params.applicationId)
+    .select();
+
+  if (error && status !== 406) {
+    console.warn("[Application Service] Error while updating application by applicationId", error);
+  }
+
+  return data?.[0] as Applications["Row"];
+}
+
 export async function deleteApplication(params: { applicationId: Applications["Row"]["application_id"] }) {
   if (!params.applicationId) {
     return console.warn("Unable to delete application: Missing params");
@@ -210,14 +231,16 @@ export async function getUserCurrentApplicationCount(params: { userId: Profiles[
   return applicationCount;
 }
 
-export async function updateApplicationStatus(params: { applicationId: string; status: string }) {
+export async function updateApplicationStatus(params: { applicationId: number; status: ApplicationStatuses }) {
   const { data, error } = await supabase
     .from("applications")
     .update({ status: params.status })
-    .eq("application_id", params.applicationId);
+    .eq("application_id", params.applicationId)
+    .select();
 
   if (error) {
-    console.error(error);
+    console.error("[Application Service] error updating application status", error);
+    throw error;
   }
 
   return data;
@@ -229,36 +252,31 @@ export async function getValidatedApplicationForProperty(params: { propertyId: s
     p_owner_id: params.ownerId,
   });
 
-  // console.log("getValidatedApplicationForProperty -> data", data);
-  // console.log("getValidatedApplicationForProperty -> error", error);
-
   let application = data[0] || null;
 
   if (error) {
     console.error(error);
   }
 
-  // return data;
   return application;
 }
 
 export async function getLastValidatedApplicationForTenantFile(params: { tenantFileId: number }) {
   const { data, error } = await supabase
     .from("applications")
-    .select(`*, properties(*)`)
+    .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
     .match({
       tenant_file_id: params.tenantFileId,
       status: ApplicationStatuses.VALIDATED,
     })
     .order("created_at", { ascending: false })
     .limit(1);
-  // .single();
 
   if (error) {
     console.error(error);
   }
 
-  return data?.[0] as ApplicationWithProperties;
+  return data?.[0] as ApplicationWithAllRelations;
 }
 
 export async function getPaymentsByApplicationIdByPeriod(params: { applicationId; startDate; endDate }) {
@@ -277,4 +295,54 @@ export async function getPaymentsByApplicationIdByPeriod(params: { applicationId
   }
 
   return data;
+}
+
+export async function confirmedApplicationsByApplicationId(params: {
+  applicationId?: Applications["Row"]["application_id"];
+}) {
+  if (!params.applicationId) {
+    console.warn("[Application Service] Unable to cancel applications: Missing params");
+    return;
+  }
+
+  const { data } = await supabase //
+    .from("applications")
+    .update({ status: ApplicationStatuses.CONFIRMED })
+    .eq("application_id", params.applicationId)
+    .select();
+
+  await supabase
+    .from("applications")
+    .update({ status: ApplicationStatuses.CANCELED })
+    .eq("property_id", data[0].property_id)
+    .neq("application_id", params.applicationId);
+
+  return data?.[0] as Applications["Row"];
+}
+
+export async function uploadLeaseDocument({
+  tenantFileId,
+  file,
+}: {
+  tenantFileId: TenantFiles["Row"]["tenant_file_id"];
+  file: File;
+}) {
+  if (!tenantFileId || !file) {
+    console.warn("[Application Service] uploadLeaseDocument(), unable to upload document: missing params");
+    return;
+  }
+
+  const filePath = `${tenantFileId}/lease-document/${file.name} - ${new Date().toISOString()}`;
+
+  const supabase = createClient();
+  const { data, error } = await supabase.storage //
+    .from("tenant-files")
+    .upload(filePath, file);
+
+  if (error) {
+    console.warn("[Mandate Service] uploadMandateDocument() ERROR", error);
+    return;
+  }
+
+  return data.path;
 }

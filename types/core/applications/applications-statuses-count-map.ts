@@ -1,0 +1,9 @@
+import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+
+export type ApplicationStatusesCountMap = {
+  [ApplicationStatuses.CANCELED]: number;
+  [ApplicationStatuses.CONFIRMED]: number;
+  [ApplicationStatuses.PENDING]: number;
+  [ApplicationStatuses.REFUSED]: number;
+  [ApplicationStatuses.VALIDATED]: number;
+};

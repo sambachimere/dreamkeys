@@ -49,7 +49,10 @@ export async function getTenant(params: { tenantId: Tenants["Row"]["tenant_id"] 
   return data as Tenants["Row"];
 }
 
-export async function createTenant(params: { tenantFileId: Tenants["Insert"]["tenant_file_id"]; tenant: Tenants["Insert"] }) {
+export async function createTenant(params: {
+  tenantFileId: Tenants["Insert"]["tenant_file_id"];
+  tenant: Tenants["Insert"];
+}) {
   if (!params.tenantFileId) {
     console.warn("Unable to create tenant: Missing params");
     return;
@@ -78,7 +81,10 @@ export async function createTenant(params: { tenantFileId: Tenants["Insert"]["te
   return data as Tenants["Row"];
 }
 
-export async function updateTenant(params: { tenantFileId: Tenants["Insert"]["tenant_file_id"]; tenant: Tenants["Update"] }) {
+export async function updateTenant(params: {
+  tenantFileId: Tenants["Insert"]["tenant_file_id"];
+  tenant: Tenants["Update"];
+}) {
   if (!params.tenantFileId) {
     console.warn("Unable to update tenant: Missing params");
     return;
@@ -237,7 +243,9 @@ export async function downloadTenantDocumentMediasFiles(tenantId: string, folder
   try {
     const downloadedFiles = await Promise.all(
       filesNames.map(async (fileName) => {
-        const { data: fileData, error: fileError } = await supabase.storage.from("tenants").download(`${filePath}/${fileName}`);
+        const { data: fileData, error: fileError } = await supabase.storage
+          .from("tenants")
+          .download(`${filePath}/${fileName}`);
 
         if (fileError) {
           console.warn(fileError);
@@ -280,6 +288,6 @@ export async function deleteTenantDocumentMediaFile(tenantId: string, folderName
   }
 }
 
-async function getTenantDocumentMediaFileSrc(filePath: string) {
-  return `${SUPABASE_PUBLIC_STORAGE_URL}/property-documents/${filePath}`;
+export function getTenantDocumentMediaFileSrc(filePath: string) {
+  return `${SUPABASE_PUBLIC_STORAGE_URL}/tenants/${filePath}`;
 }

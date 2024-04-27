@@ -1,4 +1,4 @@
-import { Properties, PropertiesWithAllRelations } from '@/services/client/properties-service';
+import { Properties, PropertiesWithAllRelations } from "@/services/client/properties-service";
 
 export interface InfosStatus {
   documents: boolean;
@@ -6,17 +6,17 @@ export interface InfosStatus {
 }
 
 export const MANDATORY_PROPERTY_FIELDS = [
-  'address',
-  'construction_year',
-  'floor',
-  'floor_count',
-  'floor_nb',
-  'has_cellar',
-  'has_elevator',
-  'has_garage',
-  'has_terrace',
-  'rent',
-  'surface',
+  "address",
+  "construction_year",
+  "floor",
+  "floor_count",
+  "floor_nb",
+  "has_cellar",
+  "has_elevator",
+  "has_garage",
+  "has_terrace",
+  "rent",
+  "surface",
 ];
 
 // temp-error-type-fix?
@@ -42,7 +42,7 @@ export function getPropertyInfosStatus(property: any) {
   return infosStatus;
 }
 
-export function trimPropertiesRelations(properties: PropertiesWithAllRelations): Properties['Row'] {
+export function trimPropertiesRelations(properties: PropertiesWithAllRelations): Properties["Row"] {
   const _properties = structuredClone(properties);
 
   delete _properties.properties_documents;
@@ -53,10 +53,10 @@ export function trimPropertiesRelations(properties: PropertiesWithAllRelations):
 
 export function getPropertyTAnnotation(roomCount: number) {
   if (roomCount === 1) {
-    return 'Studio';
+    return "Studio";
   } else if (roomCount > 1 && roomCount < 15) {
     return `T${roomCount}`;
   } else {
-    return 'T14+';
+    return "T14+";
   }
 }

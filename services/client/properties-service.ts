@@ -12,6 +12,7 @@ import { LatLngBounds } from "@/types/core/map/lat-lng-bounds";
 import { generatePropertySlug } from "@/lib/utils";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { PropertyPhoto } from "@/types/database/Properties/property-medias/PropertyPhoto";
 
 const supabase = createClient();
 
@@ -165,7 +166,8 @@ export async function getUserPropertiesWithAllRelations(params: { userId: string
     .order("created_at", { ascending: false });
 
   if (error && status !== 406) {
-    throw error;
+    console.error("Error fetching user properties: ", error);
+    return [];
   }
 
   return data as PropertiesWithAllRelations[];
@@ -483,6 +485,18 @@ export async function getPublicPropertyPlansFromStorage(propertyId: Properties["
   return images;
 }
 
+export function getPublicUrlPropertyPhotos(propertyPhotos: PropertyPhoto[]) {
+  if (!propertyPhotos || propertyPhotos.length <= 0) return [];
+
+  const images: PublicMediaFile[] = propertyPhotos.map((propertyPhoto) => {
+    const filePath = `${propertyPhoto.image_filepath}`;
+    const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/properties/${filePath}`;
+    return { filePath, url: url };
+  });
+
+  return images;
+}
+
 export async function getPropertyByReference(reference: string) {
   try {
     let { data, error } = await supabase
@@ -532,4 +546,23 @@ export async function getUserPropertiesByIdWithAllRelationsAdmin(params: {
   }
 
   return data as PropertiesWithAllRelations;
+}
+
+export async function getApplicationCountByPropertyId(params: { propertyId: Properties["Row"]["property_id"] }) {
+  if (!params.propertyId) {
+    console.warn("[Application Service] Unable to get application count: Missing params");
+    return;
+  }
+
+  const { data, error } = await supabase //
+    .from("properties")
+    .select("*, applications(*)")
+    .eq("property_id", params.propertyId)
+    .eq("applications.status", ApplicationStatuses.VALIDATED);
+  if (error) {
+    console.error("[Application Service] Error getting application count", error);
+    return;
+  }
+
+  return data?.[0]?.applications?.length;
 }

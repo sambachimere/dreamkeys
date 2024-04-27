@@ -4,9 +4,23 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/database/schema";
 import { Properties } from "@/services/server/properties-service";
+import { TenantFiles } from "@/services/server/tenantfile-service";
+import { Profiles } from "@/services/server/profile-service";
+import { Tenants } from "@/services/server/tenant-service";
+import { Guarantors } from "@/services/client/guarantor-service";
+import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 
 export type Applications = Database["public"]["Tables"]["applications"];
 export type ApplicationWithProperties = Applications["Row"] & { properties: Properties["Row"] };
+export type ApplicationWithAllRelations = Applications["Row"] & {
+  properties: Properties["Row"];
+  tenant_files: TenantFiles["Row"] & {
+    profiles: Profiles["Row"];
+    tenants?: (Tenants["Row"] & {
+      guarantors?: Guarantors["Row"][];
+    })[];
+  };
+};
 
 export async function getOwnerPropertiesWithApplications(params: { ownerId: string }) {
   const supabase = createClient();
@@ -79,6 +93,22 @@ export async function getOwnerApplicationByProperty(params: { webpageSlug; owner
   return data;
 }
 
+export async function getApplicationsByPropertyIds(params: { propertyIds: Properties["Row"]["property_id"][] }) {
+  const supabase = createClient();
+
+  const { data, error } = await supabase //
+    .from("applications")
+    .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
+    .in("property_id", params.propertyIds)
+    .order("application_id", { ascending: true });
+
+  if (error) {
+    console.warn("error", error);
+  }
+
+  return data as ApplicationWithAllRelations[];
+}
+
 export async function updateApplicationStatus(params: { applicationId: string; status: string }) {
   const supabase = createClient();
 
@@ -108,4 +138,48 @@ export async function getValidatedApplicationForProperty(params: { propertyId: s
   }
 
   return data;
+}
+
+export async function getApplicationsByTenantFileId(params: { tenantFileId: TenantFiles["Row"]["tenant_file_id"] }) {
+  if (!params.tenantFileId) {
+    console.warn("Unable to retrieve applications by tenant file: Missing params");
+    return [];
+  }
+
+  const supabase = createClient();
+  const { data, error } = await supabase //
+    .from("applications")
+    .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
+    .eq("tenant_file_id", params.tenantFileId)
+    .order("application_id", { ascending: true });
+
+  if (error) {
+    console.warn("error", error);
+  }
+
+  return data as ApplicationWithAllRelations[];
+}
+
+export async function getLastValidatedApplicationForTenantFile(params: { tenantFileId: number }) {
+  if (!params.tenantFileId) {
+    console.warn("Unable to retrieve applications by tenant file: Missing params");
+    return null;
+  }
+
+  const supabase = createClient();
+  const { data, error } = await supabase
+    .from("applications")
+    .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
+    .match({
+      tenant_file_id: params.tenantFileId,
+      status: ApplicationStatuses.VALIDATED,
+    })
+    .order("created_at", { ascending: false })
+    .limit(1);
+
+  if (error) {
+    console.error(error);
+  }
+
+  return data?.[0] as ApplicationWithAllRelations;
 }

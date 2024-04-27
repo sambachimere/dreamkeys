@@ -11,8 +11,10 @@
     --swiper-pagination-color: #fff;
 
     --darkblue-DK: hsl(211, 40%, 18%);
-    --orange-DK: hsl(7, 64%, 58%);
-    --green-DK: hsl(168, 100%, 35%);
+    --orange-DK: #ff7300;
+    /* --green-DK: hsl(168, 100%, 35%); */
+    --green-DK: hsl(151, 70%, 43%);
+    --yellow-DK: hsl(49, 100%, 50%);
     --gray-DK: hsl(0, 0%, 74%);
     --lightgray-DK: hsl(220, 13%, 91%);
 
@@ -33,7 +35,7 @@
     --popover-foreground: 222.2 84% 4.9%;
 
     /* --primary: 222.2 47.4% 11.2%; */
-    --primary: 168 100% 35%;
+    --primary: 151 70% 43%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 210 40% 96.1%;
@@ -82,7 +84,7 @@
 
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 168 100% 35%;
+    --ring: 151 70% 43%;
   }
 }
 

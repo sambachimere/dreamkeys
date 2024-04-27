@@ -39,6 +39,18 @@ export default {
   IN_THREE_MONTHS: "After the next 3 months",
   LATER: "Later",
 
+  IDENTITY_CARD: "Pièce d'identité",
+  TAX_NOTICE: "Avis d'impot",
+  PROOF_OF_RESIDENCE: "Justificatif de domicile",
+  WORK_CERTIFICATE: "Justificatif de travail",
+  PROOF_OF_INCOME: "Justificatif de revenus",
+
+  _ApplicationStatuses_PENDING: "Pending",
+  _ApplicationStatuses_REFUSED: "Refused",
+  _ApplicationStatuses_VALIDATED: "Validated",
+  _ApplicationStatuses_CONFIRMED: "Confirmed",
+  _ApplicationStatuses_CANCELED: "Canceled",
+
   _RentalCompositions_SINGLE_TENANT: "Single tenant", // "Locataire seul",
   _RentalCompositions_CHILDLESS_COUPLE: "Couple (without children)", // "Couple (sans enfants)",
   _RentalCompositions_FAMILY: "Family", // "Famille",

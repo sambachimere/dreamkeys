@@ -1,20 +1,20 @@
 import { getSession } from "@/services/server/auth-service";
 import { UserTenantApplicationsPage } from "./UserTenantApplicationsPage";
 import { getUserTenantFile } from "@/services/client/tenant-files-service";
+import { TenantFiles } from "@/services/server/tenantfile-service";
 import {
-  ApplicationWithProperties,
+  ApplicationWithAllRelations,
   getApplicationsByTenantFileId,
   getLastValidatedApplicationForTenantFile,
-} from "@/services/client/application-service";
-import { TenantFiles } from "@/services/server/tenantfile-service";
+} from "@/services/server/application-service";
 
 export default async function Page() {
   const session = await getSession();
 
   const tenantFile: TenantFiles["Row"] = await getUserTenantFile({ userId: session.user.id });
 
-  let applications: ApplicationWithProperties[] = [];
-  let lastValidatedApplication: ApplicationWithProperties = null;
+  let applications: ApplicationWithAllRelations[] = [];
+  let lastValidatedApplication: ApplicationWithAllRelations = null;
 
   if (tenantFile) {
     applications = (await getApplicationsByTenantFileId({ tenantFileId: tenantFile.tenant_file_id })) || [];

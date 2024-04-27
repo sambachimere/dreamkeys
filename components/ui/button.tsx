@@ -16,6 +16,9 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+
+        gradientDK:
+          "flex w-full items-center justify-center gap-2 rounded-lg border border-pinkDK bg-gradient-to-r from-darkPinkDK to-lightPinkDK p-6 text-lg font-semibold text-white hover:border-pinkDK hover:bg-pinkDK hover:from-lightPinkDK hover:to-lightPinkDK hover:text-white",
       },
       size: {
         default: "h-10 px-4 py-2",
@@ -31,7 +34,9 @@ const buttonVariants = cva(
   },
 );
 
-export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
   asChild?: boolean;
 }
 

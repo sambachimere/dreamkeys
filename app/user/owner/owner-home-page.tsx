@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Fragment } from "react";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
@@ -174,7 +174,7 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
           <div className="space-y-2">
             <div className="flex items-center gap-5 overflow-x-scroll border-t pt-10 sm:mt-20">
               {userProperties.map((property) => (
-                <>
+                <Fragment key={property.property_id}>
                   {property.property_medias?.length === 0 || !property.property_medias ? (
                     <Link
                       href={`/user/owner/properties/${property.property_id}`}
@@ -203,7 +203,7 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
                       <PropertyWithManagerCard property={property} />
                     </Link>
                   )}
-                </>
+                </Fragment>
               ))}
             </div>
           </div>
