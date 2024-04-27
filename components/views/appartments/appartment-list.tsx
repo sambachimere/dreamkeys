@@ -106,7 +106,7 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
                 <h4 className="text-sm font-semibold uppercase text-black">{property.address}</h4>
                 <div className="text-sm">
                   <p className="font-semibold text-pinkDK">
-                    {property.rent}€cc <span className="text-black">-</span> {property.surface}m²
+                    {property.rent.toLocaleString("fr")}€ cc <span className="text-black">-</span> {property.surface}m²
                   </p>
                   <div className="flex items-center gap-2 ">
                     <p>{property.number_of_rooms} pièces</p>
