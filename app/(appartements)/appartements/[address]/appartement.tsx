@@ -186,10 +186,10 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
       );
     }
 
-    if (applicationData?.status === ApplicationStatuses.VALIDATED) {
+    if (applicationData?.status === ApplicationStatuses.CONFIRMED) {
       return (
         <Link href="/user/tenant">
-          <p className="w-full rounded-lg text-center text-lg font-semibold text-greenDK">
+          <p className="mb-2 w-full rounded-lg text-center text-lg font-semibold text-pinkDK">
             Vous êtes locataire de ce bien
           </p>
           <p className="w-full rounded-lg bg-pinkDK py-3 text-center font-bold text-white">Voir votre dashboard</p>
@@ -403,9 +403,9 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
           </div>
         </div>
 
-        <div className="description-desktop sticky top-20 hidden h-fit min-w-[350px] flex-col lg:flex">
+        <div className="description-desktop sticky top-20 z-20 hidden h-fit min-w-[350px] flex-col lg:flex">
           {!isPropertyOccupied ? (
-            <Card className="mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">
+            <Card className="z-20 mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">
               <div className="w-10">
                 <ClockIcon className="h-10 w-10 text-pinkDK" />
               </div>
@@ -417,7 +417,7 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
             </Card>
           ) : null}
 
-          <Card className="mb-6 rounded-2xl p-5 shadow-shadowCardDK">
+          <Card className="z-20 mb-6 rounded-2xl p-5 shadow-shadowCardDK">
             <div className="mb-5 flex flex-col pl-1 text-black">
               <p className="ml-4 text-lg font-bold">{property.rent || "N/A"}€ cc / mois</p>
               <div className="flex items-center">
@@ -482,7 +482,7 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
             ) : null}
           </Card>
 
-          <div className="flex flex-col">
+          <div className="z-20 flex flex-col ">
             <div className="mb-4 flex items-center gap-3 px-2">
               <Avatar>
                 <AvatarImage src="https://github.com/shadcn.png" />

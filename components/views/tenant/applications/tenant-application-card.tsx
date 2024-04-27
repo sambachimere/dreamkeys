@@ -291,14 +291,14 @@ export function ApprovedApplicationModal({
   return (
     <Modal
       {...{ children, showModal, setShowModal, backdropClassnames, backdropClickThrough }}
-      className={cn(className, "aspect-[11/10] max-h-[80vh] min-h-[60vh] rounded-xl bg-white p-8")}
+      className={cn(className, "h-fit min-h-fit rounded-xl bg-white p-4 md:p-8")}
     >
-      <div className="tenant-application-card flex h-full flex-col items-center justify-between">
+      <div className="tenant-application-card flex h-full flex-col items-center justify-between gap-8 text-center">
         <header>
           <p className="text-5xl font-semibold">Félicitation {application.tenant_files.profiles.first_name} !</p>
         </header>
 
-        <div className="flex flex-col gap-4 px-8 text-center">
+        <div className="flex flex-col gap-4 px-0 md:px-8 text-center">
           <p>Votre demande de location a été approuvée par le propriétaire.</p>
 
           {applicationCount > 1 ? (
@@ -310,22 +310,22 @@ export function ApprovedApplicationModal({
           <p>Le premier à signer le bail deviendra le nouveau locataire.</p>
         </div>
 
-        <div className="flex h-24 w-full items-center justify-between gap-8 border-y px-4 py-2 text-sm">
+        <div className="flex h-24 w-full items-center justify-between gap-8 border-y py-2 text-sm md:px-4">
           <div className="flex w-full items-center justify-start gap-4">
             <img
               src={propertyPhotos?.[0]?.url}
               alt={properties.agency_address}
               className="aspect-square h-16 min-h-16 w-16 min-w-16 rounded-xl object-cover"
             />
-            <div className="flex h-full flex-col gap-2">
+            <div className="flex h-full flex-col gap-2 text-left">
               <p className="font-semibold">{properties.address}</p>
               <p>{`${properties.surface}m² - ${properties.rent}€ cc`}</p>
               {/* {propertyPhotos?.[0]?.url} */}
             </div>
           </div>
 
-          <div className="flex w-full shrink-[2.5] items-center justify-end gap-2 text-greenDK">
-            <div className="shadow-shadowGreenDK aspect-square h-2 w-2 rounded-full bg-greenDK"></div>
+          <div className="hidden md:flex w-full shrink-[2.5] items-center justify-end gap-2 text-greenDK">
+            <div className="shadow-shadowGreenDK  aspect-square h-2 w-2 rounded-full bg-greenDK"></div>
             <p className="font-semibold">Dossier accepté</p>
           </div>
         </div>

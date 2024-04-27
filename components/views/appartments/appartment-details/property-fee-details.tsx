@@ -19,7 +19,7 @@ export function PropertyFeeDetails({ property }: PropertyFeeDetailsProps) {
     <div className="property-fee-details">
       <div className="mb-8">
         <h3 className="mb-5 ml-8 text-xl font-bold text-black">Inclus dans les charges</h3>
-        <div className="flex max-h-[30dvh] flex-col flex-wrap gap-5 py-2">
+        <div className="flex max-h-[32vh] flex-col flex-wrap gap-5 py-2">
           {includedChargesDetails.map(([key]) => (
             <div key={`includedChargesDetails-${key}`} className="flex items-center gap-2">
               <img
@@ -34,7 +34,7 @@ export function PropertyFeeDetails({ property }: PropertyFeeDetailsProps) {
       </div>
       <div className="mb-8">
         <h3 className="mb-5 ml-8 text-xl font-bold text-black">Non inclus dans les charges</h3>
-        <div className="flex max-h-[30dvh] flex-col flex-wrap gap-5 py-2">
+        <div className="flex max-h-[32vh] flex-col flex-wrap gap-5 py-2">
           {nonIncludedChargesDetails.map(([key]) => (
             <div key={`includedChargesDetails-${key}`} className="flex w-1/2 items-center gap-2">
               <div className="relative flex h-6 w-6 items-center justify-center">
