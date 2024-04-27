@@ -1,24 +1,24 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
-import Image from 'next/image';
-import Link from 'next/link';
+import { useEffect, useRef, useState } from "react";
+import { useFormState, useFormStatus } from "react-dom";
+import Image from "next/image";
+import Link from "next/link";
 
-import { cn } from '@/lib/utils';
-import { Icons } from '@/components/ui/icons';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { cn } from "@/lib/utils";
+import { Icons } from "@/components/ui/icons";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
-import GoogleG from '@/public/logos/google-g.png';
-import FacebookF from '@/public/logos/facebook-f.png';
-import { usePathname, useRouter } from 'next/navigation';
-import { PasswordInput } from '@/components/ui/custom/password-input';
-import { signInAction } from '@/app/(auth)/actions';
-import { ExclamationCircleIcon } from '@heroicons/react/24/outline';
-import { AuthenticationStatuses } from '@/types/auth-types';
-import { createClient } from '@/lib/supabase/client';
+import GoogleG from "@/public/logos/google-g.png";
+import FacebookF from "@/public/logos/facebook-f.png";
+import { usePathname, useRouter } from "next/navigation";
+import { PasswordInput } from "@/components/ui/custom/password-input";
+import { signInAction } from "@/app/(auth)/actions";
+import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
+import { AuthenticationStatuses } from "@/types/auth-types";
+import { createClient } from "@/lib/supabase/client";
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
 
@@ -31,7 +31,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
 
   const [isLoading, setIsLoading] = useState(false);
 
-  const signInPage = pathname === '/sign-in';
+  const signInPage = pathname === "/sign-in";
 
   function displayError() {
     if (state === AuthenticationStatuses.SIGN_IN_ERROR) {
@@ -59,17 +59,17 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
 
   async function signInWithGoogle() {
     setIsLoading(true);
-    console.log('signInWithGoogle');
+    console.log("signInWithGoogle");
 
     const { data, error } = await supabase.auth.signInWithOAuth({
-      provider: 'google',
+      provider: "google",
     });
 
     if (error) {
-      console.error('Sign-in with Google, error', error);
+      console.error("Sign-in with Google, error", error);
     }
 
-    console.log('Sign-in with Google, data', data);
+    console.log("Sign-in with Google, data", data);
     setIsLoading(false);
   }
 
@@ -82,8 +82,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
   }
 
   return (
-    <div className={cn('grid gap-6', className)} {...props}>
-
+    <div className={cn("grid gap-6", className)} {...props}>
       <form action={formAction}>
         <div className="grid gap-2">
           <div className="grid gap-1">
@@ -126,12 +125,12 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
               Se connecter
             </Button>
           )}
-          {pathname === '/sign-up' && (
+          {pathname === "/sign-up" && (
             <Link
               href="/sign-up/next"
               className={cn(
-                buttonVariants({ variant: 'outline' }),
-                'text-md rounded-[11px] bg-pinkDK py-6 text-white hover:bg-pinkDK hover:text-white',
+                buttonVariants({ variant: "outline" }),
+                "text-md rounded-[11px] bg-pinkDK py-6 text-white hover:bg-pinkDK hover:text-white",
               )}
             >
               Créer un compte
@@ -165,10 +164,10 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
             <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
           ) : (
             <Image src={GoogleG} alt="Google G Icon" className="mr-2 h-6 w-6" />
-          )}{' '}
+          )}{" "}
           Continuer avec Google
         </Button>
-        <Button
+        {/* <Button
           variant="outline"
           type="button"
           disabled={isLoading}
@@ -193,7 +192,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
             <Icons.apple className="mr-2 h-6 w-6" />
           )}{' '}
           Continuer avec Apple
-        </Button>
+        </Button> */}
       </div>
     </div>
   );

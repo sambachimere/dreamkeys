@@ -1,34 +1,34 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Disclosure } from '@headlessui/react';
-import Link from 'next/link';
-import Image from 'next/image';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Disclosure } from "@headlessui/react";
+import Link from "next/link";
+import Image from "next/image";
 
-import { AuthModal } from '@/components/ui/custom/modals/auth-modal';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { AvatarImage, AvatarFallback, Avatar } from '@/components/ui/avatar';
-import { useToast } from '@/components/ui/use-toast';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { MenuIcon } from '@/components/ui/custom/svgs/menu-icon';
-import { AvatarComp } from '@/components/ui/custom/avatar-comp';
+import { AuthModal } from "@/components/ui/custom/modals/auth-modal";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { AvatarImage, AvatarFallback, Avatar } from "@/components/ui/avatar";
+import { useToast } from "@/components/ui/use-toast";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { MenuIcon } from "@/components/ui/custom/svgs/menu-icon";
+import { AvatarComp } from "@/components/ui/custom/avatar-comp";
 
-import Logo from '@/public/logos/logo.png';
-import MagnifyingGlassDark from '@/public/icons/magnifying-glass-dark.png';
+import Logo from "@/public/logos/logo.png";
+import MagnifyingGlassDark from "@/public/icons/magnifying-glass-dark.png";
 
-import { getPropertyByReference } from '@/services/client/properties-service';
-import { StyledLink } from '@/components/ui/custom/styled-link';
-import { createClient } from '@/lib/supabase/client';
+import { getPropertyByReference } from "@/services/client/properties-service";
+import { StyledLink } from "@/components/ui/custom/styled-link";
+import { createClient } from "@/lib/supabase/client";
 
 const navigation = [
-  { name: 'Vous êtes propriétaire ?', href: '#', current: false },
-  { name: 'Nous contacter', href: '#', current: false },
+  { name: "Vous êtes propriétaire ?", href: "#", current: false },
+  { name: "Nous contacter", href: "#", current: false },
 ];
 
 function classNames(...classes) {
-  return classes.filter(Boolean).join(' ');
+  return classes.filter(Boolean).join(" ");
 }
 
 export function Navbar({ fullWidth = false, userProfile }) {
@@ -36,7 +36,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
   const router = useRouter();
   const { toast } = useToast();
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
 
   async function handleSearchSubmit(e) {
     e.preventDefault();
@@ -49,10 +49,10 @@ export function Navbar({ fullWidth = false, userProfile }) {
     if (result.length > 0) {
       router.push(`/appartements/${result[0].webpage_slug}`);
     } else {
-      console.log('Property not found');
+      console.log("Property not found");
       toast({
-        title: 'Aucune propriété trouvée',
-        variant: 'pink',
+        title: "Aucune propriété trouvée",
+        variant: "pink",
       });
     }
   }
@@ -62,12 +62,14 @@ export function Navbar({ fullWidth = false, userProfile }) {
     window.location.reload();
   }
 
+  console.log("Navbar -> userProfile: ", userProfile);
+
   return (
     <>
       <Disclosure as="nav" className="fixed top-0 z-50 h-header w-full bg-white drop-shadow-sm">
         {({ open }) => (
           <>
-            <div className={`mx-auto px-2 ${fullWidth ? 'w-full px-10 sm:px-5' : 'max-w-7xl px-5 2xl:px-0'}`}>
+            <div className={`mx-auto px-2 ${fullWidth ? "w-full px-10 sm:px-5" : "max-w-7xl px-5 2xl:px-0"}`}>
               <div className="relative flex h-16 items-center justify-between">
                 <div className="flex flex-1 items-stretch justify-start">
                   <div className="flex flex-shrink-0 items-center">
@@ -103,7 +105,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
                     <StyledLink
                       href="/gestion-locative"
                       className={classNames(
-                        'hidden h-10 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:flex',
+                        "hidden h-10 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:flex",
                       )}
                       name="Proposer mon logement"
                     />
@@ -115,7 +117,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
                           <AvatarComp
                             classnames="h-8 w-8 text-white text-xs"
                             avatarFallbackClassnames="bg-pinkDK"
-                            initials={`${userProfile ? userProfile?.first_name?.charAt(0) + userProfile?.last_name?.charAt(0) : 'U'}`}
+                            initials={`${userProfile && userProfile?.first_name?.charAt(0) && userProfile?.last_name?.charAt(0) ? userProfile?.first_name?.charAt(0) + userProfile?.last_name?.charAt(0) : "U"}`}
                           />
                         </div>
                       </PopoverTrigger>
@@ -130,13 +132,13 @@ export function Navbar({ fullWidth = false, userProfile }) {
                               <Link
                                 className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 "
                                 // TODO: there is more scenarios
-                                href={`${userProfile?.last_active_dashboard === 'owner' ? '/user/owner' : '/user/tenant'}`}
+                                href={`${userProfile?.last_active_dashboard === "owner" ? "/user/owner" : "/user/tenant"}`}
                                 role="menuitem"
                               >
                                 Voir mon profil
                               </Link>
                               <button
-                                className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+                                className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
                                 role="menuitem"
                                 onClick={handleLogout}
                               >
@@ -176,10 +178,10 @@ export function Navbar({ fullWidth = false, userProfile }) {
                     as="a"
                     href={item.href}
                     className={classNames(
-                      item.current ? 'bg-greenDK text-white' : 'hover:bg-greenDK hover:text-white',
-                      'block rounded-md px-3 py-2 text-base font-medium',
+                      item.current ? "bg-greenDK text-white" : "hover:bg-greenDK hover:text-white",
+                      "block rounded-md px-3 py-2 text-base font-medium",
                     )}
-                    aria-current={item.current ? 'page' : undefined}
+                    aria-current={item.current ? "page" : undefined}
                   >
                     {item.name}
                   </Disclosure.Button>

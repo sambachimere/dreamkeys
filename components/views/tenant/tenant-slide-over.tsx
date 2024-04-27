@@ -1,48 +1,38 @@
-'use client';
+"use client";
 
-import { Fragment, useEffect, useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { Dialog, Transition } from '@headlessui/react';
-import { XMarkIcon, ArrowLeftIcon } from '@heroicons/react/24/outline';
-import {
-  ChatBubbleOvalLeftEllipsisIcon,
-  CheckCircleIcon,
-  ChevronDownIcon,
-} from '@heroicons/react/24/solid';
+import { Fragment, useEffect, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Dialog, Transition } from "@headlessui/react";
+import { XMarkIcon, ArrowLeftIcon } from "@heroicons/react/24/outline";
+import { ChatBubbleOvalLeftEllipsisIcon, CheckCircleIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
 
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from '@/components/ui/custom/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/custom/tabs";
 
 import {
   LayoutSlideOverTabs,
   LayoutSlideOverSections,
   useLayoutSlideOverStore,
-} from '@/stores/layout-slide-over-store';
+} from "@/stores/layout-slide-over-store";
 
-import Sponsor from '@/public/icons/sponsor.png';
-import Clipboard from '@/public/icons/clipboard.webp';
-import GreenLink from '@/public/icons/green-link.webp';
-import GreenFb from '@/public/logos/green-fb.webp';
-import GreenTwitter from '@/public/logos/green-twitter.webp';
-import MenuIcon from '@/public/icons/menu.webp';
-import SponsorshipIcon from '@/public/icons/sponsorship.webp';
-import ProfilIcon from '@/public/icons/profil.webp';
-import Filleuls from '@/public/icons/filleuls.webp';
+import Sponsor from "@/public/icons/sponsor.png";
+import Clipboard from "@/public/icons/clipboard.webp";
+import GreenLink from "@/public/icons/green-link.webp";
+import GreenFb from "@/public/logos/green-fb.webp";
+import GreenTwitter from "@/public/logos/green-twitter.webp";
+import MenuIcon from "@/public/icons/menu.webp";
+import SponsorshipIcon from "@/public/icons/sponsorship.webp";
+import ProfilIcon from "@/public/icons/profil.webp";
+import Filleuls from "@/public/icons/filleuls.webp";
 
-import { useProfilesStore } from '@/stores/ProfilesStore';
-import { updateUserProfileByUserId } from '@/services/client/profile-service';
-import { createClient } from '@/lib/supabase/client';
-import { useRouter } from 'next/navigation';
-import { formatDate } from '@/lib/utils';
+import { useProfilesStore } from "@/stores/ProfilesStore";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
+import { formatDate } from "@/lib/utils";
 
 export function TenantSlideOver() {
-  const { tenantSlideOverIsOpen, closeTenantSlideOver, tenantTab } =
-    useLayoutSlideOverStore();
+  const { tenantSlideOverIsOpen, closeTenantSlideOver, tenantTab } = useLayoutSlideOverStore();
 
   function tabToDisplay() {
     if (tenantTab === LayoutSlideOverTabs.NOTIFICATIONS) {
@@ -66,7 +56,7 @@ export function TenantSlideOver() {
           leaveFrom="opacity-100"
           leaveTo="opacity-0"
         >
-          <div className="bg-blackDK/30 fixed inset-0 top-[65px] bg-opacity-75 transition-opacity" />
+          <div className="fixed inset-0 top-[65px] bg-blackDK/30 bg-opacity-75 transition-opacity" />
         </Transition.Child>
 
         <div className="fixed inset-0 top-[65px] overflow-hidden">
@@ -81,9 +71,7 @@ export function TenantSlideOver() {
                 leaveFrom="translate-x-0"
                 leaveTo="translate-x-full"
               >
-                <Dialog.Panel className="pointer-events-auto w-screen max-w-md">
-                  {tabToDisplay()}
-                </Dialog.Panel>
+                <Dialog.Panel className="pointer-events-auto w-screen max-w-md">{tabToDisplay()}</Dialog.Panel>
               </Transition.Child>
             </div>
           </div>
@@ -97,41 +85,32 @@ function NotificationsTab() {
   const { closeTenantSlideOver } = useLayoutSlideOverStore();
   return (
     <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
-      <div
-        className="cursor-pointer border-b py-4"
-        onClick={closeTenantSlideOver}
-      >
+      <div className="cursor-pointer border-b py-4" onClick={closeTenantSlideOver}>
         <div className="flex items-center justify-between px-4">
-          <ArrowLeftIcon className="text-blackDK w-8" />
-          <Dialog.Title className="text-blackDK text-lg font-semibold leading-6 lg:text-xl">
+          <ArrowLeftIcon className="w-8 text-blackDK" />
+          <Dialog.Title className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">
             Mes notifications
           </Dialog.Title>
           <div />
         </div>
       </div>
       <div className="relative mt-6 flex-1">
-        <div className="text-blackDK flex flex-col items-center justify-center border-b px-4 pb-8 text-center sm:px-6">
+        <div className="flex flex-col items-center justify-center border-b px-4 pb-8 text-center text-blackDK sm:px-6">
           <CheckCircleIcon className="w-14 text-[#21B86E]" />
-          <h2 className="text-xl font-semibold lg:text-2xl">
-            Vous êtes à jour !
-          </h2>
+          <h2 className="text-xl font-semibold lg:text-2xl">Vous êtes à jour !</h2>
           <p className="">Aucune notification en attente</p>
         </div>
-        <div className="text-blackDK flex flex-col justify-center space-y-2 border-b px-4 py-4 sm:px-6">
+        <div className="flex flex-col justify-center space-y-2 border-b px-4 py-4 text-blackDK sm:px-6">
           <h2 className="text-md font-semibold lg:text-lg">Rappel:</h2>
-          <p className="text-sm lg:text-base">
-            Informations manquantes pour le transfert de gestion
-          </p>
-          <p className="text-grayDK text-sm lg:text-base">Il y a 1h</p>
+          <p className="text-sm lg:text-base">Informations manquantes pour le transfert de gestion</p>
+          <p className="text-sm text-grayDK lg:text-base">Il y a 1h</p>
         </div>
-        <div className="text-blackDK flex flex-col justify-center space-y-2 border-b px-4 py-4 sm:px-6">
+        <div className="flex flex-col justify-center space-y-2 border-b px-4 py-4 text-blackDK sm:px-6">
           <h2 className="text-md font-semibold lg:text-lg">Rappel:</h2>
-          <p className="text-sm lg:text-base">
-            Informations manquantes pour le transfert de gestion
-          </p>
-          <p className="text-grayDK text-sm lg:text-base">Il y a 1h</p>
+          <p className="text-sm lg:text-base">Informations manquantes pour le transfert de gestion</p>
+          <p className="text-sm text-grayDK lg:text-base">Il y a 1h</p>
         </div>
-        <div className="text-blackDK flex cursor-pointer items-center gap-4 border-b px-4 py-4 text-sm sm:px-6 lg:text-base">
+        <div className="flex cursor-pointer items-center gap-4 border-b px-4 py-4 text-sm text-blackDK sm:px-6 lg:text-base">
           <ChevronDownIcon className="w-6 lg:w-7" />
           <p>Notifications précédentes</p>
         </div>
@@ -144,13 +123,10 @@ function HelpTab() {
   const { closeTenantSlideOver } = useLayoutSlideOverStore();
   return (
     <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
-      <div
-        className="cursor-pointer border-b py-4"
-        onClick={closeTenantSlideOver}
-      >
+      <div className="cursor-pointer border-b py-4" onClick={closeTenantSlideOver}>
         <div className="flex items-center justify-between px-4">
-          <ArrowLeftIcon className="text-blackDK w-8" />
-          <Dialog.Title className="text-blackDK text-lg font-semibold leading-6 lg:text-xl">
+          <ArrowLeftIcon className="w-8 text-blackDK" />
+          <Dialog.Title className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">
             Besoin d'aide ?
           </Dialog.Title>
           <div />
@@ -158,48 +134,43 @@ function HelpTab() {
       </div>
       <div className="relative mt-6 flex h-full flex-col justify-between">
         <div className="">
-          <div className="text-blackDK flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center sm:px-6">
-            <h2 className="text-xl font-semibold lg:text-2xl">
-              Questions fréquentes
-            </h2>
+          <div className="flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center text-blackDK sm:px-6">
+            <h2 className="text-xl font-semibold lg:text-2xl">Questions fréquentes</h2>
             <p className="text-sm lg:text-base">
-              Pour vous aider, nous ajoutons régulièrement les réponses à vos
-              questions les plus fréquentes.
+              Pour vous aider, nous ajoutons régulièrement les réponses à vos questions les plus fréquentes.
             </p>
             <Link
               href="#"
-              className="bg-pinkDK hover:bg-pinkDK w-60 rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:text-white lg:text-base"
+              className="w-60 rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:text-base"
             >
               CONSULTER LA FAQ
             </Link>
           </div>
-          <div className="text-blackDK flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center sm:px-6">
-            <h2 className="text-xl font-semibold lg:text-2xl">
-              Votre service client
-            </h2>
+          <div className="flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center text-blackDK sm:px-6">
+            <h2 className="text-xl font-semibold lg:text-2xl">Votre service client</h2>
             <p className="text-sm lg:text-base">
-              Notre équipe est là pour vous accompagner du lundi au vendredi de
-              9:00 à 22:00 et tout le week-end de 10:00 à 18:00.
+              Notre équipe est là pour vous accompagner du lundi au vendredi de 9:00 à 22:00 et tout le week-end de
+              10:00 à 18:00.
             </p>
             <Link
               href="#"
-              className="bg-pinkDK hover:bg-pinkDK w-60 rounded-full px-4 py-2 text-sm font-semibold text-white transition hover:text-white lg:text-base"
+              className="w-60 rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:text-base"
             >
               OUVRIR LE CHAT
             </Link>
             <a
               href="mailto:support@dreamkeys.fr"
               target="_blank"
-              className="text-blackDK w-60 rounded-full bg-[#EFEFF2] px-4 py-2 text-sm font-semibold transition lg:text-base"
+              className="w-60 rounded-full bg-[#EFEFF2] px-4 py-2 text-sm font-semibold text-blackDK transition lg:text-base"
             >
               support@dreamkeys.fr
             </a>
           </div>
         </div>
 
-        <div className="text-blackDK flex cursor-pointer items-center justify-between gap-4 border-t px-4 py-6 text-lg font-semibold sm:px-6 lg:text-xl">
+        <div className="flex cursor-pointer items-center justify-between gap-4 border-t px-4 py-6 text-lg font-semibold text-blackDK sm:px-6 lg:text-xl">
           <p>Mon gestionnaire</p>
-          <ChatBubbleOvalLeftEllipsisIcon className="text-pinkDK w-9 lg:w-10" />
+          <ChatBubbleOvalLeftEllipsisIcon className="w-9 text-pinkDK lg:w-10" />
         </div>
       </div>
     </div>
@@ -210,21 +181,14 @@ function ProfileTab() {
   const { section } = useLayoutSlideOverStore();
   const [showSponsorshipPage, setShowSponsorshipPage] = useState(false);
 
-  console.log('ProfileTab section: ', section);
+  console.log("ProfileTab section: ", section);
 
   function pageToShow() {
-    if (
-      showSponsorshipPage ||
-      section === LayoutSlideOverSections.SPONSORSHIP
-    ) {
+    if (showSponsorshipPage || section === LayoutSlideOverSections.SPONSORSHIP) {
       return <Sponsorship goBack={() => setShowSponsorshipPage(false)} />;
     }
 
-    return (
-      <HomeProfileTab
-        onShowSponsorshipPageClick={() => setShowSponsorshipPage(true)}
-      />
-    );
+    return <HomeProfileTab onShowSponsorshipPageClick={() => setShowSponsorshipPage(true)} />;
   }
 
   return <>{pageToShow()}</>;
@@ -233,10 +197,7 @@ function ProfileTab() {
 function HomeProfileTab({ onShowSponsorshipPageClick }) {
   const router = useRouter();
   const supabase = createClient();
-  const [userProfile] = useProfilesStore((state) => [
-    state.userProfile,
-    state.fetchUserProfile,
-  ]);
+  const [userProfile] = useProfilesStore((state) => [state.userProfile, state.fetchUserProfile]);
 
   // useEffect(() => {
   //   console.log("HomeProfileTab -> userProfile: ", userProfile);
@@ -248,15 +209,15 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
         userId: userProfile?.profile_id,
         updateParams: {
           ...userProfile,
-          last_active_dashboard: 'owner',
+          last_active_dashboard: "owner",
         },
       });
 
       await supabase.auth.signOut();
 
-      router.push('/');
+      router.push("/");
     } catch (error) {
-      alert('Erreur lors de la mise à jour du dashboard actif');
+      alert("Erreur lors de la mise à jour du dashboard actif");
       console.warn(error);
     }
   }
@@ -266,32 +227,28 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
       <div className="border-b py-8">
         <div className="space-y-4 px-8">
           <span className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-[#FFD6E4]">
-            <span className="text-blackDK text-xl font-semibold leading-none sm:text-2xl md:text-3xl lg:text-4xl">
-              {userProfile?.first_name.charAt(0)}
-              {userProfile?.last_name.charAt(0)}
+            <span className="text-xl font-semibold leading-none text-blackDK sm:text-2xl md:text-3xl lg:text-4xl">
+              {userProfile?.first_name?.charAt(0) && userProfile?.last_name?.charAt(0)
+                ? `${userProfile.first_name.charAt(0)}${userProfile.last_name.charAt(0)}`
+                : "U"}
             </span>
           </span>
           <div className="text-blackDK">
             <p className="text-lg font-semibold md:text-xl lg:text-2xl">
               {userProfile?.first_name} {userProfile?.last_name}
             </p>
-            <p className="lg:text-md">
-              Membre depuis le {formatDate(userProfile?.created_at)}
-            </p>
+            <p className="lg:text-md">Membre depuis le {formatDate(userProfile?.created_at)}</p>
           </div>
         </div>
       </div>
       <div className="relative flex h-full flex-col justify-between">
-        <div className="text-blackDK font-semibold">
+        <div className="font-semibold text-blackDK">
           <div className="text-md lg:text-lg">
             <div className="flex items-center justify-between border-b px-8 py-6">
               <p className="">Mon gestionnaire</p>
-              <ChatBubbleOvalLeftEllipsisIcon className="text-pinkDK w-9 lg:w-10" />
+              <ChatBubbleOvalLeftEllipsisIcon className="w-9 text-pinkDK lg:w-10" />
             </div>
-            <Link
-              href="/user/tenant/partners"
-              className="flex w-full items-center justify-between border-b px-8 py-6"
-            >
+            <Link href="/user/tenant/partners" className="flex w-full items-center justify-between border-b px-8 py-6">
               <p>Nos partenaires</p>
               <Image src={MenuIcon} alt="Menu Icon" className="w-[30px]" />
             </Link>
@@ -301,16 +258,9 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
               onClick={onShowSponsorshipPageClick}
             >
               <p>Mon parrainage</p>
-              <Image
-                src={SponsorshipIcon}
-                alt="Sponsorship Icon"
-                className="w-[40px]"
-              />
+              <Image src={SponsorshipIcon} alt="Sponsorship Icon" className="w-[40px]" />
             </button>
-            <Link
-              href="/user/tenant/edit"
-              className="flex w-full items-center justify-between border-b px-8 py-6"
-            >
+            <Link href="/user/tenant/edit" className="flex w-full items-center justify-between border-b px-8 py-6">
               <p>Mon Profil</p>
               <Image src={ProfilIcon} alt="Profil Icon" className="w-[33px]" />
             </Link>
@@ -325,7 +275,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
 
         <button
           onClick={handleSignOut}
-          className="text-blackDK cursor-pointer gap-4 border-t px-4 py-6 text-center text-lg font-normal uppercase sm:px-6 lg:text-xl"
+          className="cursor-pointer gap-4 border-t px-4 py-6 text-center text-lg font-normal uppercase text-blackDK sm:px-6 lg:text-xl"
         >
           <p>Me Déconnecter</p>
         </button>
@@ -335,22 +285,22 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
 }
 
 function Sponsorship({ goBack }) {
-  const [copySuccess, setCopySuccess] = useState('');
+  const [copySuccess, setCopySuccess] = useState("");
 
   const handleCopyClick = async (textToCopy) => {
     try {
       await navigator.clipboard.writeText(textToCopy);
-      setCopySuccess('Copied!');
+      setCopySuccess("Copied!");
     } catch (err) {
-      setCopySuccess('Failed to copy!');
+      setCopySuccess("Failed to copy!");
     }
   };
   return (
     <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
       <div className="cursor-pointer border-b py-4" onClick={goBack}>
         <div className="flex items-center justify-between px-4">
-          <ArrowLeftIcon className="text-blackDK w-8" />
-          <Dialog.Title className="text-blackDK text-lg font-semibold leading-6 lg:text-xl">
+          <ArrowLeftIcon className="w-8 text-blackDK" />
+          <Dialog.Title className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">
             Mon parrainage
           </Dialog.Title>
           <div />
@@ -361,13 +311,13 @@ function Sponsorship({ goBack }) {
           <TabsList className="w-full rounded-none border-b bg-white p-0 px-10">
             <TabsTrigger
               value="sponsorship"
-              className="lg:text-md text-blackDK data-[state=active]:border-blackDK data-[state=active]:text-blackDK w-full rounded-none border-b-[3px] border-transparent text-sm font-semibold uppercase data-[state=active]:border-b-[3px]"
+              className="lg:text-md w-full rounded-none border-b-[3px] border-transparent text-sm font-semibold uppercase text-blackDK data-[state=active]:border-b-[3px] data-[state=active]:border-blackDK data-[state=active]:text-blackDK"
             >
               Parrainage
             </TabsTrigger>
             <TabsTrigger
               value="referrals"
-              className="lg:text-md text-blackDK data-[state=active]:border-blackDK data-[state=active]:text-blackDK w-full rounded-none border-b-[3px] border-transparent text-sm font-semibold uppercase data-[state=active]:border-b-[3px]"
+              className="lg:text-md w-full rounded-none border-b-[3px] border-transparent text-sm font-semibold uppercase text-blackDK data-[state=active]:border-b-[3px] data-[state=active]:border-blackDK data-[state=active]:text-blackDK"
             >
               Mes filleuls
             </TabsTrigger>
@@ -378,107 +328,73 @@ function Sponsorship({ goBack }) {
                 <div className="relative">
                   <Image src={Sponsor} alt="Sponsor Icon" className="w-20" />
                   <span className="absolute -right-2 -top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E4E3E3]">
-                    <span className="text-[10px] font-medium leading-none text-white">
-                      80€
-                    </span>
+                    <span className="text-[10px] font-medium leading-none text-white">80€</span>
                   </span>
                 </div>
                 <div className="relative">
                   <Image src={Sponsor} alt="Sponsor Icon" className="w-20" />
                   <span className="absolute -right-2 -top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E4E3E3]">
-                    <span className="text-[10px] font-medium leading-none text-white">
-                      80€
-                    </span>
+                    <span className="text-[10px] font-medium leading-none text-white">80€</span>
                   </span>
                 </div>
                 <div className="relative">
                   <Image src={Sponsor} alt="Sponsor Icon" className="w-20" />
                   <span className="absolute -right-2 -top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E4E3E3]">
-                    {' '}
-                    <span className="text-[10px] font-medium leading-none text-white">
-                      80€
-                    </span>
+                    {" "}
+                    <span className="text-[10px] font-medium leading-none text-white">80€</span>
                   </span>
                   <span className="absolute -bottom-2 -right-2 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#04A357]">
-                    <span className="text-[12px] font-medium leading-none text-white">
-                      160€
-                    </span>
+                    <span className="text-[12px] font-medium leading-none text-white">160€</span>
                   </span>
                 </div>
               </div>
-              <div className="text-blackDK border-b pb-10 text-center font-semibold">
+              <div className="border-b pb-10 text-center font-semibold text-blackDK">
                 <h2 className="text-xl lg:text-2xl">400€ OFFERTS</h2>
-                <p className="text-sm lg:text-base">
-                  80€ par filleul et 160€ dès 3 filleuls parrainés
-                </p>
+                <p className="text-sm lg:text-base">80€ par filleul et 160€ dès 3 filleuls parrainés</p>
               </div>
             </div>
             <div className="h-full space-y-10 bg-[#EEF4F4] py-10">
-              <div className="text-blackDK text-center font-semibold">
+              <div className="text-center font-semibold text-blackDK">
                 <h2 className="text-xl lg:text-2xl">POUR VOS FILLEULS</h2>
-                <p className="text-sm lg:text-base">
-                  -80€ sur leur 1ère Gestion
-                </p>
+                <p className="text-sm lg:text-base">-80€ sur leur 1ère Gestion</p>
               </div>
-              <div className="text-blackDK space-y-4 text-center">
+              <div className="space-y-4 text-center text-blackDK">
                 <h2 className="text-xl lg:text-2xl">Partager votre code :</h2>
                 <div
                   className="flex cursor-pointer items-center justify-center gap-2"
-                  onClick={() => handleCopyClick('WILLIAMVTP3')}
+                  onClick={() => handleCopyClick("WILLIAMVTP3")}
                 >
-                  <p className="text-3xl font-semibold lg:text-4xl">
-                    WILLIAMVTP3
-                  </p>
+                  <p className="text-3xl font-semibold lg:text-4xl">WILLIAMVTP3</p>
                   <Image src={Clipboard} alt="Clipboard Icon" className="w-6" />
                 </div>
                 {copySuccess ? (
-                  <p className="text-pinkDK text-center text-lg font-semibold underline">
-                    Copié !
-                  </p>
+                  <p className="text-center text-lg font-semibold text-pinkDK underline">Copié !</p>
                 ) : null}
               </div>
               <div className="flex items-center justify-center gap-5 px-4 lg:gap-10">
-                <Image
-                  src={GreenTwitter}
-                  alt="Green Twitter Logo"
-                  className="w-10 lg:w-12"
-                />
-                <Image
-                  src={GreenFb}
-                  alt="Green Facebook Logo"
-                  className="w-10 lg:w-12"
-                />
-                <Image
-                  src={GreenLink}
-                  alt="Green Copy Link Icon"
-                  className="w-10 lg:w-12"
-                />
+                <Image src={GreenTwitter} alt="Green Twitter Logo" className="w-10 lg:w-12" />
+                <Image src={GreenFb} alt="Green Facebook Logo" className="w-10 lg:w-12" />
+                <Image src={GreenLink} alt="Green Copy Link Icon" className="w-10 lg:w-12" />
               </div>
               <p className="px-4 text-center text-sm lg:text-base">
-                Offre de parrainage valable sans limite de temps. Avantage
-                filleul non cumulable, valable pour toute 1ère Gestion
+                Offre de parrainage valable sans limite de temps. Avantage filleul non cumulable, valable pour toute
+                1ère Gestion
               </p>
             </div>
           </TabsContent>
           <TabsContent value="referrals">
-            {' '}
-            <div className="text-blackDK flex flex-col items-center space-y-10 px-2 py-10">
+            {" "}
+            <div className="flex flex-col items-center space-y-10 px-2 py-10 text-blackDK">
               <div className="rounded-full bg-[#E1E1E1] p-5">
-                <Image
-                  src={Filleuls}
-                  alt="Filleuls Image"
-                  className="m-2 mx-auto w-20"
-                />
+                <Image src={Filleuls} alt="Filleuls Image" className="m-2 mx-auto w-20" />
               </div>
 
-              <p className="text-center text-xl font-semibold lg:text-2xl">
-                Vous n'avez pas encore de filleuls.
-              </p>
+              <p className="text-center text-xl font-semibold lg:text-2xl">Vous n'avez pas encore de filleuls.</p>
 
               <div className="mx-auto">
                 <Link
                   href="#"
-                  className="bg-pinkDK rounded-full px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
+                  className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
                 >
                   Je veux changer les choses
                 </Link>

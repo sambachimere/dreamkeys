@@ -1,35 +1,22 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { Bars3Icon, BellIcon } from '@heroicons/react/24/outline';
+import Link from "next/link";
+import Image from "next/image";
+import { Bars3Icon, BellIcon } from "@heroicons/react/24/outline";
 
-import { AvatarComp } from '@/components/ui/custom/avatar-comp';
+import { AvatarComp } from "@/components/ui/custom/avatar-comp";
 
-import {
-  LayoutSlideOverTabs,
-  useLayoutSlideOverStore,
-} from '@/stores/layout-slide-over-store';
+import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
 
-import Logo from '@/public/logos/logo.png';
-import DreamKeysMapPinLogo from '@/public/logos/dreamkeys-map-pin.svg';
-import HelpIcon from '@/public/icons/help.png';
-import { cn } from '@/lib/utils';
+import Logo from "@/public/logos/logo.png";
+import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
+import HelpIcon from "@/public/icons/help.png";
+import { cn } from "@/lib/utils";
 
-export function TenantHeader({
-  userProfile,
-  setSidebarOpen,
-  openNotificationsTab,
-  openHelpTab,
-  openProfileTab,
-}) {
+export function TenantHeader({ userProfile, setSidebarOpen, openNotificationsTab, openHelpTab, openProfileTab }) {
   const { tenantTab } = useLayoutSlideOverStore();
 
   return (
     <div className="fixed z-50 flex w-full items-center justify-between border-b bg-white px-5">
-      <button
-        type="button"
-        className="-m-2.5 p-2.5 text-gray-700 lg:hidden"
-        onClick={setSidebarOpen}
-      >
+      <button type="button" className="-m-2.5 p-2.5 text-gray-700 lg:hidden" onClick={setSidebarOpen}>
         <span className="sr-only">Open sidebar</span>
         <Bars3Icon className="h-6 w-6" aria-hidden="true" />
       </button>
@@ -43,11 +30,7 @@ export function TenantHeader({
       <div className="flex flex-1 items-stretch justify-center">
         <div className="flex flex-shrink-0 items-center">
           <Link href="/user/owner" className="flex h-8 shrink-0 items-center">
-            <Image
-              src={DreamKeysMapPinLogo}
-              alt="Map Pin Logo DreamKeys"
-              className="w-12 sm:w-16"
-            />
+            <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-12 sm:w-16" />
           </Link>
         </div>
       </div>
@@ -55,36 +38,28 @@ export function TenantHeader({
       <div className="flex items-center gap-2">
         <div
           className={cn(
-            'h-[63px] cursor-pointer border-b-4 border-transparent pt-4 text-black hover:border-blackDK',
-            tenantTab === LayoutSlideOverTabs.NOTIFICATIONS && 'border-blackDK',
+            "h-[63px] cursor-pointer border-b-4 border-transparent pt-4 text-black hover:border-blackDK",
+            tenantTab === LayoutSlideOverTabs.NOTIFICATIONS && "border-blackDK",
           )}
           onClick={openNotificationsTab}
         >
           <span className="sr-only">Voir les notifications</span>
-          <BellIcon
-            className="h-[35px] w-[35px] sm:h-8 sm:w-8 lg:h-9 lg:w-9"
-            aria-hidden="true"
-          />
+          <BellIcon className="h-[35px] w-[35px] sm:h-8 sm:w-8 lg:h-9 lg:w-9" aria-hidden="true" />
         </div>
         <div
           className={cn(
-            'h-[65px] cursor-pointer border-b-4 border-transparent pt-[18px] text-black hover:border-blackDK',
-            tenantTab === LayoutSlideOverTabs.HELP && 'border-blackDK',
+            "h-[65px] cursor-pointer border-b-4 border-transparent pt-[18px] text-black hover:border-blackDK",
+            tenantTab === LayoutSlideOverTabs.HELP && "border-blackDK",
           )}
           onClick={openHelpTab}
         >
           <span className="sr-only">Voir le centre d'aide</span>
-          <Image
-            src={HelpIcon}
-            alt="Help Icon"
-            className="w-[30px] cursor-pointer sm:w-7 lg:w-8"
-            aria-hidden="true"
-          />
+          <Image src={HelpIcon} alt="Help Icon" className="w-[30px] cursor-pointer sm:w-7 lg:w-8" aria-hidden="true" />
         </div>
         <div
           className={cn(
-            'ml-1 h-[63px] cursor-pointer border-b-4 border-transparent pt-[16px] text-black hover:border-blackDK lg:h-[67px]',
-            tenantTab === LayoutSlideOverTabs.PROFILE && 'border-blackDK',
+            "ml-1 h-[63px] cursor-pointer border-b-4 border-transparent pt-[16px] text-black hover:border-blackDK lg:h-[67px]",
+            tenantTab === LayoutSlideOverTabs.PROFILE && "border-blackDK",
           )}
           onClick={openProfileTab}
         >
@@ -92,7 +67,11 @@ export function TenantHeader({
           <AvatarComp
             classnames="h-8 w-8 lg:h-[37px] lg:w-[37px] text-xs text-white"
             avatarFallbackClassnames="bg-pinkDK"
-            initials={`${userProfile?.first_name?.charAt(0)}${userProfile?.last_name?.charAt(0)}`}
+            initials={
+              userProfile?.first_name && userProfile?.last_name
+                ? `${userProfile?.first_name.charAt(0)}${userProfile?.last_name.charAt(0)}`
+                : "U"
+            }
           />
         </div>
       </div>
