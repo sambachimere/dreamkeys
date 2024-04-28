@@ -6,10 +6,16 @@ import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properti
 import { useWebsiteStore } from "@/stores/website-store";
 import { DreamKeysOffer } from "@/types/database/Properties/DreamkeysOffer";
 import { DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 export function OwnerOnboardingProjectStepTwo() {
   const { currentProperty, setCurrentProperty, setIsValidForNextStep } = useOwnerCreatePropertyStore();
+
+  const currentTab = useMemo(() => {
+    return currentProperty.dreamkeys_offer_id?.includes("RENTAL_MANAGEMENT")
+      ? DreamKeysOffers.RENTAL_MANAGEMENT
+      : DreamKeysOffers.RENTAL_ONLY;
+  }, [currentProperty.dreamkeys_offer_id]);
 
   useEffect(() => {
     function validateStep() {
@@ -32,11 +38,14 @@ export function OwnerOnboardingProjectStepTwo() {
   return (
     <div className="mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 pb-32 text-blackDK lg:py-0 lg:pb-0 xl:py-0 2xl:px-0">
       <div className="mb-5 text-center text-3xl font-semibold lg:text-5xl">
-        <h1 className="">Choisissez l'offre qui vous convient</h1>
+        <h1 className="">Choisissez l'offre qui vous conviencdscdst</h1>
+        <p>YOOO</p>
+        {currentTab}
       </div>
 
       <Tabs
-        defaultValue={DreamKeysOffers.RENTAL_ONLY}
+        defaultValue={currentTab}
+        value={currentTab}
         className="flex h-full w-full flex-col items-center justify-start"
       >
         <div className="mb-5 flex w-full items-center justify-center">

@@ -6,6 +6,7 @@ import { OnboardingMandateModal } from "@/components/views/onboarding/owner/mand
 import { OnboardingOwnerStepper } from "@/components/views/onboarding/owner/onboarding-owner-stepper";
 import { cn } from "@/lib/utils";
 import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -14,29 +15,19 @@ export type OnboardingOwnerFooterProps = {};
 export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const [
+  const {
     currentStep, //
     nextStep, //
     previousStep, //
     onboardingOwnerFlattenSteps,
     isValidForNextStep,
     currentProperty,
-    currentProfile,
+    currentDreamkeysOfferTab,
     saveOnboardingData,
     setNextStep,
     setPreviousStep,
-  ] = useOnboardingOwnerStore((state) => [
-    state.currentStep,
-    state.nextStep,
-    state.previousStep,
-    state.onboardingOwnerFlattenSteps,
-    state.isValidForNextStep,
-    state.currentProperty,
-    state.currentProfile,
-    state.saveOnboardingData,
-    state.setNextStep,
-    state.setPreviousStep,
-  ]);
+    setCurrentDreamkeysOfferTab,
+  } = useOnboardingOwnerStore();
 
   const [showMandateModal, setShowMandateModal] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
@@ -106,6 +97,21 @@ export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
 
   function _RenderBackButton() {
     switch (pathname) {
+      // /project
+      case "/onboarding/owner/project/step-2":
+        if (currentDreamkeysOfferTab === DreamKeysOffers.RENTAL_MANAGEMENT) {
+          return (
+            <div className="left max-w-[30%]">
+              <button
+                className="text-base font-bold text-black underline underline-offset-2 hover:text-pinkDK sm:text-xl"
+                onClick={() => setCurrentDreamkeysOfferTab(DreamKeysOffers.RENTAL_ONLY)}
+              >
+                Retour
+              </button>
+            </div>
+          );
+        }
+
       default:
         return (
           <div className="left max-w-[30%]">
@@ -140,14 +146,14 @@ export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
           <div className="right flex min-w-fit flex-col items-center justify-end gap-2 text-white sm:flex-row">
             <Button
               className="min-w-52 text-nowrap rounded-full bg-black px-6 text-sm font-bold hover:bg-black sm:min-w-fit sm:text-lg"
-              // disabled={!isValidForNextStep}
+              disabled={!isValidForNextStep}
               onClick={() => setShowContactModal(true)}
             >
               Contacter un conseiller
             </Button>
             <Button
               className="min-w-52 text-nowrap rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:min-w-fit sm:text-lg"
-              // disabled={!isValidForNextStep}
+              disabled={!isValidForNextStep}
               onClick={() => setShowMandateModal(true)}
             >
               Consulter le mandat
@@ -155,12 +161,27 @@ export function OnboardingOwnerFooter({}: OnboardingOwnerFooterProps) {
           </div>
         );
 
+      // /project
+      case "/onboarding/owner/project/step-2":
+        if (currentDreamkeysOfferTab === DreamKeysOffers.RENTAL_ONLY) {
+          return (
+            <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
+              <Button
+                className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:text-lg"
+                onClick={() => setCurrentDreamkeysOfferTab(DreamKeysOffers.RENTAL_MANAGEMENT)}
+              >
+                Continuer
+              </Button>
+            </div>
+          );
+        }
+
       default:
         return (
           <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
             <Button
               className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:text-lg"
-              // disabled={!isValidForNextStep}
+              disabled={!isValidForNextStep}
               onClick={handleContinue}
             >
               Continuer

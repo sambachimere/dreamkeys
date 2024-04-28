@@ -57,8 +57,8 @@ export function Navbar({ fullWidth = false, userProfile }) {
     }
   }
 
-  function handleLogout() {
-    supabase.auth.signOut();
+  async function handleLogout() {
+    await supabase.auth.signOut();
     window.location.reload();
   }
 

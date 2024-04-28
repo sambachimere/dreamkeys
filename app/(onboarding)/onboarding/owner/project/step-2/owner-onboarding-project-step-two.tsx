@@ -1,17 +1,29 @@
-'use client';
+"use client";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/custom/tabs';
-import { cn } from '@/lib/utils';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { useWebsiteStore } from '@/stores/website-store';
-import { DreamKeysOffer } from '@/types/database/Properties/DreamkeysOffer';
-import { DreamKeysOffers } from '@/types/database/dreamkeys-services-types';
-import { useEffect } from 'react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/custom/tabs";
+import { cn } from "@/lib/utils";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { useWebsiteStore } from "@/stores/website-store";
+import { DreamKeysOffer } from "@/types/database/Properties/DreamkeysOffer";
+import { DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
+import { useEffect, useMemo, useState } from "react";
 
 export function OwnerOnboardingProjectStepTwo() {
-  const { currentProperty, setCurrentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
+  const {
+    currentDreamkeysOfferTab,
+    currentProperty,
+    setCurrentDreamkeysOfferTab,
+    setCurrentProperty,
+    setIsValidForNextStep,
+  } = useOnboardingOwnerStore();
 
   useEffect(() => {
+    setCurrentDreamkeysOfferTab(
+      currentProperty.dreamkeys_offer_id?.includes(DreamKeysOffers.RENTAL_MANAGEMENT)
+        ? DreamKeysOffers.RENTAL_MANAGEMENT
+        : DreamKeysOffers.RENTAL_ONLY,
+    );
+
     function validateStep() {
       if (currentProperty.dreamkeys_offer_id) {
         setIsValidForNextStep(true);
@@ -36,7 +48,8 @@ export function OwnerOnboardingProjectStepTwo() {
       </div>
 
       <Tabs
-        defaultValue={DreamKeysOffers.RENTAL_ONLY}
+        defaultValue={currentDreamkeysOfferTab}
+        value={currentDreamkeysOfferTab}
         className="flex h-full w-full flex-col items-center justify-start"
       >
         <div className="mb-5 flex w-full items-center justify-center">
@@ -44,12 +57,14 @@ export function OwnerOnboardingProjectStepTwo() {
             <TabsTrigger
               className="h-full rounded-full px-8 text-lg font-bold data-[state=active]:bg-pinkDK data-[state=active]:text-white"
               value={DreamKeysOffers.RENTAL_ONLY}
+              onClick={() => setCurrentDreamkeysOfferTab(DreamKeysOffers.RENTAL_ONLY)}
             >
               Mise en location
             </TabsTrigger>
             <TabsTrigger
               className="h-full rounded-full px-8 text-lg font-bold data-[state=active]:bg-pinkDK data-[state=active]:text-white"
               value={DreamKeysOffers.RENTAL_MANAGEMENT}
+              onClick={() => setCurrentDreamkeysOfferTab(DreamKeysOffers.RENTAL_MANAGEMENT)}
             >
               Gestion locative
             </TabsTrigger>
@@ -59,8 +74,8 @@ export function OwnerOnboardingProjectStepTwo() {
         <TabsContent value={DreamKeysOffers.RENTAL_ONLY} className="flex w-full">
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-10">
             <DreamkeysOffer
-              onClickOffer={() => handleOfferSelection('RENTAL_ONLY_STANDARD')}
-              selected={currentProperty.dreamkeys_offer_id === 'RENTAL_ONLY_STANDARD'}
+              onClickOffer={() => handleOfferSelection("RENTAL_ONLY_STANDARD")}
+              selected={currentProperty.dreamkeys_offer_id === "RENTAL_ONLY_STANDARD"}
               percent="75"
               offerName="Mise en location"
               services={
@@ -81,10 +96,10 @@ export function OwnerOnboardingProjectStepTwo() {
               }
             />
             <DreamkeysOffer
-              onClickOffer={() => handleOfferSelection('RENTAL_ONLY_PREMIUM')}
+              onClickOffer={() => handleOfferSelection("RENTAL_ONLY_PREMIUM")}
               premiumFormula
               offerName="Mise en location"
-              selected={currentProperty.dreamkeys_offer_id === 'RENTAL_ONLY_PREMIUM'}
+              selected={currentProperty.dreamkeys_offer_id === "RENTAL_ONLY_PREMIUM"}
               percent="100"
               services={
                 <>
@@ -118,8 +133,8 @@ export function OwnerOnboardingProjectStepTwo() {
         <TabsContent value={DreamKeysOffers.RENTAL_MANAGEMENT} className="flex w-full">
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-10">
             <DreamkeysOffer
-              onClickOffer={() => handleOfferSelection('RENTAL_MANAGEMENT_STANDARD')}
-              selected={currentProperty.dreamkeys_offer_id === 'RENTAL_MANAGEMENT_STANDARD'}
+              onClickOffer={() => handleOfferSelection("RENTAL_MANAGEMENT_STANDARD")}
+              selected={currentProperty.dreamkeys_offer_id === "RENTAL_MANAGEMENT_STANDARD"}
               percent="75"
               offerName="Gestion locative"
               services={
@@ -141,10 +156,10 @@ export function OwnerOnboardingProjectStepTwo() {
               }
             />
             <DreamkeysOffer
-              onClickOffer={() => handleOfferSelection('RENTAL_MANAGEMENT_PREMIUM')}
+              onClickOffer={() => handleOfferSelection("RENTAL_MANAGEMENT_PREMIUM")}
               premiumFormula
               offerName="Gestion locative"
-              selected={currentProperty.dreamkeys_offer_id === 'RENTAL_MANAGEMENT_PREMIUM'}
+              selected={currentProperty.dreamkeys_offer_id === "RENTAL_MANAGEMENT_PREMIUM"}
               percent="100"
               services={
                 <>
@@ -196,8 +211,8 @@ function DreamkeysOffer({
   return (
     <div
       className={cn(
-        'group rounded-[26px] border-[4px] border-transparent hover:border-[4px] hover:border-[#04A357] hover:bg-[#F5FFF9]',
-        selected ? 'border-[4px] border-[#04A357] bg-[#F5FFF9]' : '',
+        "group rounded-[26px] border-[4px] border-transparent hover:border-[4px] hover:border-[#04A357] hover:bg-[#F5FFF9]",
+        selected ? "border-[4px] border-[#04A357] bg-[#F5FFF9]" : "",
       )}
       onClick={onClickOffer}
     >
@@ -207,11 +222,11 @@ function DreamkeysOffer({
             <div className="w-full space-y-3 text-center">
               <p
                 className={cn(
-                  'mx-auto w-full rounded-lg px-2 py-1 font-medium sm:w-fit lg:text-lg',
-                  !premiumFormula ? 'bg-blackDK text-white' : 'bg-[#04A357] text-white',
+                  "mx-auto w-full rounded-lg px-2 py-1 font-medium sm:w-fit lg:text-lg",
+                  !premiumFormula ? "bg-blackDK text-white" : "bg-[#04A357] text-white",
                 )}
               >
-                {!premiumFormula ? 'Standard' : 'Premium'}
+                {!premiumFormula ? "Standard" : "Premium"}
               </p>
               <p className="text-base font-semibold lg:text-2xl">{offerName}</p>
             </div>
@@ -249,7 +264,7 @@ function Service({
   return (
     <div
       className={`items-center gap-5 space-y-2  sm:flex sm:space-y-0 ${classNames} ${
-        premium && !premiumFormula ? 'opacity-20' : 'opacity-100'
+        premium && !premiumFormula ? "opacity-20" : "opacity-100"
       }`}
     >
       {premium ? (
