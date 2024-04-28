@@ -122,14 +122,41 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
           <p className="font-semibold">29 personnes visitent ce logement en ce moment</p>
         </div>
 
-        <Button
-          className="rounded-full border-2 border-black bg-white py-6 text-black hover:bg-white hover:invert"
-          onClick={handleVirtualVisitClick}
-        >
-          <Image src="/logos/properties/360-logo.png" alt="Visite virtuelle" width={30} height={30} className="mr-2" />
-          <p className="mx-4 text-lg font-semibold">Visite Virtuelle</p>
-        </Button>
-        <p className="mt-1 text-[10px]">Une visite comme vous n’avez jamais vu auparavent</p>
+        {selectedProperty.property_virtual_visits.length > 0 ? (
+          <>
+            <Button
+              className="rounded-full border-2 border-black bg-white py-6 text-black hover:bg-white hover:invert"
+              onClick={handleVirtualVisitClick}
+            >
+              <Image
+                src="/logos/properties/360-logo.png"
+                alt="Visite virtuelle"
+                width={30}
+                height={30}
+                className="mr-2"
+              />
+              <p className="mx-4 text-lg font-semibold">Visite Virtuelle</p>
+            </Button>
+            <p className="mt-1 text-[10px]">Une visite comme vous n’avez jamais vu auparavent</p>
+          </>
+        ) : (
+          <>
+            <Button
+              className="rounded-full border-2 border-black bg-white py-6 text-black hover:bg-white hover:invert"
+              disabled
+            >
+              <Image
+                src="/logos/properties/360-logo.png"
+                alt="Visite virtuelle"
+                width={30}
+                height={30}
+                className="mr-2"
+              />
+              <p className="mx-4 text-lg font-semibold">Visite Virtuelle</p>
+            </Button>
+            <p className="mt-1 text-[10px]">La visite virtuelle n'est pas encore disponible pour ce bien</p>
+          </>
+        )}
       </div>
     </div>
   );
