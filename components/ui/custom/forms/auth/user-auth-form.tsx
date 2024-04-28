@@ -63,6 +63,9 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
+      options: {
+        redirectTo: `${location.origin}/auth/callback`,
+      },
     });
 
     if (error) {
