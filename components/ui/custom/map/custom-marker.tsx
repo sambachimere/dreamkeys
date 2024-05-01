@@ -72,7 +72,7 @@ export function MarkerPropertyDetails({ property, showPhotos = false }: MarkerPr
   const { t } = useTranslation();
 
   return (
-    <div className="">
+    <div className="h-fit">
       <div className="absolute bottom-4 left-0 flex h-[30px] w-[70px] -translate-x-1/2 -translate-y-full items-center justify-center">
         <div
           className={classNames(
@@ -92,7 +92,9 @@ export function MarkerPropertyDetails({ property, showPhotos = false }: MarkerPr
           )}
 
           <div className="flex h-full w-full flex-col justify-between px-3 py-2">
-            <h4 className="text-darkGrayDK">{property.address}</h4>
+            <header className="h-full">
+              <h4 className="font-semibold text-darkGrayDK">{property.address}</h4>
+            </header>
             <div>
               <p className="font-semibold text-pinkDK">
                 {property.rent}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²

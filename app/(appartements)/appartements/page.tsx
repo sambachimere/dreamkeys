@@ -1,30 +1,25 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Squares2X2Icon, XCircleIcon } from '@heroicons/react/20/solid';
-import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
-import { Button } from '@/components/ui/button';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
-import { RangeForm } from '@/components/ui/custom/forms/range-form';
-import { MultipleChoiceForm } from '@/components/ui/custom/forms/multiple-choice-form';
-import { useAppartmentsMapStore } from '@/stores/AppartementsMapStore';
-import { PropertyFurnitures } from '@/types/database/Properties/PropertyFurnitures';
-import { Lookup } from '@/types/lib/HERE/lookup';
-import { LatLngBounds } from '@/types/core/map/lat-lng-bounds';
-import { classNames } from '@/lib/classNames';
-import { AppartmentList } from '@/components/views/appartments/appartment-list';
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Squares2X2Icon, XCircleIcon } from "@heroicons/react/20/solid";
+import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
+import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { RangeForm } from "@/components/ui/custom/forms/range-form";
+import { MultipleChoiceForm } from "@/components/ui/custom/forms/multiple-choice-form";
+import { useAppartmentsMapStore } from "@/stores/AppartementsMapStore";
+import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
+import { Lookup } from "@/types/lib/HERE/lookup";
+import { LatLngBounds } from "@/types/core/map/lat-lng-bounds";
+import { classNames } from "@/lib/classNames";
+import { AppartmentList } from "@/components/views/appartments/appartment-list";
 
 // FOR PRODUCTION BUILDS
-import dynamic from 'next/dynamic';
-const AppartmentMap = dynamic(
-  () => import('@/components/views/appartments/appartment-map'),
-  { ssr: false },
-);
+import dynamic from "next/dynamic";
+import { useRouter, useSearchParams } from "next/navigation";
+import useQueryParams from "@/hooks/useQueryParams";
+const AppartmentMap = dynamic(() => import("@/components/views/appartments/appartment-map"), { ssr: false });
 
 // FOR DEV - To prevent MapContainer is already initialized error on hot reload
 // import AppartmentMap from "@/components/Appartments/AppartmentMap";
@@ -33,7 +28,7 @@ const DEFAULT_POSITION = { lat: 48.85717, lng: 2.3414 };
 
 export default function AppartmentPage() {
   const { t } = useTranslation();
-  const [
+  const {
     lookupPosition, // The position of the last lookup, used to center the map (AppartmentMap) via defaultPosition prop with useEffect
     mapBounds,
     properties,
@@ -42,18 +37,35 @@ export default function AppartmentPage() {
     setMapBounds,
     setFilters,
     fetchPropertiesByCoordinates,
-  ] = useAppartmentsMapStore((state) => [
-    state.lookupPosition,
-    state.mapBounds,
-    state.properties,
-    state.filters,
-    state.setLookupPosition,
-    state.setMapBounds,
-    state.setFilters,
-    state.fetchPropertiesByCoordinates,
-  ]);
-
+  } = useAppartmentsMapStore();
+  const { queryParamsObject, updateQueryParams } = useQueryParams();
   const [showList, setShowList] = useState(true);
+
+  useEffect(() => {
+    async function initAppartmentsMapStoreFromQueryParams() {
+      const rentMin = queryParamsObject["rentMin"];
+      const rentMax = queryParamsObject["rentMax"];
+      const surfaceMin = queryParamsObject["surfaceMin"];
+      const surfaceMax = queryParamsObject["surfaceMax"];
+      const furnitures = queryParamsObject["furnitures"]?.split(",") || [];
+      const nbRooms = queryParamsObject["nbRooms"]?.split(",") || [];
+
+      setFilters({
+        ...filters,
+        rent: {
+          min: Number(rentMin) || null,
+          max: Number(rentMax) || null,
+        },
+        surface: {
+          min: Number(surfaceMin) || null,
+          max: Number(surfaceMax) || null,
+        },
+        furnitures,
+        nbRooms,
+      });
+    }
+    initAppartmentsMapStoreFromQueryParams();
+  }, [queryParamsObject]);
 
   useEffect(() => {
     setLookupPosition({ ...DEFAULT_POSITION });
@@ -61,12 +73,12 @@ export default function AppartmentPage() {
   }, []);
 
   useEffect(() => {
-    console.log('map bounds or filters changed', { mapBounds, filters });
+    console.log("map bounds or filters changed", { mapBounds, filters });
     fetchProperties();
   }, [mapBounds, filters]);
 
   async function fetchProperties() {
-    console.log('fetchProperties', {
+    console.log("fetchProperties", {
       lookupPosition,
       mapBounds,
     });
@@ -99,17 +111,17 @@ export default function AppartmentPage() {
   return (
     <div className="flex h-[calc(100vh-64px)] w-full flex-col">
       <div className="sticky top-0 z-50 flex flex-wrap items-center gap-4 border bg-white p-4">
-        <GeoSearch onLookupResult={handleLookupResult} />
+        <GeoSearch defaultValue={queryParamsObject["locationQuery"]} onLookupResult={handleLookupResult} />
 
         <div className="flex flex-wrap gap-2">
           <Popover>
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  'hover:border-greenDK hover:text-greenDK cursor-pointer rounded-full border px-4 py-2',
+                  "cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK",
                   filters.rent.min === null && filters.rent.max === null
-                    ? 'border-dashed border-gray-400'
-                    : 'border-greenDK text-greenDK border font-bold',
+                    ? "border-dashed border-gray-400"
+                    : "border border-greenDK font-bold text-greenDK",
                 )}
               >
                 {filters.rent.min === null && filters.rent.max === null ? (
@@ -131,7 +143,7 @@ export default function AppartmentPage() {
                         });
                       }}
                     >
-                      <XCircleIcon className="text-greenDK h-4 w-4 hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -140,13 +152,13 @@ export default function AppartmentPage() {
             <PopoverContent className="w-96 sm:w-[390px]">
               <RangeForm
                 labels={{
-                  title: 'Quel est votre budget ?',
-                  min: '€ Min',
-                  max: '€ Max',
+                  title: "Quel est votre budget ?",
+                  min: "€ Min",
+                  max: "€ Max",
                 }}
                 values={[filters.rent.min, filters.rent.max]}
                 onValueSubmit={(values) => {
-                  console.log('rent RangeForm values', values);
+                  console.log("rent RangeForm values", values);
                   setFilters({
                     ...filters,
                     rent: {
@@ -154,6 +166,11 @@ export default function AppartmentPage() {
                       max: values[1],
                     },
                   });
+                  if (values[0] || values[1]) {
+                    updateQueryParams({ rentMin: String(values[0]), rentMax: String(values[1]) });
+                  } else {
+                    updateQueryParams({ rentMin: null });
+                  }
                 }}
               />
             </PopoverContent>
@@ -163,14 +180,13 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  'hover:border-greenDK hover:text-greenDK cursor-pointer rounded-full border px-4 py-2',
+                  "cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK",
                   filters.surface.min === null && filters.surface.max === null
-                    ? 'border-dashed border-gray-400'
-                    : 'border-greenDK text-greenDK border font-bold',
+                    ? "border-dashed border-gray-400"
+                    : "border border-greenDK font-bold text-greenDK",
                 )}
               >
-                {filters.surface.min === null &&
-                filters.surface.max === null ? (
+                {filters.surface.min === null && filters.surface.max === null ? (
                   <div className="flex items-center gap-2">
                     <svg
                       className="h-4 w-4  hover:text-green-400"
@@ -203,7 +219,7 @@ export default function AppartmentPage() {
                         });
                       }}
                     >
-                      <XCircleIcon className="text-greenDK h-4 w-4 hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -212,15 +228,15 @@ export default function AppartmentPage() {
             <PopoverContent className="w-96 sm:w-[430px]">
               <RangeForm
                 labels={{
-                  title: 'Quelle surface souhaitez-vous?',
-                  min: 'm² min',
-                  max: 'm² min',
+                  title: "Quelle surface souhaitez-vous?",
+                  min: "m² min",
+                  max: "m² min",
                 }}
                 min={0}
                 max={500}
                 values={[filters.surface.min, filters.surface.max]}
                 onValueSubmit={(values) => {
-                  console.log('Surface RangeForm values', values);
+                  console.log("Surface RangeForm values", values);
                   setFilters({
                     ...filters,
                     surface: {
@@ -228,6 +244,7 @@ export default function AppartmentPage() {
                       max: values[1],
                     },
                   });
+                  updateQueryParams({ surfaceMin: String(values[0]), surfaceMax: String(values[1]) });
                 }}
               />
             </PopoverContent>
@@ -237,10 +254,10 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  'hover:border-greenDK hover:text-greenDK cursor-pointer rounded-full border px-4 py-2',
+                  "cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK",
                   filters.furnitures.length <= 0
-                    ? 'border-dashed border-gray-400'
-                    : 'border-greenDK text-greenDK border font-bold',
+                    ? "border-dashed border-gray-400"
+                    : "border border-greenDK font-bold text-greenDK",
                 )}
               >
                 {filters.furnitures.length <= 0 ? (
@@ -262,12 +279,7 @@ export default function AppartmentPage() {
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <p>
-                      🪑{' '}
-                      {filters.furnitures
-                        .map((hasFurnitureString) => t(hasFurnitureString))
-                        .join(', ')}
-                    </p>
+                    <p>🪑 {filters.furnitures.map((hasFurnitureString) => t(hasFurnitureString)).join(", ")}</p>
                     <button
                       className="text-sm font-light"
                       onClick={() => {
@@ -277,7 +289,7 @@ export default function AppartmentPage() {
                         });
                       }}
                     >
-                      <XCircleIcon className="text-greenDK h-4 w-4 hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -285,7 +297,7 @@ export default function AppartmentPage() {
             </PopoverTrigger>
             <PopoverContent className="w-96">
               <MultipleChoiceForm
-                labels={{ title: 'Combien de pièces ?' }}
+                labels={{ title: "Combien de pièces ?" }}
                 choices={[
                   {
                     label: t(PropertyFurnitures.FURNISHED),
@@ -298,12 +310,13 @@ export default function AppartmentPage() {
                 ]}
                 defaultChoices={filters.nbRooms}
                 onValueSubmit={(values) => {
-                  console.log('hasFurniture onValueSubmit', values);
+                  console.log("hasFurniture onValueSubmit", values);
 
                   setFilters({
                     ...filters,
                     furnitures: values,
                   });
+                  updateQueryParams({ furnitures: values?.join(",") || null });
                 }}
               />
             </PopoverContent>
@@ -313,10 +326,10 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  'hover:border-greenDK hover:text-greenDK hidden cursor-pointer rounded-full border px-4 py-2 sm:block',
+                  "hidden cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK sm:block",
                   filters.nbRooms.length <= 0
-                    ? 'border-dashed border-gray-400'
-                    : 'border-greenDK text-greenDK border font-bold',
+                    ? "border-dashed border-gray-400"
+                    : "border border-greenDK font-bold text-greenDK",
                 )}
               >
                 {filters.nbRooms.length <= 0 ? (
@@ -326,7 +339,7 @@ export default function AppartmentPage() {
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
-                    <p>🧱 {filters.nbRooms.join(', ')} pièces</p>
+                    <p>🧱 {filters.nbRooms.join(", ")} pièces</p>
                     <button
                       className="text-sm font-light"
                       onClick={() => {
@@ -336,7 +349,7 @@ export default function AppartmentPage() {
                         });
                       }}
                     >
-                      <XCircleIcon className="text-greenDK h-4 w-4 hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -344,22 +357,23 @@ export default function AppartmentPage() {
             </PopoverTrigger>
             <PopoverContent className="w-96">
               <MultipleChoiceForm
-                labels={{ title: 'Combien de pièces ?' }}
+                labels={{ title: "Combien de pièces ?" }}
                 choices={[
-                  { label: 'studio', value: 'studio' },
-                  { value: '1' },
-                  { value: '2' },
-                  { value: '3' },
-                  { value: '4' },
-                  { value: '5+' },
+                  { label: "studio", value: "studio" },
+                  { value: "1" },
+                  { value: "2" },
+                  { value: "3" },
+                  { value: "4" },
+                  { value: "5+" },
                 ]}
                 defaultChoices={filters.nbRooms}
                 onValueSubmit={(values) => {
-                  console.log('nbRooms onValueSubmit', values);
+                  console.log("nbRooms onValueSubmit", values);
                   setFilters({
                     ...filters,
                     nbRooms: values,
                   });
+                  updateQueryParams({ nbRooms: values?.join(",") || null });
                 }}
               />
             </PopoverContent>
@@ -389,8 +403,8 @@ export default function AppartmentPage() {
       <div className="relative flex h-full w-full">
         <div
           className={classNames(
-            'absolute z-10 h-full w-full lg:relative', //
-            showList ? '' : 'hidden lg:block',
+            "absolute z-10 h-full w-full lg:relative", //
+            showList ? "" : "hidden lg:block",
           )}
         >
           <AppartmentList properties={properties} />
@@ -398,28 +412,18 @@ export default function AppartmentPage() {
 
         <div className="fixed bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center lg:hidden">
           {showList ? (
-            <Button
-              className="bg-greenDK font-bold"
-              onClick={(e) => setShowList((curr) => !curr)}
-            >
+            <Button className="bg-greenDK font-bold" onClick={(e) => setShowList((curr) => !curr)}>
               Afficher la carte
             </Button>
           ) : (
-            <Button
-              className="bg-greenDK font-bold"
-              onClick={(e) => setShowList((curr) => !curr)}
-            >
+            <Button className="bg-greenDK font-bold" onClick={(e) => setShowList((curr) => !curr)}>
               Afficher la liste
             </Button>
           )}
         </div>
 
         <div className="z-0 w-full">
-          <AppartmentMap
-            properties={properties}
-            defaultPosition={lookupPosition}
-            onMoveEnd={handleOnMoveEnd}
-          />
+          <AppartmentMap properties={properties} defaultPosition={lookupPosition} onMoveEnd={handleOnMoveEnd} />
         </div>
       </div>
     </div>

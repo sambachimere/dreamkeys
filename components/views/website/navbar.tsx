@@ -62,8 +62,6 @@ export function Navbar({ fullWidth = false, userProfile }) {
     window.location.reload();
   }
 
-  console.log("Navbar -> userProfile: ", userProfile);
-
   return (
     <>
       <Disclosure as="nav" className="fixed top-0 z-50 h-header w-full bg-white drop-shadow-sm">
