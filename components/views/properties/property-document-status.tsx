@@ -51,7 +51,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   const _DocumentStatusBadge = () => {
     if ((documentStatusCounts[DocumentStatus.MISSING] || 0) > 0) {
       return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
+        <div className="flex h-fit w-fit min-w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <ExclamationCircleIcon className="h-6" />
           <p>Incomplet</p>
         </div>
@@ -80,7 +80,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   };
 
   return (
-    <div className="flex flex-col justify-between sm:w-1/2">
+    <div className="flex flex-col justify-between">
       <div className="flex items-center justify-between">
         <p className="font-semibold">Statut du dossier</p>
         <_DocumentStatusBadge />

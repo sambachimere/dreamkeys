@@ -6,7 +6,7 @@ import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-st
 import { useWebsiteStore } from "@/stores/website-store";
 import { DreamKeysOffer } from "@/types/database/Properties/DreamkeysOffer";
 import { DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 
 export function OwnerOnboardingProjectStepTwo() {
   const {

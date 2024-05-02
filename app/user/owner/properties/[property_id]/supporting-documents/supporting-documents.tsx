@@ -429,7 +429,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
 
     return (
       // <div className={classNames("grid grid-cols-5 gap-4")}>
-      <div className={classNames("flex justify-between gap-4 overflow-x-auto")}>
+      <div className={classNames("w-full flex justify-between gap-4 overflow-x-auto")}>
         {_groupedDocumentsStatus.map((group, index) => (
           <div key={`grouped-document-status-${group.title}`} className="flex w-full min-w-28 flex-col sm:min-w-40">
             <div
@@ -769,7 +769,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
-        className="sm:h-38 grid w-10 gap-8 border-b p-4 sm:grid-cols-[2fr_5fr_1fr_1fr]"
+        className="sm:h-38 grid w-full gap-8 border-b p-4 sm:grid-cols-[2fr_5fr_1fr_1fr]"
       >
         {/* File image */}
         {displayDocumentUploader() ? (
@@ -1012,7 +1012,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         </h3>
       </div>
 
-      <div className="rounded-md shadow-shadowDK">
+      <div className="files-table rounded-md shadow-shadowDK">
         <header className="hidden grid-cols-[2fr_5fr_1fr_1fr] gap-8 border-b bg-gray-100 p-4 sm:grid">
           <h3>Fichier</h3>
           <h3>Détails</h3>

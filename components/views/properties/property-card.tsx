@@ -26,6 +26,7 @@ import { formatDate } from "@/lib/utils";
 import ProprietyCreationInProgress from "@/public/images/propriety-creation-in-progress.png";
 import { Profiles } from "@/services/client/profile-service";
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
+import { MandateMetadata } from "@/types/database/profiles/mandata-metadata";
 
 export type PropertyCardProps = {
   property: PropertiesWithAllRelations;
@@ -33,39 +34,39 @@ export type PropertyCardProps = {
 };
 export function PropertyCard({ property, profile }: PropertyCardProps) {
   console.log("PropertyCard -> property: ", property);
+  const mandateHasBeenSigned = (property.mandates?.[0]?.mandate_metadata as MandateMetadata)?.is_document_signed;
+
   const [infosStatus, setInfosStatus] = useState<InfosStatus>({
     documents: false,
     medias: false,
   });
   const [validatedApplication, setValidatedApplication] = useState(null);
-  const [mandateHasBeenSigned, setMandateHasBeenSigned] = useState(null);
+  // const [mandateHasBeenSigned, setMandateHasBeenSigned] = useState(null);
 
-  useEffect(() => {
-    // console.log("property", property);
-    getCurrentPropertyInfoStatus(property);
-    getValidatedApplication();
+  // useEffect(() => {
+  //   // console.log("property", property);
+  //   getCurrentPropertyInfoStatus(property);
+  //   getValidatedApplication();
 
-    const fetchLastUnsignedMandate = async () => {
-      const lastUnsignedMandate = await getProfileLastUnsignedMandate({
-        profileId: profile.profile_id,
-        lastProfileMandateId: profile.last_mandate_id,
-      });
-      console.log("PropertyCard -> lastUnsignedMandate", lastUnsignedMandate);
+  //   const fetchLastUnsignedMandate = async () => {
+  //     const lastUnsignedMandate = await getProfileLastUnsignedMandate({
+  //       profileId: profile.profile_id,
+  //       lastProfileMandateId: profile.last_mandate_id,
+  //     });
 
-      if (!lastUnsignedMandate) return;
+  //     if (!lastUnsignedMandate) return;
 
-      console.log("Property id : ", property.mandate_id);
-      console.log("lastUnsignedMandate.id : ", lastUnsignedMandate.id);
-      if (lastUnsignedMandate.id === property.mandate_id) {
-        setMandateHasBeenSigned(false);
-        return;
-      }
-      setMandateHasBeenSigned(true);
-      return;
-    };
+  //     if (lastUnsignedMandate.id === property.mandate_id) {
+  //       setMandateHasBeenSigned(false);
+  //       return;
+  //     }
+  //     setMandateHasBeenSigned(true);
 
-    fetchLastUnsignedMandate();
-  }, [property]);
+  //     return;
+  //   };
+
+  //   fetchLastUnsignedMandate();
+  // }, [property]);
 
   // const lastUnsignedMandate = await getProfileLastUnsignedMandate({
   //   profileId: profile.profile_id,
@@ -89,6 +90,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
   }
 
   function linkRedirection() {
+    const _mandateHasBeenSigned = (property.mandates?.[0]?.mandate_metadata as MandateMetadata)?.is_document_signed;
     if (mandateHasBeenSigned === true) {
       return `/user/owner/properties/${property.property_id}`;
     } else {

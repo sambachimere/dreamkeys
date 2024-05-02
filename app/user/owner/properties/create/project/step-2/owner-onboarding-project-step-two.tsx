@@ -9,13 +9,13 @@ import { DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
 import { useEffect, useMemo } from "react";
 
 export function OwnerOnboardingProjectStepTwo() {
-  const { currentProperty, setCurrentProperty, setIsValidForNextStep } = useOwnerCreatePropertyStore();
-
-  const currentTab = useMemo(() => {
-    return currentProperty.dreamkeys_offer_id?.includes("RENTAL_MANAGEMENT")
-      ? DreamKeysOffers.RENTAL_MANAGEMENT
-      : DreamKeysOffers.RENTAL_ONLY;
-  }, [currentProperty.dreamkeys_offer_id]);
+  const {
+    currentDreamkeysOfferTab,
+    currentProperty,
+    setCurrentDreamkeysOfferTab,
+    setCurrentProperty,
+    setIsValidForNextStep,
+  } = useOwnerCreatePropertyStore();
 
   useEffect(() => {
     function validateStep() {
@@ -38,14 +38,12 @@ export function OwnerOnboardingProjectStepTwo() {
   return (
     <div className="mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 pb-32 text-blackDK lg:py-0 lg:pb-0 xl:py-0 2xl:px-0">
       <div className="mb-5 text-center text-3xl font-semibold lg:text-5xl">
-        <h1 className="">Choisissez l'offre qui vous conviencdscdst</h1>
-        <p>YOOO</p>
-        {currentTab}
+        <h1 className="">Choisissez l'offre qui vous convient</h1>
       </div>
 
       <Tabs
-        defaultValue={currentTab}
-        value={currentTab}
+        defaultValue={currentDreamkeysOfferTab}
+        value={currentDreamkeysOfferTab}
         className="flex h-full w-full flex-col items-center justify-start"
       >
         <div className="mb-5 flex w-full items-center justify-center">
@@ -53,12 +51,14 @@ export function OwnerOnboardingProjectStepTwo() {
             <TabsTrigger
               className="h-full rounded-full px-8 text-lg font-bold data-[state=active]:bg-pinkDK data-[state=active]:text-white"
               value={DreamKeysOffers.RENTAL_ONLY}
+              onClick={() => setCurrentDreamkeysOfferTab(DreamKeysOffers.RENTAL_ONLY)}
             >
               Mise en location
             </TabsTrigger>
             <TabsTrigger
               className="h-full rounded-full px-8 text-lg font-bold data-[state=active]:bg-pinkDK data-[state=active]:text-white"
               value={DreamKeysOffers.RENTAL_MANAGEMENT}
+              onClick={() => setCurrentDreamkeysOfferTab(DreamKeysOffers.RENTAL_MANAGEMENT)}
             >
               Gestion locative
             </TabsTrigger>

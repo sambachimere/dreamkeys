@@ -9,9 +9,12 @@ import { Applications } from "./application-service";
 import { TenantFiles } from "./tenantfile-service";
 import { Tenants } from "./tenant-service";
 import { PropertiesDocuments } from "./properties-documents-service";
+import { Mandates } from "@/services/client/mandate-service";
 
 export type Properties = Database["public"]["Tables"]["properties"];
 export type PropertiesWithAllRelations = Properties["Row"] & {
+  /** owner's profile */
+  profiles?: Profiles["Row"];
   properties_documents?: PropertiesDocuments["Row"][];
   applications?: (Applications["Row"] & {
     tenant_files?: TenantFiles["Row"] & {
@@ -21,7 +24,22 @@ export type PropertiesWithAllRelations = Properties["Row"] & {
       })[];
     };
   })[];
+  mandates?: Mandates["Row"][];
 };
+
+const SELECT_PROPERTIES_WITH_ALL_RELATIONS = `
+  *
+  , properties_documents(*)
+  , applications(*,
+      tenant_files(*,
+        profiles(*),
+        tenants(*,
+          guarantors(*)
+        )
+      )
+    )
+  , mandates(*)
+`;
 
 export async function getFeaturedProperties() {
   const supabase = createClient();
@@ -125,20 +143,7 @@ export async function getUserPropertiesWithAllRelations(params: { userId: Proper
 
   const { data, error, status } = await supabase //
     .from("properties")
-    .select(
-      `
-        *
-        , properties_documents(*)
-        , applications(*,
-            tenant_files(*,
-              profiles(*),
-              tenants(*,
-                guarantors(*)
-              )
-            )
-          )
-      `,
-    )
+    .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
     .match({ owner_id: params.userId })
     .order("created_at", { ascending: false });
 
@@ -163,20 +168,7 @@ export async function getUserPropertyByIdWithAllRelations(params: {
 
   const { data, error, status } = await supabase //
     .from("properties")
-    .select(
-      `
-        *
-        , properties_documents(*)
-        , applications(*,
-            tenant_files(*,
-              profiles(*),
-              tenants(*,
-                guarantors(*)
-              )
-            )
-          )
-      `,
-    )
+    .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
     .match({
       owner_id: params.userId,
       property_id: params.propertyId,

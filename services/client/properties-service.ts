@@ -13,6 +13,7 @@ import { generatePropertySlug } from "@/lib/utils";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
 import { PropertyPhoto } from "@/types/database/Properties/property-medias/PropertyPhoto";
+import { Mandates } from "@/services/client/mandate-service";
 
 const supabase = createClient();
 
@@ -31,7 +32,22 @@ export type PropertiesWithAllRelations = Properties["Row"] & {
       })[];
     };
   })[];
+  mandates?: Mandates["Row"][];
 };
+
+const SELECT_PROPERTIES_WITH_ALL_RELATIONS = `
+  *
+  , properties_documents(*)
+  , applications(*,
+      tenant_files(*,
+        profiles(*),
+        tenants(*,
+          guarantors(*)
+        )
+      )
+    )
+  , mandates(*)
+`;
 
 export async function getAllProperties() {
   const { data, error, status } = await supabase //
@@ -148,20 +164,7 @@ export async function getUserPropertiesWithAllRelations(params: { userId: string
 
   const { data, error, status } = await supabase //
     .from("properties")
-    .select(
-      `
-        *
-        , properties_documents(*)
-        , applications(*,
-            tenant_files(*,
-              profiles(*),
-              tenants(*,
-                guarantors(*)
-              )
-            )
-          )
-      `,
-    )
+    .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
     .eq("owner_id", params.userId)
     .order("created_at", { ascending: false });
 
@@ -183,20 +186,7 @@ export async function getUserPropertiesByIdWithAllRelations(params: {
 
   const { data, error, status } = await supabase //
     .from("properties")
-    .select(
-      `
-        *
-        , properties_documents(*)
-        , applications(*,
-            tenant_files(*,
-              profiles(*),
-              tenants(*,
-                guarantors(*)
-              )
-            )
-          )
-      `,
-    )
+    .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
     .match({
       owner_id: params.userId,
       property_id: params.propertyId,
@@ -524,20 +514,7 @@ export async function getUserPropertiesByIdWithAllRelationsAdmin(params: {
 }) {
   const { data, error, status } = await supabase //
     .from("properties")
-    .select(
-      `
-        *
-        , properties_documents(*)
-        , applications(*,
-            tenant_files(*,
-              profiles(*),
-              tenants(*,
-                guarantors(*)
-              )
-            )
-          )
-      `,
-    )
+    .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
     .eq("property_id", params.propertyId)
     .single();
 

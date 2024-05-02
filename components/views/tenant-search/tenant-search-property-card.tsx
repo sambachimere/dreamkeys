@@ -79,8 +79,10 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
             </p>
           </div>
 
-          <Link href={`${pathname}/${property.property_id}`}>
-            <Button className="bg-pinkDK text-sm font-semibold hover:bg-pinkDK">Sélectionner le locataire</Button>
+          <Link className="w-full sm:w-fit" href={`${pathname}/${property.property_id}`}>
+            <Button className="w-full bg-pinkDK text-sm font-semibold hover:bg-pinkDK sm:w-fit">
+              Sélectionner le locataire
+            </Button>
           </Link>
         </div>
       );
@@ -95,12 +97,12 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
   };
 
   return (
-    <div className="tenant-search-property-card grid grid-cols-[3fr_auto_2fr] items-center rounded-xl bg-cardLightGrayDK p-4">
-      <div className="tenant-search-property-details grid grid-cols-2 items-center gap-8">
-        <div className="property-photo-container h-full w-full">
+    <div className="tenant-search-property-card grid grid-cols-1 rounded-xl bg-cardLightGrayDK p-4 sm:items-center md:grid-cols-[3fr_auto_2fr]">
+      <div className="tenant-search-property-details grid grid-cols-1 items-center gap-0 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-8">
+        <div className="property-photo-container flex h-full w-full">
           <Link href={`/user/owner/properties/${property.property_id}`}>
             <img
-              className="aspect-square h-full w-full max-w-72 rounded-xl object-cover"
+              className="w-full rounded-xl object-cover sm:h-full sm:max-w-72"
               src={propertyPhotos?.[0]?.url}
               alt={property.webpage_title}
             />
@@ -135,18 +137,18 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
             </div>
           </div>
 
-          <footer className="">
+          <footer className="w-full">
             <Link href={`/user/owner/properties/${property.property_id}`}>
-              <Button className="bg-gray-700 font-bold hover:bg-pinkDK">Voir mon logement</Button>
+              <Button className="w-full bg-gray-700 font-bold hover:bg-pinkDK sm:w-fit">Voir mon logement</Button>
             </Link>
           </footer>
         </div>
       </div>
 
-      <div className="separator mx-8 my-4 h-[90%] w-[1px] bg-black"></div>
+      <div className="separator h-[1px] w-full bg-black sm:my-4 md:mx-8 md:h-[90%] md:w-[1px]"></div>
 
-      <div className="tenant-search-property-status flex h-full flex-col items-center justify-start py-4">
-        <header className="">
+      <div className="tenant-search-property-status flex h-full flex-col items-center justify-start md:py-4">
+        <header className="mb-4 mt-4 sm:mb-4 sm:mt-0">
           <p className="property-address text-lg font-semibold">Status du logement</p>
         </header>
 

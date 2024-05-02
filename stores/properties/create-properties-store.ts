@@ -16,6 +16,7 @@ import { OwnerStatus } from "@/types/database/profiles/owner-status";
 import { HousingAvailability } from "@/types/database/owner-onboarding/housing-availability";
 import { Mandates } from "@/services/client/mandate-service";
 import { MandateMetadata } from "@/types/database/profiles/mandata-metadata";
+import { DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
 
 const OWNER_CREATE_PROPERTY_STEPS: CreatePropertyStep[] = [
   {
@@ -181,6 +182,7 @@ type OwnerCreatePropertyState = {
   nextStep: CreatePropertyStep;
   previousStep: CreatePropertyStep;
   isValidForNextStep: boolean;
+  currentDreamkeysOfferTab: DreamKeysOffers;
 
   currentProperty: Properties["Insert"];
   currentProfile: Profiles["Insert"];
@@ -193,6 +195,7 @@ type OwnerCreatePropertyActions = {
   setNextStep: (step: CreatePropertyStep) => void;
   setPreviousStep: (step: CreatePropertyStep) => void;
   setIsValidForNextStep: (isValid: boolean) => void;
+  setCurrentDreamkeysOfferTab: (tab: DreamKeysOffers) => void;
 
   setOwnerCreatePropertyStepsWithoutTransfer: () => void;
   setOwnerCreatePropertyStepsWithTransfer: () => void;
@@ -214,6 +217,7 @@ const OWNER_CREATE_PROPERTY_STORE_DEFAULT_VALUES: OwnerCreatePropertyState = {
   nextStep: ONBOARDING_OWNER_FLATTEN_STEPS[1],
   previousStep: null,
   isValidForNextStep: false,
+  currentDreamkeysOfferTab: DreamKeysOffers.RENTAL_ONLY,
 
   currentProperty: {
     owner_id: null,
@@ -280,6 +284,7 @@ export const useOwnerCreatePropertyStore = create<OwnerCreatePropertyActionsStor
       setNextStep: (step) => set({ nextStep: step }),
       setPreviousStep: (step) => set({ previousStep: step }),
       setIsValidForNextStep: (isValid) => set({ isValidForNextStep: isValid }),
+      setCurrentDreamkeysOfferTab: (tab) => set({ currentDreamkeysOfferTab: tab }),
 
       setOwnerCreatePropertyStepsWithoutTransfer: () => {
         set({
