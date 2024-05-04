@@ -3,4 +3,10 @@ export type MediaWithDescription = {
   description: string;
 };
 
+export type MediaWithDescriptionAndStatus = {
+  filepath: string;
+  description: string;
+  status: boolean;
+};
+
 export type MediaWithDescriptionAndFile = MediaWithDescription & { file: File };

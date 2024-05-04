@@ -1,34 +1,30 @@
-'use client';
+"use client";
 
-import { InterventionCard } from '@/components/views/interventions/intervention-card';
-import { Loader } from '@/components/ui/custom/loader/loader';
-import { InterventionWithAllRelations } from '@/services/client/intervention-service';
-import { useInterventionsStore } from '@/stores/InterventionsStore';
-import { classNames } from '@/lib/classNames';
-import { PlusIcon } from '@heroicons/react/24/outline';
-import Link from 'next/link';
-import { Fragment, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { InterventionCard } from "@/components/views/interventions/intervention-card";
+import { Loader } from "@/components/ui/custom/loader/loader";
+import { InterventionWithAllRelations } from "@/services/client/intervention-service";
+import { useInterventionsStore } from "@/stores/InterventionsStore";
+import { classNames } from "@/lib/classNames";
+import { PlusIcon } from "@heroicons/react/24/outline";
+import Link from "next/link";
+import { Fragment, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Session } from "@supabase/supabase-js";
 
+export type InterventionPageProps = {
+  session: Session;
+};
 export const InterventionPage = ({ session }) => {
   const t = useTranslation();
-  const [
-    userInterventions,
-    fetchUserInterventions,
-    isUserInterventionsLoading,
-  ] = useInterventionsStore((state) => [
+  const [userInterventions, fetchUserInterventions, isUserInterventionsLoading] = useInterventionsStore((state) => [
     state.userInterventions,
     state.fetchUserInterventions,
     state.isUserInterventionsLoading,
   ]);
 
-  const [interventionsByAdresses, setInterventionsByAdresses] = useState<
-    InterventionWithAllRelations[][]
-  >([]);
+  const [interventionsByAdresses, setInterventionsByAdresses] = useState<InterventionWithAllRelations[][]>([]);
 
-  const [interventions, setInterventions] = useState<
-    InterventionWithAllRelations[]
-  >([]);
+  const [interventions, setInterventions] = useState<InterventionWithAllRelations[]>([]);
 
   useEffect(() => {
     if (!session?.user?.id) {
@@ -53,21 +49,14 @@ export const InterventionPage = ({ session }) => {
       {} as { [propertyId: string]: InterventionWithAllRelations[] },
     );
 
-    const _interventionsByAdresses = Object.entries(interventions).map(
-      ([propertyId, interventions]) => {
-        return interventions;
-      },
-    ) as InterventionWithAllRelations[][];
+    const _interventionsByAdresses = Object.entries(interventions).map(([propertyId, interventions]) => {
+      return interventions;
+    }) as InterventionWithAllRelations[][];
 
-    console.log(
-      'InterventionPage -> _interventionsByAdresses',
-      _interventionsByAdresses,
-    );
+    console.log("InterventionPage -> _interventionsByAdresses", _interventionsByAdresses);
 
     // Flatten to prevent double iteration later on
-    const _flattenInterventionsByAdresses = Object.entries(
-      interventions,
-    ).flatMap(([propertyId, interventions]) => {
+    const _flattenInterventionsByAdresses = Object.entries(interventions).flatMap(([propertyId, interventions]) => {
       return interventions;
     }) as InterventionWithAllRelations[];
 
@@ -83,10 +72,10 @@ export const InterventionPage = ({ session }) => {
 
       <div className="mb-6">
         <Link
-          className="hover:text-greenDK group flex w-fit items-center gap-2"
+          className="group flex w-fit items-center gap-2 hover:text-greenDK"
           href="/user/owner/interventions/create"
         >
-          <div className="group-hover:bg-greenDK w-fit rounded-full bg-orange-500 p-1 text-white">
+          <div className="w-fit rounded-full bg-orange-500 p-1 text-white group-hover:bg-greenDK">
             <PlusIcon className="w-6" />
           </div>
           <p>Declarer un incident</p>
@@ -94,7 +83,7 @@ export const InterventionPage = ({ session }) => {
       </div>
 
       {/* LIST INCIDENT BY ADRESSE */}
-      <div className={classNames('grid gap-4 sm:grid-cols-3 md:grid-cols-4')}>
+      <div className={classNames("grid gap-4 sm:grid-cols-3 md:grid-cols-4")}>
         {isUserInterventionsLoading ? (
           <Loader />
         ) : (

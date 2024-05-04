@@ -37,7 +37,7 @@ export default function useQueryParams() {
     return searchParams.toString();
   }, [searchParams]);
 
-  function updateQueryParams(queryParams: Partial<QuerySearchParams>) {
+  function _updateQueryParams(queryParams: Partial<QuerySearchParams>) {
     const params = new URLSearchParams(searchParams.toString());
 
     for (const key in queryParams) {
@@ -51,6 +51,27 @@ export default function useQueryParams() {
     }
 
     router.push(pathname + "?" + params.toString());
+  }
+
+  /**
+   * Pure JS version for updating query params
+   * @param key
+   * @param value
+   */
+  function updateQueryParams(queryParams: Partial<QuerySearchParams>) {
+    const url = new URL(window.location.href);
+
+    for (const key in queryParams) {
+      const value = queryParams[key];
+
+      if (!value) {
+        url.searchParams.delete(key);
+      } else {
+        url.searchParams.set(key, value);
+      }
+    }
+
+    window.history.pushState(null, "", url.toString());
   }
 
   return { queryParamsObject, queryParamsString, updateQueryParams };

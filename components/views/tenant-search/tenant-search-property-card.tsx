@@ -14,7 +14,6 @@ type TenantSearchPropertyCardProps = {
 };
 export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardProps) {
   const pathname = usePathname();
-
   const [propertyPhotos, setPropertyPhotos] = useState<PublicMediaFile[]>([]);
 
   const propertyApplicationCountMap = useMemo(() => {
@@ -97,7 +96,7 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
   };
 
   return (
-    <div className="tenant-search-property-card grid grid-cols-1 rounded-xl bg-cardLightGrayDK p-4 sm:items-center md:grid-cols-[3fr_auto_2fr]">
+    <div className="tenant-search-property-card grid grid-cols-1 rounded-xl bg-cardLightGrayDK p-4 sm:items-center md:grid-cols-[5fr_auto_2fr]">
       <div className="tenant-search-property-details grid grid-cols-1 items-center gap-0 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-8">
         <div className="property-photo-container flex h-full w-full">
           <Link href={`/user/owner/properties/${property.property_id}`}>
@@ -124,6 +123,7 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
                 T{property.number_of_rooms} - {property.furnished}
               </p>
             </div>
+
             <div className="flex items-start gap-6">
               <CreditCardIcon className="mt-1 w-5" />
               <div>
@@ -131,6 +131,7 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
                 <p className="text-sm text-[#A8A8A8]">Dont {property.charges}€ de charges</p>
               </div>
             </div>
+
             <div className="flex items-center gap-6">
               <ArrowsPointingOutIcon className="w-5" />
               <p className="text-md">{property.surface?.toLocaleString("fr")} m²</p>

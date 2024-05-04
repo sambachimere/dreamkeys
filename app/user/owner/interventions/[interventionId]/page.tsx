@@ -8,5 +8,7 @@ export default async function Page({ params }: { params: { interventionId: strin
   const interventionId = Number(params.interventionId);
   const intervention = await getInterventionById({ interventionId });
 
-  return <InterventionDetailsPage interventionId={params.interventionId} session={session} intervention={intervention} />;
+  return (
+    <InterventionDetailsPage session={session} interventionId={params.interventionId} intervention={intervention} />
+  );
 }
