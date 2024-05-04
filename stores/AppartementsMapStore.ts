@@ -99,31 +99,23 @@ export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
                 const { rent, surface, number_of_rooms, floor_count, furnished, has_elevator, has_garage } = property;
 
                 const isPriceInRange =
-                  filters.rent.min !== null && filters.rent.max !== null
+                  filters.rent?.min !== null || filters.rent?.max !== null
                     ? rent >= filters.rent.min && rent <= filters.rent.max
                     : true;
                 const isSurfaceInRange =
-                  filters.surface.min !== null && filters.surface.max !== null
+                  filters.surface?.min !== null || filters.surface?.max !== null
                     ? surface >= filters.surface.min && surface <= filters.surface.max
                     : true;
                 const isNbFloorInRange =
-                  filters.nbFloor.min !== null && filters.nbFloor.max !== null
+                  filters.nbFloor?.min !== null || filters.nbFloor?.max !== null
                     ? floor_count >= filters.nbFloor.min && floor_count <= filters.nbFloor.max
                     : true;
+
+                // ! TODO Room filter might not be consistent with the database
                 const isNbRoomsValid = filters.nbRooms.length > 0 ? filters.nbRooms.includes(number_of_rooms) : true;
                 const isFurnituresValid = filters.furnitures.length > 0 ? filters.furnitures.includes(furnished) : true;
                 const isHasElevatorValid = filters.hasElevator !== null ? filters.hasElevator === has_elevator : true;
                 const isHasGarageValid = filters.hasGarage !== null ? filters.hasGarage === has_garage : true;
-
-                // console.log({
-                //   isPriceInRange,
-                //   isSurfaceInRange,
-                //   isNbFloorInRange,
-                //   isNbRoomsValid,
-                //   isFurnituresValid,
-                //   isHasElevatorValid,
-                //   isHasGarageValid,
-                // });
 
                 return (
                   isPriceInRange &&
@@ -136,8 +128,6 @@ export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
                 );
               })
             : properties;
-
-        // console.log("fetched filteredProperties", filteredProperties);
 
         set({ properties: filteredProperties });
       },

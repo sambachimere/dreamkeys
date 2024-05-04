@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Squares2X2Icon, XCircleIcon } from "@heroicons/react/20/solid";
 import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
@@ -19,7 +19,7 @@ import { AppartmentList } from "@/components/views/appartments/appartment-list";
 import dynamic from "next/dynamic";
 import { useRouter, useSearchParams } from "next/navigation";
 import useQueryParams from "@/hooks/useQueryParams";
-const AppartmentMap = dynamic(() => import("@/components/views/appartments/appartment-map"), { ssr: false });
+const AppartmentMap = memo(dynamic(() => import("@/components/views/appartments/appartment-map"), { ssr: false }));
 
 // FOR DEV - To prevent MapContainer is already initialized error on hot reload
 // import AppartmentMap from "@/components/Appartments/AppartmentMap";
@@ -40,6 +40,61 @@ export default function AppartmentPage() {
   } = useAppartmentsMapStore();
   const { queryParamsObject, updateQueryParams } = useQueryParams();
   const [showList, setShowList] = useState(true);
+
+  const filteredProperties = useMemo(() => {
+    return properties.filter((property) => {
+      const { rent, surface, number_of_rooms, floor_count, furnished, has_elevator, has_garage } = property;
+
+      const isPriceInRange =
+        filters.rent?.min !== null || filters.rent?.max !== null
+          ? rent >= filters.rent.min && rent <= filters.rent.max
+          : true;
+      const isSurfaceInRange =
+        filters.surface?.min !== null || filters.surface?.max !== null
+          ? surface >= filters.surface.min && surface <= filters.surface.max
+          : true;
+      const isNbFloorInRange =
+        filters.nbFloor?.min !== null || filters.nbFloor?.max !== null
+          ? floor_count >= filters.nbFloor.min && floor_count <= filters.nbFloor.max
+          : true;
+
+      // ! TODO Room filter might not be consistent with the database
+      const isNbRoomsValid = filters.nbRooms.length > 0 ? filters.nbRooms.includes(number_of_rooms) : true;
+      const isFurnituresValid = filters.furnitures.length > 0 ? filters.furnitures.includes(furnished) : true;
+      const isHasElevatorValid = filters.hasElevator !== null ? filters.hasElevator === has_elevator : true;
+      const isHasGarageValid = filters.hasGarage !== null ? filters.hasGarage === has_garage : true;
+
+      console.log("WTF", {
+        isPriceInRange: { rent, filtersRentMin: filters.rent.min, filtersRentMax: filters.rent.max, isPriceInRange },
+        isSurfaceInRange: {
+          surface,
+          filtersSurfaceMin: filters.surface.min,
+          filtersSurfaceMax: filters.surface.max,
+          isSurfaceInRange,
+        },
+        isNbFloorInRange: {
+          floor_count,
+          filtersNbFloorMin: filters.nbFloor.min,
+          filtersNbFloorMax: filters.nbFloor.max,
+          isNbFloorInRange,
+        },
+        isNbRoomsValid: { number_of_rooms, filtersNbRooms: filters.nbRooms, isNbRoomsValid },
+        isFurnituresValid: { furnished, filtersFurnitures: filters.furnitures, isFurnituresValid },
+        isHasElevatorValid: { has_elevator, filtersHasElevator: filters.hasElevator, isHasElevatorValid },
+        isHasGarageValid: { has_garage, filtersHasGarage: filters.hasGarage, isHasGarageValid },
+      });
+
+      return (
+        isPriceInRange &&
+        isSurfaceInRange &&
+        isNbFloorInRange &&
+        isNbRoomsValid &&
+        isFurnituresValid &&
+        isHasElevatorValid &&
+        isHasGarageValid
+      );
+    });
+  }, [properties, filters, mapBounds, queryParamsObject]);
 
   useEffect(() => {
     async function initAppartmentsMapStoreFromQueryParams() {
@@ -68,6 +123,7 @@ export default function AppartmentPage() {
   }, [queryParamsObject]);
 
   useEffect(() => {
+    console.log("INIT");
     setLookupPosition({ ...DEFAULT_POSITION });
     fetchProperties();
   }, []);
@@ -75,7 +131,7 @@ export default function AppartmentPage() {
   useEffect(() => {
     console.log("map bounds or filters changed", { mapBounds, filters });
     fetchProperties();
-  }, [mapBounds, filters]);
+  }, [mapBounds]);
 
   async function fetchProperties() {
     console.log("fetchProperties", {
@@ -446,7 +502,7 @@ export default function AppartmentPage() {
             showList ? "" : "hidden lg:block",
           )}
         >
-          <AppartmentList properties={properties} />
+          <AppartmentList properties={filteredProperties} />
         </div>
 
         <div className="fixed bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center lg:hidden">
@@ -462,7 +518,7 @@ export default function AppartmentPage() {
         </div>
 
         <div className="z-0 w-full">
-          <AppartmentMap properties={properties} defaultPosition={lookupPosition} onMoveEnd={handleOnMoveEnd} />
+          <AppartmentMap properties={filteredProperties} defaultPosition={lookupPosition} onMoveEnd={handleOnMoveEnd} />
         </div>
       </div>
     </div>
