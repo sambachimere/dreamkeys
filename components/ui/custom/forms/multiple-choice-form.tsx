@@ -1,6 +1,6 @@
-import { classNames } from '@/lib/classNames';
-import { useEffect, useRef, useState } from 'react';
-import { v4 as uuidv4 } from 'uuid';
+import { classNames } from "@/lib/classNames";
+import { useEffect, useRef, useState } from "react";
+import { v4 as uuidv4 } from "uuid";
 
 export type MultipleChoiceFormLabels = {
   title: string;
@@ -16,6 +16,7 @@ export type MultipleChoiceFormProps = {
   choices: Choice[];
   defaultChoices?: string[];
   onValueSubmit?: (value: string[]) => void;
+  onReset?: (value?: string[]) => void;
 };
 
 export function MultipleChoiceForm({
@@ -23,11 +24,10 @@ export function MultipleChoiceForm({
   choices,
   defaultChoices,
   onValueSubmit,
+  onReset,
 }: MultipleChoiceFormProps) {
   const _uuid = useRef<string>(uuidv4());
-  const [_selectedValues, _setSelectedValues] = useState<string[]>(
-    [...defaultChoices] ?? [],
-  );
+  const [_selectedValues, _setSelectedValues] = useState<string[]>([...defaultChoices] ?? []);
 
   useEffect(() => {
     _setSelectedValues(defaultChoices ? [...defaultChoices] : []);
@@ -40,6 +40,8 @@ export function MultipleChoiceForm({
 
   function handleReset() {
     _setSelectedValues([]);
+    onValueSubmit?.([]);
+    onReset?.([]);
   }
 
   return (
@@ -57,16 +59,14 @@ export function MultipleChoiceForm({
             <button
               key={`${_uuid.current}-${choice.value}`}
               className={classNames(
-                'hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2',
+                "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                 _selectedValues.includes(choice.value)
-                  ? 'border-greenDK text-greenDK'
-                  : 'border-dashed border-gray-400',
+                  ? "border-greenDK text-greenDK"
+                  : "border-dashed border-gray-400",
               )}
               onClick={() => {
                 if (_selectedValues.includes(choice.value)) {
-                  _setSelectedValues(
-                    _selectedValues.filter((value) => value !== choice.value),
-                  );
+                  _setSelectedValues(_selectedValues.filter((value) => value !== choice.value));
                 } else {
                   _setSelectedValues([..._selectedValues, choice.value]);
                 }
@@ -80,12 +80,8 @@ export function MultipleChoiceForm({
       </div>
 
       <footer className="flex justify-between">
-        <button
-          className="text-grayDK font-bold hover:text-gray-400"
-          type="button"
-          onClick={handleReset}
-        >
-          {'>'} Effacer
+        <button className="font-bold text-grayDK hover:text-gray-400" type="button" onClick={handleReset}>
+          {">"} Effacer
         </button>
 
         <button

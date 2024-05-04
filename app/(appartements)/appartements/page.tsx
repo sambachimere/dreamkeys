@@ -118,10 +118,10 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  "cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK",
+                  "cursor-pointer rounded-full border px-4 py-2 hover:border-pinkDK hover:text-pinkDK",
                   filters.rent.min === null && filters.rent.max === null
                     ? "border-dashed border-gray-400"
-                    : "border border-greenDK font-bold text-greenDK",
+                    : "border border-pinkDK font-bold text-pinkDK",
                 )}
               >
                 {filters.rent.min === null && filters.rent.max === null ? (
@@ -133,7 +133,8 @@ export default function AppartmentPage() {
                     </p>
                     <button
                       className="cursor-pointer text-sm font-light"
-                      onClick={() => {
+                      onClick={(e) => {
+                        e.stopPropagation();
                         setFilters({
                           ...filters,
                           rent: {
@@ -141,9 +142,10 @@ export default function AppartmentPage() {
                             max: null,
                           },
                         });
+                        updateQueryParams({ rentMin: null, rentMax: null });
                       }}
                     >
-                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -172,6 +174,16 @@ export default function AppartmentPage() {
                     updateQueryParams({ rentMin: null });
                   }
                 }}
+                onReset={() => {
+                  setFilters({
+                    ...filters,
+                    rent: {
+                      min: null,
+                      max: null,
+                    },
+                  });
+                  updateQueryParams({ rentMin: null, rentMax: null });
+                }}
               />
             </PopoverContent>
           </Popover>
@@ -180,10 +192,10 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  "cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK",
+                  "cursor-pointer rounded-full border px-4 py-2 hover:border-pinkDK hover:text-pinkDK",
                   filters.surface.min === null && filters.surface.max === null
                     ? "border-dashed border-gray-400"
-                    : "border border-greenDK font-bold text-greenDK",
+                    : "border border-pinkDK font-bold text-pinkDK",
                 )}
               >
                 {filters.surface.min === null && filters.surface.max === null ? (
@@ -217,9 +229,10 @@ export default function AppartmentPage() {
                             max: null,
                           },
                         });
+                        updateQueryParams({ surfaceMin: null, surfaceMax: null });
                       }}
                     >
-                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -246,6 +259,16 @@ export default function AppartmentPage() {
                   });
                   updateQueryParams({ surfaceMin: String(values[0]), surfaceMax: String(values[1]) });
                 }}
+                onReset={() => {
+                  setFilters({
+                    ...filters,
+                    surface: {
+                      min: null,
+                      max: null,
+                    },
+                  });
+                  updateQueryParams({ surfaceMin: null, surfaceMax: null });
+                }}
               />
             </PopoverContent>
           </Popover>
@@ -254,10 +277,10 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  "cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK",
+                  "cursor-pointer rounded-full border px-4 py-2 hover:border-pinkDK hover:text-pinkDK",
                   filters.furnitures.length <= 0
                     ? "border-dashed border-gray-400"
-                    : "border border-greenDK font-bold text-greenDK",
+                    : "border border-pinkDK font-bold text-pinkDK",
                 )}
               >
                 {filters.furnitures.length <= 0 ? (
@@ -287,9 +310,10 @@ export default function AppartmentPage() {
                           ...filters,
                           furnitures: [],
                         });
+                        updateQueryParams({ furnitures: null });
                       }}
                     >
-                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -318,6 +342,13 @@ export default function AppartmentPage() {
                   });
                   updateQueryParams({ furnitures: values?.join(",") || null });
                 }}
+                onReset={() => {
+                  setFilters({
+                    ...filters,
+                    furnitures: [],
+                  });
+                  updateQueryParams({ furnitures: null });
+                }}
               />
             </PopoverContent>
           </Popover>
@@ -326,10 +357,10 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  "hidden cursor-pointer rounded-full border px-4 py-2 hover:border-greenDK hover:text-greenDK sm:block",
+                  "hidden cursor-pointer rounded-full border px-4 py-2 hover:border-pinkDK hover:text-pinkDK sm:block",
                   filters.nbRooms.length <= 0
                     ? "border-dashed border-gray-400"
-                    : "border border-greenDK font-bold text-greenDK",
+                    : "border border-pinkDK font-bold text-pinkDK",
                 )}
               >
                 {filters.nbRooms.length <= 0 ? (
@@ -347,9 +378,10 @@ export default function AppartmentPage() {
                           ...filters,
                           nbRooms: [],
                         });
+                        updateQueryParams({ nbRooms: null });
                       }}
                     >
-                      <XCircleIcon className="h-4 w-4 text-greenDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-green-400" />
                     </button>
                   </div>
                 )}
@@ -375,6 +407,13 @@ export default function AppartmentPage() {
                   });
                   updateQueryParams({ nbRooms: values?.join(",") || null });
                 }}
+                onReset={() => {
+                  setFilters({
+                    ...filters,
+                    nbRooms: [],
+                  });
+                  updateQueryParams({ nbRooms: null });
+                }}
               />
             </PopoverContent>
           </Popover>
@@ -383,7 +422,7 @@ export default function AppartmentPage() {
             <PopoverTrigger asChild>
               <div
                 className={classNames(
-                  "px-4 py-2 border border-dashed border-gray-400 hover:border-greenDK hover:text-greenDK rounded-full cursor-pointer"
+                  "px-4 py-2 border border-dashed border-gray-400 hover:border-pinkDK hover:text-pinkDK rounded-full cursor-pointer"
                 )}
               >
                 <p>➕ Plus de filtres</p>
@@ -394,7 +433,7 @@ export default function AppartmentPage() {
             </PopoverContent>
           </Popover> */}
           {/*
-          <button className="border-2 border-greenDK bg-white hover:bg-greenDK text-greenDK hover:text-white px-4 py-2 rounded-full">
+          <button className="border-2 border-pinkDK bg-white hover:bg-pinkDK text-pinkDK hover:text-white px-4 py-2 rounded-full">
             Créer une alerte
           </button> */}
         </div>
@@ -412,11 +451,11 @@ export default function AppartmentPage() {
 
         <div className="fixed bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center lg:hidden">
           {showList ? (
-            <Button className="bg-greenDK font-bold" onClick={(e) => setShowList((curr) => !curr)}>
+            <Button className="bg-pinkDK font-bold" onClick={(e) => setShowList((curr) => !curr)}>
               Afficher la carte
             </Button>
           ) : (
-            <Button className="bg-greenDK font-bold" onClick={(e) => setShowList((curr) => !curr)}>
+            <Button className="bg-pinkDK font-bold" onClick={(e) => setShowList((curr) => !curr)}>
               Afficher la liste
             </Button>
           )}

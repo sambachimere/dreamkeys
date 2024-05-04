@@ -1,6 +1,6 @@
-import { classNames } from '@/lib/classNames';
-import { Slider } from '@/components/ui/slider';
-import { useEffect, useState } from 'react';
+import { Slider } from "@/components/ui/slider";
+import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 const MIN_DEFAULT_VALUES = 0;
 const MAX_DEFAULT_VALUES = 4000;
@@ -18,15 +18,9 @@ export type RangeFormProps = {
   values?: [number, number];
   defaultValues?: [number, number];
   onValueSubmit?: (value: [number, number]) => void;
+  onReset?: (value?: [number, number]) => void;
 };
-export function RangeForm({
-  labels,
-  min,
-  max,
-  values,
-  defaultValues,
-  onValueSubmit,
-}: RangeFormProps) {
+export function RangeForm({ labels, min, max, values, defaultValues, onValueSubmit, onReset }: RangeFormProps) {
   const [_range, _setRange] = useState({
     min: defaultValues ? defaultValues[0] : min ?? MIN_DEFAULT_VALUES,
     max: defaultValues ? defaultValues[1] : max ?? MAX_DEFAULT_VALUES,
@@ -45,16 +39,18 @@ export function RangeForm({
 
   function handleValuesSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    console.log("value submit _range", _range);
     onValueSubmit?.([_range.min, _range.max]);
   }
 
   function handleReset() {
     _setRange({
-      min: min ?? MIN_DEFAULT_VALUES,
-      max: max ?? MAX_DEFAULT_VALUES,
+      min: null,
+      max: null,
     });
 
     onValueSubmit?.([null, null]);
+    onReset?.([null, null]);
   }
 
   return (
@@ -69,15 +65,18 @@ export function RangeForm({
       <Slider
         onValueChange={(value: [number, number]) => {
           _setRange({
-            min: value[0],
-            max: value[1],
+            min: value[0] ?? MIN_DEFAULT_VALUES,
+            max: value[1] ?? MAX_DEFAULT_VALUES,
           });
         }}
-        value={[_range.min, _range.max]}
+        value={[
+          _range.min ?? MIN_DEFAULT_VALUES, //
+          _range.max ?? MAX_DEFAULT_VALUES,
+        ]}
         min={min ?? MIN_DEFAULT_VALUES}
         max={max ?? MAX_DEFAULT_VALUES}
         step={1}
-        className={classNames('w-full')}
+        className={cn("w-full")}
       />
 
       <div className="flex items-center gap-2">
@@ -96,17 +95,14 @@ export function RangeForm({
               });
             }}
           />
-          <label
-            className="flex h-full w-full items-center justify-center border-l border-gray-400 px-2"
-            htmlFor="min"
-          >
+          <label className="flex h-full w-full items-center justify-center border-l border-gray-400 px-2" htmlFor="min">
             <p>
               {/* $ Min */}
               {labels.min}
             </p>
           </label>
         </div>
-        {'-'}
+        {"-"}
         <div className="grid grid-cols-[10fr_6fr] items-center justify-items-center overflow-hidden rounded-full border border-gray-400">
           <input
             className="w-full border-none"
@@ -122,10 +118,7 @@ export function RangeForm({
               });
             }}
           />
-          <label
-            className="flex h-full w-full items-center justify-center border-l border-gray-400 px-2"
-            htmlFor="max"
-          >
+          <label className="flex h-full w-full items-center justify-center border-l border-gray-400 px-2" htmlFor="max">
             <p>
               {/* $ Max */}
               {labels.max}
@@ -135,12 +128,8 @@ export function RangeForm({
       </div>
 
       <footer className="flex justify-between">
-        <button
-          className="text-grayDK font-bold hover:text-gray-400"
-          type="button"
-          onClick={handleReset}
-        >
-          {'>'} Effacer
+        <button className="font-bold text-grayDK hover:text-gray-400" type="button" onClick={handleReset}>
+          {">"} Effacer
         </button>
 
         <button

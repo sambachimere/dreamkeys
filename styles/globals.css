@@ -1,4 +1,4 @@
-@import './embla.css';
+@import "./embla.css";
 
 @tailwind base;
 @tailwind components;
@@ -35,8 +35,9 @@
     --popover-foreground: 222.2 84% 4.9%;
 
     /* --primary: 222.2 47.4% 11.2%; */
-    --primary: 151 70% 43%;
-    --primary-foreground: 210 40% 98%;
+    /* --primary: 151 70% 43%; */
+    --primary: 349 100% 61%;
+    --primary-foreground: hsl(210 40% 98%);
 
     --secondary: 210 40% 96.1%;
     --secondary-foreground: 222.2 47.4% 11.2%;
@@ -102,7 +103,7 @@
 }
 
 html {
-  font-family: 'Roboto', sans-serif;
+  font-family: "Roboto", sans-serif;
   color: #222222;
 }
 
@@ -146,7 +147,7 @@ textarea::placeholder {
   display: grid;
   place-items: center;
   overflow-y: auto;
-  z-index: 100
+  z-index: 100;
 }
 
 .DialogContent {
