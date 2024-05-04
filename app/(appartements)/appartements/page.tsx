@@ -145,7 +145,7 @@ export default function AppartmentPage() {
                         updateQueryParams({ rentMin: null, rentMax: null });
                       }}
                     >
-                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-pinkDK" />
                     </button>
                   </div>
                 )}
@@ -201,7 +201,7 @@ export default function AppartmentPage() {
                 {filters.surface.min === null && filters.surface.max === null ? (
                   <div className="flex items-center gap-2">
                     <svg
-                      className="h-4 w-4  hover:text-green-400"
+                      className="h-4 w-4  hover:text-pinkDK"
                       aria-hidden="true"
                       focusable="false"
                       xmlns="http://www.w3.org/2000/svg"
@@ -232,7 +232,7 @@ export default function AppartmentPage() {
                         updateQueryParams({ surfaceMin: null, surfaceMax: null });
                       }}
                     >
-                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-pinkDK" />
                     </button>
                   </div>
                 )}
@@ -291,7 +291,7 @@ export default function AppartmentPage() {
                       role="img"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 640 512"
-                      className="h-5 w-5  hover:text-green-400"
+                      className="h-5 w-5  hover:text-pinkDK"
                     >
                       <path
                         fill="currentColor"
@@ -313,7 +313,7 @@ export default function AppartmentPage() {
                         updateQueryParams({ furnitures: null });
                       }}
                     >
-                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-pinkDK" />
                     </button>
                   </div>
                 )}
@@ -365,7 +365,7 @@ export default function AppartmentPage() {
               >
                 {filters.nbRooms.length <= 0 ? (
                   <div className="flex items-center gap-2">
-                    <Squares2X2Icon className="h-4 w-4  hover:text-green-400" />
+                    <Squares2X2Icon className="h-4 w-4  hover:text-pinkDK" />
                     <p>Nombre de pièces</p>
                   </div>
                 ) : (
@@ -381,7 +381,7 @@ export default function AppartmentPage() {
                         updateQueryParams({ nbRooms: null });
                       }}
                     >
-                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-green-400" />
+                      <XCircleIcon className="h-4 w-4 text-pinkDK hover:text-pinkDK" />
                     </button>
                   </div>
                 )}
