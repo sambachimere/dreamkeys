@@ -64,26 +64,6 @@ export default function AppartmentPage() {
       const isHasElevatorValid = filters.hasElevator !== null ? filters.hasElevator === has_elevator : true;
       const isHasGarageValid = filters.hasGarage !== null ? filters.hasGarage === has_garage : true;
 
-      console.log("WTF", {
-        isPriceInRange: { rent, filtersRentMin: filters.rent.min, filtersRentMax: filters.rent.max, isPriceInRange },
-        isSurfaceInRange: {
-          surface,
-          filtersSurfaceMin: filters.surface.min,
-          filtersSurfaceMax: filters.surface.max,
-          isSurfaceInRange,
-        },
-        isNbFloorInRange: {
-          floor_count,
-          filtersNbFloorMin: filters.nbFloor.min,
-          filtersNbFloorMax: filters.nbFloor.max,
-          isNbFloorInRange,
-        },
-        isNbRoomsValid: { number_of_rooms, filtersNbRooms: filters.nbRooms, isNbRoomsValid },
-        isFurnituresValid: { furnished, filtersFurnitures: filters.furnitures, isFurnituresValid },
-        isHasElevatorValid: { has_elevator, filtersHasElevator: filters.hasElevator, isHasElevatorValid },
-        isHasGarageValid: { has_garage, filtersHasGarage: filters.hasGarage, isHasGarageValid },
-      });
-
       return (
         isPriceInRange &&
         isSurfaceInRange &&

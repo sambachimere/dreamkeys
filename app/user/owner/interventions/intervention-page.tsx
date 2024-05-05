@@ -15,7 +15,6 @@ export type InterventionPageProps = {
   session: Session;
 };
 export const InterventionPage = ({ session }) => {
-  const t = useTranslation();
   const [userInterventions, fetchUserInterventions, isUserInterventionsLoading] = useInterventionsStore((state) => [
     state.userInterventions,
     state.fetchUserInterventions,
