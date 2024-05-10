@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Icons } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -15,6 +15,7 @@ import { createClient } from "@/lib/supabase/client";
 import { UserTypes } from "@/types/database/user-types";
 import toast from "react-hot-toast";
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
+import { SPONSORSHIP_PARAMS, SponsorshipService } from "@/services/client/sponsorship-service";
 
 const formSchema = z.object({
   firstname: z.string().min(1, { message: "Ce champ est requis" }),
@@ -25,10 +26,17 @@ const formSchema = z.object({
 });
 
 interface UserSignUpFormProps extends HTMLAttributes<HTMLDivElement> {}
+
+const sponsorshipService = new SponsorshipService()
+
+const supabase = createClient();
+
 export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const referralParam = searchParams.get(SPONSORSHIP_PARAMS.REFERRAL_CODE);
   const router = useRouter();
-  const supabase = createClient();
+  
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [isTenant, setIsTenant] = useState(true);
   const [isConditionAccepted, setIsConditionAccepted] = useState(false);
@@ -63,7 +71,10 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
     if (pathname === "/sign-up") {
       router.push("/sign-up/next");
     }
-
+    
+    const validReferralCode = await sponsorshipService.createReferralCode(values.firstname)
+    const sponsorId = await sponsorshipService.getSponsorId(referralParam);
+    
     const { data, error } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
@@ -75,10 +86,12 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
           last_name: values.lastname,
           phone_number: values.phoneNumber,
           type: isTenant ? UserTypes.TENANT : UserTypes.OWNER,
+          referral_code: validReferralCode,
+          sponsor_id: referralParam ? sponsorId : null
         },
       },
     });
-
+    
     if (error) {
       toast.error("Une erreur est survenue lors de la creation du compte. Veuillez réessayer plus tard.");
       console.error("[onSignUpSubmit] Error", error);
@@ -86,6 +99,7 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
     }
 
     if (data) {
+      await sponsorshipService.add(data.user)
       router.push("/user");
     }
   }

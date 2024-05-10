@@ -482,9 +482,10 @@ export type Database = {
       notifications: {
         Row: {
           application_id: number | null
+          content: string | null
           created_at: string | null
-          description: string | null
           gurantor_id: string | null
+          has_seen: boolean | null
           id: string
           intervention_id: number | null
           notification_type: string | null
@@ -492,16 +493,17 @@ export type Database = {
           profile_id: string | null
           property_document_id: number | null
           property_id: number | null
-          redirection_text: string | null
           redirection_url: string | null
           tenant_file_id: number | null
           tenant_id: string | null
+          title: string | null
         }
         Insert: {
           application_id?: number | null
+          content?: string | null
           created_at?: string | null
-          description?: string | null
           gurantor_id?: string | null
+          has_seen?: boolean | null
           id?: string
           intervention_id?: number | null
           notification_type?: string | null
@@ -509,16 +511,17 @@ export type Database = {
           profile_id?: string | null
           property_document_id?: number | null
           property_id?: number | null
-          redirection_text?: string | null
           redirection_url?: string | null
           tenant_file_id?: number | null
           tenant_id?: string | null
+          title?: string | null
         }
         Update: {
           application_id?: number | null
+          content?: string | null
           created_at?: string | null
-          description?: string | null
           gurantor_id?: string | null
+          has_seen?: boolean | null
           id?: string
           intervention_id?: number | null
           notification_type?: string | null
@@ -526,10 +529,10 @@ export type Database = {
           profile_id?: string | null
           property_document_id?: number | null
           property_id?: number | null
-          redirection_text?: string | null
           redirection_url?: string | null
           tenant_file_id?: number | null
           tenant_id?: string | null
+          title?: string | null
         }
         Relationships: [
           {
@@ -815,9 +818,11 @@ export type Database = {
           quote_tenant_search_service: string | null
           quote_unpaid_rent_insurance_service: string | null
           receive_newsletter: boolean | null
+          referral_code: string | null
           rib: Json | null
           siren_number: string | null
           special_needs_due_to_situation: string | null
+          sponsor_id: string | null
           tenant_search: string | null
           the_promotionnal_code: string | null
           to_be_deleted: boolean | null
@@ -866,9 +871,11 @@ export type Database = {
           quote_tenant_search_service?: string | null
           quote_unpaid_rent_insurance_service?: string | null
           receive_newsletter?: boolean | null
+          referral_code?: string | null
           rib?: Json | null
           siren_number?: string | null
           special_needs_due_to_situation?: string | null
+          sponsor_id?: string | null
           tenant_search?: string | null
           the_promotionnal_code?: string | null
           to_be_deleted?: boolean | null
@@ -917,9 +924,11 @@ export type Database = {
           quote_tenant_search_service?: string | null
           quote_unpaid_rent_insurance_service?: string | null
           receive_newsletter?: boolean | null
+          referral_code?: string | null
           rib?: Json | null
           siren_number?: string | null
           special_needs_due_to_situation?: string | null
+          sponsor_id?: string | null
           tenant_search?: string | null
           the_promotionnal_code?: string | null
           to_be_deleted?: boolean | null
@@ -1529,6 +1538,54 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "mandates_legacy"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      sponsorship: {
+        Row: {
+          created_at: string | null
+          deleted_at: string | null
+          id: number
+          referral_code: string
+          sponsor_id: string
+          sponsor_type: string
+          treated: boolean
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: number
+          referral_code: string
+          sponsor_id: string
+          sponsor_type: string
+          treated: boolean
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          deleted_at?: string | null
+          id?: number
+          referral_code?: string
+          sponsor_id?: string
+          sponsor_type?: string
+          treated?: boolean
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sponsorship_sponsor_id_fkey"
+            columns: ["sponsor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["profile_id"]
+          },
+          {
+            foreignKeyName: "sponsorship_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["profile_id"]
           },
         ]
       }
@@ -2309,6 +2366,12 @@ export type Database = {
       }
     }
     Enums: {
+      ApplicationStatuses:
+        | "PENDING"
+        | "REFUSED"
+        | "VALIDATED"
+        | "CONFIRMED"
+        | "CANCELED"
       dreamkeys_offer:
         | "RENTAL_ONLY_STANDARD"
         | "RENTAL_ONLY_PREMIUM"
