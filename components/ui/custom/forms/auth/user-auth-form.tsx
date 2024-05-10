@@ -19,14 +19,18 @@ import { signInAction } from "@/app/(auth)/actions";
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import { AuthenticationStatuses } from "@/types/auth-types";
 import { createClient } from "@/lib/supabase/client";
+import { SponsorshipService } from "@/services/client/sponsorship-service";
 
-interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {}
+interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {
+  referralParam?: string | null;
+}
+
+const sponsorshipService = new SponsorshipService()
 
 export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
   const supabase = createClient();
   const [state, formAction] = useFormState(signInAction, {});
   const { pending } = useFormStatus();
-
   const pathname = usePathname();
 
   const [isLoading, setIsLoading] = useState(false);
@@ -63,6 +67,10 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
       provider: "google",
       options: {
         redirectTo: `${location.origin}/auth/callback`,
+       /* data: {
+          referral_code: sponsorshipService.createReferralCode(),
+          mentor_id: sponsorshipService.getSponsorId(props.referralParam)
+        }*/
       },
     });
 
@@ -135,7 +143,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           )}
           {pathname === "/sign-up" && (
             <Link
-              href="/sign-up/next"
+              href={props.referralParam ? `/sign-up/next?referral-code=${props.referralParam}` : "/sign-up/next" }
               className={cn(
                 buttonVariants({ variant: "outline" }),
                 "text-md rounded-[11px] bg-pinkDK py-6 text-white hover:bg-pinkDK hover:text-white",

@@ -1,0 +1,145 @@
+import { createHash } from 'crypto';
+import { createClient } from "@/lib/supabase/client";
+import { User } from "@supabase/auth-js/src/lib/types";
+
+
+export enum SPONSORSHIP_PARAMS {
+	REFERRAL_CODE = "referral-code"
+}
+
+enum SPONSORSHIP_URL {
+	CLIENT_BASE_PATH = "/sign-up?" + SPONSORSHIP_PARAMS.REFERRAL_CODE + "="
+}
+
+
+const supabase = createClient();
+
+export class SponsorshipService {
+	
+	private readonly sponsorshipLink: string;
+	private readonly godsons: string[];
+	private readonly referralCodeLength: number = 12;
+	
+	constructor() {
+		this.sponsorshipLink = SPONSORSHIP_URL.CLIENT_BASE_PATH;
+		this.godsons = [];
+	}
+	
+	public async add(user: User): Promise<any> {
+		const {
+			referral_code,
+			sponsor_id,
+			sub,
+			type,
+		} = user.user_metadata;
+		
+		if (sub === sponsor_id) {
+			throw new Error("Self-sponsorship is not possible.");
+		}
+		
+		const newSponsorship = {
+			user_id: sub,
+			sponsor_id,
+			referral_code,
+			sponsor_type: type,
+			treated: false
+		};
+		
+		const { data, error } = await supabase
+			.from('sponsorship')
+			.insert(newSponsorship)
+			.select()
+		
+		if (error) {
+			throw new Error(error.message);
+		}
+		
+		
+		if (data && data.length > 0) {
+			return data[0].id;
+		} else {
+			return null;
+		}
+		
+	}
+	
+	public async createReferralCode(firstName: string): Promise<string> {
+		return new Promise<string>(async (resolve, reject) => {
+			let referralCode: string;
+			referralCode = await this.generateReferralCode(firstName);
+			
+			this.checkReferralCode(referralCode)
+				.then((exists) => {
+					if (exists) {
+						console.warn('referral code already exist !')
+						this.createReferralCode(firstName)
+							.then(resolve)
+							.catch(reject);
+					} else {
+						console.log({ referralCode })
+						resolve(referralCode);
+					}
+				})
+				.catch((error) => {
+					reject(error);
+				});
+		});
+	}
+	
+	public async getSponsorId(referralCode: string | null): Promise<string> {
+		
+		const { data, error } = await supabase
+			.from('profiles')
+			.select('profile_id')
+			.eq('referral_code', referralCode);
+		
+		if (error) {
+			throw new Error(error.message);
+		}
+		
+		
+		if (data && data.length > 0) {
+			return data[0].profile_id;
+		} else {
+			return null;
+		}
+	}
+	
+	public getLink(referralCode: string | null): string {
+		if (!referralCode) return ""
+		return this.sponsorshipLink + referralCode;
+	}
+	
+	getGodsons(): string[] {
+		return this.godsons;
+	}
+	
+	private async generateReferralCode(firstName: string, referralCodeLength: number = this.referralCodeLength): Promise<string> {
+		return new Promise<string>((resolve, reject) => {
+			const randomString = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+			const combinedString = firstName + randomString;
+			const hash = createHash('sha256').update(combinedString);
+			const referralCode = hash.digest('hex').substring(0, referralCodeLength);
+			
+			console.log({ REFERRAL_CODE: referralCode })
+			
+			resolve(referralCode);
+		});
+	}
+	
+	private async checkReferralCode(referralCode: string | null): Promise<boolean> {
+		return new Promise<boolean>((resolve, reject) => {
+			supabase
+				.from('profiles')
+				.select('referral_code')
+				.eq('referral_code', referralCode)
+				.then(({ data, error }) => {
+					if (error) {
+						reject(error.message);
+						return;
+					}
+					resolve(data && data.length > 0);
+				})
+		});
+	}
+}
