@@ -59,7 +59,12 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
 
   async function signInWithGoogle() {
     setIsLoading(true);
-    console.log("signInWithGoogle");
+    console.log("signInWithGoogle", {
+      provider: "google",
+      options: {
+        redirectTo: `${location.origin}/auth/callback`,
+      },
+    });
 
     const { data, error } = await supabase.auth.signInWithOAuth({
       provider: "google",
