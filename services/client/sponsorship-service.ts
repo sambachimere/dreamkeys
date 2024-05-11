@@ -17,12 +17,12 @@ const supabase = createClient();
 export class SponsorshipService {
 	
 	private readonly sponsorshipLink: string;
-	private readonly godsons: string[];
+	//private readonly godsons: string[];
 	private readonly referralCodeLength: number = 12;
 	
 	constructor() {
 		this.sponsorshipLink = SPONSORSHIP_URL.CLIENT_BASE_PATH;
-		this.godsons = [];
+		//this.godsons = [];
 	}
 	
 	public async add(user: User): Promise<any> {
@@ -110,8 +110,22 @@ export class SponsorshipService {
 		return this.sponsorshipLink + referralCode;
 	}
 	
-	getGodsons(): string[] {
-		return this.godsons;
+	public async getGodsons(sponsorId: string): Promise<any[]> {
+		try {
+			const { data, error } = await supabase
+				.from('sponsorship')
+				.select('*')
+				.eq('sponsor_id', sponsorId);
+			
+			console.log({ data })
+			if (error) {
+				throw new Error(error.message);
+			}
+			
+			return data || [];
+		} catch (error) {
+			throw new Error('Erreur lors de la récupération des filleuls: ' + error.message);
+		}
 	}
 	
 	private async generateReferralCode(firstName: string, referralCodeLength: number = this.referralCodeLength): Promise<string> {

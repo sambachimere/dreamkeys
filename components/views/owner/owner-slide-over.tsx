@@ -475,10 +475,11 @@ function Sponsorship({ goBack }) {
               <div className="mx-auto">
                 <Link
                   href="#"
-                  className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
+                  className="hover:opacity-80 rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
                 >
-                  Je veux changer les choses
+                  Inviter mes amis
                 </Link>
+                
               </div>
             </div>
           </TabsContent>
