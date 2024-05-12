@@ -13,7 +13,7 @@ import {
   rentalCompositionsData,
   trimTenantFile,
 } from "@/lib/TenantFileUtils";
-import { TenantFiles, getTenantFilesByUserId, updateTenantFile } from "@/services/client/tenant-files-service";
+import { TenantFiles, updateTenantFile } from "@/services/client/tenant-files-service";
 import { Session } from "@supabase/auth-helpers-react";
 
 import { useToast } from "@/components/ui/use-toast";
@@ -29,24 +29,12 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
   const { t } = useTranslation();
   const { toast } = useToast();
 
-  // const [currentTenantFile, setCurrentTenantFile] = useState<TenantFiles["Update"]>({
-  //   ...INITIAL_TENANT_FILE_GENERAL_INFO_FORM,
-  // });
   const [currentTenantFile, setCurrentTenantFile] = useState<TenantFiles["Update"]>(tenantFile);
   const [rentalCompositions, setRentalCompositions] = useState(rentalCompositionsData);
   const [moveInPeriods, setMoveInPeriods] = useState(moveInPeriodsData);
   const [leaseDurations, setLeaseDurations] = useState(leaseDurationsData);
   const [landlordTypes, setLandlordTypes] = useState(landlordTypesData);
   const [lastLandlord, setLastLandlord] = useState(false);
-
-  useEffect(() => {
-    if (!session?.user?.id) {
-      // // console.log("No active user");
-      return;
-    }
-
-    getTenantFile();
-  }, [session]);
 
   useEffect(() => {
     setRentalCompositions((prevState) =>
@@ -74,16 +62,6 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
       })),
     );
   }, [currentTenantFile]);
-
-  async function getTenantFile() {
-    const tenantFiles = await getTenantFilesByUserId({
-      userId: session?.user?.id,
-    });
-
-    if (tenantFiles) {
-      setCurrentTenantFile(tenantFiles[0]);
-    }
-  }
 
   function handleOnSelectableCardClick(cardType, cardId) {
     switch (cardType) {
@@ -235,7 +213,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
   return (
     <>
       <div className="space-y-10 pb-36 sm:m-5">
-        <h1 className="text-3xl font-semibold sm:text-5xl">Informations générales</h1>
+        <h1 className="text-2xl font-semibold sm:text-4xl">Informations générales</h1>
 
         <div className="space-y-5">
           <h3 className="text-xl">Qui occupera le logement ?</h3>

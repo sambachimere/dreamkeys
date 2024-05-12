@@ -41,7 +41,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
 
   return (
     <>
-      <div className="space-y-10 sm:m-5">
+      <div className="m-5 space-y-10">
         <h1 className="text-3xl font-semibold sm:text-5xl">Dossier locatif</h1>
 
         <TenantApplicationSteps />
@@ -63,7 +63,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
             ) : (
               <>
                 {/* TODO: */}
-                <h2 className="text-lg font-medium text-orangeDK">
+                <h2 className="text-base font-medium text-orangeDK md:text-lg">
                   Vos candidatures seront présentées après validation de votre dossier
                 </h2>
                 {/* <h2 className="text-lg font-medium text-orangeDK">Veuillez compléter votre dossier locatif</h2> */}
@@ -116,16 +116,16 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
         </div>
 
         <div className="space-y-5">
-          <h3 className="text-2xl font-semibold text-black">Mes informations générales</h3>
+          <h3 className="text-xl font-semibold text-black md:text-2xl">Mes informations générales</h3>
 
-          <div className="space-y-5 rounded-[8px] p-10 shadow-shadowDK">
-            <div className="mb-10 flex items-center justify-between sm:w-1/2">
-              <div className="space-y-5">
+          <div className="space-y-5 rounded-[8px] p-5 shadow-shadowDK md:p-10">
+            <div className="flex items-center justify-between sm:w-1/2 md:mb-10">
+              <div className="space-y-5 text-sm md:text-base">
                 <p className="text-black">Composition de la location</p>
                 <p className="text-black">Emménagement souhaité</p>
                 <p className="text-black">Durée souhaitée</p>
               </div>
-              <div className="space-y-5">
+              <div className="space-y-5 text-sm md:text-base">
                 {tenantFile?.rental_composition ? (
                   <p className="font-semibold text-black">
                     {t("_RentalCompositions_" + tenantFile?.rental_composition)}
@@ -151,10 +151,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
             </div>
 
             <div>
-              <Link
-                href="/user/tenant/informations-generales"
-                className="mt-5 rounded-full bg-pinkDK px-4 py-2 text-white"
-              >
+              <Link href="/user/tenant/informations-generales" className="rounded-full bg-pinkDK px-4 py-2 text-white">
                 Modifier
               </Link>
             </div>
@@ -162,7 +159,7 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
         </div>
 
         <div className="space-y-5">
-          <h3 className="text-2xl font-semibold text-black">Dossier locatif</h3>
+          <h3 className="text-xl font-semibold text-black md:text-2xl">Dossier locatif</h3>
 
           <div className="flex flex-col gap-4">
             {tenants?.map((tenant) => {
