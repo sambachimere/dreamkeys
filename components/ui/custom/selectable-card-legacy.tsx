@@ -1,5 +1,7 @@
 import React from "react";
 
+import { cn } from "@/lib/utils";
+
 type Props = {};
 
 export function SelectableCard({
@@ -10,7 +12,7 @@ export function SelectableCard({
   SVGWidth,
   useTailwind = true,
   markup = false,
-}) {
+}: any) {
   return (
     <div
       onClick={handleOnCardClick}
@@ -19,12 +21,12 @@ export function SelectableCard({
       }  flex h-40 cursor-pointer flex-col items-center justify-center gap-5 rounded-[8px] p-5 text-center lg:h-48 lg:p-10`}
     >
       {useTailwind ? (
-        <div className={`${SVGWidth}`}>{children}</div>
+        <div className={cn(SVGWidth)}>{children}</div>
       ) : (
         <div style={{ height: SVGWidth }}>{children}</div>
       )}
 
-      {markup ? <p dangerouslySetInnerHTML={name} /> : <p>{name}</p>}
+      {markup ? <p dangerouslySetInnerHTML={name} className="text-sm md:text-base" /> : <p>{name}</p>}
     </div>
   );
 }

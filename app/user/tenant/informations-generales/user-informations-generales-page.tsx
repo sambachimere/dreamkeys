@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 import { ChevronRightIcon, ChevronDownIcon, PlusCircleIcon, MinusCircleIcon } from "@heroicons/react/24/outline";
 import { SelectableCard } from "@/components/ui/custom/selectable-card-legacy";
@@ -212,11 +213,16 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
 
   return (
     <>
-      <div className="space-y-10 pb-36 sm:m-5">
-        <h1 className="text-2xl font-semibold sm:text-4xl">Informations générales</h1>
+      <div className="m-5 space-y-10 pb-36">
+        <div className="space-y-3">
+          <Link href="/user/tenant/applicants" className="font-semibold text-black hover:text-pinkDK">
+            ← Revenir à mon dossier locatif
+          </Link>
+          <h1 className="text-2xl font-semibold sm:text-4xl">Informations générales</h1>
+        </div>
 
         <div className="space-y-5">
-          <h3 className="text-xl">Qui occupera le logement ?</h3>
+          <h3 className="text-lg md:text-xl">Qui occupera le logement ?</h3>
           <div className="grid gap-5 pb-5 sm:grid-cols-4 sm:gap-10">
             {rentalCompositions.map((rentalComposition) => (
               <div className="" key={rentalComposition?.id}>
@@ -252,8 +258,8 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
             ))}
           </div>
           <hr />
-          <h3 className="text-xl">Quand souhaitez-vous emménager ?</h3>
-          <p>
+          <h3 className="text-lg md:text-xl">Quand souhaitez-vous emménager ?</h3>
+          <p className="text-sm md:text-base">
             Merci de prévoir une date hors week-end, afin qu’un agent DreamKeys soit disponible pour vous accueillir le
             jour de l’emménagement.
           </p>
@@ -281,8 +287,8 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
             </div>
           )}
           <hr />
-          <h3 className="text-xl">Combien de temps souhaitez-vous rester dans votre nouveau logement ?</h3>
-          <p>
+          <h3 className="text-lg md:text-xl">Combien de temps souhaitez-vous rester dans votre nouveau logement ?</h3>
+          <p className="text-sm md:text-base">
             Votre réponse ne constitue pas un engagement : cette estimation nous permet d’en savoir plus sur votre
             projet de vie et de location.
           </p>
@@ -301,19 +307,19 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
             ))}
           </div>
           <hr />
-          <h3 className="text-xl">Quelle est la ville de votre précédent logement ?</h3>
+          <h3 className="text-lg md:text-xl">Quelle est la ville de votre précédent logement ?</h3>
           <div className="pb-5">
             <input
               type="text"
               name="previous_city"
               value={currentTenantFile.previous_city ? currentTenantFile.previous_city : ""}
               onChange={(e) => handleChange(e)}
-              className="w-full rounded-full border border-black"
+              className="w-full rounded-full border border-black text-sm md:text-base"
             />
           </div>
           <hr />
-          <h3 className="text-xl">Qui était votre précédent bailleur ?</h3>
-          <p>
+          <h3 className="text-lg md:text-xl">Qui était votre précédent bailleur ?</h3>
+          <p className="text-sm md:text-base">
             Les informations sur votre précédent bailleur (en charge de la gestion et du loyer du logement) seront
             utiles pour appuyer votre candidature à la location d’un logement. Nous pourrons éventuellement entrer en
             contact avec ce bailleur pour vérifier la solidité de votre profil.
@@ -323,11 +329,11 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
             className="flex cursor-pointer items-center space-x-1 text-orangeDK"
           >
             {lastLandlord ? (
-              <ChevronDownIcon className="h-6 w-6" aria-hidden="true" />
+              <ChevronDownIcon className="w-6" aria-hidden="true" />
             ) : (
-              <ChevronRightIcon className="h-6 w-6" aria-hidden="true" />
+              <ChevronRightIcon className="w-6" aria-hidden="true" />
             )}
-            <p className="underline">Renseigner les coordonnées de mon bailleur</p>
+            <p className="text-sm underline md:text-base">Renseigner les coordonnées de mon bailleur</p>
           </div>
           {lastLandlord ? (
             <>
