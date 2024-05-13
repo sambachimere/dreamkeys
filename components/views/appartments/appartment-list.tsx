@@ -103,7 +103,7 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
                 href={`/appartements/${property.webpage_slug}`}
                 className="flex h-full w-full flex-col justify-between px-3 py-2"
               >
-                <h4 className="text-sm font-semibold uppercase text-black">{property.address}</h4>
+                <h4 className="text-sm font-semibold text-black">{property.address}</h4>
                 <div className="text-sm">
                   <p className="font-semibold text-pinkDK">
                     {property.rent.toLocaleString("fr")}€ cc <span className="text-black">-</span> {property.surface}m²
