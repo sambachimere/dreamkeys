@@ -26,12 +26,21 @@ import ProfilIcon from "@/public/icons/profil.webp";
 import Filleuls from "@/public/icons/filleuls.webp";
 
 import { useProfilesStore } from "@/stores/ProfilesStore";
-import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-service";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { formatDate } from "@/lib/utils";
+import { sponsorshipService } from "@/services/client/sponsorship-service";
 
-export function TenantSlideOver() {
+interface TenantSlideOverProps {
+  userProfile: Profiles["Row"]
+}
+
+export function TenantSlideOver(
+  {
+    userProfile
+  } : TenantSlideOverProps
+) {
   const { tenantSlideOverIsOpen, closeTenantSlideOver, tenantTab } = useLayoutSlideOverStore();
 
   function tabToDisplay() {
@@ -40,7 +49,7 @@ export function TenantSlideOver() {
     } else if (tenantTab === LayoutSlideOverTabs.HELP) {
       return <HelpTab />;
     } else if (tenantTab === LayoutSlideOverTabs.PROFILE) {
-      return <ProfileTab />;
+      return <ProfileTab userProfile={userProfile}/>;
     }
   }
 
@@ -177,7 +186,7 @@ function HelpTab() {
   );
 }
 
-function ProfileTab() {
+function ProfileTab({userProfile}) {
   const { section } = useLayoutSlideOverStore();
   const [showSponsorshipPage, setShowSponsorshipPage] = useState(false);
 
@@ -185,7 +194,7 @@ function ProfileTab() {
 
   function pageToShow() {
     if (showSponsorshipPage || section === LayoutSlideOverSections.SPONSORSHIP) {
-      return <Sponsorship goBack={() => setShowSponsorshipPage(false)} />;
+      return <Sponsorship userProfile={userProfile} goBack={() => setShowSponsorshipPage(false)} />;
     }
 
     return <HomeProfileTab onShowSponsorshipPageClick={() => setShowSponsorshipPage(true)} />;
@@ -284,9 +293,9 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
   );
 }
 
-function Sponsorship({ goBack }) {
+function Sponsorship({ userProfile, goBack }) {
   const [copySuccess, setCopySuccess] = useState("");
-
+	const referralLink: string = window.origin + sponsorshipService.getLink(userProfile.referral_code);
   const handleCopyClick = async (textToCopy) => {
     try {
       await navigator.clipboard.writeText(textToCopy);
@@ -295,6 +304,7 @@ function Sponsorship({ goBack }) {
       setCopySuccess("Failed to copy!");
     }
   };
+	
   return (
     <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
       <div className="cursor-pointer border-b py-4" onClick={goBack}>
@@ -358,24 +368,35 @@ function Sponsorship({ goBack }) {
                 <h2 className="text-xl lg:text-2xl">POUR VOS FILLEULS</h2>
                 <p className="text-sm lg:text-base">-80€ sur leur 1ère Gestion</p>
               </div>
-              <div className="space-y-4 text-center text-blackDK">
-                <h2 className="text-xl lg:text-2xl">Partager votre code :</h2>
-                <div
-                  className="flex cursor-pointer items-center justify-center gap-2"
-                  onClick={() => handleCopyClick("WILLIAMVTP3")}
-                >
-                  <p className="text-3xl font-semibold lg:text-4xl">WILLIAMVTP3</p>
-                  <Image src={Clipboard} alt="Clipboard Icon" className="w-6" />
-                </div>
-                {copySuccess ? (
-                  <p className="text-center text-lg font-semibold text-pinkDK underline">Copié !</p>
-                ) : null}
-              </div>
-              <div className="flex items-center justify-center gap-5 px-4 lg:gap-10">
-                <Image src={GreenTwitter} alt="Green Twitter Logo" className="w-10 lg:w-12" />
-                <Image src={GreenFb} alt="Green Facebook Logo" className="w-10 lg:w-12" />
-                <Image src={GreenLink} alt="Green Copy Link Icon" className="w-10 lg:w-12" />
-              </div>
+	            <div className={ "space-y-5" }>
+		            <div className="space-y-4 text-center text-blackDK">
+			            <h2 className="text-xl lg:text-2xl">Partager votre lien : </h2>
+		            </div>
+		            <div className="flex items-center justify-center gap-5 px-4 lg:gap-10">
+			            <Image
+				            src={ GreenTwitter }
+				            alt="Green Twitter Logo"
+				            className="w-10 lg:w-12 cursor-pointer hover:opacity-60 transition duration-150"
+			            />
+			            <Image
+				            src={ GreenFb }
+				            alt="Green Facebook Logo"
+				            className="w-10 lg:w-12 cursor-pointer hover:opacity-60 transition duration-150"
+			            />
+			            <Image
+				            src={ GreenLink }
+				            alt="Green Copy Link Icon"
+				            className="w-10 lg:w-12 cursor-pointer hover:opacity-60 transition duration-150"
+				            onClick={ () => handleCopyClick(referralLink) }
+			            />
+		            
+		            </div>
+		            { copySuccess ? (
+			            <p className="text-center text-lg font-semibold text-pinkDK underline">
+				            Copié !
+			            </p>
+		            ) : null }
+	            </div>
               <p className="px-4 text-center text-sm lg:text-base">
                 Offre de parrainage valable sans limite de temps. Avantage filleul non cumulable, valable pour toute
                 1ère Gestion

@@ -1,6 +1,7 @@
 import { createHash } from 'crypto';
 import { createClient } from "@/lib/supabase/client";
-import { User } from "@supabase/auth-js/src/lib/types";
+import { User } from "@supabase/gotrue-js";
+import { Profiles } from "@/services/client/profile-service";
 
 
 export enum SPONSORSHIP_PARAMS {
@@ -10,7 +11,6 @@ export enum SPONSORSHIP_PARAMS {
 enum SPONSORSHIP_URL {
 	CLIENT_BASE_PATH = "/sign-up?" + SPONSORSHIP_PARAMS.REFERRAL_CODE + "="
 }
-
 
 const supabase = createClient();
 
@@ -36,7 +36,7 @@ export class SponsorshipService {
 		if (sub === sponsor_id) {
 			throw new Error("Self-sponsorship is not possible.");
 		}
-		
+		/*TODO: referral code du sponsor et non de user*/
 		const newSponsorship = {
 			user_id: sub,
 			sponsor_id,
@@ -86,11 +86,11 @@ export class SponsorshipService {
 		});
 	}
 	
-	public async getSponsorId(referralCode: string | null): Promise<string> {
+	public async getSponsorByReferralCode(referralCode: string | null): Promise<Profiles["Row"]> {
 		
 		const { data, error } = await supabase
 			.from('profiles')
-			.select('profile_id')
+			.select('*')
 			.eq('referral_code', referralCode);
 		
 		if (error) {
@@ -99,7 +99,7 @@ export class SponsorshipService {
 		
 		
 		if (data && data.length > 0) {
-			return data[0].profile_id;
+			return data[0];
 		} else {
 			return null;
 		}
@@ -157,3 +157,5 @@ export class SponsorshipService {
 		});
 	}
 }
+
+export const sponsorshipService = new SponsorshipService();
