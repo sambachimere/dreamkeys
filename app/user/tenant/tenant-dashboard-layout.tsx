@@ -160,7 +160,7 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
         openHelpTab={() => toggleTenantTab(LayoutSlideOverTabs.HELP)}
         openProfileTab={() => toggleTenantTab(LayoutSlideOverTabs.PROFILE)}
       />
-      <TenantSlideOver />
+      <TenantSlideOver userProfile={userProfile}/>
       <div>
         <div>
           <Transition.Root show={sidebarOpen} as={Fragment}>

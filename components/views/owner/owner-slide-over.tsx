@@ -26,12 +26,17 @@ import ProfilIcon from "@/public/icons/profil.webp";
 import Filleuls from "@/public/icons/filleuls.webp";
 
 import { useProfilesStore } from "@/stores/profiles-store";
-import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-service";
 import { createClient } from "@/lib/supabase/client";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { formatDate } from "@/lib/utils";
+import { sponsorshipService } from "@/services/client/sponsorship-service";
 
-export function OwnerSlideOver() {
+interface OwnerSlideOverProps {
+  userProfile: Profiles["Row"];
+}
+
+export function OwnerSlideOver({ userProfile }: OwnerSlideOverProps) {
   const { isOpen, closeSlideOver, tab } = useLayoutSlideOverStore();
 
   function tabToDisplay() {
@@ -40,7 +45,7 @@ export function OwnerSlideOver() {
     } else if (tab === LayoutSlideOverTabs.HELP) {
       return <HelpTab />;
     } else if (tab === LayoutSlideOverTabs.PROFILE) {
-      return <ProfileTab />;
+      return <ProfileTab userProfile={userProfile} />;
     }
   }
 
@@ -177,7 +182,7 @@ function HelpTab() {
   );
 }
 
-function ProfileTab() {
+function ProfileTab({ userProfile }) {
   const { section } = useLayoutSlideOverStore();
   const [showSponsorshipPage, setShowSponsorshipPage] = useState(false);
 
@@ -185,7 +190,7 @@ function ProfileTab() {
 
   function pageToShow() {
     if (showSponsorshipPage || section === LayoutSlideOverSections.SPONSORSHIP) {
-      return <Sponsorship goBack={() => setShowSponsorshipPage(false)} />;
+      return <Sponsorship userProfile={userProfile} goBack={() => setShowSponsorshipPage(false)} />;
     }
 
     return <HomeProfileTab onShowSponsorshipPageClick={() => setShowSponsorshipPage(true)} />;
@@ -294,8 +299,10 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
   );
 }
 
-function Sponsorship({ goBack }) {
+function Sponsorship({ goBack, userProfile }) {
   const [copySuccess, setCopySuccess] = useState("");
+
+  const referralLink: string = window.origin + sponsorshipService.getLink(userProfile.referral_code);
 
   const handleCopyClick = async (textToCopy) => {
     try {
@@ -368,23 +375,31 @@ function Sponsorship({ goBack }) {
                 <h2 className="text-xl lg:text-2xl">POUR VOS FILLEULS</h2>
                 <p className="text-sm lg:text-base">-80€ sur leur 1ère Gestion</p>
               </div>
-              <div className="space-y-4 text-center text-blackDK">
-                <h2 className="text-xl lg:text-2xl">Partager votre code :</h2>
-                <div
-                  className="flex cursor-pointer items-center justify-center gap-2"
-                  onClick={() => handleCopyClick("WILLIAMVTP3")}
-                >
-                  <p className="text-3xl font-semibold lg:text-4xl">WILLIAMVTP3</p>
-                  <Image src={Clipboard} alt="Clipboard Icon" className="w-6" />
+              <div className={"space-y-5"}>
+                <div className="space-y-4 text-center text-blackDK">
+                  <h2 className="text-xl lg:text-2xl">Partager votre lien : </h2>
+                </div>
+                <div className="flex items-center justify-center gap-5 px-4 lg:gap-10">
+                  <Image
+                    src={GreenTwitter}
+                    alt="Green Twitter Logo"
+                    className="w-10 cursor-pointer transition duration-150 hover:opacity-60 lg:w-12"
+                  />
+                  <Image
+                    src={GreenFb}
+                    alt="Green Facebook Logo"
+                    className="w-10 cursor-pointer transition duration-150 hover:opacity-60 lg:w-12"
+                  />
+                  <Image
+                    src={GreenLink}
+                    alt="Green Copy Link Icon"
+                    className="w-10 cursor-pointer transition duration-150 hover:opacity-60 lg:w-12"
+                    onClick={() => handleCopyClick(referralLink)}
+                  />
                 </div>
                 {copySuccess ? (
                   <p className="text-center text-lg font-semibold text-pinkDK underline">Copié !</p>
                 ) : null}
-              </div>
-              <div className="flex items-center justify-center gap-5 px-4 lg:gap-10">
-                <Image src={GreenTwitter} alt="Green Twitter Logo" className="w-10 lg:w-12" />
-                <Image src={GreenFb} alt="Green Facebook Logo" className="w-10 lg:w-12" />
-                <Image src={GreenLink} alt="Green Copy Link Icon" className="w-10 lg:w-12" />
               </div>
               <p className="px-4 text-center text-sm lg:text-base">
                 Offre de parrainage valable sans limite de temps. Avantage filleul non cumulable, valable pour toute
@@ -403,11 +418,10 @@ function Sponsorship({ goBack }) {
               <div className="mx-auto">
                 <Link
                   href="#"
-                  className="hover:opacity-80 rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
+                  className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white hover:opacity-80 lg:text-xl"
                 >
                   Inviter mes amis
                 </Link>
-                
               </div>
             </div>
           </TabsContent>

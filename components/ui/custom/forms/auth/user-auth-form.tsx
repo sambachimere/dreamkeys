@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -25,9 +25,9 @@ interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {
   referralParam?: string | null;
 }
 
-const sponsorshipService = new SponsorshipService()
+export function UserAuthForm({ className, referralParam, ...props }: UserAuthFormProps) {
+  const [email, setEmail] = useState<string>("");
 
-export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
   const supabase = createClient();
   const [state, formAction] = useFormState(signInAction, {});
   const { pending } = useFormStatus();
@@ -67,10 +67,10 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
       provider: "google",
       options: {
         redirectTo: `${location.origin}/auth/callback`,
-       /* data: {
-          referral_code: sponsorshipService.createReferralCode(),
-          mentor_id: sponsorshipService.getSponsorId(props.referralParam)
-        }*/
+        /* data: {
+					 referral_code: sponsorshipService.createReferralCode(),
+					 mentor_id: sponsorshipService.getSponsorId(props.referralParam)
+				 }*/
       },
     });
 
@@ -97,6 +97,11 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
     // setIsLoading(true);
   }
 
+  const handleClickStoredEmail = () => {
+    console.log({ email });
+    localStorage.setItem("currentEmail", email);
+  };
+
   return (
     <div className={cn("grid gap-6", className)} {...props}>
       <form action={formAction}>
@@ -106,6 +111,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
               Adresse email
             </Label>
             <Input
+              onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
               id="email"
               autoFocus
               name="email"
@@ -136,14 +142,15 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
             </div>
           ) : null}
           {signInPage && (
-            <Button disabled={pending} className="text-md rounded-[11px] bg-pinkDK py-6 text-white hover:bg-pinkDK">
+            <Button disabled={pending} className="text-md rounded-[11px] bg-pinkDK py-6 hover:bg-pinkDK">
               {pending ? <Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> : null}
               Se connecter
             </Button>
           )}
           {pathname === "/sign-up" && (
             <Link
-              href={props.referralParam ? `/sign-up/next?referral-code=${props.referralParam}` : "/sign-up/next" }
+              onClick={() => handleClickStoredEmail()}
+              href={referralParam ? `/sign-up/next?referral-code=${referralParam}` : "/sign-up/next"}
               className={cn(
                 buttonVariants({ variant: "outline" }),
                 "text-md rounded-[11px] bg-pinkDK py-6 text-white hover:bg-pinkDK hover:text-white",

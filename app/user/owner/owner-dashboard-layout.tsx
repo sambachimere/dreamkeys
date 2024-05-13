@@ -227,7 +227,7 @@ export default function OwnerDashboardLayout({
         openProfileTab={() => toggleTab(LayoutSlideOverTabs.PROFILE)}
       />
 
-      <OwnerSlideOver />
+      <OwnerSlideOver  userProfile={userProfile}/>
 
       <div>
         <div>
