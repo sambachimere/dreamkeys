@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import GoogleG from "@/public/logos/google-g.png";
 import FacebookF from "@/public/logos/facebook-f.png";
 import { usePathname, useRouter } from "next/navigation";
-import { PasswordInput } from "@/components/ui/custom/password-input";
+import { PasswordInput } from "@/components/ui/custom/forms/password-input";
 import { signInAction } from "@/app/(auth)/actions";
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
 import { AuthenticationStatuses } from "@/types/auth-types";
@@ -128,7 +128,7 @@ export function UserAuthForm({ className, ...props }: UserAuthFormProps) {
             </div>
           ) : null}
           {signInPage && (
-            <Button disabled={pending} className="text-md rounded-[11px] bg-pinkDK py-6 hover:bg-pinkDK">
+            <Button disabled={pending} className="text-md rounded-[11px] bg-pinkDK py-6 text-white hover:bg-pinkDK">
               {pending ? <Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> : null}
               Se connecter
             </Button>

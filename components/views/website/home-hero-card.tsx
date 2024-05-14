@@ -125,7 +125,7 @@ export function HomeHeroCard() {
             <Link href={"/appartements?" + queryParamsString}>
               <Button
                 className={classNames(
-                  "text-md hidden h-12 items-center gap-2 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:flex",
+                  "text-md hidden h-12 w-full items-center gap-2 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:flex",
                 )}
               >
                 <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="h-5 w-5 " />
