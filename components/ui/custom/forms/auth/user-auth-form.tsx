@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { ChangeEvent, useEffect, useRef, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,6 +31,8 @@ export function UserAuthForm(
 		referralParam,
 		...props
 	}: UserAuthFormProps) {
+	
+	const [email, setEmail] = useState<string>("");
 	
 	const supabase = createClient();
 	const [state, formAction] = useFormState(signInAction, {});
@@ -101,6 +103,11 @@ export function UserAuthForm(
 		// setIsLoading(true);
 	}
 	
+	const handleClickStoredEmail = () => {
+		console.log({ email })
+		localStorage.setItem('currentEmail', email)
+	}
+	
 	return (
 		<div className={ cn("grid gap-6", className) } { ...props }>
 			<form action={ formAction }>
@@ -110,6 +117,7 @@ export function UserAuthForm(
 							Adresse email
 						</Label>
 						<Input
+							onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
 							id="email"
 							autoFocus
 							name="email"
@@ -147,6 +155,7 @@ export function UserAuthForm(
 					) }
 					{ pathname === "/sign-up" && (
 						<Link
+							onClick={() => handleClickStoredEmail()}
 							href={ referralParam ? `/sign-up/next?referral-code=${ referralParam }` : "/sign-up/next" }
 							className={ cn(
 								buttonVariants({ variant: "outline" }),

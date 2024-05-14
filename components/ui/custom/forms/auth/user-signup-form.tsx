@@ -35,7 +35,8 @@ const formSchema = z.object({
 
 interface UserSignUpFormProps extends HTMLAttributes<HTMLDivElement> {
 	setIsReferralSuccess: React.Dispatch<React.SetStateAction<boolean>>,
-	setIsSponsor: React.Dispatch<React.SetStateAction<Profiles["Row"]>>
+	setIsSponsor: React.Dispatch<React.SetStateAction<Profiles["Row"]>>,
+	storedEmail: string
 }
 
 const supabase = createClient();
@@ -45,6 +46,7 @@ export function UserSignUpForm(
 		className,
 		setIsReferralSuccess,
 		setIsSponsor,
+		storedEmail,
 		...props
 	}: UserSignUpFormProps
 ) {
@@ -57,14 +59,13 @@ export function UserSignUpForm(
 	const [isTenant, setIsTenant] = useState(true);
 	const [isConditionAccepted, setIsConditionAccepted] = useState(false);
 	
-	
 	const form = useForm<z.infer<typeof formSchema>>({
 		resolver: zodResolver(formSchema),
 		defaultValues: {
 			firstname: "",
 			lastname: "",
 			phoneNumber: "",
-			email: "",
+			email: storedEmail || "",
 			password: "",
 		},
 		mode: "onChange",
@@ -105,6 +106,7 @@ export function UserSignUpForm(
 				referral_code: validReferralCode,
 				sponsor_id: referralParam ? sponsor.profile_id : null
 			},})
+		
 		const { data, error } = await supabase.auth.signUp({
 			email: values.email,
 			password: values.password,
@@ -131,6 +133,7 @@ export function UserSignUpForm(
 		}
 		
 		if (data) {
+			localStorage.removeItem("currentEmail")
 			if (sponsor) {
 				await sponsorshipService.add(data.user, sponsor.referral_code)
 				setIsReferralSuccess(true)
