@@ -18,6 +18,7 @@ export function SignUpSecondStep() {
 	
 	const [isReferralSuccess, setIsReferralSuccess] = useState<boolean>(false);
 	const [isSponsor, setIsSponsor] = useState<Profiles["Row"] | null>(null)
+	const storedEmail = localStorage.getItem('currentEmail');
 	
 	console.log({ isSponsor, isReferralSuccess })
 	return (
@@ -45,6 +46,7 @@ export function SignUpSecondStep() {
 						<UserSignUpForm
 							setIsReferralSuccess={ setIsReferralSuccess }
 							setIsSponsor={ setIsSponsor }
+							storedEmail={storedEmail}
 						/>
 						
 						<Link href="/sign-in" className="text-md text-center underline">

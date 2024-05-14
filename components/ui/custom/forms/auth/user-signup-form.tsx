@@ -30,12 +30,17 @@ interface UserSignUpFormProps extends HTMLAttributes<HTMLDivElement> {
   setIsReferralSuccess: React.Dispatch<React.SetStateAction<boolean>>;
   setIsSponsor: React.Dispatch<React.SetStateAction<Profiles["Row"]>>;
   storedEmail: string;
-  referralParam: string | null;
 }
 
 const supabase = createClient();
 
-export function UserSignUpForm({ className, setIsReferralSuccess, setIsSponsor, ...props }: UserSignUpFormProps) {
+export function UserSignUpForm({
+  className,
+  setIsReferralSuccess,
+  setIsSponsor,
+  storedEmail,
+  ...props
+}: UserSignUpFormProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const referralParam = searchParams.get(SPONSORSHIP_PARAMS.REFERRAL_CODE);
@@ -51,7 +56,7 @@ export function UserSignUpForm({ className, setIsReferralSuccess, setIsSponsor, 
       firstname: "",
       lastname: "",
       phoneNumber: "",
-      email: "",
+      email: storedEmail || "",
       password: "",
     },
     mode: "onChange",
@@ -94,6 +99,7 @@ export function UserSignUpForm({ className, setIsReferralSuccess, setIsSponsor, 
         sponsor_id: referralParam ? sponsor.profile_id : null,
       },
     });
+
     const { data, error } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
@@ -120,6 +126,7 @@ export function UserSignUpForm({ className, setIsReferralSuccess, setIsSponsor, 
     }
 
     if (data) {
+      localStorage.removeItem("currentEmail");
       if (sponsor) {
         await sponsorshipService.add(data.user, sponsor.referral_code);
         setIsReferralSuccess(true);
