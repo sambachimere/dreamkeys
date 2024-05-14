@@ -35,15 +35,10 @@ interface UserSignUpFormProps extends HTMLAttributes<HTMLDivElement> {
 
 const supabase = createClient();
 
-export function UserSignUpForm({
-  className,
-  setIsReferralSuccess,
-  setIsSponsor,
-  storedEmail,
-  referralParam,
-  ...props
-}: UserSignUpFormProps) {
+export function UserSignUpForm({ className, setIsReferralSuccess, setIsSponsor, ...props }: UserSignUpFormProps) {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const referralParam = searchParams.get(SPONSORSHIP_PARAMS.REFERRAL_CODE);
   const router = useRouter();
 
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -56,7 +51,7 @@ export function UserSignUpForm({
       firstname: "",
       lastname: "",
       phoneNumber: "",
-      email: storedEmail || "",
+      email: "",
       password: "",
     },
     mode: "onChange",
@@ -88,6 +83,17 @@ export function UserSignUpForm({
       setIsSponsor(sponsor);
     }
 
+    console.log({
+      data: {
+        email: values.email,
+        first_name: values.firstname,
+        last_name: values.lastname,
+        phone_number: values.phoneNumber,
+        type: isTenant ? UserTypes.TENANT : UserTypes.OWNER,
+        referral_code: validReferralCode,
+        sponsor_id: referralParam ? sponsor.profile_id : null,
+      },
+    });
     const { data, error } = await supabase.auth.signUp({
       email: values.email,
       password: values.password,
@@ -105,6 +111,8 @@ export function UserSignUpForm({
       },
     });
 
+    console.log({ data });
+
     if (error) {
       toast.error("Une erreur est survenue lors de la creation du compte. Veuillez réessayer plus tard.");
       console.error("[onSignUpSubmit] Error", error);
@@ -112,7 +120,6 @@ export function UserSignUpForm({
     }
 
     if (data) {
-      localStorage?.removeItem("currentEmail");
       if (sponsor) {
         await sponsorshipService.add(data.user, sponsor.referral_code);
         setIsReferralSuccess(true);
