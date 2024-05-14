@@ -63,6 +63,7 @@ export function OwnerSlideOver(
 		}
 	}
 	
+	
 	return (
 		<Transition.Root show={ isOpen } as={ Fragment }>
 			<Dialog as="div" className="relative z-40" onClose={ closeSlideOver }>
@@ -349,6 +350,19 @@ function Sponsorship({ goBack, userProfile }) {
 	
 	const referralLink: string = window.origin + sponsorshipService.getLink(userProfile.referral_code);
 	
+	const xQuery = {
+		text: "Inscris-toi sur Dreamkeys via mon lien : ",
+		url: referralLink,
+		hashtags: "dreamkeys,proptech"
+	}
+	
+	const facebookQuery = {
+		app_id: 145634995501895,
+		display: "popup",
+		link: referralLink,
+		redirect_uri : "https://developers.facebook.com/tools/explorer"
+	}
+	
 	const handleCopyClick = async (textToCopy) => {
 		try {
 			await navigator.clipboard.writeText(textToCopy);
@@ -441,16 +455,38 @@ function Sponsorship({ goBack, userProfile }) {
 									<h2 className="text-xl lg:text-2xl">Partager votre lien : </h2>
 								</div>
 								<div className="flex items-center justify-center gap-5 px-4 lg:gap-10">
-									<Image
-										src={ GreenTwitter }
-										alt="Green Twitter Logo"
-										className="w-10 lg:w-12 cursor-pointer hover:opacity-60 transition duration-150"
-									/>
-									<Image
-										src={ GreenFb }
-										alt="Green Facebook Logo"
-										className="w-10 lg:w-12 cursor-pointer hover:opacity-60 transition duration-150"
-									/>
+									
+									<Link
+										className="twitter-share-button"
+										href={ {
+											pathname: "https://twitter.com/intent/tweet",
+											query: xQuery,
+										} }
+										target={ "_blank" }
+									>
+										<Image
+											src={ GreenTwitter }
+											alt="Green Twitter Logo"
+											className="w-10 lg:w-12 cursor-pointer hover:opacity-60 transition duration-150"
+										/>
+									
+									</Link>
+									
+									<Link
+										className="twitter-share-button"
+										href={ {
+											pathname: "https://www.facebook.com/dialog/feed",
+											query: facebookQuery,
+										} }
+										target={ "_blank" }
+									>
+										<Image
+											src={ GreenFb }
+											alt="Green Facebook Logo"
+											className="w-10 lg:w-12 cursor-pointer hover:opacity-60 transition duration-150"
+										/>
+									
+									</Link>
 									<Image
 										src={ GreenLink }
 										alt="Green Copy Link Icon"

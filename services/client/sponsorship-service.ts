@@ -25,22 +25,30 @@ export class SponsorshipService {
 		//this.godsons = [];
 	}
 	
-	public async add(user: User): Promise<any> {
+	public async add(user: User, sponsorReferralCode: string): Promise<any> {
 		const {
-			referral_code,
 			sponsor_id,
 			sub,
 			type,
 		} = user.user_metadata;
 		
+		console.log(user.user_metadata)
 		if (sub === sponsor_id) {
 			throw new Error("Self-sponsorship is not possible.");
 		}
-		/*TODO: referral code du sponsor et non de user*/
+		
+		console.log({
+			user_id: sub,
+			sponsor_id,
+			referral_code: sponsorReferralCode,
+			sponsor_type: type,
+			treated: false
+		})
+		
 		const newSponsorship = {
 			user_id: sub,
 			sponsor_id,
-			referral_code,
+			referral_code: sponsorReferralCode,
 			sponsor_type: type,
 			treated: false
 		};

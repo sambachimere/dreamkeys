@@ -90,18 +90,13 @@ export function UserSignUpForm(
 		}
 		
 		const validReferralCode = await sponsorshipService.createReferralCode(values.firstname)
-		console.log({ validReferralCode })
 		const sponsor = await sponsorshipService.getSponsorByReferralCode(referralParam);
-		
-		
-		console.log(sponsor)
 		
 		if (sponsor) {
 			setIsSponsor(sponsor)
 		}
 		
-		console.log({
-			data: {
+		console.log({data: {
 				email: values.email,
 				first_name: values.firstname,
 				last_name: values.lastname,
@@ -109,10 +104,7 @@ export function UserSignUpForm(
 				type: isTenant ? UserTypes.TENANT : UserTypes.OWNER,
 				referral_code: validReferralCode,
 				sponsor_id: referralParam ? sponsor.profile_id : null
-			},
-		})
-		
-		//TODO: referral_code et sponsor_id non populate in profile
+			},})
 		const { data, error } = await supabase.auth.signUp({
 			email: values.email,
 			password: values.password,
@@ -130,7 +122,7 @@ export function UserSignUpForm(
 			},
 		});
 		
-		console.log({ data, sponsor })
+		console.log({data})
 		
 		if (error) {
 			toast.error("Une erreur est survenue lors de la creation du compte. Veuillez réessayer plus tard.");
@@ -139,14 +131,12 @@ export function UserSignUpForm(
 		}
 		
 		if (data) {
-			
 			if (sponsor) {
-				await sponsorshipService.add(data.user)
+				await sponsorshipService.add(data.user, sponsor.referral_code)
 				setIsReferralSuccess(true)
 			}
 			
 			await new Promise(resolve => setTimeout(resolve, 3000));
-			console.log("after await")
 			router.push("/user");
 		}
 	}
