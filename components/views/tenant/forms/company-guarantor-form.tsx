@@ -7,6 +7,7 @@ import * as z from "zod";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
+import { Separator } from "@/components/ui/custom/separator"
 
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 import { useEffect, useMemo } from "react";
@@ -155,12 +156,18 @@ export function CompanyGuarantorForm({}) {
             </FormItem>
           )}
         />
+        <div>
+          <p className="text-md font-semibold">Locataire(s) dont la société se porte garante :</p>
+        </div>
+        <div className="py-2">
+          <Separator />
+        </div>
         <FormField
           control={form.control}
           name="additional_informations"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-md">
+              <FormLabel className="text-md font-semibold">
                 Informations supplémentaires <span className="text-[#848484]">(optionnel)</span>
               </FormLabel>
               <FormControl>

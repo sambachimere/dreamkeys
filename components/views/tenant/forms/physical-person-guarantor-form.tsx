@@ -198,6 +198,9 @@ export function PhysicalPersonGuarantorForm({}) {
             </FormItem>
           )}
         />
+        <div>
+          <p className="text-md font-semibold">Locataire(s) dont la personne se porte garante :</p>
+        </div>
         <div className="py-2">
           <Separator />
         </div>
@@ -233,7 +236,7 @@ export function PhysicalPersonGuarantorForm({}) {
           name="job_start_date"
           render={({ field }) => (
             <FormItem className="flex flex-col">
-              <FormLabel className="text-md">Dans le poste actuel depuis le</FormLabel>
+              <FormLabel className="text-md font-semibold">Dans le poste actuel depuis le</FormLabel>
               <Popover>
                 <PopoverTrigger asChild>
                   <FormControl>
@@ -318,7 +321,7 @@ export function PhysicalPersonGuarantorForm({}) {
           name="additional_informations"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-md">
+              <FormLabel className="text-md font-semibold">
                 Informations supplémentaires <span className="text-[#848484]">(optionnel)</span>
               </FormLabel>
               <FormControl>

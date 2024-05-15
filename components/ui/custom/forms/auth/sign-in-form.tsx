@@ -87,7 +87,7 @@ export async function SignInForm({ searchParams }: { searchParams: { message: st
           </div>
           <SubmitButton
             formAction={signIn}
-            pendingText="Connexion en cours..."
+            pendingText="Connexion..."
             className="text-md rounded-[11px] bg-pinkDK py-6 text-white"
           >
             Se connecter

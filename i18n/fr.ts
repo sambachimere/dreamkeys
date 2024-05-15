@@ -92,6 +92,11 @@ export default {
   _GuarantorTypes_NO_GUARANTOR: "Je n'ai pas de garant",
   _GuarantorTypes_THIRDPARTY: "Visale / Garantme",
 
+  _GuarantorThirdParties_CAUTIONEO: "Cautioneo",
+  _GuarantorThirdParties_SMART_GARANT: "SmartGarant",
+  _GuarantorThirdParties_GARANT_ME: "Garantme",
+  _GuarantorThirdParties_OTHER: "Autre",
+
   _TenantSituations_TENANT: "Locataire de son logement",
   _TenantSituations_OWNER: "Propriétaire de son logement",
   _TenantSituations_RENT_FREE: "Hébergé gratuitement",

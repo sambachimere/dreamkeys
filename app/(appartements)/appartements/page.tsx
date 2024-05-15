@@ -499,7 +499,7 @@ export default function AppartmentPage() {
               Afficher la carte
             </Button>
           ) : (
-            <Button className="bg-pinkDK font-bold" onClick={(e) => setShowList((curr) => !curr)}>
+            <Button className="bg-pinkDK text-base font-medium text-white" onClick={(e) => setShowList((curr) => !curr)}>
               Afficher la liste
             </Button>
           )}

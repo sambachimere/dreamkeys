@@ -1,6 +1,6 @@
 "use client";
 
-import { UserIcon, BuildingOfficeIcon } from "@heroicons/react/24/solid";
+import { UserIcon, BuildingOfficeIcon, KeyIcon, NoSymbolIcon } from "@heroicons/react/24/solid";
 import { Separator } from "@/components/ui/custom/separator";
 import { PhysicalPersonGuarantorForm } from "@/components/views/tenant/forms/physical-person-guarantor-form";
 import { CompanyGuarantorForm } from "./company-guarantor-form";
@@ -9,6 +9,15 @@ import { cn } from "@/lib/utils";
 import { INITIAL_GUARANTOR, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { SelectableCard } from "@/components/ui/custom/selectable-card";
+import { ThirdPartyGuarantorForm } from "./third-party-guarantor-form";
+
+const guarantors = [
+  { name: GuarantorTypes.PERSON, SVG: UserIcon },
+  { name: GuarantorTypes.COMPANY, SVG: BuildingOfficeIcon },
+  { name: GuarantorTypes.PRIVATE, SVG: KeyIcon },
+  { name: GuarantorTypes.NO_GUARANTOR, SVG: NoSymbolIcon },
+];
 
 export function GuarantorInformationsForm({ className }: { className?: string }) {
   const { t } = useTranslation();
@@ -25,61 +34,54 @@ export function GuarantorInformationsForm({ className }: { className?: string })
     });
   }
 
+  function guarantorFormToDisplay() {
+    switch (currentSelectedGuarantor.guarantor_type) {
+      case GuarantorTypes.PERSON:
+        return <PhysicalPersonGuarantorForm />;
+      case GuarantorTypes.COMPANY:
+        return <CompanyGuarantorForm />;
+      case GuarantorTypes.PRIVATE:
+        return <ThirdPartyGuarantorForm />;
+      case GuarantorTypes.NO_GUARANTOR:
+        return (
+          <div className="text-center text-lg">
+            <p>Les profils avec garants sont très souvent étudiés en priorité.</p>
+            <p className="font-semibold">Êtes-vous sûr de ne pas vouloir ajouter un garant ?</p>
+          </div>
+        );
+      default:
+        <PhysicalPersonGuarantorForm />;
+    }
+  }
+
   return (
-    <div className={cn("grid gap-6", className)}>
-      <div className="flex flex-col space-y-2 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight ">Je suis une</h1>
+    <>
+      <div className="my-5 grid w-full gap-5 sm:grid-cols-2 lg:grid-cols-4 xl:gap-10">
+        {guarantors.map(({ name, SVG }) => (
+          <SelectableCard
+            key={name}
+            onClick={() => handleGuarantorTypeChange(name)}
+            name={t(`_GuarantorTypes_${name}`)}
+            isSelected={currentSelectedGuarantor.guarantor_type === name}
+          >
+            <SVG
+              color={currentSelectedGuarantor.guarantor_type === name ? "#222222" : "#636373"}
+              width="75%"
+              height="75%"
+            />
+          </SelectableCard>
+        ))}
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div
-          onClick={() => handleGuarantorTypeChange(GuarantorTypes.PERSON)}
-          className={cn(
-            "flex cursor-pointer items-center justify-center gap-4 rounded-[11px] border-[2px] bg-white p-[10px]",
-            currentSelectedGuarantor.guarantor_type === GuarantorTypes.PERSON
-              ? "border-blackDK font-semibold text-blackDK"
-              : "border-[#A8A8A8] text-[#A8A8A8]",
-          )}
-        >
-          <UserIcon
-            className={cn(
-              "w-7 rounded-full border p-[3px]",
-              currentSelectedGuarantor.guarantor_type === GuarantorTypes.PERSON
-                ? "border-blackDK"
-                : "border-[#A8A8A8]",
-            )}
-          />
-          {t(`_GuarantorTypes_${GuarantorTypes.PERSON}`)}
-        </div>
-        <div
-          onClick={() => handleGuarantorTypeChange(GuarantorTypes.COMPANY)}
-          className={cn(
-            "flex cursor-pointer items-center justify-center gap-4 rounded-[11px] border-[2px] bg-white p-[10px]",
-            currentSelectedGuarantor.guarantor_type === GuarantorTypes.COMPANY
-              ? "border-blackDK font-semibold text-blackDK"
-              : "border-[#A8A8A8] text-[#A8A8A8]",
-          )}
-        >
-          <BuildingOfficeIcon
-            className={cn(
-              "w-7 rounded-full border p-[3px]",
-              currentSelectedGuarantor.guarantor_type === GuarantorTypes.COMPANY
-                ? "border-blackDK"
-                : "border-[#A8A8A8]",
-            )}
-          />
-          {t(`_GuarantorTypes_${GuarantorTypes.COMPANY}`)}
+      <div
+        className={cn(
+          "w-full rounded-[24px] bg-[#F7F7F7] p-6 sm:p-10",
+          currentSelectedGuarantor.guarantor_type === GuarantorTypes.NO_GUARANTOR && "bg-[#FFF0F5]",
+        )}
+      >
+        <div className="mx-auto max-w-3xl">
+          <div className={cn("grid gap-6", className)}>{guarantorFormToDisplay()}</div>
         </div>
       </div>
-
-      <div className="py-2">
-        <Separator />
-      </div>
-
-      {currentSelectedGuarantor.guarantor_type === GuarantorTypes.PERSON ? (
-        <PhysicalPersonGuarantorForm />
-      ) : (
-        <CompanyGuarantorForm />
-      )}
-    </div>
+    </>
   );
 }

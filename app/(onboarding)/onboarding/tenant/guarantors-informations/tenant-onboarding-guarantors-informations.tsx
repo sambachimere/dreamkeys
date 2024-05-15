@@ -56,10 +56,10 @@ export function TenantOnboardingGuarantorsInformations() {
   }
 
   return (
-    <div className="mx-auto flex w-full h-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 text-blackDK">
+    <div className="mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 text-blackDK">
       <div className="space-y-5 text-center md:space-y-10">
-        <h1 className="text-3xl font-semibold sm:text-4xl lg:text-5xl">Ajoutez des garants à votre fiche</h1>
-        <p className="mx-auto max-w-3xl space-y-4 sm:text-lg md:text-xl">
+        <h1 className="text-3xl font-semibold sm:text-4xl">Ajoutez des garants à votre fiche</h1>
+        <p className="mx-auto max-w-3xl space-y-4 sm:text-lg">
           Les profils avec garants sont très souvent étudiés en priorité. <br />
           Renseignez un seul garant à la fois.
         </p>
@@ -68,7 +68,7 @@ export function TenantOnboardingGuarantorsInformations() {
       <div className="w-full space-y-7 rounded-[24px] bg-[#F7F7F7] p-6 sm:p-10">
         <div className="space-y-5 text-center">
           <h1 className="text-lg font-semibold sm:text-4xl md:text-xl">Vous n’avez pas de garant ?</h1>
-          <p className="mx-auto max-w-3xl md:text-lg">
+          <p className="mx-auto max-w-2xl md:text-base">
             Découvrez des garants privés, partenaires de Dreamkeys, qui peuvent se porter caution pour renforcer votre
             dossier.
           </p>
@@ -125,11 +125,7 @@ export function TenantOnboardingGuarantorsInformations() {
           </div>
         </div>
       ) : (
-        <div className="w-full rounded-[24px] bg-[#F7F7F7] p-6 sm:p-10">
-          <div className="mx-auto max-w-3xl">
-            <GuarantorInformationsForm />
-          </div>
-        </div>
+        <GuarantorInformationsForm />
       )}
     </div>
   );
@@ -145,7 +141,7 @@ function PrivateGuarantor({ guarantorInfos }: { guarantorInfos: GuarantorInfos }
   return (
     <div className="flex flex-col items-center justify-center gap-5">
       <div className="rounded-[13px] bg-white px-10 py-5">
-        <Image src={guarantorInfos.logo} alt={`${guarantorInfos.name} logo`} className="w-32 sm:w-52" />
+        <Image src={guarantorInfos.logo} alt={`${guarantorInfos.name} logo`} className="w-32 sm:w-48" />
       </div>
       <a href={guarantorInfos.link} target="_blank">
         <Button
