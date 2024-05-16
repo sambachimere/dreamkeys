@@ -7,7 +7,7 @@ import * as z from "zod";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-import { Separator } from "@/components/ui/custom/separator"
+import { Separator } from "@/components/ui/custom/separator";
 
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 import { useEffect, useMemo } from "react";
@@ -70,21 +70,15 @@ export function CompanyGuarantorForm({}) {
   }, [currentSelectedGuarantor]);
 
   function checkFormValidity() {
-    const { company_name, rcs_number, email, phone_number } = currentSelectedGuarantor;
+    const { company_name, email, phone_number } = currentSelectedGuarantor;
 
     console.log({
       company_name: Boolean(company_name),
-      rcs_number: Boolean(rcs_number),
       email: Boolean(email?.match(EMAIL_REGEX)),
       phone_number: Boolean(phone_number?.match(PHONE_REGEX)),
     });
 
-    return (
-      Boolean(company_name) &&
-      Boolean(rcs_number) &&
-      Boolean(email?.match(EMAIL_REGEX)) &&
-      Boolean(phone_number?.match(PHONE_REGEX))
-    );
+    return Boolean(company_name) && Boolean(email?.match(EMAIL_REGEX)) && Boolean(phone_number?.match(PHONE_REGEX));
   }
 
   return (

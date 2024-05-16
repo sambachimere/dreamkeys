@@ -7,7 +7,7 @@ import { CompanyGuarantorForm } from "./company-guarantor-form";
 import { GuarantorTypes } from "@/types/database/guarantor/guarantor-types";
 import { cn } from "@/lib/utils";
 import { INITIAL_GUARANTOR, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { SelectableCard } from "@/components/ui/custom/selectable-card";
 import { ThirdPartyGuarantorForm } from "./third-party-guarantor-form";
@@ -21,11 +21,19 @@ const guarantors = [
 
 export function GuarantorInformationsForm({ className }: { className?: string }) {
   const { t } = useTranslation();
-  const { currentGuarantors, selectedGuarantorIndex, setSelectedGuarantor } = useOnboardingTenantStore();
+  const { currentGuarantors, selectedGuarantorIndex, setSelectedGuarantor, setIsValidForNextStep } =
+    useOnboardingTenantStore();
 
   const currentSelectedGuarantor = useMemo(() => {
     return currentGuarantors[selectedGuarantorIndex];
   }, [currentGuarantors, selectedGuarantorIndex, currentGuarantors[selectedGuarantorIndex]]);
+
+  useEffect(() => {
+    const noGuarantor = currentSelectedGuarantor.guarantor_type === GuarantorTypes.NO_GUARANTOR;
+    if (noGuarantor) {
+      setIsValidForNextStep(true);
+    }
+  }, [currentSelectedGuarantor]);
 
   function handleGuarantorTypeChange(guarantorType: GuarantorTypes) {
     setSelectedGuarantor({

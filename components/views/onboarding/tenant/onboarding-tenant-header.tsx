@@ -34,9 +34,11 @@ export function OnboardingTenantHeader({}: OnboardingTenantHeaderProps) {
       </div>
 
       <div className="right flex items-center justify-between gap-4">
-        <Button
+        <a
+          href="mailto:contact@dreamkeys.com"
+          target="_blank"
           className={cn(
-            "text-md hidden items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B] sm:flex sm:text-lg",
+            "text-md hidden h-10 items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B] sm:flex sm:text-lg",
           )}
         >
           <AvatarComp
@@ -46,7 +48,7 @@ export function OnboardingTenantHeader({}: OnboardingTenantHeaderProps) {
             initials="S"
           />
           <p>Des questions ?</p>
-        </Button>
+        </a>
 
         <Button
           className={cn(

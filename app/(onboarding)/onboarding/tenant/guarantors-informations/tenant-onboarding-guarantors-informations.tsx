@@ -121,7 +121,7 @@ export function TenantOnboardingGuarantorsInformations() {
             className="flex cursor-pointer items-center justify-center gap-2 text-lg font-semibold text-[#0085FF] md:text-xl"
           >
             <PlusCircleIcon className="h-8 w-8 text-[#0085FF] md:h-10 md:w-10" />
-            <p>Ajouter un locataire</p>
+            <p>Ajouter un garant</p>
           </div>
         </div>
       ) : (
