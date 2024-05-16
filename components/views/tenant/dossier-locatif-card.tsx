@@ -96,7 +96,7 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
     if (applicant.guarantor_type === GuarantorTypes.COMPANY) {
       return applicant.identity_card_status && applicant.other_document_status;
     }
-    if (applicant.guarantor_type === GuarantorTypes.THIRDPARTY) {
+    if (applicant.guarantor_type === GuarantorTypes.PRIVATE) {
       return applicant.warranty_certificate_status && applicant.other_document_status;
     }
   }

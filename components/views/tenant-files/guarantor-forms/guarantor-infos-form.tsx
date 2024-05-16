@@ -29,7 +29,7 @@ export function GuarantorInfosForm({
 
   return (
     <form onSubmit={handleSubmit} className="rounded-[8px] shadow-shadowDK">
-      <div className="space-y-5 p-10">
+      <div className="space-y-5 p-5 md:p-10">
         <p className="font-semibold sm:leading-none">Quelle est la nature de ce garant ?</p>
         <div className="grid gap-5 sm:grid-cols-3 sm:gap-10">
           {guarantorTypes.map((guarantorType) => (
@@ -63,10 +63,10 @@ export function GuarantorInfosForm({
           handleGuarantorChange={(e) => handleGuarantorChange(e, GuarantorTypes.COMPANY)}
         />
       )}
-      {currentGuarantorForm.guarantor_type === GuarantorTypes.THIRDPARTY && (
+      {currentGuarantorForm.guarantor_type === GuarantorTypes.PRIVATE && (
         <ThirdPartyGuarantorForm
           formData={currentGuarantorForm}
-          handleGuarantorChange={(e) => handleGuarantorChange(e, GuarantorTypes.THIRDPARTY)}
+          handleGuarantorChange={(e) => handleGuarantorChange(e, GuarantorTypes.PRIVATE)}
         />
       )}
     </form>

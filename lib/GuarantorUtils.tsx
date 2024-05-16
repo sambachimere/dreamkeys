@@ -93,8 +93,8 @@ export const guarantorTypesData = [
     SVGWidth: "w-14",
   },
   {
-    id: GuarantorTypes.THIRDPARTY,
-    name: GuarantorTypes.THIRDPARTY,
+    id: GuarantorTypes.PRIVATE,
+    name: GuarantorTypes.PRIVATE,
     selected: false,
     SVG: <VisaleGarantme color="#636373" />,
     selectedSVG: <VisaleGarantme color="#FF385D" />,
@@ -189,9 +189,7 @@ export const GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA = {
       <p>
         Quittance de loyer <span className="text-pinkDK">(3 dernières quittances de loyer) </span> OU justificatif de
         domicile
-        <span className="text-pinkDK">
-          (facture d'eau, gaz, électricité, internet ou téléphone de moins de 3 mois)
-        </span>
+        <span className="text-pinkDK">(facture d'eau, gaz, électricité, internet ou téléphone de moins de 3 mois)</span>
       </p>
     ),
     documentFoldeName: GuarantorDocumentsFolders.PROOF_OF_RESIDENCE,

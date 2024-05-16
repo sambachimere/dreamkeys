@@ -1,4 +1,4 @@
-import { formatDateFromDbToInput } from '@/lib/utils';
+import { formatDateFromDbToInput } from "@/lib/utils";
 
 type Props = {
   formData: any;
@@ -8,7 +8,7 @@ type Props = {
 export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
   return (
     <>
-      <div className="space-y-5 px-10 pb-10">
+      <div className="space-y-5 px-5 pb-10 md:px-10">
         <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Nom de la société</label>
@@ -18,7 +18,7 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               placeholder="Dupont Société"
               value={formData.company_name}
               onChange={handleTenantChange}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -29,7 +29,7 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               placeholder="RCS Paris 654 987 321"
               value={formData.rcs_number}
               onChange={handleTenantChange}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
@@ -42,7 +42,7 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               placeholder="prenom.nom@dupontsociete.com"
               value={formData.email}
               onChange={handleTenantChange}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="w-full space-y-2">
@@ -53,7 +53,7 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               placeholder="0605040302"
               value={formData.phone_number}
               onChange={handleTenantChange}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
         </div>
@@ -65,26 +65,24 @@ export function CompanyTenantForm({ formData, handleTenantChange }: Props) {
               name="date_of_creation"
               value={formatDateFromDbToInput(formData.date_of_creation)}
               onChange={handleTenantChange}
-              className="border-grayDK w-full rounded-full border"
+              className="w-full rounded-full border border-grayDK"
             />
           </div>
           <div className="hidden w-full sm:block" />
         </div>
       </div>
       <hr />
-      <div className="space-y-5 p-10">
+      <div className="space-y-5 p-5 md:p-10">
         <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
-            <label className="font-semibold">
-              Informations supplémentaires
-            </label>
+            <label className="font-semibold">Informations supplémentaires</label>
             <textarea
               name="additional_informations"
               rows={5}
               value={formData.additional_informations}
               placeholder="Présentez-nous ce locataire et son projet de location ! (activité professionnelle, raisons de l’emménagement, etc.) DreamKeys accorde une grande importance au projet de vie de ses locataires."
               onChange={handleTenantChange}
-              className="border-grayDK w-full rounded-[8px] border"
+              className="w-full rounded-[8px] border border-grayDK"
             />
           </div>
         </div>

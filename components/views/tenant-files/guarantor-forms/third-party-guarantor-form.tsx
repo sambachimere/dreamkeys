@@ -1,4 +1,6 @@
+import { GuarantorThirdParties } from "@/types/database/guarantor/guarantor-third-parties";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   formData: any;
@@ -6,6 +8,7 @@ type Props = {
 };
 
 export function ThirdPartyGuarantorForm({ formData, handleGuarantorChange }: Props) {
+  const { t } = useTranslation();
   return (
     <>
       <div className="space-y-5 px-10 pb-10">
@@ -22,9 +25,11 @@ export function ThirdPartyGuarantorForm({ formData, handleGuarantorChange }: Pro
               value={formData.thirdparty_name}
             >
               <option value="">--Choisir une option--</option>
-              <option value="Garantme">Garantme</option>
-              <option value="Visale">Visale</option>
-              <option value="Autre">Autre</option>
+              {Object.keys(GuarantorThirdParties).map((key) => (
+                <option key={key} value={key}>
+                  {t(`_GuarantorThirdParties_${key}`)}
+                </option>
+              ))}
             </select>
           </div>
           <div className="w-full space-y-2">
@@ -41,7 +46,7 @@ export function ThirdPartyGuarantorForm({ formData, handleGuarantorChange }: Pro
         </div>
       </div>
       <hr />
-      <div className="space-y-5 p-10">
+      <div className="space-y-5 p-5 md:p-10">
         <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Informations supplémentaires</label>

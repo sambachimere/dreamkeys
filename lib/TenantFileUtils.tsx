@@ -77,8 +77,8 @@ export const rentalCompositionsData = [
 
 export const moveInPeriodsData = [
   {
-    id: PreferedMoveInTimescopes.UNDER_A_WEEK,
-    name: PreferedMoveInTimescopes.UNDER_A_WEEK,
+    id: PreferedMoveInTimescopes.NOW,
+    name: PreferedMoveInTimescopes.NOW,
     selected: true,
     SVG: <DownArrow color="#636373" />,
     selectedSVG: <DownArrow color="#FF385D" />,

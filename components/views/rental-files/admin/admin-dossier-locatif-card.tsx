@@ -1,15 +1,11 @@
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 
-import {
-  ExclamationCircleIcon,
-  CheckIcon,
-  ClockIcon,
-} from '@heroicons/react/24/outline';
+import { ExclamationCircleIcon, CheckIcon, ClockIcon } from "@heroicons/react/24/outline";
 
-import { TenantTypes } from '@/types/database/tenant/tenant-types';
-import { GuarantorTypes } from '@/types/database/guarantor/guarantor-types';
+import { TenantTypes } from "@/types/database/tenant/tenant-types";
+import { GuarantorTypes } from "@/types/database/guarantor/guarantor-types";
 
 import {
   SVGAttestationEmploi,
@@ -18,7 +14,7 @@ import {
   SVGBulletinPaie,
   SVGPasseport,
   SVGQuittanceLoyer,
-} from '@/components/ui/custom/svgs/svg-icons';
+} from "@/components/ui/custom/svgs/svg-icons";
 
 type Props = {
   //? Not detecting applicant.guarantor_id
@@ -28,16 +24,13 @@ type Props = {
   displayDeleteApplicantModal: () => void;
 };
 
-export function AdminDossierLocatifCard({
-  applicant,
-  isGuarantor = false,
-}: Props) {
+export function AdminDossierLocatifCard({ applicant, isGuarantor = false }: Props) {
   const [applicantFileStatus, setApplicantFileStatus] = useState(false);
   const params = useParams();
 
   useEffect(() => {
-    console.log('applicant is guarantor ' + isGuarantor, applicant);
-    console.log('isGuarantor: ', isGuarantor);
+    console.log("applicant is guarantor " + isGuarantor, applicant);
+    console.log("isGuarantor: ", isGuarantor);
     handleApplicantFileStatus();
   }, [applicant]);
 
@@ -64,30 +57,15 @@ export function AdminDossierLocatifCard({
     // console.log("getDocumentStatus -> status", status);
     // console.log("getDocumentStatus -> medias", medias);
     if (status === null && medias?.length === 0) {
-      return (
-        <ExclamationCircleIcon
-          className="text-orangeDK h-6 w-6"
-          aria-hidden="true"
-        />
-      );
+      return <ExclamationCircleIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />;
     } else if (status === null && medias === null) {
-      return (
-        <ExclamationCircleIcon
-          className="text-orangeDK h-6 w-6"
-          aria-hidden="true"
-        />
-      );
+      return <ExclamationCircleIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />;
     } else if (status === null && medias?.length !== 0) {
       return <ClockIcon className="h-6 w-6 text-blue-500" aria-hidden="true" />;
     } else if (status === true) {
-      return <CheckIcon className="text-greenDK h-6 w-6" aria-hidden="true" />;
+      return <CheckIcon className="h-6 w-6 text-greenDK" aria-hidden="true" />;
     } else if (status === false) {
-      return (
-        <ExclamationCircleIcon
-          className="text-orangeDK  h-6 w-6"
-          aria-hidden="true"
-        />
-      );
+      return <ExclamationCircleIcon className="h-6  w-6 text-orangeDK" aria-hidden="true" />;
     }
   }
 
@@ -119,15 +97,13 @@ export function AdminDossierLocatifCard({
     if (applicant.guarantor_type === GuarantorTypes.COMPANY) {
       return applicant.identity_card_status && applicant.other_document_status;
     }
-    if (applicant.guarantor_type === GuarantorTypes.THIRDPARTY) {
-      return (
-        applicant.warranty_certificate_status && applicant.other_document_status
-      );
+    if (applicant.guarantor_type === GuarantorTypes.PRIVATE) {
+      return applicant.warranty_certificate_status && applicant.other_document_status;
     }
   }
 
   return (
-    <div className="shadow-shadowDK h-full rounded-[8px]">
+    <div className="h-full rounded-[8px] shadow-shadowDK">
       <div className="space-y-3 p-5">
         {!isGuarantor ? (
           <p className="text-greenDK">
@@ -145,20 +121,12 @@ export function AdminDossierLocatifCard({
           </p>
         )}
         <div className="flex items-center space-x-2">
-          <p>{!isGuarantor ? 'Locataire' : 'Garant'}</p>
-          <div className="bg-greenDK h-1 w-1 rounded-full" />
+          <p>{!isGuarantor ? "Locataire" : "Garant"}</p>
+          <div className="h-1 w-1 rounded-full bg-greenDK" />
           {!isGuarantor ? (
-            <p>
-              {applicant.tenant_type === TenantTypes.PERSON
-                ? applicant.professional_situation
-                : 'Société'}
-            </p>
+            <p>{applicant.tenant_type === TenantTypes.PERSON ? applicant.professional_situation : "Société"}</p>
           ) : (
-            <p>
-              {applicant.guarantor_type === GuarantorTypes.PERSON
-                ? applicant.professional_situation
-                : 'Société'}
-            </p>
+            <p>{applicant.guarantor_type === GuarantorTypes.PERSON ? applicant.professional_situation : "Société"}</p>
           )}
         </div>
       </div>
@@ -169,38 +137,23 @@ export function AdminDossierLocatifCard({
             <div className="flex items-center justify-around">
               <div className="flex w-full flex-col items-center">
                 <SVGPasseport />
-                {getDocumentStatus(
-                  applicant.identity_card_status,
-                  applicant.identity_card_medias,
-                )}
+                {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
               </div>
               <div className="flex w-full flex-col items-center">
                 <SVGQuittanceLoyer />
-                {getDocumentStatus(
-                  applicant.proof_of_residence_status,
-                  applicant.proof_of_residence_medias,
-                )}
+                {getDocumentStatus(applicant.proof_of_residence_status, applicant.proof_of_residence_medias)}
               </div>
               <div className="flex w-full flex-col items-center">
                 <SVGAttestationEmploi />
-                {getDocumentStatus(
-                  applicant.work_certificate_status,
-                  applicant.work_certificate_medias,
-                )}
+                {getDocumentStatus(applicant.work_certificate_status, applicant.work_certificate_medias)}
               </div>
               <div className="flex w-full flex-col items-center">
                 <SVGBulletinPaie />
-                {getDocumentStatus(
-                  applicant.proof_of_income_status,
-                  applicant.proof_of_income_medias,
-                )}
+                {getDocumentStatus(applicant.proof_of_income_status, applicant.proof_of_income_medias)}
               </div>
               <div className="flex w-full flex-col items-center">
                 <SVGAvisImpot />
-                {getDocumentStatus(
-                  applicant.tax_notice_status,
-                  applicant.tax_notice_medias,
-                )}
+                {getDocumentStatus(applicant.tax_notice_status, applicant.tax_notice_medias)}
               </div>
             </div>
           ) : (
@@ -208,17 +161,11 @@ export function AdminDossierLocatifCard({
               <div className="flex items-center justify-center">
                 <div className="flex w-[90px] flex-col items-center">
                   <SVGPasseport />
-                  {getDocumentStatus(
-                    applicant.identity_card_status,
-                    applicant.identity_card_medias,
-                  )}
+                  {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
                 </div>
                 <div className="flex w-[90px] flex-col items-center">
                   <SVGAutreDocument />
-                  {getDocumentStatus(
-                    applicant.other_document_status,
-                    applicant.other_document_medias,
-                  )}
+                  {getDocumentStatus(applicant.other_document_status, applicant.other_document_medias)}
                 </div>
               </div>
             </>
@@ -227,38 +174,23 @@ export function AdminDossierLocatifCard({
           <div className="flex items-center justify-around">
             <div className="flex w-full flex-col items-center">
               <SVGPasseport />
-              {getDocumentStatus(
-                applicant.identity_card_status,
-                applicant.identity_card_medias,
-              )}
+              {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
             </div>
             <div className="flex w-full flex-col items-center">
               <SVGQuittanceLoyer />
-              {getDocumentStatus(
-                applicant.proof_of_residence_status,
-                applicant.proof_of_residence_medias,
-              )}
+              {getDocumentStatus(applicant.proof_of_residence_status, applicant.proof_of_residence_medias)}
             </div>
             <div className="flex w-full flex-col items-center">
               <SVGAttestationEmploi />
-              {getDocumentStatus(
-                applicant.work_certificate_status,
-                applicant.work_certificate_medias,
-              )}
+              {getDocumentStatus(applicant.work_certificate_status, applicant.work_certificate_medias)}
             </div>
             <div className="flex w-full flex-col items-center">
               <SVGBulletinPaie />
-              {getDocumentStatus(
-                applicant.proof_of_income_status,
-                applicant.proof_of_income_medias,
-              )}
+              {getDocumentStatus(applicant.proof_of_income_status, applicant.proof_of_income_medias)}
             </div>
             <div className="flex w-full flex-col items-center">
               <SVGAvisImpot />
-              {getDocumentStatus(
-                applicant.tax_notice_status,
-                applicant.tax_notice_medias,
-              )}
+              {getDocumentStatus(applicant.tax_notice_status, applicant.tax_notice_medias)}
             </div>
           </div>
         ) : applicant.guarantor_type === TenantTypes.COMPANY ? (
@@ -266,17 +198,11 @@ export function AdminDossierLocatifCard({
             <div className="flex items-center justify-center">
               <div className="flex w-[90px] flex-col items-center">
                 <SVGPasseport />
-                {getDocumentStatus(
-                  applicant.identity_card_status,
-                  applicant.identity_card_medias,
-                )}
+                {getDocumentStatus(applicant.identity_card_status, applicant.identity_card_medias)}
               </div>
               <div className="flex w-[90px] flex-col items-center">
                 <SVGAutreDocument />
-                {getDocumentStatus(
-                  applicant.other_document_status,
-                  applicant.other_document_medias,
-                )}
+                {getDocumentStatus(applicant.other_document_status, applicant.other_document_medias)}
               </div>
             </div>
           </>
@@ -284,10 +210,7 @@ export function AdminDossierLocatifCard({
           <div className="flex items-center justify-center">
             <div className="flex w-[90px] flex-col items-center">
               <SVGAutreDocument />
-              {getDocumentStatus(
-                applicant.warranty_certificate_status,
-                applicant.warranty_certificate_medias,
-              )}
+              {getDocumentStatus(applicant.warranty_certificate_status, applicant.warranty_certificate_medias)}
             </div>
           </div>
         )}
@@ -296,14 +219,14 @@ export function AdminDossierLocatifCard({
         {/* {applicant.file_is_complete ? ( */}
         {isGuarantor ? (
           guarantorFolderStatus() ? (
-            <p className="text-greenDK text-center">Dossier complet</p>
+            <p className="text-center text-greenDK">Dossier complet</p>
           ) : (
-            <p className="text-orangeDK text-center">Fiche incomplète</p>
+            <p className="text-center text-orangeDK">Fiche incomplète</p>
           )
         ) : tenantFolderStatus() ? (
-          <p className="text-greenDK text-center">Dossier complet</p>
+          <p className="text-center text-greenDK">Dossier complet</p>
         ) : (
-          <p className="text-orangeDK text-center">Fiche incomplète</p>
+          <p className="text-center text-orangeDK">Fiche incomplète</p>
         )}
 
         <div className="text-center">
@@ -314,7 +237,7 @@ export function AdminDossierLocatifCard({
               }`,
               query: { guarantor: isGuarantor },
             }}
-            className="bg-greenDK mt-5 rounded-full px-4 py-2 text-white"
+            className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white"
           >
             Voir la fiche
           </Link>

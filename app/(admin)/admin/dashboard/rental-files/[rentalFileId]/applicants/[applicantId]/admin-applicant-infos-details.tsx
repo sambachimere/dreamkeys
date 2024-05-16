@@ -1097,7 +1097,7 @@ export const AdminApplicantInfosDetails = () => {
     }
 
     // Guarantor is a third party
-    if (guarantor === "true" && currentGuarantorForm.guarantor_type === GuarantorTypes.THIRDPARTY) {
+    if (guarantor === "true" && currentGuarantorForm.guarantor_type === GuarantorTypes.PRIVATE) {
       if (currentGuarantorForm.warranty_certificate_status) {
         setApplicantFileIsComplete(true);
       } else {

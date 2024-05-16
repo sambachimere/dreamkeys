@@ -70,7 +70,7 @@ export function CompanyGuarantorForm({ formData, handleGuarantorChange }: Props)
         </div>
       </div>
       <hr />
-      <div className="space-y-5 p-10">
+      <div className="space-y-5 p-5 md:p-10">
         <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
             <label className="font-semibold">Informations supplémentaires</label>

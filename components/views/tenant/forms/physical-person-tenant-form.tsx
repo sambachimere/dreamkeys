@@ -31,8 +31,8 @@ import { Button } from "@/components/ui/button";
 import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
-import { Calendar } from "@/components/ui/calendar";
 import { fr } from "date-fns/locale";
+import { CustomCalendar } from "@/components/ui/custom/custom-calendar/custom-calendar";
 
 const formSchema = z.object({
   first_name: z.string().min(1, { message: "Ce champ est requis" }),
@@ -259,19 +259,24 @@ export function PhysicalPersonTenantForm({}) {
                         !field.value && "text-muted-foreground",
                       )}
                     >
-                      {field.value ? format(new Date(field.value), "PPP") : <span>Selectionner une date</span>}
+                      {field.value ? (
+                        format(new Date(field.value), "PPP", { locale: fr })
+                      ) : (
+                        <span>Selectionner une date</span>
+                      )}
                       <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                     </Button>
                   </FormControl>
                 </PopoverTrigger>
                 <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    locale={fr}
+                  <CustomCalendar
                     mode="single"
+                    captionLayout="dropdown-buttons"
                     selected={new Date(field.value)}
                     onSelect={(date) => field.onChange(date.toISOString())}
                     disabled={(date) => date > new Date() || date < new Date("1900-01-01")}
-                    initialFocus
+                    fromYear={1900}
+                    toYear={2101}
                   />
                 </PopoverContent>
               </Popover>

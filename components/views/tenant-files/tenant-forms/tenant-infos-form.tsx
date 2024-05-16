@@ -18,7 +18,7 @@ export function TenantInfosForm({
 
   return (
     <form onSubmit={handleSubmit} className="rounded-[8px] shadow-shadowDK">
-      <div className="space-y-5 p-10">
+      <div className="space-y-5 p-5 md:p-10">
         <p className="font-semibold sm:leading-none">Quelle est la nature de ce locataire ?</p>
         <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
           {tenantTypes.map((tenantType) => (

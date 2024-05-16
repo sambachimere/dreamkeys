@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import FsLightbox from 'fslightbox-react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from "react";
+import FsLightbox from "fslightbox-react";
+import { useRouter } from "next/navigation";
 
 import {
   CheckIcon,
@@ -10,27 +10,16 @@ import {
   PauseIcon,
   PencilIcon,
   TrashIcon,
-} from '@heroicons/react/24/outline';
+} from "@heroicons/react/24/outline";
 
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog';
-import { useToast } from '@/components/ui/use-toast';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useToast } from "@/components/ui/use-toast";
 
-import {
-  downloadTenantDocumentMediasFiles,
-  updateTenantColumns,
-} from '@/services/client/tenant-service';
-import {
-  downloadGuarantorDocumentMediasFiles,
-  updateGuarantorColumns,
-} from '@/services/client/guarantor-service';
+import { downloadTenantDocumentMediasFiles, updateTenantColumns } from "@/services/client/tenant-service";
+import { downloadGuarantorDocumentMediasFiles, updateGuarantorColumns } from "@/services/client/guarantor-service";
 
-import { classNames } from '@/lib/classNames';
+import { classNames } from "@/lib/classNames";
+import { isPdf } from "@/lib/utils";
 
 export function AdminApplicantDocumentMediaFile({
   staticData,
@@ -47,15 +36,14 @@ export function AdminApplicantDocumentMediaFile({
   const router = useRouter();
 
   const [documents, setDocuments] = useState([]);
+  const [openPdfDialog, setOpenPdfDialog] = useState(null);
   const [status, setStatus] = useState(documentStatus);
   const [lightboxController, setLightboxController] = useState({
     toggler: false,
     slide: 1,
   });
   const [showRejectDocumentModal, setShowRejectDocumentModal] = useState(false);
-  const [reason, setReason] = useState(
-    rejectsReasons?.[staticData.documentFoldeName] || '',
-  );
+  const [reason, setReason] = useState(rejectsReasons?.[staticData.documentFoldeName] || "");
 
   useEffect(() => {
     // console.log("AdminApplicantDocumentMediaFile -> documentStatus: " + staticData.documentFoldeName, documentStatus);
@@ -64,7 +52,7 @@ export function AdminApplicantDocumentMediaFile({
 
   useEffect(() => {
     // console.log("AdminApplicantDocumentMediaFile -> rejectsReasons: " + staticData.documentFoldeName, rejectsReasons);
-    setReason(rejectsReasons?.[staticData.documentFoldeName] || '');
+    setReason(rejectsReasons?.[staticData.documentFoldeName] || "");
   }, [rejectsReasons]);
 
   useEffect(() => {
@@ -75,12 +63,9 @@ export function AdminApplicantDocumentMediaFile({
     if (!applicantData?.medias) return;
 
     let documentMedias = [];
-    if (applicantData?.applicantType === 'tenant') {
-      documentMedias = await downloadTenantDocumentMediasFiles(
-        applicantData?.tenant_id,
-        staticData.documentFoldeName,
-      );
-    } else if (applicantData?.applicantType === 'guarantor') {
+    if (applicantData?.applicantType === "tenant") {
+      documentMedias = await downloadTenantDocumentMediasFiles(applicantData?.tenant_id, staticData.documentFoldeName);
+    } else if (applicantData?.applicantType === "guarantor") {
       documentMedias = await downloadGuarantorDocumentMediasFiles(
         applicantData?.guarantor_id,
         staticData.documentFoldeName,
@@ -108,11 +93,8 @@ export function AdminApplicantDocumentMediaFile({
     // console.log("AdminApplicantDocumentMediaFile -> getDocumentStatus" + staticData.documentFoldeName, status);
     if (status === null && documents.length === 0) {
       return (
-        <div className="text-orangeDK flex items-center space-x-2">
-          <ExclamationCircleIcon
-            className="text-orangeDK h-6 w-6"
-            aria-hidden="true"
-          />
+        <div className="flex items-center space-x-2 text-orangeDK">
+          <ExclamationCircleIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
           <p>Incomplet</p>
         </div>
       );
@@ -125,18 +107,15 @@ export function AdminApplicantDocumentMediaFile({
       );
     } else if (status === true) {
       return (
-        <div className="text-greenDK flex items-center space-x-2">
+        <div className="flex items-center space-x-2 text-greenDK">
           <CheckIcon className="h-6 w-6" aria-hidden="true" />
           <p>Validé</p>
         </div>
       );
     } else if (status === false) {
       return (
-        <div className="text-orangeDK flex items-center space-x-2">
-          <ExclamationCircleIcon
-            className="text-orangeDK h-6 w-6"
-            aria-hidden="true"
-          />
+        <div className="flex items-center space-x-2 text-orangeDK">
+          <ExclamationCircleIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
           <p>Rejeté</p>
         </div>
       );
@@ -160,17 +139,16 @@ export function AdminApplicantDocumentMediaFile({
       router.refresh();
 
       toast({
-        title: 'Document validé',
-        description: 'Le document a été validé avec succès.',
+        title: "Document validé",
+        description: "Le document a été validé avec succès.",
       });
     } catch (error) {
       console.warn(error);
 
       toast({
-        title: 'Erreur',
-        description:
-          'Une erreur est survenue lors de la validation du document.',
-        variant: 'orange',
+        title: "Erreur",
+        description: "Une erreur est survenue lors de la validation du document.",
+        variant: "orange",
       });
     }
   }
@@ -192,17 +170,16 @@ export function AdminApplicantDocumentMediaFile({
       router.refresh();
 
       toast({
-        title: 'Document validé',
-        description: 'Le document a été validé avec succès.',
+        title: "Document validé",
+        description: "Le document a été validé avec succès.",
       });
     } catch (error) {
       console.warn(error);
 
       toast({
-        title: 'Erreur',
-        description:
-          'Une erreur est survenue lors de la validation du document.',
-        variant: 'orange',
+        title: "Erreur",
+        description: "Une erreur est survenue lors de la validation du document.",
+        variant: "orange",
       });
     }
   }
@@ -231,7 +208,7 @@ export function AdminApplicantDocumentMediaFile({
     } finally {
       setShowRejectDocumentModal(false);
       toast({
-        title: 'Raison du rejet envoyée',
+        title: "Raison du rejet envoyée",
       });
     }
   }
@@ -260,16 +237,14 @@ export function AdminApplicantDocumentMediaFile({
     } finally {
       setShowRejectDocumentModal(false);
       toast({
-        title: 'Raison du rejet envoyée',
+        title: "Raison du rejet envoyée",
       });
     }
   }
   return (
-    <div className="shadow-shadowDK rounded-[8px]">
+    <div className="rounded-[8px] shadow-shadowDK">
       <div className="flex flex-col items-center py-5 sm:flex-row sm:justify-around">
-        <div className="flex w-[150px] flex-col items-center">
-          {staticData?.SVGIcon}
-        </div>
+        <div className="flex w-[150px] flex-col items-center">{staticData?.SVGIcon}</div>
         <div className="space-y-3">
           <div className="flex items-center justify-center gap-3 sm:justify-start">
             <p>{staticData?.documentName}</p>
@@ -279,11 +254,8 @@ export function AdminApplicantDocumentMediaFile({
               // documentStatus === true ? (
               getDocumentStatus(status)
             ) : (
-              <div className="text-orangeDK flex items-center space-x-2">
-                <PauseIcon
-                  className="w- text-orangeDK h-6"
-                  aria-hidden="true"
-                />
+              <div className="flex items-center space-x-2 text-orangeDK">
+                <PauseIcon className="w- h-6 text-orangeDK" aria-hidden="true" />
                 <p>En attente</p>
               </div>
             )}
@@ -300,16 +272,12 @@ export function AdminApplicantDocumentMediaFile({
         <div className="flex items-center gap-5 text-center">
           <button
             className={classNames(
-              'border-greenDK text-greenDK border px-4 py-2 text-xl',
-              status && 'cursor-not-allowed opacity-50',
-              status === null &&
-                documents.length === 0 &&
-                'cursor-not-allowed opacity-50',
+              "border border-greenDK px-4 py-2 text-xl text-greenDK",
+              status && "cursor-not-allowed opacity-50",
+              status === null && documents.length === 0 && "cursor-not-allowed opacity-50",
             )}
             onClick={
-              applicantData.applicantType === 'tenant'
-                ? handleValidateTenantDocument
-                : handleValidateGuarantorDocument
+              applicantData.applicantType === "tenant" ? handleValidateTenantDocument : handleValidateGuarantorDocument
             }
             disabled={status}
             aria-disabled={status}
@@ -318,33 +286,20 @@ export function AdminApplicantDocumentMediaFile({
           </button>
 
           <div className="flex items-center justify-center">
-            <Dialog
-              open={showRejectDocumentModal}
-              onOpenChange={setShowRejectDocumentModal}
-            >
+            <Dialog open={showRejectDocumentModal} onOpenChange={setShowRejectDocumentModal}>
               <DialogTrigger
                 className={classNames(
-                  'border border-red-500 px-4 py-2 text-xl text-red-500',
-                  ((status === null && documents.length === 0) ||
-                    status === false) &&
-                    'cursor-not-allowed opacity-50',
+                  "border border-red-500 px-4 py-2 text-xl text-red-500",
+                  ((status === null && documents.length === 0) || status === false) && "cursor-not-allowed opacity-50",
                 )}
-                disabled={
-                  (status === null && documents.length === 0) ||
-                  status === false
-                }
-                aria-disabled={
-                  (status === null && documents.length === 0) ||
-                  status === false
-                }
+                disabled={(status === null && documents.length === 0) || status === false}
+                aria-disabled={(status === null && documents.length === 0) || status === false}
               >
                 Rejeter
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>
-                    Veuillez indiquer la raison du rejet
-                  </DialogTitle>
+                  <DialogTitle>Veuillez indiquer la raison du rejet</DialogTitle>
                 </DialogHeader>
 
                 <div className="w-full space-y-4">
@@ -354,15 +309,13 @@ export function AdminApplicantDocumentMediaFile({
                     value={reason}
                     placeholder="Raison du rejet"
                     onChange={(e) => setReason(e.target.value)}
-                    className="border-grayDK w-full rounded-full border"
+                    className="w-full rounded-full border border-grayDK"
                   />
                   <button
                     onClick={
-                      applicantData.applicantType === 'tenant'
-                        ? handleTenantRejectReason
-                        : handleGuarantorRejectReason
+                      applicantData.applicantType === "tenant" ? handleTenantRejectReason : handleGuarantorRejectReason
                     }
-                    className="bg-orangeDK rounded-full px-4 py-2 font-semibold text-white "
+                    className="rounded-full bg-orangeDK px-4 py-2 font-semibold text-white "
                   >
                     Envoyer
                   </button>
@@ -372,52 +325,36 @@ export function AdminApplicantDocumentMediaFile({
           </div>
         </div>
       </div>
-      {applicantData?.medias_missing?.trim()?.length !== 0 &&
-        applicantData?.medias_missing !== null && (
-          <div className="px-7 pb-5">
-            <div className="border-grayDK flex items-center justify-between rounded-[8px] border p-5">
-              <p>
-                Raison de l'absence de document :{' '}
-                {applicantData?.medias_missing}
-              </p>
+      {applicantData?.medias_missing?.trim()?.length !== 0 && applicantData?.medias_missing !== null && (
+        <div className="px-7 pb-5">
+          <div className="flex items-center justify-between rounded-[8px] border border-grayDK p-5">
+            <p>Raison de l'absence de document : {applicantData?.medias_missing}</p>
 
-              <div className="flex items-center space-x-5">
-                <button
-                  onClick={setDisplayMissingDocumentMediaFileInput}
-                  className="flex items-center space-x-2"
-                >
-                  <PencilIcon className="h-6 w-6" aria-hidden="true" />
-                  <p>Modifier</p>
-                </button>
-                <button
-                  onClick={handleMissingDocumentDelete}
-                  className="text-orangeDK flex items-center space-x-2"
-                >
-                  <TrashIcon
-                    className="text-orangeDK h-6 w-6"
-                    aria-hidden="true"
-                  />
-                  <p>Supprimer</p>
-                </button>
-              </div>
+            <div className="flex items-center space-x-5">
+              <button onClick={setDisplayMissingDocumentMediaFileInput} className="flex items-center space-x-2">
+                <PencilIcon className="h-6 w-6" aria-hidden="true" />
+                <p>Modifier</p>
+              </button>
+              <button onClick={handleMissingDocumentDelete} className="flex items-center space-x-2 text-orangeDK">
+                <TrashIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
+                <p>Supprimer</p>
+              </button>
             </div>
           </div>
-        )}
+        </div>
+      )}
       {displayMissingDocumentMediaFileInput &&
-        (applicantData?.medias?.length === 0 ||
-          applicantData?.medias === null) && (
+        (applicantData?.medias?.length === 0 || applicantData?.medias === null) && (
           <div className="border-t px-7 py-5">
             <div className="w-full space-y-2">
-              <label className="font-semibold">
-                Pourquoi n'avez-vous pas ce document ?
-              </label>
+              <label className="font-semibold">Pourquoi n'avez-vous pas ce document ?</label>
               <textarea
                 name="identity_card_medias_missing"
                 rows={3}
                 value={missingDocumentMediaFileInput}
                 placeholder="Veuillez expliquer pourquoi vous n'avez pas ce document et nous dire quand vous pourrez le transmettre."
                 onChange={setMissingDocumentMediaFileInput}
-                className="border-grayDK w-full rounded-[8px] border"
+                className="w-full rounded-[8px] border border-grayDK"
               />
             </div>
           </div>
@@ -426,32 +363,57 @@ export function AdminApplicantDocumentMediaFile({
       {documents?.length > 0 ? (
         <div className="mb-8 flex flex-col gap-4 p-5">
           <div className="grid gap-2 rounded-md border sm:grid-cols-5">
-            {documents?.map((document, index: number) => (
-              <div
-                key={`${document.fileName}-${index}`}
-                className="group relative border-r"
-              >
-                <img
-                  src={document.fileData}
-                  alt={`${staticData.documentFoldeName} image ${index}`}
-                  className="aspect-square w-full"
-                />
-                <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                  <button
-                    title="zoom"
-                    type="button"
-                    onClick={() => toggleLightboxOnSlide(index)}
-                  >
-                    <MagnifyingGlassIcon className="hover:text-greenDK w-7 text-white" />
-                  </button>
+            {documents?.map((document, index: number) =>
+              isPdf(document.fileName) ? (
+                <div>
+                  <div key={`${document.fileName}-${index}`} className="group relative border-r">
+                    <iframe src={document.fileData} title="PDF Viewer" className="aspect-square max-h-52 w-full" />
+                    <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                      <Dialog open={openPdfDialog === index} onOpenChange={() => setOpenPdfDialog(null)}>
+                        {/* <DialogTrigger asChild> */}
+                        <button onClick={() => setOpenPdfDialog(index)}>
+                          <MagnifyingGlassIcon className="w-7 cursor-pointer text-white hover:text-greenDK" />
+                        </button>
+                        {/* </DialogTrigger> */}
+                        <DialogContent className="flex flex-col items-center md:max-w-fit">
+                          <iframe
+                            src={document.fileData}
+                            title="PDF Viewer"
+                            className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
+                          />
+                          <div className="mt-2 flex items-center justify-center gap-10">
+                            <button
+                              onClick={() => setOpenPdfDialog(null)}
+                              className="rounded-full border border-orangeDK px-5 py-2 text-orangeDK"
+                            >
+                              Fermer
+                            </button>
+                          </div>
+                        </DialogContent>
+                      </Dialog>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              ) : (
+                <div key={`${document.fileName}-${index}`} className="group relative border-r">
+                  <img
+                    src={document.fileData}
+                    alt={`${staticData.documentFoldeName} image ${index}`}
+                    className="aspect-square w-full object-cover object-center"
+                  />
+                  <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                    <button title="zoom" type="button" onClick={() => toggleLightboxOnSlide(index)}>
+                      <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                    </button>
+                  </div>
+                </div>
+              ),
+            )}
 
             <FsLightbox
               toggler={lightboxController.toggler}
               sources={[...documents?.map((document) => document.fileData)]}
-              types={[...new Array(documents?.length).fill('image')]}
+              types={[...new Array(documents?.length).fill("image")]}
               slide={lightboxController.slide}
             />
           </div>

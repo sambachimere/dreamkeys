@@ -579,6 +579,7 @@ export const ApplicantInfosDetailsPage = () => {
     }));
   }
   function handleGuarantorChange(e) {
+    console.log("handleGuarantorChange: e.value", e.target.value);
     const { name, value, id } = e.target;
 
     if (id === "trial_period") {
@@ -1223,7 +1224,7 @@ export const ApplicantInfosDetailsPage = () => {
     }
 
     // Guarantor is a third party
-    if (guarantor === "true" && currentGuarantorForm.guarantor_type === GuarantorTypes.THIRDPARTY) {
+    if (guarantor === "true" && currentGuarantorForm.guarantor_type === GuarantorTypes.PRIVATE) {
       if (currentGuarantorForm.warranty_certificate_status) {
         setApplicantFileIsComplete(true);
       } else {
@@ -1240,7 +1241,7 @@ export const ApplicantInfosDetailsPage = () => {
             ← Revenir à mon dossier locatif
           </Link>
           <h1 className="text-3xl font-semibold sm:text-5xl">Informations</h1>
-          <p className="text-2xl text-pinkDK">Informations complémentaires</p>
+          <p className="text-xl text-pinkDK md:text-2xl">Informations complémentaires</p>
         </div>
 
         {guarantor === "false" ? (

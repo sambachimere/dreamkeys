@@ -1,7 +1,7 @@
 export function PreviousLandlordForm({ previousLandlordformData, handlePreviousLandlordFormChange }) {
   return (
     <form className="rounded-[8px] shadow-shadowDK">
-      <div className="space-y-5 p-10">
+      <div className="space-y-5 p-5 md:p-10">
         <p className="text-xl leading-none text-black">Coordonnées du précédent bailleur</p>
         <div className="item-center flex space-x-10">
           <div className="w-full space-y-2">
