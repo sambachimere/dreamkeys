@@ -10,6 +10,7 @@ import { PreferedRentalDurations } from "@/types/database/tenant-file/prefered-r
 import { PreviousLessor } from "@/types/database/tenant-file/previous-lessor";
 import { RentalCompositions } from "@/types/database/tenant-file/rental-compositions";
 import { TenantTypes } from "@/types/database/tenant/tenant-types";
+import toast from "react-hot-toast";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
@@ -64,9 +65,11 @@ type OnboardingTenantState = {
 
   currentTenants: Tenants["Insert"][];
   selectedTenantIndex: number;
+  showTenantList: boolean;
 
   currentGuarantors: Guarantors["Insert"][];
   selectedGuarantorIndex: number;
+  showGuarantorList: boolean;
 };
 type OnboardingTenantActions = {
   setOnboardingTenantSteps: (steps: OnboardingStep[]) => void;
@@ -84,10 +87,12 @@ type OnboardingTenantActions = {
   setCurrentTenants: (tenants: Tenants["Insert"][]) => void;
   setSelectedTenantIndex: (index: number) => void;
   setSelectedTenant: (tenant: Tenants["Insert"]) => void;
+  setShowTenantList: (show: boolean) => void;
 
   setCurrentGuarantors: (guarantors: Guarantors["Insert"][]) => void;
   setSelectedGuarantorIndex: (index: number) => void;
   setSelectedGuarantor: (guarantor: Guarantors["Insert"]) => void;
+  setShowGuarantorList: (show: boolean) => void;
 
   saveOnboardingData: () => Promise<void>;
   createTenantFileFromOnboardingData: () => Promise<void>;
@@ -161,6 +166,7 @@ const ONBOARDING_TENANT_STORE_DEFAULT_VALUES: OnboardingTenantState = {
     },
   ],
   selectedTenantIndex: 0,
+  showTenantList: false,
 
   currentGuarantors: [
     {
@@ -168,6 +174,7 @@ const ONBOARDING_TENANT_STORE_DEFAULT_VALUES: OnboardingTenantState = {
     },
   ],
   selectedGuarantorIndex: 0,
+  showGuarantorList: false,
 };
 export const useOnboardingTenantStore = create<OnboardingTenantActionsStore>()(
   devtools(
@@ -200,6 +207,7 @@ export const useOnboardingTenantStore = create<OnboardingTenantActionsStore>()(
         currentTenants[selectedTenantIndex] = tenant;
         set({ currentTenants });
       },
+      setShowTenantList: (show) => set({ showTenantList: show }),
 
       setCurrentGuarantors: (guarantors) => set({ currentGuarantors: guarantors }),
       setSelectedGuarantorIndex: (index) => set({ selectedGuarantorIndex: index }),
@@ -208,6 +216,7 @@ export const useOnboardingTenantStore = create<OnboardingTenantActionsStore>()(
         currentGuarantors[selectedGuarantorIndex] = guarantor;
         set({ currentGuarantors });
       },
+      setShowGuarantorList: (show) => set({ showGuarantorList: show }),
 
       // effects
       saveOnboardingData: async () => {
@@ -262,14 +271,27 @@ export const useOnboardingTenantStore = create<OnboardingTenantActionsStore>()(
           }
 
           // * 2. Create tenant
-          const createdTenant = await createTenant({
-            tenantFileId: createdTenantFile.tenant_file_id,
-            tenant: {
-              ...currentTenants[0],
-              tenant_file_id: createdTenantFile.tenant_file_id,
-            },
-          });
-          if (!createdTenant) {
+          const createdTenants = (
+            await Promise.all(
+              currentTenants.map(async (tenant) => {
+                const _createdTenant = await createTenant({
+                  tenantFileId: createdTenantFile.tenant_file_id,
+                  tenant: {
+                    ...tenant,
+                    tenant_file_id: createdTenantFile.tenant_file_id,
+                  },
+                }).catch((error) => {
+                  console.error("Error creating tenant", error);
+                  toast.error("Erreur lors de la sauvegarde d'un locataire, vous pourrez le modifier plus tard.");
+                  return null;
+                });
+
+                return _createdTenant;
+              }),
+            )
+          ).filter((tenant) => tenant);
+
+          if (!createdTenants || createdTenants.length === 0) {
             await deleteTenantFilesById({ tenantFileId: createdTenantFile.tenant_file_id });
             throw new Error("Error creating tenant");
           }
@@ -278,11 +300,12 @@ export const useOnboardingTenantStore = create<OnboardingTenantActionsStore>()(
           const createdGuarantor = await createGuarantor({
             guarantor: {
               ...currentGuarantors[0],
-              tenant_id: createdTenant?.tenant_id,
+              tenant_id: createdTenants[0]?.tenant_id,
             },
           });
+
           if (!createdGuarantor) {
-            await deleteTenantById({ tenantId: createdTenant.tenant_id });
+            await deleteTenantById({ tenantId: createdTenants[0].tenant_id });
             await deleteTenantFilesById({ tenantFileId: createdTenantFile.tenant_file_id });
             throw new Error("Error creating guarantor");
           }
