@@ -181,7 +181,6 @@ export function AdminDashboardLayout({ session, children }) {
                                   }}
                                   className={classNames(
                                     item.href === pathname && "bg-gray-50 text-greenDK",
-                                    item.name === "Inscription" && "hidden",
                                     "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK",
                                   )}
                                 >
@@ -273,7 +272,6 @@ export function AdminDashboardLayout({ session, children }) {
                           href={item.href}
                           className={classNames(
                             item.href === pathname && "bg-gray-50 text-greenDK",
-                            item.name === "Inscription" && "hidden",
                             "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK",
                           )}
                         >

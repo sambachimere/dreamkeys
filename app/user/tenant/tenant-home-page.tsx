@@ -107,7 +107,7 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                 <div className="flex w-full items-center bg-grayDK/10 p-4 text-sm font-semibold">
                   <p className="w-full">Type</p>
                   <p className="w-full">Nom</p>
-                  <p className="w-full">Situation pro.</p>
+                  <p className="w-full text-nowrap">Situation pro.</p>
                   <p className="w-full"></p>
                   <p className="w-full"></p>
                 </div>

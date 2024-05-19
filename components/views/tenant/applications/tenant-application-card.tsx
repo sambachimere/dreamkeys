@@ -173,7 +173,7 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
           </div>
         </div>
 
-        <div className="property-status flex h-full w-full flex-col items-center justify-between space-y-3 rounded-3xl border border-[#C2C2C2] bg-white p-5 text-center">
+        <div className="property-status flex h-full w-full flex-col justify-between space-y-3 rounded-3xl border border-[#C2C2C2] bg-white p-5 text-center">
           <div className="flex flex-col items-center gap-2">
             <p className="text-lg font-semibold lg:text-xl">Statut de votre candidature</p>
 
@@ -185,7 +185,7 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
               onClick={() => setShowDeleteApplicationModal(true)}
               className="w-full rounded-full bg-red-500 px-5 py-3 text-center text-white"
             >
-              Supprimer votre candidature
+              Supprimer
             </button>
           ) : null}
 
@@ -199,18 +199,18 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
                 </span>
               </p>
 
-              <div className="flex gap-2">
+              <div className="flex gap-2 lg:gap-5">
                 <button
                   onClick={() => setShowDeleteApplicationModal(true)}
                   className="w-full rounded-xl bg-red-500 px-5 py-3 text-center text-white"
                 >
-                  Supprimer votre candidature
+                  Supprimer
                 </button>
                 <button
                   onClick={() => handleConfirmApplication(application.application_id)}
                   className="w-full rounded-xl bg-[#21B86E] px-5 py-3 text-center text-white"
                 >
-                  Confirmer votre candidature
+                  Confirmer
                 </button>
               </div>
             </>
@@ -298,7 +298,7 @@ export function ApprovedApplicationModal({
           <p className="text-5xl font-semibold">Félicitation {application.tenant_files.profiles.first_name} !</p>
         </header>
 
-        <div className="flex flex-col gap-4 px-0 md:px-8 text-center">
+        <div className="flex flex-col gap-4 px-0 text-center md:px-8">
           <p>Votre demande de location a été approuvée par le propriétaire.</p>
 
           {applicationCount > 1 ? (
@@ -324,8 +324,8 @@ export function ApprovedApplicationModal({
             </div>
           </div>
 
-          <div className="hidden md:flex w-full shrink-[2.5] items-center justify-end gap-2 text-greenDK">
-            <div className="shadow-shadowGreenDK  aspect-square h-2 w-2 rounded-full bg-greenDK"></div>
+          <div className="hidden w-full shrink-[2.5] items-center justify-end gap-2 text-greenDK md:flex">
+            <div className="aspect-square  h-2 w-2 rounded-full bg-greenDK shadow-shadowGreenDK"></div>
             <p className="font-semibold">Dossier accepté</p>
           </div>
         </div>

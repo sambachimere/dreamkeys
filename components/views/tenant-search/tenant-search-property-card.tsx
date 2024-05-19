@@ -102,7 +102,7 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
           <Link href={`/user/owner/properties/${property.property_id}`}>
             <img
               className="w-full rounded-xl object-cover sm:h-full sm:max-w-72"
-              src={propertyPhotos?.[0]?.url}
+              src={propertyPhotos?.[0]?.url || "/logos/dreamkeys-map-pin-logo-with-bg.png"}
               alt={property.webpage_title}
             />
           </Link>
@@ -152,7 +152,7 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
 
       <div className="tenant-search-property-status flex h-full flex-col items-center justify-start md:py-4">
         <header className="mb-4 mt-4 sm:mb-4 sm:mt-0">
-          <p className="property-address text-lg font-semibold">Status du logement</p>
+          <p className="property-address text-lg font-semibold">Statut du logement</p>
         </header>
 
         <div className="property-status-content h-full w-full">

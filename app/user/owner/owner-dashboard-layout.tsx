@@ -89,12 +89,6 @@ export default function OwnerDashboardLayout({
   // console.log("OwnerDashboardLayout -> pathname: ", pathname);
 
   const navigation = [
-    {
-      name: "Inscription",
-      href: userProfile.last_onboarding_page,
-      icon: AdjustmentsHorizontalIcon,
-      current: true,
-    },
     { name: "Accueil", href: "/user/owner", icon: HomeIcon, current: true },
     {
       name: "Mes logements",
@@ -291,25 +285,7 @@ export default function OwnerDashboardLayout({
                           <li>
                             <ul role="list" className="-mx-2 space-y-1">
                               {navigation.map((item) =>
-                                !userProfile?.onboarding_completed && item.name === "Inscription" ? (
-                                  <li key={item.name}>
-                                    <button
-                                      onClick={() => {
-                                        router.push(item.href);
-                                        setSidebarOpen(false);
-                                      }}
-                                      className={classNames(
-                                        "group flex w-full items-center gap-x-4 rounded-md bg-gray-50 p-4 text-sm font-semibold leading-normal text-greenDK",
-                                      )}
-                                    >
-                                      <item.icon
-                                        className={classNames("h-6 w-6 shrink-0 text-greenDK")}
-                                        aria-hidden="true"
-                                      />
-                                      {item.name}
-                                    </button>
-                                  </li>
-                                ) : !userProfile?.onboarding_completed ? (
+                                !userProfile?.onboarding_completed ? (
                                   <li key={item.name}>
                                     <button
                                       className={classNames(
@@ -329,7 +305,6 @@ export default function OwnerDashboardLayout({
                                       }}
                                       className={classNames(
                                         item.href === pathname && "bg-white",
-                                        item.name === "Inscription" && "hidden",
                                         "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
                                       )}
                                     >
@@ -445,22 +420,7 @@ export default function OwnerDashboardLayout({
                   <li>
                     <ul role="list" className="-mx-2 space-y-2">
                       {navigation.map((item) =>
-                        !userProfile?.onboarding_completed && item.name === "Inscription" ? (
-                          <li key={item.name}>
-                            <Link
-                              href={item.href}
-                              className={classNames(
-                                "group flex items-center gap-x-4 rounded-md bg-gray-50 p-4 text-sm font-semibold leading-normal text-blackDK",
-                              )}
-                            >
-                              <item.icon
-                                className={classNames("h-6 w-6 shrink-0 font-semibold text-blackDK")}
-                                aria-hidden="true"
-                              />
-                              {item.name}
-                            </Link>
-                          </li>
-                        ) : !userProfile?.onboarding_completed ? (
+                        !userProfile?.onboarding_completed ? (
                           <li key={item.name}>
                             <button
                               className={classNames(
@@ -477,7 +437,6 @@ export default function OwnerDashboardLayout({
                               href={item.href}
                               className={classNames(
                                 item.href === pathname && "bg-white font-semibold text-blackDK",
-                                item.name === "Inscription" && "hidden",
                                 "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
                               )}
                             >

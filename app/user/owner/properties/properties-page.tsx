@@ -76,8 +76,8 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
           // href={profile.current_create_property_page}
           href="/user/owner/properties/create/your-property/step-1"
         >
-          <PlusCircleIcon className="w-12 text-pinkDK" />
-          <p className="text-left text-xl font-semibold">Confier un logement en location ou gestion à Dreamkeys</p>
+          <PlusCircleIcon className="w-10 text-pinkDK" />
+          <p className="text-left text-lg font-semibold">Confier un logement en location ou gestion à Dreamkeys</p>
         </Link>
       </div>
 

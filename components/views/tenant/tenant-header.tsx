@@ -16,7 +16,7 @@ export function TenantHeader({ userProfile, setSidebarOpen, openNotificationsTab
 
   return (
     <div className="fixed z-50 flex w-full items-center justify-between border-b bg-white px-5">
-      <button type="button" className="-m-2.5 p-2.5 text-gray-700 lg:hidden" onClick={setSidebarOpen}>
+      <button type="button" className="-m-2.5 flex flex-1 p-2.5 text-gray-700 lg:hidden" onClick={setSidebarOpen}>
         <span className="sr-only">Open sidebar</span>
         <Bars3Icon className="h-6 w-6" aria-hidden="true" />
       </button>
@@ -35,37 +35,42 @@ export function TenantHeader({ userProfile, setSidebarOpen, openNotificationsTab
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 sm:gap-3">
         <div
           className={cn(
-            "h-[63px] cursor-pointer border-b-4 border-transparent pt-4 text-black hover:border-blackDK",
+            "cursor-pointer border-b-4 border-transparent py-2 text-black hover:border-blackDK sm:py-4",
             tenantTab === LayoutSlideOverTabs.NOTIFICATIONS && "border-blackDK",
           )}
           onClick={openNotificationsTab}
         >
           <span className="sr-only">Voir les notifications</span>
-          <BellIcon className="h-[35px] w-[35px] sm:h-8 sm:w-8 lg:h-9 lg:w-9" aria-hidden="true" />
+          <BellIcon className="h–[30px] w-[30px] sm:h-[35px] sm:w-[35px]" aria-hidden="true" />
         </div>
         <div
           className={cn(
-            "h-[65px] cursor-pointer border-b-4 border-transparent pt-[18px] text-black hover:border-blackDK",
+            "cursor-pointer border-b-4 border-transparent py-2 text-black hover:border-blackDK sm:py-4",
             tenantTab === LayoutSlideOverTabs.HELP && "border-blackDK",
           )}
           onClick={openHelpTab}
         >
           <span className="sr-only">Voir le centre d'aide</span>
-          <Image src={HelpIcon} alt="Help Icon" className="w-[30px] cursor-pointer sm:w-7 lg:w-8" aria-hidden="true" />
+          <Image
+            src={HelpIcon}
+            alt="Help Icon"
+            className="h–[30px] w-[30px] cursor-pointer p-[2px] sm:h-[35px] sm:w-[35px]"
+            aria-hidden="true"
+          />
         </div>
         <div
           className={cn(
-            "ml-1 h-[63px] cursor-pointer border-b-4 border-transparent pt-[16px] text-black hover:border-blackDK lg:h-[67px]",
+            "cursor-pointer border-b-4 border-transparent py-2 text-black hover:border-blackDK sm:py-4",
             tenantTab === LayoutSlideOverTabs.PROFILE && "border-blackDK",
           )}
           onClick={openProfileTab}
         >
           <span className="sr-only">Voir le profile</span>
           <AvatarComp
-            classnames="h-8 w-8 lg:h-[37px] lg:w-[37px] text-xs text-white"
+            classnames="text-xs text-white h-[35px] w-[35px] p-[2px] sm:p-[0.5px]"
             avatarFallbackClassnames="bg-pinkDK"
             initials={
               userProfile?.first_name && userProfile?.last_name

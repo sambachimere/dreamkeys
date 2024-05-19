@@ -23,8 +23,7 @@ import { classNames } from "@/lib/classNames";
 
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { validateMandateSignature } from "@/services/client/mandates-legacy-service";
-import { updateUserProfileByUserId, validateOnboarding } from "@/services/client/profile-service";
-import { CreatePropertyRoutes } from "@/app/user/owner/properties/create-legacy/create-property-layout";
+import { validateOnboarding } from "@/services/client/profile-service";
 
 export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, profile, signatories }) => {
   const { toast } = useToast();
@@ -168,12 +167,6 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
 
   function handleValidateMandateSignature() {
     try {
-      updateUserProfileByUserId({
-        userId: property.owner_id,
-        updateParams: {
-          current_create_property_page: CreatePropertyRoutes.YOUR_PROPERTY,
-        },
-      });
       validateMandateSignature({
         userId: property.owner_id,
         lastProfileMandateId: profile.last_mandate_id,

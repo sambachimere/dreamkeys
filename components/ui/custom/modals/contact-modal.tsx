@@ -36,7 +36,7 @@ export function ContactModal({ openContactModal, setOpenContactModal }) {
               </a>
             </a>
             <a
-              href="https://calendly.com/"
+              href="mailto:contact@dreamkeys.com"
               target="_blank"
               className="flex flex-col items-center justify-between gap-3 rounded-[12px] border border-[#CCCCCC] p-5 hover:border-blackDK hover:bg-[#F7F7F7]"
             >
@@ -58,7 +58,7 @@ export function ContactModal({ openContactModal, setOpenContactModal }) {
               <CalendarDaysIcon className="h-11 w-11" />
               <p className="font-medium sm:text-lg">Programmer un appel </p>
               <a
-                href="https://calendly.com/"
+                href="mailto:contact@dreamkeys.com"
                 rel="noopener noreferrer"
                 className="rounded-full bg-[#04A357] px-5 py-3 text-sm text-white"
               >

@@ -146,7 +146,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                     : profile.current_create_property_page
                 }`}
               >
-                <p className="text-lg font-semibold text-blackDK xl:text-xl">{property.address}</p>
+                <p className="text-lg font-semibold text-blackDK">{property.address}</p>
               </Link>
               <div className="flex items-center gap-6">
                 <HomeIcon className="w-5" />
@@ -207,7 +207,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
         </div>
 
         <div className="flex h-full flex-col justify-between gap-4 border-blackDK text-blackDK sm:w-2/3 sm:pl-6 md:pl-10 xl:w-2/3">
-          <h2 className="text-center text-xl font-semibold lg:text-2xl">Statut du logement</h2>
+          <h2 className="text-center text-lg font-semibold">Statut du logement</h2>
           {property.is_rented ? (
             <>
               <div className="text-center">
@@ -220,7 +220,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
 
               <div className="mx-auto w-full space-y-2 rounded-md bg-white px-6 py-4 text-center font-semibold text-blackDK sm:w-fit">
                 <p className="text-lg">Revenus générés</p>
-                <p className="text-3xl lg:text-4xl">26 493 €</p>
+                <p className="text-2xl">€</p>
               </div>
             </>
           ) : (
@@ -258,7 +258,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                   </div>
                   <div className="w-full">
                     <Link href={profile.current_create_property_page}>
-                      <button className="w-full rounded-md bg-[#FF385D] px-4 py-2 text-lg font-semibold text-white lg:text-xl">
+                      <button className="w-full rounded-md bg-[#FF385D] px-4 py-2 text-lg font-semibold text-white">
                         Terminer la création{" "}
                       </button>
                     </Link>
