@@ -8,6 +8,7 @@ import {
   getUserRentedPropertiesIds,
 } from "@/services/server/profile-service";
 import { UserTypes } from "@/types/database/user-types";
+import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
 
 export default async function Layout({ children }) {
   const session = await getSession();
@@ -27,10 +28,13 @@ export default async function Layout({ children }) {
     getUserRentedPropertiesIds({ userId: session?.user?.id }),
   ]);
 
+  const godsons = (await sponsorshipService.getGodsons(session?.user?.id)) as GodsonsType[];
+
   return (
     <OwnerDashboardLayout
       session={session}
       profile={profile}
+      godsons={godsons}
       userPublishedPropertiesIds={userPublishedPropertiesIds}
       userRentedPropertiesIds={userRentedPropertiesIds}
     >

@@ -9,6 +9,7 @@ import {
 import { getUserTenantFile } from "@/services/client/tenant-files-service";
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { UserTypes } from "@/types/database/user-types";
+import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
 
 export default async function Layout({ children }) {
   const session = await getSession();
@@ -38,9 +39,12 @@ export default async function Layout({ children }) {
     lastValidatedApplication = lastValidatedApplication?.[0] || null;
   }
 
+  const godsons = (await sponsorshipService.getGodsons(session?.user?.id)) as GodsonsType[];
+  console.log(godsons);
   return (
     <TenantDashboardLayout
       session={session}
+      godsons={godsons}
       applications={applications}
       lastValidatedApplication={lastValidatedApplication}
     >

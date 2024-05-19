@@ -14,6 +14,17 @@ enum SPONSORSHIP_URL {
 
 const supabase = createClient();
 
+export interface GodsonsType {
+	id: number,
+	user_id: string,
+	created_at: string,
+	profiles: {
+		first_name: string,
+		last_name: string,
+		profile_id: string
+	}
+}
+
 export class SponsorshipService {
 	
 	private readonly sponsorshipLink: string;
@@ -118,14 +129,23 @@ export class SponsorshipService {
 		return this.sponsorshipLink + referralCode;
 	}
 	
-	public async getGodsons(sponsorId: string): Promise<any[]> {
+	public async getGodsons(sponsorId: string): Promise<GodsonsType[] | any> {
 		try {
 			const { data, error } = await supabase
 				.from('sponsorship')
-				.select('*')
-				.eq('sponsor_id', sponsorId);
+				.select(`
+					id,
+					user_id,
+					created_at,
+					profiles:user_id(
+						first_name,
+						last_name,
+						profile_id
+					)
+				`)
+				.eq('sponsor_id', sponsorId)
+				.order('created_at', { ascending: false });
 			
-			console.log({ data })
 			if (error) {
 				throw new Error(error.message);
 			}

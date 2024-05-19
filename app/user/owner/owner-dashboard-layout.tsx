@@ -73,6 +73,7 @@ export default function OwnerDashboardLayout({
   profile,
   userPublishedPropertiesIds,
   userRentedPropertiesIds,
+  godsons
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -227,7 +228,7 @@ export default function OwnerDashboardLayout({
         openProfileTab={() => toggleTab(LayoutSlideOverTabs.PROFILE)}
       />
 
-      <OwnerSlideOver  userProfile={userProfile}/>
+      <OwnerSlideOver  userProfile={userProfile} godsons={godsons}/>
 
       <div>
         <div>

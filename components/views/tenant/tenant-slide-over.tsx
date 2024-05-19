@@ -30,13 +30,16 @@ import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-s
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { formatDate } from "@/lib/utils";
-import { sponsorshipService } from "@/services/client/sponsorship-service";
+import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
+import SponsorshipList from "@/components/views/sponsorship/sponsorship-list";
+import { formatGodsonsData } from "@/lib/sponsorship/formatGodsonsData";
 
 interface TenantSlideOverProps {
   userProfile: Profiles["Row"];
+  godsons: GodsonsType[];
 }
 
-export function TenantSlideOver({ userProfile }: TenantSlideOverProps) {
+export function TenantSlideOver({ userProfile, godsons }: TenantSlideOverProps) {
   const { tenantSlideOverIsOpen, closeTenantSlideOver, tenantTab } = useLayoutSlideOverStore();
 
   function tabToDisplay() {
@@ -45,7 +48,7 @@ export function TenantSlideOver({ userProfile }: TenantSlideOverProps) {
     } else if (tenantTab === LayoutSlideOverTabs.HELP) {
       return <HelpTab />;
     } else if (tenantTab === LayoutSlideOverTabs.PROFILE) {
-      return <ProfileTab userProfile={userProfile} />;
+      return <ProfileTab userProfile={userProfile} godsons={godsons} />;
     }
   }
 
@@ -182,7 +185,7 @@ function HelpTab() {
   );
 }
 
-function ProfileTab({ userProfile }) {
+function ProfileTab({ userProfile, godsons }) {
   const { section } = useLayoutSlideOverStore();
   const [showSponsorshipPage, setShowSponsorshipPage] = useState(false);
 
@@ -190,7 +193,7 @@ function ProfileTab({ userProfile }) {
 
   function pageToShow() {
     if (showSponsorshipPage || section === LayoutSlideOverSections.SPONSORSHIP) {
-      return <Sponsorship userProfile={userProfile} goBack={() => setShowSponsorshipPage(false)} />;
+      return <Sponsorship userProfile={userProfile} godsons={godsons} goBack={() => setShowSponsorshipPage(false)} />;
     }
 
     return <HomeProfileTab onShowSponsorshipPageClick={() => setShowSponsorshipPage(true)} />;
@@ -289,9 +292,10 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
   );
 }
 
-function Sponsorship({ userProfile, goBack }) {
+function Sponsorship({ userProfile, goBack, godsons }) {
   const [copySuccess, setCopySuccess] = useState("");
-  const referralLink: string = window.origin + sponsorshipService.getLink(userProfile.referral_code);
+  const originUrl: string = process.env.NODE_ENV === "development" ? window.origin : "https://www.dreamkeys.com";
+  const referralLink: string = originUrl + sponsorshipService.getLink(userProfile.referral_code);
 
   const xQuery = {
     text: "Inscris-toi sur Dreamkeys via mon lien : ",
@@ -299,12 +303,9 @@ function Sponsorship({ userProfile, goBack }) {
     hashtags: "dreamkeys,proptech",
   };
 
-  const facebookQuery = {
-    app_id: 145634995501895,
-    display: "popup",
-    link: referralLink,
-    redirect_uri: "https://developers.facebook.com/tools/explorer",
-  };
+  const message = "Voici un message personnalisé à partager sur Facebook!";
+  const encodedMessage = encodeURIComponent(message);
+  const facebookQuery: string = `https://www.facebook.com/share.php?u=${referralLink}&quote=${encodedMessage}`;
 
   const handleCopyClick = async (textToCopy) => {
     try {
@@ -397,20 +398,13 @@ function Sponsorship({ userProfile, goBack }) {
                       className="w-10 cursor-pointer transition duration-150 hover:opacity-60 lg:w-12"
                     />
                   </Link>
-                  <Link
-                    className="twitter-share-button"
-                    href={{
-                      pathname: "https://www.facebook.com/dialog/feed",
-                      query: facebookQuery,
-                    }}
-                    target={"_blank"}
-                  >
+                  <button className="twitter-share-button" onClick={() => window.open(facebookQuery, "_blank")}>
                     <Image
                       src={GreenFb}
                       alt="Green Facebook Logo"
                       className="w-10 cursor-pointer transition duration-150 hover:opacity-60 lg:w-12"
                     />
-                  </Link>
+                  </button>
 
                   <Image
                     src={GreenLink}
@@ -430,23 +424,26 @@ function Sponsorship({ userProfile, goBack }) {
             </div>
           </TabsContent>
           <TabsContent value="referrals">
-            {" "}
-            <div className="flex flex-col items-center space-y-10 px-2 py-10 text-blackDK">
-              <div className="rounded-full bg-[#E1E1E1] p-5">
-                <Image src={Filleuls} alt="Filleuls Image" className="m-2 mx-auto w-20" />
-              </div>
+            {godsons.length > 0 ? (
+              <SponsorshipList item={formatGodsonsData(godsons)} />
+            ) : (
+              <div className="flex flex-col items-center space-y-10 px-2 py-10 text-blackDK">
+                <div className="rounded-full bg-[#E1E1E1] p-5">
+                  <Image src={Filleuls} alt="Filleuls Image" className="m-2 mx-auto w-20" />
+                </div>
 
-              <p className="text-center text-xl font-semibold lg:text-2xl">Vous n'avez pas encore de filleuls.</p>
+                <p className="text-center text-xl font-semibold lg:text-2xl">Vous n'avez pas encore de filleuls.</p>
 
-              <div className="mx-auto">
-                <Link
-                  href="#"
-                  className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white hover:opacity-80 lg:text-xl"
-                >
-                  Inviter mes amis
-                </Link>
+                <div className="mx-auto">
+                  <Link
+                    href="#"
+                    className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white hover:opacity-80 lg:text-xl"
+                  >
+                    Inviter mes amis
+                  </Link>
+                </div>
               </div>
-            </div>
+            )}
           </TabsContent>
         </Tabs>
       </div>

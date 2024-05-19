@@ -14,13 +14,16 @@ import React, { useState } from "react";
 import { Profiles } from "@/services/client/profile-service";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-export function SignUpSecondStep() {
+export function SignUpSecondStep({referralCode}: {referralCode: string}) {
 	
 	const [isReferralSuccess, setIsReferralSuccess] = useState<boolean>(false);
 	const [isSponsor, setIsSponsor] = useState<Profiles["Row"] | null>(null)
-	const storedEmail = localStorage.getItem('currentEmail');
+	let storedEmail: string;
 	
-	console.log({ isSponsor, isReferralSuccess })
+	if(typeof window !== "undefined"){
+		storedEmail = localStorage.getItem('currentEmail')
+	}
+	
 	return (
 		<>
 			{ (isSponsor && isReferralSuccess) &&
@@ -44,6 +47,7 @@ export function SignUpSecondStep() {
 				<div className="py-20 md:py-10 lg:p-8">
 					<div className="mx-auto flex w-full flex-col justify-center space-y-6 lg:w-[350px] xl:w-[570px]">
 						<UserSignUpForm
+							referralParam={referralCode}
 							setIsReferralSuccess={ setIsReferralSuccess }
 							setIsSponsor={ setIsSponsor }
 							storedEmail={storedEmail}

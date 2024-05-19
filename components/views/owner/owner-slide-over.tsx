@@ -30,13 +30,16 @@ import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-s
 import { createClient } from "@/lib/supabase/client";
 import { usePathname, useRouter } from "next/navigation";
 import { formatDate } from "@/lib/utils";
-import { sponsorshipService } from "@/services/client/sponsorship-service";
+import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
+import SponsorshipList from "@/components/views/sponsorship/sponsorship-list";
+import { formatGodsonsData } from "@/lib/sponsorship/formatGodsonsData";
 
 interface OwnerSlideOverProps {
   userProfile: Profiles["Row"];
+  godsons: GodsonsType[];
 }
 
-export function OwnerSlideOver({ userProfile }: OwnerSlideOverProps) {
+export function OwnerSlideOver({ userProfile, godsons }: OwnerSlideOverProps) {
   const { isOpen, closeSlideOver, tab } = useLayoutSlideOverStore();
 
   function tabToDisplay() {
@@ -45,7 +48,7 @@ export function OwnerSlideOver({ userProfile }: OwnerSlideOverProps) {
     } else if (tab === LayoutSlideOverTabs.HELP) {
       return <HelpTab />;
     } else if (tab === LayoutSlideOverTabs.PROFILE) {
-      return <ProfileTab userProfile={userProfile} />;
+      return <ProfileTab userProfile={userProfile} godsons={godsons} />;
     }
   }
 
@@ -182,7 +185,7 @@ function HelpTab() {
   );
 }
 
-function ProfileTab({ userProfile }) {
+function ProfileTab({ userProfile, godsons }) {
   const { section } = useLayoutSlideOverStore();
   const [showSponsorshipPage, setShowSponsorshipPage] = useState(false);
 
@@ -190,7 +193,7 @@ function ProfileTab({ userProfile }) {
 
   function pageToShow() {
     if (showSponsorshipPage || section === LayoutSlideOverSections.SPONSORSHIP) {
-      return <Sponsorship userProfile={userProfile} goBack={() => setShowSponsorshipPage(false)} />;
+      return <Sponsorship userProfile={userProfile} godsons={godsons} goBack={() => setShowSponsorshipPage(false)} />;
     }
 
     return <HomeProfileTab onShowSponsorshipPageClick={() => setShowSponsorshipPage(true)} />;
@@ -299,23 +302,19 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
   );
 }
 
-function Sponsorship({ goBack, userProfile }) {
+function Sponsorship({ goBack, userProfile, godsons }) {
   const [copySuccess, setCopySuccess] = useState("");
-
-  const referralLink: string = window.origin + sponsorshipService.getLink(userProfile.referral_code);
+  const originUrl: string = process.env.NODE_ENV === "development" ? window.origin : "https://www.dreamkeys.com";
+  const referralLink: string = originUrl + sponsorshipService.getLink(userProfile.referral_code);
 
   const xQuery = {
     text: "Inscris-toi sur Dreamkeys via mon lien : ",
     url: referralLink,
     hashtags: "dreamkeys,proptech",
   };
-
-  const facebookQuery = {
-    app_id: 145634995501895,
-    display: "popup",
-    link: referralLink,
-    redirect_uri: "https://developers.facebook.com/tools/explorer",
-  };
+  const message = "Voici un message personnalisé à partager sur Facebook!";
+  const encodedMessage = encodeURIComponent(message);
+  const facebookQuery: string = `https://www.facebook.com/share.php?u=${referralLink}&quote=${encodedMessage}`;
 
   const handleCopyClick = async (textToCopy) => {
     try {
@@ -325,6 +324,7 @@ function Sponsorship({ goBack, userProfile }) {
       setCopySuccess("Failed to copy!");
     }
   };
+
   return (
     <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
       <div className="cursor-pointer border-b py-4" onClick={goBack}>
@@ -408,20 +408,13 @@ function Sponsorship({ goBack, userProfile }) {
                     />
                   </Link>
 
-                  <Link
-                    className="twitter-share-button"
-                    href={{
-                      pathname: "https://www.facebook.com/dialog/feed",
-                      query: facebookQuery,
-                    }}
-                    target={"_blank"}
-                  >
+                  <button className="twitter-share-button" onClick={() => window.open(facebookQuery, "_blank")}>
                     <Image
                       src={GreenFb}
                       alt="Green Facebook Logo"
                       className="w-10 cursor-pointer transition duration-150 hover:opacity-60 lg:w-12"
                     />
-                  </Link>
+                  </button>
                   <Image
                     src={GreenLink}
                     alt="Green Copy Link Icon"
@@ -440,22 +433,26 @@ function Sponsorship({ goBack, userProfile }) {
             </div>
           </TabsContent>
           <TabsContent value="referrals">
-            <div className="flex flex-col items-center space-y-10 px-2 py-10 text-blackDK">
-              <div className="rounded-full bg-[#E1E1E1] p-5">
-                <Image src={Filleuls} alt="Filleuls Image" className="m-2 mx-auto w-20" />
-              </div>
+            {godsons.length > 0 ? (
+              <SponsorshipList item={formatGodsonsData(godsons)} />
+            ) : (
+              <div className="flex flex-col items-center space-y-10 px-2 py-10 text-blackDK">
+                <div className="rounded-full bg-[#E1E1E1] p-5">
+                  <Image src={Filleuls} alt="Filleuls Image" className="m-2 mx-auto w-20" />
+                </div>
 
-              <p className="text-center text-xl font-semibold lg:text-2xl">Vous n'avez pas encore de filleuls.</p>
+                <p className="text-center text-xl font-semibold lg:text-2xl">Vous n'avez pas encore de filleuls.</p>
 
-              <div className="mx-auto">
-                <Link
-                  href="#"
-                  className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white hover:opacity-80 lg:text-xl"
-                >
-                  Inviter mes amis
-                </Link>
+                <div className="mx-auto">
+                  <Link
+                    href="#"
+                    className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white hover:opacity-80 lg:text-xl"
+                  >
+                    Inviter mes amis
+                  </Link>
+                </div>
               </div>
-            </div>
+            )}
           </TabsContent>
         </Tabs>
       </div>
