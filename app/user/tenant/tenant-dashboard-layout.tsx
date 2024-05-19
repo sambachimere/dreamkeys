@@ -89,6 +89,7 @@ export function TenantDashboardLayout({
   session,
   applications,
   lastValidatedApplication,
+  godsons
 }) {
   const { toggleTenantTab } = useLayoutSlideOverStore();
   const router = useRouter();
@@ -195,7 +196,7 @@ export function TenantDashboardLayout({
         openHelpTab={() => toggleTenantTab(LayoutSlideOverTabs.HELP)}
         openProfileTab={() => toggleTenantTab(LayoutSlideOverTabs.PROFILE)}
       />
-      <TenantSlideOver userProfile={userProfile}/>
+      <TenantSlideOver userProfile={userProfile} godsons={godsons}/>
       <div>
         <div>
           <Transition.Root show={sidebarOpen} as={Fragment}>

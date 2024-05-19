@@ -1,6 +1,6 @@
 "use client";
 
-import React, { HTMLAttributes, useMemo, useState } from "react";
+import React, { HTMLAttributes, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Icons } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
@@ -16,13 +16,6 @@ import { UserTypes } from "@/types/database/UserTypes";
 import toast from "react-hot-toast";
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 import { SPONSORSHIP_PARAMS, sponsorshipService } from "@/services/client/sponsorship-service";
-import {
-	Alert,
-	AlertDescription,
-	AlertTitle,
-} from "@/components/ui/alert"
-import { getSession } from "@/services/server/auth-service";
-import { getProfileByUserId } from "@/services/server/profile-service";
 import { Profiles } from "@/services/client/profile-service";
 
 const formSchema = z.object({
@@ -36,7 +29,8 @@ const formSchema = z.object({
 interface UserSignUpFormProps extends HTMLAttributes<HTMLDivElement> {
 	setIsReferralSuccess: React.Dispatch<React.SetStateAction<boolean>>,
 	setIsSponsor: React.Dispatch<React.SetStateAction<Profiles["Row"]>>,
-	storedEmail: string
+	storedEmail: string,
+	referralParam: string | null
 }
 
 const supabase = createClient();
@@ -47,12 +41,11 @@ export function UserSignUpForm(
 		setIsReferralSuccess,
 		setIsSponsor,
 		storedEmail,
+		referralParam,
 		...props
 	}: UserSignUpFormProps
 ) {
 	const pathname = usePathname();
-	const searchParams = useSearchParams();
-	const referralParam = searchParams.get(SPONSORSHIP_PARAMS.REFERRAL_CODE);
 	const router = useRouter();
 	
 	const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -97,16 +90,6 @@ export function UserSignUpForm(
 			setIsSponsor(sponsor)
 		}
 		
-		console.log({data: {
-				email: values.email,
-				first_name: values.firstname,
-				last_name: values.lastname,
-				phone_number: values.phoneNumber,
-				type: isTenant ? UserTypes.TENANT : UserTypes.OWNER,
-				referral_code: validReferralCode,
-				sponsor_id: referralParam ? sponsor.profile_id : null
-			},})
-		
 		const { data, error } = await supabase.auth.signUp({
 			email: values.email,
 			password: values.password,
@@ -124,8 +107,6 @@ export function UserSignUpForm(
 			},
 		});
 		
-		console.log({data})
-		
 		if (error) {
 			toast.error("Une erreur est survenue lors de la creation du compte. Veuillez réessayer plus tard.");
 			console.error("[onSignUpSubmit] Error", error);
@@ -133,7 +114,7 @@ export function UserSignUpForm(
 		}
 		
 		if (data) {
-			localStorage.removeItem("currentEmail")
+			localStorage?.removeItem("currentEmail")
 			if (sponsor) {
 				await sponsorshipService.add(data.user, sponsor.referral_code)
 				setIsReferralSuccess(true)
