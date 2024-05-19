@@ -55,7 +55,7 @@ export async function createTenant(params: {
 }) {
   if (!params.tenantFileId) {
     console.warn("Unable to create tenant: Missing params");
-    return;
+    throw new Error("Unable to create tenant: Missing params");
   }
 
   console.log("createTenant -> params: ", params);
@@ -76,6 +76,7 @@ export async function createTenant(params: {
 
   if (error && status !== 406) {
     console.warn(error);
+    throw error;
   }
 
   return data as Tenants["Row"];

@@ -12,27 +12,19 @@ export type OnboardingTenantFooterProps = {};
 export function OnboardingTenantFooter({}: OnboardingTenantFooterProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const [
+  const {
     currentStep, //
     nextStep,
     previousStep,
     onboardingTenantFlattenSteps,
     isValidForNextStep,
+    showTenantList,
+    setShowTenantList,
     setNextStep,
     setPreviousStep,
     saveOnboardingData,
     createTenantFileFromOnboardingData,
-  ] = useOnboardingTenantStore((state) => [
-    state.currentStep,
-    state.nextStep,
-    state.previousStep,
-    state.onboardingTenantFlattenSteps,
-    state.isValidForNextStep,
-    state.setNextStep,
-    state.setPreviousStep,
-    state.saveOnboardingData,
-    state.createTenantFileFromOnboardingData,
-  ]);
+  } = useOnboardingTenantStore();
 
   useEffect(() => {
     const _currentFlatStepIndex = onboardingTenantFlattenSteps.findIndex((step) => step.path === currentStep.path);
@@ -114,7 +106,7 @@ export function OnboardingTenantFooter({}: OnboardingTenantFooterProps) {
       return (
         <div className="left max-w-[30%]">
           <Button
-            className="rounded-full bg-pinkDK px-6 text-sm text-white font-bold hover:bg-pinkDK sm:text-lg"
+            className="rounded-full bg-pinkDK px-6 text-sm font-bold text-white hover:bg-pinkDK sm:text-lg"
             disabled={!isValidForNextStep}
             onClick={handleContinue}
           >
@@ -123,6 +115,8 @@ export function OnboardingTenantFooter({}: OnboardingTenantFooterProps) {
         </div>
       );
     }
+
+    console.log("showTenantList", showTenantList, pathname);
 
     switch (pathname) {
       case "/onboarding/tenant/guarantors-informations":
@@ -138,11 +132,38 @@ export function OnboardingTenantFooter({}: OnboardingTenantFooterProps) {
           </div>
         );
 
+      case "/onboarding/tenant/tenants-informations":
+        if (!showTenantList) {
+          return (
+            <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
+              <Button
+                className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold text-white hover:bg-pinkDK sm:text-lg"
+                disabled={!isValidForNextStep}
+                onClick={() => setShowTenantList(true)}
+              >
+                Suivant
+              </Button>
+            </div>
+          );
+        }
+
+        return (
+          <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
+            <Button
+              className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold text-white hover:bg-pinkDK sm:text-lg"
+              disabled={!isValidForNextStep}
+              onClick={handleContinue}
+            >
+              Suivant
+            </Button>
+          </div>
+        );
+
       default:
         return (
           <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
             <Button
-              className="w-fit rounded-full bg-pinkDK text-white px-6 text-sm font-bold hover:bg-pinkDK sm:text-lg"
+              className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold text-white hover:bg-pinkDK sm:text-lg"
               disabled={!isValidForNextStep}
               onClick={handleContinue}
             >

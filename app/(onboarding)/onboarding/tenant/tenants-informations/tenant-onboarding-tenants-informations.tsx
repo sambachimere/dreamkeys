@@ -7,9 +7,54 @@ import { INITIAL_TENANT, useOnboardingTenantStore } from "@/stores/onboarding/on
 import { useEffect, useState } from "react";
 
 export function TenantOnboardingTenantsInformations() {
-  const { currentTenants, setCurrentTenants, setSelectedTenantIndex, setIsValidForNextStep } =
-    useOnboardingTenantStore();
-  const [showTenantList, setShowTenantList] = useState<boolean>(false);
+  const {
+    currentTenants,
+    setCurrentTenants,
+    setSelectedTenantIndex,
+    showTenantList,
+    setShowTenantList,
+    setIsValidForNextStep,
+  } = useOnboardingTenantStore();
+
+  useEffect(() => {
+    function _getIsValidForNextStep() {
+      let isValidForNextStep = true;
+
+      for (const tenant of currentTenants) {
+        if (!tenant.tenant_type) {
+          return false;
+        }
+
+        if (
+          tenant.tenant_type === TenantTypes.PERSON &&
+          (!tenant.firstname ||
+            !tenant.email ||
+            !tenant.salary ||
+            !tenant.lastname ||
+            !tenant.firstname ||
+            !tenant.job_title ||
+            !tenant.company_name ||
+            !tenant.phone_number ||
+            !tenant.job_start_date ||
+            !tenant.professional_situation)
+        ) {
+          return false;
+        } else if (
+          tenant.tenant_type === TenantTypes.COMPANY &&
+          (!tenant.email || //
+            !tenant.company_name ||
+            !tenant.phone_number ||
+            !tenant.professional_situation)
+        ) {
+          return false;
+        }
+      }
+
+      return isValidForNextStep;
+    }
+
+    setIsValidForNextStep(_getIsValidForNextStep());
+  }, [currentTenants]);
 
   function handleAddNewTenant() {
     setCurrentTenants([
@@ -37,7 +82,7 @@ export function TenantOnboardingTenantsInformations() {
         </p>
       </div>
 
-      {/* <button onClick={() => setShowTenantList((curr) => !curr)}>show list</button> */}
+      {/* <button onClick={() => setShowTenantList(!showTenantList)}>show list</button> */}
 
       {showTenantList ? (
         <div className="w-full space-y-10 ">
