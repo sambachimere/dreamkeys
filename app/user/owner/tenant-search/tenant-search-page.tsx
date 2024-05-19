@@ -14,7 +14,8 @@ export type TenantSearchPageProps = {
 export function TenantSearchPage({ profile, properties }: TenantSearchPageProps) {
   return (
     <div className="tenant-search-page text-blackDK">
-      <div className="space-y-5 bg-[#EEFFF4] p-5 lg:p-10">
+      {/* TODO */}
+      {/* <div className="space-y-5 bg-[#EEFFF4] p-5 lg:p-10">
         <h1 className="border-b-2 border-blackDK pb-5 text-center text-2xl font-semibold sm:text-3xl md:w-fit md:text-4xl">
           Bonne nouvelle {profile.first_name}
         </h1>
@@ -43,7 +44,7 @@ export function TenantSearchPage({ profile, properties }: TenantSearchPageProps)
             Sélectionner le locataire
           </Link>
         </div>
-      </div>
+      </div> */}
 
       <div className="p-5 lg:p-10">
         <header className="">

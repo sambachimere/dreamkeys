@@ -9,7 +9,8 @@ export function AdminHomePage() {
       <div className="m-5 space-y-10">
         <h1 className="text-4xl font-semibold sm:text-5xl">Bonjour </h1>
 
-        <div className="flex flex-col gap-2">
+        {/* TODO ? */}
+        {/* <div className="flex flex-col gap-2">
           <h3 className="text-lg font-semibold">Notifications</h3>
 
           <div className="flex flex-col gap-3 pb-5 sm:flex-row sm:items-center sm:gap-6">
@@ -40,7 +41,7 @@ export function AdminHomePage() {
           >
             Voir toutes les notifications
           </Link>
-        </div>
+        </div> */}
 
         <div>
           <h3 className="mb-2 text-lg font-semibold">Liens rapides</h3>
@@ -48,7 +49,7 @@ export function AdminHomePage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/admin/dashboard/properties"
-              className="border-greenDK shadow-shadowDK flex cursor-pointer flex-row items-center justify-between gap-5 rounded-[8px] border p-5"
+              className="flex cursor-pointer flex-row items-center justify-between gap-5 rounded-[8px] border border-greenDK p-5 shadow-shadowDK"
             >
               <div>
                 <p className="flex flex-col text-xl leading-tight">Logements</p>
@@ -56,7 +57,7 @@ export function AdminHomePage() {
             </Link>
             <Link
               href="/admin/dashboard/rental-files"
-              className="border-greenDK shadow-shadowDK flex cursor-pointer flex-row items-center justify-between gap-5 rounded-[8px] border p-5"
+              className="flex cursor-pointer flex-row items-center justify-between gap-5 rounded-[8px] border border-greenDK p-5 shadow-shadowDK"
             >
               <div>
                 <p className="flex flex-col text-xl leading-tight">Dossiers locatifs</p>
@@ -64,7 +65,7 @@ export function AdminHomePage() {
             </Link>
             <Link
               href="/admin/dashboard/applications"
-              className="border-greenDK shadow-shadowDK flex cursor-pointer flex-row items-center justify-between gap-5 rounded-[8px] border p-5"
+              className="flex cursor-pointer flex-row items-center justify-between gap-5 rounded-[8px] border border-greenDK p-5 shadow-shadowDK"
             >
               <div>
                 <p className="flex flex-col text-xl leading-tight">Candidatures</p>
@@ -72,7 +73,7 @@ export function AdminHomePage() {
             </Link>
             <Link
               href="/admin/dashboard/interventions"
-              className="border-greenDK shadow-shadowDK flex cursor-pointer flex-row items-center justify-between gap-5 rounded-[8px] border p-5"
+              className="flex cursor-pointer flex-row items-center justify-between gap-5 rounded-[8px] border border-greenDK p-5 shadow-shadowDK"
             >
               <div>
                 <p className="flex flex-col text-xl leading-tight">Interventions</p>

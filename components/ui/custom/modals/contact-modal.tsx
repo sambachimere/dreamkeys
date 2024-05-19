@@ -1,8 +1,8 @@
-import Link from 'next/link';
-import { SetStateAction, useState } from 'react';
+import Link from "next/link";
+import { SetStateAction, useState } from "react";
 
-import { Modal } from '@/components/ui/custom/modals/modal';
-import { XMarkIcon, DevicePhoneMobileIcon, ComputerDesktopIcon, CalendarDaysIcon } from '@heroicons/react/24/outline';
+import { Modal } from "@/components/ui/custom/modals/modal";
+import { XMarkIcon, DevicePhoneMobileIcon, ComputerDesktopIcon, CalendarDaysIcon } from "@heroicons/react/24/outline";
 
 export function ContactModal({ openContactModal, setOpenContactModal }) {
   return (
@@ -43,7 +43,7 @@ export function ContactModal({ openContactModal, setOpenContactModal }) {
               <ComputerDesktopIcon className="h-7 w-7 md:h-11 md:w-11" />
               <p className="font-medium sm:text-lg">Prendre un RDV démo</p>
               <a
-                href="https://calendly.com/"
+                href="mailto:contact@dreamkeys.com"
                 target="_blank"
                 className="rounded-full bg-[#04A357] px-5 py-3 text-sm text-white"
               >
@@ -51,7 +51,7 @@ export function ContactModal({ openContactModal, setOpenContactModal }) {
               </a>
             </a>
             <a
-              href="https://calendly.com/"
+              href="mailto:contact@dreamkeys.com"
               target="_blank"
               className="flex flex-col items-center justify-between gap-3 rounded-[12px] border border-[#CCCCCC] p-5 hover:border-blackDK hover:bg-[#F7F7F7]"
             >

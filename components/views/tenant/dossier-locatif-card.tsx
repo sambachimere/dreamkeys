@@ -15,6 +15,7 @@ import { Guarantors } from "@/services/client/guarantor-service";
 import { TenantTypes } from "@/types/database/tenant/tenant-types";
 import { GuarantorTypes } from "@/types/database/guarantor/guarantor-types";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 
 type Props = {
   //? Not detecting applicant.guarantor_id
@@ -121,20 +122,22 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
         )}
         <div className="flex items-center space-x-2">
           <p>{!isGuarantor ? "Locataire" : "Garant"}</p>
-          <div className="h-1 w-1 rounded-full bg-pinkDK" />
-          {!isGuarantor ? (
-            <p>
-              {applicant.tenant_type === TenantTypes.PERSON
-                ? t("_ProfessionalSituations_" + applicant.professional_situation)
-                : "Société"}
-            </p>
-          ) : (
-            <p>
-              {applicant.guarantor_type === GuarantorTypes.PERSON
-                ? t("_ProfessionalSituations_" + applicant.professional_situation)
-                : "Société"}
-            </p>
-          )}
+          <div className={cn(applicant.professional_situation ? "flex items-center space-x-2" : "hidden")}>
+            <div className="h-1 w-1 rounded-full bg-pinkDK" />
+            {!isGuarantor ? (
+              <p>
+                {applicant.tenant_type === TenantTypes.PERSON
+                  ? t("_ProfessionalSituations_" + applicant.professional_situation)
+                  : "Société"}
+              </p>
+            ) : (
+              <p>
+                {applicant.guarantor_type === GuarantorTypes.PERSON
+                  ? t("_ProfessionalSituations_" + applicant.professional_situation)
+                  : "Société"}
+              </p>
+            )}
+          </div>
         </div>
         <div className="flex items-center space-x-5">
           <Link

@@ -962,7 +962,7 @@ function CommercialExpert({ userPublishedPropertiesIds }) {
               {copySuccess ? "Copié!" : "Copier l'email"}
             </button>
             <a
-              href="https://calendly.com/"
+              href="mailto:contact@dreamkeys.com"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border-2 border-greenDK px-3 py-1"
@@ -1019,7 +1019,7 @@ function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
               {copySuccess ? "Copié!" : "Copier l'email"}
             </button>
             <a
-              href="https://calendly.com/"
+              href="mailto:contact@dreamkeys.com"
               target="_blank"
               rel="noopener noreferrer"
               className="rounded-full border-2 border-greenDK px-3 py-1"
@@ -1076,7 +1076,7 @@ function RentalManagementExpert({ userRentedPropertiesIds }) {
               {copySuccess ? "Copié!" : "Copier l'email"}
             </button>
             <a
-              href="https://calendly.com/"
+              href="mailto:contact@dreamkeys.com"
               target="_blank"
               rel="noopener noreferrer"
               className="w-full rounded-full bg-pinkDK px-3 py-2 text-white"

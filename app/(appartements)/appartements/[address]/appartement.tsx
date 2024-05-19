@@ -1,11 +1,11 @@
 "use client";
 
 import { memo, useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ClockIcon } from "@heroicons/react/24/outline";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 import { Modal } from "@/components/ui/custom/modals/modal";
-import { AuthModal } from "@/components/ui/custom/modals/auth-modal";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Card } from "@/components/ui/card";
@@ -36,6 +36,12 @@ import { PropertySmallCard } from "@/components/views/properties/property-small-
 import { LatLngBounds } from "@/types/core/map/lat-lng-bounds";
 import { metersToCoordDegs } from "@/lib/geo-coords/geo-coords-utils";
 import { Profiles } from "@/services/client/profile-service";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { fr } from "date-fns/locale";
+import { format } from "date-fns";
+import { CalendarIcon } from "lucide-react";
+import { Calendar } from "@/components/ui/calendar";
 
 /** In meters */
 const NEARBY_PROPERTIES_RADIUS = 2000;
@@ -49,6 +55,7 @@ export type AppartementProps = {
   application: Applications["Row"];
 };
 export function Appartement({ session, property, profile, tenantFile, application }: AppartementProps) {
+  const router = useRouter();
   const propertyGeneralFeatures = property?.general_features as PropertyGeneralFeatures;
 
   const [selectedProperty, setSelectedProperty] = usePropertiesStore((state) => [
@@ -57,7 +64,6 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
   ]);
 
   const [applicationData, setApplicationData] = useState(application);
-  const [showAuthModal, setShowAuthModal] = useState(false);
   const [showApplicationModal, setShowApplicationModal] = useState(false);
   const [mapBounds, setMapBounds] = useState<L.LatLngBounds>(null);
   const [nearbyProperties, setNearbyProperties] = useState<Properties["Row"][]>([]);
@@ -165,8 +171,8 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
       return (
         <>
           <button
-            onClick={() => setShowAuthModal(true)}
-            className="w-full rounded-full bg-pinkDK py-3 font-bold text-white"
+            onClick={() => router.push("/sign-in")}
+            className="w-full rounded-lg bg-pinkDK py-3 font-bold text-white"
           >
             Déposer ma candidature
           </button>
@@ -351,7 +357,8 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
               ) : null}
             </Card>
 
-            <div className="flex flex-col">
+            {/* TODO */}
+            {/* <div className="flex flex-col">
               <div className="mb-4 flex items-center gap-3 px-2">
                 <Avatar>
                   <AvatarImage src="https://github.com/shadcn.png" />
@@ -370,7 +377,7 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
               <button className="rounded-md bg-gray-800 p-3 font-bold text-white" onClick={() => {}}>
                 Discuter avec Paul
               </button>
-            </div>
+            </div> */}
           </div>
 
           <div>
@@ -482,7 +489,8 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
             ) : null}
           </Card>
 
-          <div className="z-20 flex flex-col ">
+          {/* TODO */}
+          {/* <div className="z-20 flex flex-col ">
             <div className="mb-4 flex items-center gap-3 px-2">
               <Avatar>
                 <AvatarImage src="https://github.com/shadcn.png" />
@@ -501,7 +509,7 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
             <button className="rounded-md bg-gray-800 p-3 font-bold text-white" onClick={() => {}}>
               Discuter avec Paul
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -509,14 +517,14 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
         <p className="mb-4 text-xl font-bold text-black">Où se situe le logement</p>
         <p className="mb-4 text-sm">{property.address}</p>
 
-        <PropertyMapLocation
+        {/* <PropertyMapLocation
           property={property}
           onBoundsLoaded={(bounds) => {
             if (!mapBounds) {
               setMapBounds(bounds);
             }
           }}
-        />
+        /> */}
       </div>
 
       <div className="property-location">
@@ -550,7 +558,6 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
         onChangeRentalStartDate={(date) => setApplicationData({ ...applicationData, rental_start_date: date })}
         apply={handleApplicationCreation}
       />
-      <AuthModal openModal={showAuthModal} setOpenModal={setShowAuthModal} noRedirection />
     </div>
   );
 }
@@ -657,6 +664,33 @@ export function ApplicationModal({
               onChange={(e) => onChangeRentalStartDate(e.target.value)}
               className="w-full rounded-full border border-grayDK"
             />
+            {/* <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  variant={"outline"}
+                  className={cn(
+                    "text-md flex w-full justify-between rounded-full border border-[#A8A8A8] py-6 text-left font-normal placeholder:text-[#9E9E9E]",
+                    !rentalStartDate && "text-muted-foreground",
+                  )}
+                >
+                  {rentalStartDate ? (
+                    format(new Date(rentalStartDate), "PPP", { locale: fr })
+                  ) : (
+                    <span>Selectionner une date</span>
+                  )}
+                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={new Date(rentalStartDate)}
+                  onSelect={(date) => onChangeRentalStartDate(date.toISOString())}
+                  disabled={(date) => date > new Date() || date < new Date("1900-01-01")}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover> */}
           </div>
 
           <div>

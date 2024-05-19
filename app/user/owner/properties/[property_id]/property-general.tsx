@@ -151,7 +151,7 @@ export function PropertyGeneral({ property, validatedApplication }: PropertyGene
         {property.is_rented ? (
           <>
             <h1 className="mb-2 text-lg text-greenDK underline">
-              Votre logement est en location depuis le {formatDate(validatedApplication.application_rental_start_date)}
+              Votre logement est en location depuis le {formatDate(validatedApplication?.application_rental_start_date)}
             </h1>
             <div className="flex flex-col justify-between gap-4 lg:flex-row">
               <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">
@@ -167,17 +167,19 @@ export function PropertyGeneral({ property, validatedApplication }: PropertyGene
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {(validatedApplication.tenants as any[])
-                      .filter((tenant) => tenant !== null)
-                      .map((tenant) => (
-                        <TableRow key={tenant.firstname}>
-                          <TableCell className="font-medium">{tenant.firstname}</TableCell>
-                          <TableCell className="font-medium">{calculateAge(tenant.date_of_birth)}</TableCell>
-                          <TableCell className="font-medium">{tenant.salary}€</TableCell>
-                          <TableCell className="font-medium">{tenant.professional_situation}</TableCell>
-                          <TableCell className="font-medium">{formatDate(tenant.job_start_date)}</TableCell>
-                        </TableRow>
-                      ))}
+                    {validatedApplication?.tenants
+                      ? (validatedApplication.tenants as any[])
+                          .filter((tenant) => tenant !== null)
+                          .map((tenant) => (
+                            <TableRow key={tenant.firstname}>
+                              <TableCell className="font-medium">{tenant.firstname}</TableCell>
+                              <TableCell className="font-medium">{calculateAge(tenant.date_of_birth)}</TableCell>
+                              <TableCell className="font-medium">{tenant.salary}€</TableCell>
+                              <TableCell className="font-medium">{tenant.professional_situation}</TableCell>
+                              <TableCell className="font-medium">{formatDate(tenant.job_start_date)}</TableCell>
+                            </TableRow>
+                          ))
+                      : null}
                   </TableBody>
                 </Table>
               </div>
@@ -194,17 +196,19 @@ export function PropertyGeneral({ property, validatedApplication }: PropertyGene
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {(validatedApplication.guarantors as any[])
-                      .filter((guarantor) => guarantor !== null)
-                      .map((guarantor) => (
-                        <TableRow key={guarantor.firstname}>
-                          <TableCell className="font-medium">{guarantor.firstname}</TableCell>
-                          <TableCell className="font-medium">{calculateAge(guarantor.date_of_birth)}</TableCell>
-                          <TableCell className="font-medium">{guarantor.salary}€</TableCell>
-                          <TableCell className="font-medium">{guarantor.professional_situation}</TableCell>
-                          <TableCell className="font-medium">{formatDate(guarantor.job_start_date)}</TableCell>
-                        </TableRow>
-                      ))}
+                    {validatedApplication?.guarantors
+                      ? (validatedApplication.guarantors as any[])
+                          .filter((guarantor) => guarantor !== null)
+                          .map((guarantor) => (
+                            <TableRow key={guarantor.firstname}>
+                              <TableCell className="font-medium">{guarantor.firstname}</TableCell>
+                              <TableCell className="font-medium">{calculateAge(guarantor.date_of_birth)}</TableCell>
+                              <TableCell className="font-medium">{guarantor.salary}€</TableCell>
+                              <TableCell className="font-medium">{guarantor.professional_situation}</TableCell>
+                              <TableCell className="font-medium">{formatDate(guarantor.job_start_date)}</TableCell>
+                            </TableRow>
+                          ))
+                      : null}
                   </TableBody>
                 </Table>
               </div>

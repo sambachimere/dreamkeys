@@ -215,9 +215,9 @@ export function ApplicantDocumentMediaFile({
   return (
     <div className="rounded-[8px] shadow-shadowDK">
       <div className="flex flex-col items-center py-5 sm:flex-row sm:justify-around">
-        <div className="flex w-[150px] flex-col items-center">{staticData?.SVGIcon}</div>
+        <div className="flex w-[150px] min-w-[150px] flex-col items-center">{staticData?.SVGIcon}</div>
         <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-center gap-3 px-2 text-center text-sm sm:justify-start md:text-base">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-center text-sm sm:justify-start md:text-base">
             <p>{staticData?.documentName}</p>
             <span className="h-[1px] w-3 bg-black" />
 
@@ -235,14 +235,14 @@ export function ApplicantDocumentMediaFile({
               <span className="font-semibold">Raison du rejet:</span> {rejectsReasons?.[staticData.documentFoldeName]}
             </p>
           )}
-          <div className="mb-5 px-5 pb-5 text-center text-sm sm:w-[700px] sm:px-0 sm:pb-0 sm:text-left md:text-base">
+          <div className="mb-5 px-5 pb-5 text-center text-sm sm:max-w-[370px] sm:px-0 sm:pb-0 sm:text-left lg:w-[700px] lg:text-base 2xl:max-w-none">
             {staticData?.documentDescription}
           </div>
         </div>
-        <div className="flex flex-col items-center space-y-2 text-center sm:w-[300px]">
+        <div className="mx-5 flex flex-col items-center space-y-2 text-center sm:w-[300px] 2xl:mx-0">
           <div className="relative flex h-full w-full items-center justify-center hover:text-greenDK">
             <label
-              className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-grayDK p-3 text-center"
+              className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 rounded-[8px] border border-dashed border-grayDK p-3 text-center text-sm"
               htmlFor="update_id_input"
             >
               <CloudArrowUpIcon className="h-10 w-10" aria-hidden="true" />

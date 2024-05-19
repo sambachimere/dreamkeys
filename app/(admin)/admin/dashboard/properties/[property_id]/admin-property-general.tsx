@@ -201,7 +201,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
           {property.is_rented ? (
             <div className="flex flex-col gap-4">
               <h1 className="text-lg text-greenDK underline">
-                Ce logement est en location depuis le {formatDate(validatedApplication.application_rental_start_date)}
+                Ce logement est en location depuis le {formatDate(validatedApplication?.application_rental_start_date)}
               </h1>
               <div className="flex flex-col justify-between gap-4 lg:flex-row">
                 <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">

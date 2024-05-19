@@ -244,7 +244,8 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 border-lightGrayDK sm:w-1/2 sm:border-l-2">
+        {/* TODO ? */}
+        {/* <div className="flex flex-col gap-5 border-lightGrayDK sm:w-1/2 sm:border-l-2">
           <p className="text-center text-lg font-semibold">
             Publié le{" "}
             <input
@@ -281,7 +282,7 @@ export function AdminPropertyWithApplicationsCard({ property }: PropertyCardProp
           <button onClick={updateProperty} className="w-full rounded-full bg-greenDK px-4 py-2 text-center text-white">
             {property?.publication_date ? "Modifier la date de publication" : "Enregistrer la date de publication"}
           </button>
-        </div>
+        </div> */}
 
         <div className="flex flex-col justify-between border-lightGrayDK sm:w-1/2 sm:border-l-2">
           <div className="space-y-2">

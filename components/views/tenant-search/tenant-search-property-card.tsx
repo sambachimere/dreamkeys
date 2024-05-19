@@ -79,8 +79,8 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
           </div>
 
           <Link className="w-full sm:w-fit" href={`${pathname}/${property.property_id}`}>
-            <Button className="w-full bg-pinkDK text-sm font-semibold hover:bg-pinkDK sm:w-fit">
-              Sélectionner le locataire
+            <Button className="w-full bg-pinkDK text-sm font-semibold text-white hover:bg-pinkDK sm:w-fit">
+              Voir les candidatures
             </Button>
           </Link>
         </div>
@@ -140,7 +140,9 @@ export function TenantSearchPropertyCard({ property }: TenantSearchPropertyCardP
 
           <footer className="w-full">
             <Link href={`/user/owner/properties/${property.property_id}`}>
-              <Button className="w-full bg-gray-700 font-bold hover:bg-pinkDK sm:w-fit">Voir mon logement</Button>
+              <Button className="w-full bg-gray-700 font-bold text-white hover:bg-pinkDK sm:w-fit">
+                Voir mon logement
+              </Button>
             </Link>
           </footer>
         </div>

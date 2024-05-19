@@ -65,9 +65,9 @@ export function UserTenantApplicationsPage({
             href="/appartements"
             target="_blank"
             rel="noopener"
-            className="inline-block w-fit rounded-md border border-blackDK px-4 py-2  font-medium lg:text-xl"
+            className="inline-block w-fit rounded-md border border-blackDK px-4 py-2 font-medium hover:shadow-md lg:text-xl"
           >
-            Trouver d'autres logements
+            Trouver un logement
           </a>
         </div>
 

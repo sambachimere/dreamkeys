@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Fragment, useEffect, useState } from 'react';
-import { Dialog, Menu, Transition } from '@headlessui/react';
+import { Fragment, useEffect, useState } from "react";
+import { Dialog, Menu, Transition } from "@headlessui/react";
 import {
   Bars3Icon,
   BellIcon,
@@ -13,13 +13,13 @@ import {
   FolderIcon,
   BanknotesIcon,
   ExclamationCircleIcon,
-} from '@heroicons/react/24/outline';
-import { ChevronDownIcon } from '@heroicons/react/20/solid';
-import Link from 'next/link';
-import Image from 'next/image';
-import { createClient } from '@/lib/supabase/client';
+} from "@heroicons/react/24/outline";
+import { ChevronDownIcon } from "@heroicons/react/20/solid";
+import Link from "next/link";
+import Image from "next/image";
+import { createClient } from "@/lib/supabase/client";
 
-import Logo from '@/public/logos/logo.png';
+import Logo from "@/public/logos/logo.png";
 import {
   Logement,
   Notification,
@@ -37,47 +37,47 @@ import {
   RIBEtOffre,
   NotificationsSettings,
   Compte,
-} from '@/components/ui/custom/liens-rapides';
-import { redirect, usePathname, useRouter } from 'next/navigation';
+} from "@/components/ui/custom/liens-rapides";
+import { redirect, usePathname, useRouter } from "next/navigation";
 
-import { CreatePropertyModal } from '@/components/ui/custom/modals/create-property-modal';
-import { SellPropertyModal } from '@/components/ui/custom/modals/sell-property-modal';
-import { useProfilesStore } from '@/stores/ProfilesStore';
-import { initI18n } from '@/i18n/i18n';
+import { CreatePropertyModal } from "@/components/ui/custom/modals/create-property-modal";
+import { SellPropertyModal } from "@/components/ui/custom/modals/sell-property-modal";
+import { useProfilesStore } from "@/stores/ProfilesStore";
+import { initI18n } from "@/i18n/i18n";
 
 initI18n();
 
 const navigation = [
-  { name: 'Accueil', href: '/admin/dashboard', icon: HomeIcon, current: true },
+  { name: "Accueil", href: "/admin/dashboard", icon: HomeIcon, current: true },
   {
-    name: 'Logements',
-    href: '/admin/dashboard/properties',
+    name: "Logements",
+    href: "/admin/dashboard/properties",
     icon: HomeModernIcon,
     current: false,
   },
   {
-    name: 'Dossiers locatif',
-    href: '/admin/dashboard/rental-files',
+    name: "Dossiers locatif",
+    href: "/admin/dashboard/rental-files",
     icon: FolderIcon,
     current: false,
   },
   {
-    name: 'Candidatures',
-    href: '/admin/dashboard/applications',
+    name: "Candidatures",
+    href: "/admin/dashboard/applications",
     icon: FolderIcon,
     current: false,
   },
   // { name: "Recherche de locataire", href: "/admin/dashboard/tenant-search", icon: FolderIcon, current: false },
   {
-    name: 'Interventions',
-    href: '/admin/dashboard/interventions',
+    name: "Interventions",
+    href: "/admin/dashboard/interventions",
     icon: ExclamationCircleIcon,
     current: false,
   },
 ];
 
 function classNames(...classes) {
-  return classes.filter(Boolean).join(' ');
+  return classes.filter(Boolean).join(" ");
 }
 
 export function AdminDashboardLayout({ session, children }) {
@@ -108,13 +108,13 @@ export function AdminDashboardLayout({ session, children }) {
   }
 
   async function handleSignOut() {
-    console.log('updateLastActiveDashboard --> userProfile: ', userProfile);
+    console.log("updateLastActiveDashboard --> userProfile: ", userProfile);
     try {
       await supabase.auth.signOut();
 
-      router.push('/admin');
+      router.push("/admin");
     } catch (error) {
-      alert('Erreur lors de la mise à jour du dashboard actif');
+      alert("Erreur lors de la mise à jour du dashboard actif");
       console.warn(error);
     }
   }
@@ -180,13 +180,13 @@ export function AdminDashboardLayout({ session, children }) {
                                     setSidebarOpen(false);
                                   }}
                                   className={classNames(
-                                    item.href === pathname && 'bg-gray-50 text-greenDK',
-                                    item.name === 'Inscription' && 'hidden',
-                                    'group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK',
+                                    item.href === pathname && "bg-gray-50 text-greenDK",
+                                    item.name === "Inscription" && "hidden",
+                                    "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK",
                                   )}
                                 >
                                   <item.icon
-                                    className={classNames('h-6 w-6 shrink-0', item.href === pathname && 'text-greenDK')}
+                                    className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-greenDK")}
                                     aria-hidden="true"
                                   />
                                   {item.name}
@@ -272,13 +272,13 @@ export function AdminDashboardLayout({ session, children }) {
                         <Link
                           href={item.href}
                           className={classNames(
-                            item.href === pathname && 'bg-gray-50 text-greenDK',
-                            item.name === 'Inscription' && 'hidden',
-                            'group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK',
+                            item.href === pathname && "bg-gray-50 text-greenDK",
+                            item.name === "Inscription" && "hidden",
+                            "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK",
                           )}
                         >
                           <item.icon
-                            className={classNames('h-6 w-6 shrink-0', item.href === pathname && 'text-greenDK')}
+                            className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-greenDK")}
                             aria-hidden="true"
                           />
                           {item.name}
@@ -322,7 +322,7 @@ export function AdminDashboardLayout({ session, children }) {
         </div>
 
         <div className="lg:pl-60">
-          <div className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-gray-200 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:px-8">
+          <div className="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-gray-200 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6 lg:hidden lg:px-8">
             <button type="button" className="-m-2.5 p-2.5 text-gray-700 lg:hidden" onClick={() => setSidebarOpen(true)}>
               <span className="sr-only">Open sidebar</span>
               <Bars3Icon className="h-6 w-6" aria-hidden="true" />
@@ -422,12 +422,11 @@ export function AdminDashboardLayout({ session, children }) {
 
             <>
               {/* Separator */}
-              <div className="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true" />
+              {/* <div className="h-6 w-px bg-gray-200 lg:hidden" aria-hidden="true" />
 
               <div className="flex flex-1 gap-x-4 self-stretch lg:gap-x-6">
                 <div className="flex items-center gap-x-4 lg:gap-x-6">
-                  {/* Separator */}
-                  {/* <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" /> */}
+                  <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-gray-200" aria-hidden="true" />
                   <Link
                     href="/admin/dashboard/notifications"
                     className="-m-2.5 p-2.5 text-gray-400 hover:text-gray-500"
@@ -436,7 +435,7 @@ export function AdminDashboardLayout({ session, children }) {
                     <BellIcon className="h-6 w-6" aria-hidden="true" />
                   </Link>
                 </div>
-              </div>
+              </div> */}
 
               {/* <button onClick={handleOnDashboardSwitchClick} className="hidden sm:block py-2 hover:text-greenDK transition">
                 Mon dashboard locataire
@@ -454,7 +453,7 @@ export function AdminDashboardLayout({ session, children }) {
           </div>
 
           {/* <main className={`py-4 ${menuOpen ? "blur-sm" : ""}`}> */}
-          <main className={` ${menuOpen ? 'blur-sm' : ''}`}>
+          <main className={` ${menuOpen ? "blur-sm" : ""}`}>
             <div className="2xl:px-3">{children}</div>
           </main>
 
@@ -512,7 +511,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Logement
                 onLogementIconClick={() => {
-                  router.push('/admin/dashboard/properties');
+                  router.push("/admin/dashboard/properties");
                   setIconClick();
                 }}
               />
@@ -520,7 +519,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Notification
                 onNotificationIconClick={() => {
-                  router.push('/user/owner/notifications');
+                  router.push("/user/owner/notifications");
                   setIconClick();
                 }}
               />
@@ -528,7 +527,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Incident
                 onIncidentIconClick={() => {
-                  router.push('/user/owner/interventions');
+                  router.push("/user/owner/interventions");
                   setIconClick();
                 }}
               />
@@ -536,7 +535,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mt-2">
               <Fiscalite
                 onFiscaliteIconClick={() => {
-                  router.push('/user/owner/fiscalite');
+                  router.push("/user/owner/fiscalite");
                   setIconClick();
                 }}
               />
@@ -549,7 +548,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Virement
                 onVirementIconClick={() => {
-                  router.push('/user/owner/finances');
+                  router.push("/user/owner/finances");
                   setIconClick();
                 }}
               />
@@ -557,7 +556,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Prelevement
                 onPrelevementIconClick={() => {
-                  router.push('/user/owner/finances');
+                  router.push("/user/owner/finances");
                   setIconClick();
                 }}
               />
@@ -570,7 +569,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Parrainage
                 onParrainageIconClick={() => {
-                  router.push('/user/owner/parrainage');
+                  router.push("/user/owner/parrainage");
                   setIconClick();
                 }}
               />
@@ -578,7 +577,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Partenaires
                 onPartenairesIconClick={() => {
-                  router.push('/user/owner/partners');
+                  router.push("/user/owner/partners");
                   setIconClick();
                 }}
               />
@@ -636,7 +635,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <RIBEtOffre
                 onRIBEtOffreIconClick={() => {
-                  router.push('/user/owner/edit');
+                  router.push("/user/owner/edit");
                   setIconClick();
                 }}
               />
@@ -644,7 +643,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <NotificationsSettings
                 onNotificationsSettingsIconClick={() => {
-                  router.push('/user/owner/edit');
+                  router.push("/user/owner/edit");
                   setIconClick();
                 }}
               />
@@ -652,7 +651,7 @@ const MenuItems = ({ setMenuOpen, setIconClick, router }) => {
             <div className="mr-2">
               <Compte
                 onCompteIconClick={() => {
-                  router.push('/user/owner/edit');
+                  router.push("/user/owner/edit");
                   setIconClick();
                 }}
               />
