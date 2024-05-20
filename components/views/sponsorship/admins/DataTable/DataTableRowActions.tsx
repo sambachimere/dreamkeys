@@ -19,6 +19,9 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 import { sponsorshipsSchema } from "./data/schema"
+import { Switch } from "@/components/ui/switch"
+import { useEffect, useState } from "react";
+import { sponsorshipService } from "@/services/client/sponsorship-service";
 
 interface DataTableRowActionsProps<TData> {
 	row: Row<TData>
@@ -29,27 +32,33 @@ export function DataTableRowActions<TData>(
 		row,
 	}: DataTableRowActionsProps<TData>) {
 	const sponsorships = sponsorshipsSchema.parse(row.original)
+	
+	const [isTreated, setIsTreated] = useState<boolean>(sponsorships.treated)
+	
+	useEffect(() => {
+		setIsTreated(sponsorships.treated)
+	}, [sponsorships.treated])
+	
+	
+	const handleSwitchChange = async (treated: boolean) => {
+		setIsTreated(treated)
+		try {
+			await sponsorshipService.updateSponsorships(sponsorships.id, treated)
+			//console.log(`Status updated for ID: ${sponsorships.id}, Treated: ${treated}`)
+		} catch (error) {
+			console.error("Failed to update sponsorship status", error)
+			setIsTreated(!treated)
+		}
+	}
+	
 	return (
-		<DropdownMenu>
-			<DropdownMenuTrigger asChild>
-				<Button
-					variant="ghost"
-					className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
-				>
-					<DotsHorizontalIcon className="h-4 w-4"/>
-					<span className="sr-only">Open menu</span>
-				</Button>
-			</DropdownMenuTrigger>
-			<DropdownMenuContent align="end" className="w-[160px]">
-				{/*<DropdownMenuItem onClick={() => console.log('Go to documents ' + sponsorships.id)}>Voir documents</DropdownMenuItem>*/}
-				<DropdownMenuItem onClick={() => console.log('Modifier ' + sponsorships.id)}>Modifier</DropdownMenuItem>
-				<DropdownMenuSeparator/>
-				<DropdownMenuItem onClick={() => console.log('Copié ' + sponsorships.id)}>Copie ID</DropdownMenuItem>
-				{/*<DropdownMenuItem onClick={() => console.log('Delete ' + sponsorships.id)}>
-					Delete
-					<DropdownMenuShortcut>⌘⌫</DropdownMenuShortcut>
-				</DropdownMenuItem>*/}
-			</DropdownMenuContent>
-		</DropdownMenu>
+		<div className="flex items-center space-x-2">
+			<Switch
+				id="treated-mode"
+				checked={isTreated}
+				onCheckedChange={handleSwitchChange}
+				className={"data-[state=checked]:bg-pinkDK"}
+			/>
+		</div>
 	)
 }

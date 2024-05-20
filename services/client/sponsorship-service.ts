@@ -2,6 +2,7 @@ import { createHash } from 'crypto';
 import { createClient } from "@/lib/supabase/client";
 import { User } from "@supabase/gotrue-js";
 import { Profiles } from "@/services/client/profile-service";
+import { Database } from "@/types/database/schema";
 
 
 export enum SPONSORSHIP_PARAMS {
@@ -46,6 +47,8 @@ export interface SponsorshipsType {
 		profile_id: string
 	}
 }
+
+export type Sponsorships = Database["public"]["Tables"]["sponsorship"];
 
 export class SponsorshipService {
 	
@@ -212,6 +215,29 @@ export class SponsorshipService {
 				throw new Error(error.message);
 			}
 			return { data: data || [], totalResults: count || 0 }
+		} catch (error) {
+			throw new Error('Erreur lors de la récupération des partenariats: ' + error.message);
+		}
+	}
+	
+	public async updateSponsorships(sponsorshipsId: number, treated: boolean): Promise<Sponsorships["Update"]> {
+		try {
+			
+			const { data, error, status } = await supabase //
+				.from("sponsorship")
+				.update({
+					treated,
+					updated_at: new Date().toISOString()
+				})
+				.eq('id', sponsorshipsId)
+				.select("*")
+				.single();
+			
+			if (error) {
+				throw new Error(error.message);
+			}
+			
+			return data
 		} catch (error) {
 			throw new Error('Erreur lors de la récupération des partenariats: ' + error.message);
 		}
