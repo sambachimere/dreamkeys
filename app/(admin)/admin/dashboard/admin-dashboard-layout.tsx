@@ -74,6 +74,12 @@ const navigation = [
     icon: ExclamationCircleIcon,
     current: false,
   },
+  {
+    name: 'Parrainages',
+    href: '/admin/dashboard/sponsorships',
+    icon: FolderIcon,
+    current: false,
+  },
 ];
 
 function classNames(...classes) {

@@ -25,6 +25,28 @@ export interface GodsonsType {
 	}
 }
 
+export interface SponsorshipsType {
+	id: number,
+	sponsor_id: string,
+	user_id: string,
+	created_at: string,
+	treated: boolean,
+	sponsor_profiles: {
+		first_name: string,
+		last_name: string,
+		email: string,
+		phone_number: string,
+		profile_id: string
+	},
+	profiles: {
+		first_name: string,
+		last_name: string,
+		email: string,
+		phone_number: string,
+		profile_id: string
+	}
+}
+
 export class SponsorshipService {
 	
 	private readonly sponsorshipLink: string;
@@ -156,6 +178,45 @@ export class SponsorshipService {
 		}
 	}
 	
+	public async getSponsorships(page: number = 0, pageSize: number = 10): Promise<SponsorshipsType[] | any> {
+		try {
+			const from = page * pageSize;
+			const to = from + pageSize - 1;
+			const { data, error, count } = await supabase
+				.from('sponsorship')
+				.select(`
+					id,
+					user_id,
+					sponsor_id,
+					created_at,
+					treated,
+					profiles:user_id(
+						first_name,
+						last_name,
+						email,
+						phone_number,
+						profile_id
+					),
+					sponsor_profiles:sponsor_id(
+						first_name,
+						last_name,
+						email,
+						phone_number,
+						profile_id
+					)
+				`, { count: 'exact' })
+				.order('treated', { ascending: true })
+				.order('created_at', { ascending: false })
+				.range(from, to);
+			if (error) {
+				throw new Error(error.message);
+			}
+			return { data: data || [], totalResults: count || 0 }
+		} catch (error) {
+			throw new Error('Erreur lors de la récupération des partenariats: ' + error.message);
+		}
+	}
+	
 	private async generateReferralCode(firstName: string, referralCodeLength: number = this.referralCodeLength): Promise<string> {
 		return new Promise<string>((resolve, reject) => {
 			const randomString = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
@@ -184,6 +245,7 @@ export class SponsorshipService {
 				})
 		});
 	}
+	
 }
 
 export const sponsorshipService = new SponsorshipService();
