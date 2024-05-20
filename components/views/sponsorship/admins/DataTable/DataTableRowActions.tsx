@@ -3,7 +3,7 @@
 import { Row } from "@tanstack/react-table"
 import { sponsorshipsSchema } from "./data/schema"
 import { Switch } from "@/components/ui/switch"
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { sponsorshipService } from "@/services/client/sponsorship-service";
 import { useSponsorshipsStore } from "@/stores/SponsorShipsStore";
 
@@ -21,8 +21,14 @@ export function DataTableRowActions<TData>(
 	const [isTreated, setIsTreated] = useState<boolean>(sponsorships.treated)
 	
 	
+	useEffect(() => {
+		setIsTreated(sponsorships.treated)
+	}, [sponsorships.treated])
+	
 	const handleSwitchChange = async (treated: boolean) => {
 		setIsTreated(treated)
+		row.original = {...row.original, treated}
+		row._valuesCache = {...row._valuesCache, treated}
 		updateSponsorshipStatus(sponsorships.id, treated)
 		try {
 			await sponsorshipService.updateSponsorships(sponsorships.id, treated)

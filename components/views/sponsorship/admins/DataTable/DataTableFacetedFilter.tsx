@@ -38,7 +38,7 @@ export function DataTableFacetedFilter<TData, TValue>(
 		options,
 	}: DataTableFacetedFilterProps<TData, TValue>) {
 	const facets = column?.getFacetedUniqueValues()
-	const selectedValues = new Set(column?.getFilterValue() as string[])
+	const selectedValues = new Set(column?.getFilterValue() as boolean[])
 	
 	return (
 		<Popover>
@@ -65,7 +65,7 @@ export function DataTableFacetedFilter<TData, TValue>(
 									</Badge>
 								) : (
 									options
-										.filter((option) => selectedValues.has(option.label))
+										.filter((option) => selectedValues.has(option.value))
 										.map((option) => (
 											<Badge
 												variant="secondary"
@@ -88,15 +88,15 @@ export function DataTableFacetedFilter<TData, TValue>(
 						<CommandEmpty>{ "Aucun résultat trouvé" }.</CommandEmpty>
 						<CommandGroup>
 							{ options.map((option) => {
-								const isSelected = selectedValues.has(option.label)
+								const isSelected = selectedValues.has(option.value)
 								return (
 									<CommandItem
 										key={ option.label }
 										onSelect={ () => {
 											if (isSelected) {
-												selectedValues.delete(option.label)
+												selectedValues.delete(option.value)
 											} else {
-												selectedValues.add(option.label)
+												selectedValues.add(option.value)
 											}
 											const filterValues = Array.from(selectedValues)
 											column?.setFilterValue(
