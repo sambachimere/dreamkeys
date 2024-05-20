@@ -36,6 +36,7 @@ import { DataTableToolbar } from "./DataTableToolbar"
 import { sponsorshipService } from "@/services/client/sponsorship-service";
 import { formatSponsorshipsData, formatSponsorshipsDataType } from "@/lib/sponsorship/formatSponsorshipsData";
 import { useEffect, useState } from "react";
+import { useSponsorshipsStore } from "@/stores/SponsorShipsStore";
 
 interface DataTableProps<TData, TValue> {
 	columns: ColumnDef<TData, TValue>[]
@@ -57,10 +58,8 @@ export function DataTable<TData, TValue>(
 		pageIndex: 0,
 		pageSize: 10,
 	})
-	const [sponsorshipsData, setDataSponsorships] = useState<formatSponsorshipsDataType[]>(
-		[]
-	);
-	console.log(sponsorshipsData)
+	const { sponsorshipsData, setDataSponsorships } = useSponsorshipsStore()
+	
 	const [pageCount, setPageCount] = useState(0);
 	const defaultData = React.useMemo(() => [], [])
 	

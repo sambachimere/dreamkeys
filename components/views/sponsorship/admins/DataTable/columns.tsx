@@ -223,34 +223,12 @@ export const columns: ColumnDef<SponsorshipsSchema>[] = [
 		header: ({ column }) => (
 			<DataTableColumnHeader column={column} title={ TITLE.T11 } />
 		),
-		cell: ({ row }) => {
-			const status = statuses.find(
-				(status: any) => status.value === row.getValue(ACCESSOR_KEY.K11)
-			)
-			
-			if (!status) {
-				return null
-			}
-			
-			return (
-				<div className="flex w-auto items-center">
-					{status.icon && (
-						<status.icon />
-					)}
-					<span className="ml-2 max-w-[800px] font-medium">
-           {buildItemStatus(row.getValue(ACCESSOR_KEY.K11))}
-          </span>
-				</div>
-			)
-		},
+		cell: ({ row }) => <DataTableRowActions row={row} />,
 		filterFn: (row, id, value) => {
 			return value.includes(row.getValue(id))
 		},
 	},
-	{
-		id: COLUMN_ID.C2,
-		cell: ({ row }) => <DataTableRowActions row={row} />,
-	},
+	
 ]
 
 export const buildItemStatus = (item: boolean): string => {
