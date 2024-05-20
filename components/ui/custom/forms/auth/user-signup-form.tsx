@@ -129,7 +129,7 @@ export function UserSignUpForm({
         <form onSubmit={form.handleSubmit(onSignUpSubmit)}>
           <div className="grid gap-6">
             <div className="flex flex-col space-y-2 text-center">
-              <h1 className="text-2xl font-semibold tracking-tight ">Je suis un</h1>
+              <h1 className="text-font-semibold tracking-tight ">Je suis un</h1>
             </div>
             {/* <div className="flex items-center gap-2"> */}
             <div className="grid grid-cols-2 gap-4">
