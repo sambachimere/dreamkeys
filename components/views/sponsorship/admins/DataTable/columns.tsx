@@ -8,7 +8,7 @@ import { SPONSORSHIPS_STATUS, statuses } from "./data/data"
 import { SponsorshipsSchema } from "./data/schema"
 import { DataTableColumnHeader } from "./DataTableColumnHeader"
 import { DataTableRowActions } from "./DataTableRowActions"
-import React, { JSX } from "react";
+import React from "react";
 
 enum COLUMN_ID {
 	C1 = "select",
@@ -17,10 +17,10 @@ enum COLUMN_ID {
 
 export enum TITLE  {
 	T1 = "ID",
-	T2 = "Nom sponsor",
-	T3 = "Prénom sponsor",
-	T4 = "Email sponsor",
-	T5 = "Tel sponsor",
+	T2 = "Nom parrain",
+	T3 = "Prénom parrain",
+	T4 = "Email parrain",
+	T5 = "Tel parrain",
 	T6 = "Nom filleul",
 	T7 = "Prénom filleul",
 	T8 = "Email filleul",
@@ -122,35 +122,6 @@ export const columns: ColumnDef<SponsorshipsSchema>[] = [
 			)
 		},
 	},
-/*	{
-		accessorKey: ACCESSOR_KEY.K5,
-		header: ({ column }) => (
-			<DataTableColumnHeader column={column} title={ TITLE.T5 } />
-		),
-		cell: ({ row }) => {
-			const status = statuses.find(
-				(status: any) => status.value === row.getValue(ACCESSOR_KEY.K5)
-			)
-			
-			if (!status) {
-				return null
-			}
-			
-			return (
-				<div className="flex w-auto items-center">
-					{/!*{status.icon && (
-						<status.icon className={buildItemStatusStyle(status.value)}/>
-					)}*!/}
-					<span className="max-w-[500px]  font-medium">
-            {row.getValue(ACCESSOR_KEY.K5)}
-          </span>
-				</div>
-			)
-		},
-		filterFn: (row, id, value) => {
-			return value.includes(row.getValue(id))
-		},
-	},*/
 	{
 		accessorKey: ACCESSOR_KEY.K5,
 		header: ({ column }) => (
@@ -276,7 +247,6 @@ export const columns: ColumnDef<SponsorshipsSchema>[] = [
 			return value.includes(row.getValue(id))
 		},
 	},
-
 	{
 		id: COLUMN_ID.C2,
 		cell: ({ row }) => <DataTableRowActions row={row} />,
