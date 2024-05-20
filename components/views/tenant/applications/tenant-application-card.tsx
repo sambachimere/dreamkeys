@@ -14,7 +14,7 @@ import {
   CreditCardIcon,
   CheckBadgeIcon,
 } from "@heroicons/react/24/outline";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 import { cn, formatDate } from "@/lib/utils";
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { DeleteModal } from "@/components/ui/custom/modals/delete-modal";

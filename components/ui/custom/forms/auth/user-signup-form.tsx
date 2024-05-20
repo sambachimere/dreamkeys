@@ -12,7 +12,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { createClient } from "@/lib/supabase/client";
-import { UserTypes } from "@/types/database/UserTypes";
+import { UserTypes } from "@/types/database/user-types";
 import toast from "react-hot-toast";
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 
@@ -50,12 +50,12 @@ export function UserSignUpForm({ className, ...props }: UserSignUpFormProps) {
 
     return (
       !isLoading &&
-      (isConditionAccepted &&
-        Boolean(firstname) &&
-        Boolean(lastname) &&
-        Boolean(phoneNumber.match(PHONE_REGEX)) &&
-        Boolean(email.match(EMAIL_REGEX)) &&
-        Boolean(password))
+      isConditionAccepted &&
+      Boolean(firstname) &&
+      Boolean(lastname) &&
+      Boolean(phoneNumber.match(PHONE_REGEX)) &&
+      Boolean(email.match(EMAIL_REGEX)) &&
+      Boolean(password)
     );
   }, [isLoading, isConditionAccepted, form]);
 

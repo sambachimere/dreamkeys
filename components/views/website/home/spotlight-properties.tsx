@@ -1,34 +1,32 @@
-import Link from 'next/link';
-import Image from 'next/image';
-import { Dot } from 'lucide-react';
-import { useQuery } from '@tanstack/react-query';
-import { classNames } from '@/lib/classNames';
-import { truncateSentence } from '@/lib/utils';
-import { AvatarImage, AvatarFallback, Avatar } from '@/components/ui/avatar';
-import { Card } from '@/components/ui/card';
-import { StyledLink } from '@/components/ui/custom/styled-link';
-import RedDot from '@/public/icons/red-dot.webp';
-import MagnifyingGlass from '@/public/icons/magnifying-glass.png';
+import Link from "next/link";
+import Image from "next/image";
+import { Dot } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { cn } from "@/lib/utils";
+import { truncateSentence } from "@/lib/utils";
+import { AvatarImage, AvatarFallback, Avatar } from "@/components/ui/avatar";
+import { Card } from "@/components/ui/card";
+import { StyledLink } from "@/components/ui/custom/styled-link";
+import RedDot from "@/public/icons/red-dot.webp";
+import MagnifyingGlass from "@/public/icons/magnifying-glass.png";
 import {
   Properties,
   getFeaturedProperties,
   getPublicPropertyPhotosFromStorage,
-} from '@/services/client/properties-service';
+} from "@/services/client/properties-service";
 
 const numOfVisitors = [14, 30, 9, 23];
 
 export type SpotlightPropertiesProps = {
-  featuredProperties: Properties['Row'][];
+  featuredProperties: Properties["Row"][];
 };
-export function SpotlightProperties({
-  featuredProperties,
-}: SpotlightPropertiesProps) {
+export function SpotlightProperties({ featuredProperties }: SpotlightPropertiesProps) {
   const {
     isLoading,
     isError,
     data: fetchedFeaturedProperties,
   } = useQuery({
-    queryKey: ['featuredProperties'],
+    queryKey: ["featuredProperties"],
     queryFn: getFeaturedProperties,
     initialData: featuredProperties,
     staleTime: 0,
@@ -46,16 +44,13 @@ export function SpotlightProperties({
             href={`/appartements/${fetchedFeaturedProperty.webpage_slug}`}
             key={fetchedFeaturedProperty.property_id}
           >
-            <SpotlightProperty
-              property={fetchedFeaturedProperty}
-              numOfVisitors={numOfVisitors[index]}
-            />
+            <SpotlightProperty property={fetchedFeaturedProperty} numOfVisitors={numOfVisitors[index]} />
           </Link>
         ))}
       </div>
       <div className="flex items-center justify-center pb-5">
         {/* <Button
-            className={classNames(
+            className={cn(
               "flex py-6 lg:py-7 bg-blackDK text-white font-medium hover:bg-blackDK hover:text-white rounded-full px-6 whitespace-nowrap text-center text-lg lg:text-2xl items-center gap-4"
             )}
           >
@@ -64,16 +59,12 @@ export function SpotlightProperties({
           </Button> */}
         <StyledLink
           href="/appartements"
-          className={classNames(
-            'flex items-center gap-4 whitespace-nowrap rounded-full bg-blackDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-blackDK hover:text-white lg:text-xl',
+          className={cn(
+            "flex items-center gap-4 whitespace-nowrap rounded-full bg-blackDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-blackDK hover:text-white lg:text-xl",
           )}
           name="Découvrir nos logements"
         >
-          <Image
-            src={MagnifyingGlass}
-            alt="Magnifying glass icon"
-            className="h-5 w-5 md:h-6 md:w-6 "
-          />
+          <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="h-5 w-5 md:h-6 md:w-6 " />
         </StyledLink>
       </div>
     </div>
@@ -86,7 +77,7 @@ function SpotlightProperty({ property, numOfVisitors }) {
     isError,
     data: fetchedSpotlightPropertyFilePhotos,
   } = useQuery({
-    queryKey: ['spotlightPropertyFilePhotos'],
+    queryKey: ["spotlightPropertyFilePhotos"],
     queryFn: () => getPublicPropertyPhotosFromStorage(property?.property_id),
     initialData: [],
   });
@@ -95,9 +86,7 @@ function SpotlightProperty({ property, numOfVisitors }) {
   //   console.log(`fetched spotlight property file photos: ${property.property_id}`, fetchedSpotlightPropertyFilePhotos[0]?.url);
   // }, [fetchedSpotlightPropertyFilePhotos]);
 
-  const coverImageUrl =
-    fetchedSpotlightPropertyFilePhotos[1]?.url ||
-    '/logos/dreamkeys-map-pin-logo-with-bg.png'; // Placeholder image URL
+  const coverImageUrl = fetchedSpotlightPropertyFilePhotos[1]?.url || "/logos/dreamkeys-map-pin-logo-with-bg.png"; // Placeholder image URL
 
   return (
     <div className="flex flex-col items-center">
@@ -119,17 +108,13 @@ function SpotlightProperty({ property, numOfVisitors }) {
             height="200"
             src={coverImageUrl}
             style={{
-              aspectRatio: '300/200',
-              objectFit: 'cover',
+              aspectRatio: "300/200",
+              objectFit: "cover",
             }}
             width="300"
           />
           <Avatar className="absolute -bottom-6 left-1/2 -translate-x-1/2">
-            <AvatarImage
-              alt="Profile picture"
-              src="/images/stephanie.webp"
-              className="object-cover"
-            />
+            <AvatarImage alt="Profile picture" src="/images/stephanie.webp" className="object-cover" />
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
         </div>
@@ -142,12 +127,8 @@ function SpotlightProperty({ property, numOfVisitors }) {
             <Dot className="w-5" />
             <span>{property.furnished}</span>
           </div>
-          <div className="text-md white text-center text-grayDK">
-            {truncateSentence(property.address, 30)}
-          </div>
-          <div className="text-2xl font-bold text-gray-900">
-            {property.rent}€ cc
-          </div>
+          <div className="text-md white text-center text-grayDK">{truncateSentence(property.address, 30)}</div>
+          <div className="text-2xl font-bold text-gray-900">{property.rent}€ cc</div>
         </div>
       </Card>
     </div>

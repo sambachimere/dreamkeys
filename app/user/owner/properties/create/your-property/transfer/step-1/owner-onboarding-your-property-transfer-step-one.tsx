@@ -2,7 +2,7 @@
 
 import { Label } from "@/components/ui/label";
 import { BlackRadioGroup, BlackRadioGroupItem } from "@/components/ui/custom/black-radio-group";
-import { WhenToContactPreviousAgency } from "@/lib/PropertyManagementTransferUtils";
+import { WhenToContactPreviousAgency } from "@/lib/property-management-transfer-utils";
 import { useEffect } from "react";
 import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properties-store";
 

@@ -7,9 +7,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/components/ui/use-toast";
 
-import { PaymentTypes, PaymentStatus } from "@/types/database/Payment";
+import { PaymentTypes, PaymentStatus } from "@/types/database/payment";
 
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { formatDate } from "@/lib/utils";
 import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 
@@ -148,8 +148,8 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
         {Object.values(PaymentStatus).map((status, i) => (
           <button
             key={`{status}-${i}`}
-            className={classNames(
-              "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
+            className={cn(
+              "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
               paymentsStatus.status === status ? "border-greenDK text-greenDK" : "border-dashed border-gray-400",
             )}
             onClick={() => setPaymentsStatus((curr) => ({ ...curr, status }))}
@@ -158,7 +158,7 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
           </button>
         ))}
         <input
-          className="border-grayDK w-96 rounded-full px-5 text-sm"
+          className="w-96 rounded-full border-grayDK px-5 text-sm"
           type="text"
           name="payment-status-note"
           placeholder="Appel effectué le 01/01/2023"
@@ -167,7 +167,7 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
         />
         <button
           onClick={updateProperty}
-          className="border-greenDK text-greenDK hover:bg-greenDK rounded-full border px-4 py-2 text-sm font-bold  hover:text-white"
+          className="rounded-full border border-greenDK px-4 py-2 text-sm font-bold text-greenDK hover:bg-greenDK  hover:text-white"
         >
           Mettre à jour le statut des paiements
         </button>
@@ -175,8 +175,8 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
       <p className="text-md mb-1 font-semibold">Bénéficaire:</p>
       <div className="flex items-center gap-4 text-sm">
         <button
-          className={classNames(
-            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
+          className={cn(
+            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
             beneficiary === "owner" ? "border-greenDK text-greenDK" : "border-dashed border-gray-400",
           )}
           onClick={() => setBeneficiary("owner")}
@@ -184,8 +184,8 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
           Propriétaire: {profile.first_name} {profile.last_name}
         </button>
         <button
-          className={classNames(
-            "hover:border-greenDK flex items-center justify-center gap-2 rounded-full border px-4 py-2",
+          className={cn(
+            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
             beneficiary === "dreamkeys" ? "border-greenDK text-greenDK" : "border-dashed border-gray-400",
           )}
           onClick={() => setBeneficiary("dreamkeys")}
@@ -196,13 +196,18 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
       <div className="text-md my-4 flex w-full flex-wrap items-end gap-4 border-b font-medium sm:border-b-0 sm:border-r md:my-5 md:gap-5">
         <div className="space-y-2">
           <p className="">Date</p>
-          <input type="date" value={payment.date.split("T")[0]} onChange={handleDateChange} className="rounded-full text-sm" />
+          <input
+            type="date"
+            value={payment.date.split("T")[0]}
+            onChange={handleDateChange}
+            className="rounded-full text-sm"
+          />
         </div>
         <div className="space-y-2">
           <p>Montant</p>
           <div className="relative flex w-[100px] items-center">
             <input
-              className="border-grayDK w-full rounded-full px-5 text-sm"
+              className="w-full rounded-full border-grayDK px-5 text-sm"
               min="0"
               type="number"
               name="amount"
@@ -216,7 +221,10 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
 
         <div className="space-y-2">
           <p>Type</p>
-          <Select value={payment.type} onValueChange={(value) => setPayment({ ...payment, type: value as PaymentTypes })}>
+          <Select
+            value={payment.type}
+            onValueChange={(value) => setPayment({ ...payment, type: value as PaymentTypes })}
+          >
             <SelectTrigger className="w-[180px]">
               <SelectValue placeholder="Choisir un type" />
             </SelectTrigger>
@@ -234,7 +242,7 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
         <div className="space-y-2">
           <p>Note</p>
           <input
-            className="border-grayDK w-72 rounded-full px-5 text-sm"
+            className="w-72 rounded-full border-grayDK px-5 text-sm"
             type="text"
             name="note"
             placeholder="Note..."
@@ -245,7 +253,7 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
 
         <button
           onClick={handleCreatePayment}
-          className="border-greenDK text-greenDK hover:bg-greenDK w-48 rounded-full border px-4 py-2 text-sm font-bold hover:text-white"
+          className="w-48 rounded-full border border-greenDK px-4 py-2 text-sm font-bold text-greenDK hover:bg-greenDK hover:text-white"
         >
           Ajouter un paiement
         </button>
@@ -256,7 +264,7 @@ export function AdminPropertyFinances({ profile, property, payments, validatedAp
         ) : (
           <Table>
             <TableHeader>
-              <TableRow className="border-grayDK border bg-[#E9ECEF]">
+              <TableRow className="border border-grayDK bg-[#E9ECEF]">
                 <TableHead className="text-sm font-semibold">Date</TableHead>
                 <TableHead className="text-sm font-semibold">Montant</TableHead>
                 <TableHead className="text-sm font-semibold">Compte bénéficiaire</TableHead>

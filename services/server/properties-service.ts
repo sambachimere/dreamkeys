@@ -6,7 +6,7 @@ import { Database } from "@/types/database/schema";
 
 import { Profiles } from "./profile-service";
 import { Applications } from "./application-service";
-import { TenantFiles } from "./tenantfile-service";
+import { TenantFiles } from "./tenant-file-service";
 import { Tenants } from "./tenant-service";
 import { PropertiesDocuments } from "./properties-documents-service";
 import { Mandates } from "@/services/client/mandate-service";

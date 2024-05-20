@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { RangeForm } from "@/components/ui/custom/forms/range-form";
 import { MultipleChoiceForm } from "@/components/ui/custom/forms/multiple-choice-form";
-import { useAppartmentsMapStore } from "@/stores/AppartementsMapStore";
+import { useAppartmentsMapStore } from "@/stores/appartements-map-store";
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { LatLngBounds } from "@/types/core/map/lat-lng-bounds";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { AppartmentList } from "@/components/views/appartments/appartment-list";
 
 // FOR PRODUCTION BUILDS
@@ -157,7 +157,7 @@ export default function AppartmentPage() {
             <Popover>
               <PopoverTrigger asChild>
                 <div
-                  className={classNames(
+                  className={cn(
                     "cursor-pointer rounded-full border px-4 py-2 hover:border-pinkDK hover:text-pinkDK",
                     filters.rent.min === null && filters.rent.max === null
                       ? "border-dashed border-gray-400"
@@ -231,7 +231,7 @@ export default function AppartmentPage() {
             <Popover>
               <PopoverTrigger asChild>
                 <div
-                  className={classNames(
+                  className={cn(
                     "cursor-pointer rounded-full border px-4 py-2 hover:border-pinkDK hover:text-pinkDK",
                     filters.surface.min === null && filters.surface.max === null
                       ? "border-dashed border-gray-400"
@@ -316,7 +316,7 @@ export default function AppartmentPage() {
             <Popover>
               <PopoverTrigger asChild>
                 <div
-                  className={classNames(
+                  className={cn(
                     "cursor-pointer rounded-full border px-4 py-2 hover:border-pinkDK hover:text-pinkDK",
                     filters.furnitures.length <= 0
                       ? "border-dashed border-gray-400"
@@ -396,7 +396,7 @@ export default function AppartmentPage() {
             <Popover>
               <PopoverTrigger asChild>
                 <div
-                  className={classNames(
+                  className={cn(
                     "hidden cursor-pointer rounded-full border px-4 py-2 hover:border-pinkDK hover:text-pinkDK sm:block",
                     filters.nbRooms.length <= 0
                       ? "border-dashed border-gray-400"
@@ -461,7 +461,7 @@ export default function AppartmentPage() {
             {/* <Popover>
             <PopoverTrigger asChild>
               <div
-                className={classNames(
+                className={cn(
                   "px-4 py-2 border border-dashed border-gray-400 hover:border-pinkDK hover:text-pinkDK rounded-full cursor-pointer"
                 )}
               >
@@ -482,7 +482,7 @@ export default function AppartmentPage() {
 
       <div className="relative flex h-full w-full">
         <div
-          className={classNames(
+          className={cn(
             "absolute z-10 h-full w-full lg:relative", //
             showList ? "" : "hidden lg:block",
           )}
@@ -499,7 +499,10 @@ export default function AppartmentPage() {
               Afficher la carte
             </Button>
           ) : (
-            <Button className="bg-pinkDK text-base font-medium text-white" onClick={(e) => setShowList((curr) => !curr)}>
+            <Button
+              className="bg-pinkDK text-base font-medium text-white"
+              onClick={(e) => setShowList((curr) => !curr)}
+            >
               Afficher la liste
             </Button>
           )}

@@ -1,7 +1,6 @@
 import { getAutoCompleteSuggestions, getLookupDetails } from "@/services/client/geo-encoder-service";
 import { Autocomplete } from "@/types/lib/HERE/autocomplete";
 import { Lookup } from "@/types/lib/HERE/lookup";
-import { classNames } from "@/lib/classNames";
 import { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -165,7 +164,7 @@ export function GeoSearch({
       />
 
       <div //
-        className={classNames(
+        className={cn(
           "absolute z-50 flex w-full items-center justify-center",
           "overflow-hidden rounded-[30px] border bg-white shadow-shadowDK",
           direction === "bottom" ? "-bottom-2 translate-y-full flex-col" : "-top-2 -translate-y-full flex-col-reverse",
@@ -179,7 +178,7 @@ export function GeoSearch({
           return (
             <div
               key={result.id}
-              className={classNames(
+              className={cn(
                 "flex w-full cursor-pointer flex-row items-center justify-between px-4 py-3",
                 " hover:bg-pinkDK hover:text-white",
               )}

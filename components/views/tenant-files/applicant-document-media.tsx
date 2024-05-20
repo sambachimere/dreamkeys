@@ -10,7 +10,7 @@ import {
   TrashIcon,
 } from "@heroicons/react/24/outline";
 
-import { MediaWithDescription } from "@/types/database/MediaWithDescription";
+import { MediaWithDescription } from "@/types/database/media-with-description";
 import {
   downloadTenantDocumentMediaFile,
   downloadTenantDocumentMediasFiles,

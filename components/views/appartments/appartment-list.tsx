@@ -11,7 +11,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { PropertiesSortBy } from "@/types/core/properties/PropertiesSortBy";
+import { PropertiesSortBy } from "@/types/core/properties/properties-sort-by";
 import { useState } from "react";
 import { initI18n } from "@/i18n/i18n";
 import { useTranslation } from "react-i18next";

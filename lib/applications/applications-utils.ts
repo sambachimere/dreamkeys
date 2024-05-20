@@ -1,10 +1,8 @@
 import { Applications } from "@/services/client/application-service";
 import { ApplicationStatusesCountMap } from "@/types/core/applications/applications-statuses-count-map";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 
-export function getApplicationsStatusesCountMap(
-  applications: Applications["Row"][],
-): ApplicationStatusesCountMap {
+export function getApplicationsStatusesCountMap(applications: Applications["Row"][]): ApplicationStatusesCountMap {
   return applications.reduce(
     (cumul, currentApplication) => {
       if (!currentApplication.status) {

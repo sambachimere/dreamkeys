@@ -6,7 +6,7 @@ import {
   PropertyManagerTypes,
   WhenToContactPreviousAgency,
   WhenToTerminateCurrentMandate,
-} from "@/lib/PropertyManagementTransferUtils";
+} from "@/lib/property-management-transfer-utils";
 import { flattenOwnerCreatePropertySteps } from "@/lib/properties/create-properties/create-properties-utils";
 import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-service";
 import { Properties } from "@/services/client/properties-service";

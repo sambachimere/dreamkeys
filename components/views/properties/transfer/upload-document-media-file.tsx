@@ -10,8 +10,8 @@ import {
 import {
   MediaWithDescription,
   MediaWithDescriptionAndFile,
-} from '@/types/database/MediaWithDescription';
-import { DOCUMENTS_MEDIAS_STATIC_DATA } from '@/lib/PropertyManagementTransferUtils';
+} from '@/types/database/media-with-description';
+import { DOCUMENTS_MEDIAS_STATIC_DATA } from '@/lib/property-management-transfer-utils';
 import { ChangeEvent, useState } from 'react';
 import { MediaPreview } from '@/components/ui/custom/media-preview';
 

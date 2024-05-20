@@ -12,7 +12,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { toast } from "@/components/ui/use-toast";
 
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 
 import { formatDateFromDbToInput } from "@/lib/utils";
 import {

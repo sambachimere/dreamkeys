@@ -13,7 +13,7 @@ import {
   moveInPeriodsData,
   rentalCompositionsData,
   trimTenantFile,
-} from "@/lib/TenantFileUtils";
+} from "@/lib/tenant-file-utils";
 import { TenantFiles, updateTenantFile } from "@/services/client/tenant-files-service";
 import { Session } from "@supabase/auth-helpers-react";
 

@@ -5,10 +5,10 @@ import Link from "next/link";
 
 import { ClockIcon, CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/react/24/outline";
 
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate, calculateAge } from "@/lib/utils";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 import { ConfirmationModal } from "@/components/ui/custom/modals/confirmation-modal";
 import { updateApplicationStatus } from "@/services/client/application-service";
 import { getPropertyBySlug, updateProperties } from "@/services/client/properties-service";
@@ -47,7 +47,10 @@ export function Application({ userId, application, applicationsByProperty }) {
 
   async function acceptApplication() {
     try {
-      await updateApplicationStatus({ applicationId: application.application_id, status: ApplicationStatuses.VALIDATED });
+      await updateApplicationStatus({
+        applicationId: application.application_id,
+        status: ApplicationStatuses.VALIDATED,
+      });
 
       await fetchAndUpdatePropertyRentedStatus(true);
 
@@ -98,7 +101,7 @@ export function Application({ userId, application, applicationsByProperty }) {
   const applicationIsRefused = application.application_status === ApplicationStatuses.REFUSED;
 
   return (
-    <div className={classNames("flex flex-col gap-4 border-t pt-4")}>
+    <div className={cn("flex flex-col gap-4 border-t pt-4")}>
       <div className="flex items-center gap-3">
         <p className="text-lg font-semibold">Statut de la candidature:</p>
         {displayApplicationStatus(application.application_status)}
@@ -106,7 +109,7 @@ export function Application({ userId, application, applicationsByProperty }) {
 
       {application.application_status === ApplicationStatuses.REFUSED ? null : (
         <div
-          className={classNames(
+          className={cn(
             "flex flex-col items-center justify-center gap-2 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK",
           )}
         >
@@ -127,8 +130,12 @@ export function Application({ userId, application, applicationsByProperty }) {
               Voir le logement
             </Link>
           ) : (
-            <button className="rounded-full bg-greenDK px-6 py-2 text-xl text-white" onClick={() => setShowConfirmModal(true)}>
-              Valider ce dossier pour un emménagement souhaité le {formatDate(application?.application_rental_start_date)}
+            <button
+              className="rounded-full bg-greenDK px-6 py-2 text-xl text-white"
+              onClick={() => setShowConfirmModal(true)}
+            >
+              Valider ce dossier pour un emménagement souhaité le{" "}
+              {formatDate(application?.application_rental_start_date)}
             </button>
           )}
         </div>

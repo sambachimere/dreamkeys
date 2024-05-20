@@ -25,7 +25,7 @@ import SponsorshipIcon from "@/public/icons/sponsorship.webp";
 import ProfilIcon from "@/public/icons/profil.webp";
 import Filleuls from "@/public/icons/filleuls.webp";
 
-import { useProfilesStore } from "@/stores/ProfilesStore";
+import { useProfilesStore } from "@/stores/profiles-store";
 import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";

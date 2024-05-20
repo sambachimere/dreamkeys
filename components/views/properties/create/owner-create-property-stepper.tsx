@@ -1,6 +1,6 @@
 "use client";
 
-import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
+import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
 import { computedStepIndex } from "@/lib/properties/create-properties/create-properties-utils";
 import { cn } from "@/lib/utils";
 import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properties-store";

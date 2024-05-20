@@ -1,19 +1,20 @@
-import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
-import { classNames } from '@/lib/classNames';
-import { Properties } from '@/services/client/properties-service';
+import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
+import { Properties } from "@/services/client/properties-service";
+
+import { cn } from "@/lib/utils";
 
 const ENERGY_COLORS_MAP: Record<string, string> = {
-  A: '#319834',
-  B: '#33CC31',
-  C: '#9FE855',
-  D: '#F7E600',
-  E: '#FBCC05',
-  F: '#FC9935',
-  G: '#FC0205',
+  A: "#319834",
+  B: "#33CC31",
+  C: "#9FE855",
+  D: "#F7E600",
+  E: "#FBCC05",
+  F: "#FC9935",
+  G: "#FC0205",
 };
 
 export type PropertyEnergyCostsProps = {
-  property: Properties['Row'];
+  property: Properties["Row"];
 };
 export function PropertyEnergyCosts({ property }: PropertyEnergyCostsProps) {
   const energyExpenses = property?.energy_expenses;
@@ -25,25 +26,25 @@ export function PropertyEnergyCosts({ property }: PropertyEnergyCostsProps) {
           <TableRow className="flex flex-col items-center justify-between bg-lightGrayDK sm:flex-row">
             <TableCell className="flex w-full flex-col items-center justify-center border-b py-3 font-medium sm:border-b-0 sm:border-r">
               <p>Nature du chauffage</p>
-              <p className="font-bold">{energyExpenses?.['heating_system']}</p>
+              <p className="font-bold">{energyExpenses?.["heating_system"]}</p>
             </TableCell>
             <TableCell className="flex w-full flex-col items-center justify-center border-b py-3 font-medium sm:border-b-0 sm:border-r">
               <p>Type de chauffage</p>
-              <p className="font-bold">{energyExpenses?.['type_of_heating']}</p>
+              <p className="font-bold">{energyExpenses?.["type_of_heating"]}</p>
             </TableCell>
           </TableRow>
           <TableRow className="">
             <TableCell className="grid w-full grid-cols-1 py-3 md:grid-cols-2">
-              <p className="text-base font-bold mb-2">Diagnostic performance énergétique</p>
+              <p className="mb-2 text-base font-bold">Diagnostic performance énergétique</p>
               <div className="flex w-full flex-col items-center gap-1">
-                <EnergyRatingBars currentRating={energyExpenses?.['consumption']?.letter} />
+                <EnergyRatingBars currentRating={energyExpenses?.["consumption"]?.letter} />
 
                 <div className="mt-3 flex w-full items-center justify-around rounded-md border p-3">
                   <div className="flex flex-col items-center justify-center gap-1">
                     <p className="text-sm font-semibold">Consommation</p>
                     <EnergyRatingDisplay
-                      consumptionLetter={energyExpenses?.['consumption']?.letter}
-                      consumptionNumber={energyExpenses?.['consumption']?.number}
+                      consumptionLetter={energyExpenses?.["consumption"]?.letter}
+                      consumptionNumber={energyExpenses?.["consumption"]?.number}
                     />
                     <p className="text-xs">kWh/m2.an</p>
                   </div>
@@ -52,8 +53,8 @@ export function PropertyEnergyCosts({ property }: PropertyEnergyCostsProps) {
                   <div className="flex flex-col items-center justify-center gap-1">
                     <p className="text-sm font-semibold">Émission</p>
                     <EnergyRatingDisplay
-                      consumptionLetter={energyExpenses?.['emission']?.letter}
-                      consumptionNumber={energyExpenses?.['emission']?.number}
+                      consumptionLetter={energyExpenses?.["emission"]?.letter}
+                      consumptionNumber={energyExpenses?.["emission"]?.number}
                     />
                     <p className="text-xs">kg CO2/m2.an</p>
                   </div>
@@ -78,7 +79,7 @@ function EnergyRatingBars({ currentRating }: { currentRating?: string }) {
     <div className="flex w-full items-center gap-1 text-white">
       {Object.entries(ENERGY_COLORS_MAP).map(([letter, color]) => (
         <div
-          className={classNames(`flex w-[15%] items-center justify-center rounded-[2px] p-1`)}
+          className={cn(`flex w-[15%] items-center justify-center rounded-[2px] p-1`)}
           style={{
             backgroundColor: color,
           }}

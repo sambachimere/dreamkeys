@@ -8,7 +8,7 @@ import { UserCircleIcon } from "@heroicons/react/24/outline";
 
 import { Label } from "@/components/ui/label";
 
-import { TenantSearch } from "@/types/database/owner-onboarding/TenantSearch";
+import { TenantSearch } from "@/types/database/owner-onboarding/tenant-search";
 import { cn } from "@/lib/utils";
 import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properties-store";
 

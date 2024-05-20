@@ -1,7 +1,7 @@
 "use client";
 
 import { CircleOff, User, Folders } from "lucide-react";
-import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
+import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import { cn } from "@/lib/utils";

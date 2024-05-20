@@ -14,10 +14,10 @@ import {
   uploadInterventionFiles,
 } from "@/services/client/intervention-service";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
-import { IncidentTypes } from "@/types/database/IncidentTypes";
-import { MediaWithDescription } from "@/types/database/MediaWithDescription";
-import { getIncidentIconByType } from "@/lib/InterventionUtils";
-import { classNames } from "@/lib/classNames";
+import { IncidentTypes } from "@/types/database/incident-types";
+import { MediaWithDescription } from "@/types/database/media-with-description";
+import { getIncidentIconByType } from "@/lib/intervention-utils";
+import { cn } from "@/lib/utils";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { ChevronLeftIcon, MagnifyingGlassIcon } from "@heroicons/react/20/solid";
 import { Cog6ToothIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
@@ -41,7 +41,10 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
 
   const { t } = useTranslation();
 
-  const [userProperties, fetchUserProperties] = usePropertiesStore((state) => [state.userProperties, state.fetchUserProperties]);
+  const [userProperties, fetchUserProperties] = usePropertiesStore((state) => [
+    state.userProperties,
+    state.fetchUserProperties,
+  ]);
   const [propertiesCoverImages, setPropertiesCoverImages] = useState([]);
   const [createInterventionForm, setCreateInterventionForm] = useState<Intervention["Insert"]>({
     ...INITIAL_INTERVENTION_FORM,
@@ -103,7 +106,11 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
   }
 
   async function createIntervention() {
-    if (!createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id) {
+    if (
+      !createInterventionForm?.cause ||
+      !createInterventionForm?.intervention_type ||
+      !createInterventionForm?.property_id
+    ) {
       // // console.log("incomplete form");
       return;
     }
@@ -170,7 +177,10 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
       <header className="mb-6 flex flex-col gap-8">
         <h2 className="text-4xl">Déclarer un incident</h2>
 
-        <Link href="/user/owner/interventions" className="flex -translate-x-1 items-center text-grayDK hover:text-greenDK">
+        <Link
+          href="/user/owner/interventions"
+          className="flex -translate-x-1 items-center text-grayDK hover:text-greenDK"
+        >
           <ChevronLeftIcon className="w-6" />
           <p className="underline">Retour aux interventions</p>
         </Link>
@@ -206,11 +216,12 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
             {userProperties.map((property) => (
               <div
                 key={`property-${property.property_id}`}
-                className={classNames(
+                className={cn(
                   "overflow-hidden rounded-lg bg-white shadow-shadowDK",
                   "flex cursor-pointer gap-4 border p-4 hover:border-greenDK",
                   createInterventionForm?.property_id === property.property_id ? "border-2 border-greenDK" : "",
-                  createInterventionForm?.property_id > 0 && createInterventionForm?.property_id !== property.property_id
+                  createInterventionForm?.property_id > 0 &&
+                    createInterventionForm?.property_id !== property.property_id
                     ? "opacity-50"
                     : "",
                 )}
@@ -265,7 +276,7 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
           {Object.values(IncidentTypes).map((incidentType: IncidentTypes) => (
             <div
               key={`incident-type-${incidentType}`}
-              className={classNames(
+              className={cn(
                 "grid aspect-[4/3] h-full w-full cursor-pointer grid-rows-[2fr_1fr] items-center gap-4 p-2 pt-4 text-center",
                 "rounded border-dashed hover:border-greenDK hover:text-greenDK",
                 createInterventionForm?.intervention_type === incidentType
@@ -308,7 +319,11 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {tmpInterventionMedias.map((imageFile, i) => (
             <div key={`selected-property-image-${imageFile.file.name}`} className="group relative aspect-square w-full">
-              <img src={URL.createObjectURL(imageFile.file)} alt={imageFile.file.name} className="aspect-square w-full" />
+              <img
+                src={URL.createObjectURL(imageFile.file)}
+                alt={imageFile.file.name}
+                className="aspect-square w-full"
+              />
               <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                 <button type="button" onClick={() => handleDeleteTmpImageFile(i)}>
                   <TrashIcon className="w-7 text-white hover:text-greenDK" />
@@ -344,10 +359,14 @@ export const CreateInterventionPage = ({ session, propertiesImages }) => {
         <button
           className="rounded bg-greenDK px-4 py-2 font-bold text-white disabled:bg-gray-500"
           disabled={
-            !createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id
+            !createInterventionForm?.cause ||
+            !createInterventionForm?.intervention_type ||
+            !createInterventionForm?.property_id
           }
           aria-disabled={
-            !createInterventionForm?.cause || !createInterventionForm?.intervention_type || !createInterventionForm?.property_id
+            !createInterventionForm?.cause ||
+            !createInterventionForm?.intervention_type ||
+            !createInterventionForm?.property_id
           }
           onClick={createIntervention}
         >

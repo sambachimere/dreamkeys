@@ -5,11 +5,11 @@ import Image from "next/image";
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { StyledLink } from "@/components/ui/custom/styled-link";
-import { useAppartmentsMapStore } from "@/stores/AppartementsMapStore";
+import { useAppartmentsMapStore } from "@/stores/appartements-map-store";
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
 import { Input } from "@/components/ui/input";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
 import MagnifyingGlass from "@/public/icons/magnifying-glass.png";
@@ -124,7 +124,7 @@ export function HomeHeroCard() {
 
             <Link href={"/appartements?" + queryParamsString}>
               <Button
-                className={classNames(
+                className={cn(
                   "text-md hidden h-12 w-full items-center gap-2 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:flex",
                 )}
               >
@@ -136,7 +136,7 @@ export function HomeHeroCard() {
 
           <Link href={"/appartements?" + queryParamsString}>
             <Button
-              className={classNames(
+              className={cn(
                 "text-md h-12 w-full whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:hidden",
               )}
             >

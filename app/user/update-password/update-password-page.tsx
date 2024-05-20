@@ -7,7 +7,7 @@ import Image from 'next/image';
 import { createClient } from '@/lib/supabase/client';
 import { toast } from '@/components/ui/use-toast';
 import Logo from '@/public/logos/logo.png';
-import { UserTypes } from '@/types/database/UserTypes';
+import { UserTypes } from '@/types/database/user-types';
 
 type ErrorsType = {
   confirmationNewPassword?: string;

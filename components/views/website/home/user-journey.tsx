@@ -1,29 +1,22 @@
-import Image from 'next/image';
-import { Link } from 'lucide-react';
-import { classNames } from '@/lib/classNames';
-import { StyledLink } from '@/components/ui/custom/styled-link';
-import { GuidedTourVideo } from '@/components/ui/custom/website/guided-tour-video';
-import { VerticalOwnerBenefitsList } from '@/components/views/website/vertical-owner-benefits-list';
-import { VerticalTenantBenefitsList } from '@/components/views/website/vertical-tenant-benefits-list';
-import MagnifyingGlass from '@/public/icons/magnifying-glass.png';
+import Image from "next/image";
+import { Link } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { StyledLink } from "@/components/ui/custom/styled-link";
+import { GuidedTourVideo } from "@/components/ui/custom/website/guided-tour-video";
+import { VerticalOwnerBenefitsList } from "@/components/views/website/vertical-owner-benefits-list";
+import { VerticalTenantBenefitsList } from "@/components/views/website/vertical-tenant-benefits-list";
+import MagnifyingGlass from "@/public/icons/magnifying-glass.png";
 
 export type UserJourneyProps = {
   ownerTabIsActive: boolean;
   setOwnerTabIsActive: (value: boolean) => void;
 };
-export function UserJourney({
-  ownerTabIsActive,
-  setOwnerTabIsActive,
-}: UserJourneyProps) {
+export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourneyProps) {
   return (
     <div className="space-y-10 bg-[#F7F7F7] px-5 pb-10 md:pb-20">
       <div className="space-y-2 py-5 text-2xl md:py-10 md:text-4xl lg:text-5xl">
-        <h2 className="text-center font-semibold text-pinkDK">
-          Plus besoin de se déplacer.
-        </h2>
-        <h2 className="text-center font-semibold text-blackDK">
-          Visitez et louez depuis votre canapé.
-        </h2>
+        <h2 className="text-center font-semibold text-pinkDK">Plus besoin de se déplacer.</h2>
+        <h2 className="text-center font-semibold text-blackDK">Visitez et louez depuis votre canapé.</h2>
       </div>
 
       <div className="space-y-10">
@@ -33,7 +26,7 @@ export function UserJourney({
               <button
                 onClick={() => setOwnerTabIsActive(true)}
                 className={`rounded-full px-10 py-5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blackDK focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
-                  ownerTabIsActive ? 'bg-blackDK text-white' : ''
+                  ownerTabIsActive ? "bg-blackDK text-white" : ""
                 }`}
               >
                 Propriétaire
@@ -41,7 +34,7 @@ export function UserJourney({
               <button
                 onClick={() => setOwnerTabIsActive(false)}
                 className={`rounded-full px-10 py-5 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-blackDK focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
-                  ownerTabIsActive ? '' : 'bg-blackDK text-white'
+                  ownerTabIsActive ? "" : "bg-blackDK text-white"
                 }`}
               >
                 Locataire
@@ -81,16 +74,12 @@ export function UserJourney({
             <div className="flex items-center justify-center md:pt-10">
               <StyledLink
                 href="/appartements"
-                className={classNames(
-                  'flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-xl',
+                className={cn(
+                  "flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-xl",
                 )}
                 name="Trouver le logement parfait"
               >
-                <Image
-                  src={MagnifyingGlass}
-                  alt="Magnifying glass icon"
-                  className="h-5 w-5 md:h-6 md:w-6 "
-                />
+                <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="h-5 w-5 md:h-6 md:w-6 " />
               </StyledLink>
             </div>
           </>

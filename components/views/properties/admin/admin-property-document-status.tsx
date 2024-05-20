@@ -1,13 +1,9 @@
-import Link from 'next/link';
-import { useState, useEffect } from 'react';
+import Link from "next/link";
+import { useState, useEffect } from "react";
 
-import {
-  ExclamationCircleIcon,
-  ClockIcon,
-  XCircleIcon,
-} from '@heroicons/react/24/outline';
+import { ExclamationCircleIcon, ClockIcon, XCircleIcon } from "@heroicons/react/24/outline";
 
-import { PropertiesWithAllRelations } from '@/services/client/properties-service';
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 
 import {
   DocumentStatus,
@@ -15,16 +11,13 @@ import {
   getDocumentStatusCount,
   getPropertyDocumentsHighestStatus,
   DOCUMENT_STATUS_CRITICITY_MAP,
-} from '@/lib/PropertiesDocumentsUtils';
+} from "@/lib/properties-documents-utils";
 
 export type PropertyDocumentStatusProps = {
   property: PropertiesWithAllRelations;
 };
-export function AdminPropertyDocumentStatus({
-  property,
-}: PropertyDocumentStatusProps) {
-  const [highestDocumentStatus, setHighestDocumentStatus] =
-    useState<DocumentStatus>(DocumentStatus.MISSING);
+export function AdminPropertyDocumentStatus({ property }: PropertyDocumentStatusProps) {
+  const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
   // const [documentStatusCounts, setDocumentStatusCounts] = useState<{ [key in DocumentStatus]?: number }>({
   //   [DocumentStatus.MISSING]: 0,
   // a  [DocumentStatus.PENDING]: 0,
@@ -42,23 +35,15 @@ export function AdminPropertyDocumentStatus({
     getCurrentPropertyDocumentsStatus(property);
   }, [property]);
 
-  function getCurrentPropertyDocumentsStatus(
-    property: PropertiesWithAllRelations,
-  ) {
+  function getCurrentPropertyDocumentsStatus(property: PropertiesWithAllRelations) {
     if (!property.properties_documents) {
-      console.warn('No property document found');
+      console.warn("No property document found");
       return;
     }
 
-    const propertyDocumentsStatusMap = getPropertyDocumentsStatusMap(
-      property.properties_documents[0],
-    );
-    const _documentStatusCounts = getDocumentStatusCount(
-      propertyDocumentsStatusMap,
-    );
-    const _propertyDocumentsHighestStatus = getPropertyDocumentsHighestStatus(
-      propertyDocumentsStatusMap,
-    );
+    const propertyDocumentsStatusMap = getPropertyDocumentsStatusMap(property.properties_documents[0]);
+    const _documentStatusCounts = getDocumentStatusCount(propertyDocumentsStatusMap);
+    const _propertyDocumentsHighestStatus = getPropertyDocumentsHighestStatus(propertyDocumentsStatusMap);
 
     setDocumentStatusCounts(_documentStatusCounts);
     setHighestDocumentStatus(_propertyDocumentsHighestStatus);
@@ -96,7 +81,7 @@ export function AdminPropertyDocumentStatus({
   };
 
   return (
-    <div className="border-lightGrayDK flex flex-col">
+    <div className="flex flex-col border-lightGrayDK">
       <div className="flex flex-col justify-between gap-2">
         <p className="text-sm font-semibold">Statut du dossier</p>
         <_DocumentStatusBadge />
@@ -110,8 +95,7 @@ export function AdminPropertyDocumentStatus({
         )}
         {(documentStatusCounts[DocumentStatus.PENDING] || 0) > 0 && (
           <p className="h-full border-l-2 border-blue-500 pl-4">
-            {documentStatusCounts[DocumentStatus.PENDING]} Documents en
-            verifications
+            {documentStatusCounts[DocumentStatus.PENDING]} Documents en verifications
           </p>
         )}
         {(documentStatusCounts[DocumentStatus.REJECTED] || 0) > 0 && (
@@ -121,10 +105,7 @@ export function AdminPropertyDocumentStatus({
         )}
       </div>
 
-      <Link
-        href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`}
-        className="text-sm"
-      >
+      <Link href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`} className="text-sm">
         {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
           // STATUS MISSING OR REJECTED
           <button className="w-full whitespace-nowrap rounded-full bg-orange-500 px-4 py-2 text-white">
@@ -132,9 +113,7 @@ export function AdminPropertyDocumentStatus({
           </button>
         ) : (
           // STATUS APPROVED OR PENDING
-          <button className="bg-greenDK w-full rounded-full px-4 py-2 text-white">
-            Voir les justificatifs
-          </button>
+          <button className="w-full rounded-full bg-greenDK px-4 py-2 text-white">Voir les justificatifs</button>
         )}
       </Link>
     </div>

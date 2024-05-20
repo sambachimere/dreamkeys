@@ -12,39 +12,37 @@ import {
   OnboardingTenant,
   PersonnePhysique,
   QuestionMark,
-} from '@/components/ui/custom/svgs/svg-icons';
-import { HomesManagers } from '@/types/database/owner-onboarding/home-managers';
-import { HousingOrRoomRenting } from '@/types/database/owner-onboarding/housing-or-room-renting';
-import { NumOfProperties } from '@/types/database/owner-onboarding/num-of-properties';
-import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
-import { TenantSearch } from '@/types/database/owner-onboarding/TenantSearch';
-import { HousingsEntirelyOrPartiallyRented } from '@/types/database/owner-onboarding/entirely-or-partially-rented';
-import { HousingAvailability } from '@/types/database/owner-onboarding/housing-availability';
-import { UserTypes } from '@/types/database/UserTypes';
-import { MagnifyingGlassIcon } from '@heroicons/react/24/outline';
+} from "@/components/ui/custom/svgs/svg-icons";
+import { HomesManagers } from "@/types/database/owner-onboarding/home-managers";
+import { HousingOrRoomRenting } from "@/types/database/owner-onboarding/housing-or-room-renting";
+import { NumOfProperties } from "@/types/database/owner-onboarding/num-of-properties";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
+import { TenantSearch } from "@/types/database/owner-onboarding/tenant-search";
+import { HousingsEntirelyOrPartiallyRented } from "@/types/database/owner-onboarding/entirely-or-partially-rented";
+import { HousingAvailability } from "@/types/database/owner-onboarding/housing-availability";
+import { UserTypes } from "@/types/database/user-types";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 
 export const userTypesData = [
   {
     id: UserTypes.OWNER,
     name: {
-      __html:
-        '<p>Je suis propriétaire : <br /> je souhaite confier un bien en gestion locative à DreamKeys</p>',
+      __html: "<p>Je suis propriétaire : <br /> je souhaite confier un bien en gestion locative à DreamKeys</p>",
     },
     selected: false,
     SVG: <OnboardingOwner color="#636373" />,
     selectedSVG: <OnboardingOwner color="#00b28e" />,
-    SVGWidth: 'w-14',
+    SVGWidth: "w-14",
   },
   {
     id: UserTypes.TENANT,
     name: {
-      __html:
-        '<p>Je suis locataire : <br /> je cherche à louer un logement chez DreamKeys</p>',
+      __html: "<p>Je suis locataire : <br /> je cherche à louer un logement chez DreamKeys</p>",
     },
     selected: false,
     SVG: <OnboardingTenant color="#636373" />,
     selectedSVG: <OnboardingTenant color="#00b28e" />,
-    SVGWidth: 'w-12',
+    SVGWidth: "w-12",
   },
 ];
 
@@ -55,7 +53,7 @@ export const numOfPropertiesData = [
     selected: true,
     SVG: <OnboardingOneProperty color="#636373" />,
     selectedSVG: <OnboardingOneProperty color="#00b28e" />,
-    SVGWidth: 'w-14',
+    SVGWidth: "w-14",
     useTailwind: true,
   },
   {
@@ -64,7 +62,7 @@ export const numOfPropertiesData = [
     selected: false,
     SVG: <OnboardingMultipleProperties color="#636373" />,
     selectedSVG: <OnboardingMultipleProperties color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
 ];
@@ -76,7 +74,7 @@ export const propertyStatesData = [
     selected: true,
     SVG: <OnboardingFurnishedProperty color="#636373" />,
     selectedSVG: <OnboardingFurnishedProperty color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
   {
@@ -85,7 +83,7 @@ export const propertyStatesData = [
     selected: false,
     SVG: <OnboardingNotFurnishedProperty color="#636373" />,
     selectedSVG: <OnboardingNotFurnishedProperty color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
   {
@@ -94,7 +92,7 @@ export const propertyStatesData = [
     selected: false,
     SVG: <QuestionMark color="#636373" />,
     selectedSVG: <QuestionMark color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
 ];
@@ -106,7 +104,7 @@ export const housingOrRoomRentingData = [
     selected: true,
     SVG: <HousingRenting color="#636373" />,
     selectedSVG: <HousingRenting color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
   {
@@ -115,7 +113,7 @@ export const housingOrRoomRentingData = [
     selected: false,
     SVG: <OnboardingFurnishedProperty color="#636373" />,
     selectedSVG: <OnboardingFurnishedProperty color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
 ];
@@ -127,7 +125,7 @@ export const housingsEntirelyOrPartiallyRentedData = [
     selected: true,
     SVG: <HousingRenting color="#636373" />,
     selectedSVG: <HousingRenting color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
   {
@@ -136,7 +134,7 @@ export const housingsEntirelyOrPartiallyRentedData = [
     selected: false,
     SVG: <OnboardingFurnishedProperty color="#636373" />,
     selectedSVG: <OnboardingFurnishedProperty color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
 ];
@@ -148,7 +146,7 @@ export const tenantSearchData = [
     selected: true,
     SVG: <MagnifyingGlassIcon className="w-20 text-[#636373]" />,
     selectedSVG: <MagnifyingGlassIcon className="w-20 text-[#00b28e]" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
   {
@@ -157,7 +155,7 @@ export const tenantSearchData = [
     selected: false,
     SVG: <OnboardingOwner color="#636373" />,
     selectedSVG: <OnboardingOwner color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
 ];
@@ -169,7 +167,7 @@ export const homesManagersData = [
     selected: true,
     SVG: <Agency color="#636373" />,
     selectedSVG: <Agency color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
   {
@@ -178,7 +176,7 @@ export const homesManagersData = [
     selected: false,
     SVG: <PersonnePhysique color="#636373" />,
     selectedSVG: <PersonnePhysique color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
   {
@@ -187,7 +185,7 @@ export const homesManagersData = [
     selected: false,
     SVG: <EntrustHouseManagement color="#636373" />,
     selectedSVG: <EntrustHouseManagement color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
 ];
@@ -199,7 +197,7 @@ export const housingAvailabilityData = [
     selected: false,
     SVG: <DownArrow color="#636373" />,
     selectedSVG: <DownArrow color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
   {
@@ -208,7 +206,7 @@ export const housingAvailabilityData = [
     selected: false,
     SVG: <DoubleRightArrow color="#636373" />,
     selectedSVG: <DoubleRightArrow color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
   {
@@ -217,7 +215,7 @@ export const housingAvailabilityData = [
     selected: false,
     SVG: <DoubleRightArrow color="#636373" />,
     selectedSVG: <DoubleRightArrow color="#00b28e" />,
-    SVGWidth: '80px',
+    SVGWidth: "80px",
     useTailwind: false,
   },
 ];

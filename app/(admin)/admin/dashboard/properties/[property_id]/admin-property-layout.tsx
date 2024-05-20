@@ -7,7 +7,7 @@ import { toast } from "react-hot-toast";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
 import { ArchiveBoxIcon } from "@heroicons/react/24/outline";
 
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { deleteProperties } from "@/services/client/properties-service";
 
 export const AdminPropertyLayout = ({ children, property }) => {
@@ -62,8 +62,8 @@ export const AdminPropertyLayout = ({ children, property }) => {
             <h2 className="text-md text-greenDK sm:text-2xl">{property?.address}</h2>
           </div>
           <h3 className="tex-md sm:text-xl">
-            {property?.surface} m² - {displayNumberOfRooms()} - {property?.furnished ? "Meublé" : "Non meublé"} - {property?.rent}
-            € / mois
+            {property?.surface} m² - {displayNumberOfRooms()} - {property?.furnished ? "Meublé" : "Non meublé"} -{" "}
+            {property?.rent}€ / mois
           </h3>
         </div>
       </div>
@@ -72,7 +72,7 @@ export const AdminPropertyLayout = ({ children, property }) => {
         <div className="flex border-b">
           <Link
             href={`/admin/dashboard/properties/${property?.property_id}`}
-            className={classNames(
+            className={cn(
               "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}`
                 ? "border-greenDK text-greenDK"
@@ -83,7 +83,7 @@ export const AdminPropertyLayout = ({ children, property }) => {
           </Link>
           <Link
             href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`}
-            className={classNames(
+            className={cn(
               "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}/supporting-documents`
                 ? "border-greenDK text-greenDK"
@@ -94,7 +94,7 @@ export const AdminPropertyLayout = ({ children, property }) => {
           </Link>
           <Link
             href={`/admin/dashboard/properties/${property.property_id}/webpage`}
-            className={classNames(
+            className={cn(
               "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}/webpage`
                 ? "border-greenDK text-greenDK"
@@ -105,7 +105,7 @@ export const AdminPropertyLayout = ({ children, property }) => {
           </Link>
           <Link
             href={`/admin/dashboard/properties/${property.property_id}/finances`}
-            className={classNames(
+            className={cn(
               "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}/finances`
                 ? "border-greenDK text-greenDK"
@@ -116,7 +116,7 @@ export const AdminPropertyLayout = ({ children, property }) => {
           </Link>
           <Link
             href={`/admin/dashboard/properties/${property.property_id}/documents`}
-            className={classNames(
+            className={cn(
               "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/admin/dashboard/properties/${property.property_id}/documents`
                 ? "border-greenDK text-greenDK"

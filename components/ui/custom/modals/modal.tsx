@@ -1,4 +1,4 @@
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 
 type ModalProps = {
@@ -28,13 +28,13 @@ export function Modal({
 
   return showModal ? (
     <div
-      className={classNames(
+      className={cn(
         backdropClassnames,
         "fixed left-0 top-0 z-[100] flex h-full w-full items-center justify-center bg-[rgba(0,0,0,0.2)] px-4",
       )}
       onClick={handleBackdropClick}
     >
-      <div className={classNames(className, "flex items-center justify-center")} onClick={(e) => e.stopPropagation()}>
+      <div className={cn(className, "flex items-center justify-center")} onClick={(e) => e.stopPropagation()}>
         {children}
       </div>
     </div>

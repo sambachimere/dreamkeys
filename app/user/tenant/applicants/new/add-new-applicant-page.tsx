@@ -34,7 +34,7 @@ import {
   tenantResidencePermitDurationsData,
   tenantSituationsData,
   tenantTypesData,
-} from "@/lib/TenantUtils";
+} from "@/lib/tenant-utils";
 import {
   GUARANTOR_DOCUMENTS_MEDIAS_STATIC_DATA,
   INITIAL_GUARANTOR_FORM,
@@ -42,11 +42,11 @@ import {
   guarantorResidencePermitDurationsData,
   guarantorSituationsData,
   guarantorTypesData,
-} from "@/lib/GuarantorUtils";
+} from "@/lib/guarantor-utils";
 import { GuarantorInfosForm } from "@/components/views/tenant-files/guarantor-forms/guarantor-infos-form";
 import { GuarantorNationalities } from "@/types/database/guarantor/guarantor-nationalities";
 import { GuarantorTypes } from "@/types/database/guarantor/guarantor-types";
-import { MediaWithDescription } from "@/types/database/MediaWithDescription";
+import { MediaWithDescription } from "@/types/database/media-with-description";
 import { TenantDocumentsFolders } from "@/types/database/tenant/tenant-documents-folders";
 import { GuarantorDocumentsFolders } from "@/types/database/guarantor/guarantor-documents-folders";
 import { ApplicantDocumentMediaFile } from "@/components/views/tenant-files/applicant-document-media";

@@ -22,14 +22,12 @@ import { getPropertyByReference } from "@/services/client/properties-service";
 import { StyledLink } from "@/components/ui/custom/styled-link";
 import { createClient } from "@/lib/supabase/client";
 
+import { cn } from "@/lib/utils";
+
 const navigation = [
   { name: "Vous êtes propriétaire ?", href: "#", current: false },
   { name: "Nous contacter", href: "#", current: false },
 ];
-
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
 
 export function Navbar({ fullWidth = false, userProfile }) {
   const supabase = createClient();
@@ -93,7 +91,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
                       </form>
                     </div>
                     {/* <Button
-                      className={classNames(
+                      className={cn(
                         'hidden whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:block',
                       )}
                       onClick={() => router.push('/gestion-locative')}
@@ -102,7 +100,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
                     </Button> */}
                     <StyledLink
                       href="/gestion-locative"
-                      className={classNames(
+                      className={cn(
                         "hidden h-10 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:flex",
                       )}
                       name="Proposer mon logement"
@@ -175,7 +173,7 @@ export function Navbar({ fullWidth = false, userProfile }) {
                     key={item.name}
                     as="a"
                     href={item.href}
-                    className={classNames(
+                    className={cn(
                       item.current ? "bg-greenDK text-white" : "hover:bg-greenDK hover:text-white",
                       "block rounded-md px-3 py-2 text-base font-medium",
                     )}

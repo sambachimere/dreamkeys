@@ -1,50 +1,42 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { MapContainer, TileLayer, useMap } from 'react-leaflet';
-import { Check } from 'lucide-react';
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { MapContainer, TileLayer, useMap } from "react-leaflet";
+import { Check } from "lucide-react";
 
-import { MapPinIcon } from '@heroicons/react/24/solid';
-import { ChevronRightIcon } from '@heroicons/react/20/solid';
-import { SavingsSimulation } from './savings-simulation';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
-import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
-import { ProvenSuccess } from '@/components/views/website/proven-success';
-import { GuidedTourVideo } from '@/components/ui/custom/website/guided-tour-video';
-import { StyledLink } from '@/components/ui/custom/styled-link';
-import { Input } from '@/components/ui/input';
-import { Slider } from '@/components/ui/slider';
-import { VerticalOwnerBenefitsList } from '@/components/views/website/vertical-owner-benefits-list';
-import { OwnerApplicationFeatures } from '@/components/views/website/owner-application-features';
-import { AuthModal } from '@/components/ui/custom/modals/auth-modal';
-import { Faq } from '@/components/views/website/faq';
+import { MapPinIcon } from "@heroicons/react/24/solid";
+import { ChevronRightIcon } from "@heroicons/react/20/solid";
+import { SavingsSimulation } from "./savings-simulation";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
+import { ProvenSuccess } from "@/components/views/website/proven-success";
+import { GuidedTourVideo } from "@/components/ui/custom/website/guided-tour-video";
+import { StyledLink } from "@/components/ui/custom/styled-link";
+import { Input } from "@/components/ui/input";
+import { Slider } from "@/components/ui/slider";
+import { VerticalOwnerBenefitsList } from "@/components/views/website/vertical-owner-benefits-list";
+import { OwnerApplicationFeatures } from "@/components/views/website/owner-application-features";
+import { AuthModal } from "@/components/ui/custom/modals/auth-modal";
+import { Faq } from "@/components/views/website/faq";
 
-import TrustpilotStars from '@/public/logos/trustpilot-stars.svg';
-import DreamKeysGreyLogo from '@/public/logos/grey-dreamkeys.svg';
-import TenantTestimonial from '@/public/images/tenant-testimonial.png';
-import HouseInMountain from '@/public/images/house-in-mountain.png';
-import DreamKeysMapPinLogo from '@/public/logos/dreamkeys-map-pin.svg';
+import TrustpilotStars from "@/public/logos/trustpilot-stars.svg";
+import DreamKeysGreyLogo from "@/public/logos/grey-dreamkeys.svg";
+import TenantTestimonial from "@/public/images/tenant-testimonial.png";
+import HouseInMountain from "@/public/images/house-in-mountain.png";
+import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
 
-import { useWebsiteStore } from '@/stores/website-store';
-import { useAppartmentsMapStore } from '@/stores/AppartementsMapStore';
+import { useWebsiteStore } from "@/stores/website-store";
+import { useAppartmentsMapStore } from "@/stores/appartements-map-store";
 
-import { Lookup } from '@/types/lib/HERE/lookup';
+import { Lookup } from "@/types/lib/HERE/lookup";
 
-import { classNames } from '@/lib/classNames';
+import { cn } from "@/lib/utils";
 
 export function GestionLocativePage() {
   const [showModalSignInAccess, setShowModalSignInAcces] = useState(false);
-  const [setLookupPosition] = useAppartmentsMapStore((state) => [
-    state.setLookupPosition,
-  ]);
+  const [setLookupPosition] = useAppartmentsMapStore((state) => [state.setLookupPosition]);
   const [premiumFormula, togglePremiumFormula] = useWebsiteStore((state) => [
     state.premiumFormula,
     state.togglePremiumFormula,
@@ -108,13 +100,10 @@ export function GestionLocativePage() {
                     value={value}
                     onChange={handleValueChange}
                   />
-                  <h2 className="absolute -right-9 font-semibold text-blackDK">
-                    €
-                  </h2>
+                  <h2 className="absolute -right-9 font-semibold text-blackDK">€</h2>
                 </div>
                 <p className="sm:text-md text-center text-sm text-blackDK md:text-lg">
-                  pour <span className="font-semibold underline">1 an</span>{' '}
-                  avec un prix moyen estimé à 1029 € par mois
+                  pour <span className="font-semibold underline">1 an</span> avec un prix moyen estimé à 1029 € par mois
                 </p>
               </div>
               <Slider
@@ -124,11 +113,8 @@ export function GestionLocativePage() {
                 className="md:w-[80%]"
                 onValueChange={handleSliderChange}
               />
-              <Link
-                href="#"
-                className="text-md my-3 text-center font-medium text-blackDK underline sm:text-lg lg:my-5"
-              >
-                Découvrez comment nous estimons vos revenus{' '}
+              <Link href="#" className="text-md my-3 text-center font-medium text-blackDK underline sm:text-lg lg:my-5">
+                Découvrez comment nous estimons vos revenus{" "}
               </Link>
 
               <div className="mx-auto flex w-full items-center justify-center md:w-[80%]">
@@ -145,8 +131,8 @@ export function GestionLocativePage() {
 
               <StyledLink
                 href="/sign-in"
-                className={classNames(
-                  'mt-3 w-full whitespace-nowrap rounded-full bg-pinkDK py-3 text-lg text-white hover:bg-pinkDK hover:text-white md:mt-5 md:w-[80%] md:text-xl lg:py-5',
+                className={cn(
+                  "mt-3 w-full whitespace-nowrap rounded-full bg-pinkDK py-3 text-lg text-white hover:bg-pinkDK hover:text-white md:mt-5 md:w-[80%] md:text-xl lg:py-5",
                 )}
                 name="Appuyer pour commencer"
               />
@@ -162,7 +148,7 @@ export function GestionLocativePage() {
               //   _onMapInit();
               // }}
               style={{
-                height: '100%',
+                height: "100%",
               }}
               center={[48.85717, 2.3414]}
               zoom={13}
@@ -182,12 +168,11 @@ export function GestionLocativePage() {
       <div className="space-y-10 bg-[#F7F7F7] px-5 py-10 md:space-y-20 md:py-20">
         <div className="space-y-3 text-center text-2xl font-semibold  text-blackDK md:text-4xl lg:text-5xl">
           <h1 className="text-center font-semibold ">
-            Nous vous trouvons un locataire <br className="hidden sm:block" />{' '}
-            en 15 jours. <span className="text-pinkDK">Promis.</span>
+            Nous vous trouvons un locataire <br className="hidden sm:block" /> en 15 jours.{" "}
+            <span className="text-pinkDK">Promis.</span>
           </h1>
           <h2 className="mt-2 text-center text-xl md:text-3xl">
-            <span className="text-[#6C6C6C]">Commencer sur DreamKeys,</span>{' '}
-            c'est facile
+            <span className="text-[#6C6C6C]">Commencer sur DreamKeys,</span> c'est facile
           </h2>
         </div>
         <div className="flex flex-col items-center justify-center gap-10 sm:flex-row md:gap-20">
@@ -214,11 +199,7 @@ export function GestionLocativePage() {
           <div className="flex flex-1 items-stretch justify-center">
             <div className="mb-8 flex flex-shrink-0 items-center">
               <Link href="/" className="flex h-8 shrink-0 items-center">
-                <Image
-                  src={DreamKeysMapPinLogo}
-                  alt="Map Pin Logo DreamKeys"
-                  className="w-20"
-                />
+                <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-20" />
               </Link>
             </div>
           </div>
@@ -235,7 +216,7 @@ export function GestionLocativePage() {
                 <button
                   onClick={() => togglePremiumFormula()}
                   className={`rounded-full px-10 py-5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#04A357] focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl  ${
-                    premiumFormula ? '' : 'bg-[#04A357] text-white'
+                    premiumFormula ? "" : "bg-[#04A357] text-white"
                   }`}
                 >
                   Standard
@@ -243,7 +224,7 @@ export function GestionLocativePage() {
                 <button
                   onClick={() => togglePremiumFormula()}
                   className={`rounded-full px-10 py-5 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#04A357] focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
-                    premiumFormula ? 'bg-[#04A357] text-white' : ''
+                    premiumFormula ? "bg-[#04A357] text-white" : ""
                   }`}
                 >
                   Premium
@@ -255,12 +236,12 @@ export function GestionLocativePage() {
           <div className="grid gap-10 lg:grid-cols-2">
             <Formula
               iconInfos={{
-                src: '/icons/customer.webp',
-                name: 'Mise en location icon',
+                src: "/icons/customer.webp",
+                name: "Mise en location icon",
                 width: 50,
                 height: 50,
               }}
-              title={'Mise en location'}
+              title={"Mise en location"}
               standardPercent="75"
               premiumPercent="100"
               services={
@@ -302,12 +283,12 @@ export function GestionLocativePage() {
             ></Formula>
             <Formula
               iconInfos={{
-                src: '/icons/people.webp',
-                name: 'Gestion locative complète',
+                src: "/icons/people.webp",
+                name: "Gestion locative complète",
                 width: 50,
                 height: 50,
               }}
-              title={'Gestion locative complète'}
+              title={"Gestion locative complète"}
               standardPercent="3,9"
               premiumPercent="5,9"
               services={
@@ -358,8 +339,8 @@ export function GestionLocativePage() {
           height="400"
           src="/images/shape.png"
           style={{
-            aspectRatio: '600/400',
-            objectFit: 'cover',
+            aspectRatio: "600/400",
+            objectFit: "cover",
           }}
           width="600"
         />
@@ -381,55 +362,37 @@ export function GestionLocativePage() {
                   <div className="grid gap-10 p-5 sm:gap-20 sm:p-10 md:grid-cols-2 lg:grid-cols-3">
                     <div className="lg:col-span-2">
                       <div className="flex items-center justify-between">
-                        <h1 className="h-20 text-[150px] leading-none text-[#C2C2C2] lg:h-40 lg:text-[250px]">
-                          “
-                        </h1>
+                        <h1 className="h-20 text-[150px] leading-none text-[#C2C2C2] lg:h-40 lg:text-[250px]">“</h1>
                         <div>
-                          <Image
-                            src={TrustpilotStars}
-                            alt="Trustpilot star"
-                            className="w-32 lg:w-52"
-                          />
+                          <Image src={TrustpilotStars} alt="Trustpilot star" className="w-32 lg:w-52" />
                         </div>
                       </div>
                       <div className="space-y-5 text-justify lg:text-xl xl:space-y-10 xl:text-2xl">
                         <p>
-                          DreamKeys a très rapidement envoyé un photographe
-                          ainsi qu'une personne pour les bilans énergétiques.
-                          Tout s'est fait en quelques jours avant notre départ
-                          en vacances. Ils ont trouvé un locataire en moins
+                          DreamKeys a très rapidement envoyé un photographe ainsi qu'une personne pour les bilans
+                          énergétiques. Tout s'est fait en quelques jours avant notre départ en vacances. Ils ont trouvé
+                          un locataire en moins
                         </p>
                         <p>
-                          Tout s'est fait en quelques jours avant notre départ
-                          en vacances. Ils ont trouvé un locataire en moins de 2
-                          semaines. Ils répondent très rapidement et sont à
-                          l'écoute. Je recommande VIVEMENT.
+                          Tout s'est fait en quelques jours avant notre départ en vacances. Ils ont trouvé un locataire
+                          en moins de 2 semaines. Ils répondent très rapidement et sont à l'écoute. Je recommande
+                          VIVEMENT.
                         </p>
                       </div>
                       <div className="mt-10 flex items-center justify-between gap-5 md:mt-20">
                         <div className="text-lg lg:text-xl xl:text-2xl">
-                          <p className="font-semibold text-darkBlueDK">
-                            Kamshi & Béatrice
-                          </p>
+                          <p className="font-semibold text-darkBlueDK">Kamshi & Béatrice</p>
                           <p>Retour expérience Propriétaire</p>
                         </div>
                         <div>
-                          <Image
-                            src={DreamKeysGreyLogo}
-                            alt="DreamKeys grey logo"
-                            className="w-28"
-                          />
+                          <Image src={DreamKeysGreyLogo} alt="DreamKeys grey logo" className="w-28" />
                         </div>
                       </div>
                     </div>
 
                     <div className="relative mx-3">
                       <CarouselPrevious className="-left-5" />
-                      <Image
-                        src={TenantTestimonial}
-                        alt="DreamKeys grey logo"
-                        className="mx-auto rounded-2xl"
-                      />
+                      <Image src={TenantTestimonial} alt="DreamKeys grey logo" className="mx-auto rounded-2xl" />
                       <CarouselNext className="-right-5" />
                     </div>
                   </div>
@@ -444,8 +407,7 @@ export function GestionLocativePage() {
 
       <div className="space-y-5 bg-[#F7F7F7] px-5 py-10 md:space-y-10 md:py-20">
         <h2 className="py-5 text-center text-2xl font-semibold leading-normal text-blackDK md:py-10 md:text-4xl lg:text-5xl">
-          Découvrez une nouvelle façon de <br className="hidden md:block" />{' '}
-          louer votre appartement
+          Découvrez une nouvelle façon de <br className="hidden md:block" /> louer votre appartement
         </h2>
 
         <OwnerApplicationFeatures />
@@ -453,8 +415,8 @@ export function GestionLocativePage() {
         <div className="flex items-center justify-center md:pt-10">
           <Link
             href="/sign-in"
-            className={classNames(
-              'text-md flex items-center gap-4 whitespace-nowrap rounded-full px-6 text-center font-normal text-pinkDK sm:text-lg md:text-2xl',
+            className={cn(
+              "text-md flex items-center gap-4 whitespace-nowrap rounded-full px-6 text-center font-normal text-pinkDK sm:text-lg md:text-2xl",
             )}
           >
             Mettre mon logement en ligne
@@ -466,23 +428,18 @@ export function GestionLocativePage() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:grid-cols-2 md:gap-20 md:py-20">
         <div className="flex flex-col justify-between space-y-10 text-lg md:space-y-20">
           <h1 className="text-2xl font-semibold leading-tight text-blackDK sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl">
-            Sécurisez vos loyers avec notre assurance loyers impayés à 2,5% TTC
-            du loyer.
+            Sécurisez vos loyers avec notre assurance loyers impayés à 2,5% TTC du loyer.
           </h1>
           <StyledLink
             href="#"
-            className={classNames(
-              'flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-5 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-xl',
+            className={cn(
+              "flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-5 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-xl",
             )}
             name="En savoir plus sur l'assurance"
           />
         </div>
         <div>
-          <Image
-            src={HouseInMountain}
-            alt="House in mountain"
-            className="rounded-2xl"
-          />
+          <Image src={HouseInMountain} alt="House in mountain" className="rounded-2xl" />
         </div>
       </div>
 
@@ -496,18 +453,14 @@ export function GestionLocativePage() {
       <div className="flex items-center justify-center pb-10 lg:pb-20">
         <StyledLink
           href="/sign-in"
-          className={classNames(
-            'flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-2xl',
+          className={cn(
+            "flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-2xl",
           )}
           name="Commencer"
         />
       </div>
       <ProvenSuccess />
-      <AuthModal
-        openModal={showModalSignInAccess}
-        setOpenModal={setShowModalSignInAcces}
-        noRedirection
-      />
+      <AuthModal openModal={showModalSignInAccess} setOpenModal={setShowModalSignInAcces} noRedirection />
     </div>
   );
 }
@@ -539,47 +492,35 @@ function Formula({
           height={iconInfos?.height}
           className="w-10"
         />
-        <h3 className="text-center text-xl font-semibold lg:text-2xl">
-          {title}
-        </h3>
+        <h3 className="text-center text-xl font-semibold lg:text-2xl">{title}</h3>
       </div>
 
       <div className="w-full px-5 pb-5 pt-10 md:px-10 lg:pb-10 lg:pt-10">
         <div className="flex items-center justify-around">
           <div className="space-y-3 text-center">
             <p
-              className={`font-medium lg:text-lg ${!premiumFormula && 'bg-[#04A357] text-white'} rounded-lg px-2 py-1`}
+              className={`font-medium lg:text-lg ${!premiumFormula && "bg-[#04A357] text-white"} rounded-lg px-2 py-1`}
             >
               Standard
             </p>
-            <p className="text-4xl font-semibold lg:text-5xl">
-              {standardPercent}%
-            </p>
+            <p className="text-4xl font-semibold lg:text-5xl">{standardPercent}%</p>
           </div>
           <div className="h-20 w-[1px] bg-blackDK" />
           <div className="space-y-3 text-center">
-            <p
-              className={`font-medium lg:text-lg ${premiumFormula && 'bg-[#04A357] text-white'} rounded-lg px-2 py-1`}
-            >
+            <p className={`font-medium lg:text-lg ${premiumFormula && "bg-[#04A357] text-white"} rounded-lg px-2 py-1`}>
               Premium
             </p>
-            <p className="text-4xl font-semibold lg:text-5xl">
-              {premiumPercent}%
-            </p>
+            <p className="text-4xl font-semibold lg:text-5xl">{premiumPercent}%</p>
           </div>
         </div>
         <div>
-          <p className="mt-2 text-center text-lg md:text-xl">
-            d'un mois de loyer
-          </p>
+          <p className="mt-2 text-center text-lg md:text-xl">d'un mois de loyer</p>
         </div>
       </div>
 
       {/* <div>{children}</div> */}
       <div className="w-full px-5 md:px-10">{services}</div>
-      <div
-        className={`w-full ${premiumFormula ? 'border-2' : 'border'} border-[#50FB94] bg-[#EFFFF7] px-5 md:px-10`}
-      >
+      <div className={`w-full ${premiumFormula ? "border-2" : "border"} border-[#50FB94] bg-[#EFFFF7] px-5 md:px-10`}>
         {premiumServices}
       </div>
 
@@ -613,7 +554,7 @@ function Service({
   return (
     <div
       className={`items-center gap-5 space-y-2  sm:flex sm:space-y-0 ${classNames} ${
-        premium && !premiumFormula ? 'opacity-20' : 'opacity-100'
+        premium && !premiumFormula ? "opacity-20" : "opacity-100"
       }`}
     >
       {premium ? (
@@ -623,9 +564,7 @@ function Service({
       ) : null}
 
       <div className="flex gap-4">
-        {premium ? null : (
-          <Check className="bg-semibold w-[20px] min-w-[20px] text-blackDK" />
-        )}
+        {premium ? null : <Check className="bg-semibold w-[20px] min-w-[20px] text-blackDK" />}
         <div>
           <p className="text-[16px]">{text}</p>
           <p className="text-sm font-normal">{subText}</p>

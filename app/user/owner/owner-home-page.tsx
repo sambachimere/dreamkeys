@@ -13,7 +13,7 @@ import { getUserCurrentInterventionCount } from "@/services/client/intervention-
 import { Profiles } from "@/services/client/profile-service";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { Compte, Incident, Logement, Parrainage, Virement } from "@/components/ui/custom/liens-rapides";
-import { useProfilesStore } from "@/stores/ProfilesStore";
+import { useProfilesStore } from "@/stores/profiles-store";
 import { displayCurrentOrPreviousMonth, truncateSentence } from "@/lib/utils";
 import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";

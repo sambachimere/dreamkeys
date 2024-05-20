@@ -1,30 +1,25 @@
-'use client';
+"use client";
 
-import { TenantInterventionCard } from './tenant-intervention-card';
-import { Loader } from '@/components/ui/custom/loader/loader';
-import { InterventionWithAllRelations } from '@/services/client/intervention-service';
-import { useInterventionsStore } from '@/stores/InterventionsStore';
-import { classNames } from '@/lib/classNames';
-import { PlusIcon } from '@heroicons/react/24/outline';
-import Link from 'next/link';
-import { Fragment, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { TenantInterventionCard } from "./tenant-intervention-card";
+import { Loader } from "@/components/ui/custom/loader/loader";
+import { InterventionWithAllRelations } from "@/services/client/intervention-service";
+import { useInterventionsStore } from "@/stores/interventions-store";
+import { cn } from "@/lib/utils";
+import { PlusIcon } from "@heroicons/react/24/outline";
+import Link from "next/link";
+import { Fragment, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export const TenantInterventionPage = ({ session, userInterventions }) => {
   const t = useTranslation();
-  const [fetchUserInterventions, isUserInterventionsLoading] =
-    useInterventionsStore((state) => [
-      state.fetchUserInterventions,
-      state.isUserInterventionsLoading,
-    ]);
+  const [fetchUserInterventions, isUserInterventionsLoading] = useInterventionsStore((state) => [
+    state.fetchUserInterventions,
+    state.isUserInterventionsLoading,
+  ]);
 
-  const [interventionsByAdresses, setInterventionsByAdresses] = useState<
-    InterventionWithAllRelations[][]
-  >([]);
+  const [interventionsByAdresses, setInterventionsByAdresses] = useState<InterventionWithAllRelations[][]>([]);
 
-  const [interventions, setInterventions] = useState<
-    InterventionWithAllRelations[]
-  >([]);
+  const [interventions, setInterventions] = useState<InterventionWithAllRelations[]>([]);
 
   useEffect(() => {
     if (!session?.user?.id) {
@@ -49,21 +44,14 @@ export const TenantInterventionPage = ({ session, userInterventions }) => {
       {} as { [propertyId: string]: InterventionWithAllRelations[] },
     );
 
-    const _interventionsByAdresses = Object.entries(interventions).map(
-      ([propertyId, interventions]) => {
-        return interventions;
-      },
-    ) as InterventionWithAllRelations[][];
+    const _interventionsByAdresses = Object.entries(interventions).map(([propertyId, interventions]) => {
+      return interventions;
+    }) as InterventionWithAllRelations[][];
 
-    console.log(
-      'InterventionPage -> _interventionsByAdresses',
-      _interventionsByAdresses,
-    );
+    console.log("InterventionPage -> _interventionsByAdresses", _interventionsByAdresses);
 
     // Flatten to prevent double iteration later on
-    const _flattenInterventionsByAdresses = Object.entries(
-      interventions,
-    ).flatMap(([propertyId, interventions]) => {
+    const _flattenInterventionsByAdresses = Object.entries(interventions).flatMap(([propertyId, interventions]) => {
       return interventions;
     }) as InterventionWithAllRelations[];
 
@@ -79,10 +67,10 @@ export const TenantInterventionPage = ({ session, userInterventions }) => {
 
       <div className="mb-6">
         <Link
-          className="hover:text-greenDK group flex w-fit items-center gap-2"
+          className="group flex w-fit items-center gap-2 hover:text-greenDK"
           href="/user/tenant/interventions/create"
         >
-          <div className="group-hover:bg-greenDK w-fit rounded-full bg-orange-500 p-1 text-white">
+          <div className="w-fit rounded-full bg-orange-500 p-1 text-white group-hover:bg-greenDK">
             <PlusIcon className="w-6" />
           </div>
           <p>Declarer un incident</p>
@@ -90,7 +78,7 @@ export const TenantInterventionPage = ({ session, userInterventions }) => {
       </div>
 
       {/* LIST INCIDENT BY ADRESSE */}
-      <div className={classNames('grid gap-4 sm:grid-cols-3 md:grid-cols-4')}>
+      <div className={cn("grid gap-4 sm:grid-cols-3 md:grid-cols-4")}>
         {isUserInterventionsLoading ? (
           <Loader />
         ) : (
@@ -108,7 +96,7 @@ export const TenantInterventionPage = ({ session, userInterventions }) => {
         )}
       </div>
 
-      {/* <div className={classNames("grid grid-cols-3 md:grid-cols-4 gap-4")}>
+      {/* <div className={cn("grid grid-cols-3 md:grid-cols-4 gap-4")}>
         {interventions.map((intervention) => (
           <InterventionCard key={`${session?.user?.id}-${intervention.intervention_id}`} intervention={intervention} />
         ))}

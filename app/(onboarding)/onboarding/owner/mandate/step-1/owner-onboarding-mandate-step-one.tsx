@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { MapPinIcon } from '@heroicons/react/24/solid';
-import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
-import { Label } from '@/components/ui/label';
-import { useAppartmentsMapStore } from '@/stores/AppartementsMapStore';
-import { Lookup } from '@/types/lib/HERE/lookup';
-import { OwnerStatus } from '@/types/database/profiles/owner-status';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { BlackRadioGroup, BlackRadioGroupItem } from '@/components/ui/custom/black-radio-group';
-import { useEffect } from 'react';
+import { MapPinIcon } from "@heroicons/react/24/solid";
+import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
+import { Label } from "@/components/ui/label";
+import { useAppartmentsMapStore } from "@/stores/appartements-map-store";
+import { Lookup } from "@/types/lib/HERE/lookup";
+import { OwnerStatus } from "@/types/database/profiles/owner-status";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { BlackRadioGroup, BlackRadioGroupItem } from "@/components/ui/custom/black-radio-group";
+import { useEffect } from "react";
 
 export function OwnerOnboardingMandateStepOne() {
   const { currentProfile, setCurrentProfile, setIsValidForNextStep } = useOnboardingOwnerStore();

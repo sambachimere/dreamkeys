@@ -1,7 +1,7 @@
 "use client";
 
 import { TenantApplicationSteps } from "@/components/views/tenant/tenant-application-steps";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { TenantFiles } from "@/services/client/tenant-files-service";
 import { TenantApplicationCard } from "@/components/views/tenant/applications/tenant-application-card";
 import { useEffect } from "react";
@@ -91,7 +91,7 @@ export function UserTenantApplicationsPage({
             </div>
           </div>
         ) : (
-          <div className={classNames("mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK")}>
+          <div className={cn("mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK")}>
             <h2 className="text-md">
               Vous n'avez pas de candidatures en cours. Pour débuter votre recherche,{" "}
               <a

@@ -3,8 +3,8 @@
 import { InterventionCard } from "@/components/views/interventions/intervention-card";
 import { Loader } from "@/components/ui/custom/loader/loader";
 import { InterventionWithAllRelations } from "@/services/client/intervention-service";
-import { useInterventionsStore } from "@/stores/InterventionsStore";
-import { classNames } from "@/lib/classNames";
+import { useInterventionsStore } from "@/stores/interventions-store";
+import { cn } from "@/lib/utils";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
@@ -82,7 +82,7 @@ export const InterventionPage = ({ session }) => {
       </div>
 
       {/* LIST INCIDENT BY ADRESSE */}
-      <div className={classNames("grid gap-4 sm:grid-cols-3 md:grid-cols-4")}>
+      <div className={cn("grid gap-4 sm:grid-cols-3 md:grid-cols-4")}>
         {isUserInterventionsLoading ? (
           <Loader />
         ) : (

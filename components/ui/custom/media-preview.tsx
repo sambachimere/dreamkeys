@@ -1,4 +1,4 @@
-import { MediaWithDescription } from '@/types/database/MediaWithDescription';
+import { MediaWithDescription } from '@/types/database/media-with-description';
 import { MagnifyingGlassIcon, TrashIcon } from '@heroicons/react/24/outline';
 import FsLightbox from 'fslightbox-react';
 import { useState } from 'react';

@@ -8,7 +8,7 @@ import { HomeIcon, CreditCardIcon, ArrowsPointingOutIcon } from "@heroicons/reac
 import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { formatDate } from "@/lib/utils";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 
 export function OwnerTenantSearchPropertyCard({ property }) {
   const [validatedApplication, setValidatedApplication] = useState(null);

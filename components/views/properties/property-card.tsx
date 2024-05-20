@@ -19,7 +19,7 @@ import {
   CreditCardIcon,
   ArrowsPointingOutIcon,
 } from "@heroicons/react/24/outline";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
 import { formatDate } from "@/lib/utils";
 

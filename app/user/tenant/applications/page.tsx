@@ -1,7 +1,7 @@
 import { getSession } from "@/services/server/auth-service";
-import { UserTenantApplicationsPage } from "./UserTenantApplicationsPage";
+import { UserTenantApplicationsPage } from "./user-tenant-applications-page";
 import { getUserTenantFile } from "@/services/client/tenant-files-service";
-import { TenantFiles } from "@/services/server/tenantfile-service";
+import { TenantFiles } from "@/services/server/tenant-file-service";
 import {
   ApplicationWithAllRelations,
   getApplicationsByTenantFileId,

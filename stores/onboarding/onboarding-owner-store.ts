@@ -3,7 +3,7 @@ import {
   PropertyManagerTypes,
   WhenToContactPreviousAgency,
   WhenToTerminateCurrentMandate,
-} from "@/lib/PropertyManagementTransferUtils";
+} from "@/lib/property-management-transfer-utils";
 import { flattenOnboardingSteps } from "@/lib/onboarding/onboarding-utils";
 import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-service";
 import { Properties } from "@/services/client/properties-service";

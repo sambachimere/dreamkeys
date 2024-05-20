@@ -7,7 +7,7 @@ import { Metadata, ResolvingMetadata } from "next";
 import { getPropertyImagePublicUrl } from "@/services/admin/properties-service";
 import { PropertyPhoto } from "@/types/database/Properties/PropertyPhoto";
 import { Profiles, getProfileByUserId } from "@/services/server/profile-service";
-import { TenantFiles } from "@/services/server/tenantfile-service";
+import { TenantFiles } from "@/services/server/tenant-file-service";
 import { Applications } from "@/services/server/application-service";
 
 export const dynamic = "force-dynamic";

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 
 export function EditLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -16,7 +16,7 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
           <div className="flex border-b">
             <Link
               href="/user/owner/edit/payment-details"
-              className={classNames(
+              className={cn(
                 "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
                 pathname === "/user/owner/edit/payment-details"
                   ? "border-greenDK text-greenDK"
@@ -27,7 +27,7 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
             </Link>
             <Link
               href="/user/owner/edit/notifications"
-              className={classNames(
+              className={cn(
                 "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
                 pathname === "/user/owner/edit/notifications"
                   ? "border-greenDK text-greenDK"
@@ -38,7 +38,7 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
             </Link>
             <Link
               href="/user/owner/edit/account"
-              className={classNames(
+              className={cn(
                 "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
                 pathname === "/user/owner/edit/account"
                   ? "border-greenDK text-greenDK"

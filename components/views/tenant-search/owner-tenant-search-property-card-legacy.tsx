@@ -1,76 +1,53 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import Image from 'next/image';
+import Link from "next/link";
+import Image from "next/image";
 
-import {
-  HomeIcon,
-  CurrencyEuroIcon,
-  ArrowsPointingOutIcon,
-} from '@heroicons/react/24/outline';
-import { ClockIcon, CheckCircleIcon } from '@heroicons/react/24/outline';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
+import { HomeIcon, CurrencyEuroIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
+import { ClockIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
-import { getPropertyImagesUrlsFromStorage } from '@/services/client/properties-service';
-import DreamKeysLogo from '@/public/logos/logo.png';
-import FacebookLogo from '@/public/logos/facebook.png';
-import AVendreALouer from '@/public/logos/a-vendre-a-louer-logo.png';
-import {
-  LeBonCoin,
-  LogicImmo,
-  SeLoger,
-} from '@/components/ui/custom/svgs/svg-icons';
-import { formatDate } from '@/lib/utils';
-import { useEffect, useState } from 'react';
-import { ApplicationStatuses } from '@/types/database/ApplicationStatuses';
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
+import { getPropertyImagesUrlsFromStorage } from "@/services/client/properties-service";
+import DreamKeysLogo from "@/public/logos/logo.png";
+import FacebookLogo from "@/public/logos/facebook.png";
+import AVendreALouer from "@/public/logos/a-vendre-a-louer-logo.png";
+import { LeBonCoin, LogicImmo, SeLoger } from "@/components/ui/custom/svgs/svg-icons";
+import { formatDate } from "@/lib/utils";
+import { useEffect, useState } from "react";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 
 export type PropertyCardProps = {
   property: any;
 };
-export function OwnerTenantSearchPropertyCardLegacy({
-  property,
-}: PropertyCardProps) {
+export function OwnerTenantSearchPropertyCardLegacy({ property }: PropertyCardProps) {
   // console.log("applications summaries", property.applications_summaries);
-  const [propertyImage, setPropertyImage] = useState('');
+  const [propertyImage, setPropertyImage] = useState("");
 
   useEffect(() => {
     setPropertyCardImage();
   }, [property]);
 
   async function setPropertyCardImage() {
-    const _propertyImages = await getPropertyImagesUrlsFromStorage(
-      property.property_id,
-    );
+    const _propertyImages = await getPropertyImagesUrlsFromStorage(property.property_id);
     const _firstImageUrl = _propertyImages[0].url;
     setPropertyImage(_firstImageUrl);
   }
 
-  function displayApplicationsStatus(
-    pendingCount,
-    refusedCount,
-    validatedCount,
-  ) {
+  function displayApplicationsStatus(pendingCount, refusedCount, validatedCount) {
     if (pendingCount > 0) {
       return (
         <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-blue-500 px-2 py-2 text-blue-500">
           <ClockIcon className="h-6" />
           <p>
-            {pendingCount} candidature{pendingCount > 1 ? 's' : ''} en attente
+            {pendingCount} candidature{pendingCount > 1 ? "s" : ""} en attente
           </p>
         </div>
       );
     } else if (pendingCount === 0 && validatedCount === 1) {
       return (
         <div>
-          <div className="border-greenDK text-greenDK flex h-fit w-fit items-center justify-center gap-1 rounded-full border px-2 py-2">
+          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
             <CheckCircleIcon className="h-6" />
             <p>En location</p>
           </div>
@@ -84,7 +61,7 @@ export function OwnerTenantSearchPropertyCardLegacy({
     } else {
       return (
         <div>
-          <div className="border-orangeDK text-orangeDK flex h-fit w-fit items-center justify-center gap-1 rounded-full border px-4 py-2">
+          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-orangeDK px-4 py-2 text-orangeDK">
             {/* <ExclamationCircleIcon className="h-6" /> */}
             <p>Aucune candidature</p>
           </div>
@@ -103,11 +80,10 @@ export function OwnerTenantSearchPropertyCardLegacy({
     }
   }
 
-  const hasApplications =
-    property.applications_summaries[0].application_id !== null;
+  const hasApplications = property.applications_summaries[0].application_id !== null;
 
   return (
-    <div className="shadow-shadowDK overflow-hidden rounded-lg bg-white">
+    <div className="overflow-hidden rounded-lg bg-white shadow-shadowDK">
       <div className="flex flex-col border-b sm:flex-row [&>*]:p-4">
         <div className="flex w-full flex-col justify-between gap-4">
           <div className="gap-4 sm:flex">
@@ -124,35 +100,26 @@ export function OwnerTenantSearchPropertyCardLegacy({
             </div>
 
             <div className="flex flex-col gap-3 ">
-              <p className="text-greenDK text-xl font-semibold">
-                {property.address}
-              </p>
+              <p className="text-xl font-semibold text-greenDK">{property.address}</p>
 
               <div className="flex flex-col gap-3">
                 <div className="flex gap-2">
-                  <HomeIcon className="text-greenDK h-5 w-5" />
+                  <HomeIcon className="h-5 w-5 text-greenDK" />
                   <p className="">
-                    {property.number_of_rooms === '1'
-                      ? 'Studio'
-                      : 'T' + property.number_of_rooms}{' '}
-                    ●{' '}
-                    {property.furnished === PropertyStates.FURNISHED
-                      ? 'Meublé'
-                      : 'Non meublé'}
+                    {property.number_of_rooms === "1" ? "Studio" : "T" + property.number_of_rooms} ●{" "}
+                    {property.furnished === PropertyStates.FURNISHED ? "Meublé" : "Non meublé"}
                   </p>
                 </div>
 
                 <div className="flex gap-2">
-                  <CurrencyEuroIcon className="text-greenDK h-5 w-5" />
+                  <CurrencyEuroIcon className="h-5 w-5 text-greenDK" />
                   <div>
                     <p className="text-greenDK">{property.rent}€/mois</p>
-                    <p className="text-grayDK">
-                      Dont {property.charges}€ de charges
-                    </p>
+                    <p className="text-grayDK">Dont {property.charges}€ de charges</p>
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <ArrowsPointingOutIcon className="text-greenDK h-5 w-5" />
+                  <ArrowsPointingOutIcon className="h-5 w-5 text-greenDK" />
                   <p className="">{property.surface}m2</p>
                 </div>
               </div>
@@ -161,7 +128,7 @@ export function OwnerTenantSearchPropertyCardLegacy({
                 href={`/appartements/${property?.webpage_slug}`}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="border-greenDK text-greenDK w-52 rounded-full border px-5 py-2 text-center"
+                className="w-52 rounded-full border border-greenDK px-5 py-2 text-center text-greenDK"
               >
                 Voir le logement
               </a>
@@ -169,19 +136,13 @@ export function OwnerTenantSearchPropertyCardLegacy({
           </div>
         </div>
 
-        <div className="border-lightGrayDK flex flex-col sm:w-1/2 sm:border-l-2">
+        <div className="flex flex-col border-lightGrayDK sm:w-1/2 sm:border-l-2">
           {property.publication_date ? (
             <p className="text-center text-lg font-semibold">
-              Publié le{' '}
-              <span className="text-greenDK">
-                {formatDate(property.publication_date)}
-              </span>{' '}
-              sur
+              Publié le <span className="text-greenDK">{formatDate(property.publication_date)}</span> sur
             </p>
           ) : (
-            <p className="text-center text-lg font-semibold">
-              Sera bientôt publié sur
-            </p>
+            <p className="text-center text-lg font-semibold">Sera bientôt publié sur</p>
           )}
 
           <div className="flex h-full items-center justify-center">
@@ -207,20 +168,16 @@ export function OwnerTenantSearchPropertyCardLegacy({
             </div>
           </div>
         </div>
-        <div className="border-lightGrayDK flex flex-col justify-between sm:w-1/2 sm:border-l-2">
+        <div className="flex flex-col justify-between border-lightGrayDK sm:w-1/2 sm:border-l-2">
           <div className="space-y-2">
             <p className="text-lg font-semibold">Statut du logement </p>
-            {displayApplicationsStatus(
-              property.pending_count,
-              property.refused_count,
-              property.validated_count,
-            )}
+            {displayApplicationsStatus(property.pending_count, property.refused_count, property.validated_count)}
           </div>
 
           {hasApplications ? (
             <Link
               href={`/user/owner/tenant-search/${property?.webpage_slug}`}
-              className="bg-greenDK w-full rounded-full px-4 py-2 text-center text-white"
+              className="w-full rounded-full bg-greenDK px-4 py-2 text-center text-white"
             >
               Voir toutes les candidatures
             </Link>
@@ -256,30 +213,16 @@ export function OwnerTenantSearchPropertyCardLegacy({
             </TableHeader>
             <TableBody>
               {property.applications_summaries.map((application_summary, i) => (
-                <TableRow
-                  key={`application_summary-${application_summary?.application_name}-${i}`}
-                >
+                <TableRow key={`application_summary-${application_summary?.application_name}-${i}`}>
+                  <TableCell className="font-medium">{application_summary?.application_name}</TableCell>
+                  <TableCell className="font-medium">{application_summary?.number_of_tenants}</TableCell>
+                  <TableCell className="font-medium">{application_summary?.total_tenant_salaries}€</TableCell>
+                  <TableCell className="font-medium">{application_summary?.number_of_guarantors}</TableCell>
+                  <TableCell className="font-medium">{application_summary?.total_guarantor_salaries}€</TableCell>
                   <TableCell className="font-medium">
-                    {application_summary?.application_name}
+                    {textApplicationStatusColumn(application_summary?.application_status)}
                   </TableCell>
-                  <TableCell className="font-medium">
-                    {application_summary?.number_of_tenants}
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    {application_summary?.total_tenant_salaries}€
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    {application_summary?.number_of_guarantors}
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    {application_summary?.total_guarantor_salaries}€
-                  </TableCell>
-                  <TableCell className="font-medium">
-                    {textApplicationStatusColumn(
-                      application_summary?.application_status,
-                    )}
-                  </TableCell>
-                  <TableCell className="text-greenDK font-medium underline">
+                  <TableCell className="font-medium text-greenDK underline">
                     <Link
                       href={`/user/owner/tenant-search/${property?.webpage_slug}/application/${application_summary?.application_id}`}
                     >

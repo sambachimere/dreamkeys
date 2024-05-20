@@ -1,4 +1,4 @@
-import { getUserTenantFile } from "@/services/server/tenantfile-service";
+import { getUserTenantFile } from "@/services/server/tenant-file-service";
 import { TenantInterventionPage } from "./tenant-intervention-page";
 import { getSession } from "@/services/server/auth-service";
 import { getInterventionsByTenantFileId } from "@/services/server/intervention-service";

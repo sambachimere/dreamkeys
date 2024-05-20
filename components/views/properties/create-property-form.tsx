@@ -3,7 +3,7 @@
 import { Properties, createProperties, uploadPropertyMediaFiles } from "@/services/client/properties-service";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import { useUser } from "@supabase/auth-helpers-react";
 import { useState } from "react";
@@ -192,7 +192,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
 
       <footer className="flex w-full flex-col items-start gap-2 pb-4 sm:flex-row sm:items-center sm:pb-0">
         <button
-          className={classNames(
+          className={cn(
             "flex items-center gap-2 rounded-full border border-greenDK bg-white p-2 text-greenDK",
             "group hover:bg-greenDK hover:text-white",
           )}
@@ -206,7 +206,7 @@ export function CreatePropertyForm({ children, confirmCallback, cancelCallback, 
         </button>
 
         <button
-          className={classNames(
+          className={cn(
             "flex items-center gap-2 rounded-full border border-greenDK bg-white px-4 py-2 text-greenDK",
             "group hover:bg-greenDK hover:text-white",
           )}

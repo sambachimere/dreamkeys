@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, use } from "react";
 import { Button } from "@/components/ui/button";
 import { PropertiesWithAllRelations, getPublicPropertyPhotosFromStorage } from "@/services/client/properties-service";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 import { differenceInMonths, format } from "date-fns";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

@@ -42,8 +42,9 @@ import { redirect, usePathname, useRouter } from "next/navigation";
 
 import { CreatePropertyModal } from "@/components/ui/custom/modals/create-property-modal";
 import { SellPropertyModal } from "@/components/ui/custom/modals/sell-property-modal";
-import { useProfilesStore } from "@/stores/ProfilesStore";
+import { useProfilesStore } from "@/stores/profiles-store";
 import { initI18n } from "@/i18n/i18n";
+import { cn } from "@/lib/utils";
 
 initI18n();
 
@@ -75,10 +76,6 @@ const navigation = [
     current: false,
   },
 ];
-
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
 
 export function AdminDashboardLayout({ session, children }) {
   const [userProfile, fetchUserProfile] = useProfilesStore((state) => [state.userProfile, state.fetchUserProfile]);
@@ -179,13 +176,13 @@ export function AdminDashboardLayout({ session, children }) {
                                     router.push(item.href);
                                     setSidebarOpen(false);
                                   }}
-                                  className={classNames(
+                                  className={cn(
                                     item.href === pathname && "bg-gray-50 text-greenDK",
                                     "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK",
                                   )}
                                 >
                                   <item.icon
-                                    className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-greenDK")}
+                                    className={cn("h-6 w-6 shrink-0", item.href === pathname && "text-greenDK")}
                                     aria-hidden="true"
                                   />
                                   {item.name}
@@ -198,7 +195,7 @@ export function AdminDashboardLayout({ session, children }) {
                                   setMenuOpen(!menuOpen);
                                   setSidebarOpen(false);
                                 }}
-                                className={classNames(
+                                className={cn(
                                   "hover:text-greenDK hover:bg-gray-50",
                                   "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full"
                                 )}
@@ -227,7 +224,7 @@ export function AdminDashboardLayout({ session, children }) {
                               router.push("/user/owner/edit");
                               setSidebarOpen(false);
                             }}
-                            className={classNames(
+                            className={cn(
                               pathname === "/user/owner/edit" ? "bg-gray-50 text-greenDK" : "hover:text-greenDK hover:bg-gray-50",
                               "group flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold w-full"
                             )}
@@ -270,13 +267,13 @@ export function AdminDashboardLayout({ session, children }) {
                       <li key={item.name}>
                         <Link
                           href={item.href}
-                          className={classNames(
+                          className={cn(
                             item.href === pathname && "bg-gray-50 text-greenDK",
                             "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK",
                           )}
                         >
                           <item.icon
-                            className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-greenDK")}
+                            className={cn("h-6 w-6 shrink-0", item.href === pathname && "text-greenDK")}
                             aria-hidden="true"
                           />
                           {item.name}
@@ -298,7 +295,7 @@ export function AdminDashboardLayout({ session, children }) {
                 <li className="mt-auto border-t border-gray-200 pt-4">
                   {/* <Link
                     href="/user/owner/edit"
-                    className={classNames(
+                    className={cn(
                       pathname === "/user/owner/edit" ? "bg-gray-50 text-greenDK" : "hover:text-greenDK hover:bg-gray-50",
                       "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm leading-normal font-semibold"
                     )}

@@ -1,4 +1,4 @@
-import { UserTypes } from "../../types/database/UserTypes";
+import { UserTypes } from "../../types/database/user-types";
 import { Database } from "@/types/database/schema";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { getProfileByUserId } from "./profile-service";
@@ -29,7 +29,10 @@ export async function getUserPropertyDocuments(params: { userId: string; propert
   return data;
 }
 
-export async function createPropertyDocuments(params: { userId: string; propertyDocuments: PropertiesDocuments["Insert"][] }) {
+export async function createPropertyDocuments(params: {
+  userId: string;
+  propertyDocuments: PropertiesDocuments["Insert"][];
+}) {
   if (!params.userId) {
     return console.warn("Unable to create property documents: Missing params");
   }
@@ -61,7 +64,10 @@ export async function createPropertyDocuments(params: { userId: string; property
   }
 }
 
-export async function updatePropertyDocuments(params: { userId: string; propertyDocuments: PropertiesDocuments["Update"] }) {
+export async function updatePropertyDocuments(params: {
+  userId: string;
+  propertyDocuments: PropertiesDocuments["Update"];
+}) {
   // console.log("updatePropertyDocuments: propertyDocuments", params.propertyDocuments);
 
   if (!params.userId) {

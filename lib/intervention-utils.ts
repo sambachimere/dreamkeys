@@ -8,7 +8,7 @@ import {
   WrenchScrewdriverIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { IncidentTypes } from "@/types/database/IncidentTypes";
+import { IncidentTypes } from "@/types/database/incident-types";
 import { Intervention, InterventionWithAllRelations } from "@/services/client/intervention-service";
 
 export function getIncidentIconByType(params: { incidentType: IncidentTypes }) {

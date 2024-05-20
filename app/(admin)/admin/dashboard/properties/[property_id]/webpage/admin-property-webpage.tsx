@@ -23,7 +23,7 @@ import { PropertyStates } from "@/types/database/owner-onboarding/property-state
 import { Lookup } from "@/types/lib/HERE/lookup";
 
 import { generatePropertySlug } from "@/lib/utils";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
@@ -172,7 +172,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
 
                       <div className="flex gap-2">
                         <button
-                          className={classNames(
+                          className={cn(
                             "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "1"
                               ? "border-greenDK text-greenDK"
@@ -184,7 +184,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           <p>studio</p>
                         </button>
                         <button
-                          className={classNames(
+                          className={cn(
                             "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "2"
                               ? "border-greenDK text-greenDK"
@@ -196,7 +196,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           <p>2</p>
                         </button>
                         <button
-                          className={classNames(
+                          className={cn(
                             "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "3"
                               ? "border-greenDK text-greenDK"
@@ -208,7 +208,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           <p>3</p>
                         </button>
                         <button
-                          className={classNames(
+                          className={cn(
                             "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "4"
                               ? "border-greenDK text-greenDK"
@@ -220,7 +220,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           <p>4</p>
                         </button>
                         <button
-                          className={classNames(
+                          className={cn(
                             "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData?.number_of_rooms === "5+"
                               ? "border-greenDK text-greenDK"
@@ -237,7 +237,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       <label className="font-semibold">Meublé?</label>
                       <div className="flex gap-2">
                         <button
-                          className={classNames(
+                          className={cn(
                             "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData.furnished === PropertyStates.FURNISHED
                               ? "border-greenDK text-greenDK"
@@ -251,7 +251,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           <p>Meublé</p>
                         </button>
                         <button
-                          className={classNames(
+                          className={cn(
                             "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
                             propertyData.furnished === PropertyStates.NOT_FURNISHED
                               ? "border-greenDK text-greenDK"
@@ -1790,7 +1790,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
               </a>
             ) : null}
             <button
-              className={classNames(
+              className={cn(
                 "w-full rounded-full bg-greenDK py-3 text-white",
                 propertyData?.published ? "bg-orangeDK text-white" : "bg-greenDK text-white",
               )}
@@ -1798,7 +1798,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
             >
               {propertyData?.published ? "Dépublier" : "Publier"}
             </button>
-            <button className={classNames("w-full rounded-full bg-greenDK py-3 text-white")} onClick={updateProperty}>
+            <button className={cn("w-full rounded-full bg-greenDK py-3 text-white")} onClick={updateProperty}>
               Mettre à jour
             </button>
           </Card>

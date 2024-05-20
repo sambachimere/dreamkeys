@@ -1,45 +1,38 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
+import Image from "next/image";
 
-import { StyledLink } from '@/components/ui/custom/styled-link';
+import { StyledLink } from "@/components/ui/custom/styled-link";
 
-import { classNames } from '@/lib/classNames';
+import Tenants from "@/public/images/tenants.webp";
+import PinkCircle from "@/public/icons/pink-circle.webp";
+import CartPro from "@/public/logos/carte-pro.png";
 
-import Tenants from '@/public/images/tenants.webp';
-import PinkCircle from '@/public/icons/pink-circle.webp';
-import CartPro from '@/public/logos/carte-pro.png';
+import { cn } from "@/lib/utils";
 
 export function ProvenSuccess() {
   return (
     <div className="relative space-y-5 overflow-hidden bg-[#F5F5F7] py-10 md:space-y-10 md:py-20">
       <div className="space-y-5 text-center text-blackDK lg:space-y-10">
         <h1 className="px-5 text-center text-2xl font-semibold leading-normal md:text-4xl lg:text-5xl">
-          DreamKeys un{' '}
-          <span className="rounded-xl border-2 border-black px-4">succès</span>{' '}
-          reconnu !
+          DreamKeys un <span className="rounded-xl border-2 border-black px-4">succès</span> reconnu !
         </h1>
         <h2 className="sm:text-md mx-auto max-w-5xl px-5 md:text-xl lg:text-2xl">
-          Dreamkeys a su séduire rapidement plus de 9 800 locataires en moins de
-          6 mois et 2300 propriétaires. Merci à vous pour cette confiance en
-          notre service.
+          Dreamkeys a su séduire rapidement plus de 9 800 locataires en moins de 6 mois et 2300 propriétaires. Merci à
+          vous pour cette confiance en notre service.
         </h2>
         <div className="flex items-center justify-center pb-5 lg:pb-20">
           <StyledLink
             href="/gestion-locative"
-            className={classNames(
-              'text-md flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center font-medium text-white hover:bg-pinkDK hover:text-white md:text-lg lg:text-xl',
+            className={cn(
+              "text-md flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center font-medium text-white hover:bg-pinkDK hover:text-white md:text-lg lg:text-xl",
             )}
             name="Je découvre les tarifs propriétaire"
           />
         </div>
 
         <div className="mx-auto grid gap-10 lg:grid-cols-2">
-          <Image
-            src={Tenants}
-            alt="Happy Tenants"
-            className="h-full w-full object-contain"
-          />
+          <Image src={Tenants} alt="Happy Tenants" className="h-full w-full object-contain" />
           <div>
             <div className="relative z-10 mx-5 flex h-full max-w-[620px] flex-col justify-between space-y-5 rounded-2xl bg-white p-5 shadow-lg sm:mx-auto md:space-y-5 md:p-10 lg:mx-0">
               <div className="flex items-center justify-between">
@@ -47,18 +40,12 @@ export function ProvenSuccess() {
                   Une agence <br /> immobilière agrée
                 </h2>
                 {/* <div className="h-20 w-20 border-2 border-blackDK"></div> */}
-                <Image
-                  src={CartPro}
-                  alt="Carte professionnelle logo"
-                  className="w-28 sm:w-32"
-                />
+                <Image src={CartPro} alt="Carte professionnelle logo" className="w-28 sm:w-32" />
               </div>
 
               <p className="md:text-md text-left xl:text-lg">
-                Dreamkeys est titulaire d'une carte professionnelle de gestion
-                délivrée par la Chambre du Commerce et d'Industrie de Paris
-                Île-de-France, et ses garanties financières sont assurées par
-                Galian.
+                Dreamkeys est titulaire d'une carte professionnelle de gestion délivrée par la Chambre du Commerce et
+                d'Industrie de Paris Île-de-France, et ses garanties financières sont assurées par Galian.
               </p>
 
               <div className="flex items-end justify-between gap-5">
@@ -95,16 +82,8 @@ export function ProvenSuccess() {
         </div>
       </div>
 
-      <Image
-        src={PinkCircle}
-        alt="Background Section Pink Circle"
-        className="absolute -left-[600px] -top-32"
-      />
-      <Image
-        src={PinkCircle}
-        alt="Background Section Pink Circle"
-        className="absolute -bottom-32 -right-[600px]"
-      />
+      <Image src={PinkCircle} alt="Background Section Pink Circle" className="absolute -left-[600px] -top-32" />
+      <Image src={PinkCircle} alt="Background Section Pink Circle" className="absolute -bottom-32 -right-[600px]" />
     </div>
   );
 }

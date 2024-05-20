@@ -17,9 +17,9 @@ import {
   getDocumentStatusCount,
   getPropertyDocumentsHighestStatus,
   getPropertyDocumentsStatusMap,
-} from "@/lib/PropertiesDocumentsUtils";
-import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
-import { classNames } from "@/lib/classNames";
+} from "@/lib/properties-documents-utils";
+import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
+import { cn } from "@/lib/utils";
 
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { validateMandateSignature } from "@/services/client/mandates-legacy-service";
@@ -329,10 +329,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
           <div className="flex items-center gap-7 overflow-x-scroll py-2">
             <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(1)}>
               <div
-                className={classNames(
-                  "rounded-full px-[14px] py-[5px] text-white",
-                  step === 1 ? "bg-greenDK" : "bg-grayDK",
-                )}
+                className={cn("rounded-full px-[14px] py-[5px] text-white", step === 1 ? "bg-greenDK" : "bg-grayDK")}
               >
                 1
               </div>
@@ -340,10 +337,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
             </div>
             <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(2)}>
               <div
-                className={classNames(
-                  "rounded-full px-[14px] py-[5px] text-white",
-                  step === 2 ? "bg-greenDK" : "bg-grayDK",
-                )}
+                className={cn("rounded-full px-[14px] py-[5px] text-white", step === 2 ? "bg-greenDK" : "bg-grayDK")}
               >
                 2
               </div>
@@ -351,10 +345,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
             </div>
             <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(3)}>
               <div
-                className={classNames(
-                  "rounded-full px-[14px] py-[5px] text-white",
-                  step === 3 ? "bg-greenDK" : "bg-grayDK",
-                )}
+                className={cn("rounded-full px-[14px] py-[5px] text-white", step === 3 ? "bg-greenDK" : "bg-grayDK")}
               >
                 3
               </div>
@@ -362,10 +353,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
             </div>
             <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(4)}>
               <div
-                className={classNames(
-                  "rounded-full px-[14px] py-[5px] text-white",
-                  step === 4 ? "bg-greenDK" : "bg-grayDK",
-                )}
+                className={cn("rounded-full px-[14px] py-[5px] text-white", step === 4 ? "bg-greenDK" : "bg-grayDK")}
               >
                 4
               </div>
@@ -374,10 +362,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
             <div>
               <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(5)}>
                 <div
-                  className={classNames(
-                    "rounded-full px-[14px] py-[5px] text-white",
-                    step === 5 ? "bg-greenDK" : "bg-grayDK",
-                  )}
+                  className={cn("rounded-full px-[14px] py-[5px] text-white", step === 5 ? "bg-greenDK" : "bg-grayDK")}
                 >
                   5
                 </div>

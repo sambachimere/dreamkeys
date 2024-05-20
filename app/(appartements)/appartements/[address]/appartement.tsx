@@ -13,7 +13,7 @@ import { AlternateFooter } from "@/components/views/website/alternate-footer";
 import { Applications, createApplication } from "@/services/client/application-service";
 import { toast } from "@/components/ui/use-toast";
 import Link from "next/link";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 import { cn, formatDateFromDbToInput } from "@/lib/utils";
 import { Session } from "@supabase/supabase-js";
 import {

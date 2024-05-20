@@ -5,7 +5,7 @@ import { TenantFiles } from "./tenant-files-service";
 import { Properties } from "./properties-service";
 import { Tenants } from "./tenant-service";
 import { Guarantors } from "./guarantor-service";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 
 export type Applications = Database["public"]["Tables"]["applications"];
 export type ApplicationWithProperties = Applications["Row"] & { properties: Properties["Row"] };

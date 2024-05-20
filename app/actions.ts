@@ -13,7 +13,7 @@ import { createClient } from '@/lib/supabase/server';
 import { getProfileByUserId } from '@/services/server/profile-service';
 import { AuthenticationStatuses } from '@/types/auth-types';
 import { getSession } from '@/services/server/auth-service';
-import { UserTypes } from '@/types/database/UserTypes';
+import { UserTypes } from '@/types/database/user-types';
 
 export async function signIn(prevState: string | undefined, formData: FormData) {
   const email = formData.get('email') as string;

@@ -1,4 +1,4 @@
-import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
+import { PropertyManagerTypes } from '@/lib/property-management-transfer-utils';
 import { SelectableCard } from '@/components/ui/custom/selectable-card-legacy';
 import { AgencyForm } from './agency-form';
 

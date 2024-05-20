@@ -14,11 +14,11 @@ import {
   updateInterventionById,
   uploadInterventionFiles,
 } from "@/services/client/intervention-service";
-import { useInterventionsStore } from "@/stores/InterventionsStore";
-import { IncidentTypes } from "@/types/database/IncidentTypes";
-import { MediaWithDescription, MediaWithDescriptionAndStatus } from "@/types/database/MediaWithDescription";
-import { getIncidentIconByType, trimInterventionRelations } from "@/lib/InterventionUtils";
-import { DocumentStatus } from "@/lib/PropertiesDocumentsUtils";
+import { useInterventionsStore } from "@/stores/interventions-store";
+import { IncidentTypes } from "@/types/database/incident-types";
+import { MediaWithDescription, MediaWithDescriptionAndStatus } from "@/types/database/media-with-description";
+import { getIncidentIconByType, trimInterventionRelations } from "@/lib/intervention-utils";
+import { DocumentStatus } from "@/lib/properties-documents-utils";
 import { ChevronLeftIcon } from "@heroicons/react/20/solid";
 import { MagnifyingGlassIcon, PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -29,14 +29,8 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import FsLightbox from "fslightbox-react";
 import { formatDate, fromIncidentTypeToText, isPdf } from "@/lib/utils";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { classNames } from "@/lib/classNames";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
 import { Payments } from "@/services/client/payments-service";
 import { Session } from "@supabase/supabase-js";
@@ -1299,7 +1293,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                 Refuser la facture
               </button> */}
               <Dialog open={showRejectDocumentModal} onOpenChange={setShowRejectDocumentModal}>
-                <DialogTrigger className={classNames("rounded-full bg-red-500 px-10 py-2 text-white")}>
+                <DialogTrigger className={cn("rounded-full bg-red-500 px-10 py-2 text-white")}>
                   Refuser la facture
                 </DialogTrigger>
                 <DialogContent>

@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { CircleOff, User, Folders } from 'lucide-react';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
-import { useTranslation } from 'react-i18next';
-import { useEffect } from 'react';
-import { cn } from '@/lib/utils';
+import { CircleOff, User, Folders } from "lucide-react";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
+import { useTranslation } from "react-i18next";
+import { useEffect } from "react";
+import { cn } from "@/lib/utils";
 
 const PROPERTY_MANAGERS = [
   { id: PropertyManagerTypes.NOBODY, SVG: CircleOff },
@@ -64,7 +64,7 @@ export function StepThree() {
             isSelected={currentProperty.property_manager_type === id}
           >
             <SVG
-              color={currentProperty.property_manager_type === id ? '#222222' : '#636373'}
+              color={currentProperty.property_manager_type === id ? "#222222" : "#636373"}
               width="100%"
               height="100%"
             />
@@ -82,14 +82,14 @@ function SelectableCard({ onClick, children, name, isSelected }) {
     <div
       onClick={onClick}
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-3 rounded-[24px] p-5 text-center sm:flex-col',
+        "flex cursor-pointer items-center justify-between gap-3 rounded-[24px] p-5 text-center sm:flex-col",
         isSelected
-          ? 'border-[2px] border-blackDK bg-[#F7F7F7] text-blackDK'
-          : 'border-[2px] border-[#A8A8A8] text-[#A8A8A8]',
+          ? "border-[2px] border-blackDK bg-[#F7F7F7] text-blackDK"
+          : "border-[2px] border-[#A8A8A8] text-[#A8A8A8]",
       )}
     >
       <div className="h-[40px] w-[40px] lg:h-[50px] lg:w-[50px]">{children}</div>
-      <p className="text-lg font-semibold xl:text-xl">{t('_ONBOARDING_PROPERTY_MANAGER_TYPES_' + name)}</p>
+      <p className="text-lg font-semibold xl:text-xl">{t("_ONBOARDING_PROPERTY_MANAGER_TYPES_" + name)}</p>
     </div>
   );
 }

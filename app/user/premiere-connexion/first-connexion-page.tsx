@@ -1,21 +1,21 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { Session } from '@supabase/supabase-js';
-import Image from 'next/image';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Session } from "@supabase/supabase-js";
+import Image from "next/image";
 
-import { SelectableCard } from '@/components/ui/custom/selectable-card-legacy';
-import { userTypesData, numOfPropertiesData } from '@/lib/onboarding/owner/owner-onboarding-const';
-import { UserTypes } from '@/types/database/UserTypes';
-import { NumOfProperties } from '@/types/database/owner-onboarding/num-of-properties';
-import { createProperties } from '@/services/client/properties-service';
-import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from '@/components/views/properties/create-property-form';
-import { Properties } from '@/services/client/properties-service';
-import { updateUserProfileByUserId } from '@/services/client/profile-service';
-import { useToast } from '@/components/ui/use-toast';
-import { GeoSearch } from '@/components/ui/custom/geo-search/geo-search';
-import { Lookup } from '@/types/lib/HERE/lookup';
+import { SelectableCard } from "@/components/ui/custom/selectable-card-legacy";
+import { userTypesData, numOfPropertiesData } from "@/lib/onboarding/owner/owner-onboarding-const";
+import { UserTypes } from "@/types/database/user-types";
+import { NumOfProperties } from "@/types/database/owner-onboarding/num-of-properties";
+import { createProperties } from "@/services/client/properties-service";
+import { INITIAL_CREATE_PROPERTY_FORM_VALUE } from "@/components/views/properties/create-property-form";
+import { Properties } from "@/services/client/properties-service";
+import { updateUserProfileByUserId } from "@/services/client/profile-service";
+import { useToast } from "@/components/ui/use-toast";
+import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
+import { Lookup } from "@/types/lib/HERE/lookup";
 
 // TODO dismiss legacy code
 
@@ -25,18 +25,14 @@ type FirstConnexionPageProps = {
   lastProfileMandate: any;
 };
 
-export function FirstConnexionPage({
-  session,
-  profile,
-  lastProfileMandate,
-}: FirstConnexionPageProps) {
+export function FirstConnexionPage({ session, profile, lastProfileMandate }: FirstConnexionPageProps) {
   const router = useRouter();
   const { toast } = useToast();
 
   const [userProfile, setUserProfile] = useState(profile);
   const [mandate, setMandate] = useState(lastProfileMandate);
 
-  const [property, setProperty] = useState<Properties['Insert']>({
+  const [property, setProperty] = useState<Properties["Insert"]>({
     ...INITIAL_CREATE_PROPERTY_FORM_VALUE,
   });
 
@@ -46,7 +42,7 @@ export function FirstConnexionPage({
 
   useEffect(() => {
     // console.log("first connexion session: ", session);
-    console.log('first connection userProfile: ', userProfile);
+    console.log("first connection userProfile: ", userProfile);
 
     setUserTypes((prevState) => {
       const newState = prevState.map((userType) => {
@@ -61,16 +57,16 @@ export function FirstConnexionPage({
   }, [userProfile]);
 
   useEffect(() => {
-    console.log('first connection mandate: ', mandate);
+    console.log("first connection mandate: ", mandate);
   }, [mandate]);
 
   useEffect(() => {
-    console.log('first connection property: ', property);
+    console.log("first connection property: ", property);
   }, [property]);
 
   function handleOnSelectableCardClick(cardType, cardId) {
     switch (cardType) {
-      case (cardType = 'userType'):
+      case (cardType = "userType"):
         setUserTypes((prevState) => {
           const newState = prevState.map((userType) => {
             if (userType.id === cardId) {
@@ -89,15 +85,14 @@ export function FirstConnexionPage({
 
           return newState;
         });
-      case (cardType = 'numOfProperties'):
+      case (cardType = "numOfProperties"):
         setNumOfProperties((prevState) => {
           const newState = prevState.map((item) => {
             if (item.id === cardId) {
               if (mandate) {
                 setMandate({
                   ...mandate,
-                  multiple_housings:
-                    item.name === NumOfProperties.ONE ? false : true,
+                  multiple_housings: item.name === NumOfProperties.ONE ? false : true,
                 });
               }
             }
@@ -131,7 +126,7 @@ export function FirstConnexionPage({
           },
         });
 
-        router.push('/user/owner/onboarding/your-property');
+        router.push("/user/owner/onboarding/your-property");
       } else {
         await updateUserProfileByUserId({
           userId: session?.user?.id,
@@ -142,19 +137,18 @@ export function FirstConnexionPage({
           },
         });
 
-        router.push('/user/tenant');
+        router.push("/user/tenant");
       }
 
       toast({
-        title: 'Profil mis à jour avec succès',
-        description: 'Vous allez être redirigé vers votre dashboard.',
+        title: "Profil mis à jour avec succès",
+        description: "Vous allez être redirigé vers votre dashboard.",
       });
     } catch (error) {
-      console.error('error updating the data: ', error);
+      console.error("error updating the data: ", error);
       toast({
-        title: 'Une erreur est survenue',
-        description:
-          'Veuillez réessayer ou nous contacter si le problème persiste.',
+        title: "Une erreur est survenue",
+        description: "Veuillez réessayer ou nous contacter si le problème persiste.",
       });
     }
   }
@@ -162,7 +156,7 @@ export function FirstConnexionPage({
   function handleLookupResult(lookupResult: Lookup) {
     if (!lookupResult?.position) return;
 
-    console.log('handleLookupResult', { lookupResult });
+    console.log("handleLookupResult", { lookupResult });
 
     setProperty((curr) => ({
       ...curr,
@@ -171,26 +165,16 @@ export function FirstConnexionPage({
     }));
   }
 
-  const displayNumberOfProperties = userTypes.find(
-    (item) => item.id === UserTypes.OWNER && item.selected,
-  );
+  const displayNumberOfProperties = userTypes.find((item) => item.id === UserTypes.OWNER && item.selected);
   function displayPropertyLocationInput() {
-    const owner = userTypes.find(
-      (item) => item.id === UserTypes.OWNER && item.selected,
-    );
-    const oneProperty = numOfProperties.find(
-      (item) => item.name === NumOfProperties.ONE && item.selected,
-    );
+    const owner = userTypes.find((item) => item.id === UserTypes.OWNER && item.selected);
+    const oneProperty = numOfProperties.find((item) => item.name === NumOfProperties.ONE && item.selected);
 
     return owner && oneProperty;
   }
   function displayMoreInfosInputs() {
-    const owner = userTypes.find(
-      (item) => item.id === UserTypes.OWNER && item.selected,
-    );
-    const multipleProperties = numOfProperties.find(
-      (item) => item.name === NumOfProperties.MULTIPLE && item.selected,
-    );
+    const owner = userTypes.find((item) => item.id === UserTypes.OWNER && item.selected);
+    const multipleProperties = numOfProperties.find((item) => item.name === NumOfProperties.MULTIPLE && item.selected);
 
     return owner && multipleProperties;
   }
@@ -201,30 +185,19 @@ export function FirstConnexionPage({
         <div>
           <div className="flex flex-col items-center gap-1 text-4xl">
             <p className="text-greenDK">Bienvenue chez</p>
-            <Image
-              src="/logos/logo.png"
-              width={250}
-              height={250}
-              alt="Logo DreamKeys"
-            />
+            <Image src="/logos/logo.png" width={250} height={250} alt="Logo DreamKeys" />
           </div>
-          <p className="text-center text-xl">
-            Nous vous accompagnons dans votre projet locatif.
-          </p>
+          <p className="text-center text-xl">Nous vous accompagnons dans votre projet locatif.</p>
         </div>
 
         <div className="flex flex-col gap-10 py-10">
           <div className="space-y-5">
-            <p className="font-semibold sm:leading-none">
-              Êtes-vous locataire ou propriétaire ?
-            </p>
+            <p className="font-semibold sm:leading-none">Êtes-vous locataire ou propriétaire ?</p>
             <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
               {userTypes.map((userType) => (
                 <SelectableCard
                   key={userType.id}
-                  handleOnCardClick={() =>
-                    handleOnSelectableCardClick('userType', userType.id)
-                  }
+                  handleOnCardClick={() => handleOnSelectableCardClick("userType", userType.id)}
                   name={userType.name}
                   selected={userType.selected}
                   SVGWidth={userType.SVGWidth}
@@ -237,16 +210,12 @@ export function FirstConnexionPage({
           </div>
           {displayNumberOfProperties && (
             <div className="space-y-5">
-              <p className="font-semibold sm:leading-none">
-                Possédez-vous plusieurs logements ?
-              </p>
+              <p className="font-semibold sm:leading-none">Possédez-vous plusieurs logements ?</p>
               <div className="grid gap-5 sm:grid-cols-2 sm:gap-10">
                 {numOfProperties.map((num) => (
                   <SelectableCard
                     key={num.id}
-                    handleOnCardClick={() =>
-                      handleOnSelectableCardClick('numOfProperties', num.id)
-                    }
+                    handleOnCardClick={() => handleOnSelectableCardClick("numOfProperties", num.id)}
                     name={num.name}
                     selected={num.selected}
                     SVGWidth={num.SVGWidth}
@@ -260,13 +229,8 @@ export function FirstConnexionPage({
           )}
           {displayPropertyLocationInput() && (
             <div className="space-y-5">
-              <p className="font-semibold sm:leading-none">
-                Où se situe votre logement ?
-              </p>
-              <GeoSearch
-                onLookupResult={handleLookupResult}
-                propertyAddres={property?.address}
-              />
+              <p className="font-semibold sm:leading-none">Où se situe votre logement ?</p>
+              <GeoSearch onLookupResult={handleLookupResult} propertyAddres={property?.address} />
               {/* <input
                 className="border w-full border-grayDK px-4 py-2 rounded-full"
                 placeholder="Adresse du logement"
@@ -280,11 +244,9 @@ export function FirstConnexionPage({
           {displayMoreInfosInputs() && (
             <>
               <div className="space-y-5">
-                <p className="font-semibold sm:leading-none">
-                  Que devons nous savoir sur vos logements à louer ?
-                </p>
+                <p className="font-semibold sm:leading-none">Que devons nous savoir sur vos logements à louer ?</p>
                 <textarea
-                  className="border-grayDK w-full rounded-[8px] border px-4 py-2"
+                  className="w-full rounded-[8px] border border-grayDK px-4 py-2"
                   placeholder="Parlez-nous de votre projet immobilier"
                   rows={3}
                   // onChange={(e) => setUserProfile({ ...userProfile, housings_infos: e.target.value })}
@@ -301,11 +263,9 @@ export function FirstConnexionPage({
                 />
               </div>
               <div className="space-y-5">
-                <p className="font-semibold sm:leading-none">
-                  Quand serez-vous joignable ?
-                </p>
+                <p className="font-semibold sm:leading-none">Quand serez-vous joignable ?</p>
                 <textarea
-                  className="border-grayDK w-full rounded-[8px] border px-4 py-2"
+                  className="w-full rounded-[8px] border border-grayDK px-4 py-2"
                   placeholder="Indiquez-nous vos disponibilités"
                   rows={3}
                   // onChange={(e) => setUserProfile({ ...userProfile, availability: e.target.value })}
@@ -325,10 +285,7 @@ export function FirstConnexionPage({
           )}
 
           <div className="text-right">
-            <button
-              onClick={handleOnConfirmClick}
-              className="bg-greenDK rounded-full px-5 py-2 text-xl text-white"
-            >
+            <button onClick={handleOnConfirmClick} className="rounded-full bg-greenDK px-5 py-2 text-xl text-white">
               Valider
             </button>
           </div>

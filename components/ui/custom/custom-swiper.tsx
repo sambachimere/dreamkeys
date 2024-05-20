@@ -3,7 +3,7 @@ import { v4 as uuidv4 } from "uuid";
 
 // import function to register Swiper custom elements
 import { register } from "swiper/element/bundle";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 
 // register Swiper custom elements
 register();
@@ -50,7 +50,7 @@ export function CustomSwiper({ imagesPath, className }: CustomSwiperProps) {
   return (
     <swiper-container //
       ref={swiperElRef}
-      class={classNames(className)}
+      class={cn(className)}
       navigation="true"
       style={{
         "--swiper-navigation-size": "25px",

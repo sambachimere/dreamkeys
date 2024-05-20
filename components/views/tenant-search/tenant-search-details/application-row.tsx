@@ -12,9 +12,9 @@ import { PlusIcon } from "@heroicons/react/20/solid";
 import { CalendarIcon, MedalIcon, MinusIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { MediaWithDescription } from "@/types/database/MediaWithDescription";
+import { MediaWithDescription } from "@/types/database/media-with-description";
 import { getTenantDocumentMediaFileSrc } from "@/services/client/tenant-service";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 import { useTenantSearchStore } from "@/stores/tenant-search/tenant-search-store";
 
 export type GroupedMediaWithDescription = {

@@ -1,4 +1,4 @@
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 
 export type ApplicationStatusesCountMap = {
   [ApplicationStatuses.CANCELED]: number;

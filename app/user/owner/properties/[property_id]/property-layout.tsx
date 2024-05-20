@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
 import { Cog6ToothIcon } from "@heroicons/react/24/outline";
 import { usePathname } from "next/navigation";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 
 export const PropertyLayout = ({ children, properties, property }) => {
   const pathname = usePathname();
@@ -52,7 +52,7 @@ export const PropertyLayout = ({ children, properties, property }) => {
         <div className="flex border-b">
           <Link
             href={`/user/owner/properties/${property?.property_id}`}
-            className={classNames(
+            className={cn(
               "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/user/owner/properties/${property.property_id}`
                 ? "border-greenDK text-greenDK"
@@ -63,7 +63,7 @@ export const PropertyLayout = ({ children, properties, property }) => {
           </Link>
           <Link
             href={`/user/owner/properties/${property.property_id}/supporting-documents`}
-            className={classNames(
+            className={cn(
               "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/user/owner/properties/${property.property_id}/supporting-documents`
                 ? "border-greenDK text-greenDK"
@@ -74,7 +74,7 @@ export const PropertyLayout = ({ children, properties, property }) => {
           </Link>
           <Link
             href={`/user/owner/properties/${property.property_id}/finances`}
-            className={classNames(
+            className={cn(
               "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/user/owner/properties/${property.property_id}/finances`
                 ? "border-greenDK text-greenDK"
@@ -85,7 +85,7 @@ export const PropertyLayout = ({ children, properties, property }) => {
           </Link>
           <Link
             href={`/user/owner/properties/${property.property_id}/documents`}
-            className={classNames(
+            className={cn(
               "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
               pathname === `/user/owner/properties/${property.property_id}/documents`
                 ? "border-greenDK text-greenDK"

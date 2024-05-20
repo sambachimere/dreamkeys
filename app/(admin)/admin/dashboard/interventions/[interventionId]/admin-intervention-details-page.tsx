@@ -53,9 +53,9 @@ import {
   deletePaymentAdmin,
 } from '@/services/client/payments-service';
 
-import { IncidentTypes } from '@/types/database/IncidentTypes';
-import { MediaWithDescription } from '@/types/database/MediaWithDescription';
-import { PaymentTypes } from '@/types/database/Payment';
+import { IncidentTypes } from '@/types/database/incident-types';
+import { MediaWithDescription } from '@/types/database/media-with-description';
+import { PaymentTypes } from '@/types/database/payment';
 
 import {
   formatDate,
@@ -66,10 +66,10 @@ import {
 import {
   getIncidentIconByType,
   trimInterventionRelations,
-} from '@/lib/InterventionUtils';
-import { DocumentStatus } from '@/lib/PropertiesDocumentsUtils';
+} from '@/lib/intervention-utils';
+import { DocumentStatus } from '@/lib/properties-documents-utils';
 
-import { useInterventionsStore } from '@/stores/InterventionsStore';
+import { useInterventionsStore } from '@/stores/interventions-store';
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {

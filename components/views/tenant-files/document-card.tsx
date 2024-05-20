@@ -1,10 +1,10 @@
-import { classNames } from '@/lib/classNames';
+import { cn } from "@/lib/utils";
 import {
   QuestionMarkCircleIcon,
   MinusIcon,
   ExclamationTriangleIcon,
   CloudArrowUpIcon,
-} from '@heroicons/react/24/outline';
+} from "@heroicons/react/24/outline";
 
 type DocumentCardProps = {
   children?: React.ReactNode;
@@ -12,14 +12,10 @@ type DocumentCardProps = {
 
 export function DocumentCard({ children }: DocumentCardProps) {
   return (
-    <div className="shadow-shadowDK mb-8 flex h-48 items-center justify-between gap-4 rounded-md p-4">
+    <div className="mb-8 flex h-48 items-center justify-between gap-4 rounded-md p-4 shadow-shadowDK">
       {/* documents preview */}
       <div className="flex h-full w-1/5 min-w-[150px] items-center justify-center">
-        <img
-          className="w-full"
-          src="/icons/identity_card.svg"
-          alt="identity-card"
-        />
+        <img className="w-full" src="/icons/identity_card.svg" alt="identity-card" />
       </div>
 
       {/* documents description */}
@@ -36,19 +32,19 @@ export function DocumentCard({ children }: DocumentCardProps) {
           </div>
         </div>
         <p className="text-md">
-          Carte d'identité <span className="text-pinkDK">(recto-verso)</span>{' '}
-          OU passeport <span className="text-pinkDK">(double page)</span> OU
-          permis de conduire <span className="text-pinkDK">(recto-verso)</span>{' '}
+          Carte d'identité <span className="text-pinkDK">(recto-verso)</span> OU passeport{" "}
+          <span className="text-pinkDK">(double page)</span> OU permis de conduire{" "}
+          <span className="text-pinkDK">(recto-verso)</span>{" "}
         </p>
       </div>
 
       {/* upload input */}
       <div className="flex h-full w-1/4 min-w-[180px] items-center justify-center">
-        <div className="hover:text-pinkDK flex w-full items-center justify-center text-gray-500">
+        <div className="flex w-full items-center justify-center text-gray-500 hover:text-pinkDK">
           <label
-            className={classNames(
-              'flex h-full w-full cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-gray-400 p-4 text-center text-gray-400',
-              'hover:border-pinkDK hover:text-pinkDK',
+            className={cn(
+              "flex h-full w-full cursor-pointer flex-col items-center justify-center rounded-lg border border-dashed border-gray-400 p-4 text-center text-gray-400",
+              "hover:border-pinkDK hover:text-pinkDK",
             )}
             htmlFor="documentName"
           >
@@ -57,8 +53,8 @@ export function DocumentCard({ children }: DocumentCardProps) {
           </label>
           <input
             style={{
-              visibility: 'hidden',
-              position: 'absolute',
+              visibility: "hidden",
+              position: "absolute",
             }}
             type="file"
             accept="image/*, application/pdf"

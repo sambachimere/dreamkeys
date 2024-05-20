@@ -19,9 +19,9 @@ import {
   getDocumentStatusCount,
   getPropertyDocumentsHighestStatus,
   getPropertyDocumentsStatusMap,
-} from "@/lib/PropertiesDocumentsUtils";
+} from "@/lib/properties-documents-utils";
 import { useRouter } from "next/navigation";
-import { PropertyManagerTypes } from "@/lib/PropertyManagementTransferUtils";
+import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
 import { Database } from "@/types/database/schema";
 
 export type PropertyGeneralProps = {

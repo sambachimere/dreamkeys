@@ -1,4 +1,4 @@
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { useEffect, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 
@@ -58,7 +58,7 @@ export function MultipleChoiceForm({
           return (
             <button
               key={`${_uuid.current}-${choice.value}`}
-              className={classNames(
+              className={cn(
                 "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-pinkDK",
                 _selectedValues.includes(choice.value) ? "border-pinkDK text-pinkDK" : "border-dashed border-gray-400",
               )}

@@ -2,7 +2,7 @@
 
 import { getPropertyMediaSrc, Properties } from "@/services/client/properties-service";
 import { PropertyFurnitures } from "@/types/database/Properties/PropertyFurnitures";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { initI18n } from "@/i18n/i18n";
 import { Icon, LatLngExpression } from "leaflet";
 import { useTranslation } from "react-i18next";
@@ -53,7 +53,7 @@ export type MarkerPropertyNoDetailsProps = {
 export function MarkerPropertyNoDetails({ property }: MarkerPropertyNoDetailsProps) {
   return (
     <div
-      className={classNames(
+      className={cn(
         "absolute left-0 top-0 flex h-[27px] w-fit -translate-x-1/2 -translate-y-full items-center justify-center p-2",
         "rounded bg-white text-lg text-pinkDK shadow-shadowDK",
       )}
@@ -75,14 +75,14 @@ export function MarkerPropertyDetails({ property, showPhotos = false }: MarkerPr
     <div className="h-fit">
       <div className="absolute bottom-4 left-0 flex h-[30px] w-[70px] -translate-x-1/2 -translate-y-full items-center justify-center">
         <div
-          className={classNames(
+          className={cn(
             showPhotos ? "h-[260px] w-[270px]" : "h-[85px] w-[270px]",
             "absolute bottom-0 left-1/2 -translate-x-1/2",
             "grid grid-rows-[2fr_1fr] overflow-hidden rounded-lg bg-white shadow-shadowDK",
           )}
         >
           {showPhotos && (
-            <div className={classNames(`flex aspect-[10/7] w-[270px]`)}>
+            <div className={cn(`flex aspect-[10/7] w-[270px]`)}>
               <CustomSwiper
                 className={`w-[270px]`}
                 imagesPath={property.property_photos.map((media: PropertyPhoto) => getPropertyMediaSrc(media))}

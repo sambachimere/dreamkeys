@@ -11,7 +11,6 @@ import { Separator } from "@/components/ui/custom/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { DatePicker } from "@/components/ui/custom/date-picker";
 
-import { useTenantOnboardingStore } from "@/stores/tenant-onboarding-store";
 import { useEffect, useMemo } from "react";
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";

@@ -49,7 +49,7 @@ import {
 } from "@/components/ui/custom/liens-rapides";
 import { SellPropertyModal } from "@/components/ui/custom/modals/sell-property-modal";
 
-import { useProfilesStore } from "@/stores/ProfilesStore";
+import { useProfilesStore } from "@/stores/profiles-store";
 import {
   LayoutSlideOverTabs,
   LayoutSlideOverSections,
@@ -59,16 +59,13 @@ import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { createClient } from "@/lib/supabase/client";
 
 import { Database } from "@/types/database/schema";
-import { UserTypes } from "@/types/database/UserTypes";
+import { UserTypes } from "@/types/database/user-types";
 
 import Logo from "@/public/logos/logo.png";
 import GiftIcon from "@/public/icons/gift.webp";
 import { OwnerSlideOver } from "@/components/views/owner/owner-slide-over";
 import { AvatarComp } from "@/components/ui/custom/avatar-comp";
-
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
+import { cn } from "@/lib/utils";
 
 export default function OwnerDashboardLayout({
   session,
@@ -288,11 +285,11 @@ export default function OwnerDashboardLayout({
                                 !userProfile?.onboarding_completed ? (
                                   <li key={item.name}>
                                     <button
-                                      className={classNames(
+                                      className={cn(
                                         "group flex w-full cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40 hover:bg-transparent hover:text-[#646464]",
                                       )}
                                     >
-                                      <item.icon className={classNames("h-6 w-6 shrink-0")} aria-hidden="true" />
+                                      <item.icon className={cn("h-6 w-6 shrink-0")} aria-hidden="true" />
                                       {item.name}
                                     </button>
                                   </li>
@@ -303,16 +300,13 @@ export default function OwnerDashboardLayout({
                                         router.push(item.href);
                                         setSidebarOpen(false);
                                       }}
-                                      className={classNames(
+                                      className={cn(
                                         item.href === pathname && "bg-white",
                                         "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
                                       )}
                                     >
                                       <item.icon
-                                        className={classNames(
-                                          "h-6 w-6 shrink-0",
-                                          item.href === pathname && "text-blackDK",
-                                        )}
+                                        className={cn("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
                                         aria-hidden="true"
                                       />
                                       {item.name}
@@ -336,7 +330,7 @@ export default function OwnerDashboardLayout({
                                     className="flex cursor-pointer items-center justify-between p-4 hover:bg-white"
                                   >
                                     <div
-                                      className={classNames(
+                                      className={cn(
                                         "group flex w-full items-center gap-x-4 rounded-md text-sm font-semibold leading-normal text-blackDK",
                                       )}
                                     >
@@ -368,7 +362,7 @@ export default function OwnerDashboardLayout({
                           <li className="mt-auto border-t-[0.5px] border-blackDK pt-4">
                             {!userProfile?.onboarding_completed ? (
                               <button
-                                className={classNames(
+                                className={cn(
                                   "group -mx-2 flex cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40",
                                 )}
                               >
@@ -381,7 +375,7 @@ export default function OwnerDashboardLayout({
                                   router.push("/user/owner/edit/notifications");
                                   setSidebarOpen(false);
                                 }}
-                                className={classNames(
+                                className={cn(
                                   pathname === "/user/owner/edit/notifications" ? "bg-white" : "hover:bg-white",
                                   "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
                                 )}
@@ -423,11 +417,11 @@ export default function OwnerDashboardLayout({
                         !userProfile?.onboarding_completed ? (
                           <li key={item.name}>
                             <button
-                              className={classNames(
+                              className={cn(
                                 "group flex cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-left text-sm font-semibold leading-normal opacity-40 hover:bg-transparent hover:text-[#646464]",
                               )}
                             >
-                              <item.icon className={classNames("h-6 w-6 shrink-0")} aria-hidden="true" />
+                              <item.icon className={cn("h-6 w-6 shrink-0")} aria-hidden="true" />
                               {item.name}
                             </button>
                           </li>
@@ -435,13 +429,13 @@ export default function OwnerDashboardLayout({
                           <li key={item.name}>
                             <Link
                               href={item.href}
-                              className={classNames(
+                              className={cn(
                                 item.href === pathname && "bg-white font-semibold text-blackDK",
                                 "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
                               )}
                             >
                               <item.icon
-                                className={classNames("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
+                                className={cn("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
                                 aria-hidden="true"
                               />
                               {item.name}
@@ -480,7 +474,7 @@ export default function OwnerDashboardLayout({
                   <li className="mt-auto border-t border-gray-200 pt-4">
                     {!userProfile?.onboarding_completed ? (
                       <button
-                        className={classNames(
+                        className={cn(
                           "group -mx-2 flex cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40",
                         )}
                       >
@@ -490,7 +484,7 @@ export default function OwnerDashboardLayout({
                     ) : (
                       <Link
                         href="/user/owner/edit/notifications/"
-                        className={classNames(
+                        className={cn(
                           pathname === "/user/owner/edit/notifications" ? "bg-white text-blackDK" : "hover:bg-white",
                           "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
                         )}
@@ -895,7 +889,7 @@ function CommercialExpert({ userPublishedPropertiesIds }) {
 
   return (
     <div
-      className={classNames(
+      className={cn(
         "flex items-center space-x-5 py-3 text-sm leading-6 ",
         userHasPublishedProperties ? "border-grayDK" : "border-l-4 border-t border-greenDK",
       )}
@@ -952,7 +946,7 @@ function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
 
   return (
     <div
-      className={classNames(
+      className={cn(
         "flex items-center space-x-5 py-3 text-sm leading-6 ",
         userHasPublishedAndNoRentedProperties ? "border-2 border-pinkDK" : "border-t border-grayDK",
       )}
@@ -1008,7 +1002,7 @@ function RentalManagementExpert({ userRentedPropertiesIds }) {
 
   return (
     <div
-      className={classNames(
+      className={cn(
         "flex items-center gap-5 p-4 text-sm leading-6",
         userHasRentedProperties ? "border-2 border-pinkDK" : "border-t border-grayDK",
       )}

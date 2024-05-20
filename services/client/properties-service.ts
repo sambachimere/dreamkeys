@@ -1,4 +1,4 @@
-import { UserTypes } from "../../types/database/UserTypes";
+import { UserTypes } from "../../types/database/user-types";
 import { Database } from "@/types/database/schema";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { createClient } from "@/lib/supabase/client";
@@ -11,7 +11,7 @@ import { PropertiesDocuments } from "./properties-documents-service";
 import { LatLngBounds } from "@/types/core/map/lat-lng-bounds";
 import { generatePropertySlug } from "@/lib/utils";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 import { PropertyPhoto } from "@/types/database/Properties/property-medias/PropertyPhoto";
 import { Mandates } from "@/services/client/mandate-service";
 

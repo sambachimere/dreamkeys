@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { SVGTenant } from "@/components/ui/custom/svgs/svg-icons";
 import Link from "next/link";
 import { UserIcon, PlusCircleIcon } from "@heroicons/react/24/solid";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 import { TenantFiles } from "@/services/client/tenant-files-service";
 import { Tenants } from "@/services/client/tenant-service";
@@ -37,7 +37,7 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
             </p>
           </Link>
         ) : (
-          <div className={classNames("mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK")}>
+          <div className={cn("mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK")}>
             <h2 className="text-md">
               Vous n'avez pas de candidatures en cours. Pour débuter votre recherche,{" "}
               <a
@@ -255,7 +255,7 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
 export function ConditionnalApplicationTextLegacy({ tenantFileIsComplete }) {
   return (
     <div
-      className={classNames(
+      className={cn(
         "mb-8 rounded-md border-l-8 p-4 shadow-shadowDK",
         `${tenantFileIsComplete ? "border-greenDK" : "border-pinkDK"}`,
       )}

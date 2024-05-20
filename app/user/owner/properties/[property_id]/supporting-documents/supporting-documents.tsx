@@ -22,9 +22,9 @@ import {
   getPropertyDocumentsStatusMap,
   DOCUMENT_STATUS_CRITICITY_MAP,
   DOCUMENT_FIELD_LABEL_MAP,
-} from "@/lib/PropertiesDocumentsUtils";
+} from "@/lib/properties-documents-utils";
 import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/lib/properties/properties-utils";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import {
   CheckCircleIcon,
@@ -429,11 +429,11 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
 
     return (
       // <div className={classNames("grid grid-cols-5 gap-4")}>
-      <div className={classNames("w-full flex justify-between gap-4 overflow-x-auto")}>
+      <div className={cn("flex w-full justify-between gap-4 overflow-x-auto")}>
         {_groupedDocumentsStatus.map((group, index) => (
           <div key={`grouped-document-status-${group.title}`} className="flex w-full min-w-28 flex-col sm:min-w-40">
             <div
-              className={classNames(
+              className={cn(
                 "flex w-full cursor-pointer justify-center rounded-md py-4 sm:px-5 md:px-10",
                 // isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
                 selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200",
@@ -841,7 +841,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         <div className="flex flex-col">
           <h2 className="mb-2 text-lg">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
           {displayDocumentStatus() ? (
-            <div className={classNames("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
+            <div className={cn("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
               <div className="min-w-4">
                 <_IconByDocumentStatus documentStatus={documentInfo.status} />
               </div>

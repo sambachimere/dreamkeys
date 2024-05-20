@@ -7,7 +7,7 @@ import {
   getUserPublishedPropertiesIds,
   getUserRentedPropertiesIds,
 } from "@/services/server/profile-service";
-import { UserTypes } from "@/types/database/UserTypes";
+import { UserTypes } from "@/types/database/user-types";
 
 export default async function Layout({ children }) {
   const session = await getSession();

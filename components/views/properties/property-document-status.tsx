@@ -8,7 +8,7 @@ import {
   getDocumentStatusCount,
   getPropertyDocumentsHighestStatus,
   DOCUMENT_STATUS_CRITICITY_MAP,
-} from "@/lib/PropertiesDocumentsUtils";
+} from "@/lib/properties-documents-utils";
 import { ExclamationCircleIcon, ClockIcon, XCircleIcon } from "@heroicons/react/24/outline";
 
 export type PropertyDocumentStatusProps = {

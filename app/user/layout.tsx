@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server';
 import { getProfileByUserId } from '@/services/server/profile-service';
-import { UserTypes } from '@/types/database/UserTypes';
+import { UserTypes } from '@/types/database/user-types';
 import { redirect } from 'next/navigation';
 
 export type UserLayoutProps = {

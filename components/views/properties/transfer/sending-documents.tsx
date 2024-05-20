@@ -2,8 +2,8 @@ import { useMemo, useState } from "react";
 import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 
 import { DocumentData, UploadDocumentMediaFile } from "./upload-document-media-file";
-import { DOCUMENTS_MEDIAS_STATIC_DATA } from "@/lib/PropertyManagementTransferUtils";
-import { MediaWithDescription, MediaWithDescriptionAndFile } from "@/types/database/MediaWithDescription";
+import { DOCUMENTS_MEDIAS_STATIC_DATA } from "@/lib/property-management-transfer-utils";
+import { MediaWithDescription, MediaWithDescriptionAndFile } from "@/types/database/media-with-description";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { Loader } from "@/components/ui/custom/loader/loader";
 import { getPropertyDocumentImageSrc } from "@/services/client/properties-documents-service";

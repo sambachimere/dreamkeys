@@ -1,12 +1,12 @@
-import { DocumentStatus } from '@/lib/PropertiesDocumentsUtils';
-import { classNames } from '@/lib/classNames';
-import { MinusSmallIcon } from '@heroicons/react/20/solid';
+import { DocumentStatus } from "@/lib/properties-documents-utils";
+import { MinusSmallIcon } from "@heroicons/react/20/solid";
 import {
   CheckCircleIcon,
   ExclamationCircleIcon,
   ClockIcon,
   ExclamationTriangleIcon,
-} from '@heroicons/react/24/outline';
+} from "@heroicons/react/24/outline";
+import { cn } from "@/lib/utils";
 
 export type StatusCardInput = {
   title: string;
@@ -21,11 +21,7 @@ export type StatusCardsProps = {
   statuses: StatusCardInput[];
   isPendingValid?: boolean;
 };
-export function StatusCards({
-  children,
-  statuses,
-  isPendingValid,
-}: StatusCardsProps) {
+export function StatusCards({ children, statuses, isPendingValid }: StatusCardsProps) {
   // console.log("StatusCards -> statuses", statuses);
   function isCurrentGroupValid(statusCardInput: StatusCardInput) {
     const isNotValid = statusCardInput.statuses.some((status) =>
@@ -42,11 +38,7 @@ export function StatusCards({
     return !isNotValid;
   }
 
-  const _IconByDocumentStatus = ({
-    documentStatus,
-  }: {
-    documentStatus: DocumentStatus;
-  }) => {
+  const _IconByDocumentStatus = ({ documentStatus }: { documentStatus: DocumentStatus }) => {
     switch (documentStatus) {
       case DocumentStatus.APPROVED:
         return <CheckCircleIcon className="w-6 text-green-500" />;
@@ -57,7 +49,7 @@ export function StatusCards({
       case DocumentStatus.REJECTED:
         return <ExclamationTriangleIcon className="w-6 text-red-500" />;
       case null:
-        return <MinusSmallIcon className="text-grayDK w-6" />;
+        return <MinusSmallIcon className="w-6 text-grayDK" />;
     }
   };
 
@@ -71,11 +63,9 @@ export function StatusCards({
       {statuses.map((statusGroup) => (
         <div className="flex flex-col" key={`status-${statusGroup.title}`}>
           <div
-            className={classNames(
-              'flex justify-center rounded-md px-10 py-4',
-              isCurrentGroupValid(statusGroup)
-                ? 'bg-greenDK text-white'
-                : 'bg-gray-200',
+            className={cn(
+              "flex justify-center rounded-md px-10 py-4",
+              isCurrentGroupValid(statusGroup) ? "bg-greenDK text-white" : "bg-gray-200",
             )}
           >
             <h2>{statusGroup.title}</h2>
@@ -84,10 +74,7 @@ export function StatusCards({
           <div className="flex flex-col p-2">
             {/* temp-error-type-fix? */}
             {statusGroup.statuses.map((status: any) => (
-              <div
-                className="flex items-center gap-2"
-                key={`${statusGroup.title}-${status.label}`}
-              >
+              <div className="flex items-center gap-2" key={`${statusGroup.title}-${status.label}`}>
                 <div className="min-w-6">
                   <_IconByDocumentStatus documentStatus={status.status} />
                 </div>

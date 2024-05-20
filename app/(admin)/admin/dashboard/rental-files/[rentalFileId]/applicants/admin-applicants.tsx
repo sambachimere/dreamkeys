@@ -13,7 +13,7 @@ import { AdminDossierLocatifCard } from "@/components/views/rental-files/admin/a
 import { deleteTenantById } from "@/services/client/tenant-service";
 import { deleteGuarantorById } from "@/services/client/guarantor-service";
 import { updateTenantFile } from "@/services/client/tenant-files-service";
-import { trimTenantFile } from "@/lib/TenantFileUtils";
+import { trimTenantFile } from "@/lib/tenant-file-utils";
 import { RentalCompositions } from "@/types/database/tenant-file/rental-compositions";
 import { useTranslation } from "react-i18next";
 

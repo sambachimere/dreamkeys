@@ -7,7 +7,7 @@ import { ClockIcon, CheckCircleIcon, ExclamationCircleIcon } from "@heroicons/re
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 
 export type PropertyCardProps = {
   property: any;

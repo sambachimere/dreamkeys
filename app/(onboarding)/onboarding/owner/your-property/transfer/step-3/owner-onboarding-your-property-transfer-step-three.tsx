@@ -7,7 +7,10 @@ import { BlackRadioGroup, BlackRadioGroupItem } from "@/components/ui/custom/bla
 import { Label } from "@/components/ui/label";
 
 import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
-import { AgencyMandateCancellationSteps, WhenToTerminateCurrentMandate } from "@/lib/PropertyManagementTransferUtils";
+import {
+  AgencyMandateCancellationSteps,
+  WhenToTerminateCurrentMandate,
+} from "@/lib/property-management-transfer-utils";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 

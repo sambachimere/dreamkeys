@@ -15,7 +15,7 @@ import {
 } from "@/services/client/properties-service";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { Loader } from "@/components/ui/custom/loader/loader";
@@ -349,7 +349,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
 
       <footer className="flex w-full flex-col items-start gap-4 pb-4 sm:flex-row sm:items-center sm:pb-0">
         <button
-          className={classNames(
+          className={cn(
             "flex items-center gap-2 rounded-full border border-greenDK bg-white p-2 text-greenDK",
             "group hover:bg-greenDK hover:text-white",
           )}
@@ -363,7 +363,7 @@ export function UpdatePropertyForm({ children, confirmCallback, cancelCallback, 
         </button>
 
         <button
-          className={classNames(
+          className={cn(
             "flex items-center gap-2 rounded-full border border-greenDK bg-white px-4 py-2 text-greenDK",
             "group hover:bg-greenDK hover:text-white",
           )}

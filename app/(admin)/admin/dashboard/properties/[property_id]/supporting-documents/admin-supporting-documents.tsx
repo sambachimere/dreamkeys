@@ -22,11 +22,18 @@ import {
   getPropertyDocumentImageSrc,
   updatePropertyDocumentsAdmin,
 } from "@/services/client/properties-documents-service";
-import { PropertiesWithAllRelations, getUserPropertiesByIdWithAllRelationsAdmin } from "@/services/client/properties-service";
+import {
+  PropertiesWithAllRelations,
+  getUserPropertiesByIdWithAllRelationsAdmin,
+} from "@/services/client/properties-service";
 
-import { DocumentStatus, getPropertyDocumentsStatusMap, DOCUMENT_FIELD_LABEL_MAP } from "@/lib/PropertiesDocumentsUtils";
+import {
+  DocumentStatus,
+  getPropertyDocumentsStatusMap,
+  DOCUMENT_FIELD_LABEL_MAP,
+} from "@/lib/properties-documents-utils";
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { isPdf } from "@/lib/utils";
 
 type DocumentInfo = {
@@ -251,11 +258,11 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
     });
 
     return (
-      <div className={classNames("flex justify-between gap-4 overflow-x-auto")}>
+      <div className={cn("flex justify-between gap-4 overflow-x-auto")}>
         {_groupedDocumentsStatus.map((group, index) => (
           <div key={`grouped-document-status-${group.title}`} className="flex w-full flex-col">
             <div
-              className={classNames(
+              className={cn(
                 "flex w-full cursor-pointer justify-center rounded-md px-10 py-4",
                 // isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
                 selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200",
@@ -432,7 +439,10 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         {/* File image */}
         {displayMissingDocumentPlaceholder() ? (
           <>
-            <div onClick={handleClick} className="flex flex-col items-center justify-center gap-2 rounded-md  border-2 p-4 ">
+            <div
+              onClick={handleClick}
+              className="flex flex-col items-center justify-center gap-2 rounded-md  border-2 p-4 "
+            >
               <ExclamationCircleIcon className="h-7 w-7 " />
               <span>Document manquant</span>
               <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
@@ -442,12 +452,15 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
           <div className="group relative flex h-full items-center justify-center overflow-hidden border">
             {documentInfo.path && isPdf(documentInfo.path) ? (
               <>
-                <iframe src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} title="PDF Viewer" />
+                <iframe
+                  src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })}
+                  title="PDF Viewer"
+                />
 
                 <Dialog>
                   <DialogTrigger asChild>
                     <div className="absolute left-0 top-0 flex h-full w-full cursor-pointer items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                      <MagnifyingGlassIcon className="group-hover:text-greenDK w-7 text-white" />
+                      <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
                     </div>
                   </DialogTrigger>
                   <DialogContent className="flex flex-col items-center md:max-w-fit">
@@ -461,12 +474,15 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
               </>
             ) : (
               <>
-                <img src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })} alt={documentName} />
+                <img
+                  src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })}
+                  alt={documentName}
+                />
                 <div
                   className="absolute left-0 top-0 flex h-full w-full cursor-pointer items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100"
                   onClick={() => toggleLightboxOnSlide(0)}
                 >
-                  <MagnifyingGlassIcon className="group-hover:text-greenDK w-7 text-white" />
+                  <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
                 </div>
               </>
             )}
@@ -481,7 +497,7 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         {/* File Details */}
         <div className="flex flex-col">
           <h2 className="mb-2 text-lg">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
-          <div className={classNames("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
+          <div className={cn("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
             <div className="min-w-6">
               <_IconByDocumentStatus documentStatus={documentInfo.status} />
             </div>
@@ -500,14 +516,16 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         {/* Validate Button */}
         <div className="hidden items-center justify-center sm:flex">
           <button
-            className={classNames(
-              "border-greenDK text-greenDK border px-4 py-2 text-xl",
+            className={cn(
+              "border border-greenDK px-4 py-2 text-xl text-greenDK",
               documentInfo.status === DocumentStatus.MISSING && "cursor-not-allowed opacity-50",
               documentInfo.status === DocumentStatus.APPROVED && "cursor-not-allowed opacity-50",
             )}
             onClick={handleValidateDocument}
             disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
-            aria-disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
+            aria-disabled={
+              documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED
+            }
           >
             Valider
           </button>
@@ -524,14 +542,16 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
 
         <div className="flex gap-5 sm:hidden">
           <button
-            className={classNames(
-              "border-greenDK text-greenDK border px-4 py-2 text-xl",
+            className={cn(
+              "border border-greenDK px-4 py-2 text-xl text-greenDK",
               documentInfo.status === DocumentStatus.MISSING && "cursor-not-allowed opacity-50",
               documentInfo.status === DocumentStatus.APPROVED && "cursor-not-allowed opacity-50",
             )}
             onClick={handleValidateDocument}
             disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
-            aria-disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
+            aria-disabled={
+              documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED
+            }
           >
             Valider
           </button>
@@ -550,10 +570,10 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
     <div className="mt-5 sm:mx-5">
       {/* Alert div if documents are missing or invalid */}
       {!propertyInfosStatus.documents && (
-        <div className="shadow-shadowDK mb-8 rounded-md border-l-8 border-orange-600 p-4">
+        <div className="mb-8 rounded-md border-l-8 border-orange-600 p-4 shadow-shadowDK">
           <h2 className="text-md">
-            Vos documents sont obligatoires pour la mise en location et la gestion de votre bien. Nous ne procédrons pas à la mise
-            en location sans ces documents
+            Vos documents sont obligatoires pour la mise en location et la gestion de votre bien. Nous ne procédrons pas
+            à la mise en location sans ces documents
           </h2>
         </div>
       )}
@@ -564,27 +584,37 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
       </div>
 
       {/* Tips div for documents updloads */}
-      <div className="border-greenDK shadow-shadowDK mb-8 rounded-md border-l-8 p-4">
-        <h2 className="text-greenDK mb-1 text-lg">Ajout des documents</h2>
+      <div className="mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK">
+        <h2 className="mb-1 text-lg text-greenDK">Ajout des documents</h2>
         <h3 className="text-md">
-          La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la taille de vos
-          documents, vous pouvez utilisez le service{" "}
-          <a rel="noopener" target="_blank" href="https://smallpdf.com/fr/compresser-pdf" className="text-greenDK underline">
+          La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la
+          taille de vos documents, vous pouvez utilisez le service{" "}
+          <a
+            rel="noopener"
+            target="_blank"
+            href="https://smallpdf.com/fr/compresser-pdf"
+            className="text-greenDK underline"
+          >
             smallpdf
           </a>{" "}
           ou{" "}
-          <a rel="noopener" target="_blank" href="https://www.ilovepdf.com/fr/compresser_pdf" className="text-greenDK underline">
+          <a
+            rel="noopener"
+            target="_blank"
+            href="https://www.ilovepdf.com/fr/compresser_pdf"
+            className="text-greenDK underline"
+          >
             ilovepdf
           </a>
           .
         </h3>
       </div>
 
-      <div className="shadow-shadowDK rounded-md">
+      <div className="rounded-md shadow-shadowDK">
         <header className="hidden grid-cols-[2fr_5fr_1fr_1fr] gap-8 border-b bg-gray-100 p-4 sm:grid">
           <h3>Fichier</h3>
           <h3>Détails</h3>
-          <h3 className="text-greenDK justify-self-center">Valider</h3>
+          <h3 className="justify-self-center text-greenDK">Valider</h3>
           <h3 className="justify-self-center text-red-500">Rejeter</h3>
         </header>
         <div className="flex flex-col">
@@ -639,13 +669,15 @@ export function RejectReasonDialog({ documentName, documentInfo, propertyData, r
   return (
     <Dialog open={showRejectPropertyDoumentModal} onOpenChange={setShowRejectPropertyDoumentModal}>
       <DialogTrigger
-        className={classNames(
+        className={cn(
           "border border-red-500 px-4 py-2 text-xl text-red-500",
           (documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED) &&
             "cursor-not-allowed opacity-50",
         )}
         disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED}
-        aria-disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED}
+        aria-disabled={
+          documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED
+        }
       >
         Rejeter
       </DialogTrigger>
@@ -661,9 +693,9 @@ export function RejectReasonDialog({ documentName, documentInfo, propertyData, r
             value={reason}
             placeholder="Raison du rejet"
             onChange={(e) => setReason(e.target.value)}
-            className="border-grayDK w-full rounded-full border"
+            className="w-full rounded-full border border-grayDK"
           />
-          <button onClick={handleRejectReason} className="bg-orangeDK rounded-full px-4 py-2 font-semibold text-white ">
+          <button onClick={handleRejectReason} className="rounded-full bg-orangeDK px-4 py-2 font-semibold text-white ">
             Envoyer
           </button>
         </div>

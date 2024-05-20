@@ -18,7 +18,7 @@ import { useToast } from "@/components/ui/use-toast";
 import { downloadTenantDocumentMediasFiles, updateTenantColumns } from "@/services/client/tenant-service";
 import { downloadGuarantorDocumentMediasFiles, updateGuarantorColumns } from "@/services/client/guarantor-service";
 
-import { classNames } from "@/lib/classNames";
+import { cn } from "@/lib/utils";
 import { isPdf } from "@/lib/utils";
 
 export function AdminApplicantDocumentMediaFile({
@@ -271,7 +271,7 @@ export function AdminApplicantDocumentMediaFile({
         </div>
         <div className="flex items-center gap-5 text-center">
           <button
-            className={classNames(
+            className={cn(
               "border border-greenDK px-4 py-2 text-xl text-greenDK",
               status && "cursor-not-allowed opacity-50",
               status === null && documents.length === 0 && "cursor-not-allowed opacity-50",
@@ -288,7 +288,7 @@ export function AdminApplicantDocumentMediaFile({
           <div className="flex items-center justify-center">
             <Dialog open={showRejectDocumentModal} onOpenChange={setShowRejectDocumentModal}>
               <DialogTrigger
-                className={classNames(
+                className={cn(
                   "border border-red-500 px-4 py-2 text-xl text-red-500",
                   ((status === null && documents.length === 0) || status === false) && "cursor-not-allowed opacity-50",
                 )}

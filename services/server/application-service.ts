@@ -4,11 +4,11 @@ import "server-only";
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/database/schema";
 import { Properties } from "@/services/server/properties-service";
-import { TenantFiles } from "@/services/server/tenantfile-service";
+import { TenantFiles } from "@/services/server/tenant-file-service";
 import { Profiles } from "@/services/server/profile-service";
 import { Tenants } from "@/services/server/tenant-service";
 import { Guarantors } from "@/services/client/guarantor-service";
-import { ApplicationStatuses } from "@/types/database/ApplicationStatuses";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 
 export type Applications = Database["public"]["Tables"]["applications"];
 export type ApplicationWithProperties = Applications["Row"] & { properties: Properties["Row"] };

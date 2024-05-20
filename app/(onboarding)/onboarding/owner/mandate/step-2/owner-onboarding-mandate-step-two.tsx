@@ -12,7 +12,7 @@ import { DreamKeysOffers, DreamKeysOffersLevels } from '@/types/database/dreamke
 import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
 import { cn } from '@/lib/utils';
 import { useEffect } from 'react';
-import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
+import { PropertyManagerTypes } from '@/lib/property-management-transfer-utils';
 import { getPropertyTAnnotation } from '@/lib/properties/properties-utils';
 
 export function OwnerOnboardingMandateStepTwo() {

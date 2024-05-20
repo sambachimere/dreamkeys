@@ -6,7 +6,7 @@ import { SelectableCard } from "@/components/ui/custom/selectable-card";
 import { BlackRadioGroup, BlackRadioGroupItem } from "@/components/ui/custom/black-radio-group";
 import { Label } from "@/components/ui/label";
 
-import { AgencyMandateCancellationSteps, WhenToTerminateCurrentMandate } from "@/lib/PropertyManagementTransferUtils";
+import { AgencyMandateCancellationSteps, WhenToTerminateCurrentMandate } from "@/lib/property-management-transfer-utils";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properties-store";

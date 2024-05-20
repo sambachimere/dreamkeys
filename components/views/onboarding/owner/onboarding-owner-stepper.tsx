@@ -1,6 +1,6 @@
 'use client';
 
-import { PropertyManagerTypes } from '@/lib/PropertyManagementTransferUtils';
+import { PropertyManagerTypes } from '@/lib/property-management-transfer-utils';
 import { computedStepIndex } from '@/lib/onboarding/onboarding-utils';
 import { cn } from '@/lib/utils';
 import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';

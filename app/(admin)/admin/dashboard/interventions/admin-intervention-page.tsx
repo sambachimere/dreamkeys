@@ -1,32 +1,24 @@
-'use client';
+"use client";
 
-import { Fragment, useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Fragment, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
-import { AdminInterventionCard } from '@/components/views/interventions/admin/admin-intervention-card';
-import { InterventionWithAllRelations } from '@/services/client/intervention-service';
-import { useInterventionsStore } from '@/stores/InterventionsStore';
-import { classNames } from '@/lib/classNames';
+import { AdminInterventionCard } from "@/components/views/interventions/admin/admin-intervention-card";
+import { InterventionWithAllRelations } from "@/services/client/intervention-service";
+import { useInterventionsStore } from "@/stores/interventions-store";
+import { cn } from "@/lib/utils";
 
 export const AdminInterventionPage = ({ session, allInterventions }) => {
   const t = useTranslation();
-  const [
-    userInterventions,
-    fetchUserInterventions,
-    isUserInterventionsLoading,
-  ] = useInterventionsStore((state) => [
+  const [userInterventions, fetchUserInterventions, isUserInterventionsLoading] = useInterventionsStore((state) => [
     state.userInterventions,
     state.fetchUserInterventions,
     state.isUserInterventionsLoading,
   ]);
 
-  const [interventionsByAdresses, setInterventionsByAdresses] = useState<
-    InterventionWithAllRelations[][]
-  >([]);
+  const [interventionsByAdresses, setInterventionsByAdresses] = useState<InterventionWithAllRelations[][]>([]);
 
-  const [interventions, setInterventions] = useState<
-    InterventionWithAllRelations[]
-  >([]);
+  const [interventions, setInterventions] = useState<InterventionWithAllRelations[]>([]);
 
   useEffect(() => {
     // Aggregate by adresse
@@ -43,25 +35,17 @@ export const AdminInterventionPage = ({ session, allInterventions }) => {
       {} as { [propertyId: string]: InterventionWithAllRelations[] },
     );
 
-    const _interventionsByAdresses = Object.entries(interventions).map(
-      ([propertyId, interventions]) => {
-        return interventions;
-      },
-    );
-
-    // Flatten to prevent double iteration later on
-    const _flattenInterventionsByAdresses = Object.entries(
-      interventions,
-    ).flatMap(([propertyId, interventions]) => {
+    const _interventionsByAdresses = Object.entries(interventions).map(([propertyId, interventions]) => {
       return interventions;
     });
 
-    setInterventions(
-      _flattenInterventionsByAdresses as InterventionWithAllRelations[],
-    );
-    setInterventionsByAdresses(
-      _interventionsByAdresses as InterventionWithAllRelations[][],
-    );
+    // Flatten to prevent double iteration later on
+    const _flattenInterventionsByAdresses = Object.entries(interventions).flatMap(([propertyId, interventions]) => {
+      return interventions;
+    });
+
+    setInterventions(_flattenInterventionsByAdresses as InterventionWithAllRelations[]);
+    setInterventionsByAdresses(_interventionsByAdresses as InterventionWithAllRelations[][]);
   }, [allInterventions]);
 
   return (
@@ -71,7 +55,7 @@ export const AdminInterventionPage = ({ session, allInterventions }) => {
       </header>
 
       {/* LIST INCIDENT BY ADRESSE */}
-      <div className={classNames('grid gap-4 sm:grid-cols-3 md:grid-cols-4')}>
+      <div className={cn("grid gap-4 sm:grid-cols-3 md:grid-cols-4")}>
         {interventionsByAdresses.map((interventions, interventionsIndex) => (
           <Fragment key={`${session?.user?.id}-${interventionsIndex}`}>
             {interventions.map((intervention, interventionIndex) => (

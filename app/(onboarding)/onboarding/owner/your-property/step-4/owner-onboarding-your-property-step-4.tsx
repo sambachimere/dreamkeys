@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import React, { useEffect, useState } from 'react';
-import * as SwitchPrimitives from '@radix-ui/react-switch';
+import React, { useEffect, useState } from "react";
+import * as SwitchPrimitives from "@radix-ui/react-switch";
 
-import { Home } from 'lucide-react';
-import { UserCircleIcon } from '@heroicons/react/24/outline';
+import { Home } from "lucide-react";
+import { UserCircleIcon } from "@heroicons/react/24/outline";
 
-import { Label } from '@/components/ui/label';
+import { Label } from "@/components/ui/label";
 
-import { TenantSearch } from '@/types/database/owner-onboarding/TenantSearch';
-import { cn } from '@/lib/utils';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
+import { TenantSearch } from "@/types/database/owner-onboarding/tenant-search";
+import { cn } from "@/lib/utils";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
 
 export function OwnerOnboardingYourPropertyStepFour() {
   const { currentProperty, setCurrentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
@@ -52,7 +52,7 @@ export function OwnerOnboardingYourPropertyStepFour() {
           isSelected={isSearchingForTenant}
           onClick={() => handleSelectedIsRented(false)}
         >
-          <Home color={isSearchingForTenant ? '#222222' : '#636373'} width="100%" height="100%" />
+          <Home color={isSearchingForTenant ? "#222222" : "#636373"} width="100%" height="100%" />
         </SelectableCard>
 
         <SelectableCard
@@ -61,7 +61,7 @@ export function OwnerOnboardingYourPropertyStepFour() {
           isSelected={!isSearchingForTenant}
           onClick={() => handleSelectedIsRented(true)}
         >
-          <UserCircleIcon color={!isSearchingForTenant ? '#222222' : '#636373'} width="100%" height="100%" />
+          <UserCircleIcon color={!isSearchingForTenant ? "#222222" : "#636373"} width="100%" height="100%" />
         </SelectableCard>
       </div>
 
@@ -80,10 +80,10 @@ function SelectableCard({ onClick, children, name, isSelected }) {
     <div
       onClick={onClick}
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-3 rounded-[24px] p-5 text-center sm:flex-row sm:text-left',
+        "flex cursor-pointer items-center justify-between gap-3 rounded-[24px] p-5 text-center sm:flex-row sm:text-left",
         isSelected
-          ? 'border-[2px] border-blackDK bg-[#F7F7F7] text-blackDK'
-          : 'border-[2px] border-[#A8A8A8] text-[#A8A8A8]',
+          ? "border-[2px] border-blackDK bg-[#F7F7F7] text-blackDK"
+          : "border-[2px] border-[#A8A8A8] text-[#A8A8A8]",
       )}
     >
       <p className="text-base font-semibold md:text-xl xl:text-2xl">{name}</p>
@@ -98,7 +98,7 @@ const Switch = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SwitchPrimitives.Root
     className={cn(
-      'peer inline-flex h-[24px] w-[44px] shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-[#00D54F] data-[state=unchecked]:bg-input',
+      "peer inline-flex h-[24px] w-[44px] shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 data-[state=checked]:bg-[#00D54F] data-[state=unchecked]:bg-input",
       className,
     )}
     {...props}
@@ -106,7 +106,7 @@ const Switch = React.forwardRef<
   >
     <SwitchPrimitives.Thumb
       className={cn(
-        'pointer-events-none block h-7 w-7 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-[2.6rem] data-[state=unchecked]:translate-x-0',
+        "pointer-events-none block h-7 w-7 rounded-full bg-background shadow-lg ring-0 transition-transform data-[state=checked]:translate-x-[2.6rem] data-[state=unchecked]:translate-x-0",
       )}
     />
   </SwitchPrimitives.Root>

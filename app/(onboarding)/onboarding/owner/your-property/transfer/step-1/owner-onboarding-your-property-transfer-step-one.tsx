@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { Label } from '@/components/ui/label';
-import { BlackRadioGroup, BlackRadioGroupItem } from '@/components/ui/custom/black-radio-group';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { WhenToContactPreviousAgency } from '@/lib/PropertyManagementTransferUtils';
-import { useEffect } from 'react';
+import { Label } from "@/components/ui/label";
+import { BlackRadioGroup, BlackRadioGroupItem } from "@/components/ui/custom/black-radio-group";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { WhenToContactPreviousAgency } from "@/lib/property-management-transfer-utils";
+import { useEffect } from "react";
 
 export function OwnerOnboardingYourPropertyTransferStepOne() {
   return (
