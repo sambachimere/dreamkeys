@@ -7,18 +7,22 @@ import MapPinIcon from "@/public/logos/dreamkeys-map-pin.svg";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { AvatarComp } from "@/components/ui/custom/avatar-comp";
-import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
 import toast from "react-hot-toast";
 import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
+import { createClient } from "@/lib/supabase/client";
 
 export type OnboardingTenantHeaderProps = {};
 export function OnboardingTenantHeader({}: OnboardingTenantHeaderProps) {
+  const supabase = createClient();
   const [_saveOnboardingData] = useOnboardingTenantStore((state) => [state.saveOnboardingData]);
 
   async function saveOnboardingData() {
     try {
       _saveOnboardingData();
       toast.success("Vos données ont été sauvegardées");
+
+      await supabase.auth.signOut();
+      window.location.href = "/";
     } catch (error) {
       console.error("[OnboardingTenantHeader] saveOnboardingData();  ERROR", error);
       toast.error("Une erreur est survenue lors de la sauvegarde de vos données");
