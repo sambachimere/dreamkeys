@@ -64,11 +64,12 @@ export function OwnerOnboardingProjectStepOne() {
         />
       </div>
 
-      {showDetails ? null : (
+      {/* TODO */}
+      {/* {showDetails ? null : (
         <p className="text-center text-base sm:text-xl">
           Selon nos analyses, un logement similaire est loué entre 977€ et 1221€ cc
         </p>
-      )}
+      )} */}
 
       {showDetails ? null : (
         <button

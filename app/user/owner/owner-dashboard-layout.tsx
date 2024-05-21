@@ -48,6 +48,7 @@ import {
   Compte,
 } from "@/components/ui/custom/liens-rapides";
 import { SellPropertyModal } from "@/components/ui/custom/modals/sell-property-modal";
+import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
 
 import { useProfilesStore } from "@/stores/profiles-store";
 import {
@@ -66,6 +67,7 @@ import GiftIcon from "@/public/icons/gift.webp";
 import { OwnerSlideOver } from "@/components/views/owner/owner-slide-over";
 import { AvatarComp } from "@/components/ui/custom/avatar-comp";
 import { cn } from "@/lib/utils";
+import { StyledLink } from "@/components/ui/custom/styled-link";
 
 export default function OwnerDashboardLayout({
   session,
@@ -73,7 +75,7 @@ export default function OwnerDashboardLayout({
   profile,
   userPublishedPropertiesIds,
   userRentedPropertiesIds,
-  godsons
+  godsons,
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -228,7 +230,7 @@ export default function OwnerDashboardLayout({
         openProfileTab={() => toggleTab(LayoutSlideOverTabs.PROFILE)}
       />
 
-      <OwnerSlideOver  userProfile={userProfile} godsons={godsons}/>
+      <OwnerSlideOver userProfile={userProfile} godsons={godsons} />
 
       <div>
         <div>
@@ -361,38 +363,22 @@ export default function OwnerDashboardLayout({
                           </li>
 
                           <li className="mt-auto border-t-[0.5px] border-blackDK pt-4">
-                            {!userProfile?.onboarding_completed ? (
-                              <button
-                                className={cn(
-                                  "group -mx-2 flex cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40",
-                                )}
-                              >
-                                <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
-                                Mes préférences
-                              </button>
-                            ) : (
-                              <div
-                                onClick={() => {
-                                  router.push("/user/owner/edit/notifications");
-                                  setSidebarOpen(false);
-                                }}
-                                className={cn(
-                                  pathname === "/user/owner/edit/notifications" ? "bg-white" : "hover:bg-white",
-                                  "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
-                                )}
-                              >
-                                <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
-                                Mes préférences
-                              </div>
-                            )}
-
-                            {/* TODO: delete after new logout button has been implement in the v2 sidebar */}
-                            {/* <button
-                              onClick={handleSignOut}
-                              className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
+                            <div
+                              onClick={() => {
+                                // TODO
+                                // router.push("/user/owner/edit/notifications");
+                                router.push("/user/owner/edit/account");
+                                setSidebarOpen(false);
+                              }}
+                              className={cn(
+                                pathname === "/user/owner/edit/notifications" ? "bg-white" : "hover:bg-white",
+                                "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
+                              )}
                             >
-                              Se déconnecter
-                            </button> */}
+                              <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
+                              {/* Mes préférences */}
+                              Mes informations
+                            </div>
                           </li>
                         </ul>
                       </nav>
@@ -473,34 +459,27 @@ export default function OwnerDashboardLayout({
                   </li>
 
                   <li className="mt-auto border-t border-gray-200 pt-4">
-                    {!userProfile?.onboarding_completed ? (
-                      <button
-                        className={cn(
-                          "group -mx-2 flex cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40",
-                        )}
-                      >
-                        <Cog6ToothIcon className="h-6 w-6 shrink-0 text-gray-400 " aria-hidden="true" />
-                        Mes préférences
-                      </button>
-                    ) : (
-                      <Link
-                        href="/user/owner/edit/notifications/"
-                        className={cn(
-                          pathname === "/user/owner/edit/notifications" ? "bg-white text-blackDK" : "hover:bg-white",
-                          "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
-                        )}
-                      >
-                        <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
-                        Mes préférences
-                      </Link>
-                    )}
-                    {/* TODO: delete if not needed anymore */}
-                    {/* <button
-                      onClick={handleSignOut}
-                      className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
+                    {/* TODO: "Mes préférences" should replace "Mes informations" */}
+                    {/* <Link
+                      href="/user/owner/edit/notifications/"
+                      className={cn(
+                        pathname === "/user/owner/edit/notifications" ? "bg-white text-blackDK" : "hover:bg-white",
+                        "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
+                      )}
                     >
-                      Se déconnecter
-                    </button> */}
+                      <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
+                      Mes préférences
+                    </Link> */}
+                    <Link
+                      href="/user/owner/edit/account/"
+                      className={cn(
+                        pathname === "/user/owner/edit/account" ? "bg-white text-blackDK" : "hover:bg-white",
+                        "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
+                      )}
+                    >
+                      <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
+                      Mes informations
+                    </Link>
                   </li>
                 </ul>
               </nav>
@@ -834,6 +813,8 @@ function DialogMyDedicatedContacts({ children }) {
 }
 
 function DialogGetMyGift() {
+  const [showContactModal, setShowContactModal] = useState(false);
+
   return (
     <ShadcnDialog>
       <DialogTrigger asChild>
@@ -842,12 +823,12 @@ function DialogGetMyGift() {
 
           <div className="flex flex-col text-center text-sm font-medium leading-tight">
             <p>Récupérer mon cadeau</p>
-            <p className="text-xs font-light">Expire dans 6 jours</p>
+            {/* <p className="text-xs font-light">Expire dans 6 jours</p> */}
           </div>
         </div>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
-        <DialogTitle className="text-center text-blackDK">Coming Soon</DialogTitle>
+        <DialogTitle className="text-center text-2xl underline">À venir!</DialogTitle>
         {/* <DialogHeader>
           <DialogDescription>Make changes to your profile here. Click save when you're done.</DialogDescription>
         </DialogHeader>
@@ -868,7 +849,16 @@ function DialogGetMyGift() {
         <DialogFooter>
           <Button type="submit">Save changes</Button>
         </DialogFooter> */}
+        <StyledLink
+          className="h-14 min-w-52 text-nowrap rounded-full bg-pinkDK text-sm font-bold text-white hover:bg-pinkDK hover:opacity-95 sm:min-w-fit sm:text-lg"
+          href="mailto:contact@dreamkeys.com"
+          name="Nous contacter"
+        />
       </DialogContent>
+      <ContactModal
+        openContactModal={showContactModal}
+        setOpenContactModal={() => setShowContactModal(!showContactModal)}
+      />
     </ShadcnDialog>
   );
 }

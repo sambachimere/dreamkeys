@@ -86,7 +86,7 @@ export function OwnerCreatePropertyFooter({}: OwnerCreatePropertyFooterProps) {
       return (
         <div className="left max-w-[30%]">
           <Button
-            className="rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:text-lg"
+            className="rounded-full bg-pinkDK px-6 text-sm font-bold text-white hover:bg-pinkDK sm:text-lg"
             onClick={handleContinue}
           >
             Commencer
@@ -120,11 +120,11 @@ export function OwnerCreatePropertyFooter({}: OwnerCreatePropertyFooterProps) {
         return (
           <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
             <Button
-              className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:text-lg"
+              className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold text-white hover:bg-pinkDK sm:text-lg"
               // disabled={!isValidForNextStep}
               onClick={handleContinue}
             >
-              Continuer
+              Suivant
             </Button>
           </div>
         );

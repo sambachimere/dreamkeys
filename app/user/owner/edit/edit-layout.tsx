@@ -25,7 +25,8 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
             >
               RIB et offres
             </Link>
-            <Link
+            {/* TODO */}
+            {/* <Link
               href="/user/owner/edit/notifications"
               className={cn(
                 "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
@@ -35,7 +36,7 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
               )}
             >
               Notifications
-            </Link>
+            </Link> */}
             <Link
               href="/user/owner/edit/account"
               className={cn(

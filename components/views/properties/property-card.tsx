@@ -257,7 +257,8 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                     <p className="font-semibold">Propriété en cours de création</p>
                   </div>
                   <div className="w-full">
-                    <Link href={profile.current_create_property_page}>
+                    {/* <Link href={profile.current_create_property_page}> */}
+                    <Link href={"/user/owner/properties/create"}>
                       <button className="w-full rounded-md bg-[#FF385D] px-4 py-2 text-lg font-semibold text-white">
                         Terminer la création{" "}
                       </button>
