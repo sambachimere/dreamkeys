@@ -1550,6 +1550,7 @@ export type Database = {
           sponsor_id: string
           sponsor_type: string
           treated: boolean
+          updated_at: string | null
           user_id: string
         }
         Insert: {
@@ -1560,6 +1561,7 @@ export type Database = {
           sponsor_id: string
           sponsor_type: string
           treated: boolean
+          updated_at?: string | null
           user_id: string
         }
         Update: {
@@ -1570,6 +1572,7 @@ export type Database = {
           sponsor_id?: string
           sponsor_type?: string
           treated?: boolean
+          updated_at?: string | null
           user_id?: string
         }
         Relationships: [

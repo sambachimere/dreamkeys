@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import Cautioneo from "@/public/logos/cautioneo.svg";
 import SmartGarant from "@/public/logos/smartgarant.webp";
 import Garantme from "@/public/logos/garantme.svg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { INITIAL_GUARANTOR, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
 import { GuarantorInformationsForm } from "@/components/views/tenant/forms/guarantor-informations-form";
 import { GuarantorTypes } from "@/types/database/guarantor/guarantor-types";
@@ -34,10 +34,55 @@ const PRIVATE_GUARANTORS: GuarantorInfos[] = [
 ];
 
 export function TenantOnboardingGuarantorsInformations() {
-  const { currentGuarantors, setCurrentGuarantors, selectedGuarantorIndex, setSelectedGuarantorIndex } =
-    useOnboardingTenantStore();
+  const {
+    currentGuarantors,
+    setCurrentGuarantors,
+    setSelectedGuarantorIndex,
+    showGuarantorList,
+    setShowGuarantorList,
+    setIsValidForNextStep,
+  } = useOnboardingTenantStore();
 
-  const [showGuarantorList, setShowGuarantorList] = useState<boolean>(false);
+  // const [showGuarantorList, setShowGuarantorList] = useState<boolean>(false);
+  useEffect(() => {
+    function _getIsValidForNextStep() {
+      let isValidForNextStep = true;
+
+      for (const guarantor of currentGuarantors) {
+        if (!guarantor.guarantor_type) {
+          return false;
+        }
+
+        if (
+          guarantor.guarantor_type === GuarantorTypes.PERSON &&
+          (!guarantor.firstname ||
+            !guarantor.email ||
+            !guarantor.salary ||
+            !guarantor.lastname ||
+            !guarantor.firstname ||
+            !guarantor.job_title ||
+            !guarantor.company_name ||
+            !guarantor.phone_number ||
+            !guarantor.job_start_date ||
+            !guarantor.professional_situation)
+        ) {
+          return false;
+        } else if (
+          guarantor.guarantor_type === GuarantorTypes.COMPANY &&
+          (!guarantor.email || //
+            !guarantor.company_name ||
+            !guarantor.phone_number ||
+            !guarantor.professional_situation)
+        ) {
+          return false;
+        }
+      }
+
+      return isValidForNextStep;
+    }
+
+    setIsValidForNextStep(_getIsValidForNextStep());
+  }, [currentGuarantors]);
 
   function handleAddNewGuarantor() {
     setCurrentGuarantors([
@@ -80,7 +125,7 @@ export function TenantOnboardingGuarantorsInformations() {
         </div>
       </div>
 
-      {/* <button onClick={() => setShowGuarantorList((curr) => !curr)}>Show list</button> */}
+      <button onClick={() => setShowGuarantorList(!showGuarantorList)}>Show list</button>
 
       {showGuarantorList ? (
         <div className="w-full space-y-10 ">
