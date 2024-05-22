@@ -367,7 +367,7 @@ export function GestionLocativePage() {
                           <Image src={TrustpilotStars} alt="Trustpilot star" className="w-32 lg:w-52" />
                         </div>
                       </div>
-                      <div className="space-y-5 text-justify lg:text-xl xl:space-y-10 xl:text-2xl">
+                      <div className="space-y-5 text-justify text-sm lg:text-xl xl:space-y-10 xl:text-2xl">
                         <p>
                           DreamKeys a très rapidement envoyé un photographe ainsi qu'une personne pour les bilans
                           énergétiques. Tout s'est fait en quelques jours avant notre départ en vacances. Ils ont trouvé

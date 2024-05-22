@@ -13,8 +13,7 @@ export function ApplicationExplaination({ ownerTabIsActive, setOwnerTabIsActive 
     <div className="space-y-10 bg-[#F7F7F7] px-5 py-10 md:py-20">
       <div className="pb-5 md:pb-10">
         <div className="space-y-2 text-center text-2xl font-semibold text-blackDK md:text-4xl lg:text-5xl">
-          <h2>Découvrez une nouvelle façon de</h2>
-          <h2>louer votre appartement</h2>
+          Découvrez une nouvelle façon de <br className="hidden md:block" /> louer votre appartement
         </div>
       </div>
 

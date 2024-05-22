@@ -64,7 +64,7 @@ export function OwnerOnboardingProjectStepOne() {
         />
       </div>
 
-      {/* TODO */}
+      {/* TODO ? */}
       {/* {showDetails ? null : (
         <p className="text-center text-base sm:text-xl">
           Selon nos analyses, un logement similaire est loué entre 977€ et 1221€ cc

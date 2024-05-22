@@ -99,7 +99,7 @@ export function BankDetailsAndSubscriptions({ session, profile, signedMandatesWi
               <p className="text-xl text-greenDK">Notre devoir de conseil</p>
               <p className="text-xl text-greenDK">Situation économique et augmentation des impayés locataires</p>
             </div>
-            <p>
+            <p className="text-sm">
               Dans cette période économique marquée par une forte inflation, le nombre d'impayés augmente rapidement,
               atteignant même 10% dans le parc social. Pour sécuriser vos revenus, nous vous conseillons de souscrire à
               notre assurance loyer impayé - également possible en cours de bail.
