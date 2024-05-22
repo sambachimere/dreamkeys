@@ -1,14 +1,8 @@
-import Image from 'next/image';
-import TrustpilotStars from '@/public/logos/trustpilot-stars.svg';
-import DreamKeysGreyLogo from '@/public/logos/grey-dreamkeys.svg';
-import TenantTestimonial from '@/public/images/tenant-testimonial.png';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from '@/components/ui/carousel';
+import Image from "next/image";
+import TrustpilotStars from "@/public/logos/trustpilot-stars.svg";
+import DreamKeysGreyLogo from "@/public/logos/grey-dreamkeys.svg";
+import TenantTestimonial from "@/public/images/tenant-testimonial.png";
+import { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext } from "@/components/ui/carousel";
 
 export type CustomerReviewProps = {
   children?: React.ReactNode;
@@ -30,27 +24,17 @@ export function CustomerReview({ children }: CustomerReviewProps) {
                 <div className="grid gap-10 p-5 sm:gap-20 sm:p-10 sm:pb-20 md:grid-cols-2 lg:grid-cols-3">
                   <div className="lg:col-span-2">
                     <div className="flex items-center justify-between">
-                      <h1 className="h-20 text-[150px] leading-none text-[#C2C2C2] lg:h-40 lg:text-[250px]">
-                        “
-                      </h1>
+                      <h1 className="h-20 text-[150px] leading-none text-[#C2C2C2] lg:h-40 lg:text-[250px]">“</h1>
                       <div>
-                        <Image
-                          src={TrustpilotStars}
-                          alt="Trustpilot star"
-                          className="w-32 lg:w-52"
-                        />
+                        <Image src={TrustpilotStars} alt="Trustpilot star" className="w-32 lg:w-52" />
                       </div>
                     </div>
-                    <div className="space-y-5 text-justify lg:text-xl xl:space-y-10 xl:text-2xl">
+                    <div className="space-y-5 text-justify text-sm lg:text-xl xl:space-y-10 xl:text-2xl">
+                      <p>Un appartement identique à celui de la visite virtuelle.</p>
                       <p>
-                        Un appartement identique à celui de la visite virtuelle.
-                      </p>
-                      <p>
-                        Avant lorsque je passais par des agence classiques, je
-                        me retrouvais à visiter des logements qui ne ressemblait
-                        jamais à l'annonce à cause des photos prises en grand
-                        angle. Avec dreamkeys l'experience est differente et
-                        immersive
+                        Avant lorsque je passais par des agence classiques, je me retrouvais à visiter des logements qui
+                        ne ressemblait jamais à l'annonce à cause des photos prises en grand angle. Avec dreamkeys
+                        l'experience est differente et immersive
                       </p>
                     </div>
                     <div className="mt-10 flex items-center justify-between gap-5 md:mt-20">
@@ -59,22 +43,14 @@ export function CustomerReview({ children }: CustomerReviewProps) {
                         <p>Retour expérience locataire</p>
                       </div>
                       <div>
-                        <Image
-                          src={DreamKeysGreyLogo}
-                          alt="DreamKeys grey logo"
-                          className="w-28"
-                        />
+                        <Image src={DreamKeysGreyLogo} alt="DreamKeys grey logo" className="w-28" />
                       </div>
                     </div>
                   </div>
 
                   <div className="relative mx-3">
                     <CarouselPrevious className="-left-5" />
-                    <Image
-                      src={TenantTestimonial}
-                      alt="DreamKeys grey logo"
-                      className="mx-auto rounded-2xl"
-                    />
+                    <Image src={TenantTestimonial} alt="DreamKeys grey logo" className="mx-auto rounded-2xl" />
                     <CarouselNext className="-right-5" />
                   </div>
                 </div>

@@ -232,7 +232,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
 
   return (
     <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
-      <div className="border-b py-8">
+      <div className="border-b py-4 md:py-8">
         <div className="space-y-4 px-8">
           <span className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-[#FFD6E4]">
             <span className="text-xl font-semibold leading-none text-blackDK sm:text-2xl md:text-3xl lg:text-4xl">
@@ -260,7 +260,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
               className="flex w-full items-center justify-between border-b px-8 py-6"
             >
               <p>Mon offre</p>
-              <Image src={MenuIcon} alt="Menu Icon" className="w-[30px]" />
+              <Image src={MenuIcon} alt="Menu Icon" className="w-[30px] p-0.5" />
             </Link>
             {/* </div> */}
             <button
@@ -268,24 +268,22 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
               onClick={onShowSponsorshipPageClick}
             >
               <p>Parrainer un ami</p>
-              <Image src={SponsorshipIcon} alt="Sponsorship Icon" className="w-[40px]" />
+              <Image src={SponsorshipIcon} alt="Sponsorship Icon" className="w-[40px] p-0.5" />
             </button>
             <Link
               href="/user/owner/edit/account"
               className="flex w-full items-center justify-between border-b px-8 py-6"
             >
               <p>Profil</p>
-              <Image src={ProfilIcon} alt="Profil Icon" className="w-[33px]" />
+              <Image src={ProfilIcon} alt="Profil Icon" className="w-[30px]" />
             </Link>
           </div>
         </div>
 
-        <div className="mx-auto">
+        <div className="mx-auto py-6">
           <Link
-            // TODO:
-            // href={userProfile.current_create_property_page}
-            href="#"
-            className="rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
+            href="/user/owner/properties/create/your-property/step-1"
+            className="inline-block rounded-full bg-pinkDK px-6 py-2 text-center text-lg font-semibold text-white lg:text-xl"
           >
             Ajouter un logement
           </Link>

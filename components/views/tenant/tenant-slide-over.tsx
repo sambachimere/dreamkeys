@@ -232,7 +232,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
 
   return (
     <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
-      <div className="border-b py-8">
+      <div className="border-b py-4 md:py-8">
         <div className="space-y-4 px-8">
           <span className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-[#FFD6E4]">
             <span className="text-xl font-semibold leading-none text-blackDK sm:text-2xl md:text-3xl lg:text-4xl">
@@ -258,7 +258,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
             </div>
             <Link href="/user/tenant/partners" className="flex w-full items-center justify-between border-b px-8 py-6">
               <p>Nos partenaires</p>
-              <Image src={MenuIcon} alt="Menu Icon" className="w-[30px]" />
+              <Image src={MenuIcon} alt="Menu Icon" className="w-[30px] p-0.5" />
             </Link>
             {/* </div> */}
             <button
@@ -266,11 +266,11 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
               onClick={onShowSponsorshipPageClick}
             >
               <p>Mon parrainage</p>
-              <Image src={SponsorshipIcon} alt="Sponsorship Icon" className="w-[40px]" />
+              <Image src={SponsorshipIcon} alt="Sponsorship Icon" className="w-[40px] p-0.5" />
             </button>
             <Link href="/user/tenant/edit" className="flex w-full items-center justify-between border-b px-8 py-6">
               <p>Mon Profil</p>
-              <Image src={ProfilIcon} alt="Profil Icon" className="w-[33px]" />
+              <Image src={ProfilIcon} alt="Profil Icon" className="w-[30px]" />
             </Link>
           </div>
         </div>

@@ -2,10 +2,8 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 import { SignInForm } from "@/components/ui/custom/forms/auth/sign-in-form";
-import { AvatarComp } from "@/components/ui/custom/avatar-comp";
+import { QuestionButton } from "@/components/ui/custom/buttons/question-button";
 
 import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
 import AppartmentSearchOnMobile from "@/public/images/appartment-search-on-mobile.svg";
@@ -33,19 +31,7 @@ export default function AuthenticationPage({ searchParams }: { searchParams: { m
         <div className="relative hidden h-full flex-col bg-white p-10 text-blackDK dark:border-r lg:flex">
           <div className="flex items-center justify-end gap-4">
             <div className="flex items-center space-x-4">
-              <Button
-                className={cn(
-                  "text-md hidden items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B] sm:flex xl:text-lg",
-                )}
-              >
-                <AvatarComp
-                  classnames="h-9 w-9 text-white text-sm"
-                  avatarImage="/images/stephanie.webp"
-                  avatarFallbackClassnames="bg-pinkDK"
-                  initials="S"
-                />
-                <p>Des questions ?</p>
-              </Button>
+              <QuestionButton />
             </div>
           </div>
           <Image src={AppartmentSearchOnMobile} alt="Auth Image" className="mx-auto my-auto w-full xl:p-24" />

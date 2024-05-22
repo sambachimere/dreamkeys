@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Link } from "lucide-react";
+import Link from "next/link";
+
 import { cn } from "@/lib/utils";
 import { StyledLink } from "@/components/ui/custom/styled-link";
 import { GuidedTourVideo } from "@/components/ui/custom/website/guided-tour-video";
@@ -63,7 +64,7 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
                 <div>
                   <Link
                     href="/appartements/location-rue-de-la-paix-75002-paris-meuble-29"
-                    className="text-center text-sm font-semibold text-darkBlueDK underline md:text-lg "
+                    className="text-center text-sm font-semibold text-darkBlueDK underline md:text-lg"
                   >
                     Voir l'exemple d'une visite guidée
                   </Link>

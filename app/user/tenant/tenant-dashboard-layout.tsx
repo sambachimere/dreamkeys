@@ -62,10 +62,6 @@ const navigation = [
   },
 ];
 
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
-
 export function TenantDashboardLayout({ children, session, applications, lastValidatedApplication, godsons }) {
   const { toggleTenantTab } = useLayoutSlideOverStore();
   const router = useRouter();
@@ -235,24 +231,12 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                                         router.push(item.href);
                                         setSidebarOpen(false);
                                       }}
-                                      // TODO: delete if not needed anymore
-                                      // className={cn(
-                                      //   item.href === pathname
-                                      //     ? "bg-gray-50 text-greenDK"
-                                      //     : "hover:bg-gray-50 hover:text-greenDK",
-                                      //   "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold  leading-normal",
-                                      // )}
                                       className={cn(
                                         item.href === pathname && "bg-white",
                                         "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
                                       )}
                                     >
                                       <item.icon
-                                        // TODO: delete if not needed anymore
-                                        // className={cn(
-                                        //   item.href === pathname ? "text-greenDK" : "text-gray-400 group-hover:text-greenDK",
-                                        //   "h-6 w-6 shrink-0",
-                                        // )}
                                         className={cn("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
                                         aria-hidden="true"
                                       />
@@ -282,21 +266,9 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                                 pathname === "/user/tenant/edit" ? "bg-white" : ""
                               } border-top group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK`}
                             >
-                              <Cog6ToothIcon
-                                // className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
-                                className="h-6 w-6 shrink-0 text-blackDK "
-                                aria-hidden="true"
-                              />
-                              Mes préférences
+                              <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK " aria-hidden="true" />
+                              Mes informations
                             </div>
-
-                            {/* TODO: delete after new logout button has been implement in the v2 slide-over */}
-                            {/* <button
-                              className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
-                              onClick={handleSignOut}
-                            >
-                              Se déconnecter
-                            </button> */}
                           </li>
                         </ul>
                       </nav>
@@ -309,7 +281,6 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
           {/* Static sidebar for desktop */}
           <div className="hidden lg:fixed lg:inset-y-0 lg:z-30 lg:flex lg:w-60 lg:flex-col">
             {/* Sidebar component, swap this element with another sidebar if you like */}
-            {/* <div className="flex grow flex-col gap-y-5 overflow-y-auto border-r border-gray-200 bg-white px-6 pb-4 pt-2"> */}
             <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-[#F7F7F7] px-6 pb-4 pt-2">
               <Link href="/" className="flex h-16 shrink-0 items-center">
                 <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
@@ -344,56 +315,20 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                             </Link>
                           </li>
                         ))}
-                      {/* <li className="border-t-[0.5px] border-blackDK">
-                        {!userProfile?.onboarding_completed ? (
-                          <button className="group flex w-full cursor-not-allowed items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal opacity-40 hover:bg-transparent">
-                            <Bars3Icon className="h-6 w-6 shrink-0 " aria-hidden="true" />
-                            Menu
-                          </button>
-                        ) : (
-                          <div
-                            className="flex cursor-pointer items-center justify-between p-4 hover:bg-white"
-                            onClick={() => setMenuOpen(!menuOpen)}
-                          >
-                            <div className="group flex w-full items-center gap-x-4 rounded-md text-sm font-semibold leading-normal text-blackDK hover:bg-white hover:text-blackDK">
-                              <Bars3Icon className="h-6 w-6 shrink-0 text-blackDK group-hover:text-blackDK" aria-hidden="true" />
-                              Menu
-                            </div>
-                            <ChevronRightIcon
-                              className="h-4 w-4 shrink-0 text-[#C2C2C2] group-hover:text-[#C2C2C2]"
-                              aria-hidden="true"
-                            />
-                          </div>
-                        )}
-                      </li> */}
                     </ul>
                   </li>
 
                   <li className="mt-auto border-t border-gray-200 pt-4">
                     <Link
                       href="/user/tenant/edit"
-                      // className={`${
-                      //   pathname === "/user/tenant/edit" ? "bg-gray-50 text-greenDK" : ""
-                      // } border-top group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK`}
                       className={cn(
-                        pathname === "/user/owner/edit/notifications" ? "bg-white text-blackDK" : "hover:bg-white",
+                        pathname === "/user/tenant/edit" ? "bg-white text-blackDK" : "hover:bg-white",
                         "group -mx-2 flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK",
                       )}
                     >
-                      <Cog6ToothIcon
-                        // className="h-6 w-6 shrink-0 text-gray-400 group-hover:text-greenDK"
-                        className="h-6 w-6 shrink-0 text-blackDK"
-                        aria-hidden="true"
-                      />
-                      Mes préférences
+                      <Cog6ToothIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
+                      Mes informations
                     </Link>
-                    {/* TODO: delete if not needed anymore */}
-                    {/* <button
-                      className="group -mx-2 flex gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal hover:bg-gray-50 hover:text-greenDK"
-                      onClick={handleSignOut}
-                    >
-                      Se déconnecter
-                    </button> */}
                   </li>
                 </ul>
               </nav>
@@ -452,13 +387,6 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
             <DialogHeader className="text-greenDK">
               <DialogTitle className="text-center text-xl">Bienvenue sur votre dashboard locataire</DialogTitle>
             </DialogHeader>
-            <div className="text-center">
-              {/* <p>
-              Lorem ipsum dolor sit amet consectetur adipisicing elit. Adipisci quo necessitatibus voluptates, amet dignissimos
-              cupiditate numquam illo fugit distinctio sint quod, atque animi! Voluptate id repellendus tempora cupiditate
-              voluptatum voluptatibus.
-            </p> */}
-            </div>
             <DialogFooter>
               <Button type="submit" onClick={() => setFirstVisitDialog(false)} className="rounded-full">
                 Poursuivre

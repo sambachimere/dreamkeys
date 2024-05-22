@@ -2,12 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import toast from "react-hot-toast";
 
 import MapPinIcon from "@/public/logos/dreamkeys-map-pin.svg";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { AvatarComp } from "@/components/ui/custom/avatar-comp";
-import toast from "react-hot-toast";
+import { QuestionButton } from "@/components/ui/custom/buttons/question-button";
+
 import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
 import { createClient } from "@/lib/supabase/client";
 
@@ -38,21 +39,9 @@ export function OnboardingTenantHeader({}: OnboardingTenantHeaderProps) {
       </div>
 
       <div className="right flex items-center justify-between gap-4">
-        <a
-          href="mailto:contact@dreamkeys.com"
-          target="_blank"
-          className={cn(
-            "text-md hidden h-10 items-center gap-4 rounded-full border border-[#A8A8A8] bg-white px-4 py-6 font-semibold text-[#5B5B5B] hover:bg-[white] hover:text-[#5B5B5B] sm:flex sm:text-lg",
-          )}
-        >
-          <AvatarComp
-            classnames="h-9 w-9 text-white text-sm"
-            avatarImage="/images/stephanie.webp"
-            avatarFallbackClassnames="bg-pinkDK"
-            initials="S"
-          />
-          <p>Des questions ?</p>
-        </a>
+        <div className="hidden sm:block">
+          <QuestionButton />
+        </div>
 
         <Button
           className={cn(

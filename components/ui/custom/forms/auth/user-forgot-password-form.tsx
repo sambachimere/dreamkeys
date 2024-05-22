@@ -44,7 +44,7 @@ export function UserForgotPasswordForm({ className, ...props }: UserAuthFormProp
               className="text-md rounded-[11px] border border-[#A8A8A8] py-6 placeholder:text-[#9E9E9E]"
             />
           </div>
-          <Button disabled={isLoading} className="text-md rounded-[11px] bg-pinkDK py-6 hover:bg-pinkDK">
+          <Button disabled={isLoading} className="text-md rounded-[11px] bg-pinkDK py-6 text-white hover:bg-pinkDK">
             {isLoading && <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />}
             M'envoyer les instructions par email
           </Button>

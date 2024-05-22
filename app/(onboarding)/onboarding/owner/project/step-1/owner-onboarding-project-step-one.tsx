@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { ChangeEvent, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
-import { PlusIcon } from 'lucide-react';
+import { ChangeEvent, useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { PlusIcon } from "lucide-react";
 
-import { Input } from '@/components/ui/input';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/custom/tabs';
-import Pencil from '@/public/icons/pencil.webp';
-import { cn } from '@/lib/utils';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/custom/tabs";
+import Pencil from "@/public/icons/pencil.webp";
+import { cn } from "@/lib/utils";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
 
 export function OwnerOnboardingProjectStepOne() {
   const { currentProperty, setCurrentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
@@ -34,8 +34,8 @@ export function OwnerOnboardingProjectStepOne() {
   return (
     <div
       className={cn(
-        'flex h-full max-w-7xl flex-col items-center gap-5 px-5 pb-20 text-blackDK lg:py-10 2xl:px-0',
-        showDetails ? 'justify-start' : 'justify-center',
+        "flex h-full max-w-7xl flex-col items-center gap-5 px-5 pb-20 text-blackDK lg:py-10 2xl:px-0",
+        showDetails ? "justify-start" : "justify-center",
       )}
     >
       <div className="space-y-5 text-center md:space-y-10">
@@ -64,11 +64,12 @@ export function OwnerOnboardingProjectStepOne() {
         />
       </div>
 
-      {showDetails ? null : (
+      {/* TODO ? */}
+      {/* {showDetails ? null : (
         <p className="text-center text-base sm:text-xl">
           Selon nos analyses, un logement similaire est loué entre 977€ et 1221€ cc
         </p>
-      )}
+      )} */}
 
       {showDetails ? null : (
         <button
