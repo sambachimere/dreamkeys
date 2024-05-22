@@ -1,42 +1,27 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import { UserCircleIcon } from '@heroicons/react/24/outline';
-import { HomeIcon } from '@heroicons/react/24/solid';
-import { MapPinIcon } from '@heroicons/react/24/solid';
+import Image from "next/image";
+import { UserCircleIcon } from "@heroicons/react/24/outline";
+import { HomeIcon } from "@heroicons/react/24/solid";
+import { MapPinIcon } from "@heroicons/react/24/solid";
 
-import Summary from '@/public/images/standing-woman.webp';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { useTranslation } from 'react-i18next';
-import { DreamKeysOffers, DreamKeysOffersLevels } from '@/types/database/dreamkeys-services-types';
-import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
-import { cn } from '@/lib/utils';
-import { useEffect } from 'react';
-import { PropertyManagerTypes } from '@/lib/property-management-transfer-utils';
-import { getPropertyTAnnotation } from '@/lib/properties/properties-utils';
+import Summary from "@/public/images/standing-woman.webp";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { useTranslation } from "react-i18next";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
+import { cn } from "@/lib/utils";
+import { useEffect } from "react";
+import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
+import { getPropertyTAnnotation } from "@/lib/properties/properties-utils";
+import { Mandates } from "@/services/client/mandate-service";
 
 export function OwnerOnboardingMandateStepTwo() {
   const { t } = useTranslation();
-  const { currentProfile, currentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
+  const { currentMandate, currentProfile, currentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
 
   useEffect(() => {
     setIsValidForNextStep(true);
   }, []);
-
-  const _RenderDreamkeysOfferLabel = () => {
-    switch (currentProperty.dreamkeys_offer_id) {
-      case `${DreamKeysOffers.RENTAL_MANAGEMENT}_${DreamKeysOffersLevels.STANDARD}`:
-        return <Service text="Gestion locative" />;
-      case `${DreamKeysOffers.RENTAL_MANAGEMENT}_${DreamKeysOffersLevels.PREMIUM}`:
-        return <Service text="Gestion locative" premium />;
-      case `${DreamKeysOffers.RENTAL_ONLY}_${DreamKeysOffersLevels.STANDARD}`:
-        return <Service text="Recherche locataire" />;
-      case `${DreamKeysOffers.RENTAL_ONLY}_${DreamKeysOffersLevels.PREMIUM}`:
-        return <Service text="Recherche locataire" premium />;
-      default:
-        return <Service text="Recherche locataire" />;
-    }
-  };
 
   return (
     <div className="mx-auto flex h-full max-w-6xl flex-col items-center justify-start space-y-10 px-5 text-blackDK sm:justify-center sm:py-20 lg:items-start 2xl:px-0">
@@ -69,8 +54,10 @@ export function OwnerOnboardingMandateStepTwo() {
                 <p className="text-lg font-semibold lg:text-xl">Désignation des biens</p>
                 <p className="text-xl lg:text-2xl">{currentProperty.address}</p>
                 <div className="hidden items-center gap-2 text-center text-base font-semibold sm:flex lg:text-xl">
-                  <p className="w-fit rounded-md bg-[#FFCF00] px-2 py-1">{currentProperty.surface || 'N/A'} M2</p>
-                  <p className="w-fit rounded-md bg-[#FA8388] px-2 py-1">{getPropertyTAnnotation(currentProperty.room_count)}</p>
+                  <p className="w-fit rounded-md bg-[#FFCF00] px-2 py-1">{currentProperty.surface || "N/A"} M2</p>
+                  <p className="w-fit rounded-md bg-[#FA8388] px-2 py-1">
+                    {getPropertyTAnnotation(currentProperty.room_count)}
+                  </p>
                   <p className="w-fit rounded-md bg-[#83DDA4] px-2 py-1">
                     {currentProperty.furnished === PropertyStates.UNKNOWN
                       ? t(PropertyStates.NOT_FURNISHED)
@@ -82,8 +69,10 @@ export function OwnerOnboardingMandateStepTwo() {
             </div>
 
             <div className="flex h-full items-center gap-2 text-center text-sm font-semibold sm:hidden sm:text-lg lg:text-xl">
-              <p className="h-full w-fit rounded-md bg-[#FFCF00] px-2 py-1">{currentProperty.surface || 'N/A'} M2</p>
-              <p className="h-full w-fit rounded-md bg-[#FA8388] px-2 py-1">{getPropertyTAnnotation(currentProperty.room_count)}</p>
+              <p className="h-full w-fit rounded-md bg-[#FFCF00] px-2 py-1">{currentProperty.surface || "N/A"} M2</p>
+              <p className="h-full w-fit rounded-md bg-[#FA8388] px-2 py-1">
+                {getPropertyTAnnotation(currentProperty.room_count)}
+              </p>
               <p className="h-full w-fit rounded-md bg-[#83DDA4] px-2 py-1">
                 {currentProperty.furnished === PropertyStates.UNKNOWN
                   ? t(PropertyStates.NOT_FURNISHED)
@@ -106,7 +95,7 @@ export function OwnerOnboardingMandateStepTwo() {
             <div className="m-1.5 rounded-full border-[12px] border-blackDK bg-white p-2 lg:h-8 lg:w-8 lg:border-[14px]" />
             <div className="space-y-1">
               <p className="text-lg font-semibold lg:text-xl">Offre choisie</p>
-              <_RenderDreamkeysOfferLabel />
+              <MandatesChosenServices mandate={currentMandate} />
             </div>
           </div>
         </div>
@@ -121,9 +110,43 @@ export function OwnerOnboardingMandateStepTwo() {
   );
 }
 
+export type MandatesChosenServicesProps = {
+  mandate: Mandates["Insert"];
+};
+export function MandatesChosenServices({ mandate }: MandatesChosenServicesProps) {
+  function _RenderChosenRentalOffer() {
+    switch (mandate.rental_offer) {
+      case "STANDARD":
+        return <Service text="Recherche locataire" />;
+      case "PREMIUM":
+        return <Service text="Recherche locataire" premium />;
+      default:
+        return null;
+    }
+  }
+
+  function _RenderChosenManagementOffer() {
+    switch (mandate.management_offer) {
+      case "STANDARD":
+        return <Service text="Gestion locative" />;
+      case "PREMIUM":
+        return <Service text="Gestion locative" premium />;
+      default:
+        return null;
+    }
+  }
+
+  return (
+    <div className="mandates-chosen-services flex flex-col gap-2">
+      <_RenderChosenRentalOffer />
+      <_RenderChosenManagementOffer />
+    </div>
+  );
+}
+
 function Service({ premium = false, classNames, text }: { premium?: boolean; classNames?: string; text }) {
   return (
-    <div className={cn('flex items-center gap-2', classNames)}>
+    <div className={cn("flex items-center gap-2", classNames)}>
       {premium ? (
         <p className="w-[75px] min-w-[75px] rounded-lg bg-[#04A357] px-2 py-1 text-center text-sm font-normal text-white md:text-sm">
           Premium

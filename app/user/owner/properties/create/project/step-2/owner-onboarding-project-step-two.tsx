@@ -2,36 +2,46 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/custom/tabs";
 import { cn } from "@/lib/utils";
-import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properties-store";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
 import { useWebsiteStore } from "@/stores/website-store";
-import { DreamKeysOffer } from "@/types/database/Properties/DreamkeysOffer";
 import { DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
-import { useEffect, useMemo } from "react";
+import { ManagementOffers } from "@/types/database/mandates/management-offers";
+import { RentalOffers } from "@/types/database/mandates/rental-offers";
+import { useEffect } from "react";
 
 export function OwnerOnboardingProjectStepTwo() {
   const {
     currentDreamkeysOfferTab,
+    currentMandate,
     currentProperty,
     setCurrentDreamkeysOfferTab,
+    setCurrentMandate,
     setCurrentProperty,
     setIsValidForNextStep,
-  } = useOwnerCreatePropertyStore();
+  } = useOnboardingOwnerStore();
 
   useEffect(() => {
     function validateStep() {
-      if (currentProperty.dreamkeys_offer_id) {
+      if (Boolean(currentMandate.rental_offer) || Boolean(currentMandate.management_offer)) {
         setIsValidForNextStep(true);
       } else {
         setIsValidForNextStep(false);
       }
     }
     validateStep();
-  }, [currentProperty.dreamkeys_offer_id]);
+  }, [currentMandate.rental_offer, currentMandate.management_offer]);
 
-  function handleOfferSelection(dreamkeysOffer: DreamKeysOffer) {
-    setCurrentProperty({
-      ...currentProperty,
-      dreamkeys_offer_id: dreamkeysOffer,
+  function handleRentalOfferChange(rentalOffer: RentalOffers) {
+    setCurrentMandate({
+      ...currentMandate,
+      rental_offer: currentMandate.rental_offer === rentalOffer ? null : rentalOffer,
+    });
+  }
+
+  function handleManagementOfferChange(managementOffer: ManagementOffers) {
+    setCurrentMandate({
+      ...currentMandate,
+      management_offer: currentMandate.management_offer === managementOffer ? null : managementOffer,
     });
   }
 
@@ -68,10 +78,10 @@ export function OwnerOnboardingProjectStepTwo() {
         <TabsContent value={DreamKeysOffers.RENTAL_ONLY} className="flex w-full">
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-10">
             <DreamkeysOffer
-              onClickOffer={() => handleOfferSelection("RENTAL_ONLY_STANDARD")}
-              selected={currentProperty.dreamkeys_offer_id === "RENTAL_ONLY_STANDARD"}
-              percent="75"
+              onClickOffer={() => handleRentalOfferChange("STANDARD")}
+              selected={currentMandate.rental_offer === "STANDARD"}
               offerName="Mise en location"
+              percent="75"
               services={
                 <>
                   <Service
@@ -90,10 +100,10 @@ export function OwnerOnboardingProjectStepTwo() {
               }
             />
             <DreamkeysOffer
-              onClickOffer={() => handleOfferSelection("RENTAL_ONLY_PREMIUM")}
+              onClickOffer={() => handleRentalOfferChange("PREMIUM")}
+              selected={currentMandate.rental_offer === "PREMIUM"}
               premiumFormula
               offerName="Mise en location"
-              selected={currentProperty.dreamkeys_offer_id === "RENTAL_ONLY_PREMIUM"}
               percent="100"
               services={
                 <>
@@ -127,10 +137,10 @@ export function OwnerOnboardingProjectStepTwo() {
         <TabsContent value={DreamKeysOffers.RENTAL_MANAGEMENT} className="flex w-full">
           <div className="grid gap-5 lg:grid-cols-2 lg:gap-10">
             <DreamkeysOffer
-              onClickOffer={() => handleOfferSelection("RENTAL_MANAGEMENT_STANDARD")}
-              selected={currentProperty.dreamkeys_offer_id === "RENTAL_MANAGEMENT_STANDARD"}
-              percent="75"
+              onClickOffer={() => handleManagementOfferChange("STANDARD")}
+              selected={currentMandate.management_offer === "STANDARD"}
               offerName="Gestion locative"
+              percent="75"
               services={
                 <>
                   <Service
@@ -150,10 +160,10 @@ export function OwnerOnboardingProjectStepTwo() {
               }
             />
             <DreamkeysOffer
-              onClickOffer={() => handleOfferSelection("RENTAL_MANAGEMENT_PREMIUM")}
+              onClickOffer={() => handleManagementOfferChange("PREMIUM")}
+              selected={currentMandate.management_offer === "PREMIUM"}
               premiumFormula
               offerName="Gestion locative"
-              selected={currentProperty.dreamkeys_offer_id === "RENTAL_MANAGEMENT_PREMIUM"}
               percent="100"
               services={
                 <>

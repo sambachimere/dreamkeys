@@ -6,37 +6,22 @@ import { HomeIcon } from "@heroicons/react/24/solid";
 import { MapPinIcon } from "@heroicons/react/24/solid";
 
 import Summary from "@/public/images/standing-woman.webp";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
 import { useTranslation } from "react-i18next";
-import { DreamKeysOffers, DreamKeysOffersLevels } from "@/types/database/dreamkeys-services-types";
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { cn } from "@/lib/utils";
 import { useEffect } from "react";
 import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
 import { getPropertyTAnnotation } from "@/lib/properties/properties-utils";
-import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properties-store";
+import { Mandates } from "@/services/client/mandate-service";
 
 export function OwnerOnboardingMandateStepTwo() {
   const { t } = useTranslation();
-  const { currentProfile, currentProperty, setIsValidForNextStep } = useOwnerCreatePropertyStore();
+  const { currentMandate, currentProfile, currentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
 
   useEffect(() => {
     setIsValidForNextStep(true);
   }, []);
-
-  const _RenderDreamkeysOfferLabel = () => {
-    switch (currentProperty.dreamkeys_offer_id) {
-      case `${DreamKeysOffers.RENTAL_MANAGEMENT}_${DreamKeysOffersLevels.STANDARD}`:
-        return <Service text="Gestion locative" />;
-      case `${DreamKeysOffers.RENTAL_MANAGEMENT}_${DreamKeysOffersLevels.PREMIUM}`:
-        return <Service text="Gestion locative" premium />;
-      case `${DreamKeysOffers.RENTAL_ONLY}_${DreamKeysOffersLevels.STANDARD}`:
-        return <Service text="Recherche locataire" />;
-      case `${DreamKeysOffers.RENTAL_ONLY}_${DreamKeysOffersLevels.PREMIUM}`:
-        return <Service text="Recherche locataire" premium />;
-      default:
-        return <Service text="Recherche locataire" />;
-    }
-  };
 
   return (
     <div className="mx-auto flex h-full max-w-6xl flex-col items-center justify-start space-y-10 px-5 text-blackDK sm:justify-center sm:py-20 lg:items-start 2xl:px-0">
@@ -110,7 +95,7 @@ export function OwnerOnboardingMandateStepTwo() {
             <div className="m-1.5 rounded-full border-[12px] border-blackDK bg-white p-2 lg:h-8 lg:w-8 lg:border-[14px]" />
             <div className="space-y-1">
               <p className="text-lg font-semibold lg:text-xl">Offre choisie</p>
-              <_RenderDreamkeysOfferLabel />
+              <MandatesChosenServices mandate={currentMandate} />
             </div>
           </div>
         </div>
@@ -121,6 +106,40 @@ export function OwnerOnboardingMandateStepTwo() {
           className="hidden w-72 sm:block lg:w-96"
         />
       </div>
+    </div>
+  );
+}
+
+export type MandatesChosenServicesProps = {
+  mandate: Mandates["Insert"];
+};
+export function MandatesChosenServices({ mandate }: MandatesChosenServicesProps) {
+  function _RenderChosenRentalOffer() {
+    switch (mandate.rental_offer) {
+      case "STANDARD":
+        return <Service text="Recherche locataire" />;
+      case "PREMIUM":
+        return <Service text="Recherche locataire" premium />;
+      default:
+        return null;
+    }
+  }
+
+  function _RenderChosenManagementOffer() {
+    switch (mandate.management_offer) {
+      case "STANDARD":
+        return <Service text="Gestion locative" />;
+      case "PREMIUM":
+        return <Service text="Gestion locative" premium />;
+      default:
+        return null;
+    }
+  }
+
+  return (
+    <div className="mandates-chosen-services flex flex-col gap-2">
+      <_RenderChosenRentalOffer />
+      <_RenderChosenManagementOffer />
     </div>
   );
 }

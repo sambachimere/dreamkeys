@@ -202,7 +202,7 @@ type OnboardingOwnerState = {
 
   currentProperty: Properties["Insert"];
   currentProfile: Profiles["Insert"];
-  currentMandate: Mandates["Insert"] | { mandate_metadata: MandateMetadata };
+  currentMandate: Mandates["Insert"] & { mandate_metadata?: MandateMetadata };
 };
 type OnboardingOwnerActions = {
   setOnboardingOwnerSteps: (steps: OnboardingStep[]) => void;
@@ -218,7 +218,7 @@ type OnboardingOwnerActions = {
 
   setCurrentProperty: (property: Properties["Insert"]) => void;
   setCurrentProfile: (profile: Profiles["Insert"]) => void;
-  setCurrentMandate: (mandate: Mandates["Insert"] | { mandate_metadata: MandateMetadata }) => void;
+  setCurrentMandate: (mandate: Mandates["Insert"] & { mandate_metadata?: MandateMetadata }) => void;
 
   saveOnboardingData: () => Promise<void>;
   resetStoreDefaultValues: () => void;
@@ -259,9 +259,9 @@ const ONBOARDING_OWNER_STORE_DEFAULT_VALUES: OnboardingOwnerState = {
 
     // project
     rent: 1000,
-    dreamkeys_offer_id: "RENTAL_ONLY_STANDARD", // should prevent the needs for `ownerOnboardingProjectInfos.rental_offer`
-    has_insurance: true,
     availability: HousingAvailability.NOW,
+    // dreamkeys_offer_id: "RENTAL_ONLY_STANDARD", // should prevent the needs for `ownerOnboardingProjectInfos.rental_offer`
+    // has_insurance: true,
   },
 
   currentProfile: {
@@ -285,6 +285,9 @@ const ONBOARDING_OWNER_STORE_DEFAULT_VALUES: OnboardingOwnerState = {
       document_storage_path: null,
       is_document_signed: false,
     } as MandateMetadata,
+    management_offer: null,
+    rental_offer: null,
+    has_insurance: true,
   },
 };
 export const useOnboardingOwnerStore = create<OnboardingOwnerActionsStore>()(

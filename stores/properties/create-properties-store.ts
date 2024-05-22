@@ -186,7 +186,7 @@ type OwnerCreatePropertyState = {
 
   currentProperty: Properties["Insert"];
   currentProfile: Profiles["Insert"];
-  currentMandate: Mandates["Insert"] | { mandate_metadata: MandateMetadata };
+  currentMandate: Mandates["Insert"] & { mandate_metadata?: MandateMetadata };
 };
 type OwnerCreatePropertyActions = {
   setOwnerCreatePropertySteps: (steps: CreatePropertyStep[]) => void;
@@ -202,7 +202,7 @@ type OwnerCreatePropertyActions = {
 
   setCurrentProperty: (property: Properties["Insert"]) => void;
   setCurrentProfile: (profile: Profiles["Insert"]) => void;
-  setCurrentMandate: (mandate: Mandates["Insert"] | { mandate_metadata: MandateMetadata }) => void;
+  setCurrentMandate: (mandate: Mandates["Insert"] & { mandate_metadata?: MandateMetadata }) => void;
 
   saveOwnerCreatePropertyData: () => Promise<void>;
   resetStoreDefaultValues: () => void;
@@ -243,9 +243,9 @@ const OWNER_CREATE_PROPERTY_STORE_DEFAULT_VALUES: OwnerCreatePropertyState = {
 
     // project
     rent: 1000,
-    dreamkeys_offer_id: "RENTAL_ONLY_STANDARD", // should prevent the needs for `ownerOwnerCreatePropertyProjectInfos.rental_offer`
-    has_insurance: true,
     availability: HousingAvailability.NOW,
+    // dreamkeys_offer_id: "RENTAL_ONLY_STANDARD", // should prevent the needs for `ownerOwnerCreatePropertyProjectInfos.rental_offer`
+    // has_insurance: true,
   },
 
   currentProfile: {
@@ -269,6 +269,9 @@ const OWNER_CREATE_PROPERTY_STORE_DEFAULT_VALUES: OwnerCreatePropertyState = {
       document_storage_path: null,
       is_document_signed: false,
     } as MandateMetadata,
+    management_offer: null,
+    rental_offer: null,
+    has_insurance: true,
   },
 };
 export const useOwnerCreatePropertyStore = create<OwnerCreatePropertyActionsStore>()(
