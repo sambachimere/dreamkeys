@@ -166,18 +166,6 @@ export default function OwnerDashboardLayout({
     }
   }, [profile]);
 
-  // TODO dismiss legacy code - now should redirect to /onboarding/{user-type}
-  useEffect(() => {
-    if (userProfile.first_connection) {
-      // * /user layout should handle the redirection to the corresponding onboarding page
-      router.push("/user");
-    } else if (!userProfile.onboarding_completed) {
-      router.push(`${userProfile.last_onboarding_page}`);
-    } else if (userProfile.onboarding_completed && pathname === userProfile.last_onboarding_page) {
-      router.push("/user/owner");
-    }
-  }, [userProfile]);
-
   async function copyTextToClipboard(text) {
     if ("clipboard" in navigator) {
       return await navigator.clipboard.writeText(text);
