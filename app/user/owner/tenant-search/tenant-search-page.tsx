@@ -12,6 +12,15 @@ export type TenantSearchPageProps = {
   properties: PropertiesWithAllRelations[];
 };
 export function TenantSearchPage({ profile, properties }: TenantSearchPageProps) {
+  const filteredProperties = properties.filter((property) => {
+    const statusCountMap = getApplicationsStatusesCountMap(property.applications);
+
+    return (
+      property.applications.length > 0 &&
+      (statusCountMap.PENDING > 0 || statusCountMap.VALIDATED > 0 || statusCountMap.CONFIRMED > 0)
+    );
+  });
+
   return (
     <div className="tenant-search-page text-blackDK">
       {/* TODO */}
@@ -52,21 +61,14 @@ export function TenantSearchPage({ profile, properties }: TenantSearchPageProps)
         </header>
 
         <div className="flex flex-col gap-4 py-8">
-          {properties.length === 0 ? (
+          {filteredProperties?.length !== 0 ? (
+            filteredProperties.map((property) => (
+              <TenantSearchPropertyCard key={property.property_id} property={property} />
+            ))
+          ) : (
             <div className="mb-8 rounded-md border-l-8 border-pinkDK p-4 shadow-shadowDK">
               <h2 className="text-md font-semibold">Aucunes candidatures en cours.</h2>
             </div>
-          ) : (
-            properties
-              .filter((property) => {
-                const statusCountMap = getApplicationsStatusesCountMap(property.applications);
-
-                return (
-                  property.applications.length > 0 &&
-                  (statusCountMap.PENDING > 0 || statusCountMap.VALIDATED > 0 || statusCountMap.CONFIRMED > 0)
-                );
-              })
-              .map((property) => <TenantSearchPropertyCard key={property.property_id} property={property} />)
           )}
         </div>
       </div>

@@ -125,7 +125,7 @@ export function TenantOnboardingGuarantorsInformations() {
         </div>
       </div>
 
-      <button onClick={() => setShowGuarantorList(!showGuarantorList)}>Show list</button>
+      {/* <button onClick={() => setShowGuarantorList(!showGuarantorList)}>Show list</button> */}
 
       {showGuarantorList ? (
         <div className="w-full space-y-10 ">
