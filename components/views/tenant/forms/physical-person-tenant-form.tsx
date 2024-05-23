@@ -272,7 +272,7 @@ export function PhysicalPersonTenantForm({}) {
                     mode="single"
                     captionLayout="dropdown-buttons"
                     selected={new Date(field.value)}
-                    onSelect={(date) => field.onChange(date.toISOString())}
+                    onSelect={(date) => field.onChange(date?.toISOString() || "")}
                     disabled={(date) => date > new Date() || date < new Date("1900-01-01")}
                     fromYear={1900}
                     toYear={2101}

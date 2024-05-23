@@ -19,7 +19,9 @@ export function OnboardingTenantFooter({}: OnboardingTenantFooterProps) {
     onboardingTenantFlattenSteps,
     isValidForNextStep,
     showTenantList,
+    showGuarantorList,
     setShowTenantList,
+    setShowGuarantorList,
     setNextStep,
     setPreviousStep,
     saveOnboardingData,
@@ -119,19 +121,6 @@ export function OnboardingTenantFooter({}: OnboardingTenantFooterProps) {
     console.log("showTenantList", showTenantList, pathname);
 
     switch (pathname) {
-      case "/onboarding/tenant/guarantors-informations":
-        return (
-          <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
-            <Button
-              className="rounded-xl bg-gradient-to-r from-pinkDK to-[#BB4274] px-12 py-6 text-lg font-semibold text-white	sm:text-xl md:text-2xl"
-              disabled={!isValidForNextStep}
-              onClick={handleFinish}
-            >
-              Terminer
-            </Button>
-          </div>
-        );
-
       case "/onboarding/tenant/tenants-informations":
         if (!showTenantList) {
           return (
@@ -155,6 +144,33 @@ export function OnboardingTenantFooter({}: OnboardingTenantFooterProps) {
               onClick={handleContinue}
             >
               Suivant
+            </Button>
+          </div>
+        );
+
+      case "/onboarding/tenant/guarantors-informations":
+        if (!showGuarantorList) {
+          return (
+            <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
+              <Button
+                className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold text-white hover:bg-pinkDK sm:text-lg"
+                disabled={!isValidForNextStep}
+                onClick={() => setShowGuarantorList(true)}
+              >
+                Suivant
+              </Button>
+            </div>
+          );
+        }
+
+        return (
+          <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
+            <Button
+              className="rounded-xl bg-gradient-to-r from-pinkDK to-[#BB4274] px-12 py-6 text-lg font-semibold text-white	sm:text-xl md:text-2xl"
+              disabled={!isValidForNextStep}
+              onClick={handleFinish}
+            >
+              Terminer
             </Button>
           </div>
         );

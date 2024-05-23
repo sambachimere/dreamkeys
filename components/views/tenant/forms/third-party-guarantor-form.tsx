@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
+import { GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
 import { GuarantorThirdParties } from "@/types/database/guarantor/guarantor-third-parties";
 
 const formSchema = z.object({
@@ -32,7 +32,7 @@ const formSchema = z.object({
 export function ThirdPartyGuarantorForm({}) {
   const { t } = useTranslation();
 
-  const { currentGuarantors, selectedGuarantorIndex, setSelectedGuarantor, setIsValidForNextStep } =
+  const { currentTenants, currentGuarantors, selectedGuarantorIndex, setSelectedGuarantor, setIsValidForNextStep } =
     useOnboardingTenantStore();
 
   const currentSelectedGuarantor = useMemo(() => {
@@ -73,14 +73,19 @@ export function ThirdPartyGuarantorForm({}) {
   }, [currentSelectedGuarantor]);
 
   function checkFormValidity() {
-    const { thirdparty_name, contract_ref } = currentSelectedGuarantor;
+    const { thirdparty_name, contract_ref, tenant_id } = currentSelectedGuarantor;
 
     console.log({
       thirdparty_name: Boolean(thirdparty_name),
       contract_ref: Boolean(contract_ref),
+      tenant_id: Boolean(tenant_id),
     });
 
-    return Boolean(thirdparty_name) && Boolean(contract_ref);
+    return (
+      Boolean(thirdparty_name) && //
+      Boolean(contract_ref) &&
+      Boolean(tenant_id)
+    );
   }
 
   return (
@@ -97,7 +102,7 @@ export function ThirdPartyGuarantorForm({}) {
           }
         >
           <SelectTrigger className="text-md rounded-[11px] border border-[#A8A8A8] py-6">
-            <SelectValue placeholder="Garant privé" />
+            <SelectValue placeholder="Sélectionnez un garant privé" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -128,7 +133,35 @@ export function ThirdPartyGuarantorForm({}) {
           )}
         />
         <div>
-          <p className="text-md font-semibold">Locataire(s) dont le garant privé se porte garant :</p>
+          <p className="text-md mb-2 font-semibold">Locataire(s) dont le garant privé se porte garant :</p>
+          <Select
+            name="guarantor_tenant_id"
+            value={currentSelectedGuarantor.tenant_id}
+            onValueChange={(value) =>
+              setSelectedGuarantor({
+                ...currentSelectedGuarantor,
+                tenant_id: value,
+              })
+            }
+          >
+            <SelectTrigger className="text-md rounded-[11px] border border-[#A8A8A8] py-6">
+              <SelectValue placeholder="Sélectionnez un locataire" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Sélectionnez un locataire</SelectLabel>
+
+                {currentTenants.map((currentTenant, index) => (
+                  <SelectItem
+                    key={`guarantors_tenant_${currentTenant.tenant_id}`}
+                    value={`${GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX}${index}`}
+                  >
+                    {t(`${currentTenant.firstname} ${currentTenant.lastname}`)}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
         <div className="py-2">
           <Separator />

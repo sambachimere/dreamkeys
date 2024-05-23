@@ -11,7 +11,17 @@ import { Separator } from "@/components/ui/custom/separator";
 
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 import { useEffect, useMemo } from "react";
-import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
+import { GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { t } from "i18next";
 
 const formSchema = z.object({
   company_name: z.string().min(1, { message: "Ce champ est requis" }),
@@ -25,7 +35,7 @@ const formSchema = z.object({
 });
 
 export function CompanyGuarantorForm({}) {
-  const { currentGuarantors, selectedGuarantorIndex, setSelectedGuarantor, setIsValidForNextStep } =
+  const { currentTenants, currentGuarantors, selectedGuarantorIndex, setSelectedGuarantor, setIsValidForNextStep } =
     useOnboardingTenantStore();
 
   const currentSelectedGuarantor = useMemo(() => {
@@ -151,7 +161,35 @@ export function CompanyGuarantorForm({}) {
           )}
         />
         <div>
-          <p className="text-md font-semibold">Locataire(s) dont la société se porte garante :</p>
+          <p className="text-md mb-2 font-semibold">Locataire(s) dont la société se porte garante :</p>
+          <Select
+            name="guarantor_tenant_id"
+            value={currentSelectedGuarantor.tenant_id}
+            onValueChange={(value) =>
+              setSelectedGuarantor({
+                ...currentSelectedGuarantor,
+                tenant_id: value,
+              })
+            }
+          >
+            <SelectTrigger className="text-md rounded-[11px] border border-[#A8A8A8] py-6">
+              <SelectValue placeholder="Sélectionnez un locataire" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Sélectionnez un locataire</SelectLabel>
+
+                {currentTenants.map((currentTenant, index) => (
+                  <SelectItem
+                    key={`guarantors_tenant_${currentTenant.tenant_id}`}
+                    value={`${GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX}${index}`}
+                  >
+                    {t(`${currentTenant.firstname} ${currentTenant.lastname}`)}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
         <div className="py-2">
           <Separator />

@@ -348,24 +348,39 @@ export type Database = {
       mandates: {
         Row: {
           created_at: string
+          has_insurance: boolean | null
           id: number
+          management_offer:
+            | Database["public"]["Enums"]["ManagementOffers"]
+            | null
           mandate_metadata: Json | null
           profile_id: string | null
           property_id: number | null
+          rental_offer: Database["public"]["Enums"]["RentalOffers"] | null
         }
         Insert: {
           created_at?: string
+          has_insurance?: boolean | null
           id?: number
+          management_offer?:
+            | Database["public"]["Enums"]["ManagementOffers"]
+            | null
           mandate_metadata?: Json | null
           profile_id?: string | null
           property_id?: number | null
+          rental_offer?: Database["public"]["Enums"]["RentalOffers"] | null
         }
         Update: {
           created_at?: string
+          has_insurance?: boolean | null
           id?: number
+          management_offer?:
+            | Database["public"]["Enums"]["ManagementOffers"]
+            | null
           mandate_metadata?: Json | null
           profile_id?: string | null
           property_id?: number | null
+          rental_offer?: Database["public"]["Enums"]["RentalOffers"] | null
         }
         Relationships: [
           {
@@ -1550,6 +1565,7 @@ export type Database = {
           sponsor_id: string
           sponsor_type: string
           treated: boolean
+          updated_at: string | null
           user_id: string
         }
         Insert: {
@@ -1560,6 +1576,7 @@ export type Database = {
           sponsor_id: string
           sponsor_type: string
           treated: boolean
+          updated_at?: string | null
           user_id: string
         }
         Update: {
@@ -1570,6 +1587,7 @@ export type Database = {
           sponsor_id?: string
           sponsor_type?: string
           treated?: boolean
+          updated_at?: string | null
           user_id?: string
         }
         Relationships: [
@@ -2377,6 +2395,8 @@ export type Database = {
         | "RENTAL_ONLY_PREMIUM"
         | "RENTAL_MANAGEMENT_STANDARD"
         | "RENTAL_MANAGEMENT_PREMIUM"
+      ManagementOffers: "STANDARD" | "PREMIUM"
+      RentalOffers: "STANDARD" | "PREMIUM"
     }
     CompositeTypes: {
       user_property_payments_by_month: {

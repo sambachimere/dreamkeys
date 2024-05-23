@@ -10,15 +10,20 @@ import { Button } from "@/components/ui/button";
 import { QuestionButton } from "@/components/ui/custom/buttons/question-button";
 
 import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
+import { createClient } from "@/lib/supabase/client";
 
 export type OnboardingTenantHeaderProps = {};
 export function OnboardingTenantHeader({}: OnboardingTenantHeaderProps) {
+  const supabase = createClient();
   const [_saveOnboardingData] = useOnboardingTenantStore((state) => [state.saveOnboardingData]);
 
   async function saveOnboardingData() {
     try {
       _saveOnboardingData();
       toast.success("Vos données ont été sauvegardées");
+
+      await supabase.auth.signOut();
+      window.location.href = "/";
     } catch (error) {
       console.error("[OnboardingTenantHeader] saveOnboardingData();  ERROR", error);
       toast.error("Une erreur est survenue lors de la sauvegarde de vos données");

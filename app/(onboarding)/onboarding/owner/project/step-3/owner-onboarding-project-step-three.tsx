@@ -1,27 +1,27 @@
-'use client';
+"use client";
 
-import { CheckIcon } from '@heroicons/react/24/outline';
-import { cn } from '@/lib/utils';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { useEffect } from 'react';
+import { CheckIcon } from "@heroicons/react/24/outline";
+import { cn } from "@/lib/utils";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { useEffect } from "react";
 
 export function OwnerOnboardingProjectStepThree() {
-  const { currentProperty, setCurrentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
+  const { currentMandate, setCurrentMandate, setIsValidForNextStep } = useOnboardingOwnerStore();
 
   useEffect(() => {
     function validateStep() {
-      if (currentProperty.has_insurance !== undefined) {
+      if (currentMandate.has_insurance !== undefined) {
         setIsValidForNextStep(true);
       } else {
         setIsValidForNextStep(false);
       }
     }
     validateStep();
-  }, [currentProperty.has_insurance]);
+  }, [currentMandate.has_insurance]);
 
   function handleInsuranceChange(hasInsurance: boolean) {
-    setCurrentProperty({
-      ...currentProperty,
+    setCurrentMandate({
+      ...currentMandate,
       has_insurance: hasInsurance,
     });
   }
@@ -40,7 +40,7 @@ export function OwnerOnboardingProjectStepThree() {
             <button
               onClick={() => handleInsuranceChange(true)}
               className={`rounded-full px-8 py-3 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#04A357] focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
-                currentProperty.has_insurance && 'bg-[#04A357] text-white'
+                currentMandate.has_insurance && "bg-[#04A357] text-white"
               }`}
             >
               Oui
@@ -48,7 +48,7 @@ export function OwnerOnboardingProjectStepThree() {
             <button
               onClick={() => handleInsuranceChange(false)}
               className={`rounded-full px-8 py-3 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#04A357] focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
-                !currentProperty.has_insurance && 'bg-[#04A357] text-white'
+                !currentMandate.has_insurance && "bg-[#04A357] text-white"
               }`}
             >
               Non
@@ -59,8 +59,8 @@ export function OwnerOnboardingProjectStepThree() {
         <div className="rounded-[26px] bg-[#F5F5F7]">
           <div
             className={cn(
-              'rounded-[26px] border-[4px] p-5',
-              currentProperty.has_insurance ? 'border-[#83DDA4] bg-[#EFFFF7]' : '',
+              "rounded-[26px] border-[4px] p-5",
+              currentMandate.has_insurance ? "border-[#83DDA4] bg-[#EFFFF7]" : "",
             )}
           >
             <div className="space-y-3 text-center">
@@ -77,19 +77,19 @@ export function OwnerOnboardingProjectStepThree() {
               subText={
                 <div className="mt-2 space-y-1">
                   <p className="w-fit rounded-md bg-[#FFD6E4] px-2 py-1 text-[12px] font-semibold sm:text-[15px]">
-                    Plafonds :{' '}
+                    Plafonds :{" "}
                   </p>
                   <div className="space-y-1 text-[12px] sm:text-[15px]">
                     <p>
-                      Loyers impayés : aucune limite de montant ni de durée{' '}
+                      Loyers impayés : aucune limite de montant ni de durée{" "}
                       <span className="text-[#6C6C7C]">(sans franchise)</span>
                     </p>
                     <p>
-                      Déterioration immobilière : 10 000€ par sinistre et par lot{' '}
+                      Déterioration immobilière : 10 000€ par sinistre et par lot{" "}
                       <span className="text-[#6C6C7C]">(sans franchise)</span>
                     </p>
                     <p>
-                      Protection juridique : 16 000 TTC maximum{' '}
+                      Protection juridique : 16 000 TTC maximum{" "}
                       <span className="text-[#6C6C7C]">(200€ de franchise)</span>
                     </p>
                     <p>Taux d'effort locataire : maximum 40%</p>
@@ -105,7 +105,7 @@ export function OwnerOnboardingProjectStepThree() {
   );
 }
 
-function Service({ classNames, text, subText }: { classNames?: string; text; subText?: JSX.Element }) {
+function Service({ classNames, text, subText }: { classNames?: string; text: string; subText?: JSX.Element }) {
   return (
     <div className={`items-center gap-5 space-y-2 sm:flex sm:space-y-0 ${classNames}`}>
       <div className="flex max-w-6xl items-start gap-3">

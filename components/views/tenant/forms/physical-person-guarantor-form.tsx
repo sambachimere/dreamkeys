@@ -12,7 +12,7 @@ import { Separator } from "@/components/ui/custom/separator";
 import { Textarea } from "@/components/ui/textarea";
 import { useEffect, useMemo } from "react";
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
-import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
+import { GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
 import {
   Select,
   SelectContent,
@@ -49,7 +49,7 @@ const formSchema = z.object({
 
 export function PhysicalPersonGuarantorForm({}) {
   const { t } = useTranslation();
-  const { currentGuarantors, selectedGuarantorIndex, setSelectedGuarantor, setIsValidForNextStep } =
+  const { currentTenants, currentGuarantors, selectedGuarantorIndex, setSelectedGuarantor, setIsValidForNextStep } =
     useOnboardingTenantStore();
 
   const currentSelectedGuarantor = useMemo(() => {
@@ -201,7 +201,35 @@ export function PhysicalPersonGuarantorForm({}) {
           )}
         />
         <div>
-          <p className="text-md font-semibold">Locataire(s) dont la personne se porte garante :</p>
+          <p className="text-md mb-2 font-semibold">Locataire(s) dont la personne se porte garant :</p>
+          <Select
+            name="guarantor_tenant_id"
+            value={currentSelectedGuarantor.tenant_id}
+            onValueChange={(value) =>
+              setSelectedGuarantor({
+                ...currentSelectedGuarantor,
+                tenant_id: value,
+              })
+            }
+          >
+            <SelectTrigger className="text-md rounded-[11px] border border-[#A8A8A8] py-6">
+              <SelectValue placeholder="Sélectionnez un locataire" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Sélectionnez un locataire</SelectLabel>
+
+                {currentTenants.map((currentTenant, index) => (
+                  <SelectItem
+                    key={`guarantors_tenant_${currentTenant.tenant_id}`}
+                    value={`${GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX}${index}`}
+                  >
+                    {t(`${currentTenant.firstname} ${currentTenant.lastname}`)}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
         </div>
         <div className="py-2">
           <Separator />

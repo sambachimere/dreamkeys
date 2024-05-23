@@ -14,6 +14,8 @@ import toast from "react-hot-toast";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
+export const GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX = "GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX_";
+
 const ONBOARDING_TENANT_STEPS: OnboardingStep[] = [
   {
     title: "Votre profil",
@@ -271,44 +273,59 @@ export const useOnboardingTenantStore = create<OnboardingTenantActionsStore>()(
           }
 
           // * 2. Create tenant
-          const createdTenants = (
-            await Promise.all(
-              currentTenants.map(async (tenant) => {
-                const _createdTenant = await createTenant({
-                  tenantFileId: createdTenantFile.tenant_file_id,
-                  tenant: {
-                    ...tenant,
-                    tenant_file_id: createdTenantFile.tenant_file_id,
-                  },
-                }).catch((error) => {
-                  console.error("Error creating tenant", error);
-                  toast.error("Erreur lors de la sauvegarde d'un locataire, vous pourrez le modifier plus tard.");
-                  return null;
-                });
+          const createdTenants: {
+            index: string;
+            tenant: Tenants["Row"];
+          }[] = await Promise.all(
+            currentTenants.map(async (tenant, index) => {
+              const _createdTenant = await createTenant({
+                tenantFileId: createdTenantFile.tenant_file_id,
+                tenant: {
+                  ...tenant,
+                  tenant_file_id: createdTenantFile.tenant_file_id,
+                },
+              }).catch((error) => {
+                console.error("Error creating tenant", error);
+                toast.error("Erreur lors de la sauvegarde d'un locataire, vous pourrez le modifier/ajouter plus tard.");
+                return null;
+              });
 
-                return _createdTenant;
-              }),
-            )
-          ).filter((tenant) => tenant);
+              return { index: `${GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX}${index}`, tenant: _createdTenant };
+            }),
+          );
 
-          if (!createdTenants || createdTenants.length === 0) {
+          const filteredCreatedTenants = createdTenants.filter(({ tenant }) => Boolean(tenant));
+
+          if (!filteredCreatedTenants || filteredCreatedTenants.length === 0) {
             await deleteTenantFilesById({ tenantFileId: createdTenantFile.tenant_file_id });
             throw new Error("Error creating tenant");
           }
 
           // * 3. Create guarantor
-          const createdGuarantor = await createGuarantor({
-            guarantor: {
-              ...currentGuarantors[0],
-              tenant_id: createdTenants[0]?.tenant_id,
-            },
-          });
+          await Promise.all(
+            currentGuarantors.map(async (guarantor, index) => {
+              const matchingTenant = filteredCreatedTenants.find(
+                (createdTenant) => createdTenant.index === guarantor.tenant_id,
+              );
 
-          if (!createdGuarantor) {
-            await deleteTenantById({ tenantId: createdTenants[0].tenant_id });
-            await deleteTenantFilesById({ tenantFileId: createdTenantFile.tenant_file_id });
-            throw new Error("Error creating guarantor");
-          }
+              if (!matchingTenant) {
+                return null;
+              }
+
+              const createdGuarantor = await createGuarantor({
+                guarantor: {
+                  ...guarantor,
+                  tenant_id: matchingTenant.tenant.tenant_id,
+                },
+              }).catch((error) => {
+                console.error("Error creating guarantor", error);
+                toast.error("Erreur lors de la sauvegarde d'un garant, vous pourrez le modifier/ajouter plus tard.");
+                return null;
+              });
+
+              return createdGuarantor;
+            }),
+          );
 
           // * 4. Update user profile by cleaning onboarding data & set onboarding_completed to true & set first_connection to false
           await updateUserProfileByUserId({
