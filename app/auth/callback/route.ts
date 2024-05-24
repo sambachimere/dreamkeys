@@ -1,8 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
-import { NextResponse } from "next/server";
-import { cookies } from "next/headers";
+import { NextRequest, NextResponse } from "next/server";
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   // The `/auth/callback` route is required for the server-side auth flow implemented
   // by the Auth Helpers package. It exchanges an auth code for the user's session.
   // https://supabase.com/docs/guides/auth/auth-helpers/nextjs#managing-sign-in-with-code-exchange
@@ -18,15 +17,21 @@ export async function GET(request: Request) {
     if (error) {
       console.error("GET /auth/callback - exchangeCodeForSession", error);
     }
+
     console.log("GET /auth/callback - session successfully setted", data);
+
+    if (data["redirectType"] && data["redirectType"] === "PASSWORD_RECOVERY") {
+      console.log("GET /auth/callback - redirecting to update-password", requestUrl.origin + "/user/update-password");
+      return NextResponse.redirect(requestUrl.origin + "/update-password");
+    }
   }
 
   console.log("GET /auth/callback - requestUrl.origin", requestUrl.origin);
   const next = requestUrl.searchParams.get("next");
-  // console.log("auth/callback/route.ts -> GET -> next", next);
+
   if (next) {
     console.log("GET /auth/callback - redirecting to update-password", requestUrl.origin + "/user/update-password");
-    return NextResponse.redirect(requestUrl.origin + "/user/update-password");
+    return NextResponse.redirect(requestUrl.origin + "/update-password");
   }
 
   // URL to redirect to after sign in process completes

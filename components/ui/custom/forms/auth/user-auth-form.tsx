@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, useEffect, useRef, useState } from "react";
+import { ChangeEvent, useState } from "react";
 import { useFormState, useFormStatus } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,8 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 import GoogleG from "@/public/logos/google-g.png";
-import FacebookF from "@/public/logos/facebook-f.png";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { PasswordInput } from "@/components/ui/custom/forms/password-input";
 import { signInAction } from "@/app/(auth)/actions";
 import { ExclamationCircleIcon } from "@heroicons/react/24/outline";
