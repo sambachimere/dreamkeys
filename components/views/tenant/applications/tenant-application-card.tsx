@@ -224,7 +224,9 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
 
           {application?.status === ApplicationStatuses.CANCELED ? (
             <>
-              <p className="font-semibold lg:text-lg text-pinkDK">Candidacture annulée ou déjà approuvée pour un autre candidat</p>
+              <p className="font-semibold text-pinkDK lg:text-lg">
+                Candidacture annulée ou déjà approuvée pour un autre candidat
+              </p>
 
               <button
                 onClick={() => setShowDeleteApplicationModal(true)}
