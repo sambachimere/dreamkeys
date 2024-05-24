@@ -43,16 +43,17 @@ export async function updateUserProfileByUserId({
 
   // console.log("updates", updates);
 
-  const { error, status } = await supabase //
+  const { data, error, status } = await supabase //
     .from("profiles")
     .update(updates)
-    .match({
-      profile_id: userId,
-    });
+    .eq("profile_id", userId)
+    .select();
 
   if (error && status !== 406) {
     throw error;
   }
+
+  return data as Profiles["Row"][];
 }
 
 export async function getUserPublishedProperties({ userId }: { userId: string }) {

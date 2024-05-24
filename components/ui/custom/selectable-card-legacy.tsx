@@ -16,9 +16,10 @@ export function SelectableCard({
   return (
     <div
       onClick={handleOnCardClick}
-      className={`border ${
-        selected ? "border-pinkDK font-semibold text-black" : "border-dashed border-grayDK "
-      }  flex h-40 cursor-pointer flex-col items-center justify-center gap-5 rounded-[8px] p-5 text-center lg:h-48 lg:p-10`}
+      className={cn(
+        "flex h-40 cursor-pointer flex-col items-center justify-center gap-5 rounded-[8px] border p-5 text-center lg:h-48 lg:p-10",
+        selected ? "border-pinkDK font-semibold text-black" : "border-dashed border-grayDK ",
+      )}
     >
       {useTailwind ? (
         <div className={cn(SVGWidth)}>{children}</div>

@@ -9,10 +9,10 @@ import { redirect } from "next/navigation";
  */
 export default async function UserPage() {
   const supabase = createClient();
-  const { data } = await supabase.auth.getSession();
-  console.log("session", data.session.user);
+  const { data } = await supabase.auth.getUser();
+  console.log("user", data.user);
 
-  const user = await getProfileByUserId({ userId: data.session.user.id });
+  const user = await getProfileByUserId({ userId: data.user.id });
 
   // if user is not logged in, redirect to login page
   if (!user) {

@@ -113,7 +113,6 @@ export function UserAuthForm({ className, referralParam, ...props }: UserAuthFor
             <Input
               onChange={(e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
               id="email"
-              autoFocus
               name="email"
               placeholder="Adresse email"
               type="email"

@@ -50,7 +50,13 @@ export async function createUserProfile({ createParams }: { createParams: Profil
   }
 }
 
-export async function updateUserProfileByUserId({ userId, updateParams }: { userId: string; updateParams: Profiles["Update"] }) {
+export async function updateUserProfileByUserId({
+  userId,
+  updateParams,
+}: {
+  userId: string;
+  updateParams: Profiles["Update"];
+}) {
   const updates = {
     ...updateParams,
     updated_at: new Date().toISOString(),
@@ -63,20 +69,14 @@ export async function updateUserProfileByUserId({ userId, updateParams }: { user
   const { data, error, status } = await supabase //
     .from("profiles")
     .update(updates)
-    .match({
-      profile_id: userId,
-    })
-    .select("*")
-    .single();
-
-  // console.log("updateUserProfileByUserId -> data", data);
-  // console.log("updateUserProfileByUserId -> error", error);
+    .eq("profile_id", userId)
+    .select();
 
   if (error && status !== 406) {
     throw error;
   }
 
-  return data as Profiles["Row"];
+  return data?.[0] as Profiles["Row"];
 }
 
 export async function verifyUserPassword(params: { password: string }) {
