@@ -256,7 +256,7 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
             <p className="text-center text-orangeDK">Fiche incomplète</p>
           )}
 
-          <div className="text-center">
+          <div className="flex flex-col items-center text-center">
             {/* {applicantFileStatus ? ( */}
             {applicant.file_is_complete ? (
               <Link
@@ -264,9 +264,10 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
                   pathname: `/user/tenant/applicants/${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`,
                   query: { guarantor: isGuarantor },
                 }}
-                className="mt-5 rounded-full bg-pinkDK px-4 py-2 text-white"
               >
-                Modifier le dossier
+                <p className="mt-5 w-44 rounded-full bg-pinkDK px-4 py-2 text-white hover:bg-opacity-90">
+                  Modifier le dossier
+                </p>
               </Link>
             ) : (
               <Link
@@ -274,15 +275,16 @@ export function DossierLocatifCard({ applicant, isGuarantor = false, displayDele
                   pathname: `/user/tenant/applicants/${isGuarantor ? applicant.guarantor_id : applicant.tenant_id}`,
                   query: { guarantor: isGuarantor },
                 }}
-                className="mt-5 rounded-full bg-orangeDK px-4 py-2 text-white"
               >
-                {isGuarantor
-                  ? guarantorFolderStatus()
-                    ? "Modifier la fiche"
-                    : "Compléter la fiche"
-                  : tenantFolderStatus()
-                    ? "Modifier la fiche"
-                    : "Compléter la fiche"}
+                <p className="mt-5 w-44 rounded-full bg-pinkDK px-4 py-2 text-white hover:bg-opacity-90">
+                  {isGuarantor
+                    ? guarantorFolderStatus()
+                      ? "Modifier la fiche"
+                      : "Compléter la fiche"
+                    : tenantFolderStatus()
+                      ? "Modifier la fiche"
+                      : "Compléter la fiche"}
+                </p>
               </Link>
             )}
           </div>

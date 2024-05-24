@@ -74,14 +74,6 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
   async function handleConfirmApplication(applicationId: ApplicationWithAllRelations["application_id"]) {
     console.log("TODO");
     setShowApprovedApplicationModal(true);
-    // alert("TODO");
-    // TODO start signature process
-
-    // TODO Update application status to CONFIRMED
-
-    // TODO Cancel all other applications for the current user
-
-    // TODO Cancel all other applications for the current property (api/route) call for better security
   }
 
   function _DisplayApplicationStatus(application: ApplicationWithAllRelations) {
@@ -202,13 +194,13 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
               <div className="flex gap-2 lg:gap-5">
                 <button
                   onClick={() => setShowDeleteApplicationModal(true)}
-                  className="w-full rounded-xl bg-red-500 px-5 py-3 text-center text-white"
+                  className="w-full rounded-md bg-red-500 px-5 py-3 text-center text-white"
                 >
                   Supprimer
                 </button>
                 <button
                   onClick={() => handleConfirmApplication(application.application_id)}
-                  className="w-full rounded-xl bg-[#21B86E] px-5 py-3 text-center text-white"
+                  className="w-full rounded-md bg-[#21B86E] px-5 py-3 text-center text-white"
                 >
                   Confirmer
                 </button>
@@ -227,6 +219,19 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
                 <br />
               </p>
               <p className="lg:text-lg">Un conseiller DreamKeys vous contactera bientôt</p>
+            </>
+          ) : null}
+
+          {application?.status === ApplicationStatuses.CANCELED ? (
+            <>
+              <p className="font-semibold lg:text-lg text-pinkDK">Candidacture annulée ou déjà approuvée pour un autre candidat</p>
+
+              <button
+                onClick={() => setShowDeleteApplicationModal(true)}
+                className="w-full rounded-full bg-red-500 px-5 py-3 text-center text-white"
+              >
+                Supprimer
+              </button>
             </>
           ) : null}
         </div>

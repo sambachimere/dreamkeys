@@ -79,6 +79,7 @@ function EnergyRatingBars({ currentRating }: { currentRating?: string }) {
     <div className="flex w-full items-center gap-1 text-white">
       {Object.entries(ENERGY_COLORS_MAP).map(([letter, color]) => (
         <div
+          key={`EnergyRatingBars-${letter}-${color}-${currentRating}`}
           className={cn(`flex w-[15%] items-center justify-center rounded-[2px] p-1`)}
           style={{
             backgroundColor: color,

@@ -109,8 +109,10 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
             </ul> */}
           </div>
           {tenantFile?.file_is_complete && (
-            <Link href="/user/tenant/applications" className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
-              <button>Rechercher un logement</button>
+            <Link href="/user/tenant/applications">
+              <button className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white hover:bg-opacity-90">
+                Rechercher un logement
+              </button>
             </Link>
           )}
         </div>
@@ -151,7 +153,10 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
             </div>
 
             <div>
-              <Link href="/user/tenant/informations-generales" className="rounded-full bg-pinkDK px-4 py-2 text-white">
+              <Link
+                href="/user/tenant/informations-generales"
+                className="rounded-full bg-pinkDK px-4 py-2 text-white hover:bg-opacity-90"
+              >
                 Modifier
               </Link>
             </div>
@@ -234,10 +239,10 @@ export const TenantApplicantsPage = ({ session, tenantFile, tenants }) => {
                 tenant_file_id: tenantFile?.tenant_file_id,
               },
             }}
-            className="flex items-center space-x-1"
+            className="group flex items-center space-x-1"
           >
             <PlusCircleIcon className="h-10 w-10 text-pinkDK" aria-hidden="true" />
-            <p className="">Ajouter un locataire</p>
+            <p className="group-hover:text-pinkDK">Ajouter un locataire</p>
           </Link>
         </div>
       </div>

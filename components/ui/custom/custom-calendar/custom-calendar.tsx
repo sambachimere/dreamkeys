@@ -43,8 +43,7 @@ function CustomCalendar({ className, classNames, showOutsideDays = true, ...prop
         row: "flex w-full mt-2",
         cell: "text-center text-sm p-0 relative [&:has([aria-selected])]:bg-pinkDK/[0.03] first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
         day: cn(buttonVariants({ variant: "ghost" }), "h-9 w-9 p-0 font-normal aria-selected:opacity-100"),
-        day_selected:
-          "bg-pinkDK text-white hover:bg-pinkDK hover:text-white focus:bg-pinkDK focus:text-white",
+        day_selected: "bg-pinkDK text-white hover:bg-pinkDK hover:text-white focus:bg-pinkDK focus:text-white",
         day_today: "bg-accent text-accent-foreground",
         day_outside: "text-muted-foreground opacity-50",
         day_disabled: "text-muted-foreground opacity-50",

@@ -42,6 +42,7 @@ import { fr } from "date-fns/locale";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
+import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 
 /** In meters */
 const NEARBY_PROPERTIES_RADIUS = 2000;
@@ -53,8 +54,18 @@ export type AppartementProps = {
   profile: Profiles["Row"];
   tenantFile: TenantFiles["Row"];
   application: Applications["Row"];
+
+  // optimisation
+  propertyPublicMediaFile?: PublicMediaFile[];
 };
-export function Appartement({ session, property, profile, tenantFile, application }: AppartementProps) {
+export function Appartement({
+  session,
+  property,
+  profile,
+  tenantFile,
+  application,
+  propertyPublicMediaFile = [],
+}: AppartementProps) {
   const router = useRouter();
   const propertyGeneralFeatures = property?.general_features as PropertyGeneralFeatures;
 
@@ -245,7 +256,7 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
       </header>
 
       <div className="flex flex-col gap-8">
-        <AppartmentGalerySummary />
+        <AppartmentGalerySummary propertyPublicMediaFile={propertyPublicMediaFile} />
 
         <PropertyCharacteristics property={property} />
       </div>
@@ -517,14 +528,14 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
         <p className="mb-4 text-xl font-bold text-black">Où se situe le logement</p>
         <p className="mb-4 text-sm">{property.address}</p>
 
-        {/* <PropertyMapLocation
+        <PropertyMapLocation
           property={property}
           onBoundsLoaded={(bounds) => {
             if (!mapBounds) {
               setMapBounds(bounds);
             }
           }}
-        /> */}
+        />
       </div>
 
       <div className="property-location">
@@ -532,7 +543,7 @@ export function Appartement({ session, property, profile, tenantFile, applicatio
 
         <div className="flex flex-wrap items-center justify-center gap-8 lg:justify-start">
           {nearbyProperties.map((property) => (
-            <PropertySmallCard property={property} />
+            <PropertySmallCard key={`PropertySmallCard-${property.property_id}`} property={property} />
           ))}
         </div>
       </div>
@@ -583,8 +594,8 @@ const PropertyMapLocation = memo(({ property, onBoundsLoaded }: PropertyMapLocat
         scrollWheelZoom={false}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+          attribution='<a href="https://jawg.io" title="Tiles Courtesy of Jawg Maps" target="_blank">&copy; <b>Jawg</b>Maps</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=FDNXXSskGjmIB6w9d06uOPGOgZk0KytljnrMcrguxC0GTjmXbsmvlZFVqSJgD2fR"
         />
         <CustomMarker
           position={[propertyGeoCoords.lat, propertyGeoCoords.lng]}
@@ -657,14 +668,7 @@ export function ApplicationModal({
 
           <div className="relative flex w-full flex-col space-y-2">
             <label className="font-semibold">Date souhaitée d'emménagement</label>
-            <input
-              type="date"
-              name="rental_start_date"
-              value={rentalStartDate ? formatDateFromDbToInput(rentalStartDate) : ""}
-              onChange={(e) => onChangeRentalStartDate(e.target.value)}
-              className="w-full rounded-full border border-grayDK"
-            />
-            {/* <Popover>
+            <Popover>
               <PopoverTrigger asChild>
                 <Button
                   variant={"outline"}
@@ -681,16 +685,16 @@ export function ApplicationModal({
                   <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
+              <PopoverContent className="z-[1000] w-auto p-0" align="start">
                 <Calendar
                   mode="single"
                   selected={new Date(rentalStartDate)}
                   onSelect={(date) => onChangeRentalStartDate(date.toISOString())}
-                  disabled={(date) => date > new Date() || date < new Date("1900-01-01")}
+                  disabled={(date) => date < new Date()}
                   initialFocus
                 />
               </PopoverContent>
-            </Popover> */}
+            </Popover>
           </div>
 
           <div>

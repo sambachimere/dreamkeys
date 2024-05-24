@@ -7,9 +7,12 @@ import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import { PlayCircleIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
+import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 
-export type AppartmentGalerySummaryProps = {};
-export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
+export type AppartmentGalerySummaryProps = {
+  propertyPublicMediaFile: PublicMediaFile[];
+};
+export function AppartmentGalerySummary({ propertyPublicMediaFile }: AppartmentGalerySummaryProps) {
   const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
   const [showGalery, setShowGalery] = useState(false);
   const [defaultTab, setDefaultTab] = useState<AppartmentGalerySummaryTabs>("photos");
@@ -17,7 +20,7 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
   const fetchStoragePhotosQuery = useQuery({
     queryKey: [`fetchStoragePhotosQuery${selectedProperty.property_id}`],
     queryFn: fetchPropertyStoragePhotos,
-    initialData: [],
+    initialData: propertyPublicMediaFile,
     staleTime: 0,
   });
 
@@ -49,17 +52,14 @@ export function AppartmentGalerySummary({}: AppartmentGalerySummaryProps) {
     <div className="relative flex flex-col">
       <div className="relative mb-4 grid-cols-[10fr_5fr_5fr] gap-2 overflow-hidden rounded-xl md:grid">
         {fetchStoragePhotosQuery.data?.length > 0 ? (
-          <Image
+          <img
             className="h-full cursor-pointer object-cover"
             alt={`${selectedProperty?.address} property image 1`}
             src={`${fetchStoragePhotosQuery.data[0]?.url}`}
-            width={1200}
-            height={720}
             onClick={() => {
               handleGaleryPhotoClick(1);
             }}
             loading="eager"
-            priority
           />
         ) : null}
 

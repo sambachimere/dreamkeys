@@ -1,26 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
-import { getProfileLastUnsignedMandate } from "@/services/client/mandates-legacy-service";
 
 import { PropertyDocumentStatus } from "./property-document-status";
-import { InfosStatusBadge } from "./infos-status-badge";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
-import {
-  CheckCircleIcon,
-  ExclamationCircleIcon,
-  ClockIcon,
-  XMarkIcon,
-  ChevronRightIcon,
-  HomeIcon,
-  Cog6ToothIcon,
-  CreditCardIcon,
-  ArrowsPointingOutIcon,
-} from "@heroicons/react/24/outline";
-import { ApplicationStatuses } from "@/types/database/application-statuses";
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
+import { HomeIcon, CreditCardIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
+import { InfosStatus } from "@/lib/properties/properties-utils";
 import { formatDate } from "@/lib/utils";
 
 import ProprietyCreationInProgress from "@/public/images/propriety-creation-in-progress.png";
@@ -49,26 +36,35 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
   //   getValidatedApplication();
   // }, [property]);
 
-  function getCurrentPropertyInfoStatus(property: PropertiesWithAllRelations) {
-    const _infosStatus = getPropertyInfosStatus(property);
-    setInfosStatus(_infosStatus);
-  }
+  // const lastUnsignedMandate = await getProfileLastUnsignedMandate({
+  //   profileId: profile.profile_id,
+  //   lastProfileMandateId: profile.last_mandate_id,
+  // });
 
-  function getValidatedApplication() {
-    const _validatedApplication = property.applications?.find(
-      (application) => application.status === ApplicationStatuses.VALIDATED,
-    );
-    setValidatedApplication(_validatedApplication);
-  }
+  // useEffect(() => {
+  //   console.log("validatedApplication", validatedApplication);
+  // }, [validatedApplication]);
 
-  function linkRedirection() {
-    const _mandateHasBeenSigned = (property.mandates?.[0]?.mandate_metadata as MandateMetadata)?.is_document_signed;
-    if (mandateHasBeenSigned === true) {
-      return `/user/owner/properties/${property.property_id}`;
-    } else {
-      return profile.current_create_property_page;
-    }
-  }
+  // function getCurrentPropertyInfoStatus(property: PropertiesWithAllRelations) {
+  //   const _infosStatus = getPropertyInfosStatus(property);
+  //   setInfosStatus(_infosStatus);
+  // }
+
+  // function getValidatedApplication() {
+  //   const _validatedApplication = property.applications?.find(
+  //     (application) => application.status === ApplicationStatuses.VALIDATED,
+  //   );
+  //   setValidatedApplication(_validatedApplication);
+  // }
+
+  // function linkRedirection() {
+  //   const _mandateHasBeenSigned = (property.mandates?.[0]?.mandate_metadata as MandateMetadata)?.is_document_signed;
+  //   if (mandateHasBeenSigned === true) {
+  //     return `/user/owner/properties/${property.property_id}`;
+  //   } else {
+  //     return profile.current_create_property_page;
+  //   }
+  // }
 
   return (
     <div className="overflow-hidden rounded-[16px] bg-[#EFEFF2] xl:h-[275px]">
@@ -76,9 +72,16 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
         <div className="flex h-full w-full flex-col justify-center gap-4 border-b border-blackDK pb-5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
           <div className="flex flex-col gap-5 sm:flex-row lg:gap-10">
             <div className="flex aspect-[4/3] overflow-hidden sm:w-64">
+              {/* Properties photos */}
               <div className="aspect-[4/3] h-full">
-                <Link href={`/user/owner/properties/${property.property_id}`}>
-                  {property.property_medias?.length === 0 || !property.property_medias ? (
+                <Link
+                  href={`${
+                    mandateHasBeenSigned
+                      ? `/user/owner/properties/${property.property_id}`
+                      : profile.current_create_property_page
+                  }`}
+                >
+                  {property.property_photos?.length === 0 || !property.property_photos ? (
                     <Image
                       src={ProprietyCreationInProgress}
                       alt="Image logement en cours de création"
@@ -86,7 +89,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                     />
                   ) : (
                     <img
-                      src={getPropertyMediaSrc(property.property_medias?.[0] as PropertyMedia)}
+                      src={getPropertyMediaSrc(property.property_photos?.[0] as PropertyMedia)}
                       className="aspect-[4/3] h-full rounded-[16px] object-cover"
                       alt=""
                     />
@@ -126,14 +129,12 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                 <p className="text-md">{property.surface?.toLocaleString("fr")} m²</p>
               </div>
               {mandateHasBeenSigned && (
-                // <div className="mt-2 w-full">
                 <Link
                   href={`/user/owner/properties/${property.property_id}`}
-                  className="mt-2 inline-block w-full rounded-md bg-blackDK px-4 py-2 text-center text-lg font-semibold text-white sm:w-fit lg:text-xl"
+                  className="mt-2 inline-block w-full rounded-md bg-blackDK px-4 py-2 text-center font-semibold text-white sm:w-fit"
                 >
                   Voir mon logement
                 </Link>
-                // </div>
               )}
             </div>
 
@@ -215,7 +216,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                   <div className="w-full">
                     {/* <Link href={profile.current_create_property_page}> */}
                     <Link href={"/user/owner/properties/create"}>
-                      <button className="w-full rounded-md bg-[#FF385D] px-4 py-2 text-lg font-semibold text-white">
+                      <button className="w-full rounded-md bg-[#FF385D] px-4 py-2 font-semibold text-white">
                         Terminer la création{" "}
                       </button>
                     </Link>

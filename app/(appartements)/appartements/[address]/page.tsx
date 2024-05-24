@@ -8,7 +8,7 @@ import { getPropertyImagePublicUrl } from "@/services/admin/properties-service";
 import { PropertyPhoto } from "@/types/database/Properties/PropertyPhoto";
 import { Profiles, getProfileByUserId } from "@/services/server/profile-service";
 import { TenantFiles } from "@/services/server/tenant-file-service";
-import { Applications } from "@/services/server/application-service";
+import { getPublicPropertyPhotosFromStorage } from "@/services/server/properties-service";
 
 export const dynamic = "force-dynamic";
 
@@ -57,10 +57,13 @@ export default async function Page({ params }: Props) {
     ]);
   }
 
-  const application: Applications["Row"] = await getUserApplicationForProperty({
-    propertyId: property?.property_id,
-    tenantFileId: tenantFile?.tenant_file_id,
-  });
+  const [application, propertyPublicMediaFile] = await Promise.all([
+    getUserApplicationForProperty({
+      propertyId: property?.property_id,
+      tenantFileId: tenantFile?.tenant_file_id,
+    }),
+    getPublicPropertyPhotosFromStorage(property?.property_id),
+  ]);
 
   console.log("[Address Page] check", {
     session,
@@ -74,6 +77,7 @@ export default async function Page({ params }: Props) {
     <Appartement
       session={session}
       property={property}
+      propertyPublicMediaFile={propertyPublicMediaFile}
       profile={profile}
       tenantFile={tenantFile}
       application={application}

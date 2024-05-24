@@ -1,12 +1,10 @@
 "use client";
 
-import { ReactElement, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 import {
-  Tenants,
-  deleteTenantDocumentMediaFile,
   downloadTenantDocumentMediaFile,
   getTenant,
   updateTenant,
@@ -16,11 +14,9 @@ import { TenantInfosForm } from "@/components/views/tenant-files/tenant-forms/te
 import { TenantTypes } from "@/types/database/tenant/tenant-types";
 import { TenantNationalities } from "@/types/database/tenant/tenant-nationalities";
 import {
-  Guarantors,
   getGuarantor,
   updateGuarantor,
   uploadGuarantorDocumentMediaFiles,
-  deleteGuarantorDocumentMediaFile,
   downloadGuarantorDocumentMediaFile,
 } from "@/services/client/guarantor-service";
 import {
