@@ -182,7 +182,7 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
                       key={property.address}
                     >
                       <div className="flex h-2/3 flex-col justify-around gap-2">
-                        <p className="text-md font-semibold 2xl:text-lg">Votre logement est en cours de création</p>
+                        <p className="text-base font-semibold 2xl:text-lg">Votre logement est en cours de création</p>
                         <p className="2xl:text-md text-sm">{property.address}</p>
                         <p className="2xl:text-md text-sm font-medium text-[#04A357]">
                           {property.surface} m² - {property.rent} €

@@ -47,35 +47,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
   //   // console.log("property", property);
   //   getCurrentPropertyInfoStatus(property);
   //   getValidatedApplication();
-
-  //   const fetchLastUnsignedMandate = async () => {
-  //     const lastUnsignedMandate = await getProfileLastUnsignedMandate({
-  //       profileId: profile.profile_id,
-  //       lastProfileMandateId: profile.last_mandate_id,
-  //     });
-
-  //     if (!lastUnsignedMandate) return;
-
-  //     if (lastUnsignedMandate.id === property.mandate_id) {
-  //       setMandateHasBeenSigned(false);
-  //       return;
-  //     }
-  //     setMandateHasBeenSigned(true);
-
-  //     return;
-  //   };
-
-  //   fetchLastUnsignedMandate();
   // }, [property]);
-
-  // const lastUnsignedMandate = await getProfileLastUnsignedMandate({
-  //   profileId: profile.profile_id,
-  //   lastProfileMandateId: profile.last_mandate_id,
-  // });
-
-  // useEffect(() => {
-  //   console.log("validatedApplication", validatedApplication);
-  // }, [validatedApplication]);
 
   function getCurrentPropertyInfoStatus(property: PropertiesWithAllRelations) {
     const _infosStatus = getPropertyInfosStatus(property);
@@ -101,25 +73,11 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
   return (
     <div className="overflow-hidden rounded-[16px] bg-[#EFEFF2] xl:h-[275px]">
       <div className="flex h-full flex-col items-center gap-6 p-6 sm:flex-row">
-        {/* Properties details */}
         <div className="flex h-full w-full flex-col justify-center gap-4 border-b border-blackDK pb-5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
           <div className="flex flex-col gap-5 sm:flex-row lg:gap-10">
             <div className="flex aspect-[4/3] overflow-hidden sm:w-64">
-              {/* Properties photos */}
-              {/* {property.property_medias.map((propertyMedia: PropertyMedia) => (
-                <div key={propertyMedia.image_filepath} className="h-full aspect-[4/3] flex items-center justify-center">
-                  <img src={getPropertyMediaSrc(propertyMedia)} className="h-full aspect-[4/3] object-cover" alt="" />
-                </div>
-              ))} */}
               <div className="aspect-[4/3] h-full">
-                {/* <Link href={`/user/owner/properties/${property.property_id}`}> */}
-                <Link
-                  href={`${
-                    mandateHasBeenSigned
-                      ? `/user/owner/properties/${property.property_id}`
-                      : profile.current_create_property_page
-                  }`}
-                >
+                <Link href={`/user/owner/properties/${property.property_id}`}>
                   {property.property_medias?.length === 0 || !property.property_medias ? (
                     <Image
                       src={ProprietyCreationInProgress}
@@ -137,15 +95,8 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
               </div>
             </div>
 
-            {/* Properties details */}
             <div className="flex h-full flex-col justify-around gap-3">
-              <Link
-                href={`${
-                  mandateHasBeenSigned
-                    ? `/user/owner/properties/${property.property_id}`
-                    : profile.current_create_property_page
-                }`}
-              >
+              <Link href={`/user/owner/properties/${property.property_id}`}>
                 <p className="text-lg font-semibold text-blackDK">{property.address}</p>
               </Link>
               <div className="flex items-center gap-6">
@@ -213,15 +164,20 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
               <div className="text-center">
                 <div className="flex h-full items-center justify-center gap-2">
                   <div className="h-4 w-4 rounded-full bg-[#21B86E]" />
-                  <p className="font-semibold">Loué depuis le {formatDate(validatedApplication?.rental_start_date)}</p>
+                  <p className="font-semibold">
+                    {validatedApplication?.rental_start_date
+                      ? `Loué depuis le ${formatDate(validatedApplication?.rental_start_date)}`
+                      : "Ce logement est en location"}
+                  </p>
                 </div>
                 {/* <p className="font-semibold">Nombre de locataires: {validatedApplication?.tenant_files?.tenants?.length}</p> */}
               </div>
 
-              <div className="mx-auto w-full space-y-2 rounded-md bg-white px-6 py-4 text-center font-semibold text-blackDK sm:w-fit">
+              {/* TODO */}
+              {/* <div className="mx-auto w-full space-y-2 rounded-md bg-white px-6 py-4 text-center font-semibold text-blackDK sm:w-fit">
                 <p className="text-lg">Revenus générés</p>
                 <p className="text-2xl">€</p>
-              </div>
+              </div> */}
             </>
           ) : (
             <>

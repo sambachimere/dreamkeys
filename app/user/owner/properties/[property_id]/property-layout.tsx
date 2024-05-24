@@ -18,20 +18,22 @@ export const PropertyLayout = ({ children, properties, property }) => {
     <div className="m-4 text-blackDK">
       <div>
         <div className="flex flex-col justify-between md:flex-row md:items-center">
-          <div className="flex flex-col gap-2">
-            <h2 className="text-2xl font-semibold md:text-3xl">Détails de ma propriété</h2>
+          <div className="flex flex-col gap-4">
+            <h2 className="text-base sm:text-lg md:text-xl">Détails de ma propriété</h2>
             <div className="flex flex-wrap items-center">
               {numberOfProperties > 1 && (
                 <>
                   <Link href="/user/owner/properties">
-                    <p className="text-md text-[#24b47e] underline sm:text-2xl">Tous mes biens</p>
+                    <p className="text-base font-semibold hover:underline sm:text-lg md:text-xl lg:text-2xl">
+                      Tous mes biens
+                    </p>
                   </Link>
-                  <ChevronRightIcon className="h-7 w-7 text-[#24b47e]" />
+                  <ChevronRightIcon className="h-7 w-7" />
                 </>
               )}
-              <h2 className="text-md text-greenDK sm:text-2xl">{property?.address}</h2>
+              <h2 className="text-base font-semibold sm:text-lg md:text-xl lg:text-2xl">{property?.address}</h2>
             </div>
-            <h3 className="tex-md sm:text-2xl">
+            <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl">
               {property?.surface} m² - {displayNumberOfRooms()} - {property?.furnished ? "Meublé" : "Non meublé"} -{" "}
               {property?.rent}€ / mois
             </h3>
@@ -48,14 +50,14 @@ export const PropertyLayout = ({ children, properties, property }) => {
         </div>
       </div>
 
-      <div className="py-4">
+      <div className="mt-4 py-4">
         <div className="flex border-b">
           <Link
             href={`/user/owner/properties/${property?.property_id}`}
             className={cn(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
+              "border-b px-2 py-2 text-sm font-medium transition-colors duration-300 sm:px-4 sm:text-base",
               pathname === `/user/owner/properties/${property.property_id}`
-                ? "border-greenDK text-greenDK"
+                ? "border-pinkDK text-pinkDK"
                 : "border-transparent hover:border-gray-200",
             )}
           >
@@ -64,9 +66,9 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property.property_id}/supporting-documents`}
             className={cn(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
+              "border-b px-2 py-2 text-sm font-medium transition-colors duration-300 sm:px-4 sm:text-base",
               pathname === `/user/owner/properties/${property.property_id}/supporting-documents`
-                ? "border-greenDK text-greenDK"
+                ? "border-pinkDK text-pinkDK"
                 : "border-transparent hover:border-gray-200",
             )}
           >
@@ -75,9 +77,9 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property.property_id}/finances`}
             className={cn(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
+              "border-b px-2 py-2 text-sm font-medium transition-colors duration-300 sm:px-4 sm:text-base",
               pathname === `/user/owner/properties/${property.property_id}/finances`
-                ? "border-greenDK text-greenDK"
+                ? "border-pinkDK text-pinkDK"
                 : "border-transparent hover:border-gray-200",
             )}
           >
@@ -86,9 +88,9 @@ export const PropertyLayout = ({ children, properties, property }) => {
           <Link
             href={`/user/owner/properties/${property.property_id}/documents`}
             className={cn(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
+              "border-b px-2 py-2 text-sm font-medium transition-colors duration-300 sm:px-4 sm:text-base",
               pathname === `/user/owner/properties/${property.property_id}/documents`
-                ? "border-greenDK text-greenDK"
+                ? "border-pinkDK text-pinkDK"
                 : "border-transparent hover:border-gray-200",
             )}
           >

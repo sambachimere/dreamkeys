@@ -1,5 +1,32 @@
 "use client";
 
+import { useRouter } from "next/navigation";
+import FsLightbox from "fslightbox-react";
+import Link from "next/link";
+import Image from "next/image";
+import { useState, useEffect, useMemo, useRef } from "react";
+import toast from "react-hot-toast";
+import { Session } from "@supabase/supabase-js";
+
+import {
+  CheckCircleIcon,
+  ExclamationCircleIcon,
+  ClockIcon,
+  ExclamationTriangleIcon,
+  MagnifyingGlassIcon,
+  PencilSquareIcon,
+  TrashIcon,
+  PlusIcon,
+  CloudArrowUpIcon,
+} from "@heroicons/react/24/outline";
+
+import { Input } from "@/components/ui/input";
+import { Loader } from "@/components/ui/custom/loader/loader";
+import { useToast } from "@/components/ui/use-toast";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+
 import {
   uploadPropertyDocumentMediaFile,
   PropertiesDocuments,
@@ -15,8 +42,8 @@ import {
   deletePropertyMediaFiles,
   getPropertyMediaSrc,
 } from "@/services/client/properties-service";
-import { usePropertiesStore } from "@/stores/properties/properties-store";
-import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
+
+import { isPdf } from "@/lib/utils";
 import {
   DocumentStatus,
   getPropertyDocumentsStatusMap,
@@ -25,30 +52,13 @@ import {
 } from "@/lib/properties-documents-utils";
 import { InfosStatus, getPropertyInfosStatus, trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { cn } from "@/lib/utils";
-import { Input } from "@/components/ui/input";
-import {
-  CheckCircleIcon,
-  ExclamationCircleIcon,
-  ClockIcon,
-  ExclamationTriangleIcon,
-  MagnifyingGlassIcon,
-  PencilSquareIcon,
-  TrashIcon,
-  PlusIcon,
-  CloudArrowUpIcon,
-} from "@heroicons/react/24/outline";
-import FsLightbox from "fslightbox-react";
-import Link from "next/link";
-import { useState, useEffect, useMemo, useRef } from "react";
-import toast from "react-hot-toast";
-import { Loader } from "@/components/ui/custom/loader/loader";
-import { Session } from "@supabase/supabase-js";
-import { useToast } from "@/components/ui/use-toast";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { useRouter } from "next/navigation";
-import { isPdf } from "@/lib/utils";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+
+import { usePropertiesStore } from "@/stores/properties/properties-store";
+
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
+
+import DocumentIcon from "@/public/icons/document.webp";
+import { ArrowDownTrayIcon } from "@heroicons/react/20/solid";
 
 type DocumentInfo = {
   status: DocumentStatus;
@@ -434,7 +444,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
           <div key={`grouped-document-status-${group.title}`} className="flex w-full min-w-28 flex-col sm:min-w-40">
             <div
               className={cn(
-                "flex w-full cursor-pointer justify-center rounded-md py-4 sm:px-5 md:px-10",
+                "flex w-full cursor-pointer justify-center rounded-md py-4 font-semibold transition duration-150 ease-in-out hover:bg-greenDK hover:text-white hover:drop-shadow-sm sm:px-5 md:px-10",
                 // isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
                 selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200",
               )}
@@ -769,17 +779,21 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
-        className="sm:h-38 grid w-full gap-8 border-b p-4 sm:grid-cols-[2fr_5fr_1fr_1fr]"
+        className="sm:h-38 grid w-full gap-4 border-b p-4 sm:grid-cols-[3fr_4fr_1fr_1fr] sm:gap-8 2xl:grid-cols-[2fr_5fr_1fr_1fr]"
       >
         {/* File image */}
         {displayDocumentUploader() ? (
           <div
             onClick={handleClick}
-            className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border-2 border-dashed p-2 text-center hover:border-grayDK"
+            className="my-auto flex h-14 cursor-pointer items-center justify-center gap-3 rounded-md border border-dashed border-[#A8A8A8] bg-[#F2F2F2] px-4 text-center hover:border-grayDK sm:h-16"
           >
-            <CloudArrowUpIcon className="h-8 w-8" />
-            <span>Choisir un fichier à uploader</span>
-            <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
+            <ArrowDownTrayIcon className="h-5 w-5 md:h-6 md:w-6" />
+            <div className="">
+              <p className="text-sm font-medium xl:text-nowrap xl:text-base">
+                Choisir un fichier <span className="hidden 2xl:inline-block">à joindre</span>
+              </p>
+              <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
+            </div>
           </div>
         ) : (
           <div className="group relative flex h-full items-center justify-center overflow-hidden border">
@@ -791,7 +805,6 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
                   })}
                   title="PDF Viewer"
                 />
-
                 <Dialog>
                   <DialogTrigger asChild>
                     <div className="absolute left-0 top-0 flex h-full w-full cursor-pointer items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
@@ -825,7 +838,6 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
                 </div>
               </>
             )}
-
             <FsLightbox
               toggler={lightboxController.toggler}
               sources={[
@@ -839,7 +851,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         )}
         {/* File Details */}
         <div className="flex flex-col">
-          <h2 className="mb-2 text-lg">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
+          <h2 className="mb-2 text-base">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
           {displayDocumentStatus() ? (
             <div className={cn("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
               <div className="min-w-4">
@@ -873,7 +885,7 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         {documentInfo.status !== DocumentStatus.APPROVED && (
           <div className="hidden items-center justify-center text-gray-500 hover:text-greenDK sm:flex">
             <label className="cursor-pointer" htmlFor={documentName}>
-              <PencilSquareIcon className="w-7" />
+              <PencilSquareIcon className="w-5 md:w-7" />
             </label>
             <input
               style={{
@@ -892,11 +904,11 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
         {documentInfo.status !== DocumentStatus.APPROVED && (
           <button
             title="delete"
-            className="hidden items-center justify-center text-gray-500 hover:text-greenDK sm:flex"
+            className="hidden items-center justify-center text-gray-500 hover:text-orangeDK sm:flex"
             onClick={() => handleDocumentDelete()}
             // onClick={() => setShowDeletePropertyDocumentModal(true)}
           >
-            <TrashIcon className="w-7" />
+            <TrashIcon className="w-5 md:w-7" />
           </button>
         )}
 
@@ -972,44 +984,50 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
     <div>
       {/* Alert div if documents are missing or invalid */}
       {!propertyInfosStatus.documents && (
-        <div className="mb-8 rounded-md border-l-8 border-orange-600 p-4 shadow-shadowDK">
-          <h2 className="text-sm sm:text-base">
+        <div className="mb-8 rounded-md border-l-8 border-pinkDK p-4 shadow-shadowDK">
+          <h2 className="text-xs font-medium sm:text-sm">
             Vos documents sont obligatoires pour la mise en location et la gestion de votre bien. Nous ne procéderons
-            pas à la mise en location sans ces documents
+            pas à la mise en location sans eux.
           </h2>
         </div>
       )}
 
       {/* Documents status */}
-      <div className="mb-8">
+      <div className="my-4">
         <_DocumentsStatuses />
       </div>
 
       {/* Tips div for documents updloads */}
-      <div className="mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK">
-        <h2 className="mb-1 text-lg text-greenDK">Ajout des documents</h2>
-        <h3 className="text-sm md:text-base">
-          La taille des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la
-          taille de vos documents, vous pouvez utilisez le service{" "}
-          <a
-            rel="noopener"
-            target="_blank"
-            href="https://smallpdf.com/fr/compresser-pdf"
-            className="text-greenDK underline"
-          >
-            smallpdf
-          </a>{" "}
-          ou{" "}
-          <a
-            rel="noopener"
-            target="_blank"
-            href="https://www.ilovepdf.com/fr/compresser_pdf"
-            className="text-greenDK underline"
-          >
-            ilovepdf
-          </a>
-          .
-        </h3>
+      <div className="mb-8 flex items-center gap-4 rounded-md p-4 shadow-shadowDK">
+        <Image src={DocumentIcon} alt="Document icon" className="hidden w-10 md:block md:w-14" />
+        <div className="space-y-2">
+          <div className="flex items-center gap-2">
+            <Image src={DocumentIcon} alt="Document icon" className="w-8 sm:w-10 md:hidden md:w-14" />
+            <h2 className="text-sm font-semibold sm:text-base">Ajout des documents</h2>
+          </div>
+          <h3 className="text-xs sm:text-sm">
+            La taille des documents ne doit pas depasser <span className="text-[#0085FF]">5 Mo</span>. pour Reducire la
+            taille de vos documents, vous pouvez utilisez le service{" "}
+            <a
+              rel="noopener"
+              target="_blank"
+              href="https://smallpdf.com/fr/compresser-pdf"
+              className="text-[#0085FF] underline"
+            >
+              smallpdf
+            </a>{" "}
+            ou{" "}
+            <a
+              rel="noopener"
+              target="_blank"
+              href="https://www.ilovepdf.com/fr/compresser_pdf"
+              className="text-[#0085FF] underline"
+            >
+              ilovepdf
+            </a>
+            .
+          </h3>
+        </div>
       </div>
 
       <div className="files-table rounded-md shadow-shadowDK">

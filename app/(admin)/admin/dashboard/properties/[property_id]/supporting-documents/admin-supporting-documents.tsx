@@ -570,7 +570,7 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
     <div className="mt-5 sm:mx-5">
       {/* Alert div if documents are missing or invalid */}
       {!propertyInfosStatus.documents && (
-        <div className="mb-8 rounded-md border-l-8 border-orange-600 p-4 shadow-shadowDK">
+        <div className="mb-8 rounded-md border-l-8 border-pinkDK p-4 shadow-shadowDK">
           <h2 className="text-md">
             Vos documents sont obligatoires pour la mise en location et la gestion de votre bien. Nous ne procédrons pas
             à la mise en location sans ces documents

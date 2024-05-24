@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function AuthenticationPage({ searchParams }: { searchParams: { message: string } }) {
   return (
     <>
-      <div className="container relative grid h-screen flex-col items-center bg-[#FAFAF9] text-blackDK md:justify-center lg:max-w-none lg:grid-cols-2 lg:px-0">
+      <div className="container relative grid h-screen flex-col items-center bg-[#FAFAF9] text-blackDK lg:max-w-none lg:grid-cols-2 lg:justify-center lg:px-0">
         <Link href="/" className="absolute left-2 top-5 flex h-8 shrink-0 items-center sm:left-5 sm:top-10">
           <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-14 sm:w-16" />
         </Link>
