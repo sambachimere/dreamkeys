@@ -8,7 +8,7 @@ import { PropertyDocumentStatus } from "./property-document-status";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { HomeIcon, CreditCardIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
 import { InfosStatus } from "@/lib/properties/properties-utils";
-import { formatDate } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 
 import ProprietyCreationInProgress from "@/public/images/propriety-creation-in-progress.png";
 import { Profiles } from "@/services/client/profile-service";
@@ -32,7 +32,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
   return (
     <div className="overflow-hidden rounded-[16px] bg-[#EFEFF2] xl:h-[275px]">
       <div className="flex h-full flex-col items-center gap-6 p-6 sm:flex-row">
-        <div className="flex h-full w-full flex-col justify-center gap-4 border-b border-blackDK pb-5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
+        <div className="flex h-full w-full flex-col justify-center gap-4">
           <div className="flex flex-col gap-5 sm:flex-row lg:gap-10">
             <div className="flex aspect-[4/3] overflow-hidden sm:w-64">
               {/* Properties photos */}
@@ -103,7 +103,12 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
           </div>
         </div>
 
-        <div className="flex h-full flex-col justify-between gap-4 border-blackDK text-blackDK sm:w-2/3 sm:pl-6 md:pl-10 xl:w-2/3">
+        <div
+          className={cn(
+            "flex w-full h-full flex-col justify-between gap-4 border-t border-blackDK text-blackDK pt-5",
+            "sm:w-1/2 sm:border-l sm:border-t-0 sm:pt-0 sm:pl-6 md:pl-10 xl:w-1/2",
+          )}
+        >
           <h2 className="text-center text-lg font-semibold">Statut du logement</h2>
           {property.is_rented ? (
             <>

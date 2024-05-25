@@ -7,24 +7,24 @@ import { Payments } from "@/services/client/payments-service";
 import { Properties, PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 
+const SELECT_PROPERTIES_WITH_ALL_RELATIONS = `
+  *
+  , properties_documents(*)
+  , applications(*,
+      tenant_files(*,
+        profiles(*),
+        tenants(*,
+          guarantors(*)
+        )
+      )
+    )
+  , mandates(*)
+`;
+
 export async function getPropertiesWithAllRelations() {
   const { data, error, status } = await supabaseAdmin //
     .from("properties")
-    .select(
-      `
-        *
-        , profiles(*)
-        , properties_documents(*)
-        , applications(*,
-            tenant_files(*,
-              profiles(*),
-              tenants(*,
-                guarantors(*)
-              )
-            )
-          )
-      `,
-    )
+    .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
     .order("created_at", { ascending: true })
     .order("created_at", { referencedTable: "applications", ascending: false });
 
@@ -38,21 +38,7 @@ export async function getPropertiesWithAllRelations() {
 export async function getPropertiesWithAllRelationsFiltered(filters: { published?: boolean } = {}) {
   const { data, error, status } = await supabaseAdmin //
     .from("properties")
-    .select(
-      `
-        *
-        , profiles(*)
-        , properties_documents(*)
-        , applications(*,
-            tenant_files(*,
-              profiles(*),
-              tenants(*,
-                guarantors(*)
-              )
-            )
-          )
-      `,
-    )
+    .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
     .eq("published", filters.published ?? true)
     .order("created_at", { ascending: true })
     .order("created_at", { referencedTable: "applications", ascending: false });
@@ -71,20 +57,7 @@ export async function getPropertiesByIdWithAllRelations(params: { propertyId: Pr
 
   const { data, error, status } = await supabaseAdmin //
     .from("properties")
-    .select(
-      `
-        *
-        , properties_documents(*)
-        , applications(*,
-            tenant_files(*,
-              profiles(*),
-              tenants(*,
-                guarantors(*)
-              )
-            )
-          )
-      `,
-    )
+    .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
     .match({
       property_id: params.propertyId,
     })
