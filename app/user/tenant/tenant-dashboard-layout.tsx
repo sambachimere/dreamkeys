@@ -34,7 +34,14 @@ import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-sl
 
 import { cn } from "@/lib/utils";
 
-const navigation = [
+type NavigationItem = {
+  name: string;
+  href: string;
+  icon: any;
+  current: boolean;
+};
+
+const navigation: NavigationItem[] = [
   { name: "Accueil", href: "/user/tenant", icon: HomeIcon, current: true },
   {
     name: "Candidatures",
@@ -151,6 +158,14 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
     }
   }
 
+  function isCurrentNav(item: NavigationItem) {
+    if (item.name === "Accueil") {
+      return item.href === pathname;
+    } else {
+      return pathname.includes(item.href);
+    }
+  }
+
   return (
     <>
       <TenantHeader
@@ -232,12 +247,12 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                                         setSidebarOpen(false);
                                       }}
                                       className={cn(
-                                        item.href === pathname && "bg-white",
+                                        isCurrentNav(item) && "bg-white",
                                         "group flex w-full items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
                                       )}
                                     >
                                       <item.icon
-                                        className={cn("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
+                                        className={cn("h-6 w-6 shrink-0", isCurrentNav(item) && "text-blackDK")}
                                         aria-hidden="true"
                                       />
                                       {item.name}
@@ -303,12 +318,12 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
                             <Link
                               href={item.href}
                               className={cn(
-                                item.href === pathname && "bg-white font-semibold text-blackDK",
+                                isCurrentNav(item) && "bg-white font-semibold text-blackDK",
                                 "group flex items-center gap-x-4 rounded-md p-4 text-sm font-semibold leading-normal text-blackDK hover:bg-white",
                               )}
                             >
                               <item.icon
-                                className={cn("h-6 w-6 shrink-0", item.href === pathname && "text-blackDK")}
+                                className={cn("h-6 w-6 shrink-0", isCurrentNav(item) && "text-blackDK")}
                                 aria-hidden="true"
                               />
                               {item.name}
