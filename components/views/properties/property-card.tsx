@@ -28,43 +28,6 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
     medias: false,
   });
   const [validatedApplication, setValidatedApplication] = useState(null);
-  // const [mandateHasBeenSigned, setMandateHasBeenSigned] = useState(null);
-
-  // useEffect(() => {
-  //   // console.log("property", property);
-  //   getCurrentPropertyInfoStatus(property);
-  //   getValidatedApplication();
-  // }, [property]);
-
-  // const lastUnsignedMandate = await getProfileLastUnsignedMandate({
-  //   profileId: profile.profile_id,
-  //   lastProfileMandateId: profile.last_mandate_id,
-  // });
-
-  // useEffect(() => {
-  //   console.log("validatedApplication", validatedApplication);
-  // }, [validatedApplication]);
-
-  // function getCurrentPropertyInfoStatus(property: PropertiesWithAllRelations) {
-  //   const _infosStatus = getPropertyInfosStatus(property);
-  //   setInfosStatus(_infosStatus);
-  // }
-
-  // function getValidatedApplication() {
-  //   const _validatedApplication = property.applications?.find(
-  //     (application) => application.status === ApplicationStatuses.VALIDATED,
-  //   );
-  //   setValidatedApplication(_validatedApplication);
-  // }
-
-  // function linkRedirection() {
-  //   const _mandateHasBeenSigned = (property.mandates?.[0]?.mandate_metadata as MandateMetadata)?.is_document_signed;
-  //   if (mandateHasBeenSigned === true) {
-  //     return `/user/owner/properties/${property.property_id}`;
-  //   } else {
-  //     return profile.current_create_property_page;
-  //   }
-  // }
 
   return (
     <div className="overflow-hidden rounded-[16px] bg-[#EFEFF2] xl:h-[275px]">
@@ -137,25 +100,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                 </Link>
               )}
             </div>
-
-            {/* TODO: */}
-            {/* {!infosStatus.documents && (
-                <div className="flex items-center text-red-500">
-                  <XMarkIcon className="h-4" />
-                  <p className="text-sm font-semibold">En attente d'informations manquantes</p>
-                </div>
-              )} */}
           </div>
-
-          {/* TODO: delete if not needed */}
-          {/* {mandateHasBeenSigned === true ? (
-            <div>
-              <button className="flex items-end text-greenDK" onClick={() => alert("Show Mandat")}>
-                <ChevronRightIcon className="h-6" />
-                <p className="underline">Voir le mandat</p>
-              </button>
-            </div>
-          ) : null} */}
         </div>
 
         <div className="flex h-full flex-col justify-between gap-4 border-blackDK text-blackDK sm:w-2/3 sm:pl-6 md:pl-10 xl:w-2/3">
@@ -171,40 +116,10 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                       : "Ce logement est en location"}
                   </p>
                 </div>
-                {/* <p className="font-semibold">Nombre de locataires: {validatedApplication?.tenant_files?.tenants?.length}</p> */}
               </div>
-
-              {/* TODO */}
-              {/* <div className="mx-auto w-full space-y-2 rounded-md bg-white px-6 py-4 text-center font-semibold text-blackDK sm:w-fit">
-                <p className="text-lg">Revenus générés</p>
-                <p className="text-2xl">€</p>
-              </div> */}
             </>
           ) : (
             <>
-              {/* TODO: */}
-              {/* <div className="sm:w-1/2 flex flex-col justify-between border-b-2 sm:border-l-2 border-lightGrayDK">
-              <div className="flex justify-between items-center">
-                <p className="font-semibold">Information sur le logement</p>
-                <InfosStatusBadge infosStatus={infosStatus} />
-              </div>
-
-              <div className="grid grid-rows-3 gap-1 py-4 sm:hidden"></div>
-
-              {!infosStatus.documents && (
-                <div className="text-sm">
-                  <p>Veuillez completer vos informations pour permettre la mise en location</p>
-                </div>
-              )}
-
-              <Link href={`/user/owner/properties/${property.property_id}`}>
-                {infosStatus.documents ? (
-                  <button className="w-full px-4 py-2 bg-greenDK rounded-full text-white">Voir les informations</button>
-                ) : (
-                  <button className="w-full px-4 py-2 bg-orange-500 rounded-full text-white">Completer les informations</button>
-                )}
-              </Link>
-            </div> */}
               {mandateHasBeenSigned === true ? (
                 <PropertyDocumentStatus property={property} />
               ) : (
@@ -214,7 +129,6 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
                     <p className="font-semibold">Propriété en cours de création</p>
                   </div>
                   <div className="w-full">
-                    {/* <Link href={profile.current_create_property_page}> */}
                     <Link href={"/user/owner/properties/create"}>
                       <button className="w-full rounded-md bg-[#FF385D] px-4 py-2 font-semibold text-white">
                         Terminer la création{" "}

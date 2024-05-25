@@ -14,6 +14,8 @@ export abstract class UsersAdminService extends SupabaseService {
   }
 
   async getIsUserAdmin({ profileId }: { profileId: Profiles["Row"]["profile_id"] }) {
+    this._refreshSupabaseInstance();
+
     const { data, error } = await this.supabase //
       .from("users_admin")
       .select("*")

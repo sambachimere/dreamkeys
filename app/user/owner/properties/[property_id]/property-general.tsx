@@ -3,13 +3,7 @@
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate, calculateAge } from "@/lib/utils";
-import {
-  ChevronRightIcon,
-  ClockIcon,
-  ExclamationCircleIcon,
-  HomeModernIcon,
-  XCircleIcon,
-} from "@heroicons/react/24/outline";
+import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
@@ -20,25 +14,28 @@ import {
   getPropertyDocumentsHighestStatus,
   getPropertyDocumentsStatusMap,
 } from "@/lib/properties-documents-utils";
-import { useRouter } from "next/navigation";
 import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
 import { Database } from "@/types/database/schema";
+import { Button } from "@/components/ui/button";
+import { MandateMetadata } from "@/types/database/profiles/mandata-metadata";
+import { mandatesServiceClient } from "@/services/supabase/mandates/mandates-service-client";
+import { useQuery } from "@tanstack/react-query";
+import { Modal } from "@/components/ui/custom/modals/modal";
+import { Spinner } from "@/components/ui/custom/spinner/spinner";
+import toast from "react-hot-toast";
 
 export type PropertyGeneralProps = {
   property: PropertiesWithAllRelations;
   validatedApplication?: Database["public"]["Functions"]["get_validated_application_for_property"]["Returns"][0];
 };
 export function PropertyGeneral({ property, validatedApplication }: PropertyGeneralProps) {
-  // const router = useRouter();
+  const [showMandateModal, setShowMandateModal] = useState(false);
+  const mandateDocumentQuery = useQuery({
+    queryKey: ["mandate-document-url", property],
+    queryFn: generateMandateDocumentUrl,
+  });
 
   const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
-  // temp-error-type-fix?
-  // const [documentStatusCounts, setDocumentStatusCounts] = useState<{ [key in DocumentStatus]?: number }>({
-  //   [DocumentStatus.MISSING]: 0,
-  //   [DocumentStatus.PENDING]: 0,
-  //   [DocumentStatus.APPROVED]: 0,
-  //   [DocumentStatus.REJECTED]: 0,
-  // });
   const [documentStatusCounts, setDocumentStatusCounts] = useState<any>({
     [DocumentStatus.MISSING]: 0,
     [DocumentStatus.PENDING]: 0,
@@ -57,6 +54,20 @@ export function PropertyGeneral({ property, validatedApplication }: PropertyGene
     getCurrentPropertyInfoStatus(property);
     getCurrentPropertyDocumentsStatus(property);
   }, [property]);
+
+  async function generateMandateDocumentUrl() {
+    console.log("generateMandateDocumentUrl() property", property);
+    const mandatesMetadata = property.mandates?.[0]?.mandate_metadata as MandateMetadata;
+    const documentStoragePath = mandatesMetadata.document_storage_path;
+
+    const blob = await mandatesServiceClient.getMandateDocumentBlob({ documentStoragePath });
+    const url = URL.createObjectURL(blob);
+
+    return {
+      url,
+      type: blob.type,
+    };
+  }
 
   function getCurrentPropertyInfoStatus(property: PropertiesWithAllRelations) {
     const _infosStatus = getPropertyInfosStatus(property);
@@ -107,9 +118,31 @@ export function PropertyGeneral({ property, validatedApplication }: PropertyGene
       );
     }
 
-    return null;
+    return (
+      <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
+        <p>Chargement...</p>
+      </div>
+    );
   };
 
+  function handleShowMandate() {
+    if (mandateDocumentQuery.isLoading) return;
+
+    if (mandateDocumentQuery.isError) {
+      toast.error("Erreur lors du chargement du mandat");
+      return;
+    }
+
+    if (mandateDocumentQuery.data.type.includes("application/pdf")) {
+      window.open(mandateDocumentQuery.data.url, "_blank");
+    } else {
+      setShowMandateModal(true);
+    }
+  }
+
+  // **********************************************************************
+  // ** TODO START ~ unused function -> to be removed OR define use case **
+  // **********************************************************************
   function isTransferComplete() {
     // TODO define how to know when transfer is complete
     return false;
@@ -143,6 +176,9 @@ export function PropertyGeneral({ property, validatedApplication }: PropertyGene
   function isPropertyDocumentProofComplete() {
     return Object.values(documentStatusCounts).every((count) => count == 0);
   }
+  // ********************************************************************
+  // ** TODO END ~ unused function -> to be removed OR define use case **
+  // ********************************************************************
 
   return (
     <div>
@@ -224,46 +260,65 @@ export function PropertyGeneral({ property, validatedApplication }: PropertyGene
           <div className="flex flex-col gap-3 sm:flex-row sm:gap-5">
             <div className="flex flex-col justify-between gap-3 rounded-[8px] p-5 shadow-shadowDK sm:w-[500px]">
               <div className="flex justify-between gap-2">
-                <p className="">Statut du dossier</p>
+                <p className="font-semibold">Statut du dossier</p>
                 <_DocumentStatusBadge />
               </div>
 
-              <div className="grid grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
-                {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 && (
-                  <p className="h-full border-l-2 border-orange-500 pl-4">
-                    {documentStatusCounts[DocumentStatus.MISSING]} Documents manquants
+              <div className="grid min-h-[100px] grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
+                {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 ? (
+                  <p className="h-full border-l-2 border-orange-500 pl-4 font-semibold">
+                    <span className="mr-1 text-orange-500">{documentStatusCounts[DocumentStatus.MISSING]}</span>
+                    documents manquants
                   </p>
-                )}
-                {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 && (
-                  <p className="h-full border-l-2 border-blue-500 pl-4">
-                    {documentStatusCounts[DocumentStatus.PENDING]} Documents en verifications
+                ) : null}
+                {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 ? (
+                  <p className="h-full border-l-2 border-blue-500 pl-4 font-semibold">
+                    <span className="mr-1 text-blue-500">{documentStatusCounts[DocumentStatus.PENDING]}</span>documents
+                    en verifications
                   </p>
-                )}
-                {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 && (
-                  <p className="h-full border-l-2 border-red-500 pl-4">
-                    {documentStatusCounts[DocumentStatus.REJECTED]} Documents rejectés
+                ) : null}
+                {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 ? (
+                  <p className="h-full border-l-2 border-red-500 pl-4 font-semibold">
+                    <span className="mr-1 text-red-500">{documentStatusCounts[DocumentStatus.REJECTED]}</span>documents
+                    rejectés
                   </p>
-                )}
+                ) : null}
               </div>
 
               <div className="flex items-center justify-between">
-                <div onClick={() => {}} className="flex items-center text-greenDK">
-                  <ChevronRightIcon className="h-5 w-5 text-[#24b47e]" />
-                  <a href="#" target="_blank" rel="noopener noreferrer">
-                    Voir le mandat
-                  </a>
-                </div>
-                <Link
-                  href={`/user/owner/properties/${property.property_id}/supporting-documents`}
-                  className="rounded-full bg-greenDK p-3 text-center text-white"
+                <button
+                  onClick={handleShowMandate}
+                  className="group flex cursor-pointer items-center font-semibold"
+                  disabled={mandateDocumentQuery.isLoading || mandateDocumentQuery.isError}
                 >
-                  Voir les justificatifs
+                  <ChevronRightIcon className="mb-1 h-5 w-5 text-pinkDK group-hover:text-pinkDK" />
+                  <p className="border-b-2 border-transparent leading-none text-black group-hover:border-b-2 group-hover:border-black group-hover:text-pinkDK">
+                    {mandateDocumentQuery.isLoading ? "Chargement du mandat..." : "Voir le mandat"}
+                  </p>
+
+                  <Modal showModal={showMandateModal} setShowModal={setShowMandateModal}>
+                    {mandateDocumentQuery.isSuccess ? (
+                      <img
+                        src={mandateDocumentQuery.data.url}
+                        alt={`mandate-${property.property_id}`}
+                        className="h-[97vh] max-h-[97vh] object-contain"
+                      />
+                    ) : (
+                      <div>
+                        <p>Erreur lors du chargement du mandat</p>
+                      </div>
+                    )}
+                  </Modal>
+                </button>
+
+                <Link href={`/user/owner/properties/${property.property_id}/supporting-documents`}>
+                  <Button>Voir les justificatifs</Button>
                 </Link>
               </div>
             </div>
             <div className="flex flex-col justify-between gap-3 rounded-[8px] p-5 shadow-shadowDK sm:w-[500px]">
               <div className="flex justify-between gap-2">
-                <p className="">Informations sur le logement</p>
+                <p className="font-semibold">Informations sur le logement</p>
                 <InfosStatusBadge infosStatus={infosStatus} />
               </div>
 
