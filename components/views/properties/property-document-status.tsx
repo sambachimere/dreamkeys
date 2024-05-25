@@ -9,7 +9,7 @@ import {
   getPropertyDocumentsHighestStatus,
   DOCUMENT_STATUS_CRITICITY_MAP,
 } from "@/lib/properties-documents-utils";
-import { ExclamationCircleIcon, ClockIcon, XCircleIcon } from "@heroicons/react/24/outline";
+import { ExclamationCircleIcon, ClockIcon, XCircleIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
 
 export type PropertyDocumentStatusProps = {
   property: PropertiesWithAllRelations;
@@ -51,7 +51,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   const _DocumentStatusBadge = () => {
     if ((documentStatusCounts[DocumentStatus.MISSING] || 0) > 0) {
       return (
-        <div className="flex h-fit w-fit min-w-fit items-center justify-center gap-1 rounded-md border border-red-500 px-2 py-2 text-red-500">
+        <div className="flex h-fit w-fit min-w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <ExclamationCircleIcon className="h-6" />
           <p>Incomplet</p>
         </div>
@@ -60,7 +60,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
 
     if ((documentStatusCounts[DocumentStatus.PENDING] || 0) > 0) {
       return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-md border border-yellow-500 px-2 py-2 text-yellow-500">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-yellow-500 px-2 py-2 text-yellow-500">
           <ClockIcon className="h-6" />
           <p>En attente</p>
         </div>
@@ -69,9 +69,18 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
 
     if ((documentStatusCounts[DocumentStatus.REJECTED] || 0) > 0) {
       return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-md border border-red-500 px-2 py-2 text-red-500">
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
           <XCircleIcon className="h-6" />
           <p>Rejeté</p>
+        </div>
+      );
+    }
+
+    if ((documentStatusCounts[DocumentStatus.APPROVED] || 0) > 0) {
+      return (
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
+          <CheckCircleIcon className="h-6" />
+          <p>Complet</p>
         </div>
       );
     }
@@ -86,22 +95,24 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
         <_DocumentStatusBadge />
       </div>
 
-      <div className="grid grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
-        {(documentStatusCounts[DocumentStatus.MISSING] || 0) > 0 && (
-          <p className="h-full border-l-2 border-orange-500 pl-4">
-            {documentStatusCounts[DocumentStatus.MISSING]} Documents manquants
+      <div className="grid min-h-[100px] grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
+        {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 ? (
+          <p className="h-full border-l-2 border-orange-500 pl-4 font-semibold">
+            <span className="mr-1 text-orange-500">{documentStatusCounts[DocumentStatus.MISSING]}</span>
+            documents manquants
           </p>
-        )}
-        {(documentStatusCounts[DocumentStatus.PENDING] || 0) > 0 && (
-          <p className="h-full border-l-2 border-blue-500 pl-4">
-            {documentStatusCounts[DocumentStatus.PENDING]} Documents en verifications
+        ) : null}
+        {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 ? (
+          <p className="h-full border-l-2 border-blue-500 pl-4 font-semibold">
+            <span className="mr-1 text-blue-500">{documentStatusCounts[DocumentStatus.PENDING]}</span>documents en
+            verifications
           </p>
-        )}
-        {(documentStatusCounts[DocumentStatus.REJECTED] || 0) > 0 && (
-          <p className="h-full border-l-2 border-red-500 pl-4">
-            {documentStatusCounts[DocumentStatus.REJECTED]} Documents rejectés
+        ) : null}
+        {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 ? (
+          <p className="h-full border-l-2 border-red-500 pl-4 font-semibold">
+            <span className="mr-1 text-red-500">{documentStatusCounts[DocumentStatus.REJECTED]}</span>documents rejectés
           </p>
-        )}
+        ) : null}
       </div>
 
       <div className="w-full">
@@ -114,12 +125,14 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
         <Link href={`/user/owner/properties/${property.property_id}/supporting-documents`}>
           {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
             // STATUS MISSING OR REJECTED
-            <button className="w-full rounded-md font-semibold bg-orange-500 px-4 py-2 text-white">
+            <button className="w-full rounded-md bg-orange-500 px-4 py-2 font-semibold text-white">
               Télécharger les justificatifs
             </button>
           ) : (
             // STATUS APPROVED OR PENDING
-            <button className="w-full rounded-md font-semibold bg-greenDK px-4 py-2 text-white">Voir les justificatifs</button>
+            <button className="w-full rounded-md bg-greenDK px-4 py-2 font-semibold text-white">
+              Voir les justificatifs
+            </button>
           )}
         </Link>
       </div>

@@ -146,14 +146,14 @@ export const MANDATORY_PROPERTIES_DOCUMENT_MAP: MandatoryPropertyDocumentMap = {
     path: "housing_insurance_path",
     status: "housing_insurance_status",
   },
-  kbis: {
-    path: "kbis_path",
-    status: "kbis_status",
-  },
-  last_call_for_funds: {
-    path: "last_call_for_funds_path",
-    status: "last_call_for_funds_status",
-  },
+  // kbis: {
+  //   path: "kbis_path",
+  //   status: "kbis_status",
+  // },
+  // last_call_for_funds: {
+  //   path: "last_call_for_funds_path",
+  //   status: "last_call_for_funds_status",
+  // },
   last_property_tax: {
     path: "last_property_tax_path",
     status: "last_property_tax_status",
@@ -174,14 +174,14 @@ export const MANDATORY_PROPERTIES_DOCUMENT_MAP: MandatoryPropertyDocumentMap = {
     path: "owner_rib_path",
     status: "owner_rib_status",
   },
-  rules_of_co_ownership: {
-    path: "rules_of_co_ownership_path",
-    status: "rules_of_co_ownership_status",
-  },
-  sci: {
-    path: "sci_path",
-    status: "sci_status",
-  },
+  // rules_of_co_ownership: {
+  //   path: "rules_of_co_ownership_path",
+  //   status: "rules_of_co_ownership_status",
+  // },
+  // sci: {
+  //   path: "sci_path",
+  //   status: "sci_status",
+  // },
   title_deed: {
     path: "title_deed_path",
     status: "title_deed_status",

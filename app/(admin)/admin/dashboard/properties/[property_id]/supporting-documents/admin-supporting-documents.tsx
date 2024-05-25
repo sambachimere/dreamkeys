@@ -299,6 +299,9 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
     documentName: string;
     documentInfo: GroupedDocumentsStatus["documents"][string];
   }) => {
+    const isDocumentOptional =
+      ["sci", "kbis", "last_call_for_funds", "rules_of_co_ownership"].includes(documentName) && !documentInfo.path;
+
     // Lightbox Image Viewer controller
     const [lightboxController, setLightboxController] = useState({
       toggler: false,
@@ -431,6 +434,14 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
       }
     }
 
+    function isDisabled() {
+      if (isDocumentOptional) {
+        return false;
+      }
+
+      return documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED;
+    }
+
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
@@ -496,7 +507,10 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         )}
         {/* File Details */}
         <div className="flex flex-col">
-          <h2 className="mb-2 text-lg">{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</h2>
+          <h2 className="mb-2 text-lg">
+            {DOCUMENT_FIELD_LABEL_MAP[documentName].long}
+            {isDocumentOptional ? <span className="ml-1 text-sm">(document optionnel)</span> : null}
+          </h2>
           <div className={cn("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
             <div className="min-w-6">
               <_IconByDocumentStatus documentStatus={documentInfo.status} />
@@ -518,14 +532,11 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
           <button
             className={cn(
               "border border-greenDK px-4 py-2 text-xl text-greenDK",
-              documentInfo.status === DocumentStatus.MISSING && "cursor-not-allowed opacity-50",
-              documentInfo.status === DocumentStatus.APPROVED && "cursor-not-allowed opacity-50",
+              isDisabled() ? "cursor-not-allowed opacity-50" : "",
             )}
             onClick={handleValidateDocument}
-            disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
-            aria-disabled={
-              documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED
-            }
+            disabled={isDisabled()}
+            aria-disabled={isDisabled()}
           >
             Valider
           </button>
@@ -544,14 +555,11 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
           <button
             className={cn(
               "border border-greenDK px-4 py-2 text-xl text-greenDK",
-              documentInfo.status === DocumentStatus.MISSING && "cursor-not-allowed opacity-50",
-              documentInfo.status === DocumentStatus.APPROVED && "cursor-not-allowed opacity-50",
+              isDisabled() ? "cursor-not-allowed opacity-50" : "",
             )}
             onClick={handleValidateDocument}
-            disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED}
-            aria-disabled={
-              documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED
-            }
+            disabled={isDisabled()}
+            aria-disabled={isDisabled()}
           >
             Valider
           </button>
