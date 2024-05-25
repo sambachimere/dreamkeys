@@ -10,34 +10,22 @@ import { PropertyStates } from "@/types/database/owner-onboarding/property-state
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OwnerCreatePropertyStepper } from "./owner-create-property-stepper";
+import { DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
 
 export type OwnerCreatePropertyFooterProps = {};
 export function OwnerCreatePropertyFooter({}: OwnerCreatePropertyFooterProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const [
+  const {
     currentStep, //
     nextStep, //
     previousStep, //
     ownerCreatePropertyFlattenSteps,
-    isValidForNextStep,
-    currentProperty,
-    currentProfile,
-    saveOwnerCreatePropertyData,
+    currentDreamkeysOfferTab,
+    setCurrentDreamkeysOfferTab,
     setNextStep,
     setPreviousStep,
-  ] = useOwnerCreatePropertyStore((state) => [
-    state.currentStep,
-    state.nextStep,
-    state.previousStep,
-    state.ownerCreatePropertyFlattenSteps,
-    state.isValidForNextStep,
-    state.currentProperty,
-    state.currentProfile,
-    state.saveOwnerCreatePropertyData,
-    state.setNextStep,
-    state.setPreviousStep,
-  ]);
+  } = useOwnerCreatePropertyStore();
 
   const [showMandateModal, setShowMandateModal] = useState(false);
   const [showContactModal, setShowContactModal] = useState(false);
@@ -67,6 +55,21 @@ export function OwnerCreatePropertyFooter({}: OwnerCreatePropertyFooterProps) {
 
   function _RenderBackButton() {
     switch (pathname) {
+      // /project
+      case "/onboarding/owner/project/step-2":
+        if (currentDreamkeysOfferTab === DreamKeysOffers.RENTAL_MANAGEMENT) {
+          return (
+            <div className="left max-w-[30%]">
+              <button
+                className="text-base font-bold text-black underline underline-offset-2 hover:text-pinkDK sm:text-xl"
+                onClick={() => setCurrentDreamkeysOfferTab(DreamKeysOffers.RENTAL_ONLY)}
+              >
+                Retour
+              </button>
+            </div>
+          );
+        }
+
       default:
         return (
           <div className="left max-w-[30%]">
@@ -115,6 +118,21 @@ export function OwnerCreatePropertyFooter({}: OwnerCreatePropertyFooterProps) {
             </Button>
           </div>
         );
+
+      // /project
+      case "/onboarding/owner/project/step-2":
+        if (currentDreamkeysOfferTab === DreamKeysOffers.RENTAL_ONLY) {
+          return (
+            <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
+              <Button
+                className="w-fit rounded-full bg-pinkDK px-6 text-sm font-bold hover:bg-pinkDK sm:text-lg"
+                onClick={() => setCurrentDreamkeysOfferTab(DreamKeysOffers.RENTAL_MANAGEMENT)}
+              >
+                Continuer
+              </Button>
+            </div>
+          );
+        }
 
       default:
         return (
