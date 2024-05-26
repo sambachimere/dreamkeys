@@ -64,7 +64,7 @@ export const InterventionPage = ({ session }) => {
     <div className="intervention-page p-5 lg:p-10">
       <header className="mb-8 space-y-2">
         <p className="text-base md:text-lg lg:text-xl">Mes incidents</p>
-        <h2 className="text-2xl font-semibold md:text-3xl lg:text-4xl">Intervention en cours</h2>
+        <h2 className="text-2xl font-semibold md:text-3xl lg:text-4xl">Incidents</h2>
       </header>
 
       <div className="mb-6">
@@ -92,11 +92,10 @@ export const InterventionPage = ({ session }) => {
               .sort((a, b) => {
                 return compareDesc(new Date(a.created_at), new Date(b.created_at));
               })
-              .map((intervention, interventionIndex) => (
+              .map((intervention) => (
                 <InterventionCard
                   key={`${session?.user?.id}-${intervention.intervention_id}`}
                   intervention={intervention}
-                  isFirst={interventionIndex === 0}
                 />
               ))
           )}

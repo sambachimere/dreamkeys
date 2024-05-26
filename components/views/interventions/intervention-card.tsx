@@ -24,9 +24,8 @@ import Image from "next/image";
 
 type InterventionCardProps = {
   intervention: InterventionWithAllRelations;
-  isFirst?: boolean;
 };
-export function InterventionCard({ intervention, isFirst }: InterventionCardProps) {
+export function InterventionCard({ intervention }: InterventionCardProps) {
   const property = intervention.properties;
   const { t } = useTranslation();
 

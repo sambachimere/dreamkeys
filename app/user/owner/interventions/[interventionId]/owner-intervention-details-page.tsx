@@ -19,7 +19,6 @@ import { IncidentTypes } from "@/types/database/incident-types";
 import { MediaWithDescription, MediaWithDescriptionAndStatus } from "@/types/database/media-with-description";
 import { getIncidentIconByType, trimInterventionRelations } from "@/lib/intervention-utils";
 import { DocumentStatus } from "@/lib/properties-documents-utils";
-import { ChevronLeftIcon } from "@heroicons/react/20/solid";
 import { MagnifyingGlassIcon, PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { format } from "date-fns";
@@ -32,8 +31,8 @@ import { formatDate, fromIncidentTypeToText, isPdf } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
-import { Payments } from "@/services/client/payments-service";
 import { Session } from "@supabase/supabase-js";
+import { Button } from "@/components/ui/button";
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {
@@ -802,25 +801,23 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
   // }
 
   return intervention ? (
-    <div className="flex flex-col justify-center p-4">
-      <header className="mb-8 flex items-center justify-between">
-        <h2 className="text-4xl">Détails de l'intervention</h2>
+    <div className="intervention-details-page flex flex-col justify-center p-5 lg:p-10">
+      <header className="mb-10 flex items-center justify-between gap-8">
+        <header className="space-y-2">
+          <p className="text-base md:text-lg lg:text-xl">Détails de l'intervention</p>
+          <h2 className="text-2xl font-semibold md:text-3xl lg:text-4xl">Incidents</h2>
+        </header>
 
-        {/* <div>
-          <button className="flex justify-center items-center gap-1 hover:text-greenDK">
-            <p>(Manager only)</p>
-            <TrashIcon className="w-8 h-8 text-redDK" onClick={handleDeleteIntervention} />
-          </button>
-        </div> */}
+        <Link href="/user/owner/interventions">
+          <Button
+            variant="outline"
+            className="flex items-center rounded-xl border-black text-base font-bold hover:border-pinkDK hover:text-pinkDK"
+          >
+            {/* <ChevronLeftIcon className="w-6" /> */}
+            Retour aux interventions
+          </Button>
+        </Link>
       </header>
-
-      <Link
-        href="/user/owner/interventions"
-        className="mb-6 flex -translate-x-1 items-center text-grayDK hover:text-greenDK"
-      >
-        <ChevronLeftIcon className="w-6" />
-        <p className="underline">Retour aux interventions</p>
-      </Link>
 
       <div className="mb-8 flex flex-col gap-3">
         <div className="items-center gap-2 text-xl text-greenDK sm:flex sm:text-3xl">
