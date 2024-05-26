@@ -1,5 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import {
@@ -10,19 +12,14 @@ import {
   DOCUMENT_STATUS_CRITICITY_MAP,
 } from "@/lib/properties-documents-utils";
 import { ExclamationCircleIcon, ClockIcon, XCircleIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
+import { differenceInMonths, format } from "date-fns";
 
 export type PropertyDocumentStatusProps = {
   property: PropertiesWithAllRelations;
 };
 export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps) {
   const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
-  // temp-error-type-fix?
-  // const [documentStatusCounts, setDocumentStatusCounts] = useState<{ [key in DocumentStatus]?: number }>({
-  //   [DocumentStatus.MISSING]: 0,
-  // a  [DocumentStatus.PENDING]: 0,
-  //   [DocumentStatus.APPROVED]: 0,
-  //   [DocumentStatus.REJECTED]: 0,
-  // });
   const [documentStatusCounts, setDocumentStatusCounts] = useState<any>({
     [DocumentStatus.MISSING]: 0,
     [DocumentStatus.PENDING]: 0,
@@ -30,9 +27,28 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
     [DocumentStatus.REJECTED]: 0,
   });
 
+  const currentConfirmedApplication = useMemo(() => {
+    return property.applications.find((application) => {
+      const isCurrentPeriod =
+        new Date(application.rental_start_date) <= new Date() &&
+        (application.rental_end_date === null || new Date() <= new Date(application.rental_end_date));
+
+      return application.status === ApplicationStatuses.CONFIRMED && isCurrentPeriod;
+    });
+  }, [property.applications]);
+
   useEffect(() => {
     getCurrentPropertyDocumentsStatus(property);
   }, [property]);
+
+  const isApproved = useMemo(() => {
+    return (
+      !documentStatusCounts[DocumentStatus.MISSING] &&
+      !documentStatusCounts[DocumentStatus.PENDING] &&
+      !documentStatusCounts[DocumentStatus.REJECTED] &&
+      documentStatusCounts[DocumentStatus.APPROVED] > 0
+    );
+  }, [documentStatusCounts]);
 
   function getCurrentPropertyDocumentsStatus(property: PropertiesWithAllRelations) {
     if (!property.properties_documents) {
@@ -88,13 +104,38 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
     return null;
   };
 
-  return (
-    <div className="flex flex-col justify-between">
-      <div className="flex items-center justify-between">
-        <p className="font-semibold">Statut du dossier</p>
-        <_DocumentStatusBadge />
-      </div>
+  function _StatusDetails() {
+    if (Boolean(currentConfirmedApplication)) {
+      const rentElaspedMonths = differenceInMonths(new Date(), new Date(currentConfirmedApplication.rental_start_date));
+      const generatedIncome = property.rent * rentElaspedMonths;
 
+      return (
+        <div className="my-2 flex h-full w-full items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <div className="h-4 w-4 min-w-4 rounded-full bg-[#21B86E]" />
+            <p className="text-sm font-semibold">
+              Loué depuis {format(new Date(currentConfirmedApplication.rental_start_date), "dd/MM/yyyy")}
+            </p>
+          </div>
+
+          <div className="w-full space-y-2 rounded-md bg-white p-2 text-center font-semibold text-blackDK sm:w-fit">
+            <p className="text-sm">Revenus générés</p>
+            <p className="">{generatedIncome.toLocaleString("fr")} €</p>
+          </div>
+        </div>
+      );
+    }
+
+    if (isApproved) {
+      return (
+        <div className="flex h-full min-h-[100px] w-full items-center justify-center gap-2">
+          <div className="h-4 w-4 rounded-full bg-[#21B86E]" />
+          <p className="text-sm font-semibold">En attente de candidatures</p>
+        </div>
+      );
+    }
+
+    return (
       <div className="grid min-h-[100px] grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
         {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 ? (
           <p className="h-full border-l-2 border-orange-500 pl-4 font-semibold">
@@ -114,14 +155,21 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
           </p>
         ) : null}
       </div>
+    );
+  }
+
+  return (
+    <div className="property-document-status flex h-full flex-col justify-between">
+      {!isApproved ? (
+        <div className="flex items-center justify-between">
+          <p className="font-semibold">Statut du dossier</p>
+          <_DocumentStatusBadge />
+        </div>
+      ) : null}
+
+      <_StatusDetails />
 
       <div className="w-full">
-        {/* <Link
-          href={`/user/owner/properties/${property.property_id}`}
-          className="w-full px-4 py-2 bg-greenDK rounded-md text-white text-center"
-        >
-          Voir le logement
-        </Link> */}
         <Link href={`/user/owner/properties/${property.property_id}/supporting-documents`}>
           {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
             // STATUS MISSING OR REJECTED

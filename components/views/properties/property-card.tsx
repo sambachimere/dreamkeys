@@ -23,14 +23,10 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
   console.log("PropertyCard -> property: ", property);
   const mandateHasBeenSigned = (property.mandates?.[0]?.mandate_metadata as MandateMetadata)?.is_document_signed;
 
-  const [infosStatus, setInfosStatus] = useState<InfosStatus>({
-    documents: false,
-    medias: false,
-  });
   const [validatedApplication, setValidatedApplication] = useState(null);
 
   return (
-    <div className="overflow-hidden rounded-[16px] bg-[#EFEFF2] xl:h-[275px]">
+    <div className="overflow-hidden rounded-[16px] bg-cardLightGrayDK xl:h-[275px]">
       <div className="flex h-full flex-col items-center gap-6 p-6 sm:flex-row">
         <div className="flex h-full w-full flex-col justify-center gap-4">
           <div className="flex flex-col gap-5 sm:flex-row lg:gap-10">
@@ -105,8 +101,8 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
 
         <div
           className={cn(
-            "flex w-full h-full flex-col justify-between gap-4 border-t border-blackDK text-blackDK pt-5",
-            "sm:w-1/2 sm:border-l sm:border-t-0 sm:pt-0 sm:pl-6 md:pl-10 xl:w-1/2",
+            "flex h-full w-full flex-col justify-between gap-4 border-t border-blackDK pt-5 text-blackDK",
+            "sm:w-1/2 sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0 md:pl-10 xl:w-1/2",
           )}
         >
           <h2 className="text-center text-lg font-semibold">Statut du logement</h2>
@@ -125,7 +121,8 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
             </>
           ) : (
             <>
-              {mandateHasBeenSigned === true ? (
+              {/* {mandateHasBeenSigned === true ? ( */}
+              {true ? (
                 <PropertyDocumentStatus property={property} />
               ) : (
                 <>

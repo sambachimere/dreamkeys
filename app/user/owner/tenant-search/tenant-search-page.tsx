@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { AvatarItem } from "@/components/ui/custom/avatar-item";
 import { TenantSearchPropertyCard } from "@/components/views/tenant-search/tenant-search-property-card";
 import { getApplicationsStatusesCountMap } from "@/lib/applications/applications-utils";
 import { Profiles } from "@/services/client/profile-service";

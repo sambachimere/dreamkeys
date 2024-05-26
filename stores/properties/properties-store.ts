@@ -6,16 +6,11 @@ import {
   WhenToTerminateCurrentMandate,
 } from "@/lib/property-management-transfer-utils";
 import { Profiles } from "@/services/client/profile-service";
-import {
-  Properties,
-  PropertiesWithAllRelations,
-  getUserPropertiesByIdWithAllRelations,
-  getUserPropertiesByMandateId,
-  getUserPropertiesWithAllRelations,
-} from "@/services/client/properties-service";
 import { INTIAL_PROPERTY_MANAGEMENT_TRANSFER_FORM_DATA } from "@/lib/property-management-transfer-utils";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
+import { propertiesServiceClient } from "@/services/supabase/properties/properties-service-client";
+import { Properties, PropertiesWithAllRelations } from "@/services/supabase/properties/properties-service";
 
 export type PropertyManagementTransferDocuments = {
   legal_representatives_mandate: File | null;
@@ -139,10 +134,12 @@ export const usePropertiesStore = create<PropertiesStore>()(
       fetchUserProperties: async (params: { userId: Profiles["Row"]["profile_id"] }) => {
         set({ isUserPropertiesLoading: true });
 
-        const _properties = await getUserPropertiesWithAllRelations({ userId: params.userId }).catch(() => {
-          set({ isUserPropertiesLoading: false });
-          return [];
-        });
+        const _properties = await propertiesServiceClient
+          .getUserPropertiesWithAllRelations({ userId: params.userId })
+          .catch(() => {
+            set({ isUserPropertiesLoading: false });
+            return [];
+          });
 
         if (!_properties || _properties.length === 0) {
           set({ isUserPropertiesLoading: false });
@@ -165,13 +162,15 @@ export const usePropertiesStore = create<PropertiesStore>()(
           return console.warn("Unable to retrieve user properties by mandate id: missing params");
         }
 
-        const _propertiesByMandateId = await getUserPropertiesByMandateId({
-          userId: params.userId,
-          // mandateId: params.mandateId,
-        }).catch(() => {
-          set({ isUserPropertiesByMandateIdLoading: false });
-          return [];
-        });
+        const _propertiesByMandateId = await propertiesServiceClient
+          .getUserPropertiesByMandateId({
+            userId: params.userId,
+            // mandateId: params.mandateId,
+          })
+          .catch(() => {
+            set({ isUserPropertiesByMandateIdLoading: false });
+            return [];
+          });
 
         if (!_propertiesByMandateId || _propertiesByMandateId.length === 0) {
           set({ isUserPropertiesByMandateIdLoading: false });
@@ -196,13 +195,15 @@ export const usePropertiesStore = create<PropertiesStore>()(
 
         console.log("fetchUserPropertyById");
 
-        const _selectedProperty = await getUserPropertiesByIdWithAllRelations({
-          propertyId: params.propertyId,
-          userId: params.userId,
-        }).catch(() => {
-          set({ isSelectedPropertyLoading: false });
-          return null;
-        });
+        const _selectedProperty = await propertiesServiceClient
+          .getUserPropertiesByIdWithAllRelations({
+            propertyId: params.propertyId,
+            userId: params.userId,
+          })
+          .catch(() => {
+            set({ isSelectedPropertyLoading: false });
+            return null;
+          });
 
         if (!_selectedProperty) {
           return console.warn("No property found with this id found for this user");

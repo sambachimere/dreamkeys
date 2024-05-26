@@ -20,7 +20,13 @@ export function TenantSearchPropertyStatus({ property }: TenantSearchPropertySta
   }, [property.applications]);
 
   const currentConfirmedApplication = useMemo(() => {
-    return property.applications.find((application) => application.status === ApplicationStatuses.CONFIRMED);
+    return property.applications.find((application) => {
+      const isCurrentPeriod =
+        new Date(application.rental_start_date) <= new Date() &&
+        (application.rental_end_date === null || new Date() <= new Date(application.rental_end_date));
+
+      return application.status === ApplicationStatuses.CONFIRMED && isCurrentPeriod;
+    });
   }, [property.applications]);
 
   if (!property.applications || !property.applications.length) {

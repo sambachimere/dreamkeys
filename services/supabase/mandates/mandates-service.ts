@@ -196,9 +196,9 @@ export abstract class MandatesService extends SupabaseService {
       return;
     }
 
-    const filePath = `${profileId}/${propertyId}/${file.name} - ${new Date().toISOString()}`;
-
     this._refreshSupabaseInstance();
+
+    const filePath = `${profileId}/${propertyId}/${file.name} - ${new Date().toISOString()}`;
 
     const { data, error } = await this.supabase.storage //
       .from("mandates")
