@@ -35,15 +35,19 @@ export const AdminPropertiesPage = ({ properties }: AdminPropertiesPageProps) =>
       {/* Properties list */}
       <div className="space-y-4">
         <h3 className="text-lg font-semibold text-pinkDK underline">Logements non publiés</h3>
+
         <div className="grid grid-cols-3 gap-4">
           {unpublishedProperties.map((property) => (
             <AdminSmallPropertyCard key={property.property_id} property={property} />
           ))}
         </div>
       </div>
+
       <Separator />
+
       <div className="space-y-4">
         <h3 className="text-lg font-semibold text-pinkDK underline">Logements publiés</h3>
+
         <div className="grid grid-cols-3 gap-4">
           {publishedProperties.map((property) => (
             <AdminSmallPropertyCard key={property.property_id} property={property} />

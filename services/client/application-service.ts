@@ -203,16 +203,15 @@ export async function deleteApplication(params: { applicationId: Applications["R
     return console.warn("Unable to delete application: Missing params");
   }
 
-  const { data, error } = await supabase //
+  const { error } = await supabase //
     .from("applications")
     .delete()
     .eq("application_id", params.applicationId);
 
   if (error) {
     console.warn(error);
+    throw error;
   }
-
-  return data;
 }
 
 export async function getUserCurrentApplicationCount(params: { userId: Profiles["Row"]["profile_id"] }) {

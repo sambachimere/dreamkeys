@@ -9,6 +9,7 @@ import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
 
 const SELECT_PROPERTIES_WITH_ALL_RELATIONS = `
   *
+  , profiles(*)
   , properties_documents(*)
   , applications(*,
       tenant_files(*,

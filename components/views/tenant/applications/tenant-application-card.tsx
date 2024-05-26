@@ -1,8 +1,8 @@
 "use client";
 
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
 import {
@@ -15,22 +15,14 @@ import {
   CheckBadgeIcon,
 } from "@heroicons/react/24/outline";
 import { ApplicationStatuses } from "@/types/database/application-statuses";
-import { cn, formatDate } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { DeleteModal } from "@/components/ui/custom/modals/delete-modal";
 import { toast } from "@/components/ui/use-toast";
 import { ApplicationWithAllRelations, deleteApplication } from "@/services/client/application-service";
-import {
-  getApplicationCountByPropertyId,
-  getPropertyMediaSrc,
-  getPublicUrlPropertyPhotos,
-} from "@/services/client/properties-service";
+import { getPropertyMediaSrc } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/Properties/PropertyMedia";
-import { TenantFiles } from "@/services/client/tenant-files-service";
-import { Modal } from "@/components/ui/custom/modals/modal";
-import { Button } from "@/components/ui/button";
-import { PropertyPhoto } from "@/types/database/Properties/PropertyPhoto";
-import { TenantLeaseSignatureModal } from "@/components/views/tenant/applications/tenant-lease-signature-modal";
+import { ApprovedApplicationModal } from "@/components/views/tenant/applications/approved-application-modal";
 
 export type TenantApplicationCardProps = {
   application: ApplicationWithAllRelations;
@@ -44,13 +36,11 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
   async function handleDeleteApplication(applicationId: ApplicationWithAllRelations["application_id"]) {
     console.log("handleDeleteApplication -> applicationId: ", applicationId);
     try {
-      const application = await deleteApplication({
+      await deleteApplication({
         applicationId: applicationId,
       });
-      console.log("handleDeleteApplication -> application: ", application);
 
       setShowDeleteApplicationModal(false);
-
       toast({
         title: "Candidature supprimée",
         description: "Votre candidature a bien été supprimée.",
@@ -59,7 +49,6 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
       router.refresh();
     } catch (err) {
       console.error(err);
-
       toast({
         title: "Erreur",
         description: "Une erreur est survenue, veuillez réessayer.",
@@ -70,43 +59,8 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
     }
   }
 
-  // Set application status to CONFIRMED, cancel all other applications for the current user and property
-  async function handleConfirmApplication(applicationId: ApplicationWithAllRelations["application_id"]) {
-    console.log("TODO");
+  async function handleConfirmApplication() {
     setShowApprovedApplicationModal(true);
-  }
-
-  function _DisplayApplicationStatus(application: ApplicationWithAllRelations) {
-    switch (application?.status) {
-      case ApplicationStatuses.PENDING:
-        return (
-          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-blue-500 px-2 py-2 text-blue-500">
-            <ClockIcon className="h-6" />
-            <p>En attente</p>
-          </div>
-        );
-      case ApplicationStatuses.REFUSED:
-        return (
-          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
-            <ExclamationCircleIcon className="h-6" />
-            <p>Refusée</p>
-          </div>
-        );
-      case ApplicationStatuses.VALIDATED:
-        return (
-          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-[#21B86E] px-4 py-1 text-white">
-            <CheckCircleIcon className="h-6" />
-            <p>Approuvé</p>
-          </div>
-        );
-      case ApplicationStatuses.CONFIRMED:
-        return (
-          <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-[#21B86E] px-4 py-1 text-white">
-            <CheckBadgeIcon className="h-6" />
-            <p>Approuvé</p>
-          </div>
-        );
-    }
   }
 
   return (
@@ -169,7 +123,7 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
           <div className="flex flex-col items-center gap-2">
             <p className="text-lg font-semibold lg:text-xl">Statut de votre candidature</p>
 
-            {_DisplayApplicationStatus(application)}
+            <DisplayApplicationStatus application={application} />
           </div>
 
           {application.status === ApplicationStatuses.PENDING ? (
@@ -199,7 +153,7 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
                   Supprimer
                 </button>
                 <button
-                  onClick={() => handleConfirmApplication(application.application_id)}
+                  onClick={() => handleConfirmApplication()}
                   className="w-full rounded-md bg-[#21B86E] px-5 py-3 text-center text-white"
                 >
                   Confirmer
@@ -259,96 +213,35 @@ export function TenantApplicationCard({ application }: TenantApplicationCardProp
   );
 }
 
-export type ApprovedApplicationModalProps = {
-  application: ApplicationWithAllRelations;
-  children?: React.ReactNode;
-  showModal: boolean;
-  setShowModal: Dispatch<SetStateAction<boolean>>;
-  backdropClassnames?: string;
-  className?: string;
-  backdropClickThrough?: boolean;
-};
-export function ApprovedApplicationModal({
-  application,
-  children,
-  showModal,
-  setShowModal,
-  backdropClassnames,
-  className,
-  backdropClickThrough = true,
-}: ApprovedApplicationModalProps) {
-  const propertyPhotos = getPublicUrlPropertyPhotos(application.properties.property_photos as PropertyPhoto[]);
-  const properties = application.properties;
-
-  const [applicationCount, setApplicationCount] = useState(0);
-  const [showSignatureModal, setShowSignatureModal] = useState(false);
-
-  useEffect(() => {
-    async function fetchApplicationCount() {
-      const count = await getApplicationCountByPropertyId({ propertyId: application.properties.property_id });
-      setApplicationCount(count);
-    }
-    fetchApplicationCount();
-  }, [application]);
-
-  function handleSigneLeaseClick() {
-    setShowSignatureModal(true);
+function DisplayApplicationStatus({ application }: { application: ApplicationWithAllRelations }) {
+  switch (application?.status) {
+    case ApplicationStatuses.PENDING:
+      return (
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-blue-500 px-2 py-2 text-blue-500">
+          <ClockIcon className="h-6" />
+          <p>En attente</p>
+        </div>
+      );
+    case ApplicationStatuses.REFUSED:
+      return (
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
+          <ExclamationCircleIcon className="h-6" />
+          <p>Refusée</p>
+        </div>
+      );
+    case ApplicationStatuses.VALIDATED:
+      return (
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-[#21B86E] px-4 py-1 text-white">
+          <CheckCircleIcon className="h-6" />
+          <p>Approuvé</p>
+        </div>
+      );
+    case ApplicationStatuses.CONFIRMED:
+      return (
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-[#21B86E] px-4 py-1 text-white">
+          <CheckBadgeIcon className="h-6" />
+          <p>Approuvé</p>
+        </div>
+      );
   }
-
-  return (
-    <Modal
-      {...{ children, showModal, setShowModal, backdropClassnames, backdropClickThrough }}
-      className={cn(className, "h-fit min-h-fit rounded-xl bg-white p-4 md:p-8")}
-    >
-      <div className="tenant-application-card flex h-full flex-col items-center justify-between gap-8 text-center">
-        <header>
-          <p className="text-5xl font-semibold">Félicitation {application.tenant_files.profiles.first_name} !</p>
-        </header>
-
-        <div className="flex flex-col gap-4 px-0 text-center md:px-8">
-          <p>Votre demande de location a été approuvée par le propriétaire.</p>
-
-          {applicationCount > 1 ? (
-            <p>Cependant, veuillez prendre note que {applicationCount} autres candidats ont également été retenus.</p>
-          ) : (
-            <p>Cependant, veuillez prendre note si d'autres candidats ont également été retenus.</p>
-          )}
-
-          <p>Le premier à signer le bail deviendra le nouveau locataire.</p>
-        </div>
-
-        <div className="flex h-24 w-full items-center justify-between gap-8 border-y py-2 text-sm md:px-4">
-          <div className="flex w-full items-center justify-start gap-4">
-            <img
-              src={propertyPhotos?.[0]?.url}
-              alt={properties.agency_address}
-              className="aspect-square h-16 min-h-16 w-16 min-w-16 rounded-xl object-cover"
-            />
-            <div className="flex h-full flex-col gap-2 text-left">
-              <p className="font-semibold">{properties.address}</p>
-              <p>{`${properties.surface}m² - ${properties.rent}€ cc`}</p>
-              {/* {propertyPhotos?.[0]?.url} */}
-            </div>
-          </div>
-
-          <div className="hidden w-full shrink-[2.5] items-center justify-end gap-2 text-greenDK md:flex">
-            <div className="aspect-square  h-2 w-2 rounded-full bg-greenDK shadow-shadowGreenDK"></div>
-            <p className="font-semibold">Dossier accepté</p>
-          </div>
-        </div>
-
-        <footer>
-          <Button variant="gradientDK" className="px-12 py-6 text-base" onClick={handleSigneLeaseClick}>
-            Signer le bail de location
-          </Button>
-        </footer>
-
-        <TenantLeaseSignatureModal
-          currentApplication={application}
-          show={showSignatureModal}
-          setShow={setShowSignatureModal}
-        />
-      </div>
-    </Modal>
-  );
 }
