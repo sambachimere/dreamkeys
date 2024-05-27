@@ -8,7 +8,7 @@ type TenantSearchPropertyCardProps = {
 };
 export function TenantSearchPropertyCard({ property, showStatus = true }: TenantSearchPropertyCardProps) {
   return (
-    <div className="tenant-search-property-card grid grid-cols-1 rounded-xl bg-cardLightGrayDK p-4 sm:items-center md:grid-cols-[5fr_auto_2fr]">
+    <div className="tenant-search-property-card grid grid-cols-1 rounded-xl bg-cardLightGrayDK p-4 sm:items-center md:grid-cols-[5fr_auto_2fr] xl:h-[255px]">
       <TenantSearchPropertyDetails property={property} />
 
       {showStatus && (

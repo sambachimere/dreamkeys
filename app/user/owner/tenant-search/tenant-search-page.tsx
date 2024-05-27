@@ -54,7 +54,6 @@ export function TenantSearchPage({ profile, properties }: TenantSearchPageProps)
           </Link>
         </div>
       </div> */}
-
       <div className="p-5 lg:p-10">
         <header className="">
           <h2 className="text-2xl font-semibold sm:text-3xl md:text-4xl">Recherche de locataire</h2>

@@ -29,13 +29,12 @@ export function DatePickerWithRange({ className, date, setDate }: DatePickerWith
           <Button
             id="date"
             variant={"outline"}
-            // className={cn("w-[300px] justify-start text-left font-normal", !date && "text-muted-foreground")}
             className={cn(
-              "w-fit justify-start border-2 text-left font-normal sm:text-lg",
+              "w-fit justify-start border-2 text-left font-normal sm:text-base",
               !date && "text-muted-foreground",
             )}
           >
-            <CalendarIcon className="mr-2 h-5 w-5" />
+            <CalendarIcon className="mr-3 h-5 w-5" />
             {date?.from ? (
               date.to ? (
                 <>

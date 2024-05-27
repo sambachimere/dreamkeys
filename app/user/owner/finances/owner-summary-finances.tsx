@@ -6,7 +6,15 @@ import Image from "next/image";
 import { DateRange } from "react-day-picker";
 import { startOfYear, addDays, format } from "date-fns";
 
-import { ChevronDownIcon, ChevronUpIcon, Cog6ToothIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import {
+  ChevronDownIcon,
+  ChevronUpIcon,
+  Cog6ToothIcon,
+  MagnifyingGlassIcon,
+  HomeIcon,
+  CreditCardIcon,
+  ArrowsPointingOutIcon,
+} from "@heroicons/react/24/outline";
 
 import { getOwnerMonthlyGainsByProperty, getOwnerMonthlySpendingsByProperty } from "@/services/client/payments-service";
 import { usePaymentsStore } from "@/stores/payments-store";
@@ -21,7 +29,7 @@ import {
 } from "@/services/client/application-service";
 
 import { DatePickerWithRange } from "@/components/ui/custom/date-picker-with-range";
-import { formatDate, formatYearMonth } from "@/lib/utils";
+import { cn, formatDate, formatYearMonth } from "@/lib/utils";
 
 type Props = {
   user: any;
@@ -141,14 +149,17 @@ export function OwnerSummaryFinances({ user }: Props) {
             <DatePickerWithRange date={date} setDate={setDate} />
           </div>
 
-          <button onClick={exportToCsv} className="hidden rounded-full bg-greenDK px-4 py-2 text-white sm:flex">
+          <button
+            onClick={exportToCsv}
+            className="hidden rounded-full border border-black px-4 py-2 text-sm transition-colors duration-300 hover:bg-black/5 sm:flex"
+          >
             Télécharger le récapitulatif .csv
           </button>
         </div>
         <Linechart benefitsSummaryData={userMonthlyProfitsByPeriod} />
         {/* <ProfitChart data={chartData} /> */}
       </div>
-      <button onClick={exportToCsv} className="rounded-full bg-greenDK px-4 py-2 text-white sm:hidden">
+      <button onClick={exportToCsv} className="rounded-full border border-black px-4 py-2 text-sm sm:hidden">
         Télécharger le récapitulatif .csv
       </button>
       <div>
@@ -292,216 +303,202 @@ function PropertySummaryFinances({ property }) {
     switch (monthlyPaymentsStatus?.status) {
       case PaymentStatus.DONE:
         return (
-          <div className="mx-7 mb-7 flex flex-col justify-between gap-2 sm:m-7 sm:w-1/2">
-            <div className="flex items-center justify-between text-lg sm:text-xl">
-              <p className="">Statut des paiements: </p>
-
-              <div className="h-fit w-fit rounded-full border border-greenDK px-4 py-2 text-center text-lg text-greenDK">
-                <p>{monthlyPaymentsStatus?.status}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-1 bg-greenDK sm:h-full" />
-              <p className="text-lg leading-none">{monthlyPaymentsStatus?.note}</p>
-            </div>
-          </div>
+          <StatusCard
+            monthlyPaymentsStatus={monthlyPaymentsStatus}
+            statusBadgeStyle={"bg-greenDK text-white"}
+            noteDotStyle={"bg-greenDK"}
+          />
         );
       case PaymentStatus.CALL:
         return (
-          <div className="mx-7 mb-7 flex flex-col justify-between gap-2 sm:m-7 sm:w-1/2">
-            <div className="flex items-center justify-between text-lg sm:text-xl">
-              <p className="">Statut des paiements: </p>
-              <div className="h-fit w-fit rounded-full border border-blue-500 px-4 py-2 text-center text-lg text-blue-500">
-                <p>{monthlyPaymentsStatus?.status}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-1 bg-blue-500 sm:h-full" />
-              <p className="text-lg leading-none">{monthlyPaymentsStatus?.note}</p>
-            </div>
-          </div>
+          <StatusCard
+            monthlyPaymentsStatus={monthlyPaymentsStatus}
+            statusBadgeStyle={"bg-blue-500 text-white"}
+            noteDotStyle={"bg-blue-500"}
+          />
         );
       case PaymentStatus.FIRST_RECOVERY:
         return (
-          <div className="mx-7 mb-7 flex flex-col justify-between gap-2 sm:m-7 sm:w-1/2">
-            <div className="flex items-center justify-between text-lg sm:text-xl">
-              <p className="">Statut des paiements: </p>
-              <div className="h-fit w-fit rounded-full border border-yellow-500 px-4 py-2 text-center text-lg text-yellow-500">
-                <p>{monthlyPaymentsStatus?.status}</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-1 bg-blue-500 sm:h-full" />
-              <p className="text-lg leading-none">{monthlyPaymentsStatus?.note}</p>
-            </div>
-          </div>
+          <StatusCard
+            monthlyPaymentsStatus={monthlyPaymentsStatus}
+            statusBadgeStyle={"bg-blue-500 text-white"}
+            noteDotStyle={"bg-blue-500"}
+          />
         );
       default:
         return (
-          <div className="mx-7 mb-7 flex flex-col justify-between gap-2 sm:m-7 sm:w-1/2">
-            <div className="flex items-center justify-between text-lg sm:text-xl">
-              <p className="">Statut des paiements: </p>
-              <div className="h-fit w-fit rounded-full border border-orangeDK px-4 py-2 text-center text-lg text-orangeDK">
-                <p>Aucuns</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-1 bg-orangeDK sm:h-full" />
-              <p className="text-lg leading-none">Aucunes transactions effectuées à ce jour.</p>
-            </div>
-          </div>
+          <StatusCard
+            monthlyPaymentsStatus={{ status: "Aucuns", note: "Aucunes transactions effectuées à ce jour." }}
+            statusBadgeStyle={"bg-yellowDK"}
+            noteDotStyle={"bg-yellowDK"}
+          />
         );
     }
   }
 
   return (
-    <div className={`rounded-[8px] border ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}>
-      <div>
-        <div
-          className={`flex flex-col justify-between sm:flex-row  ${
-            property?.gainsByPropertyByPeriod?.length > 0 ? "border-b" : ""
-          }`}
+    <div
+      className={`h-full rounded-[16px] border bg-cardLightGrayDK ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}
+    >
+      <div
+        className={`flex flex-col items-center justify-between sm:flex-row xl:h-[255px] ${
+          property?.gainsByPropertyByPeriod?.length > 0 ? "border-b" : ""
+        }`}
+      >
+        <Link
+          href={{
+            pathname: `/user/owner/properties/${property.property_id}`,
+          }}
+          className="w-full"
         >
-          <Link
-            href={{
-              pathname: `/user/owner/properties/${property.property_id}`,
-            }}
-            className="w-full border-r"
-          >
-            <div className="flex flex-col gap-3 p-7 sm:flex-row sm:gap-7">
-              {property?.property_medias && property?.property_medias[0]?.image_filepath ? (
-                <Image
-                  src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`}
-                  alt={property.property_medias[0].description}
-                  width={100}
-                  height={100}
-                  className="w-full sm:h-52 sm:w-1/3"
-                />
-              ) : (
-                <div className="flex w-full flex-col items-center border p-7 text-center text-grayDK sm:w-1/3">
-                  <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
-                  <h3 className="text-xl">Annonce en cours de création par DreamKeys</h3>
-                </div>
-              )}
-              <div className="sm:space-y-1">
-                <p className="text-lg text-greenDK sm:text-xl">{property.address}</p>
-                <p className="text-lg sm:text-xl">
-                  {property.surface}m2 - {property.rent}€
+          <div className="flex h-full flex-col gap-3 p-5 sm:flex-row sm:gap-7 md:p-7">
+            {property?.property_medias && property?.property_medias[0]?.image_filepath ? (
+              <Image
+                src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`}
+                alt={property.property_medias[0].description}
+                width={100}
+                height={100}
+                className="w-full rounded-[16px] sm:h-52 sm:w-1/3"
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-[16px] border border-black p-7 text-center sm:h-52 sm:w-1/2 md:w-1/3">
+                <Cog6ToothIcon className="h-9 w-9 shrink-0" aria-hidden="true" />
+                <h3 className="text-base md:text-lg">Annonce en cours de création par DreamKeys</h3>
+              </div>
+            )}
+            <div className="flex h-full flex-col justify-center gap-2 text-sm">
+              <p className="text-base font-semibold md:text-lg">{property.address}</p>
+              <div className="flex items-center gap-6">
+                <HomeIcon className="w-5" />
+                <p className="text-md">
+                  {property.number_of_rooms
+                    ? property.number_of_rooms === "1"
+                      ? "Studio"
+                      : "T" + property.number_of_rooms + " -"
+                    : null}{" "}
+                  {property.furnished ? property.furnished : null}
                 </p>
-                <p className="text-lg text-grayDK sm:text-xl">{property.floor}</p>
+              </div>
+              <div className="flex items-start gap-6">
+                <CreditCardIcon className="mt-1 w-5" />
+                <div>
+                  <p className="text-md">{property.rent}€/mois</p>
+                  <p className="text-sm text-[#A8A8A8]">Dont {property.charges}€ de charges</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-6">
+                <ArrowsPointingOutIcon className="w-5" />
+                <p className="text-md">{property.surface?.toLocaleString("fr")} m²</p>
               </div>
             </div>
-          </Link>
-
+          </div>
+        </Link>
+        <div className="h-full w-full px-5 pb-5 sm:w-1/2 sm:p-7 ">
           {displayMonthlyPaymentsStatus(property?.monthly_payment_status)}
         </div>
+      </div>
+      {/* {property?.gainsByPropertyByPeriod?.length > 0 ? ( */}
+      {groupedPayments?.length > 0 ? (
+        <div>
+          <div className="flex flex-col items-start gap-2 p-7 text-lg sm:flex-row sm:items-center sm:text-2xl">
+            <h3 className="">Location</h3>
+            <p className="text-greenDK underline">
+              du {formatDate(validatedApplication?.application_rental_start_date)} au{" "}
+              {validatedApplication?.application_rental_end_date
+                ? formatDate(validatedApplication?.application_rental_end_date)
+                : formatDate(Date.now())}
+            </p>
 
-        {/* {property?.gainsByPropertyByPeriod?.length > 0 ? ( */}
-        {groupedPayments?.length > 0 ? (
-          <div>
-            <div className="flex flex-col items-start gap-2 p-7 text-lg sm:flex-row sm:items-center sm:text-2xl">
-              <h3 className="">Location</h3>
-              <p className="text-greenDK underline">
-                du {formatDate(validatedApplication?.application_rental_start_date)} au{" "}
-                {validatedApplication?.application_rental_end_date
-                  ? formatDate(validatedApplication?.application_rental_end_date)
-                  : formatDate(Date.now())}
-              </p>
+            {/* TODO: */}
+            {/* <Comboboxes data={locationsPeriod} width="w-[295px]" /> */}
+          </div>
 
-              {/* TODO: */}
-              {/* <Comboboxes data={locationsPeriod} width="w-[295px]" /> */}
-            </div>
-
-            <div className="h-full gap-4 px-5 text-center">
-              {/* <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-lg sm:text-xl  justify-center mb-4">
+          <div className="h-full gap-4 px-5 text-center">
+            {/* <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-lg sm:text-xl  justify-center mb-4">
                 <p className="font-semibold">Paiements effectués par</p>
                 <Comboboxes data={tenantsNames} width="w-[230px]" />
               </div> */}
 
-              <div className="flex flex-col justify-center sm:flex-row sm:gap-3">
-                <div className="flex w-full overflow-x-auto">
-                  {groupedPayments?.map((payments, i) => (
-                    <div key={`gainsByPropertyByMonth-${i}`} className="flex flex-col items-center gap-1">
-                      {/* <div key={`gainsByPropertyByMonth-${i}`}> */}
-                      {payments.payments
-                        ?.sort((a, b) => paymentTypeOrder[a.payment_type] - paymentTypeOrder[b.payment_type])
-                        .map((payment) => (
-                          <div
-                            key={`${payment.payment_id}-${i}}`}
-                            className={`${payment.jsxInfos.color} ${payment.jsxInfos.textColor} flex w-52 items-center justify-center p-3 text-center`}
-                            style={{
-                              height: `${Math.round((payment.payment_amount / payments.totalAmount) * 100)}%`,
-                            }}
-                          >
-                            <div key={payment.payment_amount}>
-                              <p>{payment.payment_amount}€</p>
-                            </div>
+            <div className="flex flex-col justify-center sm:flex-row sm:gap-3">
+              <div className="flex w-full overflow-x-auto">
+                {groupedPayments?.map((payments, i) => (
+                  <div key={`gainsByPropertyByMonth-${i}`} className="flex flex-col items-center gap-1">
+                    {/* <div key={`gainsByPropertyByMonth-${i}`}> */}
+                    {payments.payments
+                      ?.sort((a, b) => paymentTypeOrder[a.payment_type] - paymentTypeOrder[b.payment_type])
+                      .map((payment) => (
+                        <div
+                          key={`${payment.payment_id}-${i}}`}
+                          className={`${payment.jsxInfos.color} ${payment.jsxInfos.textColor} flex w-52 items-center justify-center p-3 text-center`}
+                          style={{
+                            height: `${Math.round((payment.payment_amount / payments.totalAmount) * 100)}%`,
+                          }}
+                        >
+                          <div key={payment.payment_amount}>
+                            <p>{payment.payment_amount}€</p>
                           </div>
-                        ))}
-                      <div className="mx-2 my-1 w-52 text-center text-grayDK">
-                        <p>{formatYearMonth(payments.yearMonth)}</p>
-                      </div>
+                        </div>
+                      ))}
+                    <div className="mx-2 my-1 w-52 text-center text-grayDK">
+                      <p>{formatYearMonth(payments.yearMonth)}</p>
                     </div>
-                  ))}
-                </div>
-
-                <div className="mt-5 flex w-fit flex-col gap-1 sm:mt-0">
-                  {Object.entries(paymentTypeOrder).map(([paymentType, order]) => (
-                    <div key={paymentType} className="flex items-center gap-2">
-                      <div className={`h-5 w-7 ${paymentTypesColors[paymentType]} rounded-[2px]`} />
-                      <p className="sm:whitespace-nowrap">{paymentType}</p>
-                    </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
 
-              <div
-                // onClick={handleDisplayPaymentsDetailsByProperty}
-                onClick={() => setShowPaymentsDetails(!showPaymentsDetails)}
-                className="flex cursor-pointer items-center justify-center space-x-1 py-5"
-              >
-                <h3 className="underline">Afficher le détail des versements</h3>
-                {/* {property.displayPaymentsDetails ? ( */}
-                {showPaymentsDetails ? (
-                  <ChevronUpIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                ) : (
-                  <ChevronDownIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                )}
+              <div className="mt-5 flex w-fit flex-col gap-1 sm:mt-0">
+                {Object.entries(paymentTypeOrder).map(([paymentType, order]) => (
+                  <div key={paymentType} className="flex items-center gap-2">
+                    <div className={`h-5 w-7 ${paymentTypesColors[paymentType]} rounded-[2px]`} />
+                    <p className="sm:whitespace-nowrap">{paymentType}</p>
+                  </div>
+                ))}
               </div>
+            </div>
 
+            <div
+              // onClick={handleDisplayPaymentsDetailsByProperty}
+              onClick={() => setShowPaymentsDetails(!showPaymentsDetails)}
+              className="flex cursor-pointer items-center justify-center space-x-1 py-5"
+            >
+              <h3 className="underline">Afficher le détail des versements</h3>
               {/* {property.displayPaymentsDetails ? ( */}
               {showPaymentsDetails ? (
-                <div className="">
-                  <Table>
-                    <TableHeader className="text-md bg-gray-200">
-                      <TableRow className="hover:bg-gray-200">
-                        <TableHead className="text-center font-semibold text-[#646464]">Date</TableHead>
-                        <TableHead className="text-center font-semibold text-[#646464]">Montant</TableHead>
-                        <TableHead className="text-center font-semibold text-[#646464]">Compte bénéficiaire</TableHead>
-                        <TableHead className="text-center font-semibold text-[#646464]">Type</TableHead>
-                        <TableHead className="text-center font-semibold text-[#646464]">Note</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {groupedPayments
-                        ?.flatMap((group) => group.payments)
-                        .sort((a, b) => new Date(b.payment_date).getTime() - new Date(a.payment_date).getTime())
-                        .map((payment, i) => (
-                          <TableRow className="hover:bg-gray-50" key={`${payment.payment_id}-${i}`}>
-                            <TableCell className="font-semibold">{formatDate(payment.payment_date)}</TableCell>
-                            <TableCell>{payment.payment_amount}€</TableCell>
-                            <TableCell>{payment.payment_beneficiary_account?.account_owner}</TableCell>
-                            <TableCell>{payment.payment_type}</TableCell>
-                            <TableCell>{payment.payment_note}</TableCell>
-                          </TableRow>
-                        ))}
-                    </TableBody>
+                <ChevronUpIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              ) : (
+                <ChevronDownIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+              )}
+            </div>
 
-                    {/* <TableBody>
+            {/* {property.displayPaymentsDetails ? ( */}
+            {showPaymentsDetails ? (
+              <div className="">
+                <Table>
+                  <TableHeader className="text-md bg-gray-200">
+                    <TableRow className="hover:bg-gray-200">
+                      <TableHead className="text-center font-semibold text-[#646464]">Date</TableHead>
+                      <TableHead className="text-center font-semibold text-[#646464]">Montant</TableHead>
+                      <TableHead className="text-center font-semibold text-[#646464]">Compte bénéficiaire</TableHead>
+                      <TableHead className="text-center font-semibold text-[#646464]">Type</TableHead>
+                      <TableHead className="text-center font-semibold text-[#646464]">Note</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {groupedPayments
+                      ?.flatMap((group) => group.payments)
+                      .sort((a, b) => new Date(b.payment_date).getTime() - new Date(a.payment_date).getTime())
+                      .map((payment, i) => (
+                        <TableRow className="hover:bg-gray-50" key={`${payment.payment_id}-${i}`}>
+                          <TableCell className="font-semibold">{formatDate(payment.payment_date)}</TableCell>
+                          <TableCell>{payment.payment_amount}€</TableCell>
+                          <TableCell>{payment.payment_beneficiary_account?.account_owner}</TableCell>
+                          <TableCell>{payment.payment_type}</TableCell>
+                          <TableCell>{payment.payment_note}</TableCell>
+                        </TableRow>
+                      ))}
+                  </TableBody>
+
+                  {/* <TableBody>
                       {groupedPayments?.map((payments, i) =>
                         payments.payments.map((payment) => (
                           <TableRow className="hover:bg-gray-50" key={`${payment.payment_id}-${i}}`}>
@@ -514,7 +511,7 @@ function PropertySummaryFinances({ property }) {
                         ))
                       )}
                     </TableBody> */}
-                    {/* <TableBody>
+                  {/* <TableBody>
                       {property?.gainsByPropertyByPeriod
                         ?.slice(0)
                         .reverse()
@@ -530,12 +527,35 @@ function PropertySummaryFinances({ property }) {
                           ))
                         )}
                     </TableBody> */}
-                  </Table>
-                </div>
-              ) : null}
-            </div>
+                </Table>
+              </div>
+            ) : null}
           </div>
-        ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function StatusCard({ monthlyPaymentsStatus, statusBadgeStyle, noteDotStyle }) {
+  return (
+    <div className="flex h-full flex-col justify-between gap-5 rounded-[16px] border border-[#C2C2C2] bg-white p-5 sm:p-7">
+      <div className="flex flex-col items-center justify-between gap-3 text-lg sm:text-xl">
+        <p className="font-semibold">Statut des paiements</p>
+        <div
+          className={cn(
+            "h-fit w-fit rounded-full bg-yellowDK px-4 py-2 text-center text-base font-semibold",
+            statusBadgeStyle,
+          )}
+        >
+          <p>{monthlyPaymentsStatus?.status}</p>
+        </div>
+      </div>
+      <div className="flex items-center justify-center">
+        <div className="flex items-center gap-2">
+          <div className={cn("h-3 w-3 rounded-full bg-yellowDK", noteDotStyle)} />
+          <p className="text-xs leading-none sm:text-base">{monthlyPaymentsStatus?.note}</p>
+        </div>
       </div>
     </div>
   );

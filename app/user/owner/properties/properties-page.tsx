@@ -66,8 +66,8 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
   return (
     <div className="p-5 text-blackDK lg:p-10">
       <header className="mb-8 flex items-center gap-2 font-semibold md:gap-4">
-        <h2 className="text-2xl md:text-3xl lg:text-4xl">Information sur mes logements</h2>
-        <Image src={PinkKey} alt="Clef rose icon" className="w-8" />
+        <h2 className="text-xl sm:text-2xl md:text-3xl">Information sur mes logements</h2>
+        {/* <Image src={PinkKey} alt="Clef rose icon" className="w-8" /> */}
       </header>
 
       <div className="mb-6">
@@ -76,8 +76,8 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
           // href={profile.current_create_property_page}
           href="/user/owner/properties/create/your-property/step-1"
         >
-          <PlusCircleIcon className="w-10 text-pinkDK" />
-          <p className="text-left text-lg font-semibold">Confier un logement en location ou gestion à Dreamkeys</p>
+          <PlusCircleIcon className="w-8 text-pinkDK" />
+          <p className="text-left  font-semibold md:text-lg">Confier un logement en location ou gestion à Dreamkeys</p>
         </Link>
       </div>
 
@@ -142,7 +142,7 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
       </div>
 
       {/* Properties list */}
-      <div className="flex flex-col gap-4 py-8">
+      <div className="flex flex-col gap-4 pb-8">
         {userProperties?.map((property) => (
           <PropertyCard key={property.property_id} property={property} profile={profile} />
         ))}

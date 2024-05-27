@@ -302,19 +302,24 @@ export function ApprovedApplicationModal({
     >
       <div className="tenant-application-card flex h-full flex-col items-center justify-between gap-8 text-center">
         <header>
-          <p className="text-5xl font-semibold">Félicitation {application.tenant_files.profiles.first_name} !</p>
+          <p className="text-5xl font-semibold">Félicitations {application.tenant_files.profiles.first_name} !</p>
         </header>
 
         <div className="flex flex-col gap-4 px-0 text-center md:px-8">
-          <p>Votre demande de location a été approuvée par le propriétaire.</p>
+          <p>Votre candidature a été sélectionnée par le propriétaire.</p>
 
-          {applicationCount > 1 ? (
-            <p>Cependant, veuillez prendre note que {applicationCount} autres candidats ont également été retenus.</p>
+          {/*
+            TODO:
+            - Is it a good idea to share the number of applications ?
+            - To delete if not needed anymore
+          */}
+          {/* {applicationCount > 1 ? (
+            <p>{`Cependant, veuillez prendre note que ${applicationCount} autres candidats ont également été retenus.`}</p>
           ) : (
             <p>Cependant, veuillez prendre note si d'autres candidats ont également été retenus.</p>
-          )}
+          )} */}
 
-          <p>Le premier à signer le bail deviendra le nouveau locataire.</p>
+          <p>Pour maximiser vos chances d'être son choix final, veuillez signer rapidement le bail de location.</p>
         </div>
 
         <div className="flex h-24 w-full items-center justify-between gap-8 border-y py-2 text-sm md:px-4">

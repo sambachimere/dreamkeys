@@ -5,7 +5,7 @@ export default async function Page({ params }) {
   const session = await getSession();
 
   return (
-    <div className="m-4">
+    <div className="mt-4 md:m-4">
       <OwnerSummaryFinances user={session?.user} />
     </div>
   );

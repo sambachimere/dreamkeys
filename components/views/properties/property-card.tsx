@@ -30,10 +30,10 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
   const [validatedApplication, setValidatedApplication] = useState(null);
 
   return (
-    <div className="overflow-hidden rounded-[16px] bg-[#EFEFF2] xl:h-[275px]">
+    <div className="overflow-hidden rounded-[16px] bg-[#EFEFF2] xl:h-[255px]">
       <div className="flex h-full flex-col items-center gap-6 p-6 sm:flex-row">
         <div className="flex h-full w-full flex-col justify-center gap-4 border-b border-blackDK pb-5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
-          <div className="flex flex-col gap-5 sm:flex-row lg:gap-10">
+          <div className="flex h-full flex-col gap-5 sm:flex-row lg:gap-10">
             <div className="flex aspect-[4/3] overflow-hidden sm:w-64">
               {/* Properties photos */}
               <div className="aspect-[4/3] h-full">
@@ -63,11 +63,11 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
 
             <div className="flex h-full flex-col justify-around gap-3">
               <Link href={`/user/owner/properties/${property.property_id}`}>
-                <p className="text-lg font-semibold text-blackDK">{property.address}</p>
+                <p className="font-semibold text-blackDK md:text-lg">{property.address}</p>
               </Link>
               <div className="flex items-center gap-6">
                 <HomeIcon className="w-5" />
-                <p className="text-md">
+                <p className="text-sm md:text-base">
                   {property.number_of_rooms
                     ? property.number_of_rooms === "1"
                       ? "Studio"
@@ -83,13 +83,13 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
               <div className="flex items-start gap-6">
                 <CreditCardIcon className="mt-1 w-5" />
                 <div>
-                  <p className="text-md">{property.rent}€/mois</p>
-                  <p className="text-sm text-[#A8A8A8]">Dont {property.charges}€ de charges</p>
+                  <p className="text-sm md:text-base">{property.rent}€/mois</p>
+                  <p className="text-xs text-[#A8A8A8] md:text-sm">Dont {property.charges}€ de charges</p>
                 </div>
               </div>
               <div className="flex items-center gap-6">
                 <ArrowsPointingOutIcon className="w-5" />
-                <p className="text-md">{property.surface?.toLocaleString("fr")} m²</p>
+                <p className="text-sm md:text-base">{property.surface?.toLocaleString("fr")} m²</p>
               </div>
               {mandateHasBeenSigned && (
                 <Link
@@ -104,13 +104,13 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
         </div>
 
         <div className="flex h-full flex-col justify-between gap-4 border-blackDK text-blackDK sm:w-2/3 sm:pl-6 md:pl-10 xl:w-2/3">
-          <h2 className="text-center text-lg font-semibold">Statut du logement</h2>
+          <h2 className="text-center font-semibold md:text-lg">Statut du logement</h2>
           {property.is_rented ? (
             <>
               <div className="text-center">
                 <div className="flex h-full items-center justify-center gap-2">
-                  <div className="h-4 w-4 rounded-full bg-[#21B86E]" />
-                  <p className="font-semibold">
+                  <div className="h-3 w-3 rounded-full bg-[#21B86E] md:h-4 md:w-4" />
+                  <p className="text-sm font-semibold md:text-base">
                     {validatedApplication?.rental_start_date
                       ? `Loué depuis le ${formatDate(validatedApplication?.rental_start_date)}`
                       : "Ce logement est en location"}
@@ -125,8 +125,8 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
               ) : (
                 <>
                   <div className="flex h-full items-center justify-center gap-2">
-                    <div className="h-4 w-4 rounded-full bg-[#D11212]" />
-                    <p className="font-semibold">Propriété en cours de création</p>
+                    <div className="h-3 w-3 rounded-full bg-[#D11212] md:h-4 md:w-4" />
+                    <p className="text-sm font-semibold md:text-base">Propriété en cours de création</p>
                   </div>
                   <div className="w-full">
                     <Link href={"/user/owner/properties/create"}>

@@ -665,7 +665,7 @@ function DialogGetMyGift() {
   return (
     <ShadcnDialog>
       <DialogTrigger asChild>
-        <div className="flex cursor-pointer flex-col items-center justify-between space-y-2 rounded-[8px] border-2 border-blackDK bg-[#FFF8FA] p-4">
+        <div className="flex cursor-pointer flex-col items-center justify-between space-y-2 rounded-[8px] border border-blackDK bg-[#FFF8FA] p-4">
           <Image src={GiftIcon} alt="Get My Gift Icon" className="w-10" />
 
           <div className="flex flex-col text-center text-sm font-medium leading-tight">

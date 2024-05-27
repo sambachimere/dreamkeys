@@ -51,7 +51,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
             href={`/user/owner/properties/${property.property_id}/supporting-documents`}
             className="flex cursor-pointer items-center text-greenDK"
           >
-            <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
+            <ChevronRightIcon className="h-5 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les diagnostics et justificatifs liés au bien</p>
           </Link>
         </div>
@@ -78,7 +78,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.certificate_of_actual_living_space_path ? (
                 <button
-                  className="absolute bg-orangeDK py-2 px-4 text-white rounded-full top-2 right-7"
+                  className="absolute bg-pinkDK py-2 px-4 text-white rounded-full top-2 right-7"
                   onClick={() => downloadPropertyDocument(selectedPropertyDocuments.certificate_of_actual_living_space_path)}
                 >
                   Télécharger
@@ -98,7 +98,10 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               <p className="w-full">Mandat de gestion</p>
               <p className="w-full">
                 {selectedPropertyDocuments.certificate_of_actual_living_space_updated_at
-                  ? format(new Date(selectedPropertyDocuments.certificate_of_actual_living_space_updated_at), "yyyy/MM/dd")
+                  ? format(
+                      new Date(selectedPropertyDocuments.certificate_of_actual_living_space_updated_at),
+                      "yyyy/MM/dd",
+                    )
                   : "Indisponible"}
               </p>
               {selectedPropertyDocuments.certificate_of_actual_living_space_details ? (
@@ -108,7 +111,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.certificate_of_actual_living_space_path ? (
                 <button
-                  className="absolute right-7 top-2 rounded-full bg-orangeDK px-4 py-2 text-white"
+                  className="absolute right-7 top-2 rounded-full bg-pinkDK px-4 py-2 text-white"
                   onClick={() =>
                     downloadPropertyDocument(String(selectedPropertyDocuments.certificate_of_actual_living_space_path))
                   }
@@ -145,7 +148,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.energy_diagnostic_path ? (
                 <button
-                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
+                  className="absolute bottom-2 right-2 rounded-full bg-pinkDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.energy_diagnostic_path))}
                 >
                   Télécharger
@@ -168,8 +171,10 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.state_of_risks_and_pollution_path ? (
                 <button
-                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
-                  onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.state_of_risks_and_pollution_path))}
+                  className="absolute bottom-2 right-2 rounded-full bg-pinkDK px-4 py-2 text-white sm:right-7 sm:top-2"
+                  onClick={() =>
+                    downloadPropertyDocument(String(selectedPropertyDocuments.state_of_risks_and_pollution_path))
+                  }
                 >
                   Télécharger
                 </button>
@@ -181,7 +186,10 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               <p className="w-full">Attestation de la surface habitable réelle</p>
               <p className="w-full">
                 {selectedPropertyDocuments.certificate_of_actual_living_space_updated_at
-                  ? format(new Date(selectedPropertyDocuments.certificate_of_actual_living_space_updated_at), "yyyy/MM/dd")
+                  ? format(
+                      new Date(selectedPropertyDocuments.certificate_of_actual_living_space_updated_at),
+                      "yyyy/MM/dd",
+                    )
                   : "Indisponible"}
               </p>
               {selectedPropertyDocuments.certificate_of_actual_living_space_details ? (
@@ -191,7 +199,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.certificate_of_actual_living_space_path ? (
                 <button
-                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
+                  className="absolute bottom-2 right-2 rounded-full bg-pinkDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() =>
                     downloadPropertyDocument(String(selectedPropertyDocuments.certificate_of_actual_living_space_path))
                   }
@@ -206,7 +214,10 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               <p className="w-full">Diagnostic Amiante Parties Privatives</p>
               <p className="w-full">
                 {selectedPropertyDocuments.asbestos_diagnosis_private_parts_updated_at
-                  ? format(new Date(selectedPropertyDocuments.asbestos_diagnosis_private_parts_updated_at), "yyyy/MM/dd")
+                  ? format(
+                      new Date(selectedPropertyDocuments.asbestos_diagnosis_private_parts_updated_at),
+                      "yyyy/MM/dd",
+                    )
                   : "Indisponible"}
               </p>
               {selectedPropertyDocuments.asbestos_diagnosis_private_parts_details ? (
@@ -216,7 +227,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.asbestos_diagnosis_private_parts_path ? (
                 <button
-                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
+                  className="absolute bottom-2 right-2 rounded-full bg-pinkDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() =>
                     downloadPropertyDocument(String(selectedPropertyDocuments.asbestos_diagnosis_private_parts_path))
                   }
@@ -241,8 +252,10 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.lead_exposure_risk_report_path ? (
                 <button
-                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
-                  onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.lead_exposure_risk_report_path))}
+                  className="absolute bottom-2 right-2 rounded-full bg-pinkDK px-4 py-2 text-white sm:right-7 sm:top-2"
+                  onClick={() =>
+                    downloadPropertyDocument(String(selectedPropertyDocuments.lead_exposure_risk_report_path))
+                  }
                 >
                   Télécharger
                 </button>
@@ -261,13 +274,15 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
                   : "Indisponible"}
               </p>
               {selectedPropertyDocuments.condition_of_interior_electrical_installations_details ? (
-                <p className="w-full">{selectedPropertyDocuments.condition_of_interior_electrical_installations_details}</p>
+                <p className="w-full">
+                  {selectedPropertyDocuments.condition_of_interior_electrical_installations_details}
+                </p>
               ) : (
                 <p className="w-full">Il n'y a pas de diagnostic actuellement disponible. </p>
               )}
               {selectedPropertyDocuments.condition_of_interior_electrical_installations_path ? (
                 <button
-                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
+                  className="absolute bottom-2 right-2 rounded-full bg-pinkDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() =>
                     downloadPropertyDocument(
                       String(selectedPropertyDocuments.condition_of_interior_electrical_installations_path),
@@ -284,7 +299,10 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               <p className="w-full">État des installations intérieures de gaz</p>
               <p className="w-full">
                 {selectedPropertyDocuments.state_of_interior_gas_installations_updated_at
-                  ? format(new Date(selectedPropertyDocuments.state_of_interior_gas_installations_updated_at), "yyyy/MM/dd")
+                  ? format(
+                      new Date(selectedPropertyDocuments.state_of_interior_gas_installations_updated_at),
+                      "yyyy/MM/dd",
+                    )
                   : "Indisponible"}
               </p>
               {selectedPropertyDocuments.state_of_interior_gas_installations_details ? (
@@ -294,7 +312,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.state_of_interior_gas_installations_path ? (
                 <button
-                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
+                  className="absolute bottom-2 right-2 rounded-full bg-pinkDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() =>
                     downloadPropertyDocument(String(selectedPropertyDocuments.state_of_interior_gas_installations_path))
                   }
@@ -315,7 +333,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
             href={`/user/owner/properties/${property.property_id}/finances`}
             className="flex cursor-pointer items-center text-greenDK"
           >
-            <ChevronRightIcon className="h-7 w-7 shrink-0" aria-hidden="true" />
+            <ChevronRightIcon className="h-5 w-7 shrink-0" aria-hidden="true" />
             <p className="underline">Voir les paiements</p>
           </Link>
         </div>
@@ -340,7 +358,7 @@ export function PropertyDocuments({ property }: PropertyDocumentsProps) {
               )}
               {selectedPropertyDocuments.current_lease_path ? (
                 <button
-                  className="absolute bottom-2 right-2 rounded-full bg-orangeDK px-4 py-2 text-white sm:right-7 sm:top-2"
+                  className="absolute bottom-2 right-2 rounded-full bg-pinkDK px-4 py-2 text-white sm:right-7 sm:top-2"
                   onClick={() => downloadPropertyDocument(String(selectedPropertyDocuments.current_lease_path))}
                 >
                   Télécharger

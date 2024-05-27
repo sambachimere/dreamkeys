@@ -68,7 +68,7 @@ export function TenantSearchPropertyStatus({ property }: TenantSearchPropertySta
         </div>
 
         <Link className="w-full sm:w-fit" href={`${pathname}/${property.property_id}`}>
-          <Button className="w-full bg-pinkDK text-sm font-semibold text-white hover:bg-pinkDK sm:w-fit">
+          <Button className="w-full bg-pinkDK text-sm font-semibold text-white hover:bg-pinkDK/90 sm:w-fit">
             Voir les candidatures
           </Button>
         </Link>

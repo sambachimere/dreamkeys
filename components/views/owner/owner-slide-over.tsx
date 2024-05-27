@@ -147,12 +147,13 @@ function HelpTab() {
             <p className="text-sm lg:text-base">
               Pour vous aider, nous ajoutons régulièrement les réponses à vos questions les plus fréquentes.
             </p>
-            <Link
-              href="#"
+            <a
+              href="/#faq"
+              target="_blank"
               className="w-60 rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:text-base"
             >
               CONSULTER LA FAQ
-            </Link>
+            </a>
           </div>
           <div className="flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center text-blackDK sm:px-6">
             <h2 className="text-xl font-semibold lg:text-2xl">Votre service client</h2>
