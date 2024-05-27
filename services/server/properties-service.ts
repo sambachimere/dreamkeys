@@ -29,6 +29,7 @@ export type PropertiesWithAllRelations = Properties["Row"] & {
 
 const SELECT_PROPERTIES_WITH_ALL_RELATIONS = `
   *
+  , profiles(*)
   , properties_documents(*)
   , applications(*,
       tenant_files(*,

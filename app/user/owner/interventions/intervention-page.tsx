@@ -5,11 +5,11 @@ import { Loader } from "@/components/ui/custom/loader/loader";
 import { InterventionWithAllRelations } from "@/services/client/intervention-service";
 import { useInterventionsStore } from "@/stores/interventions-store";
 import { cn } from "@/lib/utils";
-import { PlusIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { Fragment, useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
 import { Session } from "@supabase/supabase-js";
+import { PlusCircleIcon } from "@heroicons/react/24/solid";
+import { compareDesc } from "date-fns";
 
 export type InterventionPageProps = {
   session: Session;
@@ -22,7 +22,6 @@ export const InterventionPage = ({ session }) => {
   ]);
 
   const [interventionsByAdresses, setInterventionsByAdresses] = useState<InterventionWithAllRelations[][]>([]);
-
   const [interventions, setInterventions] = useState<InterventionWithAllRelations[]>([]);
 
   useEffect(() => {
@@ -52,8 +51,6 @@ export const InterventionPage = ({ session }) => {
       return interventions;
     }) as InterventionWithAllRelations[][];
 
-    console.log("InterventionPage -> _interventionsByAdresses", _interventionsByAdresses);
-
     // Flatten to prevent double iteration later on
     const _flattenInterventionsByAdresses = Object.entries(interventions).flatMap(([propertyId, interventions]) => {
       return interventions;
@@ -64,25 +61,49 @@ export const InterventionPage = ({ session }) => {
   }, [userInterventions]);
 
   return (
-    <div className="p-4">
-      <header className="mb-8">
-        <h2 className="text-4xl">Intervention en cours</h2>
+    <div className="intervention-page p-5 lg:p-10">
+      <header className="mb-8 space-y-2">
+        <p className="text-base md:text-lg lg:text-xl">Mes incidents</p>
+        <h2 className="text-2xl font-semibold md:text-3xl lg:text-4xl">Incidents</h2>
       </header>
 
       <div className="mb-6">
-        <Link
-          className="group flex w-fit items-center gap-2 hover:text-greenDK"
-          href="/user/owner/interventions/create"
-        >
-          <div className="w-fit rounded-full bg-orange-500 p-1 text-white group-hover:bg-greenDK">
-            <PlusIcon className="w-6" />
-          </div>
-          <p>Declarer un incident</p>
-        </Link>
+        <div className="mb-6">
+          <Link className="group flex w-fit items-center gap-2" href="/user/owner/interventions/create">
+            <PlusCircleIcon className="w-10 text-pinkDK" />
+            <p className="text-left text-lg font-semibold group-hover:text-pinkDK">Declarer un incident</p>
+          </Link>
+        </div>
+      </div>
+
+      <div className="incident-list-container flex w-full flex-col">
+        <header className="grid h-12 grid-cols-[40fr_20fr_30fr_15fr] items-center justify-items-start font-semibold">
+          <p>Logement</p>
+          <p>Nature incident</p>
+          <p>Status</p>
+          <p>Date de l'incident</p>
+        </header>
+
+        <div className="flex flex-col gap-4">
+          {isUserInterventionsLoading ? (
+            <Loader />
+          ) : (
+            interventions
+              .sort((a, b) => {
+                return compareDesc(new Date(a.created_at), new Date(b.created_at));
+              })
+              .map((intervention) => (
+                <InterventionCard
+                  key={`${session?.user?.id}-${intervention.intervention_id}`}
+                  intervention={intervention}
+                />
+              ))
+          )}
+        </div>
       </div>
 
       {/* LIST INCIDENT BY ADRESSE */}
-      <div className={cn("grid gap-4 sm:grid-cols-3 md:grid-cols-4")}>
+      {/* <div className={cn("grid gap-4 sm:grid-cols-3 md:grid-cols-4")}>
         {isUserInterventionsLoading ? (
           <Loader />
         ) : (
@@ -98,12 +119,6 @@ export const InterventionPage = ({ session }) => {
             </Fragment>
           ))
         )}
-      </div>
-
-      {/* <div className={classNames("grid grid-cols-3 md:grid-cols-4 gap-4")}>
-        {interventions.map((intervention) => (
-          <InterventionCard key={`${session?.user?.id}-${intervention.intervention_id}`} intervention={intervention} />
-        ))}
       </div> */}
     </div>
   );

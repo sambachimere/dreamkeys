@@ -14,6 +14,13 @@ export type InterventionWithAllRelations = Intervention["Row"] & {
   payments?: any;
 };
 
+const SELECT_INTERVENTION_WITH_ALL_RELATIONS = `
+  *
+  , properties(*)
+  , tenant_files(*)
+  , payments(*)
+`;
+
 const supabase = createClient();
 
 export async function getInterventionById(params: { interventionId: Intervention["Row"]["intervention_id"] }) {
@@ -24,7 +31,7 @@ export async function getInterventionById(params: { interventionId: Intervention
 
   const { data, error, status } = await supabase //
     .from("interventions")
-    .select(`*, properties(*), tenant_files(*), payments(*)`)
+    .select(SELECT_INTERVENTION_WITH_ALL_RELATIONS)
     .eq("intervention_id", params.interventionId)
     .single();
 
@@ -44,13 +51,14 @@ export async function getInterventionsByUserId(params: { userId: string }) {
     return;
   }
 
-  const { data, error, status } = await supabase
-    .rpc("get_user_interventions", { p_user_id: params.userId })
-    .order("intervention_created_at", { ascending: false });
-  // const { data, error, status } = await supabase //
-  //   .from("interventions")
-  //   .select(`*, properties(*), tenant_files(*), payments(*)`)
-  //   .eq("properties.owner_id", params.userId);
+  // const { data, error, status } = await supabase
+  //   .rpc("get_user_interventions", { p_user_id: params.userId })
+  //   .order("intervention_created_at", { ascending: false });
+  const { data, error, status } = await supabase //
+    .from("interventions")
+    .select(SELECT_INTERVENTION_WITH_ALL_RELATIONS)
+    .eq("properties.owner_id", params.userId)
+    .order("created_at", { ascending: false });
 
   // console.log("getInterventionsByUserId -> data: ", data);
 
@@ -59,8 +67,8 @@ export async function getInterventionsByUserId(params: { userId: string }) {
     throw error;
   }
 
-  // return data as InterventionWithAllRelations[];
-  return data;
+  // return data;
+  return data as InterventionWithAllRelations[];
 }
 
 export async function createInterventionByPropertyId({

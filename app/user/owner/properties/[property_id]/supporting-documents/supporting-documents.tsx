@@ -276,13 +276,11 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
       return console.warn("No property medias");
     }
 
-    // // console.log(e.target.files);
     if (!e.target.files) {
       return;
     }
 
     const files: File[] = Array.from(e.target.files);
-    // // console.log({ handleMediasUploa: files });
 
     // Upload files before insert new property
     const _newPropertyMedias: PropertyMedia[] = (
@@ -406,11 +404,14 @@ export function SupportingDocuments({ session, property }: SupportingDocumentsPr
 
         if (_documentInfo.status === DocumentStatus.MISSING) {
           _documentStatus = DocumentStatus.MISSING;
-          break;
         }
 
         if (_documentInfo.status === DocumentStatus.PENDING) {
           _documentStatus = DocumentStatus.PENDING;
+        }
+
+        if (_documentInfo.status === DocumentStatus.REJECTED) {
+          _documentStatus = DocumentStatus.REJECTED;
         }
       }
 

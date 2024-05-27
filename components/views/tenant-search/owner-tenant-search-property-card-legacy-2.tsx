@@ -5,12 +5,16 @@ import Link from "next/link";
 
 import { HomeIcon, CreditCardIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
 
-import { getPropertyMediaSrc } from "@/services/client/properties-service";
+import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
 import { formatDate } from "@/lib/utils";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { ApplicationStatuses } from "@/types/database/application-statuses";
 
-export function OwnerTenantSearchPropertyCard({ property }) {
+export type OwnerSearchPropertyStatusProps = {
+  // property: PropertiesWithAllRelations;
+  property: any
+};
+export function OwnerTenantSearchPropertyCard({ property }: OwnerSearchPropertyStatusProps) {
   const [validatedApplication, setValidatedApplication] = useState(null);
 
   useEffect(() => {

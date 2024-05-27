@@ -75,7 +75,7 @@ export function AdminSmallPropertyCard({ property }: PropertyCardProps) {
                 <p>
                   Propriétaire :{" "}
                   <span className="font-semibold">
-                    {property.profiles.first_name} {property.profiles.last_name}
+                    {property.profiles?.first_name} {property.profiles?.last_name}
                   </span>
                 </p>
               </div>

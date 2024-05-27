@@ -71,13 +71,11 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
       </header>
 
       <div className="mb-6">
-        <Link
-          className="flex items-center gap-2"
-          // href={profile.current_create_property_page}
-          href="/user/owner/properties/create/your-property/step-1"
-        >
+        <Link className="group flex w-fit items-center gap-2" href="/user/owner/properties/create/your-property/step-1">
           <PlusCircleIcon className="w-8 text-pinkDK" />
-          <p className="text-left  font-semibold md:text-lg">Confier un logement en location ou gestion à Dreamkeys</p>
+          <p className="text-left font-semibold group-hover:text-pinkDK md:text-lg">
+            Confier un logement en location ou gestion à Dreamkeys
+          </p>
         </Link>
       </div>
 

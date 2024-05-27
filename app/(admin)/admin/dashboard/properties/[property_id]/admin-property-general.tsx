@@ -24,10 +24,22 @@ import { cn } from "@/lib/utils";
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { validateMandateSignature } from "@/services/client/mandates-legacy-service";
 import { validateOnboarding } from "@/services/client/profile-service";
+import { useQuery } from "@tanstack/react-query";
+
+import { default as reactHotToast } from "react-hot-toast";
+import { MandateMetadata } from "@/types/database/profiles/mandata-metadata";
+import { Modal } from "@/components/ui/custom/modals/modal";
+import { mandatesServiceClient } from "@/services/supabase/mandates/mandates-service-client";
 
 export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, profile, signatories }) => {
   const { toast } = useToast();
   const router = useRouter();
+
+  const mandateDocumentQuery = useQuery({
+    queryKey: ["mandate-document-url", property],
+    queryFn: generateMandateDocumentUrl,
+  });
+  const [showMandateModal, setShowMandateModal] = useState(false);
 
   const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
   // const [documentStatusCounts, setDocumentStatusCounts] = useState<{ [key in DocumentStatus]?: number }>({
@@ -73,6 +85,19 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
 
     setDocumentStatusCounts(_documentStatusCounts);
     setHighestDocumentStatus(_propertyDocumentsHighestStatus);
+  }
+
+  async function generateMandateDocumentUrl() {
+    const mandatesMetadata = property.mandates?.[0]?.mandate_metadata as MandateMetadata;
+    const documentStoragePath = mandatesMetadata.document_storage_path;
+
+    const blob = await mandatesServiceClient.getMandateDocumentBlob({ documentStoragePath });
+    const url = URL.createObjectURL(blob);
+
+    return {
+      url,
+      type: blob.type,
+    };
   }
 
   const _DocumentStatusBadge = () => {
@@ -186,6 +211,21 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
     }
   }
 
+  function handleShowMandate() {
+    if (mandateDocumentQuery.isLoading) return;
+
+    if (mandateDocumentQuery.isError) {
+      reactHotToast.error("Erreur lors du chargement du mandat");
+      return;
+    }
+
+    if (mandateDocumentQuery.data.type.includes("application/pdf")) {
+      window.open(mandateDocumentQuery.data.url, "_blank");
+    } else {
+      setShowMandateModal(true);
+    }
+  }
+
   return (
     <div>
       <div>
@@ -267,31 +307,52 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
                   <_DocumentStatusBadge />
                 </div>
 
-                <div className="grid grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
-                  {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 && (
-                    <p className="h-full border-l-2 border-orange-500 pl-4">
-                      {documentStatusCounts[DocumentStatus.MISSING]} Documents manquants
+                <div className="grid min-h-[100px] grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
+                  {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 ? (
+                    <p className="h-full border-l-2 border-orange-500 pl-4 font-semibold">
+                      <span className="mr-1 text-orange-500">{documentStatusCounts[DocumentStatus.MISSING]}</span>
+                      documents manquants
                     </p>
-                  )}
-                  {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 && (
-                    <p className="h-full border-l-2 border-blue-500 pl-4">
-                      {documentStatusCounts[DocumentStatus.PENDING]} Documents en verifications
+                  ) : null}
+                  {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 ? (
+                    <p className="h-full border-l-2 border-blue-500 pl-4 font-semibold">
+                      <span className="mr-1 text-blue-500">{documentStatusCounts[DocumentStatus.PENDING]}</span>
+                      documents en verifications
                     </p>
-                  )}
+                  ) : null}
                   {documentStatusCounts[DocumentStatus.REJECTED] &&
-                    documentStatusCounts[DocumentStatus.REJECTED] > 0 && (
-                      <p className="h-full border-l-2 border-red-500 pl-4">
-                        {documentStatusCounts[DocumentStatus.REJECTED]} Documents rejectés
-                      </p>
-                    )}
+                  documentStatusCounts[DocumentStatus.REJECTED] > 0 ? (
+                    <p className="h-full border-l-2 border-red-500 pl-4 font-semibold">
+                      <span className="mr-1 text-red-500">{documentStatusCounts[DocumentStatus.REJECTED]}</span>
+                      documents rejectés
+                    </p>
+                  ) : null}
                 </div>
 
-                <div onClick={() => {}} className="flex items-center text-greenDK">
-                  <ChevronRightIcon className="h-5 w-5 text-[#24b47e]" />
-                  <a href="" target="_blank" rel="noopener noreferrer">
-                    Voir le mandat
-                  </a>
-                </div>
+                <button
+                  onClick={handleShowMandate}
+                  className="group flex cursor-pointer items-center font-semibold"
+                  disabled={mandateDocumentQuery.isLoading || mandateDocumentQuery.isError}
+                >
+                  <ChevronRightIcon className="mb-1 h-5 w-5 text-pinkDK group-hover:text-pinkDK" />
+                  <p className="border-b-2 border-transparent leading-none text-black group-hover:border-b-2 group-hover:border-black group-hover:text-pinkDK">
+                    {mandateDocumentQuery.isLoading ? "Chargement du mandat..." : "Voir le mandat"}
+                  </p>
+
+                  <Modal showModal={showMandateModal} setShowModal={setShowMandateModal}>
+                    {mandateDocumentQuery.isSuccess ? (
+                      <img
+                        src={mandateDocumentQuery.data.url}
+                        alt={`mandate-${property.property_id}`}
+                        className="h-[97vh] max-h-[97vh] object-contain"
+                      />
+                    ) : (
+                      <div>
+                        <p>Erreur lors du chargement du mandat</p>
+                      </div>
+                    )}
+                  </Modal>
+                </button>
               </div>
               <div className="flex flex-col justify-between gap-3 rounded-[8px] p-5 shadow-shadowDK sm:w-[500px]">
                 <div className="flex justify-between gap-2">

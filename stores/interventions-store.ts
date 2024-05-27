@@ -67,6 +67,7 @@ export const useInterventionsStore = create<InterventionsStore>()(
 
         set({ userInterventions: _interventions, isUserInterventionsLoading: false });
       },
+
       fetchUserInterventionById: async (params: {
         userId: Profiles["Row"]["profile_id"];
         interventionId: Intervention["Row"]["intervention_id"];

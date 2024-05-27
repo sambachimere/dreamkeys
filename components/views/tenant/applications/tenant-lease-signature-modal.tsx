@@ -60,6 +60,7 @@ export function TenantLeaseSignatureModal({
   const [iFrameSessionId, setIFrameSessionId] = useState<string>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [loadingMessage, setLoadingMessage] = useState("Chargement...");
+  const [documentHasBeenSigned, setDocumentHasBeenSigned] = useState(false);
 
   const documentName = useMemo(() => {
     return `Bail de location - ${currentProperty.address} - ${currentProfile.first_name} ${currentProfile.last_name}`;
@@ -352,6 +353,8 @@ export function TenantLeaseSignatureModal({
         confirmedApplication,
       );
 
+      setDocumentHasBeenSigned(true);
+
       setIsLoading(false);
       toast.success("Bail signé et enregistré avec succès");
       console.log("%c[TenantLeaseSignatureModal] _saveSignedLease() done", "color: lightgreen");
@@ -411,7 +414,10 @@ export function TenantLeaseSignatureModal({
         <footer className="flex items-center justify-end">
           <Button
             className="bg-pinkDK hover:bg-pinkDK"
-            disabled={!(currentApplication.lease_document_metadata as LeaseDocumentMetadata)?.is_document_signed}
+            disabled={
+              !documentHasBeenSigned &&
+              !(currentApplication.lease_document_metadata as LeaseDocumentMetadata)?.is_document_signed
+            }
             onClick={handleContinue}
           >
             Continuer

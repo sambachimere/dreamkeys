@@ -87,22 +87,24 @@ export function AdminPropertyDocumentStatus({ property }: PropertyDocumentStatus
         <_DocumentStatusBadge />
       </div>
 
-      <div className="flex flex-col gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
-        {(documentStatusCounts[DocumentStatus.MISSING] || 0) > 0 && (
-          <p className="h-full border-l-2 border-orange-500 pl-4">
-            {documentStatusCounts[DocumentStatus.MISSING]} Documents manquants
+      <div className="grid min-h-[100px] grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
+        {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 ? (
+          <p className="h-full border-l-2 border-orange-500 pl-4 font-semibold">
+            <span className="mr-1 text-orange-500">{documentStatusCounts[DocumentStatus.MISSING]}</span>
+            documents manquants
           </p>
-        )}
-        {(documentStatusCounts[DocumentStatus.PENDING] || 0) > 0 && (
-          <p className="h-full border-l-2 border-blue-500 pl-4">
-            {documentStatusCounts[DocumentStatus.PENDING]} Documents en verifications
+        ) : null}
+        {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 ? (
+          <p className="h-full border-l-2 border-blue-500 pl-4 font-semibold">
+            <span className="mr-1 text-blue-500">{documentStatusCounts[DocumentStatus.PENDING]}</span>documents en
+            verifications
           </p>
-        )}
-        {(documentStatusCounts[DocumentStatus.REJECTED] || 0) > 0 && (
-          <p className="h-full border-l-2 border-red-500 pl-4">
-            {documentStatusCounts[DocumentStatus.REJECTED]} Documents rejectés
+        ) : null}
+        {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 ? (
+          <p className="h-full border-l-2 border-red-500 pl-4 font-semibold">
+            <span className="mr-1 text-red-500">{documentStatusCounts[DocumentStatus.REJECTED]}</span>documents rejectés
           </p>
-        )}
+        ) : null}
       </div>
 
       <Link href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`} className="text-sm">

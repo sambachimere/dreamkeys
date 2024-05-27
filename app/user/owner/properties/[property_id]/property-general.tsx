@@ -3,7 +3,13 @@
 import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate, calculateAge } from "@/lib/utils";
-import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
+import {
+  CheckCircleIcon,
+  ChevronRightIcon,
+  ClockIcon,
+  ExclamationCircleIcon,
+  XCircleIcon,
+} from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
@@ -119,8 +125,9 @@ export function PropertyGeneral({ property, validatedApplication }: PropertyGene
     }
 
     return (
-      <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
-        <p>Chargement...</p>
+      <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
+        <CheckCircleIcon className="h-6" />
+        <p>Complet</p>
       </div>
     );
   };
