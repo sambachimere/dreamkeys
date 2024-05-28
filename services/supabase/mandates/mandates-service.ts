@@ -6,9 +6,15 @@ import { SupabaseClient } from "@supabase/supabase-js";
 
 export type Mandates = Database["public"]["Tables"]["mandates"];
 export type MandatesWithAllRelations = Mandates["Row"] & {
-  profile: Profiles["Row"];
-  property: Properties["Row"];
+  profiles?: Profiles["Row"];
+  properties?: Properties["Row"];
 };
+
+const SELECT_MANDATES_WITH_ALL_RELATIONS = `
+  *,
+  profiles(*),
+  properties(*)
+`;
 
 export abstract class MandatesService extends SupabaseService {
   constructor(supabaseBuilder: () => SupabaseClient<Database>, isSingleSupabaseInstance: boolean = false) {
@@ -25,15 +31,16 @@ export abstract class MandatesService extends SupabaseService {
 
     const { data, error } = await this.supabase //
       .from("mandates")
-      .select("*")
-      .eq("profile_id", profileId);
+      .select(SELECT_MANDATES_WITH_ALL_RELATIONS)
+      .eq("profile_id", profileId)
+      .order("created_at", { ascending: false });
 
     if (error) {
       console.warn("[Mandate Service] getMandatesByProfileId() ERROR", error);
       return;
     }
 
-    return data;
+    return data as MandatesWithAllRelations[];
   }
 
   async getMandateByPropertyId({ propertyId }: { propertyId: Properties["Row"]["property_id"] }) {
@@ -122,14 +129,15 @@ export abstract class MandatesService extends SupabaseService {
     const { data, error } = await this.supabase //
       .from("mandates")
       .update(mandate)
-      .eq("id", mandateId);
+      .eq("id", mandateId)
+      .select();
 
     if (error) {
       console.warn("[Mandate Service] updateMandateById() ERROR", error);
-      return;
+      throw error;
     }
 
-    return data;
+    return data?.[0] as Mandates["Row"];
   }
 
   async upsertMandate({

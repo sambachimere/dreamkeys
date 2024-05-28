@@ -349,6 +349,7 @@ export type Database = {
         Row: {
           created_at: string
           has_insurance: boolean | null
+          iban: string | null
           id: number
           management_offer:
             | Database["public"]["Enums"]["ManagementOffers"]
@@ -361,6 +362,7 @@ export type Database = {
         Insert: {
           created_at?: string
           has_insurance?: boolean | null
+          iban?: string | null
           id?: number
           management_offer?:
             | Database["public"]["Enums"]["ManagementOffers"]
@@ -373,6 +375,7 @@ export type Database = {
         Update: {
           created_at?: string
           has_insurance?: boolean | null
+          iban?: string | null
           id?: number
           management_offer?:
             | Database["public"]["Enums"]["ManagementOffers"]
@@ -384,14 +387,14 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: "public_properties_mandates_profile_id_fkey"
+            foreignKeyName: "mandates_profile_id_fkey1"
             columns: ["profile_id"]
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["profile_id"]
           },
           {
-            foreignKeyName: "public_properties_mandates_property_id_fkey"
+            foreignKeyName: "mandates_property_id_fkey"
             columns: ["property_id"]
             isOneToOne: false
             referencedRelation: "properties"

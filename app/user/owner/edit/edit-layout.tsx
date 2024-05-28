@@ -19,7 +19,7 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
               className={cn(
                 "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
                 pathname === "/user/owner/edit/payment-details"
-                  ? "border-greenDK text-greenDK"
+                  ? "border-pinkDK text-pinkDK"
                   : "border-transparent hover:border-gray-200",
               )}
             >
@@ -31,7 +31,7 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
               className={cn(
                 "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
                 pathname === "/user/owner/edit/notifications"
-                  ? "border-greenDK text-greenDK"
+                  ? "border-pinkDK text-pinkDK"
                   : "border-transparent hover:border-gray-200",
               )}
             >
@@ -42,7 +42,7 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
               className={cn(
                 "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
                 pathname === "/user/owner/edit/account"
-                  ? "border-greenDK text-greenDK"
+                  ? "border-pinkDK text-pinkDK"
                   : "border-transparent hover:border-gray-200",
               )}
             >

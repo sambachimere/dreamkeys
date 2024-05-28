@@ -121,8 +121,7 @@ export function PropertyCard({ property, profile }: PropertyCardProps) {
             </>
           ) : (
             <>
-              {/* {mandateHasBeenSigned === true ? ( */}
-              {true ? (
+              {mandateHasBeenSigned === true ? (
                 <PropertyDocumentStatus property={property} />
               ) : (
                 <>
