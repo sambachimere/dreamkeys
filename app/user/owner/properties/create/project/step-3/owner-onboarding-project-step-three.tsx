@@ -27,7 +27,7 @@ export function OwnerOnboardingProjectStepThree() {
   }
 
   return (
-    <div className="mx-auto flex h-full max-w-7xl flex-col items-center justify-start gap-5 px-5 text-blackDK 2xl:px-0">
+    <div className="mx-auto flex h-full max-w-7xl flex-col items-center justify-center gap-5 px-5 pt-32 text-blackDK 2xl:h-fit 2xl:px-0 2xl:pt-0">
       <div className="max-w-4xl text-center">
         <h1 className="text-3xl font-semibold sm:text-4xl lg:text-5xl">
           Souhaitez vous ajouter une assurance loyer impayés

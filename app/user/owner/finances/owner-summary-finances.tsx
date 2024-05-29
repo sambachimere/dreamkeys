@@ -341,7 +341,7 @@ function PropertySummaryFinances({ property }) {
       className={`h-full rounded-[16px] border bg-cardLightGrayDK ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}
     >
       <div
-        className={`flex flex-col items-center justify-between sm:flex-row xl:h-[255px] ${
+        className={`flex flex-col items-center justify-between lg:flex-row xl:h-[255px] ${
           property?.gainsByPropertyByPeriod?.length > 0 ? "border-b" : ""
         }`}
       >
@@ -358,10 +358,10 @@ function PropertySummaryFinances({ property }) {
                 alt={property.property_medias[0].description}
                 width={100}
                 height={100}
-                className="w-full rounded-[16px] sm:h-52 sm:w-1/3"
+                className="w-full rounded-[16px] object-cover object-center sm:h-52 sm:w-1/2 md:w-1/3 lg:min-w-[220px]"
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-[16px] border border-black p-7 text-center sm:h-52 sm:w-1/2 md:w-1/3">
+              <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-[16px] border border-black p-7 text-center sm:h-52 sm:w-1/2 md:w-1/3 lg:min-w-[220px]">
                 <Cog6ToothIcon className="h-9 w-9 shrink-0" aria-hidden="true" />
                 <h3 className="text-base md:text-lg">Annonce en cours de création par DreamKeys</h3>
               </div>
@@ -393,7 +393,7 @@ function PropertySummaryFinances({ property }) {
             </div>
           </div>
         </Link>
-        <div className="h-full w-full px-5 pb-5 sm:w-1/2 sm:p-7 ">
+        <div className="h-full w-full px-5 pb-5 md:px-7 md:pb-7 lg:w-1/2 lg:p-7">
           {displayMonthlyPaymentsStatus(property?.monthly_payment_status)}
         </div>
       </div>
@@ -540,7 +540,7 @@ function PropertySummaryFinances({ property }) {
 function StatusCard({ monthlyPaymentsStatus, statusBadgeStyle, noteDotStyle }) {
   return (
     <div className="flex h-full flex-col justify-between gap-5 rounded-[16px] border border-[#C2C2C2] bg-white p-5 sm:p-7">
-      <div className="flex flex-col items-center justify-between gap-3 text-lg sm:text-xl">
+      <div className="flex flex-col items-center gap-3 text-center text-lg sm:text-xl">
         <p className="font-semibold">Statut des paiements</p>
         <div
           className={cn(
@@ -551,10 +551,10 @@ function StatusCard({ monthlyPaymentsStatus, statusBadgeStyle, noteDotStyle }) {
           <p>{monthlyPaymentsStatus?.status}</p>
         </div>
       </div>
-      <div className="flex items-center justify-center">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-center text-center">
+        <div className="flex items-center gap-2 lg:flex-col 2xl:flex-row">
           <div className={cn("h-3 w-3 rounded-full bg-yellowDK", noteDotStyle)} />
-          <p className="text-xs leading-none sm:text-base">{monthlyPaymentsStatus?.note}</p>
+          <p className="text-xs leading-none sm:text-base lg:text-sm">{monthlyPaymentsStatus?.note}</p>
         </div>
       </div>
     </div>

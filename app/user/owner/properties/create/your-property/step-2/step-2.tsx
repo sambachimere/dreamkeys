@@ -55,7 +55,7 @@ export function StepTwo() {
 
   return (
     <div className="mx-auto flex h-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 pb-32 text-blackDK sm:justify-center sm:pb-0 lg:gap-10 lg:py-10 2xl:px-0">
-      <h1 className="mx-auto max-w-4xl text-left text-2xl font-bold leading-tight sm:text-3xl md:text-4xl md:leading-tight lg:text-[3rem]">
+      <h1 className="mx-auto max-w-4xl text-center text-2xl font-bold leading-tight sm:text-3xl md:text-4xl md:leading-tight lg:text-[3rem]">
         Donnez les informations principales concernant votre logement
       </h1>
 

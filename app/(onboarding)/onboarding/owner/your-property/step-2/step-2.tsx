@@ -1,12 +1,12 @@
-'use client';
+"use client";
 
-import { Armchair, CircleOff, HelpCircle, PlusIcon, MinusIcon } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { PropertyStates } from '@/types/database/owner-onboarding/property-states';
-import { useOnboardingOwnerStore } from '@/stores/onboarding/onboarding-owner-store';
-import { ChangeEvent, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
-import { cn } from '@/lib/utils';
+import { Armchair, CircleOff, HelpCircle, PlusIcon, MinusIcon } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
+import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { ChangeEvent, useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 
 const propertyStates = [
   { id: PropertyStates.FURNISHED, SVG: Armchair },
@@ -55,7 +55,7 @@ export function StepTwo() {
 
   return (
     <div className="mx-auto flex h-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 pb-32 text-blackDK sm:justify-center sm:pb-0 lg:gap-10 lg:py-10 2xl:px-0">
-      <h1 className="mx-auto max-w-4xl text-left text-2xl font-bold leading-tight sm:text-3xl md:text-4xl md:leading-tight lg:text-[3rem]">
+      <h1 className="mx-auto max-w-4xl text-center text-2xl font-bold leading-tight sm:text-3xl md:text-4xl md:leading-tight lg:text-[3rem]">
         Donnez les informations principales concernant votre logement
       </h1>
 
@@ -67,7 +67,7 @@ export function StepTwo() {
             isSelected={currentProperty.furnished === id}
             onClick={() => handleSelectFurnished(id)}
           >
-            <SVG color={currentProperty.furnished === id ? '#222222' : '#636373'} width="100%" height="100%" />
+            <SVG color={currentProperty.furnished === id ? "#222222" : "#636373"} width="100%" height="100%" />
           </SelectableCard>
         ))}
       </div>
@@ -130,10 +130,10 @@ function SelectableCard({ onClick, children, name, isSelected }) {
     <div
       onClick={onClick}
       className={cn(
-        'flex cursor-pointer items-center justify-between gap-3 rounded-[24px] px-5 py-4 text-center sm:flex-col sm:p-5',
+        "flex cursor-pointer items-center justify-between gap-3 rounded-[24px] px-5 py-4 text-center sm:flex-col sm:p-5",
         isSelected
-          ? 'border-[2px] border-blackDK bg-[#F7F7F7] text-blackDK'
-          : 'border-[2px] border-[#A8A8A8] text-[#A8A8A8]',
+          ? "border-[2px] border-blackDK bg-[#F7F7F7] text-blackDK"
+          : "border-[2px] border-[#A8A8A8] text-[#A8A8A8]",
       )}
     >
       <div className="h-8 w-8 lg:h-12 lg:w-12">{children}</div>

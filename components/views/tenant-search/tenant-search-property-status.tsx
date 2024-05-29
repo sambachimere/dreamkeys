@@ -66,7 +66,7 @@ export function TenantSearchPropertyStatus({ property }: TenantSearchPropertySta
     return (
       <div className="flex h-full w-full flex-col items-center justify-center gap-5">
         <div className="flex items-center gap-2">
-          <div className="h-4 w-4 rounded-full bg-yellowDK" />
+          <div className="h-3 w-3 rounded-full bg-yellowDK" />
           <p className="text-sm">
             En attente de validation{" "}
             {propertyApplicationCountMap[ApplicationStatuses.PENDING] > 0 ? "de votre part" : ""}
