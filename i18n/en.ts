@@ -46,6 +46,7 @@ export default {
   PROOF_OF_INCOME: "Justificatif de revenus",
 
   _RentalOffers_NA: "No offer chosen",
+  _RentalOffers_NONE: "No rental offer",
   _RentalOffers_STANDARD: "Standard offer 75% / rent TTC",
   _RentalOffers_PREMIUM: "Premium offer 100% / rent TTC",
   _RentalOffers_Title_NONE: "Do not subscribe to an offer",
@@ -53,6 +54,7 @@ export default {
   _RentalOffers_Title_PREMIUM: "Premium offer",
 
   _ManagementOffers_NA: "No offer chosen",
+  _ManagementOffers_NONE: "No management offer",
   _ManagementOffers_STANDARD: "Standard offer 3.9 % / mounth TTC",
   _ManagementOffers_PREMIUM: "Premium offer 5.9 % / mounth TTC",
   _ManagementOffers_Title_NONE: "Do not subscribe to an offer",
