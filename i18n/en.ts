@@ -45,6 +45,20 @@ export default {
   WORK_CERTIFICATE: "Justificatif de travail",
   PROOF_OF_INCOME: "Justificatif de revenus",
 
+  _RentalOffers_NA: "No offer chosen",
+  _RentalOffers_STANDARD: "Standard offer 75% / rent TTC",
+  _RentalOffers_PREMIUM: "Premium offer 100% / rent TTC",
+  _RentalOffers_Title_NONE: "Do not subscribe to an offer",
+  _RentalOffers_Title_STANDARD: "Standard offer",
+  _RentalOffers_Title_PREMIUM: "Premium offer",
+
+  _ManagementOffers_NA: "No offer chosen",
+  _ManagementOffers_STANDARD: "Standard offer 3.9 % / mounth TTC",
+  _ManagementOffers_PREMIUM: "Premium offer 5.9 % / mounth TTC",
+  _ManagementOffers_Title_NONE: "Do not subscribe to an offer",
+  _ManagementOffers_Title_STANDARD: "Standard offer",
+  _ManagementOffers_Title_PREMIUM: "Premium offer",
+
   _ApplicationStatuses_PENDING: "Pending",
   _ApplicationStatuses_REFUSED: "Refused",
   _ApplicationStatuses_VALIDATED: "Validated",

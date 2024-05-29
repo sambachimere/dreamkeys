@@ -5,8 +5,8 @@ import { Database } from "@/types/database/schema";
 
 export type Mandates = Database["public"]["Tables"]["mandates"];
 export type MandatesWithAllRelations = Mandates["Row"] & {
-  profile: Profiles["Row"];
-  property: Properties["Row"];
+  profiles: Profiles["Row"];
+  properties: Properties["Row"];
 };
 
 export async function getMandateByPropertyId({ propertyId }: { propertyId: Properties["Row"]["property_id"] }) {

@@ -8,7 +8,6 @@ import {
   WrenchScrewdriverIcon,
   PencilSquareIcon,
   CheckBadgeIcon,
-  Cog6ToothIcon,
 } from "@heroicons/react/24/outline";
 import { IncidentTypes } from "@/types/database/incident-types";
 import { InterventionWithAllRelations } from "@/services/client/intervention-service";
