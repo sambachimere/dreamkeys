@@ -21,13 +21,14 @@ export function OwnerHeader({ userProfile, setSidebarOpen, openNotificationsTab,
         <span className="sr-only">Open sidebar</span>
         <Bars3Icon className="h-6 w-6" aria-hidden="true" />
       </button>
-      <Link
-        // href={userProfile.current_create_property_page}
-        href="/user/owner/properties/create/your-property/step-1"
-        className="hidden rounded-full bg-pinkDK px-4 py-2 font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:block"
-      >
-        Ajouter un logement
-      </Link>
+      <div className="hidden lg:flex lg:flex-1">
+        <Link
+          href="/user/owner/properties/create/your-property/step-1"
+          className="rounded-full bg-pinkDK px-4 py-2 font-semibold text-white transition hover:bg-pinkDK hover:text-white"
+        >
+          Ajouter un logement
+        </Link>
+      </div>
 
       <div className="flex flex-1 items-stretch justify-center">
         <div className="flex flex-shrink-0 items-center">
@@ -37,7 +38,7 @@ export function OwnerHeader({ userProfile, setSidebarOpen, openNotificationsTab,
         </div>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3">
         <div
           className={cn(
             "cursor-pointer border-b-4 border-transparent py-2 text-black hover:border-blackDK sm:py-4",

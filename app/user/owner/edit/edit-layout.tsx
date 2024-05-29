@@ -9,7 +9,7 @@ export function EditLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="m-4">
-      <div className="mb-4 text-3xl">Préférences</div>
+      <div className="mb-4 text-3xl text-black">Mes informations</div>
 
       <div className="pt-4">
         <div className="">

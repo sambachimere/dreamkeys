@@ -35,7 +35,7 @@ export function TenantHeader({ userProfile, setSidebarOpen, openNotificationsTab
         </div>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3">
         <div
           className={cn(
             "cursor-pointer border-b-4 border-transparent py-2 text-black hover:border-blackDK sm:py-4",

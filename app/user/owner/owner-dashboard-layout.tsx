@@ -723,7 +723,7 @@ function CommercialExpert({ userPublishedPropertiesIds }) {
           <p className="text-lg leading-tight">Expert commercial</p>
           {userHasPublishedProperties ? null : <p className="text-lg leading-tight">+33 6 26 34 60 92</p>}
         </div>
-        <p className="text-sm text-grayDK">Vous accompagne lorsque vous nous confiez un logement</p>
+        <p className="text-sm text-gray-700">Vous accompagne lorsque vous nous confiez un logement</p>
         {userHasPublishedProperties ? null : (
           <div className="flex items-center justify-between text-center font-semibold text-greenDK">
             <button
@@ -780,7 +780,7 @@ function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
           <p className="text-lg leading-tight">Expert en location</p>
           {userHasPublishedAndNoRentedProperties ? <p className="text-lg leading-tight">+33 6 26 34 60 92</p> : null}
         </div>
-        <p className="text-sm text-grayDK">S'occupe de trouver vos futurs locataires</p>
+        <p className="text-sm text-gray-700">S'occupe de trouver vos futurs locataires</p>
         {userHasPublishedAndNoRentedProperties ? (
           <div className="flex items-center justify-between text-center font-semibold text-greenDK">
             <button
@@ -837,7 +837,7 @@ function RentalManagementExpert({ userRentedPropertiesIds }) {
           <p className="text-lg leading-tight">Gestionnaire</p>
           {userHasRentedProperties ? <p className="text-lg leading-tight">+33 6 26 34 60 92</p> : null}
         </div>
-        <p className="text-sm text-grayDK">Attribué après la mise en location, pour gérer votre bien au quotidien</p>
+        <p className="text-sm text-gray-700">Attribué après la mise en location, pour gérer votre bien au quotidien</p>
         {userHasRentedProperties ? (
           <div className="flex items-center justify-between gap-4 text-center font-semibold text-greenDK">
             <button

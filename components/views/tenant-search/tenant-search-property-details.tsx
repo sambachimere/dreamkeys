@@ -63,7 +63,7 @@ export function TenantSearchPropertyDetails({ property }: TenantSearchPropertyDe
 
         <footer className="w-full">
           <Link href={`/user/owner/properties/${property.property_id}`}>
-            <Button className="w-full bg-gray-700 font-bold text-white hover:bg-pinkDK sm:w-fit">
+            <Button className="w-full bg-blackDK font-bold text-white hover:bg-pinkDK sm:w-fit">
               Voir mon logement
             </Button>
           </Link>

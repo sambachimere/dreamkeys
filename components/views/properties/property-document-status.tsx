@@ -67,8 +67,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   const _DocumentStatusBadge = () => {
     if ((documentStatusCounts[DocumentStatus.MISSING] || 0) > 0) {
       return (
-        <div className="flex h-fit w-fit min-w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
-          <ExclamationCircleIcon className="h-6" />
+        <div className="flex h-fit w-fit min-w-fit items-center justify-center gap-1 rounded-full bg-darkPinkDK px-4 py-2 text-sm text-white">
           <p>Incomplet</p>
         </div>
       );
@@ -76,8 +75,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
 
     if ((documentStatusCounts[DocumentStatus.PENDING] || 0) > 0) {
       return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-yellow-500 px-2 py-2 text-yellow-500">
-          <ClockIcon className="h-6" />
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-yellowDK px-4 py-2 text-sm text-white">
           <p>En attente</p>
         </div>
       );
@@ -85,8 +83,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
 
     if ((documentStatusCounts[DocumentStatus.REJECTED] || 0) > 0) {
       return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
-          <XCircleIcon className="h-6" />
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-red-500 px-4 py-2 text-sm text-white">
           <p>Rejeté</p>
         </div>
       );
@@ -94,8 +91,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
 
     if ((documentStatusCounts[DocumentStatus.APPROVED] || 0) > 0) {
       return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-greenDK px-2 py-2 text-greenDK">
-          <CheckCircleIcon className="h-6" />
+        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-greenDK px-4 py-2 text-sm text-white">
           <p>Complet</p>
         </div>
       );
@@ -136,10 +132,10 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
     }
 
     return (
-      <div className="grid min-h-[100px] grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
+      <div className="grid min-h-[10px] gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
         {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 ? (
-          <p className="h-full border-l-2 border-orange-500 pl-4 font-semibold">
-            <span className="mr-1 text-orange-500">{documentStatusCounts[DocumentStatus.MISSING]}</span>
+          <p className="h-full border-l-2 border-darkPinkDK pl-4 font-semibold">
+            <span className="mr-1 text-darkPinkDK">{documentStatusCounts[DocumentStatus.MISSING]}</span>
             documents manquants
           </p>
         ) : null}
@@ -161,7 +157,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
   return (
     <div className="property-document-status flex h-full flex-col justify-between">
       {!isApproved ? (
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4 sm:justify-start xl:justify-between">
           <p className="font-semibold">Statut du dossier</p>
           <_DocumentStatusBadge />
         </div>
@@ -173,12 +169,12 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
         <Link href={`/user/owner/properties/${property.property_id}/supporting-documents`}>
           {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
             // STATUS MISSING OR REJECTED
-            <button className="w-full rounded-md bg-orange-500 px-4 py-2 font-semibold text-white">
+            <button className="w-full rounded-lg bg-darkPinkDK px-4 py-2 font-semibold text-white transition-colors duration-300 hover:bg-opacity-90">
               Télécharger les justificatifs
             </button>
           ) : (
             // STATUS APPROVED OR PENDING
-            <button className="w-full rounded-md bg-greenDK px-4 py-2 font-semibold text-white">
+            <button className="w-full rounded-md bg-greenDK px-4 py-2 font-semibold text-white transition-colors duration-300 hover:bg-opacity-90">
               Voir les justificatifs
             </button>
           )}
