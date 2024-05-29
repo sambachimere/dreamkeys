@@ -2,11 +2,11 @@
 
 import { CheckIcon } from "@heroicons/react/24/outline";
 import { cn } from "@/lib/utils";
-import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
 import { useEffect } from "react";
+import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properties-store";
 
 export function OwnerOnboardingProjectStepThree() {
-  const { currentMandate, setCurrentMandate, setIsValidForNextStep } = useOnboardingOwnerStore();
+  const { currentMandate, setCurrentMandate, setIsValidForNextStep } = useOwnerCreatePropertyStore();
 
   useEffect(() => {
     function validateStep() {

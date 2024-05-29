@@ -6,7 +6,6 @@ import { HomeIcon } from "@heroicons/react/24/solid";
 import { MapPinIcon } from "@heroicons/react/24/solid";
 
 import Summary from "@/public/images/standing-woman.webp";
-import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
 import { useTranslation } from "react-i18next";
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { cn } from "@/lib/utils";
@@ -14,10 +13,11 @@ import { useEffect } from "react";
 import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
 import { getPropertyTAnnotation } from "@/lib/properties/properties-utils";
 import { Mandates } from "@/services/client/mandate-service";
+import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properties-store";
 
 export function OwnerOnboardingMandateStepTwo() {
   const { t } = useTranslation();
-  const { currentMandate, currentProfile, currentProperty, setIsValidForNextStep } = useOnboardingOwnerStore();
+  const { currentMandate, currentProfile, currentProperty, setIsValidForNextStep } = useOwnerCreatePropertyStore();
 
   useEffect(() => {
     setIsValidForNextStep(true);

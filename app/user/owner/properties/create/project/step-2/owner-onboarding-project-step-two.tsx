@@ -2,7 +2,7 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/custom/tabs";
 import { cn } from "@/lib/utils";
-import { useOnboardingOwnerStore } from "@/stores/onboarding/onboarding-owner-store";
+import { useOwnerCreatePropertyStore } from "@/stores/properties/create-properties-store";
 import { useWebsiteStore } from "@/stores/website-store";
 import { DreamKeysOffers } from "@/types/database/dreamkeys-services-types";
 import { ManagementOffers } from "@/types/database/mandates/management-offers";
@@ -13,12 +13,10 @@ export function OwnerOnboardingProjectStepTwo() {
   const {
     currentDreamkeysOfferTab,
     currentMandate,
-    currentProperty,
     setCurrentDreamkeysOfferTab,
     setCurrentMandate,
-    setCurrentProperty,
     setIsValidForNextStep,
-  } = useOnboardingOwnerStore();
+  } = useOwnerCreatePropertyStore();
 
   useEffect(() => {
     function validateStep() {

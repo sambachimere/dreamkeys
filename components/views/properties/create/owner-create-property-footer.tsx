@@ -56,7 +56,7 @@ export function OwnerCreatePropertyFooter({}: OwnerCreatePropertyFooterProps) {
   function _RenderBackButton() {
     switch (pathname) {
       // /project
-      case "/onboarding/owner/project/step-2":
+      case "/user/owner/properties/create/project/step-2":
         if (currentDreamkeysOfferTab === DreamKeysOffers.RENTAL_MANAGEMENT) {
           return (
             <div className="left max-w-[30%]">
@@ -120,7 +120,7 @@ export function OwnerCreatePropertyFooter({}: OwnerCreatePropertyFooterProps) {
         );
 
       // /project
-      case "/onboarding/owner/project/step-2":
+      case "/user/owner/properties/create/project/step-2":
         if (currentDreamkeysOfferTab === DreamKeysOffers.RENTAL_ONLY) {
           return (
             <div className="right flex w-fit items-center justify-end gap-2 sm:max-w-[30%]">
