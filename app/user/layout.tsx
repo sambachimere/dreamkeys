@@ -1,3 +1,4 @@
+import { NotificationsInitializer } from "@/components/providers/notifications-initializer";
 import { createClient } from "@/lib/supabase/server";
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { UserTypes } from "@/types/database/user-types";
@@ -33,5 +34,10 @@ export default async function UserLayout({ children }: UserLayoutProps) {
   }
 
   // else let the user through
-  return <div className="user-layout">{children}</div>;
+  return (
+    <div className="user-layout">
+      {children}
+      <NotificationsInitializer user={data.user} />
+    </div>
+  );
 }

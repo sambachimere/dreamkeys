@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useState } from "react";
-import { Dialog, Menu, Transition } from "@headlessui/react";
+import { Dialog, Transition } from "@headlessui/react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -27,26 +27,19 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
   Logement,
-  Notification,
   Incident,
-  Fiscalite,
   Virement,
   Prelevement,
   Parrainage,
   Partenaires,
   Support,
   Ressources,
-  EstimateurDeLoyer,
-  RegulariserLesCharges,
-  RendementLocatif,
   RIBEtOffre,
   NotificationsSettings,
-  Compte,
 } from "@/components/ui/custom/liens-rapides";
 import { SellPropertyModal } from "@/components/ui/custom/modals/sell-property-modal";
 import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
@@ -55,13 +48,9 @@ import { OwnerSlideOver } from "@/components/views/owner/owner-slide-over";
 import { AvatarComp } from "@/components/ui/custom/avatar-comp";
 import { StyledLink } from "@/components/ui/custom/styled-link";
 
-import { Database } from "@/types/database/schema";
 import { UserTypes } from "@/types/database/user-types";
 
 import { cn } from "@/lib/utils";
-import { createClient } from "@/lib/supabase/client";
-
-import { updateUserProfileByUserId } from "@/services/client/profile-service";
 
 import { useProfilesStore } from "@/stores/profiles-store";
 import {
@@ -70,17 +59,35 @@ import {
   useLayoutSlideOverStore,
 } from "@/stores/layout-slide-over-store";
 
+import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-service";
+import { createClient } from "@/lib/supabase/client";
+
 import Logo from "@/public/logos/logo.png";
 import GiftIcon from "@/public/icons/gift.webp";
+import { User } from "@supabase/supabase-js";
+import { Properties } from "@/services/client/properties-service";
+import { GodsonsType } from "@/services/client/sponsorship-service";
 
+function classNames(...classes) {
+  return classes.filter(Boolean).join(" ");
+}
+
+export type OwnerDashboardLayoutProps = {
+  user: User;
+  profile: Profiles["Row"];
+  userPublishedPropertiesIds: Properties["Row"][];
+  userRentedPropertiesIds: Properties["Row"][];
+  godsons: GodsonsType[];
+  children: React.ReactNode;
+};
 export default function OwnerDashboardLayout({
-  session,
-  children,
+  user,
   profile,
   userPublishedPropertiesIds,
   userRentedPropertiesIds,
   godsons,
-}) {
+  children,
+}: OwnerDashboardLayoutProps) {
   const router = useRouter();
   const pathname = usePathname();
   const supabase = createClient();
@@ -142,15 +149,15 @@ export default function OwnerDashboardLayout({
   const [displayCreatePropertyModal, setdisplayCreatePropertyModal] = useState(false);
 
   useEffect(() => {
-    if (!session?.user?.id) {
+    if (!user?.id) {
       return;
     }
 
     initialLoad();
-  }, [session]);
+  }, [user]);
 
   async function initialLoad() {
-    await fetchUserProfile({ userId: session?.user?.id });
+    await fetchUserProfile({ userId: user?.id });
   }
 
   useEffect(() => {
@@ -236,7 +243,7 @@ export default function OwnerDashboardLayout({
         openProfileTab={() => toggleTab(LayoutSlideOverTabs.PROFILE)}
       />
 
-      <OwnerSlideOver userProfile={userProfile} godsons={godsons} />
+      <OwnerSlideOver user={user} userProfile={userProfile} godsons={godsons} />
 
       <div>
         <div>

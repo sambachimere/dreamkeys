@@ -27,6 +27,7 @@ export default async function Layout({ children }) {
     return redirect("/user");
   }
 
+  // TODO refactor this - avoid implicit "any" type, make it more readable and predictable
   let applications = [];
   let lastValidatedApplication = null;
 
@@ -41,9 +42,10 @@ export default async function Layout({ children }) {
 
   const godsons = (await sponsorshipService.getGodsons(session?.user?.id)) as GodsonsType[];
   console.log(godsons);
+
   return (
     <TenantDashboardLayout
-      session={session}
+      user={session.user}
       godsons={godsons}
       applications={applications}
       lastValidatedApplication={lastValidatedApplication}

@@ -3,36 +3,26 @@
 import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import Logo from "@/public/logos/logo.png";
 import { usePathname, useRouter } from "next/navigation";
 import { Dialog, Transition } from "@headlessui/react";
-import { Bars3Icon, XMarkIcon, CircleStackIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import { XMarkIcon } from "@heroicons/react/24/outline";
 import { HomeIcon, KeyIcon, UserIcon, WrenchScrewdriverIcon, Cog6ToothIcon } from "@heroicons/react/24/solid";
-
-import Logo from "@/public/logos/logo.png";
-import {
-  LucideIconHandshake,
-  SVGTenantHome,
-  SVGTenantApplications,
-  SVGTenantApplicants,
-  SVGTenantPartners,
-  NavSVGIncident,
-} from "@/components/ui/custom/svgs/svg-icons";
-
+import { LucideIconHandshake } from "@/components/ui/custom/svgs/svg-icons";
 import { LinkingPerkModal } from "@/components/ui/custom/modals/linking-perk-modal";
 import { QuestionModal } from "@/components/ui/custom/modals/question-modal";
 import { Button } from "@/components/ui/button";
 import { Dialog as ShadcnDialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-
 import { updateUserProfileByUserId } from "@/services/client/profile-service";
 import { useProfilesStore } from "@/stores/profiles-store";
 import { createClient } from "@/lib/supabase/client";
-import { Database } from "@/types/database/schema";
 import { UserTypes } from "@/types/database/user-types";
 import { TenantHeader } from "@/components/views/tenant/tenant-header";
 import { TenantSlideOver } from "@/components/views/tenant/tenant-slide-over";
 import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
-
 import { cn } from "@/lib/utils";
+import { GodsonsType } from "@/services/client/sponsorship-service";
+import { User } from "@supabase/supabase-js";
 
 type NavigationItem = {
   name: string;
@@ -69,7 +59,15 @@ const navigation: NavigationItem[] = [
   },
 ];
 
-export function TenantDashboardLayout({ children, session, applications, lastValidatedApplication, godsons }) {
+// TODO refactor to reinforce type safety
+export type TenantDashboardLayoutProps = {
+  user: User;
+  applications?: any[];
+  lastValidatedApplication?: any;
+  godsons?: GodsonsType[];
+  children?: React.ReactNode; // will be a page or nested layout
+};
+export function TenantDashboardLayout({ children, user, applications, lastValidatedApplication, godsons }) {
   const { toggleTenantTab } = useLayoutSlideOverStore();
   const router = useRouter();
   const supabase = createClient();
@@ -87,12 +85,12 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
   const [firstVisitDialog, setFirstVisitDialog] = useState(false);
 
   useEffect(() => {
-    if (!session?.user?.id) {
+    if (!user?.id) {
       return;
     }
 
     initialLoad();
-  }, [session]);
+  }, [user]);
 
   useEffect(() => {
     const firstVisit = userProfile?.first_visit_second_dashboard;
@@ -114,7 +112,7 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
   }, [userProfile]);
 
   async function initialLoad() {
-    await fetchUserProfile({ userId: session.user.id });
+    await fetchUserProfile({ userId: user.id });
   }
 
   function handleOnDashboardSwitchClick() {
@@ -175,7 +173,7 @@ export function TenantDashboardLayout({ children, session, applications, lastVal
         openHelpTab={() => toggleTenantTab(LayoutSlideOverTabs.HELP)}
         openProfileTab={() => toggleTenantTab(LayoutSlideOverTabs.PROFILE)}
       />
-      <TenantSlideOver userProfile={userProfile} godsons={godsons} />
+      <TenantSlideOver user={user} userProfile={userProfile} godsons={godsons} />
       <div>
         <div>
           <Transition.Root show={sidebarOpen} as={Fragment}>

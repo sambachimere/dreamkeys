@@ -8,6 +8,7 @@ import Image from "next/image";
 import { PlayCircleIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/lib/utils";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
+import { PropertyLiveVistorCount } from "@/components/views/appartments/appartment-details/property-live-vistor-count";
 
 export type AppartmentGalerySummaryProps = {
   propertyPublicMediaFile: PublicMediaFile[];
@@ -117,10 +118,7 @@ export function AppartmentGalerySummary({ propertyPublicMediaFile }: AppartmentG
       </div>
 
       <div className="flex flex-col items-center justify-center">
-        <div className="mb-4 flex items-center justify-center gap-4 px-8 text-black sm:gap-3 md:px-0">
-          <span className="aspect-square w-3 rounded-full bg-[#50FB94] shadow-[0px_0px_4px_1px_#50FB94]"></span>
-          <p className="font-semibold">29 personnes visitent ce logement en ce moment</p>
-        </div>
+        <PropertyLiveVistorCount property={selectedProperty} />
 
         {selectedProperty.property_virtual_visits.length > 0 ? (
           <>
