@@ -77,7 +77,7 @@ export const InterventionPage = ({ session }) => {
       </div>
 
       <div className="incident-list-container flex w-full flex-col">
-        <header className="grid h-12 grid-cols-[40fr_20fr_30fr_15fr] items-center justify-items-start font-semibold">
+        <header className="hidden h-12 grid-cols-[40fr_20fr_30fr_15fr] items-center justify-items-start font-semibold md:grid">
           <p>Logement</p>
           <p>Nature incident</p>
           <p>Status</p>

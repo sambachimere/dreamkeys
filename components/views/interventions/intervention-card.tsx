@@ -11,7 +11,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { IncidentTypes } from "@/types/database/incident-types";
 import { InterventionWithAllRelations } from "@/services/client/intervention-service";
-import { cn } from "@/lib/utils";
+import { cn, fromIncidentTypeToText } from "@/lib/utils";
 import { getIncidentIconByType } from "@/lib/intervention-utils";
 import { useTranslation } from "react-i18next";
 import { Spinner } from "@/components/ui/custom/spinner/spinner";
@@ -23,8 +23,10 @@ import Image from "next/image";
 
 type InterventionCardProps = {
   intervention: InterventionWithAllRelations;
+  isInterventionDetailsPage?: boolean;
 };
-export function InterventionCard({ intervention }: InterventionCardProps) {
+
+export function InterventionCard({ intervention, isInterventionDetailsPage = false }: InterventionCardProps) {
   const property = intervention.properties;
   const { t } = useTranslation();
 
@@ -38,7 +40,14 @@ export function InterventionCard({ intervention }: InterventionCardProps) {
 
   return (
     <Link href={`/user/owner/interventions/${intervention.intervention_id}`}>
-      <div className="intervention-card group grid grid-cols-[40fr_20fr_30fr_15fr] items-center gap-4 rounded-xl bg-cardLightGrayDK p-4">
+      <div
+        className={cn(
+          "intervention-card group items-center gap-4 space-y-4 py-4 md:grid md:space-y-0",
+          isInterventionDetailsPage
+            ? "border-y-[1px] py-4 md:grid-cols-[40fr_40fr_15fr] lg:p-4"
+            : "rounded-xl bg-[#EEF4F4] p-4 md:grid-cols-[40fr_20fr_30fr_15fr]",
+        )}
+      >
         <div className="property-highlight flex h-full w-full items-center gap-4">
           {property?.property_photos?.[0] ? (
             <img
@@ -55,21 +64,32 @@ export function InterventionCard({ intervention }: InterventionCardProps) {
               />
             </div>
           )}
-
-          <p className="text-md">{property?.address}</p>
+          <p className="text-sm md:text-base">{property?.address}</p>
         </div>
 
-        <div className="incident-type flex items-center gap-2">
-          <IncidentIconByType incidentType={intervention.intervention_type as IncidentTypes} />
-          {t(intervention.intervention_type)}
+        <div className="flex items-center gap-4 text-sm md:text-base">
+          <p className="text-nowrap font-semibold md:hidden">Nature de l'incident :</p>
+          <div className="incident-type flex items-center gap-2">
+            <IncidentIconByType incidentType={intervention.intervention_type as IncidentTypes} />
+            {/* {t(intervention.intervention_type)} */}
+            {fromIncidentTypeToText(intervention.intervention_type as IncidentTypes)}
+          </div>
         </div>
 
-        <div className="incident-status">
-          <ComputedStepLabelAndIcon intervention={intervention} />
-        </div>
+        {isInterventionDetailsPage ? null : (
+          <div className="flex items-center gap-4 text-sm md:text-base">
+            <p className="text-nowrap font-semibold md:hidden">Status :</p>
+            <div className="incident-status">
+              <ComputedStepLabelAndIcon intervention={intervention} />
+            </div>
+          </div>
+        )}
 
-        <div className="incident-date rounded-xl border border-black bg-white px-4 py-1 text-center">
-          <p>{format(new Date(intervention.created_at), "dd/MM/yyyy")}</p>
+        <div className="flex items-center gap-4 text-sm md:gap-0 md:text-base">
+          <p className="text-nowrap font-semibold md:hidden">Date de l'incident :</p>
+          <div className="incident-date rounded-xl border border-black bg-white px-4 py-1 text-center">
+            <p>{format(new Date(intervention.created_at), "dd/MM/yyyy")}</p>
+          </div>
         </div>
       </div>
     </Link>
@@ -93,7 +113,7 @@ function StepLabelAndIcon(params: { color: string; icon: () => JSX.Element; labe
   );
 }
 
-function ComputedStepLabelAndIcon({ intervention }: { intervention: InterventionWithAllRelations }) {
+export function ComputedStepLabelAndIcon({ intervention }: { intervention: InterventionWithAllRelations }) {
   const stepLabelAndIcon = {
     color: "text-blue-600",
     label: "Traitement par votre gestionaire",

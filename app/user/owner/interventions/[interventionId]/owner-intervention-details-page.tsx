@@ -33,6 +33,7 @@ import { cn } from "@/lib/utils";
 import { useToast } from "@/components/ui/use-toast";
 import { Session } from "@supabase/supabase-js";
 import { Button } from "@/components/ui/button";
+import { ComputedStepLabelAndIcon, InterventionCard } from "@/components/views/interventions/intervention-card";
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {
@@ -802,16 +803,22 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
 
   return intervention ? (
     <div className="intervention-details-page flex flex-col justify-center p-5 lg:p-10">
-      <header className="mb-10 flex items-center justify-between gap-8">
+      <header className="mb-10 flex flex-wrap items-center justify-between gap-4 md:gap-8">
         <header className="space-y-2">
-          <p className="text-base md:text-lg lg:text-xl">Détails de l'intervention</p>
+          <div className="flex items-center gap-2">
+            <p className="text-base md:text-lg lg:text-xl">Détails de l'intervention</p>
+            {/* {TODO} */}
+            {/* <div className="incident-status">
+              <ComputedStepLabelAndIcon intervention={intervention} isInterventionDetailsPage />
+            </div> */}
+          </div>
           <h2 className="text-2xl font-semibold md:text-3xl lg:text-4xl">Incidents</h2>
         </header>
 
         <Link href="/user/owner/interventions">
           <Button
             variant="outline"
-            className="flex items-center rounded-xl border-black text-base font-bold hover:border-pinkDK hover:text-pinkDK"
+            className="flex items-center rounded-xl border-black text-sm font-bold hover:border-pinkDK hover:text-pinkDK md:text-base"
           >
             {/* <ChevronLeftIcon className="w-6" /> */}
             Retour aux interventions
@@ -819,7 +826,15 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
         </Link>
       </header>
 
-      <div className="mb-8 flex flex-col gap-3">
+      <header className="hidden h-12 grid-cols-[40fr_40fr_15fr] items-center justify-items-start font-semibold md:grid lg:p-4">
+        <p>Logement</p>
+        <p>Nature de l'incident</p>
+        <p className="text-nowrap">Date de l'incident</p>
+      </header>
+      <InterventionCard intervention={intervention} isInterventionDetailsPage />
+
+      {/* TODO: to delete if not needed anymore */}
+      {/* <div className="mb-8 flex flex-col gap-3">
         <div className="items-center gap-2 text-xl text-greenDK sm:flex sm:text-3xl">
           <p>{intervention.properties.address}</p>
           <span className="hidden sm:block">•</span>
@@ -831,28 +846,27 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
         <div className="items-center gap-2 text-xl sm:flex">
           <div className="flex items-center gap-2">
             <_IconByIncidentType incidentType={intervention.intervention_type as IncidentTypes} classNames="h-8" />
-            {/* <p className="text-2xl">{t(intervention.intervention_type)}</p> */}
             <p className="text-2xl">{fromIncidentTypeToText(intervention.intervention_type as IncidentTypes)}</p>
           </div>
           <span className="h-[3px] w-3 rounded bg-greenDK"></span>
 
-          {/* temp-error-type-fix? */}
           {intervention?.created_at && (
             <p className="translate-y-[1px]">
               Déclarer le <span>{format(new Date(intervention?.created_at), "dd/MM/yyyy 'à' HH:mm")}</span>
             </p>
           )}
         </div>
-      </div>
+      </div> */}
 
       {/* intervention description */}
-      <div className="mb-8 flex flex-col gap-2 rounded-md p-4 shadow-shadowDK">
-        <header className="flex justify-between">
-          <h3 className="mb-2 text-xl">Description de l'intervention</h3>
-          <button onClick={() => setShowUpdateInterventionCause((curr) => !curr)}>
-            <PencilSquareIcon className="w-7 text-grayDK hover:text-greenDK" />
-          </button>
-        </header>
+      <div className="mb-8 flex flex-col gap-2 py-4 lg:p-4">
+        <button
+          onClick={() => setShowUpdateInterventionCause((curr) => !curr)}
+          className="mb-2 flex items-center gap-4"
+        >
+          <h3 className="text-lg md:text-xl">Description de l'intervention</h3>
+          <PencilSquareIcon className="w-6 text-black hover:text-greenDK" />
+        </button>
 
         {!showUpdateInterventionCause ? (
           <div className="">
@@ -901,12 +915,12 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       </div>
 
       {selectedIntervention?.intervention_bill_owner_validation && (
-        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 shadow-shadowDK">
+        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border border-black bg-lightGrayDK p-4">
           <header className="text-center">
-            <h3 className="text-2xl text-greenDK">
+            <h3 className="text-xl font-semibold">
               {interventionPayment ? "Votre réglement a bien été enregistré" : "Vous avez validé la facture"}
             </h3>
-            <p className="text-xl">
+            <p className="text-lg">
               {interventionPayment
                 ? "Cette intervention est terminée. Vous pouvez consulter le détail de votre réglement ci-dessous."
                 : "Vous pouvez procéder à son réglement"}
@@ -915,7 +929,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
           {interventionPayment && (
             <div className="w-full">
               <Table>
-                <TableCaption className="text-greenDK">Détail de votre réglement</TableCaption>
+                <TableCaption className="font-medium text-black">Détail de votre réglement</TableCaption>
                 <TableHeader>
                   <TableRow className="border border-grayDK bg-[#E9ECEF]">
                     <TableHead className="text-sm font-semibold">Date</TableHead>
@@ -941,9 +955,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isQuotationComingSoon() && (
-        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 text-center shadow-shadowDK">
+        <div className="mb-8 flex flex-col items-center justify-center gap-4 rounded-xl border border-black bg-lightGrayDK p-6 text-center">
           <header>
-            <h3 className="text-2xl text-greenDK">Le traitement de cette intervention est en cours</h3>
+            <h3 className="text-xl font-semibold">Le traitement de cette intervention est en cours</h3>
             <p className="">Un devis vous sera bientôt transmis</p>
           </header>
         </div>
@@ -1162,11 +1176,11 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isInterventionBillComingSoon() && (
-        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 shadow-shadowDK">
+        <div className="mb-8 flex flex-col justify-start gap-6 rounded-xl bg-lightGrayDK p-4 ">
           <header className="flex flex-col items-center">
-            <h3 className="text-2xl text-greenDK">L'intervention a eu lieu le</h3>
+            <h3 className="text-xl font-medium md:text-2xl">L'intervention a eu lieu le</h3>
             <div className="mt-2 flex items-center gap-2">
-              <p className="text-2xl font-semibold">
+              <p className="text-xl font-semibold text-pinkDK md:text-2xl">
                 {format(new Date(intervention.intervention_datetime), "dd/MM/yyyy 'à' HH:mm")}
               </p>
             </div>
@@ -1208,7 +1222,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
               />
             )}
           </div> */}
-          <h3 className="border p-4 text-2xl text-greenDK">
+          <h3 className="border p-4 text-center text-lg md:text-xl">
             Votre gestionnaire vous enverra bientôt une facture pour cette intervention
           </h3>
         </div>
@@ -1322,9 +1336,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       </div>
 
       {intervention.intervention_bill_owner_validation && (
-        <div className="mb-7 flex w-fit flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
-          <header className="text-greenDK">
-            <h3 className="text-2xl">Facture</h3>
+        <div className="mb-7 flex w-fit flex-col gap-4 rounded-xl border border-black bg-lightGrayDK p-6">
+          <header className="">
+            <h3 className="text-xl font-semibold">Facture</h3>
           </header>
 
           <div className="w-fit">
@@ -1353,7 +1367,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                     </div>
                   </div>
                   <button
-                    className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
+                    className="mt-4 rounded-lg bg-blackDK px-5 py-2 text-white transition-colors duration-300 hover:opacity-90"
                     onClick={() => setOpenBillDialog(!openBillDialog)}
                   >
                     Voir la facture
@@ -1390,7 +1404,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                   />
 
                   <button
-                    className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
+                    className="mt-4 rounded-lg bg-blackDK px-5 py-2 text-white transition-colors duration-300 hover:opacity-90"
                     onClick={() =>
                       setBillLightboxController({
                         toggler: !billLightboxController.toggler,
@@ -1455,9 +1469,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {intervention.intervention_status && (
-        <div className="mb-7 flex flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
-          <header className="text-greenDK">
-            <h3 className="text-2xl">Visuels de la réalisation</h3>
+        <div className="mb-7 flex flex-col gap-4 rounded-xl border border-black bg-lightGrayDK p-6">
+          <header className="">
+            <h3 className="text-xl font-semibold">Visuels de la réalisation</h3>
           </header>
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -1497,7 +1511,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                     <img
                       src={media.filepath && realisationMediaSrcMap[media.filepath]}
                       alt={media.filepath}
-                      className="aspect-square max-h-52 w-full"
+                      className="aspect-square max-h-52 w-full object-cover object-center"
                     />
                     <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                       <button
@@ -1533,9 +1547,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {intervention.quotation_owner_validation && (
-        <div className="mb-7 flex w-fit flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
-          <header className="text-greenDK">
-            <h3 className="text-2xl">Devis</h3>
+        <div className="mb-7 flex w-fit flex-col gap-4 rounded-xl border border-black bg-lightGrayDK p-6">
+          <header className="">
+            <h3 className="text-xl font-semibold">Devis</h3>
           </header>
 
           <div className="w-fit">
@@ -1575,7 +1589,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                     </div>
 
                     <button
-                      className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
+                      className="mt-4 rounded-lg bg-blackDK px-5 py-2 text-white transition-colors duration-300 hover:opacity-90"
                       onClick={() => setOpenQuotationDialog(true)}
                     >
                       Voir le devis sélectionné
@@ -1605,7 +1619,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                     </div>
 
                     <button
-                      className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
+                      className="mt-4 rounded-lg bg-blackDK px-5 py-2 text-white transition-colors duration-300 hover:opacity-90"
                       onClick={() =>
                         setQuotationLightboxController({
                           toggler: !quotationLightboxController.toggler,
@@ -1642,9 +1656,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
         </div>
       )}
 
-      <div className="flex flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
-        <header className="text-greenDK">
-          <h3 className="text-2xl">Visuels de l'incidents</h3>
+      <div className="flex flex-col gap-4 rounded-xl border border-black bg-lightGrayDK p-6">
+        <header className="">
+          <h3 className="text-xl font-semibold">Visuels de l'incidents</h3>
         </header>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -1656,7 +1670,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                 <img
                   src={media.filepath && interventionMediaSrcMap[media.filepath]}
                   alt={media.filepath}
-                  className="aspect-square max-h-52 w-full"
+                  className="aspect-square max-h-52 w-full object-cover object-center"
                 />
                 <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                   <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
