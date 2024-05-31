@@ -7,7 +7,6 @@ import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/clie
 import { PropertyDocumentStatus } from "./property-document-status";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 import { HomeIcon, CreditCardIcon, ArrowsPointingOutIcon } from "@heroicons/react/24/outline";
-import { InfosStatus } from "@/lib/properties/properties-utils";
 import { cn, formatDate } from "@/lib/utils";
 
 import ProprietyCreationInProgress from "@/public/images/propriety-creation-in-progress.png";
@@ -22,7 +21,6 @@ export type PropertyCardProps = {
 export function PropertyCard({ property, profile }: PropertyCardProps) {
   console.log("PropertyCard -> property: ", property);
   const mandateHasBeenSigned = (property.mandates?.[0]?.mandate_metadata as MandateMetadata)?.is_document_signed;
-
   const [validatedApplication, setValidatedApplication] = useState(null);
 
   return (

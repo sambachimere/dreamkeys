@@ -10,9 +10,58 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
-CREATE SCHEMA IF NOT EXISTS "public";
+CREATE EXTENSION IF NOT EXISTS "pg_net" WITH SCHEMA "extensions";
 
-ALTER SCHEMA "public" OWNER TO "pg_database_owner";
+CREATE EXTENSION IF NOT EXISTS "pgsodium" WITH SCHEMA "pgsodium";
+
+COMMENT ON SCHEMA "public" IS 'standard public schema';
+
+CREATE EXTENSION IF NOT EXISTS "http" WITH SCHEMA "extensions";
+
+CREATE EXTENSION IF NOT EXISTS "pg_graphql" WITH SCHEMA "graphql";
+
+CREATE EXTENSION IF NOT EXISTS "pg_stat_statements" WITH SCHEMA "extensions";
+
+CREATE EXTENSION IF NOT EXISTS "pgcrypto" WITH SCHEMA "extensions";
+
+CREATE EXTENSION IF NOT EXISTS "pgjwt" WITH SCHEMA "extensions";
+
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA "extensions";
+
+CREATE TYPE "public"."ApplicationStatuses" AS ENUM (
+    'PENDING',
+    'REFUSED',
+    'VALIDATED',
+    'CONFIRMED',
+    'CANCELED'
+);
+
+ALTER TYPE "public"."ApplicationStatuses" OWNER TO "postgres";
+
+COMMENT ON TYPE "public"."ApplicationStatuses" IS 'ApplicationStatuses';
+
+CREATE TYPE "public"."ManagementOffers" AS ENUM (
+    'STANDARD',
+    'PREMIUM'
+);
+
+ALTER TYPE "public"."ManagementOffers" OWNER TO "postgres";
+
+CREATE TYPE "public"."RentalOffers" AS ENUM (
+    'STANDARD',
+    'PREMIUM'
+);
+
+ALTER TYPE "public"."RentalOffers" OWNER TO "postgres";
+
+CREATE TYPE "public"."dreamkeys_offer" AS ENUM (
+    'RENTAL_ONLY_STANDARD',
+    'RENTAL_ONLY_PREMIUM',
+    'RENTAL_MANAGEMENT_STANDARD',
+    'RENTAL_MANAGEMENT_PREMIUM'
+);
+
+ALTER TYPE "public"."dreamkeys_offer" OWNER TO "postgres";
 
 CREATE TYPE "public"."user_property_payments_by_month" AS (
 	"total_amount" double precision,
@@ -24,10 +73,9 @@ ALTER TYPE "public"."user_property_payments_by_month" OWNER TO "postgres";
 
 CREATE OR REPLACE FUNCTION "public"."create_mandate_and_update_profile"() RETURNS "trigger"
     LANGUAGE "plpgsql"
-    AS $$
-BEGIN
+    AS $$BEGIN
   -- Insert a new mandate row and capture the new ID
-  INSERT INTO public.mandates (profile_id)
+  INSERT INTO public.mandates_legacy (profile_id)
   VALUES (NEW.profile_id)
   RETURNING id INTO NEW.last_mandate_id;
 
@@ -37,8 +85,7 @@ BEGIN
   WHERE profile_id = NEW.profile_id;
 
   RETURN NEW;
-END;
-$$;
+END;$$;
 
 ALTER FUNCTION "public"."create_mandate_and_update_profile"() OWNER TO "postgres";
 
@@ -453,7 +500,7 @@ SET default_tablespace = '';
 
 SET default_table_access_method = "heap";
 
-CREATE TABLE IF NOT EXISTS "public"."mandates" (
+CREATE TABLE IF NOT EXISTS "public"."mandates_legacy" (
     "id" bigint NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
     "profile_id" "uuid",
@@ -482,19 +529,17 @@ CREATE TABLE IF NOT EXISTS "public"."mandates" (
     "iban" "text" DEFAULT 'FRXX XXXX XXXX XXXX XXXX XXX0 143'::"text"
 );
 
-ALTER TABLE "public"."mandates" OWNER TO "postgres";
+ALTER TABLE "public"."mandates_legacy" OWNER TO "postgres";
 
-CREATE OR REPLACE FUNCTION "public"."get_mandate"("p_property_id" bigint) RETURNS SETOF "public"."mandates"
+CREATE OR REPLACE FUNCTION "public"."get_mandate"("p_property_id" bigint) RETURNS SETOF "public"."mandates_legacy"
     LANGUAGE "plpgsql"
-    AS $$
-BEGIN
+    AS $$BEGIN
     RETURN QUERY
         SELECT m.*
-        FROM mandates m
+        FROM mandates_legacy m
         JOIN properties p ON p.mandate_id = m.id
         WHERE p.property_id = p_property_id;
-END;
-$$;
+END;$$;
 
 ALTER FUNCTION "public"."get_mandate"("p_property_id" bigint) OWNER TO "postgres";
 
@@ -798,8 +843,7 @@ ALTER FUNCTION "public"."get_property_applications_summary"("p_property_id" bigi
 
 CREATE OR REPLACE FUNCTION "public"."get_signed_mandates_with_properties"("p_profile_id" "uuid") RETURNS TABLE("mandate_id" bigint, "mandate_details" "jsonb", "properties" "jsonb")
     LANGUAGE "plpgsql"
-    AS $$
-BEGIN
+    AS $$BEGIN
     RETURN QUERY
     SELECT
         m.id AS mandate_id,
@@ -821,12 +865,11 @@ BEGIN
             WHERE p.mandate_id = m.id
         ) AS properties
     FROM
-        public.mandates m
+        public.mandates_legacy m
     WHERE
         m.profile_id = p_profile_id
         AND m.signed IS TRUE;
-END;
-$$;
+END;$$;
 
 ALTER FUNCTION "public"."get_signed_mandates_with_properties"("p_profile_id" "uuid") OWNER TO "postgres";
 
@@ -1322,6 +1365,8 @@ CREATE OR REPLACE FUNCTION "public"."handle_new_user"() RETURNS "trigger"
     , last_name
     , phone_number
     , type
+    , referral_code
+    , sponsor_id
   ) VALUES (
       new.id
     , new.raw_user_meta_data ->> 'email'
@@ -1329,11 +1374,12 @@ CREATE OR REPLACE FUNCTION "public"."handle_new_user"() RETURNS "trigger"
     , new.raw_user_meta_data ->> 'last_name'
     , new.raw_user_meta_data ->> 'phone_number'
     , new.raw_user_meta_data ->> 'type'
+    , new.raw_user_meta_data ->> 'referral_code'
+    , new.raw_user_meta_data ->> 'sponsor_id'
   );
 
   RETURN new;
-END;
-$$;
+END;$$;
 
 ALTER FUNCTION "public"."handle_new_user"() OWNER TO "postgres";
 
@@ -1360,6 +1406,12 @@ CREATE TABLE IF NOT EXISTS "public"."alerts" (
 
 ALTER TABLE "public"."alerts" OWNER TO "postgres";
 
+COMMENT ON TABLE "public"."alerts" IS 'alerts';
+
+COMMENT ON COLUMN "public"."alerts"."alert_id" IS 'PK';
+
+COMMENT ON COLUMN "public"."alerts"."profile_id" IS 'FK -> profiles';
+
 ALTER TABLE "public"."alerts" ALTER COLUMN "alert_id" ADD GENERATED BY DEFAULT AS IDENTITY (
     SEQUENCE NAME "public"."alerts_alert_id_seq"
     START WITH 1
@@ -1378,10 +1430,23 @@ CREATE TABLE IF NOT EXISTS "public"."applications" (
     "show_to_owner" boolean DEFAULT false,
     "rental_start_date" timestamp with time zone,
     "rental_end_date" timestamp with time zone,
-    "name" "text"
+    "name" "text",
+    "lease_document_metadata" "jsonb"
 );
 
 ALTER TABLE "public"."applications" OWNER TO "postgres";
+
+COMMENT ON TABLE "public"."applications" IS 'candidatures';
+
+COMMENT ON COLUMN "public"."applications"."application_id" IS 'PK';
+
+COMMENT ON COLUMN "public"."applications"."tenant_file_id" IS 'FK -> tenant_files';
+
+COMMENT ON COLUMN "public"."applications"."property_id" IS 'FK -> properties';
+
+COMMENT ON COLUMN "public"."applications"."status" IS 'PENDING | VALIDATED | REFUSED';
+
+COMMENT ON COLUMN "public"."applications"."lease_document_metadata" IS 'LeaseDocumentMetadata';
 
 ALTER TABLE "public"."applications" ALTER COLUMN "application_id" ADD GENERATED BY DEFAULT AS IDENTITY (
     SEQUENCE NAME "public"."applications_application_id_seq"
@@ -1447,6 +1512,12 @@ CREATE TABLE IF NOT EXISTS "public"."guarantors" (
 
 ALTER TABLE "public"."guarantors" OWNER TO "postgres";
 
+COMMENT ON TABLE "public"."guarantors" IS 'garants d''un locataire';
+
+COMMENT ON COLUMN "public"."guarantors"."guarantor_id" IS 'PK';
+
+COMMENT ON COLUMN "public"."guarantors"."tenant_id" IS 'FK -> tenants';
+
 CREATE TABLE IF NOT EXISTS "public"."interventions" (
     "intervention_id" bigint NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"(),
@@ -1473,6 +1544,40 @@ CREATE TABLE IF NOT EXISTS "public"."interventions" (
 
 ALTER TABLE "public"."interventions" OWNER TO "postgres";
 
+COMMENT ON TABLE "public"."interventions" IS 'interventions';
+
+COMMENT ON COLUMN "public"."interventions"."intervention_id" IS 'PK';
+
+COMMENT ON COLUMN "public"."interventions"."tenant_file_id" IS 'FK -> tenant_files ; might not be useful for tenant';
+
+COMMENT ON COLUMN "public"."interventions"."property_id" IS 'FK -> properties';
+
+COMMENT ON COLUMN "public"."interventions"."intervention_type" IS 'plumbing | water_damage | eletricity | equipment | admin | maintenance | paint | payment | keys | other';
+
+COMMENT ON COLUMN "public"."interventions"."cause" IS 'quick description of the cause of intervention';
+
+COMMENT ON COLUMN "public"."interventions"."review_status" IS '"Traitement par votre gestionaire" status';
+
+COMMENT ON COLUMN "public"."interventions"."quotation_path" IS 'Devis PDF (storage path)';
+
+COMMENT ON COLUMN "public"."interventions"."quotation_status" IS '"Redaction du devis" status';
+
+COMMENT ON COLUMN "public"."interventions"."quotation_owner_validation" IS '"Validation proprietaire" status';
+
+COMMENT ON COLUMN "public"."interventions"."intervention_datetime" IS '"Planification avec votre locataire" status and date';
+
+COMMENT ON COLUMN "public"."interventions"."intervention_status" IS '"Realisation de l''intervention" status';
+
+COMMENT ON COLUMN "public"."interventions"."intervention_bill_path" IS 'facture PDF (storage path)';
+
+COMMENT ON COLUMN "public"."interventions"."intervention_bill_status" IS '"Redaction de la facture" status';
+
+COMMENT ON COLUMN "public"."interventions"."intervention_bill_owner_validation" IS '"Validation proprietaire" status';
+
+COMMENT ON COLUMN "public"."interventions"."payment_id" IS 'FK -> payments';
+
+COMMENT ON COLUMN "public"."interventions"."intervention_medias" IS '[ { image_path, description } ]';
+
 ALTER TABLE "public"."interventions" ALTER COLUMN "intervention_id" ADD GENERATED BY DEFAULT AS IDENTITY (
     SEQUENCE NAME "public"."interventions_id_seq"
     START WITH 1
@@ -1482,7 +1587,21 @@ ALTER TABLE "public"."interventions" ALTER COLUMN "intervention_id" ADD GENERATE
     CACHE 1
 );
 
-ALTER TABLE "public"."mandates" ALTER COLUMN "id" ADD GENERATED BY DEFAULT AS IDENTITY (
+CREATE TABLE IF NOT EXISTS "public"."mandates" (
+    "id" bigint NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "profile_id" "uuid",
+    "property_id" bigint,
+    "mandate_metadata" "jsonb",
+    "rental_offer" "public"."RentalOffers",
+    "management_offer" "public"."ManagementOffers",
+    "has_insurance" boolean,
+    "iban" "text"
+);
+
+ALTER TABLE "public"."mandates" OWNER TO "postgres";
+
+ALTER TABLE "public"."mandates_legacy" ALTER COLUMN "id" ADD GENERATED BY DEFAULT AS IDENTITY (
     SEQUENCE NAME "public"."mandates_id_seq"
     START WITH 1
     INCREMENT BY 1
@@ -1494,8 +1613,8 @@ ALTER TABLE "public"."mandates" ALTER COLUMN "id" ADD GENERATED BY DEFAULT AS ID
 CREATE TABLE IF NOT EXISTS "public"."notifications" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"(),
-    "description" "text",
-    "redirection_text" "text",
+    "title" "text",
+    "content" "text",
     "redirection_url" "text",
     "notification_type" "text",
     "profile_id" "uuid",
@@ -1506,10 +1625,29 @@ CREATE TABLE IF NOT EXISTS "public"."notifications" (
     "tenant_id" "uuid",
     "gurantor_id" "uuid",
     "property_document_id" bigint,
-    "payment_id" bigint
+    "payment_id" bigint,
+    "has_seen" boolean
 );
 
 ALTER TABLE "public"."notifications" OWNER TO "postgres";
+
+COMMENT ON COLUMN "public"."notifications"."profile_id" IS 'FK -> profiles';
+
+COMMENT ON COLUMN "public"."notifications"."property_id" IS 'FK -> properties';
+
+COMMENT ON COLUMN "public"."notifications"."intervention_id" IS 'FK -> interventions';
+
+COMMENT ON COLUMN "public"."notifications"."application_id" IS 'FK -> applications';
+
+COMMENT ON COLUMN "public"."notifications"."tenant_file_id" IS 'FK -> tenant_files';
+
+COMMENT ON COLUMN "public"."notifications"."tenant_id" IS 'FK -> tenants';
+
+COMMENT ON COLUMN "public"."notifications"."gurantor_id" IS 'FK -> guarantors';
+
+COMMENT ON COLUMN "public"."notifications"."property_document_id" IS 'FK -> properties_documents';
+
+COMMENT ON COLUMN "public"."notifications"."payment_id" IS '	 FK -> payments';
 
 CREATE TABLE IF NOT EXISTS "public"."payment_types" (
     "id" bigint NOT NULL,
@@ -1547,6 +1685,12 @@ CREATE TABLE IF NOT EXISTS "public"."payments" (
 
 ALTER TABLE "public"."payments" OWNER TO "postgres";
 
+COMMENT ON COLUMN "public"."payments"."payment_id" IS 'PK';
+
+COMMENT ON COLUMN "public"."payments"."tenant_file_id" IS 'FK -> tenant_files';
+
+COMMENT ON COLUMN "public"."payments"."property_id" IS 'FK -> properties';
+
 ALTER TABLE "public"."payments" ALTER COLUMN "payment_id" ADD GENERATED BY DEFAULT AS IDENTITY (
     SEQUENCE NAME "public"."payments_payment_id_seq"
     START WITH 1
@@ -1580,6 +1724,8 @@ CREATE TABLE IF NOT EXISTS "public"."profile_settings" (
 );
 
 ALTER TABLE "public"."profile_settings" OWNER TO "postgres";
+
+COMMENT ON COLUMN "public"."profile_settings"."profile_id" IS 'FK -> profiles';
 
 ALTER TABLE "public"."profile_settings" ALTER COLUMN "id" ADD GENERATED BY DEFAULT AS IDENTITY (
     SEQUENCE NAME "public"."profile_settings_id_seq"
@@ -1638,10 +1784,23 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "last_onboarding_page" "text" DEFAULT '/user/owner/onboarding/your-property'::"text" NOT NULL,
     "current_create_property_page" "text" DEFAULT '/user/owner/properties/create/your-property'::"text" NOT NULL,
     "first_visit_second_dashboard" boolean DEFAULT true,
-    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "onboarding_metadata" "jsonb",
+    "sponsor_id" "text",
+    "referral_code" "text"
 );
 
 ALTER TABLE "public"."profiles" OWNER TO "postgres";
+
+COMMENT ON TABLE "public"."profiles" IS 'user details';
+
+COMMENT ON COLUMN "public"."profiles"."profile_id" IS 'PK, FK -> auth.users';
+
+COMMENT ON COLUMN "public"."profiles"."type" IS '''tenant'' | ''owner'' | ''manager'' | ''root'', if NULL ask to choose between ''tenant'' & ''owner''';
+
+COMMENT ON COLUMN "public"."profiles"."last_active_dashboard" IS 'owner/tenant/admin';
+
+COMMENT ON COLUMN "public"."profiles"."onboarding_metadata" IS 'for onboarding "save & quit"';
 
 CREATE TABLE IF NOT EXISTS "public"."properties" (
     "property_id" bigint NOT NULL,
@@ -1701,10 +1860,69 @@ CREATE TABLE IF NOT EXISTS "public"."properties" (
     "property_photos" "jsonb"[],
     "property_videos" "jsonb"[],
     "property_virtual_visits" "jsonb"[],
-    "property_plans" "jsonb"[]
+    "property_plans" "jsonb"[],
+    "rent_duration_min" integer,
+    "rent_duration_max" integer,
+    "webpage_subtitle" "text",
+    "room_count" integer,
+    "has_insurance" boolean,
+    "owner_commentary" "text",
+    "dreamkeys_offer_id" "public"."dreamkeys_offer"
 );
 
 ALTER TABLE "public"."properties" OWNER TO "postgres";
+
+COMMENT ON TABLE "public"."properties" IS 'biens/apparts';
+
+COMMENT ON COLUMN "public"."properties"."property_id" IS 'PK';
+
+COMMENT ON COLUMN "public"."properties"."owner_id" IS 'FK -> profiles';
+
+COMMENT ON COLUMN "public"."properties"."geo_coords" IS 'geographic coordinates : { longitude, latitude }';
+
+COMMENT ON COLUMN "public"."properties"."floor_count" IS 'number of floors';
+
+COMMENT ON COLUMN "public"."properties"."floor_nb" IS 'which floor the properties is at';
+
+COMMENT ON COLUMN "public"."properties"."has_cellar" IS 'has cave, underground, ...';
+
+COMMENT ON COLUMN "public"."properties"."property_meta" IS 'property metadata to store various useful information';
+
+COMMENT ON COLUMN "public"."properties"."property_medias" IS '{ image_filename, description }';
+
+COMMENT ON COLUMN "public"."properties"."property_manager_type" IS 'PERSON | AGENCY | NOBODY';
+
+COMMENT ON COLUMN "public"."properties"."agency_mandate_cancellation_step" IS 'AgencyMandateCancellationSteps( TODO | INPROGRESS | DONE )';
+
+COMMENT ON COLUMN "public"."properties"."when_to_contact_previous_agency" IS 'WhenToContactPreviousAgency( NOW | LATER )';
+
+COMMENT ON COLUMN "public"."properties"."when_to_terminate_current_mandate" IS 'WhenToTerminateCurrentMandate( ASAP | LATER )';
+
+COMMENT ON COLUMN "public"."properties"."furnished" IS 'enum PropertyStates';
+
+COMMENT ON COLUMN "public"."properties"."number_of_rooms" IS '"1", "2", "3", "4", "5+", "studio"';
+
+COMMENT ON COLUMN "public"."properties"."property_photos" IS '{ image_filepath, description }';
+
+COMMENT ON COLUMN "public"."properties"."property_videos" IS '{ image_filepath, description }';
+
+COMMENT ON COLUMN "public"."properties"."property_virtual_visits" IS '{ image_filepath, description }';
+
+COMMENT ON COLUMN "public"."properties"."property_plans" IS '{ image_filepath, description }';
+
+COMMENT ON COLUMN "public"."properties"."rent_duration_min" IS 'minimum rent duration in month';
+
+COMMENT ON COLUMN "public"."properties"."rent_duration_max" IS 'maximum rent duration in month';
+
+COMMENT ON COLUMN "public"."properties"."webpage_subtitle" IS 'ex : T3 - 1 salle de bain - 1 cuisine - Proche du métro';
+
+COMMENT ON COLUMN "public"."properties"."room_count" IS 'Room count';
+
+COMMENT ON COLUMN "public"."properties"."has_insurance" IS '"assurance loyer impayés"';
+
+COMMENT ON COLUMN "public"."properties"."owner_commentary" IS 'commentaire du proprio';
+
+COMMENT ON COLUMN "public"."properties"."dreamkeys_offer_id" IS '(might become an FK if needed)';
 
 CREATE TABLE IF NOT EXISTS "public"."properties_documents" (
     "created_at" timestamp with time zone DEFAULT "now"(),
@@ -1811,6 +2029,10 @@ CREATE TABLE IF NOT EXISTS "public"."properties_documents" (
 
 ALTER TABLE "public"."properties_documents" OWNER TO "postgres";
 
+COMMENT ON COLUMN "public"."properties_documents"."property_documents_id" IS 'PK';
+
+COMMENT ON COLUMN "public"."properties_documents"."property_id" IS 'FK -> properties';
+
 ALTER TABLE "public"."properties_documents" ALTER COLUMN "property_documents_id" ADD GENERATED BY DEFAULT AS IDENTITY (
     SEQUENCE NAME "public"."properties_documents_property_documents_id_seq"
     START WITH 1
@@ -1822,6 +2044,15 @@ ALTER TABLE "public"."properties_documents" ALTER COLUMN "property_documents_id"
 
 ALTER TABLE "public"."properties_documents" ALTER COLUMN "property_id" ADD GENERATED BY DEFAULT AS IDENTITY (
     SEQUENCE NAME "public"."properties_documents_property_id_seq"
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE "public"."mandates" ALTER COLUMN "id" ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME "public"."properties_mandates_id_seq"
     START WITH 1
     INCREMENT BY 1
     NO MINVALUE
@@ -1860,6 +2091,32 @@ ALTER TABLE "public"."signatories" ALTER COLUMN "id" ADD GENERATED BY DEFAULT AS
     CACHE 1
 );
 
+CREATE TABLE IF NOT EXISTS "public"."sponsorship" (
+    "id" integer NOT NULL,
+    "user_id" "uuid" NOT NULL,
+    "sponsor_id" "uuid" NOT NULL,
+    "referral_code" character varying(255) NOT NULL,
+    "sponsor_type" character varying(255) NOT NULL,
+    "treated" boolean NOT NULL,
+    "created_at" timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" timestamp without time zone,
+    "updated_at" timestamp without time zone
+);
+
+ALTER TABLE "public"."sponsorship" OWNER TO "postgres";
+
+CREATE SEQUENCE IF NOT EXISTS "public"."sponsorship_id_seq"
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+ALTER TABLE "public"."sponsorship_id_seq" OWNER TO "postgres";
+
+ALTER SEQUENCE "public"."sponsorship_id_seq" OWNED BY "public"."sponsorship"."id";
+
 CREATE TABLE IF NOT EXISTS "public"."tenant_files" (
     "tenant_file_id" bigint NOT NULL,
     "created_at" timestamp with time zone DEFAULT "now"(),
@@ -1884,6 +2141,18 @@ CREATE TABLE IF NOT EXISTS "public"."tenant_files" (
 );
 
 ALTER TABLE "public"."tenant_files" OWNER TO "postgres";
+
+COMMENT ON TABLE "public"."tenant_files" IS 'dossiers locataires';
+
+COMMENT ON COLUMN "public"."tenant_files"."tenant_file_id" IS 'PK';
+
+COMMENT ON COLUMN "public"."tenant_files"."user_id" IS 'FK -> profiles';
+
+COMMENT ON COLUMN "public"."tenant_files"."tenant_type" IS 'SOLO | COUPLE | FAMILY | COTENANT';
+
+COMMENT ON COLUMN "public"."tenant_files"."prefered_move_in_timescope" IS 'BEFORE_ONE_WEEK | ONE_TWO_WEEK | BEFORE_ONE_MONTH | AFTER_ONE_MONTH';
+
+COMMENT ON COLUMN "public"."tenant_files"."previous_lessor_type" IS 'RELATION | AGENCY | OWNER';
 
 ALTER TABLE "public"."tenant_files" ALTER COLUMN "tenant_file_id" ADD GENERATED BY DEFAULT AS IDENTITY (
     SEQUENCE NAME "public"."tenant_files_tenant_file_id_seq"
@@ -1951,6 +2220,42 @@ CREATE TABLE IF NOT EXISTS "public"."tenants" (
 
 ALTER TABLE "public"."tenants" OWNER TO "postgres";
 
+COMMENT ON TABLE "public"."tenants" IS 'locataires d''un dossier locatif';
+
+COMMENT ON COLUMN "public"."tenants"."tenant_id" IS 'PK';
+
+COMMENT ON COLUMN "public"."tenants"."tenant_file_id" IS 'FK -> tenant_files';
+
+COMMENT ON COLUMN "public"."tenants"."tenant_type" IS 'PERSON | SOCIETY';
+
+COMMENT ON COLUMN "public"."tenants"."lastname" IS 'nullable if type == society';
+
+COMMENT ON COLUMN "public"."tenants"."professional_situation" IS 'INDEPENDANT | CDI | ...[TO_BE_DEFINED]';
+
+COMMENT ON COLUMN "public"."tenants"."tenant_situation" IS 'TENANT | OWNER | RENT_FREE';
+
+COMMENT ON COLUMN "public"."tenants"."nationality" IS 'TRI-gram';
+
+CREATE TABLE IF NOT EXISTS "public"."users_admin" (
+    "id" bigint NOT NULL,
+    "created_at" timestamp with time zone DEFAULT "now"() NOT NULL,
+    "profile_id" "uuid",
+    "has_admin_access" boolean
+);
+
+ALTER TABLE "public"."users_admin" OWNER TO "postgres";
+
+ALTER TABLE "public"."users_admin" ALTER COLUMN "id" ADD GENERATED BY DEFAULT AS IDENTITY (
+    SEQUENCE NAME "public"."users_admin_id_seq"
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1
+);
+
+ALTER TABLE ONLY "public"."sponsorship" ALTER COLUMN "id" SET DEFAULT "nextval"('"public"."sponsorship_id_seq"'::"regclass");
+
 ALTER TABLE ONLY "public"."alerts"
     ADD CONSTRAINT "alerts_pkey" PRIMARY KEY ("alert_id");
 
@@ -1964,6 +2269,9 @@ ALTER TABLE ONLY "public"."interventions"
     ADD CONSTRAINT "interventions_pkey" PRIMARY KEY ("intervention_id");
 
 ALTER TABLE ONLY "public"."mandates"
+    ADD CONSTRAINT "mandates_id_key" UNIQUE ("id");
+
+ALTER TABLE ONLY "public"."mandates_legacy"
     ADD CONSTRAINT "mandates_pkey" PRIMARY KEY ("id");
 
 ALTER TABLE ONLY "public"."notifications"
@@ -1984,8 +2292,14 @@ ALTER TABLE ONLY "public"."profile_settings"
 ALTER TABLE ONLY "public"."profiles"
     ADD CONSTRAINT "profiles_pkey" PRIMARY KEY ("profile_id");
 
+ALTER TABLE ONLY "public"."profiles"
+    ADD CONSTRAINT "profiles_referral_code_key" UNIQUE ("referral_code");
+
 ALTER TABLE ONLY "public"."properties_documents"
     ADD CONSTRAINT "properties_documents_pkey" PRIMARY KEY ("property_documents_id");
+
+ALTER TABLE ONLY "public"."mandates"
+    ADD CONSTRAINT "properties_mandates_pkey" PRIMARY KEY ("id");
 
 ALTER TABLE ONLY "public"."properties"
     ADD CONSTRAINT "properties_pkey" PRIMARY KEY ("property_id");
@@ -1993,11 +2307,17 @@ ALTER TABLE ONLY "public"."properties"
 ALTER TABLE ONLY "public"."signatories"
     ADD CONSTRAINT "signatories_pkey" PRIMARY KEY ("id");
 
+ALTER TABLE ONLY "public"."sponsorship"
+    ADD CONSTRAINT "sponsorship_pkey" PRIMARY KEY ("id");
+
 ALTER TABLE ONLY "public"."tenant_files"
     ADD CONSTRAINT "tenant_files_pkey" PRIMARY KEY ("tenant_file_id");
 
 ALTER TABLE ONLY "public"."tenants"
     ADD CONSTRAINT "tenants_pkey" PRIMARY KEY ("tenant_id");
+
+ALTER TABLE ONLY "public"."users_admin"
+    ADD CONSTRAINT "users_admin_pkey" PRIMARY KEY ("id");
 
 CREATE OR REPLACE TRIGGER "after_profile_insert" AFTER INSERT ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."create_tenant_file"();
 
@@ -2013,92 +2333,109 @@ CREATE OR REPLACE TRIGGER "send_user_notifications" AFTER INSERT ON "public"."no
 
 CREATE OR REPLACE TRIGGER "trigger_create_mandate_and_update_profile" AFTER INSERT ON "public"."profiles" FOR EACH ROW EXECUTE FUNCTION "public"."create_mandate_and_update_profile"();
 
-ALTER TABLE ONLY "public"."applications"
-    ADD CONSTRAINT "applications_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id");
+ALTER TABLE "public"."profiles" DISABLE TRIGGER "trigger_create_mandate_and_update_profile";
 
 ALTER TABLE ONLY "public"."applications"
-    ADD CONSTRAINT "applications_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id");
+    ADD CONSTRAINT "applications_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id") ON UPDATE CASCADE ON DELETE CASCADE;
+
+ALTER TABLE ONLY "public"."applications"
+    ADD CONSTRAINT "applications_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ONLY "public"."guarantors"
-    ADD CONSTRAINT "guarantors_tenant_id_fkey" FOREIGN KEY ("tenant_id") REFERENCES "public"."tenants"("tenant_id") ON DELETE CASCADE;
+    ADD CONSTRAINT "guarantors_tenant_id_fkey" FOREIGN KEY ("tenant_id") REFERENCES "public"."tenants"("tenant_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ONLY "public"."interventions"
-    ADD CONSTRAINT "interventions_payment_id_fkey" FOREIGN KEY ("payment_id") REFERENCES "public"."payments"("payment_id");
+    ADD CONSTRAINT "interventions_payment_id_fkey" FOREIGN KEY ("payment_id") REFERENCES "public"."payments"("payment_id") ON UPDATE CASCADE ON DELETE SET NULL;
 
 ALTER TABLE ONLY "public"."interventions"
-    ADD CONSTRAINT "interventions_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id");
+    ADD CONSTRAINT "interventions_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ONLY "public"."interventions"
-    ADD CONSTRAINT "interventions_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id");
+    ADD CONSTRAINT "interventions_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
-ALTER TABLE ONLY "public"."mandates"
+ALTER TABLE ONLY "public"."mandates_legacy"
     ADD CONSTRAINT "mandates_profile_id_fkey" FOREIGN KEY ("profile_id") REFERENCES "public"."profiles"("profile_id");
 
-ALTER TABLE ONLY "public"."notifications"
-    ADD CONSTRAINT "notifications_application_id_fkey" FOREIGN KEY ("application_id") REFERENCES "public"."applications"("application_id") ON DELETE SET DEFAULT;
+ALTER TABLE ONLY "public"."mandates"
+    ADD CONSTRAINT "mandates_profile_id_fkey1" FOREIGN KEY ("profile_id") REFERENCES "public"."profiles"("profile_id") ON UPDATE CASCADE ON DELETE SET NULL;
+
+ALTER TABLE ONLY "public"."mandates"
+    ADD CONSTRAINT "mandates_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id") ON UPDATE CASCADE ON DELETE SET NULL;
 
 ALTER TABLE ONLY "public"."notifications"
-    ADD CONSTRAINT "notifications_gurantor_id_fkey" FOREIGN KEY ("gurantor_id") REFERENCES "public"."guarantors"("guarantor_id") ON DELETE SET DEFAULT;
+    ADD CONSTRAINT "notifications_application_id_fkey" FOREIGN KEY ("application_id") REFERENCES "public"."applications"("application_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."notifications"
-    ADD CONSTRAINT "notifications_intervention_id_fkey" FOREIGN KEY ("intervention_id") REFERENCES "public"."interventions"("intervention_id") ON DELETE SET DEFAULT;
+    ADD CONSTRAINT "notifications_gurantor_id_fkey" FOREIGN KEY ("gurantor_id") REFERENCES "public"."guarantors"("guarantor_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."notifications"
-    ADD CONSTRAINT "notifications_payment_id_fkey" FOREIGN KEY ("payment_id") REFERENCES "public"."payments"("payment_id") ON DELETE SET DEFAULT;
+    ADD CONSTRAINT "notifications_intervention_id_fkey" FOREIGN KEY ("intervention_id") REFERENCES "public"."interventions"("intervention_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."notifications"
-    ADD CONSTRAINT "notifications_profile_id_fkey" FOREIGN KEY ("profile_id") REFERENCES "public"."profiles"("profile_id") ON DELETE SET DEFAULT;
+    ADD CONSTRAINT "notifications_payment_id_fkey" FOREIGN KEY ("payment_id") REFERENCES "public"."payments"("payment_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."notifications"
-    ADD CONSTRAINT "notifications_property_document_id_fkey" FOREIGN KEY ("property_document_id") REFERENCES "public"."properties_documents"("property_documents_id") ON DELETE SET DEFAULT;
+    ADD CONSTRAINT "notifications_profile_id_fkey" FOREIGN KEY ("profile_id") REFERENCES "public"."profiles"("profile_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."notifications"
-    ADD CONSTRAINT "notifications_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id") ON DELETE SET DEFAULT;
+    ADD CONSTRAINT "notifications_property_document_id_fkey" FOREIGN KEY ("property_document_id") REFERENCES "public"."properties_documents"("property_documents_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."notifications"
-    ADD CONSTRAINT "notifications_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id") ON DELETE SET DEFAULT;
+    ADD CONSTRAINT "notifications_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."notifications"
-    ADD CONSTRAINT "notifications_tenant_id_fkey" FOREIGN KEY ("tenant_id") REFERENCES "public"."tenants"("tenant_id") ON DELETE SET DEFAULT;
+    ADD CONSTRAINT "notifications_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
+
+ALTER TABLE ONLY "public"."notifications"
+    ADD CONSTRAINT "notifications_tenant_id_fkey" FOREIGN KEY ("tenant_id") REFERENCES "public"."tenants"("tenant_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."payments"
-    ADD CONSTRAINT "payments_application_id_fkey" FOREIGN KEY ("application_id") REFERENCES "public"."applications"("application_id");
+    ADD CONSTRAINT "payments_application_id_fkey" FOREIGN KEY ("application_id") REFERENCES "public"."applications"("application_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."payments"
-    ADD CONSTRAINT "payments_payment_type_id_fkey" FOREIGN KEY ("payment_type_id") REFERENCES "public"."payment_types"("id");
+    ADD CONSTRAINT "payments_payment_type_id_fkey" FOREIGN KEY ("payment_type_id") REFERENCES "public"."payment_types"("id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."payments"
-    ADD CONSTRAINT "payments_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id");
+    ADD CONSTRAINT "payments_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."payments"
-    ADD CONSTRAINT "payments_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id");
+    ADD CONSTRAINT "payments_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."profile_settings"
-    ADD CONSTRAINT "profile_settings_profile_id_fkey" FOREIGN KEY ("profile_id") REFERENCES "public"."profiles"("profile_id") ON DELETE CASCADE;
+    ADD CONSTRAINT "profile_settings_profile_id_fkey" FOREIGN KEY ("profile_id") REFERENCES "public"."profiles"("profile_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ONLY "public"."profiles"
-    ADD CONSTRAINT "profiles_last_mandate_id_fkey" FOREIGN KEY ("last_mandate_id") REFERENCES "public"."mandates"("id") ON UPDATE CASCADE ON DELETE SET NULL;
+    ADD CONSTRAINT "profiles_last_mandate_id_fkey" FOREIGN KEY ("last_mandate_id") REFERENCES "public"."mandates_legacy"("id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."profiles"
     ADD CONSTRAINT "profiles_profile_id_fkey" FOREIGN KEY ("profile_id") REFERENCES "auth"."users"("id");
 
 ALTER TABLE ONLY "public"."properties_documents"
-    ADD CONSTRAINT "properties_documents_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id") ON DELETE CASCADE;
+    ADD CONSTRAINT "properties_documents_property_id_fkey" FOREIGN KEY ("property_id") REFERENCES "public"."properties"("property_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ONLY "public"."properties"
-    ADD CONSTRAINT "properties_mandate_id_fkey" FOREIGN KEY ("mandate_id") REFERENCES "public"."mandates"("id");
+    ADD CONSTRAINT "properties_mandate_id_fkey" FOREIGN KEY ("mandate_id") REFERENCES "public"."mandates_legacy"("id") ON UPDATE CASCADE ON DELETE SET DEFAULT;
 
 ALTER TABLE ONLY "public"."properties"
-    ADD CONSTRAINT "properties_owner_id_fkey" FOREIGN KEY ("owner_id") REFERENCES "public"."profiles"("profile_id");
+    ADD CONSTRAINT "properties_owner_id_fkey" FOREIGN KEY ("owner_id") REFERENCES "public"."profiles"("profile_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ONLY "public"."signatories"
-    ADD CONSTRAINT "signatories_mandate_id_fkey" FOREIGN KEY ("mandate_id") REFERENCES "public"."mandates"("id");
+    ADD CONSTRAINT "signatories_mandate_id_fkey" FOREIGN KEY ("mandate_id") REFERENCES "public"."mandates_legacy"("id") ON UPDATE CASCADE ON DELETE CASCADE;
+
+ALTER TABLE ONLY "public"."sponsorship"
+    ADD CONSTRAINT "sponsorship_sponsor_id_fkey" FOREIGN KEY ("sponsor_id") REFERENCES "public"."profiles"("profile_id") ON UPDATE CASCADE ON DELETE CASCADE;
+
+ALTER TABLE ONLY "public"."sponsorship"
+    ADD CONSTRAINT "sponsorship_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("profile_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ONLY "public"."tenant_files"
-    ADD CONSTRAINT "tenant_files_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("profile_id");
+    ADD CONSTRAINT "tenant_files_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "public"."profiles"("profile_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
 ALTER TABLE ONLY "public"."tenants"
-    ADD CONSTRAINT "tenants_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id") ON DELETE CASCADE;
+    ADD CONSTRAINT "tenants_tenant_file_id_fkey" FOREIGN KEY ("tenant_file_id") REFERENCES "public"."tenant_files"("tenant_file_id") ON UPDATE CASCADE ON DELETE CASCADE;
+
+ALTER TABLE ONLY "public"."users_admin"
+    ADD CONSTRAINT "users_admin_profile_id_fkey" FOREIGN KEY ("profile_id") REFERENCES "public"."profiles"("profile_id") ON UPDATE CASCADE ON DELETE CASCADE;
 
 CREATE POLICY "Enable ALL for users based on profile_id" ON "public"."notifications" USING ((("auth"."uid"() = "profile_id") OR ("auth"."uid"() IN ( SELECT "profiles"."profile_id"
    FROM "public"."profiles"
@@ -2109,6 +2446,10 @@ CREATE POLICY "Enable access for users based on ownership or profile type" ON "p
   WHERE ("properties"."property_id" = "interventions"."property_id"))) OR ("auth"."uid"() IN ( SELECT "profiles"."profile_id"
    FROM "public"."profiles"
   WHERE ("profiles"."type" = ANY (ARRAY['root'::"text", 'manager'::"text"]))))));
+
+CREATE POLICY "Enable delete for admins only" ON "public"."mandates" FOR DELETE USING (("auth"."uid"() IN ( SELECT "profiles"."profile_id"
+   FROM "public"."profiles"
+  WHERE ("profiles"."type" = ANY (ARRAY['root'::"text", 'manager'::"text"])))));
 
 CREATE POLICY "Enable delete for users based on user_id" ON "public"."profiles" FOR DELETE USING (("auth"."uid"() = "profile_id"));
 
@@ -2132,7 +2473,17 @@ CREATE POLICY "Enable insert for authenticated users only" ON "public"."properti
 
 CREATE POLICY "Enable insert for authenticated users only" ON "public"."tenant_files" FOR INSERT TO "authenticated" WITH CHECK (true);
 
+CREATE POLICY "Enable insert for authenticated users only" ON "public"."users_admin" FOR INSERT TO "authenticated", "service_role", "supabase_admin" WITH CHECK (true);
+
+CREATE POLICY "Enable insert for users based on user_id" ON "public"."mandates" FOR INSERT WITH CHECK ((("auth"."uid"() = "profile_id") OR ("auth"."uid"() IN ( SELECT "profiles"."profile_id"
+   FROM "public"."profiles"
+  WHERE ("profiles"."type" = ANY (ARRAY['root'::"text", 'manager'::"text"]))))));
+
 CREATE POLICY "Enable read access for all users" ON "public"."properties" FOR SELECT USING (true);
+
+CREATE POLICY "Enable read for users based on user_id" ON "public"."mandates" FOR SELECT USING ((("auth"."uid"() = "profile_id") OR ("auth"."uid"() IN ( SELECT "profiles"."profile_id"
+   FROM "public"."profiles"
+  WHERE ("profiles"."type" = ANY (ARRAY['root'::"text", 'manager'::"text"]))))));
 
 CREATE POLICY "Enable select for users based on tenant_id" ON "public"."tenant_files" FOR SELECT USING (("auth"."uid"() = "user_id"));
 
@@ -2145,6 +2496,10 @@ CREATE POLICY "Enable select for users owning the property" ON "public"."propert
 CREATE POLICY "Enable update for authenticated users only" ON "public"."tenant_files" FOR UPDATE USING (("auth"."uid"() = "user_id")) WITH CHECK (("auth"."uid"() = "user_id"));
 
 CREATE POLICY "Enable update for properties based on owner_id" ON "public"."properties" FOR UPDATE USING (("auth"."uid"() = "owner_id")) WITH CHECK (("auth"."uid"() = "owner_id"));
+
+CREATE POLICY "Enable update for users based on user_id" ON "public"."mandates" FOR UPDATE USING ((("auth"."uid"() = "profile_id") OR ("auth"."uid"() IN ( SELECT "profiles"."profile_id"
+   FROM "public"."profiles"
+  WHERE ("profiles"."type" = ANY (ARRAY['root'::"text", 'manager'::"text"]))))));
 
 CREATE POLICY "Enable update for users owning the property" ON "public"."properties_documents" FOR UPDATE USING ((("auth"."uid"() IN ( SELECT "profiles"."profile_id"
    FROM "public"."profiles"
@@ -2161,6 +2516,14 @@ CREATE POLICY "Users can update own profile." ON "public"."profiles" FOR UPDATE 
 ALTER TABLE "public"."alerts" ENABLE ROW LEVEL SECURITY;
 
 ALTER TABLE "public"."profile_settings" ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE "public"."users_admin" ENABLE ROW LEVEL SECURITY;
+
+ALTER PUBLICATION "supabase_realtime" OWNER TO "postgres";
+
+ALTER PUBLICATION "supabase_realtime" ADD TABLE ONLY "public"."notifications";
+
+ALTER PUBLICATION "supabase_realtime" ADD TABLE ONLY "public"."properties";
 
 GRANT USAGE ON SCHEMA "public" TO "postgres";
 GRANT USAGE ON SCHEMA "public" TO "anon";
@@ -2219,9 +2582,9 @@ GRANT ALL ON FUNCTION "public"."get_interventions_by_tenant_file"("p_tenant_file
 GRANT ALL ON FUNCTION "public"."get_interventions_by_tenant_file"("p_tenant_file_id" bigint) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."get_interventions_by_tenant_file"("p_tenant_file_id" bigint) TO "service_role";
 
-GRANT ALL ON TABLE "public"."mandates" TO "anon";
-GRANT ALL ON TABLE "public"."mandates" TO "authenticated";
-GRANT ALL ON TABLE "public"."mandates" TO "service_role";
+GRANT ALL ON TABLE "public"."mandates_legacy" TO "anon";
+GRANT ALL ON TABLE "public"."mandates_legacy" TO "authenticated";
+GRANT ALL ON TABLE "public"."mandates_legacy" TO "service_role";
 
 GRANT ALL ON FUNCTION "public"."get_mandate"("p_property_id" bigint) TO "anon";
 GRANT ALL ON FUNCTION "public"."get_mandate"("p_property_id" bigint) TO "authenticated";
@@ -2359,6 +2722,10 @@ GRANT ALL ON SEQUENCE "public"."interventions_id_seq" TO "anon";
 GRANT ALL ON SEQUENCE "public"."interventions_id_seq" TO "authenticated";
 GRANT ALL ON SEQUENCE "public"."interventions_id_seq" TO "service_role";
 
+GRANT ALL ON TABLE "public"."mandates" TO "anon";
+GRANT ALL ON TABLE "public"."mandates" TO "authenticated";
+GRANT ALL ON TABLE "public"."mandates" TO "service_role";
+
 GRANT ALL ON SEQUENCE "public"."mandates_id_seq" TO "anon";
 GRANT ALL ON SEQUENCE "public"."mandates_id_seq" TO "authenticated";
 GRANT ALL ON SEQUENCE "public"."mandates_id_seq" TO "service_role";
@@ -2411,6 +2778,10 @@ GRANT ALL ON SEQUENCE "public"."properties_documents_property_id_seq" TO "anon";
 GRANT ALL ON SEQUENCE "public"."properties_documents_property_id_seq" TO "authenticated";
 GRANT ALL ON SEQUENCE "public"."properties_documents_property_id_seq" TO "service_role";
 
+GRANT ALL ON SEQUENCE "public"."properties_mandates_id_seq" TO "anon";
+GRANT ALL ON SEQUENCE "public"."properties_mandates_id_seq" TO "authenticated";
+GRANT ALL ON SEQUENCE "public"."properties_mandates_id_seq" TO "service_role";
+
 GRANT ALL ON SEQUENCE "public"."properties_property_id_seq" TO "anon";
 GRANT ALL ON SEQUENCE "public"."properties_property_id_seq" TO "authenticated";
 GRANT ALL ON SEQUENCE "public"."properties_property_id_seq" TO "service_role";
@@ -2423,6 +2794,14 @@ GRANT ALL ON SEQUENCE "public"."signatories_id_seq" TO "anon";
 GRANT ALL ON SEQUENCE "public"."signatories_id_seq" TO "authenticated";
 GRANT ALL ON SEQUENCE "public"."signatories_id_seq" TO "service_role";
 
+GRANT ALL ON TABLE "public"."sponsorship" TO "anon";
+GRANT ALL ON TABLE "public"."sponsorship" TO "authenticated";
+GRANT ALL ON TABLE "public"."sponsorship" TO "service_role";
+
+GRANT ALL ON SEQUENCE "public"."sponsorship_id_seq" TO "anon";
+GRANT ALL ON SEQUENCE "public"."sponsorship_id_seq" TO "authenticated";
+GRANT ALL ON SEQUENCE "public"."sponsorship_id_seq" TO "service_role";
+
 GRANT ALL ON TABLE "public"."tenant_files" TO "anon";
 GRANT ALL ON TABLE "public"."tenant_files" TO "authenticated";
 GRANT ALL ON TABLE "public"."tenant_files" TO "service_role";
@@ -2434,6 +2813,14 @@ GRANT ALL ON SEQUENCE "public"."tenant_files_tenant_file_id_seq" TO "service_rol
 GRANT ALL ON TABLE "public"."tenants" TO "anon";
 GRANT ALL ON TABLE "public"."tenants" TO "authenticated";
 GRANT ALL ON TABLE "public"."tenants" TO "service_role";
+
+GRANT ALL ON TABLE "public"."users_admin" TO "anon";
+GRANT ALL ON TABLE "public"."users_admin" TO "authenticated";
+GRANT ALL ON TABLE "public"."users_admin" TO "service_role";
+
+GRANT ALL ON SEQUENCE "public"."users_admin_id_seq" TO "anon";
+GRANT ALL ON SEQUENCE "public"."users_admin_id_seq" TO "authenticated";
+GRANT ALL ON SEQUENCE "public"."users_admin_id_seq" TO "service_role";
 
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON SEQUENCES  TO "postgres";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON SEQUENCES  TO "anon";

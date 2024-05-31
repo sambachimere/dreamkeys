@@ -1,19 +1,24 @@
 import Link from "next/link";
 import Image from "next/image";
-
-import { Bars3Icon, BellIcon } from "@heroicons/react/24/outline";
-
-import { AvatarComp } from "@/components/ui/custom/avatar-comp";
-
-import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
-
 import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
 import HelpIcon from "@/public/icons/help.png";
-
+import { Bars3Icon, BellIcon } from "@heroicons/react/24/outline";
+import { AvatarComp } from "@/components/ui/custom/avatar-comp";
+import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
 import { cn } from "@/lib/utils";
+import { Profiles } from "@/services/client/profile-service";
+import { useNotificationsStore } from "@/stores/notifications/notifications-store";
 
+export type OwnerHeaderProps = {
+  userProfile: Profiles["Row"];
+  setSidebarOpen: () => void;
+  openNotificationsTab: () => void;
+  openHelpTab: () => void;
+  openProfileTab: () => void;
+};
 export function OwnerHeader({ userProfile, setSidebarOpen, openNotificationsTab, openHelpTab, openProfileTab }) {
   const { tab } = useLayoutSlideOverStore();
+  const { notSeenNotifications } = useNotificationsStore();
 
   return (
     <div className="fixed z-50 flex w-full items-center justify-between border-b bg-white px-5">
@@ -47,7 +52,14 @@ export function OwnerHeader({ userProfile, setSidebarOpen, openNotificationsTab,
           onClick={openNotificationsTab}
         >
           <span className="sr-only">Voir les notifications</span>
-          <BellIcon className="h–[30px] w-[30px] sm:h-[35px] sm:w-[35px]" aria-hidden="true" />
+          <div className="relative h-fit w-fit">
+            <BellIcon className="h–[30px] w-[30px] sm:h-[35px] sm:w-[35px]" aria-hidden="true" />
+            {notSeenNotifications.length > 0 && (
+              <div className="absolute -left-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-pinkDK text-xs text-white">
+                {notSeenNotifications.length}
+              </div>
+            )}
+          </div>
         </div>
         <div
           className={cn(

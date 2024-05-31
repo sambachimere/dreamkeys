@@ -33,18 +33,21 @@ import { formatDate } from "@/lib/utils";
 import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
 import SponsorshipList from "@/components/views/sponsorship/sponsorship-list";
 import { formatGodsonsData } from "@/lib/sponsorship/formatGodsonsData";
+import { NotificationsList } from "@/components/views/notifications/notifications-list";
+import { User } from "@supabase/supabase-js";
 
 interface TenantSlideOverProps {
+  user: User;
   userProfile: Profiles["Row"];
   godsons: GodsonsType[];
 }
 
-export function TenantSlideOver({ userProfile, godsons }: TenantSlideOverProps) {
+export function TenantSlideOver({ user, userProfile, godsons }: TenantSlideOverProps) {
   const { tenantSlideOverIsOpen, closeTenantSlideOver, tenantTab } = useLayoutSlideOverStore();
 
   function tabToDisplay() {
     if (tenantTab === LayoutSlideOverTabs.NOTIFICATIONS) {
-      return <NotificationsTab />;
+      return <NotificationsList user={user} />;
     } else if (tenantTab === LayoutSlideOverTabs.HELP) {
       return <HelpTab />;
     } else if (tenantTab === LayoutSlideOverTabs.PROFILE) {
@@ -86,44 +89,6 @@ export function TenantSlideOver({ userProfile, godsons }: TenantSlideOverProps) 
         </div>
       </Dialog>
     </Transition.Root>
-  );
-}
-
-function NotificationsTab() {
-  const { closeTenantSlideOver } = useLayoutSlideOverStore();
-  return (
-    <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white shadow-xl">
-      <div className="cursor-pointer border-b py-4" onClick={closeTenantSlideOver}>
-        <div className="flex items-center justify-between px-4">
-          <ArrowLeftIcon className="w-8 text-blackDK" />
-          <Dialog.Title className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">
-            Mes notifications
-          </Dialog.Title>
-          <div />
-        </div>
-      </div>
-      <div className="relative mt-6 flex-1">
-        <div className="flex flex-col items-center justify-center border-b px-4 pb-8 text-center text-blackDK sm:px-6">
-          <CheckCircleIcon className="w-14 text-[#21B86E]" />
-          <h2 className="text-xl font-semibold lg:text-2xl">Vous êtes à jour !</h2>
-          <p className="">Aucune notification en attente</p>
-        </div>
-        <div className="flex flex-col justify-center space-y-2 border-b px-4 py-4 text-blackDK sm:px-6">
-          <h2 className="text-md font-semibold lg:text-lg">Rappel:</h2>
-          <p className="text-sm lg:text-base">Informations manquantes pour le transfert de gestion</p>
-          <p className="text-sm text-grayDK lg:text-base">Il y a 1h</p>
-        </div>
-        <div className="flex flex-col justify-center space-y-2 border-b px-4 py-4 text-blackDK sm:px-6">
-          <h2 className="text-md font-semibold lg:text-lg">Rappel:</h2>
-          <p className="text-sm lg:text-base">Informations manquantes pour le transfert de gestion</p>
-          <p className="text-sm text-grayDK lg:text-base">Il y a 1h</p>
-        </div>
-        <div className="flex cursor-pointer items-center gap-4 border-b px-4 py-4 text-sm text-blackDK sm:px-6 lg:text-base">
-          <ChevronDownIcon className="w-6 lg:w-7" />
-          <p>Notifications précédentes</p>
-        </div>
-      </div>
-    </div>
   );
 }
 

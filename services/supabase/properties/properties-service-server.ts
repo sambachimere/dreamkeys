@@ -1,4 +1,4 @@
-import { createSupabaseAdminInstance } from "@/lib/supabase/admin";
+import { createAdminInstance } from "@/lib/supabase/admin";
 import { createClient as createServerInstance } from "@/lib/supabase/server";
 import { PropertiesService } from "@/services/supabase/properties/properties-service";
 
@@ -15,7 +15,7 @@ class PropertiesServiceServer extends PropertiesService {
 
 class PropertiesServiceAdmin extends PropertiesService {
   constructor() {
-    super(createSupabaseAdminInstance, false);
+    super(createAdminInstance, false);
   }
 }
 

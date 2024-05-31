@@ -2,15 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-
-import { PlusIcon } from "@heroicons/react/24/outline";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
-
 import { PropertyCard } from "@/components/views/properties/property-card";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
-
-import PinkKey from "@/public/icons/pink-key.png";
 import { OwnerFooterNavigation } from "@/components/views/owner/owner-footer-navigation";
 
 export const PropertiesPage = ({ session, profile, userProperties }) => {
