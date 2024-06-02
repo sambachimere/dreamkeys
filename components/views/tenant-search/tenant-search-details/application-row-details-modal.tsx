@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { ApplicationWithAllRelations, updateApplicationStatus } from "@/services/client/application-service";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { CalendarIcon, CircleDollarSignIcon, MedalIcon, MinusIcon } from "lucide-react";
-import { useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MediaWithDescription } from "@/types/database/media-with-description";
 import { ApplicationStatuses } from "@/types/database/application-statuses";
@@ -13,6 +13,19 @@ import { useTenantSearchStore } from "@/stores/tenant-search/tenant-search-store
 import { TenantDetailsCard } from "@/components/views/tenant-search/tenant-search-details/tenant-details-card";
 import { RentalCompositions } from "@/types/database/tenant-file/rental-compositions";
 import { RentalCompositionIcon } from "@/components/ui/tenant-files/rental-composition-icon";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { TenantTypes } from "@/types/database/tenant/tenant-types";
+import { TenantsWithAllRelations } from "@/services/client/tenant-service";
+import { Guarantors } from "@/services/client/guarantor-service";
+import { GuarantorTypes } from "@/types/database/guarantor/guarantor-types";
 
 export type GroupedMediaWithDescription = {
   title: string;
@@ -25,14 +38,63 @@ export type ApplicationRowDetailsModalProps = {
   application: ApplicationWithAllRelations;
 };
 export function ApplicationRowDetailsModal({ showModal, setShowModal, application }: ApplicationRowDetailsModalProps) {
+  console.log("🚀 ~ ApplicationRowDetailsModal ~ application:", application);
+  const tenantFiles = application.tenant_files;
   const { t } = useTranslation();
   const [fetchCurrentApplications] = useTenantSearchStore((state) => [state.fetchCurrentApplications]);
 
-  const [showDetails, setShowDetails] = useState(false);
+  const [showDetails, setShowDetails] = useState(null);
+  const [selectedTenant, setSelectedTenant] = useState<TenantsWithAllRelations>(
+    application.tenant_files.tenants[0] || null,
+  );
 
-  const profiles = application.tenant_files.profiles;
-  const tenantFiles = application.tenant_files;
-  const fullname = `${profiles.first_name} ${profiles.last_name}`;
+  const [selectedGuarantor, setSelectedGuarantor] = useState<Guarantors["Row"]>(selectedTenant?.guarantors[0] || null);
+
+  const selectedTenantGroupedMediaWithDescriptions: GroupedMediaWithDescription[] = useMemo(
+    () => [
+      {
+        title: "IDENTITY_CARD",
+        mediaWithDescriptions: selectedTenant.identity_card_medias as MediaWithDescription[],
+      },
+      { title: "TAX_NOTICE", mediaWithDescriptions: selectedTenant.tax_notice_medias as MediaWithDescription[] },
+      {
+        title: "PROOF_OF_RESIDENCE",
+        mediaWithDescriptions: selectedTenant.proof_of_residence_medias as MediaWithDescription[],
+      },
+      {
+        title: "WORK_CERTIFICATE",
+        mediaWithDescriptions: selectedTenant.work_certificate_medias as MediaWithDescription[],
+      },
+      {
+        title: "PROOF_OF_INCOME",
+        mediaWithDescriptions: selectedTenant.proof_of_income_medias as MediaWithDescription[],
+      },
+    ],
+    [selectedTenant],
+  );
+
+  const selectedGuarantorGroupedMediaWithDescriptions: GroupedMediaWithDescription[] = useMemo(
+    () => [
+      {
+        title: "IDENTITY_CARD",
+        mediaWithDescriptions: selectedGuarantor.identity_card_medias as MediaWithDescription[],
+      },
+      { title: "TAX_NOTICE", mediaWithDescriptions: selectedGuarantor.tax_notice_medias as MediaWithDescription[] },
+      {
+        title: "PROOF_OF_RESIDENCE",
+        mediaWithDescriptions: selectedGuarantor.proof_of_residence_medias as MediaWithDescription[],
+      },
+      {
+        title: "WORK_CERTIFICATE",
+        mediaWithDescriptions: selectedGuarantor.work_certificate_medias as MediaWithDescription[],
+      },
+      {
+        title: "PROOF_OF_INCOME",
+        mediaWithDescriptions: selectedGuarantor.proof_of_income_medias as MediaWithDescription[],
+      },
+    ],
+    [selectedGuarantor],
+  );
 
   const tenantsTotalIncome = tenantFiles.tenants.reduce((acc, tenant) => acc + tenant.salary, 0);
   const guarantorsTotalIncome = tenantFiles.tenants.reduce(
@@ -40,25 +102,9 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
     0,
   );
 
-  const groupedMediaWithDescriptions: GroupedMediaWithDescription[] = [
-    {
-      title: "IDENTITY_CARD",
-      mediaWithDescriptions: tenantFiles.tenants[0].identity_card_medias as MediaWithDescription[],
-    },
-    { title: "TAX_NOTICE", mediaWithDescriptions: tenantFiles.tenants[0].tax_notice_medias as MediaWithDescription[] },
-    {
-      title: "PROOF_OF_RESIDENCE",
-      mediaWithDescriptions: tenantFiles.tenants[0].proof_of_residence_medias as MediaWithDescription[],
-    },
-    {
-      title: "WORK_CERTIFICATE",
-      mediaWithDescriptions: tenantFiles.tenants[0].work_certificate_medias as MediaWithDescription[],
-    },
-    {
-      title: "PROOF_OF_INCOME",
-      mediaWithDescriptions: tenantFiles.tenants[0].proof_of_income_medias as MediaWithDescription[],
-    },
-  ];
+  useEffect(() => {
+    setSelectedGuarantor(selectedTenant?.guarantors[0] || null);
+  }, [selectedTenant]);
 
   async function handleApproveApplication() {
     await updateApplicationStatus({
@@ -110,15 +156,14 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
         <div className="application-row-details-modal flex w-full flex-col items-center justify-start gap-4 overflow-hidden rounded-xl bg-white p-8">
           <header className="mb-6 flex flex-col gap-2">
             <p className="text-xl text-darkGrayDK">Dossier de candidature</p>
-            <p className="text-4xl font-semibold">{fullname}</p>
           </header>
 
-          <div className="flex w-full flex-col gap-1 rounded-xl border border-grayDK p-1">
+          <div className="flex w-full flex-col rounded-xl border border-grayDK p-1 sm:gap-1">
             {/* BASE ROW */}
-            <div className="grid w-full grid-cols-3">
-              <div className="details-grid-cell flex flex-col justify-between gap-2 border-r border-grayDK p-2 px-4">
+            <div className="grid w-full grid-cols-1 gap-1 sm:grid-cols-3 sm:gap-0">
+              <div className="details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-grayDK px-4 text-center sm:border-r sm:text-left">
                 <p className="font-semibold">Composition de la location</p>
-                <div className="flex items-center pl-2">
+                <div className="flex items-center justify-center pl-2 sm:justify-start">
                   <div className="mr-4 w-2">
                     <RentalCompositionIcon
                       rentalComposition={tenantFiles.rental_composition as RentalCompositions}
@@ -129,17 +174,21 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
                 </div>
               </div>
 
-              <div className="details-grid-cell flex flex-col justify-between gap-2 border-r border-grayDK p-2 px-4">
+              <div className="details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-t border-grayDK px-4 text-center sm:border-r sm:border-t-0 sm:text-left">
                 <p className="font-semibold">Emménagement souhaité</p>
-                <div className="flex items-center pl-2">
+                <div className="flex items-center justify-center pl-2 sm:justify-start">
                   <CalendarIcon className="mr-4" />
                   <p>{t("_PreferedMoveInTimescopes_" + tenantFiles.prefered_move_in_timescope)}</p>
                 </div>
               </div>
 
-              <div className="details-grid-cell flex flex-col justify-between gap-2 p-2 px-4">
+              <div
+                className={
+                  "details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-t border-grayDK px-4 text-center sm:border-none sm:text-left"
+                }
+              >
                 <p className="font-semibold">Situation professionnelle</p>
-                <div className="flex items-center pl-2">
+                <div className="flex items-center justify-center pl-2 sm:justify-start">
                   <MedalIcon className="mr-4" />
                   <p>{t("_ProfessionalSituations_" + tenantFiles.tenants[0].professional_situation)}</p>
                 </div>
@@ -147,36 +196,33 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
             </div>
 
             {/* EXPANDED ROW */}
-            {showDetails && (
-              <div className="grid w-full grid-cols-3 border-t border-grayDK pt-1">
-                <div className="details-grid-cell flex flex-col justify-between gap-2 border-r border-grayDK p-2 px-4">
+            {
+              <div
+                className={cn(
+                  "w-full grid-cols-1 gap-1 border-grayDK pt-1 sm:grid-cols-3 sm:gap-0 sm:border-t",
+                  showDetails ? "grid" : "grid sm:hidden",
+                )}
+              >
+                <div className="details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-t border-grayDK px-4 text-center sm:border-r sm:border-t-0 sm:text-left">
                   <p className="font-semibold">Revenus cumulés (locataire)</p>
-                  <div className="flex items-center pl-2">
+                  <div className="flex items-center justify-center pl-2 sm:justify-start">
                     <CircleDollarSignIcon className="mr-4" />
                     <p>{tenantsTotalIncome.toLocaleString("fr")}</p>
                   </div>
                 </div>
 
-                <div className="details-grid-cell flex flex-col justify-between gap-2 border-r border-grayDK p-2 px-4">
+                <div className="details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-t border-grayDK px-4 text-center sm:border-r sm:border-t-0 sm:text-left">
                   <p className="font-semibold">Revenus cumulés (garants)</p>
-                  <div className="flex items-center pl-2">
+                  <div className="flex items-center justify-center pl-2 sm:justify-start">
                     <CircleDollarSignIcon className="mr-4" />
                     <p>{guarantorsTotalIncome.toLocaleString("fr")}</p>
                   </div>
                 </div>
-
-                <div className="details-grid-cell flex flex-col justify-between gap-2 p-2 px-4">
-                  <p className="font-semibold">Revenus cumulés (locataire)</p>
-                  <div className="flex items-center pl-2">
-                    <CircleDollarSignIcon className="mr-4" />
-                    <p>{tenantsTotalIncome.toLocaleString("fr")}</p>
-                  </div>
-                </div>
               </div>
-            )}
+            }
           </div>
 
-          <div className="flex w-full flex-col items-center gap-4">
+          <div className={cn("hidden w-full flex-col items-center gap-4 md:flex")}>
             <Button
               className={cn(
                 "flex w-fit items-center gap-2 rounded-full bg-lightGrayDK px-4 py-0 text-sm text-black",
@@ -194,8 +240,90 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
           </div>
         </div>
 
+        <div className="flex w-full items-center justify-center">
+          <div className="relative mb-4 flex w-2/3 items-center justify-start text-left md:w-1/2">
+            <Select
+              name="select_tenant_id"
+              value={selectedTenant.tenant_id}
+              onValueChange={(value) => {
+                const _tenant: TenantsWithAllRelations = tenantFiles.tenants.find(
+                  (tenant) => tenant.tenant_id === value,
+                );
+
+                setSelectedTenant(_tenant);
+              }}
+            >
+              <SelectTrigger className="rounded-[11px] border border-black py-6 font-semibold">
+                <SelectValue placeholder="Sélectionnez un locataire" />
+              </SelectTrigger>
+
+              <SelectContent className="z-[200]">
+                <SelectGroup>
+                  <SelectLabel className="">Sélectionnez un locataire</SelectLabel>
+
+                  {tenantFiles.tenants.map((tenant) => (
+                    <SelectItem key={`tenant-${tenant.tenant_id}`} value={tenant.tenant_id}>
+                      {tenant.tenant_type === TenantTypes.PERSON
+                        ? `${tenant.firstname} ${tenant.lastname}`
+                        : tenant.company_name}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <div className="document-container mb-4 flex min-h-60 w-full items-center justify-start gap-8 overflow-x-scroll border-y border-grayDK bg-lightGrayDK p-8">
+          {selectedTenantGroupedMediaWithDescriptions
+            .map(
+              (groupedMediaWithDescription) =>
+                groupedMediaWithDescription.mediaWithDescriptions?.length > 0 && (
+                  <TenantDetailsCard
+                    key={`groupedMediaWithDescription-${groupedMediaWithDescription.title}`}
+                    groupedMediaWithDescription={groupedMediaWithDescription}
+                  />
+                ),
+            )
+            .filter(Boolean)}
+        </div>
+
+        <div className="flex w-full items-center justify-center">
+          <div className="relative mb-4 flex w-2/3 items-center justify-start text-left md:w-1/2">
+            <Select
+              name="select_guarantor_id"
+              value={selectedGuarantor?.guarantor_id}
+              onValueChange={(value) => {
+                const _guarantor: Guarantors["Row"] = selectedTenant?.guarantors?.find(
+                  (guarantor) => guarantor.guarantor_id === value,
+                );
+
+                setSelectedGuarantor(_guarantor);
+              }}
+            >
+              <SelectTrigger className="rounded-[11px] border border-black py-6 font-semibold">
+                <SelectValue placeholder="Sélectionnez un locataire" />
+              </SelectTrigger>
+
+              <SelectContent className="z-[200]">
+                <SelectGroup>
+                  <SelectLabel className="">Sélectionnez un guarantor</SelectLabel>
+
+                  {selectedTenant.guarantors.map((guarantor) => (
+                    <SelectItem key={`guarantor-${guarantor.guarantor_id}`} value={guarantor.guarantor_id}>
+                      {guarantor.guarantor_type === GuarantorTypes.PERSON
+                        ? `${guarantor.firstname} ${guarantor.lastname}`
+                        : guarantor.company_name}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
         <div className="document-container flex min-h-60 w-full items-center justify-start gap-8 overflow-x-scroll border-y border-grayDK bg-lightGrayDK p-8">
-          {groupedMediaWithDescriptions
+          {selectedGuarantorGroupedMediaWithDescriptions
             .map(
               (groupedMediaWithDescription) =>
                 groupedMediaWithDescription.mediaWithDescriptions?.length > 0 && (
