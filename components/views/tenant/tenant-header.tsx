@@ -21,7 +21,7 @@ export function TenantHeader({ userProfile, setSidebarOpen, openNotificationsTab
   const { notSeenNotifications } = useNotificationsStore();
 
   return (
-    <div className="fixed z-50 flex w-full items-center justify-between border-b bg-white px-5">
+    <div className="tenant-header fixed z-50 flex w-full items-center justify-between border-b bg-white px-5">
       <button type="button" className="-m-2.5 flex flex-1 p-2.5 text-gray-700 lg:hidden" onClick={setSidebarOpen}>
         <span className="sr-only">Open sidebar</span>
         <Bars3Icon className="h-6 w-6" aria-hidden="true" />
