@@ -19,35 +19,41 @@ export function InterventionPropertyCard({ property, isSelected, onClick }: Inte
   return (
     <div
       className={cn(
-        "intervention-property-card group grid cursor-pointer grid-cols-[2fr_20fr_20fr_7fr] items-center justify-items-center gap-4 border-y py-4",
+        // "intervention-property-card group grid cursor-pointer items-center gap-4 border-y py-4 md:grid-cols-[2fr_20fr_20fr_7fr]",
+        "intervention-property-card group grid cursor-pointer items-center gap-2 border-y py-4 sm:gap-4 lg:gap-8 xl:grid-cols-[20fr_20fr_7fr]",
         "hover:text-pinkDK",
       )}
       onClick={handleCardClick}
     >
-      <Checkbox
+      {/* <Checkbox
         className={cn("border-gray-400", "group-hover:border-pinkDK group-hover:bg-pinkDK group-hover:bg-opacity-50")}
         checked={isSelected}
-      />
-
-      <div className="property-highlight grid h-full w-full grid-cols-[2fr_3fr] items-center gap-4">
+      /> */}
+      <div className="property-highlight flex h-full w-full items-center gap-4 md:gap-8">
+        <Checkbox
+          className={cn("border-gray-400", "group-hover:border-pinkDK group-hover:bg-pinkDK group-hover:bg-opacity-50")}
+          checked={isSelected}
+        />
         {property.property_photos?.[0] ? (
           <img
             src={propertiesServiceClient.getPropertyMediaSrc(property.property_photos?.[0] as PropertyMedia)}
             alt={property.address}
-            className="h-full rounded-xl object-cover"
+            className="h-24 w-28 min-w-28 rounded-xl object-cover md:h-28 md:w-36 md:min-w-36"
           />
         ) : (
-          <div className="flex h-24 flex-col items-center gap-2 rounded-xl border p-2 text-center">
+          <div className="flex h-24 w-28 min-w-28 flex-col items-center gap-2 rounded-xl border p-2 text-center md:h-28 md:w-36 md:min-w-36">
             <Cog6ToothIcon className="h-full text-gray-500 group-hover:text-pinkDK" />
             <h3 className="text-xs">Annonce en cours de création par DreamKeys</h3>
           </div>
         )}
-        <p className="text-md font-bold">{property.webpage_title}</p>
+        <p className="hidden text-sm font-semibold md:text-base xl:block">{property.webpage_title}</p>
+        <div>
+          <p className="property-address text-sm md:text-base xl:hidden">{property.address}</p>
+          <p className="property-surface-price text-start text-sm md:text-base xl:hidden xl:text-center">{`${property.surface}m² - ${property.rent}€`}</p>
+        </div>
       </div>
-
-      <p className="property-adress text-center">{property.address}</p>
-
-      <p className="property-surface-price text-center">{`${property.surface}m² - ${property.rent}€`}</p>
+      <p className="property-address hidden text-sm md:text-base xl:block">{property.address}</p>
+      <p className="property-surface-price hidden text-start text-sm md:text-center md:text-base xl:block">{`${property.surface}m² - ${property.rent}€`}</p>
     </div>
   );
 }

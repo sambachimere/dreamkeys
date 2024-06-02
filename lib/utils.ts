@@ -110,13 +110,13 @@ export function fromIncidentTypeToText(incidentType: IncidentTypes) {
     case IncidentTypes.ADMINISTRATION:
       return "Administratif";
     case IncidentTypes.WATER_DAMAGE:
-      return "Dégât des eaux";
+      return "Dégâts des eaux";
     case IncidentTypes.ELECTRICITY_DAMAGE:
-      return "Electricité";
+      return "Électricité";
     case IncidentTypes.MAINTENANCE:
-      return "Entretien / Ménage";
+      return "Ménage";
     case IncidentTypes.APPLIANCE:
-      return "Electroménager";
+      return "Électroménager";
     case IncidentTypes.PLUMBING_DAMAGE:
       return "Plomberie";
     case IncidentTypes.HEATING_DAMAGE:

@@ -201,7 +201,7 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
         </Link>
       </header>
 
-      <div className="mb-8 flex flex-col gap-4">
+      <div className="mb-8 flex flex-col gap-5">
         <h2 className="text-2xl">Quel est la nature de votre incident ?</h2>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -233,8 +233,8 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
         </div>
       </div>
 
-      <div className="mb-8 flex flex-col gap-6">
-        <h2 className="text-2xl">Décrivez nous votre incident </h2>
+      <div className="mb-8 flex flex-col gap-5">
+        <h2 className="font-semio text-xl">Décrivez nous votre incident </h2>
         <textarea
           value={createInterventionForm?.cause || ""}
           onChange={(e) => {
@@ -244,8 +244,8 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
         />
       </div>
 
-      <div className="mb-8 flex flex-col gap-6">
-        <h2 className="text-2xl">Ajouter des photos de votre incident </h2>
+      <div className="mb-8 flex flex-col gap-5">
+        <h2 className="text-xl font-semibold">Ajouter des photos de votre incident </h2>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {tmpInterventionMedias.map((imageFile, i) => (

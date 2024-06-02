@@ -735,7 +735,7 @@ function CommercialExpert({ userPublishedPropertiesIds }) {
           <div className="flex items-center justify-between text-center font-semibold text-greenDK">
             <button
               onClick={() => handleCopyClick("william@dreamkeys.com")}
-              className="rounded-full border-2 border-greenDK px-3 py-1"
+              className="rounded-full bg-pinkDK px-3 py-2 text-white"
             >
               {copySuccess ? "Copié!" : "Copier l'email"}
             </button>
@@ -792,7 +792,7 @@ function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
           <div className="flex items-center justify-between text-center font-semibold text-greenDK">
             <button
               onClick={() => handleCopyClick("william@dreamkeys.com")}
-              className="rounded-full border-2 border-greenDK px-3 py-1"
+              className="rounded-full bg-pinkDK px-3 py-2 text-white"
             >
               {copySuccess ? "Copié!" : "Copier l'email"}
             </button>

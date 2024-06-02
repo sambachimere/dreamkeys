@@ -161,13 +161,13 @@ export function OwnerCreateInterventionPage({ session }: OwnerCreateIntervention
 
   return (
     <div className="flex flex-col justify-center p-5 lg:p-10">
-      <header className="mb-10 flex items-center justify-between gap-8">
+      <header className="mb-10 flex flex-wrap items-center justify-between gap-4 md:gap-8">
         <h2 className="text-2xl font-semibold md:text-3xl lg:text-4xl">Déclarer un incident</h2>
 
         <Link href="/user/owner/interventions">
           <Button
             variant="outline"
-            className="flex items-center rounded-xl border-black text-base font-bold hover:border-pinkDK hover:text-pinkDK"
+            className="flex items-center rounded-xl border-black text-sm font-bold hover:border-pinkDK hover:text-pinkDK md:text-base"
           >
             {/* <ChevronLeftIcon className="w-6" /> */}
             Retour aux interventions
@@ -176,8 +176,8 @@ export function OwnerCreateInterventionPage({ session }: OwnerCreateIntervention
       </header>
 
       {userProperties.length > 1 ? (
-        <div className="mb-8 flex flex-col gap-4">
-          <h2 className="text-2xl font-semibold">Quel est le logement concerné ?</h2>
+        <div className="mb-8 flex flex-col gap-5">
+          <h2 className="text-xl font-semibold">Quel est le logement concerné ?</h2>
 
           <div className="flex h-[50vh] flex-col overflow-y-auto border-y">
             {userProperties.map((property) => (
@@ -196,15 +196,15 @@ export function OwnerCreateInterventionPage({ session }: OwnerCreateIntervention
         </div>
       ) : null}
 
-      <div className="mb-8 flex flex-col gap-4">
-        <h2 className="text-2xl font-semibold">Quel est la nature de votre incident ?</h2>
+      <div className="mb-8 flex flex-col gap-5">
+        <h2 className="text-xl font-semibold">Quel est la nature de votre incident ?</h2>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
           {Object.values(IncidentTypes).map((incidentType: IncidentTypes) => (
             <div
               key={`incident-type-${incidentType}`}
               className={cn(
-                "grid aspect-[4/3] h-full w-full cursor-pointer grid-rows-[2fr_1fr] items-center gap-4 p-2 pt-4 text-center",
+                "grid aspect-[4/2] h-full w-full cursor-pointer grid-rows-[2fr_1fr] items-center gap-4 p-4 text-center",
                 "rounded border-dashed hover:border-pinkDK hover:text-pinkDK",
                 createInterventionForm?.intervention_type === incidentType
                   ? "border-2 border-pinkDK text-pinkDK"
@@ -212,25 +212,23 @@ export function OwnerCreateInterventionPage({ session }: OwnerCreateIntervention
               )}
               onClick={() =>
                 setCreateInterventionForm((curr) => {
-                  // temp-error-type-fix?
                   // const _incidentType = curr.intervention_type === incidentType ? null : incidentType;
                   const _incidentType = incidentType;
                   return { ...curr, intervention_type: _incidentType };
                 })
               }
             >
-              <div className="flex h-full max-h-14 w-full items-center justify-center sm:max-h-20">
+              <div className="flex h-full max-h-8 w-full items-center justify-center sm:max-h-14">
                 <_IncidentIconByType incidentType={incidentType} />
               </div>
-              {/* <p>{t(incidentType)}</p> */}
-              <p>{fromIncidentTypeToText(incidentType)}</p>
+              <p className="text-sm font-semibold md:text-base">{fromIncidentTypeToText(incidentType)}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <div className="mb-8 flex flex-col gap-6">
-        <h2 className="text-2xl font-semibold">Décrivez nous votre incident </h2>
+      <div className="mb-8 flex flex-col gap-5">
+        <h2 className="text-xl font-semibold">Décrivez nous votre incident </h2>
         <textarea
           value={createInterventionForm?.cause || ""}
           placeholder="Décrivez nous votre incident..."
@@ -238,11 +236,12 @@ export function OwnerCreateInterventionPage({ session }: OwnerCreateIntervention
             setCreateInterventionForm((curr) => ({ ...curr, cause: e.target.value }));
           }}
           rows={5}
+          className="rounded-lg border border-black"
         />
       </div>
 
-      <div className="mb-8 flex flex-col gap-6">
-        <h2 className="text-2xl font-semibold">Ajouter des photos de votre incident </h2>
+      <div className="mb-8 flex flex-col gap-5">
+        <h2 className="text-xl font-semibold">Ajouter des photos de votre incident </h2>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {tmpInterventionMedias.map((imageFile, i) => (
@@ -260,7 +259,7 @@ export function OwnerCreateInterventionPage({ session }: OwnerCreateIntervention
             </div>
           ))}
 
-          <div className="flex aspect-square h-full w-full items-center justify-center text-gray-500 hover:text-pinkDK">
+          <div className="flex aspect-square h-full w-full items-center justify-center border border-black font-semibold hover:text-pinkDK">
             <label
               className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 border p-10 text-center"
               htmlFor="type_update_input"
