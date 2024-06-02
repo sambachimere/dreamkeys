@@ -656,7 +656,7 @@ function DialogMyDedicatedContacts({ children }) {
               // initials={`${dedicatedContact?.first_name.charAt(0)}${dedicatedContact?.last_name.charAt(0)}`}
               initials="WL"
             />
-            <p className="text-lg font-semibold lg:text-xl">Mes interlocuteurs dédiés</p>
+            <p className="text-lg font-semibold">Mes interlocuteurs dédiés</p>
           </div>
           <ChevronDownIcon className="h-6 w-6 shrink-0 text-blackDK" aria-hidden="true" />
         </div>

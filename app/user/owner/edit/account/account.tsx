@@ -183,7 +183,7 @@ export const Account = ({ session, profile }) => {
       <div>
         <div className="rounded-[8px] shadow-shadowDK">
           <div className="space-y-5 p-10">
-            <p className="text-xl leading-none text-pinkDK">Changer mes informations</p>
+            <p className="text-xl font-medium leading-none text-pinkDK">Changer mes informations</p>
             <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Prénom</label>
@@ -239,7 +239,7 @@ export const Account = ({ session, profile }) => {
           </div>
           <hr />
           <div className="space-y-5 p-10">
-            <p className="text-xl leading-none text-pinkDK">Changer mon mot de passe</p>
+            <p className="text-xl font-medium leading-none text-pinkDK">Changer mon mot de passe</p>
             <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
               <div className="w-full space-y-2">
                 <label className="font-semibold">Nouveau mot de passe</label>
@@ -268,7 +268,7 @@ export const Account = ({ session, profile }) => {
           <hr />
           <div className="space-y-5 p-10">
             <div className="item-center flex flex-col gap-2 sm:flex-row ">
-              <p className="text-xl leading-none text-pinkDK">Mot de passe actuel</p>
+              <p className="text-xl font-medium leading-none text-pinkDK">Mot de passe actuel</p>
               <p>Obligatoire pour toute modification</p>
             </div>
             <div className="item-center flex flex-col gap-5 sm:mr-10 sm:flex-row sm:gap-10">

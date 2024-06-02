@@ -62,10 +62,10 @@ export function OwnerSlideOver({ user, userProfile, godsons }: OwnerSlideOverPro
       <div
         className={cn(
           "fixed right-0 top-0 z-40 h-[100dvh] overflow-hidden bg-white transition-all duration-300",
-          isOpen ? "w-full sm:w-[33%]" : "w-0",
+          isOpen ? "w-full md:w-[50vw] xl:w-[33vw] 2xl:w-[30vw]" : "w-0",
         )}
       >
-        <div className="h-full w-[100vw] sm:w-[33vw] overflow-hidden">
+        <div className="h-full w-[100vw] overflow-hidden md:w-[50vw] xl:w-[33vw] 2xl:w-[30vw]">
           <_RenderTab />
         </div>
       </div>
