@@ -1,11 +1,11 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Dialog, Transition } from "@headlessui/react";
-import { XMarkIcon, ArrowLeftIcon } from "@heroicons/react/24/outline";
-import { ChatBubbleOvalLeftEllipsisIcon, CheckCircleIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
+import { ChatBubbleOvalLeftEllipsisIcon } from "@heroicons/react/24/solid";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/custom/tabs";
 
@@ -16,7 +16,6 @@ import {
 } from "@/stores/layout-slide-over-store";
 
 import Sponsor from "@/public/icons/sponsor.png";
-import Clipboard from "@/public/icons/clipboard.webp";
 import GreenLink from "@/public/icons/green-link.webp";
 import GreenFb from "@/public/logos/green-fb.webp";
 import GreenTwitter from "@/public/logos/green-twitter.webp";
@@ -29,7 +28,7 @@ import { useProfilesStore } from "@/stores/profiles-store";
 import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-service";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-import { formatDate } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
 import SponsorshipList from "@/components/views/sponsorship/sponsorship-list";
 import { formatGodsonsData } from "@/lib/sponsorship/formatGodsonsData";
@@ -41,7 +40,6 @@ interface OwnerSlideOverProps {
   userProfile: Profiles["Row"];
   godsons: GodsonsType[];
 }
-
 export function OwnerSlideOver({ user, userProfile, godsons }: OwnerSlideOverProps) {
   const { isOpen, closeSlideOver, tab } = useLayoutSlideOverStore();
 
@@ -56,41 +54,22 @@ export function OwnerSlideOver({ user, userProfile, godsons }: OwnerSlideOverPro
   }
 
   return (
-    <Transition.Root show={isOpen} as={Fragment}>
-      <Dialog as="div" className="relative z-40" onClose={closeSlideOver}>
-        <Transition.Child
-          as={Fragment}
-          enter="ease-in-out duration-500"
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leave="ease-in-out duration-500"
-          leaveFrom="opacity-100"
-          leaveTo="opacity-0"
-        >
-          <div className="fixed inset-0 top-[65px] bg-blackDK/30 bg-opacity-75 transition-opacity" />
-        </Transition.Child>
-
-        <div className="fixed inset-0 top-[65px] overflow-hidden">
-          <div className="absolute inset-0 top-[65px] overflow-hidden">
-            <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
-              <Transition.Child
-                as={Fragment}
-                enter="transform transition ease-in-out duration-500 sm:duration-700"
-                enterFrom="translate-x-full"
-                enterTo="translate-x-0"
-                leave="transform transition ease-in-out duration-500 sm:duration-700"
-                leaveFrom="translate-x-0"
-                leaveTo="translate-x-full"
-              >
-                <Dialog.Panel className="pointer-events-auto w-screen max-w-md">
-                  <_RenderTab />
-                </Dialog.Panel>
-              </Transition.Child>
-            </div>
-          </div>
+    <>
+      <div
+        className={cn("fixed z-[35] h-[100dvh] w-[100dvw] bg-black bg-opacity-50", isOpen ? "" : "hidden")}
+        onClick={() => closeSlideOver()}
+      ></div>
+      <div
+        className={cn(
+          "fixed right-0 top-0 z-40 h-[100dvh] overflow-hidden bg-white transition-all duration-300",
+          isOpen ? "w-full sm:w-[33%]" : "w-0",
+        )}
+      >
+        <div className="h-full w-[100vw] sm:w-[33vw] overflow-hidden">
+          <_RenderTab />
         </div>
-      </Dialog>
-    </Transition.Root>
+      </div>
+    </>
   );
 }
 
@@ -101,9 +80,7 @@ function HelpTab() {
       <div className="cursor-pointer border-b py-4" onClick={closeSlideOver}>
         <div className="flex items-center justify-between px-4">
           <ArrowLeftIcon className="w-8 text-blackDK" />
-          <Dialog.Title className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">
-            Besoin d'aide ?
-          </Dialog.Title>
+          <p className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">Besoin d'aide ?</p>
           <div />
         </div>
       </div>
@@ -296,9 +273,7 @@ function Sponsorship({ goBack, userProfile, godsons }) {
       <div className="cursor-pointer border-b py-4" onClick={goBack}>
         <div className="flex items-center justify-between px-4">
           <ArrowLeftIcon className="w-8 text-blackDK" />
-          <Dialog.Title className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">
-            Mon parrainage
-          </Dialog.Title>
+          <p className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">Mon parrainage</p>
           <div />
         </div>
       </div>

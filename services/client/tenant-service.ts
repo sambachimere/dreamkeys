@@ -2,10 +2,12 @@ import { Database } from "@/types/database/schema";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { TenantFiles } from "./tenant-files-service";
 import { createClient } from "@/lib/supabase/client";
+import { Guarantors } from "./guarantor-service";
 
 export type Tenants = Database["public"]["Tables"]["tenants"];
 export type TenantsWithAllRelations = Tenants["Row"] & {
-  tenant_files: TenantFiles["Row"][];
+  tenant_files?: TenantFiles["Row"];
+  guarantors?: Guarantors["Row"][];
 };
 
 const supabase = createClient();
@@ -18,14 +20,14 @@ export async function getTenantsByTenantFileId(params: { tenantFileId }) {
 
   const { data, error, status } = await supabase //
     .from("tenants")
-    .select(`*, tenant_files(*)`)
+    .select(`*, guarantors(*), tenant_files(*)`)
     .eq("tenant_file_id", params.tenantFileId);
 
   if (error && status !== 406) {
     console.warn(error);
   }
 
-  return data as Tenants["Row"][];
+  return data as TenantsWithAllRelations[];
 }
 
 export async function getTenant(params: { tenantId: Tenants["Row"]["tenant_id"] }) {

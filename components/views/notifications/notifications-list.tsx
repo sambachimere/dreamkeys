@@ -67,9 +67,9 @@ export function NotificationsList({ user }: NotificationsListProps) {
     <div className="notifications-list relative mt-[68px] flex h-[calc(100vh-68px)] max-h-[calc(100vh-68px)] flex-col overflow-y-scroll bg-white shadow-xl">
       <header className="flex cursor-pointer items-center justify-between border-b p-4" onClick={closeSlideOver}>
         <ArrowLeftIcon className="w-8 text-blackDK" />
-        <Dialog.Title className="flex w-full justify-center text-lg font-semibold leading-6 text-blackDK lg:text-xl">
+        <p className="flex w-full justify-center text-lg font-semibold leading-6 text-blackDK lg:text-xl">
           Mes notifications
-        </Dialog.Title>
+        </p>
       </header>
 
       <div className="relative flex h-full flex-col">
