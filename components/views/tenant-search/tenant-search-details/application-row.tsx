@@ -27,7 +27,7 @@ export function ApplicationRow({ application }: ApplicationRowProps) {
   }
 
   return (
-    <div className="application-row mb-4 grid grid-cols-5 items-center justify-items-center rounded-xl bg-lightGrayDK p-4">
+    <div className="application-row mb-4 grid items-center justify-items-center gap-4 rounded-xl bg-lightGrayDK p-4 text-sm md:grid-cols-5 md:text-base">
       {/* ROW CONTENT */}
       <AvatarItem avatarSrc={profiles.avatar_url} />
 
@@ -41,13 +41,13 @@ export function ApplicationRow({ application }: ApplicationRowProps) {
 
       <Button
         className={cn(
-          "flex items-center justify-center gap-2 rounded-xl border border-black bg-white px-4 py-2 text-black",
+          "flex w-full items-center justify-center gap-2 rounded-xl border border-black bg-white px-4 py-2 text-black md:w-fit",
           "hover:border-pinkDK hover:bg-pinkDK hover:text-white",
         )}
         onClick={() => handleShowApplication()}
       >
         <PlusCircleIcon className="h-5 w-5 " />
-        <p className="">Voir le dossier</p>
+        <p className="text-nowrap">Voir le dossier</p>
       </Button>
 
       {/* ROW MODAL */}

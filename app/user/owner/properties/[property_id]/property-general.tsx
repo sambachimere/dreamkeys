@@ -299,7 +299,7 @@ export function PropertyGeneral({ property, validatedApplication }: PropertyGene
                   disabled={mandateDocumentQuery.isLoading || mandateDocumentQuery.isError}
                 >
                   <ChevronRightIcon className="mb-1 h-5 w-5 text-pinkDK group-hover:text-pinkDK" />
-                  <p className="border-b-2 border-transparent leading-none text-black group-hover:border-b-2 group-hover:border-black group-hover:text-pinkDK">
+                  <p className="leading-none text-black group-hover:text-pinkDK group-hover:underline">
                     {mandateDocumentQuery.isLoading ? "Chargement du mandat..." : "Voir le mandat"}
                   </p>
 

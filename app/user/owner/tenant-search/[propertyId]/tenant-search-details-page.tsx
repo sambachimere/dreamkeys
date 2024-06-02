@@ -22,13 +22,13 @@ export function TenantSearchDetailsPage({ applications }: TenantSearchDetailsPag
 
   return (
     <div className="tenant-search-details-page flex basis-auto flex-col gap-10 p-5 lg:p-10">
-      <header className="flex gap-2">
+      <header className="flex flex-wrap gap-2 md:flex-nowrap">
         <div className="flex w-full flex-col gap-2">
           <p className="font-semibold text-darkGrayDK">Candidatures</p>
-          <h2 className="text-4xl font-bold">Recherche locataire</h2>
+          <h2 className="text-3xl font-bold md:text-4xl">Recherche locataire</h2>
         </div>
 
-        <div className="flex w-full items-end justify-end">
+        <div className="flex w-full items-end justify-start  md:justify-end">
           <Link href="/user/owner/tenant-search">
             <Button
               className={cn(
@@ -45,16 +45,16 @@ export function TenantSearchDetailsPage({ applications }: TenantSearchDetailsPag
       <div className="flex w-fit flex-col gap-4 rounded-xl bg-lightGrayDK p-4">
         <TenantSearchPropertyDetails property={applications[0].properties} />
 
-        <div className="flex w-fit items-center gap-4 px-4">
+        <div className="flex h-fit w-fit items-center gap-4 px-4">
           <div>
             <AvatarItem />
           </div>
 
           <div>
-            <p className="font-semibold">
+            <p className="text-sm font-semibold md:text-base">
               Vous avez reçu <span className="text-pinkDK">{currentApplications.length}</span> candidatures
             </p>
-            <p className="text-sm">Veuillez choisir votre futur locataire</p>
+            <p className="text-xs md:text-sm">Veuillez choisir votre futur locataire</p>
           </div>
         </div>
       </div>

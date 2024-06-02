@@ -70,7 +70,9 @@ export function InterventionCard({ intervention, isInterventionDetailsPage = fal
         <div className="flex items-center gap-4 text-sm md:text-base">
           <p className="text-nowrap font-semibold md:hidden">Nature de l'incident :</p>
           <div className="incident-type flex items-center gap-2">
-            <IncidentIconByType incidentType={intervention.intervention_type as IncidentTypes} />
+            <div className="w-6">
+              <IncidentIconByType incidentType={intervention.intervention_type as IncidentTypes} />
+            </div>
             {/* {t(intervention.intervention_type)} */}
             {fromIncidentTypeToText(intervention.intervention_type as IncidentTypes)}
           </div>
