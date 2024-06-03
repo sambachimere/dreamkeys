@@ -24,7 +24,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { t } from "i18next";
 import { TenantTypes } from "@/types/database/tenant/tenant-types";
 
 const formSchema = z.object({

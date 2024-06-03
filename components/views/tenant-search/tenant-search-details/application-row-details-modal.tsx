@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { ApplicationWithAllRelations, updateApplicationStatus } from "@/services/client/application-service";
 import { PlusIcon } from "@heroicons/react/20/solid";
 import { CalendarIcon, CircleDollarSignIcon, MedalIcon, MinusIcon } from "lucide-react";
-import { Fragment, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { MediaWithDescription } from "@/types/database/media-with-description";
 import { ApplicationStatuses } from "@/types/database/application-statuses";
@@ -38,7 +38,6 @@ export type ApplicationRowDetailsModalProps = {
   application: ApplicationWithAllRelations;
 };
 export function ApplicationRowDetailsModal({ showModal, setShowModal, application }: ApplicationRowDetailsModalProps) {
-  console.log("🚀 ~ ApplicationRowDetailsModal ~ application:", application);
   const tenantFiles = application.tenant_files;
   const { t } = useTranslation();
   const [fetchCurrentApplications] = useTenantSearchStore((state) => [state.fetchCurrentApplications]);
