@@ -29,9 +29,9 @@ export function PropertyAssetsList({ property }: PropertyAssetsListProps) {
   };
 
   return (
-    <div className="property-assets flex flex-col gap-5 py-2 sm:max-h-[30vh]">
+    <div className="property-assets flex h-fit flex-col gap-5 py-2">
       <h3 className="ml-8 text-xl font-bold text-black">Les atouts de ce logement</h3>
-      <div className="flex flex-wrap gap-5">
+      <div className="flex flex-wrap items-center gap-5">
         {Object.entries(propertyAssets)
           .filter(([_, value]) => Boolean(value))
           .map(([key]) => (
@@ -39,7 +39,7 @@ export function PropertyAssetsList({ property }: PropertyAssetsListProps) {
               <img
                 src={ASSETS_ICON_PUBLIC_PATH_MAP[key]}
                 alt={ASSETS_ICON_PUBLIC_PATH_MAP[key]}
-                className="h-6 max-h-6 min-h-6 w-6 min-w-6 object-contain"
+                className="h-6 min-h-6 w-6 min-w-6 object-contain"
               />
               <p>{t(`_PROPERTY_ASSETS_${key}`)}</p>
             </div>
