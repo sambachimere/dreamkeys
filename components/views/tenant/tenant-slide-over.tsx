@@ -1,11 +1,11 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Dialog, Transition } from "@headlessui/react";
-import { XMarkIcon, ArrowLeftIcon } from "@heroicons/react/24/outline";
-import { ChatBubbleOvalLeftEllipsisIcon, CheckCircleIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
+
+import { ArrowLeftIcon } from "@heroicons/react/24/outline";
+import { ChatBubbleOvalLeftEllipsisIcon } from "@heroicons/react/24/solid";
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/custom/tabs";
 
@@ -29,7 +29,7 @@ import { useProfilesStore } from "@/stores/profiles-store";
 import { Profiles, updateUserProfileByUserId } from "@/services/client/profile-service";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
-import { formatDate } from "@/lib/utils";
+import { cn, formatDate } from "@/lib/utils";
 import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
 import SponsorshipList from "@/components/views/sponsorship/sponsorship-list";
 import { formatGodsonsData } from "@/lib/sponsorship/formatGodsonsData";
@@ -45,7 +45,7 @@ interface TenantSlideOverProps {
 export function TenantSlideOver({ user, userProfile, godsons }: TenantSlideOverProps) {
   const { tenantSlideOverIsOpen, closeTenantSlideOver, tenantTab } = useLayoutSlideOverStore();
 
-  function tabToDisplay() {
+  function _RenderTab() {
     if (tenantTab === LayoutSlideOverTabs.NOTIFICATIONS) {
       return <NotificationsList user={user} />;
     } else if (tenantTab === LayoutSlideOverTabs.HELP) {
@@ -56,52 +56,36 @@ export function TenantSlideOver({ user, userProfile, godsons }: TenantSlideOverP
   }
 
   return (
-    <Transition.Root show={tenantSlideOverIsOpen} as={Fragment}>
-      <Dialog as="div" className="relative z-40" onClose={closeTenantSlideOver}>
-        <Transition.Child
-          as={Fragment}
-          enter="ease-in-out duration-500"
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leave="ease-in-out duration-500"
-          leaveFrom="opacity-100"
-          leaveTo="opacity-0"
-        >
-          <div className="fixed inset-0 top-[65px] bg-blackDK/30 bg-opacity-75 transition-opacity" />
-        </Transition.Child>
-
-        <div className="fixed inset-0 top-[65px] overflow-hidden">
-          <div className="absolute inset-0 top-[65px] overflow-hidden">
-            <div className="pointer-events-none fixed inset-y-0 right-0 flex max-w-full pl-10">
-              <Transition.Child
-                as={Fragment}
-                enter="transform transition ease-in-out duration-500 sm:duration-700"
-                enterFrom="translate-x-full"
-                enterTo="translate-x-0"
-                leave="transform transition ease-in-out duration-500 sm:duration-700"
-                leaveFrom="translate-x-0"
-                leaveTo="translate-x-full"
-              >
-                <Dialog.Panel className="pointer-events-auto w-screen max-w-md">{tabToDisplay()}</Dialog.Panel>
-              </Transition.Child>
-            </div>
-          </div>
+    <>
+      <div
+        className={cn(
+          "fixed z-[35] h-[100dvh] w-[100dvw] bg-black bg-opacity-50",
+          tenantSlideOverIsOpen ? "" : "hidden",
+        )}
+        onClick={() => closeTenantSlideOver()}
+      ></div>
+      <div
+        className={cn(
+          "fixed right-0 top-0 z-40 h-[100dvh] overflow-hidden bg-white transition-all duration-300",
+          tenantSlideOverIsOpen ? "w-full md:w-[50vw] xl:w-[33vw] 2xl:w-[30vw]" : "w-0",
+        )}
+      >
+        <div className="h-full w-[100vw] overflow-hidden md:w-[50vw] xl:w-[33vw] 2xl:w-[30vw]">
+          <_RenderTab />
         </div>
-      </Dialog>
-    </Transition.Root>
+      </div>
+    </>
   );
 }
 
 function HelpTab() {
   const { closeTenantSlideOver } = useLayoutSlideOverStore();
   return (
-    <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
+    <div className="mt-[56px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl sm:mt-[72px]">
       <div className="cursor-pointer border-b py-4" onClick={closeTenantSlideOver}>
         <div className="flex items-center justify-between px-4">
           <ArrowLeftIcon className="w-8 text-blackDK" />
-          <Dialog.Title className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">
-            Besoin d'aide ?
-          </Dialog.Title>
+          <p className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">Besoin d'aide ?</p>
           <div />
         </div>
       </div>
@@ -197,7 +181,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
   }
 
   return (
-    <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
+    <div className="mt-[56px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl sm:mt-[72px]">
       <div className="border-b py-4 md:py-8">
         <div className="space-y-4 px-8">
           <span className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-[#FFD6E4]">
@@ -283,13 +267,11 @@ function Sponsorship({ userProfile, goBack, godsons }) {
   };
 
   return (
-    <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
+    <div className="mt-[56px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl sm:mt-[72px]">
       <div className="cursor-pointer border-b py-4" onClick={goBack}>
         <div className="flex items-center justify-between px-4">
           <ArrowLeftIcon className="w-8 text-blackDK" />
-          <Dialog.Title className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">
-            Mon parrainage
-          </Dialog.Title>
+          <p className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">Mon parrainage</p>
           <div />
         </div>
       </div>

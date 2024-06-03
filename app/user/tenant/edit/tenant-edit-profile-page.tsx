@@ -187,7 +187,7 @@ export const TenantEditProfilePage = ({ session, profile }) => {
         <div>
           <div className="rounded-[8px] shadow-shadowDK">
             <div className="space-y-5 p-5 md:p-10">
-              <p className="text-xl leading-none text-greenDK">Changer mes informations</p>
+              <p className="text-xl font-medium leading-none text-pinkDK">Changer mes informations</p>
               <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
                 <div className="w-full space-y-2">
                   <label className="font-semibold">Prénom</label>
@@ -243,7 +243,7 @@ export const TenantEditProfilePage = ({ session, profile }) => {
             </div>
             <hr />
             <div className="space-y-5 p-5 md:p-10">
-              <p className="text-xl leading-none text-greenDK">Changer mon mot de passe</p>
+              <p className="text-xl font-medium leading-none text-pinkDK">Changer mon mot de passe</p>
               <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
                 <div className="w-full space-y-2">
                   <label className="font-semibold">Nouveau mot de passe</label>
@@ -272,7 +272,7 @@ export const TenantEditProfilePage = ({ session, profile }) => {
             <hr />
             <div className="space-y-5 p-5 md:p-10">
               <div className="item-center flex flex-col gap-2 sm:flex-row ">
-                <p className="text-xl leading-none text-greenDK">Mot de passe actuel</p>
+                <p className="text-xl font-medium leading-none text-pinkDK">Mot de passe actuel</p>
                 <p>Obligatoire pour toute modification</p>
               </div>
               <div className="item-center flex flex-col gap-5 sm:mr-10 sm:flex-row sm:gap-10">
@@ -291,7 +291,10 @@ export const TenantEditProfilePage = ({ session, profile }) => {
             </div>
           </div>
           <div className="flex justify-end">
-            <button onClick={updateProfile} className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white">
+            <button
+              onClick={updateProfile}
+              className="mt-5 rounded-full bg-pinkDK px-4 py-2 text-white transition-colors duration-300 hover:bg-opacity-90"
+            >
               {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
             </button>
           </div>

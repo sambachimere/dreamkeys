@@ -26,12 +26,14 @@ export function TenantHeader({ userProfile, setSidebarOpen, openNotificationsTab
         <span className="sr-only">Open sidebar</span>
         <Bars3Icon className="h-6 w-6" aria-hidden="true" />
       </button>
-      <Link
-        href="#"
-        className="hidden rounded-full bg-pinkDK px-4 py-2 font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:block"
-      >
-        Économisez 400€ sur votre loyer
-      </Link>
+      <div className="hidden lg:flex lg:flex-1">
+        <Link
+          href="#"
+          className="rounded-full bg-pinkDK px-4 py-2 font-semibold text-white transition hover:bg-pinkDK hover:text-white"
+        >
+          Économisez 400€ sur votre loyer
+        </Link>
+      </div>
 
       <div className="flex flex-1 items-stretch justify-center">
         <div className="flex flex-shrink-0 items-center">

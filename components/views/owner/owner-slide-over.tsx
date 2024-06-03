@@ -1,9 +1,9 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Dialog, Transition } from "@headlessui/react";
+
 import { ArrowLeftIcon } from "@heroicons/react/24/outline";
 import { ChatBubbleOvalLeftEllipsisIcon } from "@heroicons/react/24/solid";
 
@@ -76,7 +76,7 @@ export function OwnerSlideOver({ user, userProfile, godsons }: OwnerSlideOverPro
 function HelpTab() {
   const { closeSlideOver } = useLayoutSlideOverStore();
   return (
-    <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
+    <div className="mt-[56px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl sm:mt-[72px]">
       <div className="cursor-pointer border-b py-4" onClick={closeSlideOver}>
         <div className="flex items-center justify-between px-4">
           <ArrowLeftIcon className="w-8 text-blackDK" />
@@ -176,7 +176,7 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
   }
 
   return (
-    <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
+    <div className="mt-[56px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl sm:mt-[72px]">
       <div className="border-b py-4 md:py-8">
         <div className="space-y-4 px-8">
           <span className="inline-flex h-24 w-24 items-center justify-center rounded-full bg-[#FFD6E4]">
@@ -269,7 +269,7 @@ function Sponsorship({ goBack, userProfile, godsons }) {
   };
 
   return (
-    <div className="mt-[65px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl">
+    <div className="mt-[56px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl sm:mt-[72px]">
       <div className="cursor-pointer border-b py-4" onClick={goBack}>
         <div className="flex items-center justify-between px-4">
           <ArrowLeftIcon className="w-8 text-blackDK" />

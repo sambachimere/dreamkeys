@@ -20,7 +20,7 @@ export type NotificationsListProps = {
   user: User;
 };
 export function NotificationsList({ user }: NotificationsListProps) {
-  const { closeSlideOver } = useLayoutSlideOverStore();
+  const { closeSlideOver, closeTenantSlideOver } = useLayoutSlideOverStore();
   const { notSeenNotifications, seenNotifications, fetchCurrentNotifications } = useNotificationsStore();
 
   const [toggleOldNotifications, setToggleOldNotifications] = useState(false);
@@ -63,9 +63,14 @@ export function NotificationsList({ user }: NotificationsListProps) {
     notificationsServiceClient.upsertNotifications({ notifications: updatedNotifications });
   }
 
+  function handleOnHeaderClick() {
+    closeSlideOver();
+    closeTenantSlideOver();
+  }
+
   return (
-    <div className="notifications-list relative mt-[68px] flex h-[calc(100vh-68px)] max-h-[calc(100vh-68px)] flex-col overflow-y-scroll bg-white shadow-xl">
-      <header className="flex cursor-pointer items-center justify-between border-b p-4" onClick={closeSlideOver}>
+    <div className="notifications-list relative mt-[56px] flex h-[calc(100vh-68px)] max-h-[calc(100vh-68px)] flex-col overflow-y-scroll bg-white shadow-xl sm:mt-[72px]">
+      <header className="flex cursor-pointer items-center justify-between border-b p-4" onClick={handleOnHeaderClick}>
         <ArrowLeftIcon className="w-8 text-blackDK" />
         <p className="flex w-full justify-center text-lg font-semibold leading-6 text-blackDK lg:text-xl">
           Mes notifications
