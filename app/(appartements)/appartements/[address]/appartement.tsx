@@ -394,9 +394,12 @@ export function Appartement({
             <h3 className="mb-5 ml-8 text-xl font-bold text-black">
               Description <span className="text-white">- DK-{property.reference}</span>
             </h3>
-            <p className="text-sm lg:text-base">
-              {property?.webpage_description ? property?.webpage_description : "Description à venir"}
-            </p>
+
+            {property?.webpage_description ? (
+              <p className="text-sm lg:text-base">property?.webpage_description</p>
+            ) : (
+              <p className="ml-8 text-sm text-gray-500 lg:text-base">Description à venir</p>
+            )}
           </div>
 
           <Separator className="my-5" />
