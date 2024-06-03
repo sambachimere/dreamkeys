@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { CustomSwiper } from "@/components/ui/custom/custom-swiper";
 import { TSXMarker } from "@/components/ui/custom/map/tsx-marker";
 import { PropertyPhoto } from "@/types/database/Properties/PropertyPhoto";
+import Link from "next/link";
 
 initI18n();
 
@@ -91,27 +92,29 @@ export function MarkerPropertyDetails({ property, showPhotos = false }: MarkerPr
             </div>
           )}
 
-          <div className="flex h-full w-full flex-col justify-between px-3 py-2">
-            <header className="h-full">
-              <h4 className="font-semibold text-darkGrayDK">{property.address}</h4>
-            </header>
-            <div>
-              <p className="font-semibold text-pinkDK">
-                {property.rent}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²
-              </p>
-              <div className="flex items-center gap-2 ">
-                <p>{property.number_of_rooms} pièces</p>
-                <span className="rounded-full bg-grayDK p-[3px]"></span>
-                <p>{property.furnished ? t(property.furnished) : t(PropertyFurnitures.NOT_FURNISHED)}</p>
-                <span className="rounded-full bg-grayDK p-[3px]"></span>
-                <p>
-                  {property.floor_nb === 0 //
-                    ? "RDC"
-                    : `${property.floor_nb}e étage`}
+          <Link href={`/appartements/${property.webpage_slug}`}>
+            <div className="flex h-full w-full flex-col justify-between px-3 py-2">
+              <header className="h-full">
+                <h4 className="font-semibold text-darkGrayDK">{property.address}</h4>
+              </header>
+              <div>
+                <p className="font-semibold text-pinkDK">
+                  {property.rent}&nbsp;€&nbsp;cc - {property.surface}&nbsp;m²
                 </p>
+                <div className="flex items-center gap-2 text-black">
+                  <p>{property.number_of_rooms} pièces</p>
+                  <span className="rounded-full bg-grayDK p-[3px]"></span>
+                  <p>{property.furnished ? t(property.furnished) : t(PropertyFurnitures.NOT_FURNISHED)}</p>
+                  <span className="rounded-full bg-grayDK p-[3px]"></span>
+                  <p>
+                    {property.floor_nb === 0 //
+                      ? "RDC"
+                      : `${property.floor_nb}e étage`}
+                  </p>
+                </div>
               </div>
             </div>
-          </div>
+          </Link>
         </div>
         <span className="absolute -bottom-1/2 z-0 h-4 w-4 -translate-y-1/2 rotate-45 rounded-[2px] bg-white"></span>
       </div>

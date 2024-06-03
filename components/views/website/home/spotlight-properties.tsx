@@ -36,7 +36,7 @@ export function SpotlightProperties({ featuredProperties }: SpotlightPropertiesP
   }
 
   return (
-    <div className="space-y-10 bg-[#F7F7F7] px-5 pt-10 md:pt-20">
+    <div className="space-y-10 bg-lightGrayDK px-5 pt-10 md:pt-20">
       <div className="mx-auto grid w-fit gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {fetchedFeaturedProperties.map((fetchedFeaturedProperty, index) => (
           <Link
@@ -84,8 +84,12 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
     <div className="flex flex-col items-center">
       <PropertyLiveVistorCount property={property} suffixMessage="visiteurs en ce moment" />
 
-      <Card className="relative mt-4">
-        <div className="absolute left-3 top-3 z-30 mb-3 inline-block rounded-sm bg-[#C7F7EC] px-2 py-1 text-[12px] font-medium text-greenDK">
+      <Card className="group relative mt-4">
+        <div
+          className={cn(
+            "absolute left-3 top-3 z-30 mb-3 inline-block rounded-sm bg-[#C7F7EC] px-2 py-1 text-[12px] font-medium text-greenDK",
+          )}
+        >
           À la une
         </div>
 
@@ -110,15 +114,22 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
         </div>
 
         <div className="mt-5 flex flex-col items-center justify-center gap-1 p-4">
-          <div className="text-md flex items-center text-gray-500">
-            <span>{property.number_of_rooms} pièces</span>
-            <Dot className="w-5" />
-            <span>{property.surface}m²</span>
-            <Dot className="w-5" />
-            <span>{property.furnished}</span>
+          <div className="text-md flex items-center text-black">
+            <p className="font-semibold">
+              <span className="">{property.number_of_rooms}</span> pièces
+            </p>
+            <Dot className="w-5 text-pinkDK" />
+            <p className="font-semibold">
+              <span className="">{property.surface}</span>
+              m²
+            </p>
+            <Dot className="w-5 text-pinkDK" />
+            <p className="font-semibold">
+              <span className="">{property.furnished}</span>
+            </p>
           </div>
-          <div className="text-md white text-center text-grayDK">{truncateSentence(property.address, 30)}</div>
-          <div className="text-2xl font-bold text-gray-900">{property.rent}€ cc</div>
+          <div className="text-md white text-center text-gray-500">{truncateSentence(property.address, 30)}</div>
+          <div className="text-2xl font-bold text-darkGrayDK group-hover:text-pinkDK">{property.rent}€ cc</div>
         </div>
       </Card>
     </div>
