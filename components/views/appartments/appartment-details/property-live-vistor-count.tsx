@@ -11,13 +11,13 @@ export type PropertyLiveVistorCountProps = {
   suffixMessage?: string;
   /** hex color code */
   bgColor?: string;
-  classNames?: string;
+  className?: string;
 };
 export function PropertyLiveVistorCount({
   property,
   suffixMessage,
   bgColor = "#FF385D",
-  classNames,
+  className,
 }: PropertyLiveVistorCountProps) {
   const supabase = createClientInstance();
   const [liveVisitorCount, setLiveVisitorCount] = useState(0);
@@ -48,7 +48,7 @@ export function PropertyLiveVistorCount({
   }
 
   return (
-    <div className={cn(classNames, "flex items-center justify-center gap-4 px-8 text-black sm:gap-3 md:px-0")}>
+    <div className={cn(className, "flex items-center justify-center gap-4 px-8 text-black sm:gap-3 md:px-0")}>
       <div className="relative aspect-square h-3 w-3">
         <span
           className={cn(

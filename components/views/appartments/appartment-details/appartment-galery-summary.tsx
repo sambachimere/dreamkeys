@@ -118,7 +118,7 @@ export function AppartmentGalerySummary({ propertyPublicMediaFile }: AppartmentG
       </div>
 
       <div className="flex flex-col items-center justify-center">
-        <PropertyLiveVistorCount property={selectedProperty} classNames="mb-4"/>
+        <PropertyLiveVistorCount property={selectedProperty} className="mb-4"/>
 
         {selectedProperty.property_virtual_visits.length > 0 ? (
           <>

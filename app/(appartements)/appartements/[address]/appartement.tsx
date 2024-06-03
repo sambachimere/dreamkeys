@@ -402,7 +402,6 @@ export function Appartement({
           <Separator className="my-5" />
 
           <div>
-            <h3 className="mb-5 ml-8 text-xl font-bold text-black">Les atouts de ce logement</h3>
             <PropertyAssetsList property={property} />
           </div>
 
