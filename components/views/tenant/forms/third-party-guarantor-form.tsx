@@ -22,6 +22,7 @@ import {
 
 import { GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
 import { GuarantorThirdParties } from "@/types/database/guarantor/guarantor-third-parties";
+import { TenantTypes } from "@/types/database/tenant/tenant-types";
 
 const formSchema = z.object({
   thirdparty_name: z.string().min(1, { message: "Ce champ est requis" }),
@@ -156,7 +157,9 @@ export function ThirdPartyGuarantorForm({}) {
                     key={`guarantors_tenant_${currentTenant.tenant_id}`}
                     value={`${GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX}${index}`}
                   >
-                    {t(`${currentTenant.firstname} ${currentTenant.lastname}`)}
+                    {currentTenant.tenant_type === TenantTypes.COMPANY
+                      ? `${currentTenant.company_name}`
+                      : `${currentTenant.firstname} ${currentTenant.lastname}`}
                   </SelectItem>
                 ))}
               </SelectGroup>

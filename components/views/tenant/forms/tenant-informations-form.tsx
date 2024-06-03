@@ -3,7 +3,7 @@
 import { UserIcon, BuildingOfficeIcon } from "@heroicons/react/24/solid";
 import { Separator } from "@/components/ui/custom/separator";
 import { PhysicalPersonTenantForm } from "@/components/views/tenant/forms/physical-person-tenant-form";
-import { CompanTenantForm } from "./company-tenant-form";
+import { CompanyTenantForm } from "./company-tenant-form";
 import { TenantTypes } from "@/types/database/tenant/tenant-types";
 import { cn } from "@/lib/utils";
 import { INITIAL_TENANT, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
@@ -71,7 +71,7 @@ export function TenantInformationsForm({ className }: { className?: string }) {
         <Separator />
       </div>
 
-      {currentSelectedTenant.tenant_type === TenantTypes.PERSON ? <PhysicalPersonTenantForm /> : <CompanTenantForm />}
+      {currentSelectedTenant.tenant_type === TenantTypes.PERSON ? <PhysicalPersonTenantForm /> : <CompanyTenantForm />}
     </div>
   );
 }

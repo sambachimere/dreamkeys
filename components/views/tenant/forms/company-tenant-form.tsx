@@ -23,7 +23,7 @@ const formSchema = z.object({
   additional_informations: z.string(),
 });
 
-export function CompanTenantForm({}) {
+export function CompanyTenantForm({}) {
   const { currentTenants, selectedTenantIndex, setSelectedTenant, setIsValidForNextStep } = useOnboardingTenantStore();
 
   const currentSelectedTenant = useMemo(() => {
@@ -60,7 +60,7 @@ export function CompanTenantForm({}) {
   }, [form, currentSelectedTenant]);
 
   useEffect(() => {
-    console.log("[CompanTenantForm] check form validity", checkFormValidity());
+    console.log("[CompanyTenantForm] check form validity", checkFormValidity());
     if (checkFormValidity()) {
       setIsValidForNextStep(true);
     } else {

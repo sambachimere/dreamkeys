@@ -30,6 +30,7 @@ import { CalendarIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import { CustomCalendar } from "@/components/ui/custom/custom-calendar/custom-calendar";
+import { TenantTypes } from "@/types/database/tenant/tenant-types";
 
 const formSchema = z.object({
   first_name: z.string().min(1, { message: "Ce champ est requis" }),
@@ -224,7 +225,9 @@ export function PhysicalPersonGuarantorForm({}) {
                     key={`guarantors_tenant_${currentTenant.tenant_id}`}
                     value={`${GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX}${index}`}
                   >
-                    {t(`${currentTenant.firstname} ${currentTenant.lastname}`)}
+                    {currentTenant.tenant_type === TenantTypes.COMPANY
+                      ? `${currentTenant.company_name}`
+                      : `${currentTenant.firstname} ${currentTenant.lastname}`}
                   </SelectItem>
                 ))}
               </SelectGroup>

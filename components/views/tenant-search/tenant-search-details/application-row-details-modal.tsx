@@ -161,7 +161,7 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
           <div className="flex w-full flex-col rounded-xl border border-grayDK p-1 sm:gap-1">
             {/* BASE ROW */}
             <div className="grid w-full grid-cols-1 gap-1 sm:grid-cols-3 sm:gap-0">
-              <div className="details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-grayDK px-4 text-center sm:border-r sm:text-left">
+              <div className="details-grid-cell flex flex-col justify-between gap-3 border-grayDK px-4 py-3 text-center sm:gap-2 sm:border-r sm:py-2 sm:text-left">
                 <p className="font-semibold">Composition de la location</p>
                 <div className="flex items-center justify-center pl-2 sm:justify-start">
                   <div className="mr-4 w-2">
@@ -174,7 +174,7 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
                 </div>
               </div>
 
-              <div className="details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-t border-grayDK px-4 text-center sm:border-r sm:border-t-0 sm:text-left">
+              <div className="details-grid-cell flex flex-col justify-between gap-3 border-t border-grayDK px-4 py-3 text-center sm:gap-2 sm:border-r sm:border-t-0 sm:py-2 sm:text-left">
                 <p className="font-semibold">Emménagement souhaité</p>
                 <div className="flex items-center justify-center pl-2 sm:justify-start">
                   <CalendarIcon className="mr-4" />
@@ -184,7 +184,7 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
 
               <div
                 className={
-                  "details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-t border-grayDK px-4 text-center sm:border-none sm:text-left"
+                  "details-grid-cell flex flex-col justify-between gap-3 border-t border-grayDK px-4 py-3 text-center sm:gap-2 sm:border-none sm:py-2 sm:text-left"
                 }
               >
                 <p className="font-semibold">Situation professionnelle</p>
@@ -203,7 +203,7 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
                   showDetails ? "grid" : "grid sm:hidden",
                 )}
               >
-                <div className="details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-t border-grayDK px-4 text-center sm:border-r sm:border-t-0 sm:text-left">
+                <div className="details-grid-cell flex flex-col justify-between gap-3 border-t border-grayDK px-4 py-3 text-center sm:gap-2 sm:border-r sm:border-t-0 sm:py-2 sm:text-left">
                   <p className="font-semibold">Revenus cumulés (locataire)</p>
                   <div className="flex items-center justify-center pl-2 sm:justify-start">
                     <CircleDollarSignIcon className="mr-4" />
@@ -211,7 +211,7 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
                   </div>
                 </div>
 
-                <div className="details-grid-cell flex flex-col justify-between py-3 sm:py-2 gap-3 sm:gap-2 border-t border-grayDK px-4 text-center sm:border-r sm:border-t-0 sm:text-left">
+                <div className="details-grid-cell flex flex-col justify-between gap-3 border-t border-grayDK px-4 py-3 text-center sm:gap-2 sm:border-r sm:border-t-0 sm:py-2 sm:text-left">
                   <p className="font-semibold">Revenus cumulés (garants)</p>
                   <div className="flex items-center justify-center pl-2 sm:justify-start">
                     <CircleDollarSignIcon className="mr-4" />
@@ -263,9 +263,9 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
 
                   {tenantFiles.tenants.map((tenant) => (
                     <SelectItem key={`tenant-${tenant.tenant_id}`} value={tenant.tenant_id}>
-                      {tenant.tenant_type === TenantTypes.PERSON
-                        ? `${tenant.firstname} ${tenant.lastname}`
-                        : tenant.company_name}
+                      {tenant.tenant_type === TenantTypes.COMPANY
+                        ? `${tenant.company_name}`
+                        : `${tenant.firstname} ${tenant.lastname}`}
                     </SelectItem>
                   ))}
                 </SelectGroup>
@@ -311,9 +311,9 @@ export function ApplicationRowDetailsModal({ showModal, setShowModal, applicatio
 
                   {selectedTenant.guarantors.map((guarantor) => (
                     <SelectItem key={`guarantor-${guarantor.guarantor_id}`} value={guarantor.guarantor_id}>
-                      {guarantor.guarantor_type === GuarantorTypes.PERSON
-                        ? `${guarantor.firstname} ${guarantor.lastname}`
-                        : guarantor.company_name}
+                      {guarantor.guarantor_type === GuarantorTypes.COMPANY
+                        ? `${guarantor.company_name}`
+                        : `${guarantor.firstname} ${guarantor.lastname}`}
                     </SelectItem>
                   ))}
                 </SelectGroup>
