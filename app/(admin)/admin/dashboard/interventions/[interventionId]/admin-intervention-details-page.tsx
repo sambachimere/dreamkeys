@@ -1179,7 +1179,6 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
     <div className="flex flex-col justify-center p-4">
       <header className="mb-8 flex items-center justify-between">
         <h2 className="text-4xl">Détails de l'intervention</h2>
-
         {/* <div>
           <button className="flex justify-center items-center gap-1 hover:text-greenDK">
             <p>(Manager only)</p>
@@ -1215,10 +1214,12 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
         </div>
         <div className="items-center gap-2 text-xl sm:flex">
           <div className="flex items-center gap-2">
-            <_IconByIncidentType
-              incidentType={selectedIntervention.intervention_type as IncidentTypes}
-              classNames="h-8"
-            />
+            <div className="w-6">
+              <_IconByIncidentType
+                incidentType={selectedIntervention.intervention_type as IncidentTypes}
+                classNames="h-8"
+              />
+            </div>
             {/* <p className="text-2xl">{t(selectedIntervention.intervention_type)}</p> */}
             <p className="text-2xl">{fromIncidentTypeToText(selectedIntervention.intervention_type)}</p>
           </div>
@@ -1390,157 +1391,160 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
         </div>
       )}
 
-      {selectedIntervention.intervention_bill_owner_validation === false ? (
-        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-orangeDK p-4 text-center shadow-shadowDK">
-          <header className="border-b pb-5">
-            <h3 className="text-2xl text-orangeDK">La facture a été refusé par le propriétaire</h3>
-            <p className="text-xl">
-              Veuillez prendre contact avec lui, puis lui soumettre une nouvelle facture si besoin.
-            </p>
-          </header>
-
-          <div className="grid w-fit grid-cols-2 gap-4">
-            <div className="group relative">
-              <img
-                src={selectedIntervention.intervention_bill_path && billSrcMap}
-                alt={selectedIntervention.intervention_bill_path}
-                className="aspect-square max-h-52 w-full"
-              />
-              <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setBillLightboxController({
-                      toggler: !billLightboxController.toggler,
-                      slide: 1,
-                    })
-                  }
-                >
-                  <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                </button>
-
-                <button type="button" onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}>
-                  <TrashIcon className="w-7 text-white hover:text-greenDK" />
-                </button>
-              </div>
-            </div>
-
-            <FsLightbox
-              toggler={billLightboxController.toggler}
-              sources={[selectedIntervention.intervention_bill_path && billSrcMap]}
-              types={[...new Array(1).fill("image")]}
-              slide={billLightboxController.slide}
-            />
-
-            <div className="relative flex h-full w-full items-center justify-center border text-gray-500 hover:text-greenDK">
-              <label
-                className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 border p-2 text-center"
-                htmlFor="type_update_input"
-              >
-                <PlusIcon className="w-7" />
-                <span>Uploader la facture</span>
-              </label>
-              <input
-                className="absolute left-0 top-0 z-10 h-full w-full cursor-pointer opacity-0"
-                type="file"
-                accept="image/*, application/pdf"
-                id="update_input"
-                multiple
-                onChange={(e) => handleBillUpload(e)}
-              />
-            </div>
-          </div>
-          <button className="mt-2 w-fit rounded-full bg-greenDK px-5 py-2 text-white" onClick={sendNewBill}>
-            Envoyer la nouvelle facture
-          </button>
-        </div>
-      ) : (
-        selectedIntervention.intervention_bill_path && (
-          <div className="mb-7 flex w-fit flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
-            <header className="text-greenDK">
-              <h3 className="text-2xl">Facture</h3>
+      {
+        selectedIntervention.intervention_bill_owner_validation === false ? (
+          <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-orangeDK p-4 text-center shadow-shadowDK">
+            <header className="border-b pb-5">
+              <h3 className="text-2xl text-orangeDK">La facture a été refusé par le propriétaire</h3>
+              <p className="text-xl">
+                Veuillez prendre contact avec lui, puis lui soumettre une nouvelle facture si besoin.
+              </p>
             </header>
 
-            <div className="w-fit">
-              <div className="flex flex-col items-center">
-                {isPdf(selectedIntervention.intervention_bill_path) ? (
-                  <>
-                    <div className="group relative">
-                      <iframe
-                        src={selectedIntervention.intervention_bill_path && billSrcMap}
-                        title="PDF Viewer"
-                        className="aspect-square max-h-52 w-full"
-                      />
-                      <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                        <Dialog open={openBillDialog} onOpenChange={setOpenBillDialog}>
-                          <button onClick={() => setOpenBillDialog(!openBillDialog)}>
-                            <MagnifyingGlassIcon className="w-7 cursor-pointer text-white hover:text-greenDK" />
-                          </button>
-                          <DialogContent className="flex flex-col items-center md:max-w-fit">
-                            <iframe
-                              src={selectedIntervention.intervention_bill_path && billSrcMap}
-                              title="PDF Viewer"
-                              className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
-                            />
-                          </DialogContent>
-                        </Dialog>
-                      </div>
-                    </div>
-                    <button
-                      className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
-                      onClick={() => setOpenBillDialog(!openBillDialog)}
-                    >
-                      Voir la facture
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <div className="group relative">
-                      <img
-                        src={selectedIntervention.intervention_bill_path && billSrcMap}
-                        alt={selectedIntervention.intervention_bill_path}
-                        className="aspect-square max-h-52 w-full"
-                      />
-                      <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setBillLightboxController({
-                              toggler: !billLightboxController.toggler,
-                              slide: 1,
-                            })
-                          }
-                        >
-                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                        </button>
-                      </div>
-                    </div>
+            <div className="grid w-fit grid-cols-2 gap-4">
+              <div className="group relative">
+                <img
+                  src={selectedIntervention.intervention_bill_path && billSrcMap}
+                  alt={selectedIntervention.intervention_bill_path}
+                  className="aspect-square max-h-52 w-full"
+                />
+                <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBillLightboxController({
+                        toggler: !billLightboxController.toggler,
+                        slide: 1,
+                      })
+                    }
+                  >
+                    <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                  </button>
 
-                    <FsLightbox
-                      toggler={billLightboxController.toggler}
-                      sources={[selectedIntervention.intervention_bill_path && billSrcMap]}
-                      types={[...new Array(1).fill("image")]}
-                      slide={billLightboxController.slide}
-                    />
+                  <button type="button" onClick={() => handleBillDelete(selectedIntervention.intervention_bill_path)}>
+                    <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                  </button>
+                </div>
+              </div>
 
-                    <button
-                      className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
-                      onClick={() =>
-                        setBillLightboxController({
-                          toggler: !billLightboxController.toggler,
-                          slide: 1,
-                        })
-                      }
-                    >
-                      Voir la facture
-                    </button>
-                  </>
-                )}
+              <FsLightbox
+                toggler={billLightboxController.toggler}
+                sources={[selectedIntervention.intervention_bill_path && billSrcMap]}
+                types={[...new Array(1).fill("image")]}
+                slide={billLightboxController.slide}
+              />
+
+              <div className="relative flex h-full w-full items-center justify-center border text-gray-500 hover:text-greenDK">
+                <label
+                  className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 border p-2 text-center"
+                  htmlFor="type_update_input"
+                >
+                  <PlusIcon className="w-7" />
+                  <span>Uploader la facture</span>
+                </label>
+                <input
+                  className="absolute left-0 top-0 z-10 h-full w-full cursor-pointer opacity-0"
+                  type="file"
+                  accept="image/*, application/pdf"
+                  id="update_input"
+                  multiple
+                  onChange={(e) => handleBillUpload(e)}
+                />
               </div>
             </div>
+            <button className="mt-2 w-fit rounded-full bg-greenDK px-5 py-2 text-white" onClick={sendNewBill}>
+              Envoyer la nouvelle facture
+            </button>
           </div>
-        )
-      )}
+        ) : null
+        // TODO: delete if not needed anymore
+        // (
+        //   selectedIntervention.intervention_bill_path && (
+        //     <div className="mb-7 flex w-fit flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
+        //       <header className="text-greenDK">
+        //         <h3 className="text-2xl">Facture</h3>
+        //       </header>
+
+        //       <div className="w-fit">
+        //         <div className="flex flex-col items-center">
+        //           {isPdf(selectedIntervention.intervention_bill_path) ? (
+        //             <>
+        //               <div className="group relative">
+        //                 <iframe
+        //                   src={selectedIntervention.intervention_bill_path && billSrcMap}
+        //                   title="PDF Viewer"
+        //                   className="aspect-square max-h-52 w-full"
+        //                 />
+        //                 <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+        //                   <Dialog open={openBillDialog} onOpenChange={setOpenBillDialog}>
+        //                     <button onClick={() => setOpenBillDialog(!openBillDialog)}>
+        //                       <MagnifyingGlassIcon className="w-7 cursor-pointer text-white hover:text-greenDK" />
+        //                     </button>
+        //                     <DialogContent className="flex flex-col items-center md:max-w-fit">
+        //                       <iframe
+        //                         src={selectedIntervention.intervention_bill_path && billSrcMap}
+        //                         title="PDF Viewer"
+        //                         className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
+        //                       />
+        //                     </DialogContent>
+        //                   </Dialog>
+        //                 </div>
+        //               </div>
+        //               <button
+        //                 className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
+        //                 onClick={() => setOpenBillDialog(!openBillDialog)}
+        //               >
+        //                 Voir la facture
+        //               </button>
+        //             </>
+        //           ) : (
+        //             <>
+        //               <div className="group relative">
+        //                 <img
+        //                   src={selectedIntervention.intervention_bill_path && billSrcMap}
+        //                   alt={selectedIntervention.intervention_bill_path}
+        //                   className="aspect-square max-h-52 w-full"
+        //                 />
+        //                 <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+        //                   <button
+        //                     type="button"
+        //                     onClick={() =>
+        //                       setBillLightboxController({
+        //                         toggler: !billLightboxController.toggler,
+        //                         slide: 1,
+        //                       })
+        //                     }
+        //                   >
+        //                     <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+        //                   </button>
+        //                 </div>
+        //               </div>
+
+        //               <FsLightbox
+        //                 toggler={billLightboxController.toggler}
+        //                 sources={[selectedIntervention.intervention_bill_path && billSrcMap]}
+        //                 types={[...new Array(1).fill("image")]}
+        //                 slide={billLightboxController.slide}
+        //               />
+
+        //               <button
+        //                 className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
+        //                 onClick={() =>
+        //                   setBillLightboxController({
+        //                     toggler: !billLightboxController.toggler,
+        //                     slide: 1,
+        //                   })
+        //                 }
+        //               >
+        //                 Voir la facture
+        //               </button>
+        //             </>
+        //           )}
+        //         </div>
+        //       </div>
+        //     </div>
+        //   ))
+      }
 
       <div>
         {isBillNeedValidation() && (

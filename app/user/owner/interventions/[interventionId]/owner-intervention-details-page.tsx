@@ -1,6 +1,24 @@
 "use client";
 
+import { format } from "date-fns";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
+import FsLightbox from "fslightbox-react";
+import { Session } from "@supabase/supabase-js";
+
+import { MagnifyingGlassIcon, PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { CalendarDaysIcon } from "@heroicons/react/24/solid";
+
+import { Button } from "@/components/ui/button";
+import { ComputedStepLabelAndIcon, InterventionCard } from "@/components/views/interventions/intervention-card";
 import { StatusCardInput, StatusCards } from "@/components/ui/custom/status-card";
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { useToast } from "@/components/ui/use-toast";
+
 import {
   Intervention,
   InterventionWithAllRelations,
@@ -14,26 +32,18 @@ import {
   updateInterventionById,
   uploadInterventionFiles,
 } from "@/services/client/intervention-service";
+
 import { useInterventionsStore } from "@/stores/interventions-store";
+
 import { IncidentTypes } from "@/types/database/incident-types";
 import { MediaWithDescription, MediaWithDescriptionAndStatus } from "@/types/database/media-with-description";
+
 import { getIncidentIconByType, trimInterventionRelations } from "@/lib/intervention-utils";
 import { DocumentStatus } from "@/lib/properties-documents-utils";
-import { MagnifyingGlassIcon, PencilSquareIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
-import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { format } from "date-fns";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import FsLightbox from "fslightbox-react";
 import { formatDate, fromIncidentTypeToText, isPdf } from "@/lib/utils";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
-import { useToast } from "@/components/ui/use-toast";
-import { Session } from "@supabase/supabase-js";
-import { Button } from "@/components/ui/button";
-import { ComputedStepLabelAndIcon, InterventionCard } from "@/components/views/interventions/intervention-card";
+
+import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {
@@ -915,8 +925,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       </div>
 
       {selectedIntervention?.intervention_bill_owner_validation && (
-        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border border-black bg-lightGrayDK p-4">
-          <header className="text-center">
+        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg bg-lightGrayDK p-4 md:p-7">
+          <header className="flex flex-col items-center gap-2 text-center">
+            <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-11 sm:w-16" />
             <h3 className="text-xl font-semibold">
               {interventionPayment ? "Votre réglement a bien été enregistré" : "Vous avez validé la facture"}
             </h3>
@@ -964,9 +975,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isQuotationNeedValidation() && (
-        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-orangeDK p-4 text-center shadow-shadowDK">
+        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border border-blackDK bg-lightGrayDK p-4 text-center">
           <header>
-            <h3 className="text-2xl text-orangeDK">Veuillez valider l'un de ces devis</h3>
+            <h3 className="text-xl font-semibold">Veuillez valider l'un de ces devis</h3>
             <p className="">
               Après validation, une intervention sera réalisée dans les plus brefs délais par nos prestataires
             </p>
@@ -1002,7 +1013,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                             <div className="mt-2 flex items-center justify-center gap-10">
                               <button
                                 onClick={() => setOpenQuotationDialog(null)}
-                                className="rounded-full border border-orangeDK px-5 py-2 text-orangeDK"
+                                className="rounded-full border border-pinkDK px-5 py-2 text-pinkDK"
                               >
                                 Fermer
                               </button>
@@ -1111,10 +1122,11 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isInterventionComingSoon() && (
-        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 text-center shadow-shadowDK">
-          <header className="flex flex-col gap-2">
-            <h3 className="text-2xl text-greenDK">L'intervention est en cours de planification</h3>
-            <p className="text-xl">Une date d'intervention vous sera bientôt communiqué</p>
+        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg bg-lightGrayDK p-4 text-center md:p-6">
+          <header className="flex flex-col items-center gap-2">
+            <CalendarDaysIcon className="h-12 w-12" />
+            <h3 className="text-lg font-semibold md:text-xl">L'intervention est en cours de planification</h3>
+            <p className="text-base md:text-lg">Une date d'intervention vous sera bientôt communiqué</p>
           </header>
 
           {/* <div className="">
@@ -1163,11 +1175,12 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isInterventionNeedValidation() && (
-        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 shadow-shadowDK">
+        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg bg-lightGrayDK p-4 md:p-6">
           <header className="flex flex-col items-center">
-            <h3 className="text-2xl text-greenDK">L'intervention aura lieu le</h3>
+            <CalendarDaysIcon className="h-12 w-12" />
+            <h3 className="text-lg font-semibold text-black md:text-xl">L'intervention aura lieu le</h3>
             <div className="mt-2 flex items-center gap-2">
-              <p className="text-2xl font-semibold">
+              <p className="text-xl font-semibold text-greenDK md:text-2xl">
                 {format(new Date(intervention.intervention_datetime), "dd/MM/yyyy 'à' HH:mm")}
               </p>
             </div>
@@ -1176,11 +1189,12 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       )}
 
       {isInterventionBillComingSoon() && (
-        <div className="mb-8 flex flex-col justify-start gap-6 rounded-xl bg-lightGrayDK p-4 ">
+        <div className="mb-8 flex flex-col justify-start gap-6 rounded-xl bg-lightGrayDK p-4 md:p-5">
           <header className="flex flex-col items-center">
+            <CalendarDaysIcon className="h-12 w-12" />
             <h3 className="text-xl font-medium md:text-2xl">L'intervention a eu lieu le</h3>
             <div className="mt-2 flex items-center gap-2">
-              <p className="text-xl font-semibold text-pinkDK md:text-2xl">
+              <p className="text-xl font-semibold text-greenDK md:text-2xl">
                 {format(new Date(intervention.intervention_datetime), "dd/MM/yyyy 'à' HH:mm")}
               </p>
             </div>
@@ -1222,7 +1236,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
               />
             )}
           </div> */}
-          <h3 className="border p-4 text-center text-lg md:text-xl">
+          <h3 className="border p-4 text-center text-lg font-medium md:text-xl">
             Votre gestionnaire vous enverra bientôt une facture pour cette intervention
           </h3>
         </div>
@@ -1230,9 +1244,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
 
       <div>
         {isBillNeedValidation() && (
-          <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-orangeDK p-4 text-center shadow-shadowDK">
+          <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border border-black bg-lightGrayDK p-4 text-center md:p-5">
             <header>
-              <h3 className="text-2xl text-orangeDK">Cette facture requiert votre approbation</h3>
+              <h3 className="text-xl font-semibold text-black md:text-2xl">Cette facture requiert votre approbation</h3>
               <p className="">Si vous la validez, un paiement sera attendu dans les plus brefs délais.</p>
             </header>
 
@@ -1292,18 +1306,23 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
 
             <footer className="flex gap-4">
               <button
-                className="rounded-full bg-greenDK px-10 py-2 text-white"
+                className="rounded-lg border border-greenDK px-10 py-4 text-greenDK transition-colors duration-300 hover:opacity-90"
+                onClick={() =>
+                  setBillLightboxController({
+                    toggler: !billLightboxController.toggler,
+                    slide: 1,
+                  })
+                }
+              >
+                Voir la facture
+              </button>
+              <button
+                className="rounded-lg bg-greenDK px-10 py-4 text-white transition-colors duration-300 hover:opacity-90"
                 onClick={() => updateInterventionBillOwnerValidation(true)}
               >
                 Valider la facture
               </button>
-              {/* <button
-                className="px-10 py-2 bg-red-500 rounded-full text-white"
-                onClick={() => updateInterventionBillOwnerValidation(false)}
-              >
-                Refuser la facture
-              </button> */}
-              <Dialog open={showRejectDocumentModal} onOpenChange={setShowRejectDocumentModal}>
+              {/* <Dialog open={showRejectDocumentModal} onOpenChange={setShowRejectDocumentModal}>
                 <DialogTrigger className={cn("rounded-full bg-red-500 px-10 py-2 text-white")}>
                   Refuser la facture
                 </DialogTrigger>
@@ -1329,7 +1348,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
                     </button>
                   </div>
                 </DialogContent>
-              </Dialog>
+              </Dialog> */}
             </footer>
           </div>
         )}

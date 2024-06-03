@@ -249,7 +249,7 @@ export function OwnerCreateInterventionPage({ session }: OwnerCreateIntervention
               <img
                 src={URL.createObjectURL(imageFile.file)}
                 alt={imageFile.file.name}
-                className="aspect-square w-full"
+                className="aspect-square w-full object-cover object-center"
               />
               <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                 <button type="button" onClick={() => handleDeleteTmpImageFile(i)}>
