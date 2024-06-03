@@ -29,7 +29,7 @@ export function PropertyAssetsList({ property }: PropertyAssetsListProps) {
   };
 
   return (
-    <div className="property-assets flex flex-col flex-wrap gap-5 py-2 sm:max-h-[30vh]">
+    <div className="property-assets flex flex-col gap-5 py-2 sm:max-h-[30vh]">
       <h3 className="ml-8 text-xl font-bold text-black">Les atouts de ce logement</h3>
       <div className="flex flex-wrap gap-5">
         {Object.entries(propertyAssets)
