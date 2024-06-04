@@ -82,7 +82,12 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
 
   return (
     <div className="flex flex-col items-center">
-      <PropertyLiveVistorCount property={property} suffixMessage="visiteurs en ce moment" />
+      <PropertyLiveVistorCount
+        property={property}
+        suffixMessage="visiteurs en ce moment"
+        suffixMessageClassName="font-light text-pinkDK"
+        countClassName="font-bold text-pinkDK"
+      />
 
       <Card className="group relative mt-4">
         <div

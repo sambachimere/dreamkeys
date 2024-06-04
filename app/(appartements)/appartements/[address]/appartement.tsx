@@ -262,38 +262,6 @@ export function Appartement({
 
       <div className="property-details flex gap-10 py-5 sm:py-10 2xl:px-0">
         <div className="w-full">
-          {/* <div className="description-mobile px-3 lg:hidden">
-            <div className="space-y-3">
-              <div className="flex gap-2">
-                <HomeIcon className="h-5 w-5 text-greenDK" />
-                <p className="">
-                  {property?.number_of_rooms === '1' ? 'Studio' : 'T' + property?.number_of_rooms} ●{' '}
-                  {property?.furnished === PropertyStates.FURNISHED ? 'Meublé' : 'Non meublé'}
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <MapPinIcon className="h-5 w-5 text-greenDK" />
-                <p className="text-greenDK">{property?.address}</p>
-              </div>
-              <div className="flex gap-2">
-                <CurrencyEuroIcon className="h-5 w-5 text-greenDK" />
-                <div>
-                  <p className="text-greenDK">{property.rent}€/mois</p>
-                  <p className="text-grayDK">Dont {property.charges}€ de charges</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <ArrowsPointingOutIcon className="h-5 w-5 text-greenDK" />
-                <p className="">{property.surface}m2</p>
-              </div>
-              <div className="flex gap-2">
-                <CalendarIcon className="h-5 w-5 text-greenDK" />
-                <p>Disponibilité : {property.availability}</p>
-              </div>
-            </div>
-            <Separator className="my-5" />
-          </div> */}
-
           <div className="description-mobile mb-8 h-fit flex-col lg:hidden">
             {!isPropertyOccupied ? (
               <Card className="mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">

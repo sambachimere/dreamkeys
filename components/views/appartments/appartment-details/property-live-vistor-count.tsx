@@ -2,25 +2,36 @@
 
 import { createClient as createClientInstance } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
+import { getFakeVisitorCountIncrementByProperty } from "@/lib/visitor-count/visitor-count-utils";
 import { Properties } from "@/services/client/properties-service";
 import { RealtimeChannel } from "@supabase/supabase-js";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export type PropertyLiveVistorCountProps = {
   property: Properties["Row"];
-  suffixMessage?: string;
   /** hex color code */
   bgColor?: string;
   className?: string;
+  suffixMessage?: string;
+  suffixMessageClassName?: string;
+  countClassName?: string;
 };
 export function PropertyLiveVistorCount({
   property,
-  suffixMessage,
   bgColor = "#FF385D",
   className,
+  suffixMessage,
+  suffixMessageClassName,
+  countClassName,
 }: PropertyLiveVistorCountProps) {
   const supabase = createClientInstance();
   const [liveVisitorCount, setLiveVisitorCount] = useState(0);
+
+  const displayedLiveVisitorCount = useMemo(() => {
+    const fakeVisitorCountIncrement = getFakeVisitorCountIncrementByProperty(property);
+
+    return liveVisitorCount + fakeVisitorCountIncrement;
+  }, [liveVisitorCount]);
 
   useEffect(() => {
     if (!property) return;
@@ -64,11 +75,14 @@ export function PropertyLiveVistorCount({
         ></span>
       </div>
       <p className="font-semibold">
-        {liveVisitorCount}
+        <span className={countClassName}>{displayedLiveVisitorCount}</span>
         {suffixMessage ? (
-          <span> {suffixMessage}</span>
+          <span className={suffixMessageClassName}> {suffixMessage}</span>
         ) : (
-          <span> {liveVisitorCount > 1 ? "personnes visitent" : "personne visite"} ce logement en ce moment</span>
+          <span className={suffixMessageClassName}>
+            {" "}
+            {displayedLiveVisitorCount > 1 ? "personnes visitent" : "personne visite"} ce logement en ce moment
+          </span>
         )}
       </p>
     </div>
