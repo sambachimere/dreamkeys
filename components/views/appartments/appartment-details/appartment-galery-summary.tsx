@@ -51,10 +51,10 @@ export function AppartmentGalerySummary({ propertyPublicMediaFile }: AppartmentG
 
   return (
     <div className="relative flex flex-col">
-      <div className="relative mb-4 grid-cols-[10fr_5fr_5fr] gap-2 overflow-hidden rounded-xl md:grid">
+      <div className="relative mb-4 max-h-[330px] grid-cols-[10fr_5fr_5fr] gap-2 overflow-hidden rounded-xl md:grid">
         {fetchStoragePhotosQuery.data?.length > 0 ? (
           <img
-            className="h-full cursor-pointer object-cover"
+            className="h-full max-h-[330px] w-full cursor-pointer object-cover"
             alt={`${selectedProperty?.address} property image 1`}
             src={`${fetchStoragePhotosQuery.data[0]?.url}`}
             onClick={() => {
@@ -64,7 +64,7 @@ export function AppartmentGalerySummary({ propertyPublicMediaFile }: AppartmentG
           />
         ) : null}
 
-        <div className="hidden grid-rows-2 gap-2 md:grid ">
+        <div className="hidden h-full max-h-[330px] grid-rows-2 gap-2 md:grid ">
           {fetchStoragePhotosQuery.data.slice(1, 3).map((propertyImage, index) => (
             <img
               className="h-full w-full cursor-pointer object-cover"
@@ -78,7 +78,7 @@ export function AppartmentGalerySummary({ propertyPublicMediaFile }: AppartmentG
           ))}
         </div>
 
-        <div className="relative hidden items-center justify-center md:flex">
+        <div className="relative hidden h-full max-h-[330px] items-center justify-center md:flex">
           <img
             className="absolute left-1/2 top-1/2 -z-10 h-full w-full -translate-x-1/2 -translate-y-1/2 cursor-pointer object-cover"
             key={`${selectedProperty?.address}-video-thumbnail`}
@@ -118,7 +118,7 @@ export function AppartmentGalerySummary({ propertyPublicMediaFile }: AppartmentG
       </div>
 
       <div className="flex flex-col items-center justify-center">
-        <PropertyLiveVistorCount property={selectedProperty} className="mb-4"/>
+        <PropertyLiveVistorCount property={selectedProperty} className="mb-4" />
 
         {selectedProperty.property_virtual_visits.length > 0 ? (
           <>

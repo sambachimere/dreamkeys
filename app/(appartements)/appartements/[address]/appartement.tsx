@@ -507,15 +507,17 @@ export function Appartement({
         />
       </div>
 
-      <div className="property-location">
-        <p className="mb-2 text-xl font-bold text-black">Nos autres logements à proximité de {property.address}</p>
+      {nearbyProperties.length > 0 ? (
+        <div className="property-location">
+          <p className="mb-2 text-xl font-bold text-black">Nos autres logements à proximité de {property.address}</p>
 
-        <div className="flex flex-wrap items-center justify-center gap-8 lg:justify-start">
-          {nearbyProperties.map((property) => (
-            <PropertySmallCard key={`PropertySmallCard-${property.property_id}`} property={property} />
-          ))}
+          <div className="flex flex-wrap items-center justify-center gap-8 lg:justify-start">
+            {nearbyProperties.map((property) => (
+              <PropertySmallCard key={`PropertySmallCard-${property.property_id}`} property={property} />
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
 
       {/* FOOTER START */}
       {/* <div className="mobile-footer fixed bottom-0 left-0 z-30 flex h-20 w-full items-center justify-between border-t bg-white p-5 lg:hidden">
