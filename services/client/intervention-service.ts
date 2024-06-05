@@ -77,7 +77,7 @@ export async function getInterventionsByTenantFileId(params: { tenantFileId: num
 
   const { data, error, status } = await supabase //
     .from("interventions")
-    .select(SELECT_INTERVENTION_WITH_ALL_RELATIONS)
+    .select(SELECT_INTERVENTIONS_WITH_ALL_RELATIONS)
     .eq("tenant_file_id", params.tenantFileId)
     .order("created_at", { ascending: false });
 
