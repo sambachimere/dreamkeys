@@ -15,6 +15,7 @@ import {
 } from "@/services/client/properties-service";
 import { useMemo } from "react";
 import { PropertyLiveVistorCount } from "@/components/views/appartments/appartment-details/property-live-vistor-count";
+import { useTranslation } from "react-i18next";
 
 export type SpotlightPropertiesProps = {
   featuredProperties: Properties["Row"][];
@@ -67,6 +68,7 @@ type SpotlightPropertyProps = {
 };
 function SpotlightProperty({ property }: SpotlightPropertyProps) {
   console.log("SpotlightProperty property", property);
+  const { t } = useTranslation();
 
   const { data: fetchedSpotlightPropertyFilePhotos } = useQuery({
     queryKey: ["spotlightPropertyFilePhotos", property.property_id],
@@ -130,7 +132,7 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
             </p>
             <Dot className="w-5 text-pinkDK" />
             <p className="font-semibold">
-              <span className="">{property.furnished}</span>
+              <span className="">{t(property.furnished)}</span>
             </p>
           </div>
           <div className="text-md white text-center text-gray-500">{truncateSentence(property.address, 30)}</div>

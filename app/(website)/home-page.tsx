@@ -1,8 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { AuthModal } from "@/components/ui/custom/modals/auth-modal";
-import { ContactModal } from "@/components/ui/custom/modals/contact-modal";
 import { Faq } from "@/components/views/website/faq";
 import { ProvenSuccess } from "@/components/views/website/proven-success";
 import { HomeHero } from "@/components/views/website/home/home-hero";
@@ -13,6 +11,9 @@ import { UserJourney } from "@/components/views/website/home/user-journey";
 import { SpotlightProperties } from "@/components/views/website/home/spotlight-properties";
 import { Properties } from "@/services/client/properties-service";
 import { Profiles } from "@/services/client/profile-service";
+import { initI18n } from "@/i18n/i18n";
+
+initI18n();
 
 export type HomePageProps = {
   userProfile: Profiles["Row"];
