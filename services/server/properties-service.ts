@@ -48,7 +48,8 @@ export async function getFeaturedProperties() {
   const { data, error, status } = await supabase //
     .from("properties")
     .select("*")
-    .match({ featured: true, published: true });
+    .match({ featured: true, published: true })
+    .order("created_at", { ascending: false });
 
   if (error && status !== 406) {
     throw error;

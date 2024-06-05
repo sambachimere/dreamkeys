@@ -250,7 +250,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {validatedApplication.tenants
+                      {validatedApplication?.tenants
                         .filter((tenant) => tenant !== null)
                         .map((tenant) => (
                           <TableRow key={tenant.firstname}>
@@ -277,7 +277,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {validatedApplication.guarantors
+                      {validatedApplication?.guarantors
                         .filter((guarantor) => guarantor !== null)
                         .map((guarantor) => (
                           <TableRow key={guarantor.firstname}>
@@ -293,7 +293,7 @@ export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, 
                 </div>
               </div>
               <Link
-                href={`/admin/dashboard/rental-files/${validatedApplication.tenant_file_id}/applicants`}
+                href={`/admin/dashboard/rental-files/${validatedApplication?.tenant_file_id}/applicants`}
                 className="w-fit rounded-full border bg-greenDK px-4 py-2 text-white"
               >
                 Voir le dossier locatif

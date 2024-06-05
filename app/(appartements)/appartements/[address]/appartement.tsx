@@ -262,38 +262,6 @@ export function Appartement({
 
       <div className="property-details flex gap-10 py-5 sm:py-10 2xl:px-0">
         <div className="w-full">
-          {/* <div className="description-mobile px-3 lg:hidden">
-            <div className="space-y-3">
-              <div className="flex gap-2">
-                <HomeIcon className="h-5 w-5 text-greenDK" />
-                <p className="">
-                  {property?.number_of_rooms === '1' ? 'Studio' : 'T' + property?.number_of_rooms} ●{' '}
-                  {property?.furnished === PropertyStates.FURNISHED ? 'Meublé' : 'Non meublé'}
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <MapPinIcon className="h-5 w-5 text-greenDK" />
-                <p className="text-greenDK">{property?.address}</p>
-              </div>
-              <div className="flex gap-2">
-                <CurrencyEuroIcon className="h-5 w-5 text-greenDK" />
-                <div>
-                  <p className="text-greenDK">{property.rent}€/mois</p>
-                  <p className="text-grayDK">Dont {property.charges}€ de charges</p>
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <ArrowsPointingOutIcon className="h-5 w-5 text-greenDK" />
-                <p className="">{property.surface}m2</p>
-              </div>
-              <div className="flex gap-2">
-                <CalendarIcon className="h-5 w-5 text-greenDK" />
-                <p>Disponibilité : {property.availability}</p>
-              </div>
-            </div>
-            <Separator className="my-5" />
-          </div> */}
-
           <div className="description-mobile mb-8 h-fit flex-col lg:hidden">
             {!isPropertyOccupied ? (
               <Card className="mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">
@@ -394,15 +362,17 @@ export function Appartement({
             <h3 className="mb-5 ml-8 text-xl font-bold text-black">
               Description <span className="text-white">- DK-{property.reference}</span>
             </h3>
-            <p className="text-sm lg:text-base">
-              {property?.webpage_description ? property?.webpage_description : "Description à venir"}
-            </p>
+
+            {property?.webpage_description ? (
+              <p className="text-sm lg:text-base">property?.webpage_description</p>
+            ) : (
+              <p className="ml-8 text-sm text-gray-500 lg:text-base">Description à venir</p>
+            )}
           </div>
 
           <Separator className="my-5" />
 
           <div>
-            <h3 className="mb-5 ml-8 text-xl font-bold text-black">Les atouts de ce logement</h3>
             <PropertyAssetsList property={property} />
           </div>
 
@@ -537,15 +507,17 @@ export function Appartement({
         />
       </div>
 
-      <div className="property-location">
-        <p className="mb-2 text-xl font-bold text-black">Nos autres logements à proximité de {property.address}</p>
+      {nearbyProperties.length > 0 ? (
+        <div className="property-location">
+          <p className="mb-2 text-xl font-bold text-black">Nos autres logements à proximité de {property.address}</p>
 
-        <div className="flex flex-wrap items-center justify-center gap-8 lg:justify-start">
-          {nearbyProperties.map((property) => (
-            <PropertySmallCard key={`PropertySmallCard-${property.property_id}`} property={property} />
-          ))}
+          <div className="flex flex-wrap items-center justify-center gap-8 lg:justify-start">
+            {nearbyProperties.map((property) => (
+              <PropertySmallCard key={`PropertySmallCard-${property.property_id}`} property={property} />
+            ))}
+          </div>
         </div>
-      </div>
+      ) : null}
 
       {/* FOOTER START */}
       {/* <div className="mobile-footer fixed bottom-0 left-0 z-30 flex h-20 w-full items-center justify-between border-t bg-white p-5 lg:hidden">

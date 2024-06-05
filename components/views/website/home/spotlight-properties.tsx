@@ -7,15 +7,15 @@ import { truncateSentence } from "@/lib/utils";
 import { AvatarImage, AvatarFallback, Avatar } from "@/components/ui/avatar";
 import { Card } from "@/components/ui/card";
 import { StyledLink } from "@/components/ui/custom/styled-link";
-import RedDot from "@/public/icons/red-dot.webp";
 import MagnifyingGlass from "@/public/icons/magnifying-glass.png";
 import {
   Properties,
   getFeaturedProperties,
   getPublicPropertyPhotosFromStorage,
 } from "@/services/client/properties-service";
-
-const numOfVisitors = [14, 30, 9, 23];
+import { useMemo } from "react";
+import { PropertyLiveVistorCount } from "@/components/views/appartments/appartment-details/property-live-vistor-count";
+import { useTranslation } from "react-i18next";
 
 export type SpotlightPropertiesProps = {
   featuredProperties: Properties["Row"][];
@@ -37,26 +37,18 @@ export function SpotlightProperties({ featuredProperties }: SpotlightPropertiesP
   }
 
   return (
-    <div className="space-y-10 bg-[#F7F7F7] px-5 pt-10 md:pt-20">
+    <div className="space-y-10 bg-lightGrayDK px-5 pt-10 md:pt-20">
       <div className="mx-auto grid w-fit gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
         {fetchedFeaturedProperties.map((fetchedFeaturedProperty, index) => (
           <Link
             href={`/appartements/${fetchedFeaturedProperty.webpage_slug}`}
             key={fetchedFeaturedProperty.property_id}
           >
-            <SpotlightProperty property={fetchedFeaturedProperty} numOfVisitors={numOfVisitors[index]} />
+            <SpotlightProperty property={fetchedFeaturedProperty} />
           </Link>
         ))}
       </div>
       <div className="flex items-center justify-center pb-5">
-        {/* <Button
-            className={cn(
-              "flex py-6 lg:py-7 bg-blackDK text-white font-medium hover:bg-blackDK hover:text-white rounded-full px-6 whitespace-nowrap text-center text-lg lg:text-2xl items-center gap-4"
-            )}
-          >
-            <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="w-5 md:w-6 h-5 md:h-6 " />
-            Découvrir nos logements
-          </Button> */}
         <StyledLink
           href="/appartements"
           className={cn(
@@ -71,33 +63,40 @@ export function SpotlightProperties({ featuredProperties }: SpotlightPropertiesP
   );
 }
 
-function SpotlightProperty({ property, numOfVisitors }) {
-  const {
-    isLoading,
-    isError,
-    data: fetchedSpotlightPropertyFilePhotos,
-  } = useQuery({
-    queryKey: ["spotlightPropertyFilePhotos"],
+type SpotlightPropertyProps = {
+  property: Properties["Row"];
+};
+function SpotlightProperty({ property }: SpotlightPropertyProps) {
+  console.log("SpotlightProperty property", property);
+  const { t } = useTranslation();
+
+  const { data: fetchedSpotlightPropertyFilePhotos } = useQuery({
+    queryKey: ["spotlightPropertyFilePhotos", property.property_id],
     queryFn: () => getPublicPropertyPhotosFromStorage(property?.property_id),
     initialData: [],
   });
 
-  // useEffect(() => {
-  //   console.log(`fetched spotlight property file photos: ${property.property_id}`, fetchedSpotlightPropertyFilePhotos[0]?.url);
-  // }, [fetchedSpotlightPropertyFilePhotos]);
+  const coverImageUrl = useMemo(() => {
+    console.log("fetchedSpotlightPropertyFilePhotos", fetchedSpotlightPropertyFilePhotos);
 
-  const coverImageUrl = fetchedSpotlightPropertyFilePhotos[1]?.url || "/logos/dreamkeys-map-pin-logo-with-bg.png"; // Placeholder image URL
+    return fetchedSpotlightPropertyFilePhotos[0]?.url || "/images/propriety-creation-in-progress.webp"; // Placeholder image URL
+  }, [fetchedSpotlightPropertyFilePhotos]);
 
   return (
     <div className="flex flex-col items-center">
-      <div className="flex items-center gap-2 text-lg text-pinkDK">
-        <Image src={RedDot} alt="Red dot image" className="w-4" />
-        {/* <strong>{property.number_of_visitors}</strong> */}
-        <strong>{numOfVisitors}</strong>
-        <p className="font-extralight">visiteurs en ce moment</p>
-      </div>
-      <Card className="relative mt-4">
-        <div className="absolute left-3 top-3 z-30 mb-3 inline-block rounded-sm bg-[#C7F7EC] px-2 py-1 text-[12px] font-medium text-greenDK">
+      <PropertyLiveVistorCount
+        property={property}
+        suffixMessage="visiteurs en ce moment"
+        suffixMessageClassName="font-light text-pinkDK"
+        countClassName="font-bold text-pinkDK"
+      />
+
+      <Card className="group relative mt-4">
+        <div
+          className={cn(
+            "absolute left-3 top-3 z-30 mb-3 inline-block rounded-sm bg-[#C7F7EC] px-2 py-1 text-[12px] font-medium text-greenDK",
+          )}
+        >
           À la une
         </div>
 
@@ -112,7 +111,9 @@ function SpotlightProperty({ property, numOfVisitors }) {
               objectFit: "cover",
             }}
             width="300"
+            priority
           />
+
           <Avatar className="absolute -bottom-6 left-1/2 -translate-x-1/2">
             <AvatarImage alt="Profile picture" src="/images/stephanie.webp" className="object-cover" />
             <AvatarFallback>U</AvatarFallback>
@@ -120,15 +121,22 @@ function SpotlightProperty({ property, numOfVisitors }) {
         </div>
 
         <div className="mt-5 flex flex-col items-center justify-center gap-1 p-4">
-          <div className="text-md flex items-center text-gray-500">
-            <span>{property.number_of_rooms} pièces</span>
-            <Dot className="w-5" />
-            <span>{property.surface}m²</span>
-            <Dot className="w-5" />
-            <span>{property.furnished}</span>
+          <div className="text-md flex items-center text-black">
+            <p className="font-semibold">
+              <span className="">{property.number_of_rooms}</span> pièces
+            </p>
+            <Dot className="w-5 text-pinkDK" />
+            <p className="font-semibold">
+              <span className="">{property.surface}</span>
+              m²
+            </p>
+            <Dot className="w-5 text-pinkDK" />
+            <p className="font-semibold">
+              <span className="">{t(property.furnished)}</span>
+            </p>
           </div>
-          <div className="text-md white text-center text-grayDK">{truncateSentence(property.address, 30)}</div>
-          <div className="text-2xl font-bold text-gray-900">{property.rent}€ cc</div>
+          <div className="text-md white text-center text-gray-500">{truncateSentence(property.address, 30)}</div>
+          <div className="text-2xl font-bold text-darkGrayDK group-hover:text-pinkDK">{property.rent}€ cc</div>
         </div>
       </Card>
     </div>

@@ -11,7 +11,10 @@ import { Separator } from "@/components/ui/custom/separator";
 
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 import { useEffect, useMemo } from "react";
-import { GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
+import {
+  GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX,
+  useOnboardingTenantStore,
+} from "@/stores/onboarding/onboarding-tenant-store";
 import {
   Select,
   SelectContent,
@@ -21,7 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { t } from "i18next";
+import { TenantTypes } from "@/types/database/tenant/tenant-types";
 
 const formSchema = z.object({
   company_name: z.string().min(1, { message: "Ce champ est requis" }),
@@ -184,7 +187,9 @@ export function CompanyGuarantorForm({}) {
                     key={`guarantors_tenant_${currentTenant.tenant_id}`}
                     value={`${GUARANTOR_TENANT_INDEX_TMP_ID_PREFIX}${index}`}
                   >
-                    {t(`${currentTenant.firstname} ${currentTenant.lastname}`)}
+                    {currentTenant.tenant_type === TenantTypes.COMPANY
+                      ? `${currentTenant.company_name}`
+                      : `${currentTenant.firstname} ${currentTenant.lastname}`}
                   </SelectItem>
                 ))}
               </SelectGroup>
