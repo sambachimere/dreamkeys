@@ -843,31 +843,6 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
       </header>
       <InterventionCard intervention={intervention} isInterventionDetailsPage />
 
-      {/* TODO: to delete if not needed anymore */}
-      {/* <div className="mb-8 flex flex-col gap-3">
-        <div className="items-center gap-2 text-xl text-greenDK sm:flex sm:text-3xl">
-          <p>{intervention.properties.address}</p>
-          <span className="hidden sm:block">•</span>
-          <div className="flex items-center gap-2">
-            <p>{intervention.properties.surface}m² </p>
-            <span className="h-[3px] w-3 rounded bg-greenDK" /> {intervention.properties.rent}€
-          </div>
-        </div>
-        <div className="items-center gap-2 text-xl sm:flex">
-          <div className="flex items-center gap-2">
-            <_IconByIncidentType incidentType={intervention.intervention_type as IncidentTypes} classNames="h-8" />
-            <p className="text-2xl">{fromIncidentTypeToText(intervention.intervention_type as IncidentTypes)}</p>
-          </div>
-          <span className="h-[3px] w-3 rounded bg-greenDK"></span>
-
-          {intervention?.created_at && (
-            <p className="translate-y-[1px]">
-              Déclarer le <span>{format(new Date(intervention?.created_at), "dd/MM/yyyy 'à' HH:mm")}</span>
-            </p>
-          )}
-        </div>
-      </div> */}
-
       {/* intervention description */}
       <div className="mb-8 flex flex-col gap-2 py-4 lg:p-4">
         <button

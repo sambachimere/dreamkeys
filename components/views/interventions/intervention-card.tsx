@@ -20,14 +20,23 @@ import { PropertyMedia } from "@/types/database/Properties/property-medias/Prope
 
 import ProprietyCreationInProgress from "@/public/images/propriety-creation-in-progress.png";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 
 type InterventionCardProps = {
-  intervention: InterventionWithAllRelations;
+  intervention: InterventionWithAllRelations | null;
+  userType?: string;
   isInterventionDetailsPage?: boolean;
+  href?: string;
 };
 
-export function InterventionCard({ intervention, isInterventionDetailsPage = false }: InterventionCardProps) {
-  const property = intervention.properties;
+export function InterventionCard({
+  intervention,
+  userType = "owner",
+  isInterventionDetailsPage = false,
+  href,
+}: InterventionCardProps) {
+  const router = useRouter();
+  const property = intervention?.properties;
   const { t } = useTranslation();
 
   if (!intervention) {
@@ -38,8 +47,9 @@ export function InterventionCard({ intervention, isInterventionDetailsPage = fal
     );
   }
 
+  const _href = href ? href : `/user/${userType}/interventions/${intervention.intervention_id}`;
   return (
-    <Link href={`/user/owner/interventions/${intervention.intervention_id}`}>
+    <div onClick={() => router.push(_href)} className="cursor-pointer">
       <div
         className={cn(
           "intervention-card group items-center gap-4 space-y-4 py-4 md:grid md:space-y-0",
@@ -94,7 +104,7 @@ export function InterventionCard({ intervention, isInterventionDetailsPage = fal
           </div>
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
 
@@ -115,7 +125,7 @@ function StepLabelAndIcon(params: { color: string; icon: () => JSX.Element; labe
   );
 }
 
-export function ComputedStepLabelAndIcon({ intervention }: { intervention: InterventionWithAllRelations }) {
+export function ComputedStepLabelAndIcon({ intervention }: { intervention?: InterventionWithAllRelations | null }) {
   const stepLabelAndIcon = {
     color: "text-blue-600",
     label: "Traitement par votre gestionaire",
@@ -123,13 +133,13 @@ export function ComputedStepLabelAndIcon({ intervention }: { intervention: Inter
   };
 
   // Review Status
-  if (intervention.review_status === null) {
+  if (intervention?.review_status === null) {
     stepLabelAndIcon.color = "text-blue-600";
     stepLabelAndIcon.label = "Traitement par votre gestionaire";
     stepLabelAndIcon.icon = () => <ArrowPathIcon className="w-5" />;
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }
-  if (intervention.review_status === false) {
+  if (intervention?.review_status === false) {
     stepLabelAndIcon.color = "text-red-600";
     stepLabelAndIcon.label = "Traitement rejecté par votre gestionaire";
     stepLabelAndIcon.icon = () => <XMarkIcon className="w-5" />;
@@ -137,13 +147,13 @@ export function ComputedStepLabelAndIcon({ intervention }: { intervention: Inter
   }
 
   // Quotation Status
-  if (intervention.quotation_status === null) {
+  if (intervention?.quotation_status === null) {
     stepLabelAndIcon.color = "text-yellow-600";
     stepLabelAndIcon.label = "En attente du devis de l'intervention";
     stepLabelAndIcon.icon = () => <ClockIcon className="w-5" />;
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }
-  if (intervention.quotation_status === false) {
+  if (intervention?.quotation_status === false) {
     stepLabelAndIcon.color = "text-red-600";
     stepLabelAndIcon.label = "Devis invalide";
     stepLabelAndIcon.icon = () => <XMarkIcon className="w-5" />;
@@ -151,19 +161,19 @@ export function ComputedStepLabelAndIcon({ intervention }: { intervention: Inter
   }
 
   // Quotation Owner Validation
-  if (intervention.quotation_owner_validation === null) {
+  if (intervention?.quotation_owner_validation === null) {
     stepLabelAndIcon.color = "text-yellow-600";
     stepLabelAndIcon.label = "Devis en attente de validation par le propriétaire";
     stepLabelAndIcon.icon = () => <ClockIcon className="w-5" />;
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }
-  if (intervention.quotation_owner_validation === false) {
+  if (intervention?.quotation_owner_validation === false) {
     stepLabelAndIcon.label = "Devis refusé par le propriétaire";
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }
 
   // Intervention Datetime
-  if (intervention.intervention_datetime === null) {
+  if (intervention?.intervention_datetime === null) {
     stepLabelAndIcon.color = "text-yellow-600";
     stepLabelAndIcon.label = "En cours de planification avec le locataire";
     stepLabelAndIcon.icon = () => <ClockIcon className="w-5" />;
@@ -171,13 +181,13 @@ export function ComputedStepLabelAndIcon({ intervention }: { intervention: Inter
   }
 
   // Intervention Status
-  if (intervention.intervention_status === null) {
+  if (intervention?.intervention_status === null) {
     stepLabelAndIcon.color = "text-yellow-600";
     stepLabelAndIcon.label = "En cours d'intervention";
     stepLabelAndIcon.icon = () => <WrenchScrewdriverIcon className="w-5" />;
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }
-  if (intervention.intervention_status === false) {
+  if (intervention?.intervention_status === false) {
     stepLabelAndIcon.color = "text-red-600";
     stepLabelAndIcon.label = "Intervention annulée";
     stepLabelAndIcon.icon = () => <XMarkIcon className="w-5" />;
@@ -185,13 +195,13 @@ export function ComputedStepLabelAndIcon({ intervention }: { intervention: Inter
   }
 
   // Intervention Bill
-  if (intervention.intervention_bill_path === null) {
+  if (intervention?.intervention_bill_path === null) {
     stepLabelAndIcon.color = "text-yellow-600";
     stepLabelAndIcon.label = "Redaction de la facture";
     stepLabelAndIcon.icon = () => <PencilSquareIcon className="w-5" />;
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }
-  if (intervention.intervention_bill_status === false) {
+  if (intervention?.intervention_bill_status === false) {
     stepLabelAndIcon.color = "text-red-600";
     stepLabelAndIcon.label = "Facture refusée par le propriétaire";
     stepLabelAndIcon.icon = () => <XMarkIcon className="w-5" />;
@@ -200,19 +210,19 @@ export function ComputedStepLabelAndIcon({ intervention }: { intervention: Inter
 
   // Intervention Payment
   // TODO link to payment table [payment_id]
-  if (intervention.payment_status === null) {
+  if (intervention?.payment_status === null) {
     stepLabelAndIcon.color = "text-yellow-600";
     stepLabelAndIcon.label = "En attente de paiement";
     stepLabelAndIcon.icon = () => <ClockIcon className="w-5" />;
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }
-  if (intervention.payment_status === false) {
+  if (intervention?.payment_status === false) {
     stepLabelAndIcon.color = "text-red-600";
     stepLabelAndIcon.label = "Paiement refusé";
     stepLabelAndIcon.icon = () => <ClockIcon className="w-5" />;
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }
-  if (intervention.payment_status === true) {
+  if (intervention?.payment_status === true) {
     stepLabelAndIcon.color = "text-greenDK";
     stepLabelAndIcon.label = "Paiement effectué";
     stepLabelAndIcon.icon = () => <CheckBadgeIcon className="w-5" />;

@@ -2,9 +2,11 @@ import {
   Intervention,
   InterventionWithAllRelations,
   getInterventionById,
+  getInterventionsByTenantFileId,
   getInterventionsByUserId,
 } from "@/services/client/intervention-service";
 import { Profiles } from "@/services/client/profile-service";
+import { TenantFiles } from "@/services/client/tenant-files-service";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
@@ -21,6 +23,7 @@ export type InterventionsState = {
 export type InterventionsActions = {
   setUserInterventionList: (userInterventions: InterventionWithAllRelations[]) => void;
   fetchUserInterventions: (params: { userId: Profiles["Row"]["profile_id"] }) => Promise<void>;
+  fetchInterventionsByTenantFileId: (params: { tenantFileId: TenantFiles["Row"]["tenant_file_id"] }) => Promise<void>;
   fetchUserInterventionById: (params: {
     userId: Profiles["Row"]["profile_id"];
     interventionId: Intervention["Row"]["intervention_id"];
@@ -64,6 +67,22 @@ export const useInterventionsStore = create<InterventionsStore>()(
 
         console.log(typeof _interventions);
         console.log("fetchUserInterventions -> _interventions: ", _interventions);
+
+        set({ userInterventions: _interventions, isUserInterventionsLoading: false });
+      },
+
+      fetchInterventionsByTenantFileId: async (params: { tenantFileId: TenantFiles["Row"]["tenant_file_id"] }) => {
+        set({ isUserInterventionsLoading: true });
+
+        console.log("fetchInterventionsByTenantFileId -> params: ", params);
+
+        const _interventions = await getInterventionsByTenantFileId({ tenantFileId: params.tenantFileId }).catch(() => {
+          set({ isUserInterventionsLoading: false });
+          return [];
+        });
+
+        console.log(typeof _interventions);
+        console.log("fetchInterventionsByTenantFileId -> _interventions: ", _interventions);
 
         set({ userInterventions: _interventions, isUserInterventionsLoading: false });
       },

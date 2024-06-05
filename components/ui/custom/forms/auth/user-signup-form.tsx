@@ -77,6 +77,7 @@ export function UserSignUpForm({
   }, [isLoading, isConditionAccepted, form]);
 
   async function onSignUpSubmit(values: z.infer<typeof formSchema>) {
+    setIsLoading(true);
     if (pathname === "/sign-up") {
       router.push("/sign-up/next");
     }

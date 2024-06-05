@@ -10,6 +10,7 @@ import { getUserTenantFile } from "@/services/client/tenant-files-service";
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { UserTypes } from "@/types/database/user-types";
 import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
+import { ApplicationStatuses } from "@/types/database/application-statuses";
 
 export default async function Layout({ children }) {
   const session = await getSession();
@@ -30,6 +31,7 @@ export default async function Layout({ children }) {
   // TODO refactor this - avoid implicit "any" type, make it more readable and predictable
   let applications = [];
   let lastValidatedApplication = null;
+  let confirmedApplication = null;
 
   if (tenantFile) {
     applications = (await getApplicationsByTenantFileId({ tenantFileId: tenantFile?.tenant_file_id })) || [];
@@ -38,6 +40,10 @@ export default async function Layout({ children }) {
       tenantFileId: tenantFile?.tenant_file_id,
     });
     lastValidatedApplication = lastValidatedApplication?.[0] || null;
+
+    confirmedApplication =
+      applications.filter((application) => application.status === ApplicationStatuses.CONFIRMED)?.[0] || null;
+    // console.log("app/user/tenant/layout.tsx -> confirmedApplication: ", confirmedApplication);
   }
 
   const godsons = (await sponsorshipService.getGodsons(session?.user?.id)) as GodsonsType[];
@@ -49,6 +55,7 @@ export default async function Layout({ children }) {
       godsons={godsons}
       applications={applications}
       lastValidatedApplication={lastValidatedApplication}
+      confirmedApplication={confirmedApplication}
     >
       {children}
     </TenantDashboardLayout>

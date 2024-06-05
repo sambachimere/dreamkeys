@@ -71,6 +71,29 @@ export async function getInterventionsByUserId(params: { userId: string }) {
   return data as InterventionWithAllRelations[];
 }
 
+export async function getInterventionsByTenantFileId(params: { tenantFileId: number }) {
+  if (!params.tenantFileId) {
+    console.warn("Unable to retrieve interventions: Missing params");
+    return;
+  }
+
+  const { data, error, status } = await supabase //
+    .from("interventions")
+    .select(SELECT_INTERVENTION_WITH_ALL_RELATIONS)
+    .eq("tenant_file_id", params.tenantFileId)
+    .order("created_at", { ascending: false });
+
+  console.log("getInterventionsByTenantFileId -> data: ", data);
+
+  if (error && status !== 406) {
+    console.warn(error);
+    throw error;
+  }
+
+  // return data;
+  return data as InterventionWithAllRelations[];
+}
+
 export async function createInterventionByPropertyId({
   property_id,
   intervention,

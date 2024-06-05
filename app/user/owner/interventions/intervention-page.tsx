@@ -10,6 +10,7 @@ import { Fragment, useEffect, useState } from "react";
 import { Session } from "@supabase/supabase-js";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
 import { compareDesc } from "date-fns";
+import { StaticInterventionCard } from "@/components/ui/custom/interventions/static-intervention-card";
 
 export type InterventionPageProps = {
   session: Session;
@@ -77,29 +78,49 @@ export const InterventionPage = ({ session }) => {
       </div>
 
       <div className="incident-list-container flex w-full flex-col">
-        <header className="hidden h-12 grid-cols-[40fr_20fr_30fr_15fr] items-center justify-items-start font-semibold md:grid">
-          <p>Logement</p>
-          <p>Nature incident</p>
-          <p>Status</p>
-          <p>Date de l'incident</p>
-        </header>
+        {interventions.length > 0 ? (
+          <>
+            <header className="hidden h-12 grid-cols-[40fr_20fr_30fr_15fr] items-center justify-items-start font-semibold md:grid">
+              <p>Logement</p>
+              <p>Nature incident</p>
+              <p>Status</p>
+              <p>Date de l'incident</p>
+            </header>
 
-        <div className="flex flex-col gap-4">
-          {isUserInterventionsLoading ? (
-            <Loader />
-          ) : (
-            interventions
-              .sort((a, b) => {
-                return compareDesc(new Date(a.created_at), new Date(b.created_at));
-              })
-              .map((intervention) => (
-                <InterventionCard
-                  key={`${session?.user?.id}-${intervention.intervention_id}`}
-                  intervention={intervention}
-                />
-              ))
-          )}
-        </div>
+            <div className="flex flex-col gap-4">
+              {isUserInterventionsLoading ? (
+                <Loader />
+              ) : (
+                interventions
+                  .sort((a, b) => {
+                    return compareDesc(new Date(a.created_at), new Date(b.created_at));
+                  })
+                  .map((intervention) => (
+                    <InterventionCard
+                      key={`${session?.user?.id}-${intervention.intervention_id}`}
+                      intervention={intervention}
+                    />
+                  ))
+              )}
+            </div>
+          </>
+        ) : (
+          <div>
+            <h3>Vous n'avez déclaré aucun incident à ce jour.</h3>
+            <div className="blur-sm">
+              <header className="hidden h-12 grid-cols-[40fr_20fr_30fr_15fr] items-center justify-items-start font-semibold md:grid">
+                <p>Logement</p>
+                <p>Nature incident</p>
+                <p>Status</p>
+                <p>Date de l'incident</p>
+              </header>
+
+              <div className="flex flex-col gap-4">
+                <StaticInterventionCard />
+              </div>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* LIST INCIDENT BY ADRESSE */}

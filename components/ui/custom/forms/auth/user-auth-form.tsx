@@ -26,6 +26,7 @@ interface UserAuthFormProps extends React.HTMLAttributes<HTMLDivElement> {
 
 export function UserAuthForm({ className, referralParam, ...props }: UserAuthFormProps) {
   const [email, setEmail] = useState<string>("");
+  const [isSigningUp, setIsSigningUp] = useState(false);
 
   const supabase = createClient();
   const [state, formAction] = useFormState(signInAction, {});
@@ -99,6 +100,7 @@ export function UserAuthForm({ className, referralParam, ...props }: UserAuthFor
   const handleClickStoredEmail = () => {
     console.log({ email });
     localStorage.setItem("currentEmail", email);
+    setIsSigningUp(true);
   };
 
   return (
@@ -154,6 +156,7 @@ export function UserAuthForm({ className, referralParam, ...props }: UserAuthFor
                 "text-md rounded-[11px] bg-pinkDK py-6 text-white hover:bg-pinkDK hover:text-white",
               )}
             >
+              {isSigningUp ? <Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> : null}
               Créer un compte
             </Link>
           )}

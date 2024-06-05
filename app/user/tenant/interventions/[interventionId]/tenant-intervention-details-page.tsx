@@ -44,6 +44,9 @@ import {
 import { useToast } from "@/components/ui/use-toast";
 import { Payments } from "@/services/client/payments-service";
 import { addBlurredDataUrls } from "@/lib/get-base-64";
+import { Button } from "@/components/ui/button";
+import { InterventionCard } from "@/components/views/interventions/intervention-card";
+import { CalendarDaysIcon } from "@heroicons/react/24/solid";
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {
@@ -874,53 +877,50 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
   // }
 
   return intervention ? (
-    <div className="flex flex-col justify-center p-4">
-      <header className="mb-8 flex items-center justify-between">
-        <h2 className="text-4xl">Détails de l'intervention</h2>
+    <div className="tenant-intervention-details-page flex flex-col justify-center p-4">
+      <header className="mb-10 flex flex-wrap items-center justify-between gap-4 md:gap-8">
+        <header className="space-y-2">
+          <div className="flex items-center gap-2">
+            <p className="text-base md:text-lg lg:text-xl">Détails de l'intervention</p>
+            {/* {TODO} */}
+            {/* <div className="incident-status">
+            <ComputedStepLabelAndIcon intervention={intervention} isInterventionDetailsPage />
+          </div> */}
+          </div>
+          <h2 className="text-2xl font-semibold md:text-3xl lg:text-4xl">Incidents</h2>
+        </header>
+
+        <Link href="/user/tenant/interventions">
+          <Button
+            variant="outline"
+            className="flex items-center rounded-xl border-black text-sm font-bold hover:border-pinkDK hover:text-pinkDK md:text-base"
+          >
+            Retour aux interventions
+          </Button>
+        </Link>
       </header>
 
-      <Link
-        href="/user/owner/interventions"
-        className="mb-6 flex -translate-x-1 items-center text-grayDK hover:text-greenDK"
-      >
-        <ChevronLeftIcon className="w-6" />
-        <p className="underline">Retour aux interventions</p>
-      </Link>
+      <header className="hidden h-12 grid-cols-[40fr_40fr_15fr] items-center justify-items-start font-semibold md:grid lg:p-4">
+        <p>Logement</p>
+        <p>Nature de l'incident</p>
+        <p className="text-nowrap">Date de l'incident</p>
+      </header>
 
-      <div className="mb-8 flex flex-col gap-3">
-        <div className="items-center gap-2 text-xl text-greenDK sm:flex sm:text-3xl">
-          <p>{intervention.properties.address}</p>
-          <span className="hidden sm:block">•</span>
-          <div className="flex items-center gap-2">
-            <p>{intervention.properties.surface}m² </p>
-            <span className="h-[3px] w-3 rounded bg-greenDK" /> {intervention.properties.rent}€
-          </div>
-        </div>
-        <div className="items-center gap-2 text-xl sm:flex">
-          <div className="flex items-center gap-2">
-            <_IconByIncidentType incidentType={intervention.intervention_type as IncidentTypes} classNames="h-8" />
-            {/* <p className="text-2xl">{t(intervention.intervention_type)}</p> */}
-            <p className="text-2xl">{fromIncidentTypeToText(intervention.intervention_type)}</p>
-          </div>
-          <span className="h-[3px] w-3 rounded bg-greenDK"></span>
-
-          {/* temp-error-type-fix? */}
-          {intervention?.created_at && (
-            <p className="translate-y-[1px]">
-              Déclarer le <span>{format(new Date(intervention?.created_at), "dd/MM/yyyy 'à' HH:mm")}</span>
-            </p>
-          )}
-        </div>
-      </div>
+      <InterventionCard
+        intervention={intervention}
+        isInterventionDetailsPage
+        href={`/appartements/${intervention.properties.webpage_slug}`}
+      />
 
       {/* intervention description */}
-      <div className="mb-8 flex flex-col gap-2 rounded-md p-4 shadow-shadowDK">
-        <header className="flex justify-between">
-          <h3 className="mb-2 text-xl">Description de l'intervention</h3>
-          <button onClick={() => setShowUpdateInterventionCause((curr) => !curr)}>
-            <PencilSquareIcon className="w-7 text-grayDK hover:text-greenDK" />
-          </button>
-        </header>
+      <div className="mb-8 flex flex-col gap-2 py-4 lg:p-4">
+        <button
+          onClick={() => setShowUpdateInterventionCause((curr) => !curr)}
+          className="mb-2 flex items-center gap-4"
+        >
+          <h3 className="text-lg md:text-xl">Description de l'intervention</h3>
+          <PencilSquareIcon className="w-6 text-black hover:text-greenDK" />
+        </button>
 
         {!showUpdateInterventionCause ? (
           <div className="">
@@ -969,9 +969,9 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
       </div>
 
       {isQuotationComingSoon() && (
-        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 text-center shadow-shadowDK">
+        <div className="mb-8 flex flex-col items-center justify-center gap-4 rounded-xl border border-black bg-lightGrayDK p-6 text-center">
           <header>
-            <h3 className="text-2xl text-greenDK">Le traitement de cette intervention est en cours</h3>
+            <h3 className="text-xl font-semibold">Le traitement de cette intervention est en cours</h3>
             {/* <p className="">Un devis vous sera bientôt transmis</p> */}
           </header>
         </div>
@@ -1217,11 +1217,12 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
       )}
 
       {intervention.intervention_datetime && intervention.intervention_status && (
-        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 shadow-shadowDK">
+        <div className="mb-8 flex flex-col justify-start gap-6 rounded-xl bg-lightGrayDK p-4 md:p-5">
           <header className="flex flex-col items-center">
-            <h3 className="text-2xl text-greenDK">L'intervention a eu lieu le</h3>
+            <CalendarDaysIcon className="h-12 w-12" />
+            <h3 className="text-xl font-medium md:text-2xl">L'intervention a eu lieu le</h3>
             <div className="mt-2 flex items-center gap-2">
-              <p className="text-2xl font-semibold">
+              <p className="text-xl font-semibold text-greenDK md:text-2xl">
                 {format(new Date(intervention.intervention_datetime), "dd/MM/yyyy 'à' HH:mm")}
               </p>
             </div>
@@ -1277,9 +1278,9 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
       )}
 
       {intervention.intervention_status && (
-        <div className="mb-7 flex flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
-          <header className="text-greenDK">
-            <h3 className="text-2xl">Visuels de la réalisation</h3>
+        <div className="mb-7 flex flex-col gap-4 rounded-xl border border-black bg-lightGrayDK p-6">
+          <header className="">
+            <h3 className="text-xl font-semibold">Visuels de la réalisation</h3>
           </header>
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -1410,9 +1411,9 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
         </div>
       )} */}
 
-      <div className="flex flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
-        <header className="text-greenDK">
-          <h3 className="text-2xl">Visuels de l'incidents</h3>
+      <div className="flex flex-col gap-4 rounded-xl border border-black bg-lightGrayDK p-6">
+        <header className="">
+          <h3 className="text-xl font-semibold">Visuels de l'incidents</h3>
         </header>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">

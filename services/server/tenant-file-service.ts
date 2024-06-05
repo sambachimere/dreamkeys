@@ -15,18 +15,18 @@ export async function getUserTenantFile(params: { userId: string }) {
     console.warn("Unable to retrieve tenant file: Missing params");
     return;
   }
-
   // console.log("params.userId", params.userId);
 
   const { data, error, status } = await supabase //
     .from("tenant_files")
     .select("*")
     .eq("user_id", params.userId)
-    .single();
+    .order("created_at", { ascending: false });
+  console.log("getUserTenantFile() --> data", data);
 
   if (error && status !== 406) {
-    console.warn(error);
+    console.warn("[Tenant Files Service] getUserTenantFile() ERROR", error);
   }
 
-  return data;
+  return data?.[0] as TenantFiles["Row"];
 }

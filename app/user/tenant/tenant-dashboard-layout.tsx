@@ -64,10 +64,18 @@ export type TenantDashboardLayoutProps = {
   user: User;
   applications?: any[];
   lastValidatedApplication?: any;
+  confirmedApplication?: any;
   godsons?: GodsonsType[];
   children?: React.ReactNode; // will be a page or nested layout
 };
-export function TenantDashboardLayout({ children, user, applications, lastValidatedApplication, godsons }) {
+export function TenantDashboardLayout({
+  children,
+  user,
+  applications,
+  lastValidatedApplication,
+  confirmedApplication,
+  godsons,
+}) {
   const { toggleTenantTab } = useLayoutSlideOverStore();
   const router = useRouter();
   const supabase = createClient();
@@ -228,7 +236,8 @@ export function TenantDashboardLayout({ children, user, applications, lastValida
                             <ul role="list" className="-mx-2 space-y-1">
                               {navigation
                                 .filter((item) =>
-                                  !lastValidatedApplication ? item.href !== "/user/tenant/interventions" : true,
+                                  // !lastValidatedApplication ? item.href !== "/user/tenant/interventions" : true,
+                                  !confirmedApplication ? item.href !== "/user/tenant/interventions" : true,
                                 )
                                 .map((item) => (
                                   <li
@@ -304,7 +313,8 @@ export function TenantDashboardLayout({ children, user, applications, lastValida
                     <ul role="list" className="-mx-2 space-y-2">
                       {navigation
                         .filter((item) =>
-                          !lastValidatedApplication ? item.href !== "/user/tenant/interventions" : true,
+                          // !lastValidatedApplication ? item.href !== "/user/tenant/interventions" : true,
+                          !confirmedApplication ? item.href !== "/user/tenant/interventions" : true,
                         )
                         .map((item) => (
                           <li

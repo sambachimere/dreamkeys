@@ -326,7 +326,7 @@ export const UserInformationsGeneralesPage = ({ session, tenantFile }) => {
           </p>
           <div
             onClick={() => setLastLandlord(!lastLandlord)}
-            className="flex cursor-pointer items-center space-x-1 text-orangeDK"
+            className="flex cursor-pointer items-center space-x-1 text-pinkDK"
           >
             {lastLandlord ? (
               <ChevronDownIcon className="w-6" aria-hidden="true" />

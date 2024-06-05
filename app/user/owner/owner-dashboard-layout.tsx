@@ -715,7 +715,7 @@ function CommercialExpert({ userPublishedPropertiesIds }) {
   return (
     <div
       className={cn(
-        "flex items-center space-x-5 py-3 text-sm leading-6 ",
+        "flex items-center gap-5 p-4 text-sm leading-6",
         userHasPublishedProperties ? "border-grayDK" : "border-l-4 border-t border-greenDK",
       )}
     >
@@ -743,7 +743,7 @@ function CommercialExpert({ userPublishedPropertiesIds }) {
               href="mailto:contact@dreamkeys.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border-2 border-greenDK px-3 py-1"
+              className="w-full rounded-full bg-pinkDK px-3 py-2 text-white"
             >
               Prendre RDV
             </a>
@@ -772,7 +772,7 @@ function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
   return (
     <div
       className={cn(
-        "flex items-center space-x-5 py-3 text-sm leading-6 ",
+        "flex items-center gap-5 p-4 text-sm leading-6",
         userHasPublishedAndNoRentedProperties ? "border-2 border-pinkDK" : "border-t border-grayDK",
       )}
     >
@@ -800,7 +800,7 @@ function RentalExpert({ userPublishedPropertiesIds, userRentedPropertiesIds }) {
               href="mailto:contact@dreamkeys.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border-2 border-greenDK px-3 py-1"
+              className="w-full rounded-full bg-pinkDK px-3 py-2 text-white"
             >
               Prendre RDV
             </a>

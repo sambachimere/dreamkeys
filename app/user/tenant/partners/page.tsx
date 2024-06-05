@@ -1,5 +1,5 @@
-import { UserPartnersPage } from "./UserPartnersPage";
+import { PartnersPage } from "./partners-page";
 
 export default async function Page() {
-  return <UserPartnersPage />;
+  return <PartnersPage />;
 }
