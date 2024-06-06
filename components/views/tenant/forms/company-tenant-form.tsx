@@ -1,13 +1,11 @@
 "use client";
 
+import * as z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import * as z from "zod";
-
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
-
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 import { useEffect, useMemo } from "react";
 import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";

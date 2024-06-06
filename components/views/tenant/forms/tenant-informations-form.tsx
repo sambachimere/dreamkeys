@@ -6,7 +6,7 @@ import { PhysicalPersonTenantForm } from "@/components/views/tenant/forms/physic
 import { CompanyTenantForm } from "./company-tenant-form";
 import { TenantTypes } from "@/types/database/tenant/tenant-types";
 import { cn } from "@/lib/utils";
-import { INITIAL_TENANT, useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
+import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -20,7 +20,7 @@ export function TenantInformationsForm({ className }: { className?: string }) {
 
   function handleTenantTypeChange(tenantType: TenantTypes) {
     setSelectedTenant({
-      ...INITIAL_TENANT,
+      ...currentSelectedTenant,
       tenant_type: tenantType,
     });
   }

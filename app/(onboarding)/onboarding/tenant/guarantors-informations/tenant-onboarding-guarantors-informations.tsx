@@ -101,7 +101,7 @@ export function TenantOnboardingGuarantorsInformations() {
   }
 
   return (
-    <div className="mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 text-blackDK">
+    <div className="mx-auto flex h-full w-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 text-blackDK sm:justify-center">
       <div className="space-y-5 text-center md:space-y-10">
         <h1 className="text-3xl font-semibold sm:text-4xl">Ajoutez des garants à votre fiche</h1>
         <p className="mx-auto max-w-3xl space-y-4 sm:text-lg">

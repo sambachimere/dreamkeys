@@ -37,7 +37,7 @@ export function GuarantorInformationsForm({ className }: { className?: string })
 
   function handleGuarantorTypeChange(guarantorType: GuarantorTypes) {
     setSelectedGuarantor({
-      ...INITIAL_GUARANTOR,
+      ...currentSelectedGuarantor,
       guarantor_type: guarantorType,
     });
   }

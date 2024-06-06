@@ -1,16 +1,12 @@
 "use client";
 
-import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
 import * as z from "zod";
-
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import { Input } from "@/components/ui/input";
-import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { ProfesionnalSituationSelect } from "@/components/ui/custom/profesionnal-situation-select";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Separator } from "@/components/ui/custom/separator";
 import { Textarea } from "@/components/ui/textarea";
-import { DatePicker } from "@/components/ui/custom/date-picker";
-
 import { useEffect, useMemo } from "react";
 import { EMAIL_REGEX, PHONE_REGEX } from "@/lib/core/js-const";
 import { useOnboardingTenantStore } from "@/stores/onboarding/onboarding-tenant-store";
