@@ -6,31 +6,30 @@ import { TenantFiles } from "@/services/client/tenant-files-service";
 import { TenantApplicationCard } from "@/components/views/tenant/applications/tenant-application-card";
 import { useEffect } from "react";
 import { useTenantApplicationsStore } from "@/stores/tenant-applications/tenant-applications-store";
-import { ApplicationWithAllRelations } from "@/services/server/application-service";
+import { ApplicationWithAllRelations } from "@/services/supabase/applications/applications-service";
 
 export type UserTenantApplicationsPageProps = {
   tenantFile: TenantFiles["Row"];
   applications: ApplicationWithAllRelations[];
-  lastValidatedApplication: ApplicationWithAllRelations;
+  // lastValidatedApplication: ApplicationWithAllRelations;
+  ongoingApplication: ApplicationWithAllRelations;
 };
 export function UserTenantApplicationsPage({
   tenantFile,
   applications,
-  lastValidatedApplication,
+  // lastValidatedApplication,
+  ongoingApplication,
 }: UserTenantApplicationsPageProps) {
   console.log("applications", applications);
 
   const {
     currentApplications,
-    currentLastValidatedApplication,
     setCurrentApplications,
-    setCurrentLastValidatedApplication,
   } = useTenantApplicationsStore();
 
   useEffect(() => {
     setCurrentApplications(applications);
-    setCurrentLastValidatedApplication(lastValidatedApplication);
-  }, [applications, lastValidatedApplication]);
+  }, [applications]);
 
   function displayTenantFileStatus() {
     if (tenantFile?.file_is_complete) {
@@ -75,8 +74,8 @@ export function UserTenantApplicationsPage({
 
         <TenantApplicationSteps />
 
-        {currentLastValidatedApplication ? (
-          <TenantApplicationCard application={currentLastValidatedApplication} />
+        {ongoingApplication ? (
+          <TenantApplicationCard application={ongoingApplication} />
         ) : applications?.length > 0 ? (
           <div className="pending-applications-list">
             <p className="mb-5 text-xl font-semibold">Mes candidatures déposées</p>

@@ -1,12 +1,9 @@
 import { getSession } from "@/services/server/auth-service";
-import { UserTenantApplicationsPage } from "./user-tenant-applications-page";
 import { getUserTenantFile } from "@/services/client/tenant-files-service";
 import { TenantFiles } from "@/services/server/tenant-file-service";
-import {
-  ApplicationWithAllRelations,
-  getApplicationsByTenantFileId,
-  getLastValidatedApplicationForTenantFile,
-} from "@/services/server/application-service";
+import { applicationsServiceServer } from "@/services/supabase/applications/applications-service-server";
+import { UserTenantApplicationsPage } from "@/app/user/tenant/applications/user-tenant-applications-page";
+import { ApplicationWithAllRelations } from "@/services/supabase/applications/applications-service";
 
 export default async function Page() {
   const session = await getSession();
@@ -14,23 +11,20 @@ export default async function Page() {
   const tenantFile: TenantFiles["Row"] = await getUserTenantFile({ userId: session.user.id });
 
   let applications: ApplicationWithAllRelations[] = [];
-  let lastValidatedApplication: ApplicationWithAllRelations = null;
+  let ongoingApplication: ApplicationWithAllRelations = null;
 
   if (tenantFile) {
-    applications = (await getApplicationsByTenantFileId({ tenantFileId: tenantFile.tenant_file_id })) || [];
-
-    lastValidatedApplication = await getLastValidatedApplicationForTenantFile({
-      tenantFileId: tenantFile?.tenant_file_id,
-    })[0];
+    [applications, ongoingApplication] = await Promise.all([
+      applicationsServiceServer.getApplicationsByTenantFileId({ tenantFileId: tenantFile.tenant_file_id }) || [],
+      applicationsServiceServer.getOngoingApplicationByTenantFileId({ tenantFileId: tenantFile.tenant_file_id }),
+    ]);
   }
-
-  // console.log("lastValidatedApplication: ", lastValidatedApplication);
 
   return (
     <UserTenantApplicationsPage
       tenantFile={tenantFile}
       applications={applications}
-      lastValidatedApplication={lastValidatedApplication}
+      ongoingApplication={ongoingApplication}
     />
   );
 }

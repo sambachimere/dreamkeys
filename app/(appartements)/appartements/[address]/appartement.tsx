@@ -1,25 +1,18 @@
 "use client";
 
-import { memo, useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ClockIcon } from "@heroicons/react/24/outline";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 import { Modal } from "@/components/ui/custom/modals/modal";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Separator } from "@/components/ui/separator";
 import { Card } from "@/components/ui/card";
 import { AlternateFooter } from "@/components/views/website/alternate-footer";
-import { Applications, createApplication } from "@/services/client/application-service";
 import { toast } from "@/components/ui/use-toast";
 import Link from "next/link";
 import { ApplicationStatuses } from "@/types/database/application-statuses";
-import { cn, formatDateFromDbToInput } from "@/lib/utils";
-import { Session } from "@supabase/supabase-js";
-import {
-  Properties,
-  getAvailablePropertiesByCoordinates,
-  getIsCurrentPropertyOccupied,
-} from "@/services/client/properties-service";
+import { cn } from "@/lib/utils";
+import { User } from "@supabase/supabase-js";
 import { TenantFiles } from "@/services/client/tenant-files-service";
 import { AppartmentGalerySummary } from "@/components/views/appartments/appartment-details/appartment-galery-summary";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
@@ -42,13 +35,18 @@ import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { Calendar } from "@/components/ui/calendar";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
+import { useQuery } from "@tanstack/react-query";
+import { applicationsServiceClient } from "@/services/supabase/applications/applications-service-client";
+import { Properties } from "@/services/supabase/properties/properties-service";
+import { propertiesServiceClient } from "@/services/supabase/properties/properties-service-client";
+import { Applications } from "@/services/supabase/applications/applications-service";
 
 /** In meters */
 const NEARBY_PROPERTIES_RADIUS = 2000;
 
 export type AppartementProps = {
   children?: React.ReactNode;
-  session: Session;
+  user: User;
   property: Properties["Row"];
   profile: Profiles["Row"];
   tenantFile: TenantFiles["Row"];
@@ -58,7 +56,7 @@ export type AppartementProps = {
   propertyPublicMediaFile?: PublicMediaFile[];
 };
 export function Appartement({
-  session,
+  user,
   property,
   profile,
   tenantFile,
@@ -79,6 +77,17 @@ export function Appartement({
   const [nearbyProperties, setNearbyProperties] = useState<Properties["Row"][]>([]);
   const [isPropertyOccupied, setIsPropertyOccupied] = useState(false);
 
+  const ongoingApplicationQuery = useQuery({
+    queryKey: ["ongoingApplication", property?.property_id, user?.id],
+    queryFn: async function hasOngoingTenantship() {
+      const _ongoingApplication = await applicationsServiceClient.getOngoingApplicationByTenantFileId({
+        tenantFileId: tenantFile?.tenant_file_id,
+      });
+
+      return _ongoingApplication;
+    },
+  });
+
   useEffect(() => {
     if (!property) return;
 
@@ -93,7 +102,7 @@ export function Appartement({
   }, [mapBounds]);
 
   async function initIsPropertyOccupied() {
-    const isOccupied = await getIsCurrentPropertyOccupied({ propertyId: property.property_id });
+    const isOccupied = await propertiesServiceClient.getIsCurrentPropertyOccupied({ propertyId: property.property_id });
     setIsPropertyOccupied(isOccupied);
   }
 
@@ -110,7 +119,7 @@ export function Appartement({
       },
     };
 
-    const properties = await getAvailablePropertiesByCoordinates({
+    const properties = await propertiesServiceClient.getAvailablePropertiesByCoordinates({
       mapBounds: searAreaMapBounds,
     });
 
@@ -147,7 +156,7 @@ export function Appartement({
         name: applicationName,
       });
 
-      const application = await createApplication({
+      const application = await applicationsServiceClient.createApplication({
         tenantFile: tenantFile,
         property: property,
         rentalStartDate: applicationData?.rental_start_date,
@@ -177,7 +186,7 @@ export function Appartement({
   }
 
   const _ApplicationButton = () => {
-    if (!session) {
+    if (!user) {
       return (
         <>
           <button
@@ -188,6 +197,17 @@ export function Appartement({
           </button>
           <p className="px-14 text-center text-xs text-gray-500">Aucun montant ne vous sera débité pour le moment</p>
         </>
+      );
+    }
+
+    if (ongoingApplicationQuery.data) {
+      return (
+        <button
+          disabled
+          className="w-full rounded-lg bg-pinkDK py-3 font-bold text-white hover:brightness-105 disabled:opacity-70"
+        >
+          Vous êtes déjà locataire d'un bien
+        </button>
       );
     }
 
