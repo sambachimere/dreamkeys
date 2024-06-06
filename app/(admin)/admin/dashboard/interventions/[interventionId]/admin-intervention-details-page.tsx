@@ -1228,7 +1228,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
           {/* temp-error-type-fix? */}
           {selectedIntervention?.created_at && (
             <p className="translate-y-[1px]">
-              Déclarer le <span>{format(new Date(selectedIntervention?.created_at), "dd/MM/yyyy 'à' HH:mm")}</span>
+              Déclaré le <span>{format(new Date(selectedIntervention?.created_at), "dd/MM/yyyy 'à' HH:mm")}</span>
             </p>
           )}
         </div>
@@ -1682,12 +1682,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
       {isInterventionNeedValidation() && (
         <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 shadow-shadowDK">
           <header className="flex flex-col items-center">
-            <h3 className="text-2xl text-greenDK">
-              {selectedIntervention.tenant_file_id
-                ? "Date d'intervention proposée par le locataire"
-                : "La date de l'intervention a été communiqué"}
-            </h3>
-
+            <h3 className="text-2xl text-greenDK">La date de l'intervention a été communiqué</h3>
             <p className="text-lg">Vous pouvez la modifier si nécessaire</p>
             <div className="mt-2 flex items-center gap-2">
               <input
@@ -1698,7 +1693,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
                 className="w-full rounded-full border border-grayDK"
               />
               <button
-                className="rounded-full border border-greenDK px-5 py-2 text-greenDK"
+                className="w-32 rounded-full border border-greenDK py-2 text-greenDK"
                 onClick={handleAddInterventionDate}
               >
                 Modifier
@@ -1706,18 +1701,10 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
             </div>
           </header>
 
-          {selectedIntervention.tenant_file_id ? (
-            <div className="flex flex-col items-center border-t pt-5">
-              <h3 className="text-2xl text-greenDK">
-                Le locataire validera la fin de l'intervention, et pourra partager des photos
-              </h3>
-              <p className="text-lg">Vous pourrez vous en occuper si nécessaire</p>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center border-t pt-5">
-              <h3 className="text-2xl text-greenDK">Confirmer la réalisation et envoyer des photos</h3>
-            </div>
-          )}
+          <div className="flex flex-col items-center border-t pt-5">
+            <h3 className="text-2xl text-greenDK">Confirmer la réalisation et envoyer des photos</h3>
+          </div>
+
           <h3 className="text-2xl text-greenDK">Visuels de la réalisation</h3>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {/* // temp-error-type-fix? */}
@@ -1849,32 +1836,26 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
 
       {isInterventionComingSoon() && (
         <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 text-center shadow-shadowDK">
-          {selectedIntervention.tenant_file_id ? (
-            <header className="flex flex-col gap-2">
-              <h3 className="text-2xl text-greenDK">En attente d'une proposition de date par le locataire</h3>
-            </header>
-          ) : (
-            <header className="flex flex-col gap-2">
-              <h3 className="text-2xl text-greenDK">Veuillez communiquez la date de l'intervention</h3>
+          <header className="flex flex-col gap-2">
+            <h3 className="text-2xl text-greenDK">Veuillez communiquez la date de l'intervention</h3>
 
-              <div className="mt-2 flex items-center gap-2">
-                <input
-                  type="datetime-local"
-                  name="intervention_date"
-                  value={formatDateTimeFromDbToInput(
-                    selectedIntervention.intervention_datetime
-                      ? selectedIntervention.intervention_datetime
-                      : interventionDate,
-                  )}
-                  onChange={(e) => setInterventionDate(e.target.value)}
-                  className="w-full rounded-full border border-grayDK"
-                />
-                <button className="rounded-full bg-greenDK px-5 py-2 text-white" onClick={handleAddInterventionDate}>
-                  Envoyer
-                </button>
-              </div>
-            </header>
-          )}
+            <div className="mt-2 flex items-center gap-2">
+              <input
+                type="datetime-local"
+                name="intervention_date"
+                value={formatDateTimeFromDbToInput(
+                  selectedIntervention.intervention_datetime
+                    ? selectedIntervention.intervention_datetime
+                    : interventionDate,
+                )}
+                onChange={(e) => setInterventionDate(e.target.value)}
+                className="w-full rounded-full border border-grayDK"
+              />
+              <button className="rounded-full bg-greenDK px-5 py-2 text-white" onClick={handleAddInterventionDate}>
+                Envoyer
+              </button>
+            </div>
+          </header>
         </div>
       )}
 

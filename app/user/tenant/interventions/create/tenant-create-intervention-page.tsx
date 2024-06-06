@@ -20,6 +20,7 @@ import { getIncidentIconByType } from "@/lib/intervention-utils";
 import { cn } from "@/lib/utils";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { useToast } from "@/components/ui/use-toast";
+import { Button } from "@/components/ui/button";
 
 const INITIAL_INTERVENTION_FORM: Intervention["Insert"] = {
   property_id: 0,
@@ -30,14 +31,14 @@ const INITIAL_INTERVENTION_FORM: Intervention["Insert"] = {
 
 type TmpMediaWithDescription = { file: File; description: string };
 
-export const TenantCreateInterventionPage = ({ session, lastValidatedApplication }) => {
+export const TenantCreateInterventionPage = ({ session, currentConfirmedApplication }) => {
   const router = useRouter();
   const { toast } = useToast();
 
   const [createInterventionForm, setCreateInterventionForm] = useState<Intervention["Insert"]>({
     ...INITIAL_INTERVENTION_FORM,
-    property_id: lastValidatedApplication?.property_id,
-    tenant_file_id: lastValidatedApplication?.tenant_file_id,
+    property_id: currentConfirmedApplication?.property_id,
+    tenant_file_id: currentConfirmedApplication?.tenant_file_id,
   });
   const [tmpInterventionMedias, setTmpInterventionMedias] = useState<TmpMediaWithDescription[]>([]);
 
@@ -63,14 +64,14 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
     if (
       !createInterventionForm?.cause ||
       !createInterventionForm?.intervention_type ||
-      !lastValidatedApplication.property_id
+      !currentConfirmedApplication.property_id
     ) {
       return;
     }
 
     try {
       const createdIntervention = await createInterventionByPropertyId({
-        property_id: lastValidatedApplication.property_id,
+        property_id: currentConfirmedApplication.property_id,
         intervention: createInterventionForm,
       });
 
@@ -128,13 +129,13 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
   }
 
   // async function createIntervention() {
-  //   if (!createInterventionForm?.cause || !createInterventionForm?.intervention_type || !lastValidatedApplication.property_id) {
+  //   if (!createInterventionForm?.cause || !createInterventionForm?.intervention_type || !currentConfirmedApplication.property_id) {
   //     // // console.log("incomplete form");
   //     return;
   //   }
 
   //   const createdIntervention = await createInterventionByPropertyId({
-  //     property_id: lastValidatedApplication.property_id,
+  //     property_id: currentConfirmedApplication.property_id,
   //     intervention: createInterventionForm,
   //   });
 
@@ -188,36 +189,36 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
   }
 
   return (
-    <div className="flex flex-col justify-center p-4">
-      <header className="mb-6 flex flex-col gap-8">
-        <h2 className="text-4xl">Déclarer un incident</h2>
+    <div className="flex flex-col justify-center p-5 lg:p-10">
+      <header className="mb-10 flex flex-wrap items-center justify-between gap-4 md:gap-8">
+        <h2 className="text-2xl font-semibold md:text-3xl lg:text-4xl">Déclarer un incident</h2>
 
-        <Link
-          href="/user/tenant/interventions"
-          className="flex -translate-x-1 items-center text-grayDK hover:text-greenDK"
-        >
-          <ChevronLeftIcon className="w-6" />
-          <p className="underline">Retour aux interventions</p>
+        <Link href="/user/tenant/interventions">
+          <Button
+            variant="outline"
+            className="flex items-center rounded-xl border-black text-sm font-bold hover:border-pinkDK hover:text-pinkDK md:text-base"
+          >
+            Retour aux interventions
+          </Button>
         </Link>
       </header>
 
       <div className="mb-8 flex flex-col gap-5">
-        <h2 className="text-2xl">Quel est la nature de votre incident ?</h2>
+        <h2 className="text-xl font-semibold">Quel est la nature de votre incident ?</h2>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
           {Object.values(IncidentTypes).map((incidentType: IncidentTypes) => (
             <div
               key={`incident-type-${incidentType}`}
               className={cn(
-                "grid aspect-[4/3] h-full w-full cursor-pointer grid-rows-[2fr_1fr] items-center gap-4 p-2 pt-4 text-center",
-                "rounded border-dashed hover:border-greenDK hover:text-greenDK",
+                "grid aspect-[4/2] h-full w-full cursor-pointer grid-rows-[2fr_1fr] items-center gap-4 p-4 text-center",
+                "rounded border-dashed hover:border-pinkDK hover:text-pinkDK",
                 createInterventionForm?.intervention_type === incidentType
-                  ? "border-2 border-greenDK text-greenDK"
+                  ? "border-2 border-pinkDK text-pinkDK"
                   : "border border-gray-400",
               )}
               onClick={() =>
                 setCreateInterventionForm((curr) => {
-                  // temp-error-type-fix?
                   // const _incidentType = curr.intervention_type === incidentType ? null : incidentType;
                   const _incidentType = incidentType;
                   return { ...curr, intervention_type: _incidentType };
@@ -227,20 +228,21 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
               <div className="flex h-full max-h-14 w-full items-center justify-center sm:max-h-20">
                 <_IncidentIconByType incidentType={incidentType} />
               </div>
-              <p>{fromIncidentTypeToText(incidentType)}</p>
+              <p className="text-sm font-semibold md:text-base">{fromIncidentTypeToText(incidentType)}</p>
             </div>
           ))}
         </div>
       </div>
 
       <div className="mb-8 flex flex-col gap-5">
-        <h2 className="font-semio text-xl">Décrivez nous votre incident </h2>
+        <h2 className="text-xl font-semibold">Décrivez nous votre incident </h2>
         <textarea
           value={createInterventionForm?.cause || ""}
           onChange={(e) => {
             setCreateInterventionForm((curr) => ({ ...curr, cause: e.target.value }));
           }}
           rows={5}
+          className="rounded-lg border border-black"
         />
       </div>
 
@@ -253,7 +255,7 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
               <img
                 src={URL.createObjectURL(imageFile.file)}
                 alt={imageFile.file.name}
-                className="aspect-square w-full"
+                className="aspect-square w-full object-cover object-center"
               />
               <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                 <button type="button" onClick={() => handleDeleteTmpImageFile(i)}>
@@ -263,7 +265,7 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
             </div>
           ))}
 
-          <div className="flex aspect-square h-full w-full items-center justify-center text-gray-500 hover:text-greenDK">
+          <div className="flex aspect-square h-full w-full items-center justify-center border border-black font-semibold hover:text-pinkDK">
             <label
               className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 border p-10 text-center"
               htmlFor="type_update_input"
@@ -288,16 +290,16 @@ export const TenantCreateInterventionPage = ({ session, lastValidatedApplication
 
       <footer>
         <button
-          className="rounded bg-greenDK px-4 py-2 font-bold text-white disabled:bg-gray-500"
+          className="rounded bg-pinkDK px-4 py-2 font-bold text-white disabled:bg-gray-500"
           disabled={
             !createInterventionForm?.cause ||
             !createInterventionForm?.intervention_type ||
-            !lastValidatedApplication?.property_id
+            !currentConfirmedApplication?.property_id
           }
           aria-disabled={
             !createInterventionForm?.cause ||
             !createInterventionForm?.intervention_type ||
-            !lastValidatedApplication?.property_id
+            !currentConfirmedApplication?.property_id
           }
           onClick={createIntervention}
         >

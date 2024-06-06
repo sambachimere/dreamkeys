@@ -904,7 +904,7 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
           <header className="flex flex-col items-center gap-2 text-center">
             <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-11 sm:w-16" />
             <h3 className="text-xl font-semibold">
-              {interventionPayment ? "Votre réglement a bien été enregistré" : "Vous avez validé la facture"}
+              {interventionPayment ? "Votre règlement a bien été enregistré" : "Vous avez validé la facture"}
             </h3>
             <p className="text-lg">
               {interventionPayment

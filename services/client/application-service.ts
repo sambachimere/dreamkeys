@@ -260,24 +260,6 @@ export async function getValidatedApplicationForProperty(params: { propertyId: s
   return application;
 }
 
-export async function getLastValidatedApplicationForTenantFile(params: { tenantFileId: number }) {
-  const { data, error } = await supabase
-    .from("applications")
-    .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
-    .match({
-      tenant_file_id: params.tenantFileId,
-      status: ApplicationStatuses.VALIDATED,
-    })
-    .order("created_at", { ascending: false })
-    .limit(1);
-
-  if (error) {
-    console.error(error);
-  }
-
-  return data?.[0] as ApplicationWithAllRelations;
-}
-
 export async function getPaymentsByApplicationIdByPeriod(params: { applicationId; startDate; endDate }) {
   console.log("getPaymentsByApplicationIdByPeriod -> params", params);
 

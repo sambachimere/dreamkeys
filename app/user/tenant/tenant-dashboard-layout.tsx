@@ -63,19 +63,11 @@ const navigation: NavigationItem[] = [
 export type TenantDashboardLayoutProps = {
   user: User;
   applications?: any[];
-  lastValidatedApplication?: any;
-  confirmedApplication?: any;
+  currentConfirmedApplication?: any;
   godsons?: GodsonsType[];
   children?: React.ReactNode; // will be a page or nested layout
 };
-export function TenantDashboardLayout({
-  children,
-  user,
-  applications,
-  lastValidatedApplication,
-  confirmedApplication,
-  godsons,
-}) {
+export function TenantDashboardLayout({ children, user, applications, currentConfirmedApplication, godsons }) {
   const { toggleTenantTab } = useLayoutSlideOverStore();
   const router = useRouter();
   const supabase = createClient();
@@ -237,7 +229,7 @@ export function TenantDashboardLayout({
                               {navigation
                                 .filter((item) =>
                                   // !lastValidatedApplication ? item.href !== "/user/tenant/interventions" : true,
-                                  !confirmedApplication ? item.href !== "/user/tenant/interventions" : true,
+                                  !currentConfirmedApplication ? item.href !== "/user/tenant/interventions" : true,
                                 )
                                 .map((item) => (
                                   <li
@@ -314,7 +306,7 @@ export function TenantDashboardLayout({
                       {navigation
                         .filter((item) =>
                           // !lastValidatedApplication ? item.href !== "/user/tenant/interventions" : true,
-                          !confirmedApplication ? item.href !== "/user/tenant/interventions" : true,
+                          !currentConfirmedApplication ? item.href !== "/user/tenant/interventions" : true,
                         )
                         .map((item) => (
                           <li

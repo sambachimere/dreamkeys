@@ -1042,10 +1042,11 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
         </div>
       )}
 
-      {isInterventionComingSoon() && (
-        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 text-center shadow-shadowDK">
-          <header className="flex flex-col gap-2">
-            <h3 className="text-2xl text-greenDK">Veuillez proposer une date pour l'intervention</h3>
+      {/* TODO: delete if not needed anymore */}
+      {/* {isInterventionComingSoon() && (
+        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg border border-blackDK bg-lightGrayDK p-4 text-center">
+          <header className="space-y-2">
+            <h3 className="text-xl font-semibold">Veuillez proposer une date pour l'intervention</h3>
             <div className="mt-2 flex items-center gap-2">
               <input
                 type="datetime-local"
@@ -1054,15 +1055,24 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
                 onChange={(e) => setInterventionDate(e.target.value)}
                 className="w-full rounded-full border border-grayDK"
               />
-              <button className="rounded-full bg-greenDK px-5 py-2 text-white" onClick={handleAddInterventionDate}>
+              <button className="w-32 rounded-full bg-greenDK py-2 text-white" onClick={handleAddInterventionDate}>
                 Envoyer
               </button>
             </div>
           </header>
         </div>
+      )} */}
+      {isInterventionComingSoon() && (
+        <div className="mb-8 flex flex-col items-center justify-start gap-6 rounded-lg bg-lightGrayDK p-4 text-center md:p-6">
+          <header className="flex flex-col items-center gap-2">
+            <CalendarDaysIcon className="h-12 w-12" />
+            <h3 className="text-lg font-semibold md:text-xl">L'intervention est en cours de planification</h3>
+          </header>
+        </div>
       )}
 
-      {isInterventionNeedValidation() && (
+      {/* TODO: delete if not needed anymore */}
+      {/* {isInterventionNeedValidation() && (
         <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg border-l-4 border-greenDK p-4 shadow-shadowDK">
           <header className="flex flex-col items-center">
             <h3 className="text-2xl text-greenDK">La date de l'intervention a été communiqué</h3>
@@ -1071,9 +1081,6 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
               <input
                 type="datetime-local"
                 name="intervention_date"
-                // value={formatDateTimeFromDbToInput(
-                //   intervention.intervention_datetime ? intervention.intervention_datetime : interventionDate
-                // )}
                 value={formatDateTimeFromDbToInput(interventionDate)}
                 onChange={(e) => setInterventionDate(e.target.value)}
                 className="w-full rounded-full border border-grayDK"
@@ -1108,11 +1115,9 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
                           open={openRealisationMediaDialog === index}
                           onOpenChange={() => setOpenRealisationMediaDialog(null)}
                         >
-                          {/* <DialogTrigger asChild> */}
                           <button onClick={() => setOpenRealisationMediaDialog(index)}>
                             <MagnifyingGlassIcon className="w-7 cursor-pointer text-white hover:text-greenDK" />
                           </button>
-                          {/* </DialogTrigger> */}
                           <DialogContent className="flex flex-col items-center md:max-w-fit">
                             <iframe
                               src={media.filepath && realisationMediaSrcMap[media.filepath]}
@@ -1137,9 +1142,6 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
                             </div>
                           </DialogContent>
                         </Dialog>
-                        {/* <button type="button" onClick={() => toggleLightboxOnSlide(index)}> */}
-
-                        {/* // temp-error-type-fix? */}
                         <button
                           type="button"
                           onClick={() => {
@@ -1213,6 +1215,19 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
           >
             Valider la fin de l'intervention
           </button>
+        </div>
+      )} */}
+      {isInterventionNeedValidation() && (
+        <div className="mb-8 flex flex-col justify-start gap-6 rounded-lg bg-lightGrayDK p-4 md:p-6">
+          <header className="flex flex-col items-center">
+            <CalendarDaysIcon className="h-12 w-12" />
+            <h3 className="text-lg font-semibold text-black md:text-xl">L'intervention aura lieu le</h3>
+            <div className="mt-2 flex items-center gap-2">
+              <p className="text-xl font-semibold text-greenDK md:text-2xl">
+                {format(new Date(intervention.intervention_datetime), "dd/MM/yyyy 'à' HH:mm")}
+              </p>
+            </div>
+          </header>
         </div>
       )}
 

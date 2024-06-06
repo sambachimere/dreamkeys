@@ -39,8 +39,7 @@ export const TenantInterventionPage = ({ session, tenantFile }) => {
     console.log("TenantInterventionPage --> userId: ", session?.user?.id);
 
     // fetchUserInterventions({ userId: session?.user?.id });
-    fetchInterventionsByTenantFileId({ tenantFileId: 18 });
-    // fetchInterventionsByTenantFileId({ tenantFileId: tenantFile.tenant_file_id });
+    fetchInterventionsByTenantFileId({ tenantFileId: tenantFile.tenant_file_id });
   }, [session?.user?.id]);
 
   useEffect(() => {
@@ -82,7 +81,7 @@ export const TenantInterventionPage = ({ session, tenantFile }) => {
 
       <div className="mb-6">
         <div className="mb-6">
-          <Link className="group flex w-fit items-center gap-2" href="/user/owner/interventions/create">
+          <Link className="group flex w-fit items-center gap-2" href="/user/tenant/interventions/create">
             <PlusCircleIcon className="w-10 text-pinkDK" />
             <p className="text-left text-lg font-semibold group-hover:text-pinkDK">Declarer un incident</p>
           </Link>

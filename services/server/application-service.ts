@@ -183,3 +183,25 @@ export async function getLastValidatedApplicationForTenantFile(params: { tenantF
 
   return data?.[0] as ApplicationWithAllRelations;
 }
+
+export async function getCurrentConfirmedApplicationByTenantFile(params: { tenantFileId: number }) {
+  const supabase = createClient();
+
+  const { data, error } = await supabase
+    .from("applications")
+    .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
+    .match({
+      tenant_file_id: params.tenantFileId,
+      status: ApplicationStatuses.CONFIRMED,
+    })
+    .lte("rental_start_date", new Date().toISOString())
+    .or(`rental_end_date.gte.${new Date().toISOString()},rental_end_date.is.null`)
+    .order("created_at", { ascending: false })
+    .limit(1);
+
+  if (error) {
+    console.error(error);
+  }
+
+  return data?.[0] as ApplicationWithAllRelations;
+}

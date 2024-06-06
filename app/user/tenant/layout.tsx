@@ -4,8 +4,8 @@ import { getSession } from "@/services/server/auth-service";
 import { TenantDashboardLayout } from "./tenant-dashboard-layout";
 import {
   getApplicationsByTenantFileId,
-  getLastValidatedApplicationForTenantFile,
-} from "@/services/client/application-service";
+  getCurrentConfirmedApplicationByTenantFile,
+} from "@/services/server/application-service";
 import { getUserTenantFile } from "@/services/client/tenant-files-service";
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { UserTypes } from "@/types/database/user-types";
@@ -30,32 +30,26 @@ export default async function Layout({ children }) {
 
   // TODO refactor this - avoid implicit "any" type, make it more readable and predictable
   let applications = [];
-  let lastValidatedApplication = null;
-  let confirmedApplication = null;
+  let currentConfirmedApplication = null;
 
   if (tenantFile) {
     applications = (await getApplicationsByTenantFileId({ tenantFileId: tenantFile?.tenant_file_id })) || [];
 
-    lastValidatedApplication = await getLastValidatedApplicationForTenantFile({
+    currentConfirmedApplication = await getCurrentConfirmedApplicationByTenantFile({
       tenantFileId: tenantFile?.tenant_file_id,
     });
-    lastValidatedApplication = lastValidatedApplication?.[0] || null;
-
-    confirmedApplication =
-      applications.filter((application) => application.status === ApplicationStatuses.CONFIRMED)?.[0] || null;
-    // console.log("app/user/tenant/layout.tsx -> confirmedApplication: ", confirmedApplication);
+    // console.log("currentConfirmedApplication: ", currentConfirmedApplication);
   }
 
   const godsons = (await sponsorshipService.getGodsons(session?.user?.id)) as GodsonsType[];
-  console.log(godsons);
+  // console.log(godsons);
 
   return (
     <TenantDashboardLayout
       user={session.user}
       godsons={godsons}
       applications={applications}
-      lastValidatedApplication={lastValidatedApplication}
-      confirmedApplication={confirmedApplication}
+      currentConfirmedApplication={currentConfirmedApplication}
     >
       {children}
     </TenantDashboardLayout>
