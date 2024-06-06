@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
-
-import { getSession } from "@/services/server/auth-service";
+import { getUser } from "@/services/server/auth-service";
 import { TenantDashboardLayout } from "./tenant-dashboard-layout";
 import {
   getApplicationsByTenantFileId,
@@ -10,21 +9,22 @@ import { getUserTenantFile } from "@/services/client/tenant-files-service";
 import { getProfileByUserId } from "@/services/server/profile-service";
 import { UserTypes } from "@/types/database/user-types";
 import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
-import { ApplicationStatuses } from "@/types/database/application-statuses";
+import { usersAdminServiceAdmin } from "@/services/supabase/users-admin/users-admin-service-server";
 
 export default async function Layout({ children }) {
-  const session = await getSession();
-  if (!session?.user?.id) {
+  const user = await getUser();
+  if (!user?.id) {
     redirect("/sign-in");
   }
 
-  const [user, tenantFile] = await Promise.all([
-    getProfileByUserId({ userId: session?.user?.id }),
-    getUserTenantFile({ userId: session?.user?.id }),
+  const [profile, tenantFile, isAdmin] = await Promise.all([
+    getProfileByUserId({ userId: user?.id }),
+    getUserTenantFile({ userId: user?.id }),
+    usersAdminServiceAdmin.getIsUserAdmin({ profileId: user?.id }),
   ]);
 
   // if wrong user type, redirect to re-routing page
-  if (user.type === UserTypes.OWNER) {
+  if (profile.type === UserTypes.OWNER) {
     return redirect("/user");
   }
 
@@ -41,15 +41,16 @@ export default async function Layout({ children }) {
     // console.log("currentConfirmedApplication: ", currentConfirmedApplication);
   }
 
-  const godsons = (await sponsorshipService.getGodsons(session?.user?.id)) as GodsonsType[];
+  const godsons = (await sponsorshipService.getGodsons(user?.id)) as GodsonsType[];
   // console.log(godsons);
 
   return (
     <TenantDashboardLayout
-      user={session.user}
+      user={user}
       godsons={godsons}
       applications={applications}
       currentConfirmedApplication={currentConfirmedApplication}
+      isAdmin={isAdmin}
     >
       {children}
     </TenantDashboardLayout>

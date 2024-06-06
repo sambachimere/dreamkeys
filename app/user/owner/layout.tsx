@@ -9,6 +9,7 @@ import {
 } from "@/services/server/profile-service";
 import { UserTypes } from "@/types/database/user-types";
 import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
+import { usersAdminServiceAdmin } from "@/services/supabase/users-admin/users-admin-service-server";
 
 export default async function Layout({ children }) {
   const user = await getUser();
@@ -16,7 +17,10 @@ export default async function Layout({ children }) {
     redirect("/sign-in");
   }
 
-  const profile = await getProfileByUserId({ userId: user?.id });
+  const [profile, isAdmin] = await Promise.all([
+    getProfileByUserId({ userId: user?.id }),
+    usersAdminServiceAdmin.getIsUserAdmin({ profileId: user?.id }),
+  ]);
 
   // if wrong user type, redirect to re-routing page
   if (profile.type === UserTypes.TENANT) {
@@ -37,6 +41,7 @@ export default async function Layout({ children }) {
       godsons={godsons}
       userPublishedPropertiesIds={userPublishedPropertiesIds}
       userRentedPropertiesIds={userRentedPropertiesIds}
+      isAdmin={isAdmin}
     >
       {children}
     </OwnerDashboardLayout>

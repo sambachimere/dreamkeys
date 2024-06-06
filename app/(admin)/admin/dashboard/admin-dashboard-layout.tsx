@@ -81,6 +81,12 @@ const navigation = [
     icon: FolderIcon,
     current: false,
   },
+  {
+    name: 'Dashboard utilisateur',
+    href: '/user',
+    icon: FolderIcon,
+    current: false,
+  },
 ];
 
 export function AdminDashboardLayout({ session, children }) {

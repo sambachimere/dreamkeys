@@ -67,7 +67,6 @@ type SpotlightPropertyProps = {
   property: Properties["Row"];
 };
 function SpotlightProperty({ property }: SpotlightPropertyProps) {
-  console.log("SpotlightProperty property", property);
   const { t } = useTranslation();
 
   const { data: fetchedSpotlightPropertyFilePhotos } = useQuery({
@@ -77,8 +76,6 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
   });
 
   const coverImageUrl = useMemo(() => {
-    console.log("fetchedSpotlightPropertyFilePhotos", fetchedSpotlightPropertyFilePhotos);
-
     return fetchedSpotlightPropertyFilePhotos[0]?.url || "/images/propriety-creation-in-progress.webp"; // Placeholder image URL
   }, [fetchedSpotlightPropertyFilePhotos]);
 

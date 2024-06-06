@@ -65,9 +65,17 @@ export type TenantDashboardLayoutProps = {
   applications?: any[];
   currentConfirmedApplication?: any;
   godsons?: GodsonsType[];
+  isAdmin: boolean;
   children?: React.ReactNode; // will be a page or nested layout
 };
-export function TenantDashboardLayout({ children, user, applications, currentConfirmedApplication, godsons }) {
+export function TenantDashboardLayout({
+  user,
+  applications,
+  currentConfirmedApplication,
+  godsons,
+  isAdmin = false,
+  children,
+}: TenantDashboardLayoutProps) {
   const { toggleTenantTab } = useLayoutSlideOverStore();
   const router = useRouter();
   const supabase = createClient();
@@ -172,6 +180,7 @@ export function TenantDashboardLayout({ children, user, applications, currentCon
         openNotificationsTab={() => toggleTenantTab(LayoutSlideOverTabs.NOTIFICATIONS)}
         openHelpTab={() => toggleTenantTab(LayoutSlideOverTabs.HELP)}
         openProfileTab={() => toggleTenantTab(LayoutSlideOverTabs.PROFILE)}
+        isAdmin={isAdmin}
       />
       <TenantSlideOver user={user} userProfile={userProfile} godsons={godsons} />
       <div>

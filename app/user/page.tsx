@@ -19,6 +19,14 @@ export default async function UserPage() {
     return redirect("/sign-in");
   }
 
+  if (!user.type) {
+    return redirect("/onboarding");
+  }
+
+  if (user.type === UserTypes.MANAGER) {
+    return redirect("/admin");
+  }
+
   // if is first login, redirect to onboarding page
   if (user.first_connection) {
     if (user.type === UserTypes.OWNER) {

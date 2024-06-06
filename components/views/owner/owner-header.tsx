@@ -15,8 +15,16 @@ export type OwnerHeaderProps = {
   openNotificationsTab: () => void;
   openHelpTab: () => void;
   openProfileTab: () => void;
+  isAdmin: boolean;
 };
-export function OwnerHeader({ userProfile, setSidebarOpen, openNotificationsTab, openHelpTab, openProfileTab }) {
+export function OwnerHeader({
+  userProfile,
+  setSidebarOpen,
+  openNotificationsTab,
+  openHelpTab,
+  openProfileTab,
+  isAdmin = false,
+}: OwnerHeaderProps) {
   const { tab } = useLayoutSlideOverStore();
   const { notSeenNotifications } = useNotificationsStore();
 
@@ -26,13 +34,23 @@ export function OwnerHeader({ userProfile, setSidebarOpen, openNotificationsTab,
         <span className="sr-only">Open sidebar</span>
         <Bars3Icon className="h-6 w-6" aria-hidden="true" />
       </button>
-      <div className="hidden lg:flex lg:flex-1">
+
+      <div className="hidden gap-2 lg:flex lg:flex-1">
         <Link
           href="/user/owner/properties/create/your-property/step-1"
           className="rounded-full bg-pinkDK px-4 py-2 font-semibold text-white transition hover:bg-pinkDK hover:text-white"
         >
           Ajouter un logement
         </Link>
+
+        {isAdmin && (
+          <Link
+            href="/admin"
+            className="rounded-full border-2 border-pinkDK bg-white px-4 py-2 font-semibold text-pinkDK transition hover:bg-pinkDK hover:text-white"
+          >
+            Mon dashboard admin
+          </Link>
+        )}
       </div>
 
       <div className="flex flex-1 items-stretch justify-center">

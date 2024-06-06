@@ -68,16 +68,13 @@ import { User } from "@supabase/supabase-js";
 import { Properties } from "@/services/client/properties-service";
 import { GodsonsType } from "@/services/client/sponsorship-service";
 
-function classNames(...classes) {
-  return classes.filter(Boolean).join(" ");
-}
-
 export type OwnerDashboardLayoutProps = {
   user: User;
   profile: Profiles["Row"];
   userPublishedPropertiesIds: Properties["Row"][];
   userRentedPropertiesIds: Properties["Row"][];
   godsons: GodsonsType[];
+  isAdmin: boolean;
   children: React.ReactNode;
 };
 export default function OwnerDashboardLayout({
@@ -86,6 +83,7 @@ export default function OwnerDashboardLayout({
   userPublishedPropertiesIds,
   userRentedPropertiesIds,
   godsons,
+  isAdmin = false,
   children,
 }: OwnerDashboardLayoutProps) {
   const router = useRouter();
@@ -241,6 +239,7 @@ export default function OwnerDashboardLayout({
         openNotificationsTab={() => toggleTab(LayoutSlideOverTabs.NOTIFICATIONS)}
         openHelpTab={() => toggleTab(LayoutSlideOverTabs.HELP)}
         openProfileTab={() => toggleTab(LayoutSlideOverTabs.PROFILE)}
+        isAdmin={isAdmin}
       />
 
       <OwnerSlideOver user={user} userProfile={userProfile} godsons={godsons} />
