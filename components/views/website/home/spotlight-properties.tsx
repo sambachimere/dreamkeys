@@ -120,8 +120,8 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
           </Avatar>
         </div>
 
-        <div className="mt-5 flex flex-col items-center justify-center gap-1 p-4">
-          <div className="text-md flex items-center text-black">
+        <div className="mt-5 flex flex-col items-center justify-center gap-1 p-4 text-base">
+          <div className="flex items-center text-black">
             <p className="font-semibold">
               <span className="">{property.number_of_rooms}</span> pièces
             </p>
@@ -135,7 +135,7 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
               <span className="">{t(property.furnished)}</span>
             </p>
           </div>
-          <div className="text-md white text-center text-gray-500">{truncateSentence(property.address, 30)}</div>
+          <div className="white text-center text-gray-400">{truncateSentence(property.address, 30)}</div>
           <div className="text-2xl font-bold text-darkGrayDK group-hover:text-pinkDK">{property.rent}€ cc</div>
         </div>
       </Card>

@@ -15,25 +15,28 @@ export type TenantSearchPropertyStatusProps = {
 export function TenantSearchPropertyStatus({ property }: TenantSearchPropertyStatusProps) {
   const pathname = usePathname();
 
-  const propertyApplicationCountMap = useMemo(() => {
-    return getApplicationsStatusesCountMap(property.applications);
+  const propertyAvailableApplication = useMemo(() => {
+    return property.applications.filter((application) => application.show_to_owner);
   }, [property.applications]);
 
+  const propertyApplicationCountMap = useMemo(() => {
+    return getApplicationsStatusesCountMap(propertyAvailableApplication);
+  }, [propertyAvailableApplication]);
+
   const currentConfirmedApplication = useMemo(() => {
-    return property.applications.find((application) => {
+    return propertyAvailableApplication.find((application) => {
       const isCurrentPeriod =
         new Date(application.rental_start_date) <= new Date() &&
         (application.rental_end_date === null || new Date() <= new Date(application.rental_end_date));
 
       return application.status === ApplicationStatuses.CONFIRMED && isCurrentPeriod;
     });
-  }, [property.applications]);
+  }, [propertyAvailableApplication]);
 
-  if (!property.applications || !property.applications.length) {
+  if (!propertyAvailableApplication || !propertyAvailableApplication.length) {
     return (
       <div className="flex h-full w-full items-center justify-center gap-2">
-        {/* <div className="h-4 w-4 rounded-full bg-orangeDK" /> */}
-        <p className="text-sm">Aucune candidature pour le moment</p>
+        <p className="text-center text-sm font-semibold">Aucune candidature pour le moment</p>
       </div>
     );
   }

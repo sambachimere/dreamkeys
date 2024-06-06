@@ -36,7 +36,7 @@ import {
 import { Payments, createPaymentAdmin, deletePaymentAdmin } from "@/services/client/payments-service";
 
 import { IncidentTypes } from "@/types/database/incident-types";
-import { MediaWithDescription } from "@/types/database/media-with-description";
+import { MediaWithDescription, MediaWithDescriptionAndStatus } from "@/types/database/media-with-description";
 import { PaymentTypes } from "@/types/database/payment";
 
 import { formatDate, formatDateTimeFromDbToInput, fromIncidentTypeToText, isPdf } from "@/lib/utils";
@@ -44,6 +44,7 @@ import { getIncidentIconByType, trimInterventionRelations } from "@/lib/interven
 import { DocumentStatus } from "@/lib/properties-documents-utils";
 
 import { useInterventionsStore } from "@/stores/interventions-store";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 
 const INITIAL_STATUSES: StatusCardInput[] = [
   {
@@ -434,7 +435,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
     }
 
     const realisationSrcByFilePath = await Promise.all([
-      ...selectedIntervention.realisation_medias.map(async (media) => {
+      ...selectedIntervention.realisation_medias.map(async (media: MediaWithDescription) => {
         const realisationFileSrc = await getRealisationFileSrc(media.filepath);
         return {
           filepath: media.filepath,
@@ -488,7 +489,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
     }
 
     const quotationsSrcByFilePath = await Promise.all([
-      ...selectedIntervention.quotations.map(async (quotation) => {
+      ...selectedIntervention.quotations.map(async (quotation: MediaWithDescriptionAndStatus) => {
         const quotationFileSrc = await getQuotationFileSrc(quotation?.filepath);
         return {
           filepath: quotation?.filepath,
@@ -612,7 +613,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
       if (!selectedIntervention?.quotations) return;
 
       const _toDeleteQuotation = selectedIntervention.quotations.find(
-        (quotation) => quotation?.filepath === filepath,
+        (quotation: MediaWithDescriptionAndStatus) => quotation?.filepath === filepath,
       ) as MediaWithDescription;
 
       // console.log({ _toDeleteQuotation });
@@ -628,7 +629,9 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
 
       const _trimmedSelectedIntervention: Intervention["Update"] = {
         ...trimInterventionRelations(selectedIntervention),
-        quotations: selectedIntervention.quotations.filter((quotation) => quotation?.filepath !== filepath),
+        quotations: selectedIntervention.quotations.filter(
+          (quotation: MediaWithDescriptionAndStatus) => quotation?.filepath !== filepath,
+        ),
       };
 
       await updateInterventionById({
@@ -692,7 +695,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
       if (!selectedIntervention?.realisation_medias) return;
 
       const _toDeleteRealisationMedia = selectedIntervention.realisation_medias.find(
-        (realisation_media) => realisation_media.filepath === filepath,
+        (realisation_media: MediaWithDescription) => realisation_media.filepath === filepath,
       ) as MediaWithDescription;
 
       // console.log({ _toDeleteQuotation });
@@ -709,7 +712,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
       const _trimmedSelectedIntervention: Intervention["Update"] = {
         ...trimInterventionRelations(selectedIntervention),
         realisation_medias: selectedIntervention.realisation_medias.filter(
-          (realisation_media) => realisation_media.filepath !== filepath,
+          (realisation_media: MediaWithDescription) => realisation_media.filepath !== filepath,
         ),
       };
 
@@ -1221,7 +1224,9 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
               />
             </div>
             {/* <p className="text-2xl">{t(selectedIntervention.intervention_type)}</p> */}
-            <p className="text-2xl">{fromIncidentTypeToText(selectedIntervention.intervention_type)}</p>
+            <p className="text-2xl">
+              {fromIncidentTypeToText(selectedIntervention.intervention_type as IncidentTypes)}
+            </p>
           </div>
           <span className="h-[3px] w-3 rounded bg-greenDK"></span>
 
@@ -1867,7 +1872,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {selectedIntervention.quotations &&
-              selectedIntervention.quotations.map((quotation, index: number) =>
+              selectedIntervention.quotations.map((quotation: MediaWithDescriptionAndStatus, index: number) =>
                 isPdf(quotation?.filepath) ? (
                   <div>
                     <div
@@ -1994,7 +1999,8 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
                 toggler={quotationLightboxController.toggler}
                 sources={[
                   ...selectedIntervention.quotations.map(
-                    (quotation) => quotation?.filepath && quotationsSrcMap[quotation?.filepath],
+                    (quotation: MediaWithDescriptionAndStatus) =>
+                      quotation?.filepath && quotationsSrcMap[quotation?.filepath],
                   ),
                 ]}
                 types={[...new Array(selectedIntervention.quotations.length).fill("image")]}
@@ -2031,7 +2037,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {selectedIntervention.quotations &&
-              selectedIntervention.quotations.map((quotation, index: number) => (
+              selectedIntervention.quotations.map((quotation: MediaWithDescriptionAndStatus, index: number) => (
                 <div
                   key={`intervention_quotations-${quotation?.description}-${quotation?.filepath}`}
                   className="group relative"
@@ -2063,7 +2069,8 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
                 toggler={lightboxController.toggler}
                 sources={[
                   ...selectedIntervention.quotations.map(
-                    (quotation) => quotation?.filepath && quotationsSrcMap[quotation?.filepath],
+                    (quotation: MediaWithDescriptionAndStatus) =>
+                      quotation?.filepath && quotationsSrcMap[quotation?.filepath],
                   ),
                 ]}
                 types={[...new Array(selectedIntervention.quotations.length).fill("image")]}
@@ -2325,8 +2332,8 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
 
           <div className="w-fit">
             {selectedIntervention.quotations
-              .filter((quotation) => quotation.status === true)
-              .map((quotation, index) =>
+              .filter((quotation: MediaWithDescriptionAndStatus) => quotation.status === true)
+              .map((quotation: MediaWithDescriptionAndStatus, index) =>
                 isPdf(quotation?.filepath) ? (
                   <div
                     key={`intervention_quotations-${quotation?.description}-${quotation?.filepath}`}
@@ -2409,12 +2416,17 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
                 toggler={selectedQuotationLightboxController.toggler}
                 sources={[
                   ...selectedIntervention.quotations
-                    .filter((quotation) => quotation.status === true)
-                    .map((quotation) => quotation?.filepath && quotationsSrcMap[quotation?.filepath]),
+                    .filter((quotation: MediaWithDescriptionAndStatus) => quotation.status === true)
+                    .map(
+                      (quotation: MediaWithDescriptionAndStatus) =>
+                        quotation?.filepath && quotationsSrcMap[quotation?.filepath],
+                    ),
                 ]}
                 types={[
                   ...new Array(
-                    selectedIntervention.quotations.filter((quotation) => quotation.status === true).length,
+                    selectedIntervention.quotations.filter(
+                      (quotation: MediaWithDescriptionAndStatus) => quotation.status === true,
+                    ).length,
                   ).fill("image"),
                 ]}
                 slide={selectedQuotationLightboxController.slide}

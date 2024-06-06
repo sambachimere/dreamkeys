@@ -60,16 +60,16 @@ export function PropertyLiveVistorCount({
 
   return (
     <div className={cn(className, "flex items-center justify-center gap-4 px-8 text-black sm:gap-3 md:px-0")}>
-      <div className="relative aspect-square h-3 w-3">
+      <div className="relative aspect-square h-2 w-2">
         <span
           className={cn(
-            "duration-[2000ms] absolute left-0 top-0 aspect-square h-3 w-3 animate-ping rounded-full",
+            "duration-[2000ms] absolute left-0 top-0 aspect-square h-2 w-2 animate-ping rounded-full",
             `bg-[${bgColor}] shadow-[0px_0px_4px_1px_${bgColor}]`,
           )}
         ></span>
         <span
           className={cn(
-            "absolute left-0 top-0 aspect-square h-3 w-3 rounded-full",
+            "absolute left-0 top-0 aspect-square h-2 w-2 rounded-full",
             `bg-[${bgColor}] shadow-[0px_0px_4px_1px_${bgColor}]`,
           )}
         ></span>

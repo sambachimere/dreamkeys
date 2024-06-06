@@ -2,7 +2,6 @@ import { getSession } from "@/services/server/auth-service";
 import { getProfileByUserId } from "@/services/server/profile-service";
 
 import { redirect } from "next/navigation";
-import { ClientSideWrapper } from "@/components/utils/client-side-wrapper";
 import { TenantSearchPage } from "@/app/user/owner/tenant-search/tenant-search-page";
 import { getUserPropertiesWithAllRelations } from "@/services/server/properties-service";
 

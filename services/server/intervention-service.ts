@@ -1,33 +1,41 @@
 "use server";
 import "server-only";
 
-import { cookies } from "next/headers";
-
 import { createClient } from "@/lib/supabase/server";
 import { Database } from "@/types/database/schema";
 import { Properties } from "./properties-service";
+import { TenantFiles } from "@/services/server/tenant-file-service";
+import { Payments } from "@/services/client/payments-service";
 
 export type Intervention = Database["public"]["Tables"]["interventions"];
 export type InterventionWithAllRelations = Intervention["Row"] & {
   properties: Properties["Row"];
-  // tenant_files?: TenantFiles["Row"][];
-  tenant_files?: any;
-  // payments?: Payments["Row"][];
-  payments?: any;
+  tenant_files?: TenantFiles["Row"];
+  payments?: Payments["Row"];
 };
 
+const SELECT_INTERVENTIONS_WITH_ALL_RELATIONS = `
+  *
+  , properties!inner(*)
+  , tenant_files(*)
+  , payments(*)
+`;
 export async function getInterventionsByTenantFileId(params: { tenantFileId }) {
   const supabase = createClient();
 
-  const { data, error } = await supabase.rpc("get_interventions_by_tenant_file", {
-    p_tenant_file_id: params.tenantFileId,
-  });
+  // const { data, error } = await supabase.rpc("get_interventions_by_tenant_file", {
+  //   p_tenant_file_id: params.tenantFileId,
+  // });
+  const { data, error } = await supabase //
+    .from("interventions")
+    .select(SELECT_INTERVENTIONS_WITH_ALL_RELATIONS)
+    .eq("tenant_file_id", params.tenantFileId);
 
   if (error) {
     throw error;
   }
 
-  return data;
+  return data as InterventionWithAllRelations[];
 }
 
 export async function getInterventionById(params: { interventionId: Intervention["Row"]["intervention_id"] }) {
@@ -40,7 +48,7 @@ export async function getInterventionById(params: { interventionId: Intervention
 
   const { data, error, status } = await supabase //
     .from("interventions")
-    .select(`*, properties(*), tenant_files(*), payments(*)`)
+    .select(SELECT_INTERVENTIONS_WITH_ALL_RELATIONS)
     .eq("intervention_id", params.interventionId)
     .single();
 

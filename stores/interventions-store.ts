@@ -11,11 +11,8 @@ import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
 export type InterventionsState = {
-  // userInterventions: InterventionWithAllRelations[];
-  userInterventions: any[];
-  // temp-error-type-fix?
-  // selectedIntervention: InterventionWithAllRelations;
-  selectedIntervention: any;
+  userInterventions: InterventionWithAllRelations[];
+  selectedIntervention: InterventionWithAllRelations;
   isUserInterventionsLoading: boolean;
   isSelectedInterventionLoading: boolean;
 };
@@ -57,8 +54,7 @@ export const useInterventionsStore = create<InterventionsStore>()(
       // SIDE-EFFECTS - Use for async logic/logic while setting/altering state
       fetchUserInterventions: async (params: { userId: Profiles["Row"]["profile_id"] }) => {
         set({ isUserInterventionsLoading: true });
-
-        console.log("fetchUserInterventions -> params: ", params);
+        console.log("InterventionStore - fetchUserInterventions() - params: ", params);
 
         const _interventions = await getInterventionsByUserId({ userId: params.userId }).catch(() => {
           set({ isUserInterventionsLoading: false });
@@ -66,7 +62,7 @@ export const useInterventionsStore = create<InterventionsStore>()(
         });
 
         console.log(typeof _interventions);
-        console.log("fetchUserInterventions -> _interventions: ", _interventions);
+        console.log("InterventionStore - fetchUserInterventions() - _interventions: ", _interventions);
 
         set({ userInterventions: _interventions, isUserInterventionsLoading: false });
       },

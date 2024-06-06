@@ -43,7 +43,7 @@ export function TenantSearchDetailsPage({ applications }: TenantSearchDetailsPag
       </header>
 
       <div className="flex w-fit flex-col gap-4 rounded-xl bg-lightGrayDK p-4">
-        <TenantSearchPropertyDetails property={applications[0].properties} />
+        <TenantSearchPropertyDetails property={applications?.[0].properties} />
 
         <div className="flex h-fit w-fit items-center gap-4 px-4">
           <div>

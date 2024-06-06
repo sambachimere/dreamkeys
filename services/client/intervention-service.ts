@@ -8,15 +8,13 @@ import { Payments } from "./payments-service";
 export type Intervention = Database["public"]["Tables"]["interventions"];
 export type InterventionWithAllRelations = Intervention["Row"] & {
   properties: Properties["Row"];
-  // tenant_files?: TenantFiles["Row"][];
-  tenant_files?: any;
-  // payments?: Payments["Row"][];
-  payments?: any;
+  tenant_files?: TenantFiles["Row"];
+  payments?: Payments["Row"];
 };
 
-const SELECT_INTERVENTION_WITH_ALL_RELATIONS = `
+const SELECT_INTERVENTIONS_WITH_ALL_RELATIONS = `
   *
-  , properties(*)
+  , properties!inner(*)
   , tenant_files(*)
   , payments(*)
 `;
@@ -31,7 +29,7 @@ export async function getInterventionById(params: { interventionId: Intervention
 
   const { data, error, status } = await supabase //
     .from("interventions")
-    .select(SELECT_INTERVENTION_WITH_ALL_RELATIONS)
+    .select(SELECT_INTERVENTIONS_WITH_ALL_RELATIONS)
     .eq("intervention_id", params.interventionId)
     .single();
 
@@ -56,7 +54,7 @@ export async function getInterventionsByUserId(params: { userId: string }) {
   //   .order("intervention_created_at", { ascending: false });
   const { data, error, status } = await supabase //
     .from("interventions")
-    .select(SELECT_INTERVENTION_WITH_ALL_RELATIONS)
+    .select(SELECT_INTERVENTIONS_WITH_ALL_RELATIONS)
     .eq("properties.owner_id", params.userId)
     .order("created_at", { ascending: false });
 
@@ -79,7 +77,7 @@ export async function getInterventionsByTenantFileId(params: { tenantFileId: num
 
   const { data, error, status } = await supabase //
     .from("interventions")
-    .select(SELECT_INTERVENTION_WITH_ALL_RELATIONS)
+    .select(SELECT_INTERVENTIONS_WITH_ALL_RELATIONS)
     .eq("tenant_file_id", params.tenantFileId)
     .order("created_at", { ascending: false });
 

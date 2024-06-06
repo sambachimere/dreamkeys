@@ -6,7 +6,7 @@ import { InterventionWithAllRelations } from "@/services/client/intervention-ser
 import { useInterventionsStore } from "@/stores/interventions-store";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { Session } from "@supabase/supabase-js";
 import { PlusCircleIcon } from "@heroicons/react/24/solid";
 import { compareDesc } from "date-fns";
@@ -22,8 +22,40 @@ export const InterventionPage = ({ session }) => {
     state.isUserInterventionsLoading,
   ]);
 
-  const [interventionsByAdresses, setInterventionsByAdresses] = useState<InterventionWithAllRelations[][]>([]);
-  const [interventions, setInterventions] = useState<InterventionWithAllRelations[]>([]);
+  const [interventions, interventionsByAdresses]: [InterventionWithAllRelations[], InterventionWithAllRelations[][]] =
+    useMemo(() => {
+      console.log(
+        userInterventions.reduce(
+          (acc, curr) => ({ ...acc, [curr.properties.owner_id]: (acc[curr.properties.owner_id] || 0) + 1 }),
+          {},
+        ),
+      );
+
+      // Aggregate by adresse
+      const interventions = userInterventions.reduce(
+        (acc, curr) => {
+          const _currentPropertyId = curr.property_id;
+          const _currentPropertyInterventions = acc[_currentPropertyId] || [];
+
+          return {
+            ...acc,
+            [_currentPropertyId]: [..._currentPropertyInterventions, curr],
+          };
+        },
+        {} as { [propertyId: string]: InterventionWithAllRelations[] },
+      );
+
+      const _interventionsByAdresses = Object.entries(interventions).map(([propertyId, interventions]) => {
+        return interventions;
+      }) as InterventionWithAllRelations[][];
+
+      // Flatten to prevent double iteration later on
+      const _flattenInterventionsByAdresses = Object.entries(interventions).flatMap(([propertyId, interventions]) => {
+        return interventions;
+      }) as InterventionWithAllRelations[];
+
+      return [_flattenInterventionsByAdresses, _interventionsByAdresses];
+    }, [userInterventions]);
 
   useEffect(() => {
     if (!session?.user?.id) {
@@ -32,34 +64,6 @@ export const InterventionPage = ({ session }) => {
 
     fetchUserInterventions({ userId: session?.user?.id });
   }, [session?.user?.id]);
-
-  useEffect(() => {
-    // Aggregate by adresse
-    const interventions = userInterventions.reduce(
-      (acc, curr) => {
-        const _currentPropertyId = curr.property_id;
-        const _currentPropertyInterventions = acc[_currentPropertyId] || [];
-
-        return {
-          ...acc,
-          [_currentPropertyId]: [..._currentPropertyInterventions, curr],
-        };
-      },
-      {} as { [propertyId: string]: InterventionWithAllRelations[] },
-    );
-
-    const _interventionsByAdresses = Object.entries(interventions).map(([propertyId, interventions]) => {
-      return interventions;
-    }) as InterventionWithAllRelations[][];
-
-    // Flatten to prevent double iteration later on
-    const _flattenInterventionsByAdresses = Object.entries(interventions).flatMap(([propertyId, interventions]) => {
-      return interventions;
-    }) as InterventionWithAllRelations[];
-
-    setInterventions(_flattenInterventionsByAdresses);
-    setInterventionsByAdresses(_interventionsByAdresses);
-  }, [userInterventions]);
 
   return (
     <div className="intervention-page p-5 lg:p-10">

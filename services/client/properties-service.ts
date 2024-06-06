@@ -80,7 +80,7 @@ export async function getIsCurrentPropertyOccupied(params: { propertyId: Propert
     .from("properties")
     .select("applications(rental_end_date)")
     .eq("property_id", params.propertyId)
-    .eq("applications.status", ApplicationStatuses.VALIDATED)
+    .eq("applications.status", ApplicationStatuses.CONFIRMED)
     .lte("applications.rental_start_date", new Date().toISOString())
     .or(`rental_end_date.is.NULL,rental_end_date.gt.${new Date().toISOString()}`, { referencedTable: "applications" });
 
