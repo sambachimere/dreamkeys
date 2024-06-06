@@ -83,9 +83,6 @@ export async function getOwnerApplicationByProperty(params: { webpageSlug; owner
     .eq("application_id", params.applicationId)
     .single();
 
-  // console.log("getOwnerApplicationByProperty -> data", data);
-  // console.log("getOwnerApplicationByProperty -> error", error);
-
   if (error) {
     throw error;
   }
@@ -100,6 +97,7 @@ export async function getApplicationsByPropertyIds(params: { propertyIds: Proper
     .from("applications")
     .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
     .in("property_id", params.propertyIds)
+    .eq('show_to_owner', true)
     .order("application_id", { ascending: true });
 
   if (error) {
