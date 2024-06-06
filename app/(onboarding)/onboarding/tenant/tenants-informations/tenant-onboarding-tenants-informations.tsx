@@ -73,7 +73,7 @@ export function TenantOnboardingTenantsInformations() {
   }
 
   return (
-    <div className="mx-auto flex h-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 text-blackDK">
+    <div className="mx-auto flex h-full max-w-7xl flex-col items-center justify-start gap-5 px-5 py-5 text-blackDK sm:justify-center">
       <div className="space-y-5 text-center md:space-y-10">
         <h1 className="text-3xl font-semibold sm:text-4xl lg:text-5xl">Parlez-nous des locataires</h1>
         <p className="mx-auto max-w-3xl space-y-4 sm:text-lg md:text-xl">
