@@ -38,7 +38,7 @@ export default async function Layout({ children }) {
     currentConfirmedApplication = await getCurrentConfirmedApplicationByTenantFile({
       tenantFileId: tenantFile?.tenant_file_id,
     });
-    // console.log("currentConfirmedApplication: ", currentConfirmedApplication);
+    console.log("currentConfirmedApplication: ", currentConfirmedApplication);
   }
 
   const godsons = (await sponsorshipService.getGodsons(user?.id)) as GodsonsType[];

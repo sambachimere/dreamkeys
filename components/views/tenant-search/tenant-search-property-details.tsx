@@ -21,15 +21,16 @@ export function TenantSearchPropertyDetails({ property }: TenantSearchPropertyDe
 
   return (
     <div className="tenant-search-property-details grid grid-cols-1 items-center gap-0 sm:grid-cols-[minmax(0,18rem)_1fr] sm:gap-8">
-      <div className="property-photo-container flex h-full w-full">
-        <Link href={`/user/owner/properties/${property.property_id}`}>
-          <img
-            className="w-full rounded-xl object-cover sm:h-full sm:max-w-72"
-            src={propertyPhotos?.[0]?.url || "/logos/dreamkeys-map-pin-logo-with-bg.png"}
-            alt={property.webpage_title}
-          />
-        </Link>
-      </div>
+      <Link
+        href={`/user/owner/properties/${property.property_id}`}
+        className="property-photo-container flex h-full w-full"
+      >
+        <img
+          className="max-h-[225px] w-full rounded-xl object-cover sm:h-full sm:w-full sm:max-w-72"
+          src={propertyPhotos?.[0]?.url || "/logos/dreamkeys-map-pin-logo-with-bg.png"}
+          alt={property.webpage_title}
+        />
+      </Link>
 
       <div className="property-info-container flex h-full flex-col items-start justify-start gap-4 py-4">
         <header className="">

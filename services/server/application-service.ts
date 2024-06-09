@@ -97,7 +97,7 @@ export async function getApplicationsByPropertyIds(params: { propertyIds: Proper
     .from("applications")
     .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
     .in("property_id", params.propertyIds)
-    .eq('show_to_owner', true)
+    .eq("show_to_owner", true)
     .order("application_id", { ascending: true });
 
   if (error) {
@@ -188,12 +188,10 @@ export async function getCurrentConfirmedApplicationByTenantFile(params: { tenan
   const { data, error } = await supabase
     .from("applications")
     .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
-    .match({
-      tenant_file_id: params.tenantFileId,
-      status: ApplicationStatuses.CONFIRMED,
-    })
+    .eq("tenant_file_id", params.tenantFileId)
+    .eq("status", ApplicationStatuses.CONFIRMED)
     .lte("rental_start_date", new Date().toISOString())
-    .or(`rental_end_date.gte.${new Date().toISOString()},rental_end_date.is.null`)
+    .or(`rental_end_date.is.NULL,rental_end_date.gt.${new Date().toISOString()}`)
     .order("created_at", { ascending: false })
     .limit(1);
 
@@ -203,3 +201,25 @@ export async function getCurrentConfirmedApplicationByTenantFile(params: { tenan
 
   return data?.[0] as ApplicationWithAllRelations;
 }
+// TODO: to delete if not needed anymore
+// export async function getCurrentConfirmedApplicationByTenantFile(params: { tenantFileId: number }) {
+//   const supabase = createClient();
+
+//   const { data, error } = await supabase
+//     .from("applications")
+//     .select(`*, properties(*), tenant_files(*, profiles(*), tenants(*, guarantors(*)))`)
+//     .match({
+//       tenant_file_id: params.tenantFileId,
+//       status: ApplicationStatuses.CONFIRMED,
+//     })
+//     .lte("rental_start_date", new Date().toISOString())
+//     .or(`rental_end_date.gte.${new Date().toISOString()},rental_end_date.is.null`)
+//     .order("created_at", { ascending: false })
+//     .limit(1);
+
+//   if (error) {
+//     console.error(error);
+//   }
+
+//   return data?.[0] as ApplicationWithAllRelations;
+// }
