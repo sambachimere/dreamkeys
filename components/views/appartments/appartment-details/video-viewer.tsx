@@ -35,7 +35,7 @@ export function VideoViewer({ videos = [], isError = false, isLoading = false }:
       mergedPropertyVideos[video.filePath] = {
         video_filepath: video.url,
         description: null,
-        type: null || RoomType.Other,
+        type: RoomType.Other,
         origin: VideoOrigin.STORAGE,
       };
     });

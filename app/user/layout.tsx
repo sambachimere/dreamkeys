@@ -9,6 +9,10 @@ export type UserLayoutProps = {
 };
 export default async function UserLayout({ children }: UserLayoutProps) {
   const user = await getUser();
+  if (!user?.id) {
+    return redirect("/sign-in");
+  }
+
   const profile = await getProfileByUserId({ userId: user.id });
 
   // if user is not logged in, redirect to login page

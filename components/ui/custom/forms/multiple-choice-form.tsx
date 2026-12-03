@@ -27,7 +27,7 @@ export function MultipleChoiceForm({
   onReset,
 }: MultipleChoiceFormProps) {
   const _uuid = useRef<string>(uuidv4());
-  const [_selectedValues, _setSelectedValues] = useState<string[]>([...defaultChoices] ?? []);
+  const [_selectedValues, _setSelectedValues] = useState<string[]>([...(defaultChoices ?? [])]);
 
   useEffect(() => {
     _setSelectedValues(defaultChoices ? [...defaultChoices] : []);

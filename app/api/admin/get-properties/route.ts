@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { createClient } from "@/lib/supabase/server";
+import { requireAdmin } from "@/lib/supabase/require-admin";
 import { getPropertiesWithAllRelations } from "@/services/admin/properties-service";
 
 export async function GET(req: Request) {
@@ -12,17 +12,9 @@ export async function GET(req: Request) {
   }
 
   try {
-    // TODO: check if user is admin : @dreamkeys.com && role
-
-    const supabase = createClient();
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    // console.log("/api/admin/get-properties user", user);
-
-    if (!user) {
-      return new NextResponse("Unauthorized", { status: 401 });
+    const adminCheck = await requireAdmin();
+    if (!adminCheck.authorized) {
+      return adminCheck.response;
     }
 
     const properties = await getPropertiesWithAllRelations();

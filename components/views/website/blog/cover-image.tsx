@@ -1,24 +1,22 @@
-import { Image } from 'next-sanity/image';
+import Image from 'next/image';
 
-import { urlForImage } from '@/sanity/lib/utils';
+import type { BlogCoverImage } from '@/lib/blog';
 import { cn } from '@/lib/utils';
 
 interface CoverImageProps {
-  image: any;
+  image?: BlogCoverImage | null;
   priority?: boolean;
   className?: string;
 }
 
-export default function CoverImage(props: CoverImageProps) {
-  const { image: source, priority } = props;
-  const image = source?.asset?._ref ? (
+export default function CoverImage({ image: source, priority, className }: CoverImageProps) {
+  const image = source?.src ? (
     <Image
-      className={cn('h-auto w-full rounded-3xl', props.className)}
+      className={cn('h-auto w-full rounded-3xl', className)}
       width={2000}
       height={1000}
-      alt={source?.alt || ''}
-      src={urlForImage(source)?.height(1000).width(2000).url() as string}
-      // sizes="100vw"
+      alt={source.alt || ''}
+      src={source.src}
       priority={priority}
     />
   ) : (

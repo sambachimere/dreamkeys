@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/supabase/require-admin";
 import { getPublicPropertyVideosFromStorage } from "@/services/admin/properties-service";
 import { PropertyVideo } from "@/types/database/Properties/property-medias/PropertyVideo";
 import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
@@ -15,6 +16,11 @@ export type HandlePropertyVideosGET = PublicMediaFile[];
 export async function GET(request: NextRequest) {
   console.log(`/api/admin/handle-property-videos GET request`, request);
   try {
+    const adminCheck = await requireAdmin();
+    if (!adminCheck.authorized) {
+      return adminCheck.response;
+    }
+
     const { searchParams } = new URL(request.url);
     const propertyId = searchParams.get("propertyId");
 
@@ -32,7 +38,13 @@ export async function GET(request: NextRequest) {
  * TODO implement POST if needed
  */
 export async function POST(request: NextRequest) {
+  const adminCheck = await requireAdmin();
+  if (!adminCheck.authorized) {
+    return adminCheck.response;
+  }
+
   console.log(`/api/admin/handle-property-videos POST request`, request);
+  return new NextResponse("Not Implemented", { status: 501 });
 }
 
 /**

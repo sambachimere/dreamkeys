@@ -113,7 +113,7 @@ export async function updateApplicationStatus(params: { applicationId: string; s
   const { data, error } = await supabase
     .from("applications")
     .update({ status: params.status })
-    .eq("application_id", params.applicationId);
+    .eq("application_id", Number(params.applicationId));
 
   if (error) {
     throw error;

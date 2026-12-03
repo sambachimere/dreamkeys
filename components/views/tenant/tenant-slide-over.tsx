@@ -244,7 +244,11 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
 
 function Sponsorship({ userProfile, goBack, godsons }) {
   const [copySuccess, setCopySuccess] = useState("");
-  const originUrl: string = process.env.NODE_ENV === "development" ? window.origin : "https://www.dreamkeys.com";
+  const originUrl: string = (
+    process.env.NODE_ENV === "development"
+      ? window.origin
+      : process.env.NEXT_PUBLIC_SITE_URL || (typeof window !== "undefined" ? window.location.origin : "https://dreamkeys.iteru.agency")
+  ).replace(/\/$/, "");
   const referralLink: string = originUrl + sponsorshipService.getLink(userProfile.referral_code);
 
   const xQuery = {

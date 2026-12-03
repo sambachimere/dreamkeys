@@ -5,8 +5,7 @@ import Avatar from '@/components/views/website/blog/avatar';
 import CoverImage from '@/components/views/website/blog/cover-image';
 import MoreArticles from '@/components/views/website/blog/more-articles';
 
-import { sanityFetch } from '@/sanity/lib/fetch';
-import { HeroQueryResponse, Post, SettingsQueryResponse, heroQuery, settingsQuery } from '@/sanity/lib/queries';
+import { type BlogPostMeta, getHeroPost } from '@/lib/blog';
 
 import { ProvenSuccess } from '@/components/views/website/proven-success';
 
@@ -15,9 +14,8 @@ function HeroPost({
   slug,
   excerpt,
   coverImage,
-  date,
   author,
-}: Pick<Post, 'title' | 'coverImage' | 'date' | 'excerpt' | 'author' | 'slug'>) {
+}: Pick<BlogPostMeta, 'title' | 'coverImage' | 'date' | 'excerpt' | 'author' | 'slug'>) {
   return (
     <Link href={`/blog/${slug}`}>
       <article className="block rounded-[3.875rem] px-4 sm:border sm:border-gray-200 sm:bg-gray-100 sm:p-12 dark:sm:border-gray-800 sm:dark:bg-gray-800/50 md:py-12">
@@ -33,14 +31,7 @@ function HeroPost({
 }
 
 export default async function Page() {
-  const [settings, heroPost] = await Promise.all([
-    sanityFetch<SettingsQueryResponse>({
-      query: settingsQuery,
-    }),
-    sanityFetch<HeroQueryResponse>({ query: heroQuery }),
-  ]);
-
-  // console.log('hero post: ', heroPost);
+  const heroPost = getHeroPost();
 
   return (
     <div className="pt-header md:pt-20">
@@ -217,10 +208,10 @@ export default async function Page() {
 
       <section className="mb-10 mt-32 md:mb-20">
         <div className="mx-auto px-4 sm:px-12 xl:max-w-6xl xl:px-0">
-          {heroPost?._id && (
+          {heroPost?.slug && (
             <aside>
               <Suspense>
-                <MoreArticles skip={heroPost._id} limit={100} />
+                <MoreArticles skip={heroPost.slug} limit={100} />
               </Suspense>
             </aside>
           )}

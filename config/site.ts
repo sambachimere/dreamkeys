@@ -1,7 +1,9 @@
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://dreamkeys.iteru.agency').replace(/\/$/, '');
+
 export const siteConfig = {
   name: 'Agence DreamKeys : Location & Gestion locative',
-  url: 'http://dreamkeys.com/',
-  ogImage: 'https://dreamkeys.com/og.jpg',
+  url: `${siteUrl}/`,
+  ogImage: `${siteUrl}/logos/logo.png`,
   description:
     "DreamKeys est l'agence immobilière digitale spécialisée en location et gestion locative.",
   links: {
