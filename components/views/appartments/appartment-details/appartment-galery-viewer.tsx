@@ -28,58 +28,67 @@ export type GaleryViewerNavigationItem = {
   disabled: boolean;
 };
 
+import { Properties } from '@/services/client/properties-service';
+
 export type AppartementGaleryViewerProps = {
+  property?: Properties['Row'];
   show?: boolean;
   setShow?: (show: boolean) => void;
   defaultTab?: AppartmentGalerySummaryTabs;
 };
 export function AppartementGaleryViewer({
+  property,
   show = false,
   setShow = () => {},
   defaultTab = 'photos',
 }: AppartementGaleryViewerProps) {
-  const [selectedProperty] = usePropertiesStore((state) => [state.selectedProperty]);
+  const [storeProperty] = usePropertiesStore((state) => [state.selectedProperty]);
+  const selectedProperty = property || storeProperty;
   const [selectedTab, setSelectedTab] = useState(defaultTab);
   const [showMobileNavigation, setShowMobileNavigation] = useState(false);
 
   const fetchStoragePhotosQuery = useQuery({
-    queryKey: [`fetchStoragePhotosQuery${selectedProperty.property_id}`],
+    queryKey: [`fetchStoragePhotosQuery${selectedProperty?.property_id}`],
     queryFn: fetchPropertyPhotos,
     initialData: [],
+    enabled: Boolean(selectedProperty?.property_id),
     staleTime: 0,
   });
 
   const fetchStorageVirtualVisitsQuery = useQuery({
-    queryKey: [`fetchStorageVirtualVisitsQuery${selectedProperty.property_id}`],
+    queryKey: [`fetchStorageVirtualVisitsQuery${selectedProperty?.property_id}`],
     queryFn: fetchPropertyVirtualVisits,
     initialData: [],
+    enabled: Boolean(selectedProperty?.property_id),
     staleTime: 0,
   });
 
   const fetchStorageVideosQuery = useQuery({
-    queryKey: [`fetchStorageVideosQuery${selectedProperty.property_id}`],
+    queryKey: [`fetchStorageVideosQuery${selectedProperty?.property_id}`],
     queryFn: fetchPropertyVideos,
     initialData: [],
+    enabled: Boolean(selectedProperty?.property_id),
     staleTime: 0,
   });
 
   const fetchStoragePlansQuery = useQuery({
-    queryKey: [`fetchStoragePlansQuery${selectedProperty.property_id}`],
+    queryKey: [`fetchStoragePlansQuery${selectedProperty?.property_id}`],
     queryFn: fetchPropertyPlans,
     initialData: [],
+    enabled: Boolean(selectedProperty?.property_id),
     staleTime: 0,
   });
 
-  const hasPhotos = useMemo(() => fetchStoragePhotosQuery.data?.length > 0, [fetchStoragePhotosQuery.data]);
+  const hasPhotos = useMemo(() => (fetchStoragePhotosQuery.data?.length ?? 0) > 0, [fetchStoragePhotosQuery.data]);
   const hasVirtualVisits = useMemo(
-    () => fetchStorageVirtualVisitsQuery.data?.length > 0,
+    () => (fetchStorageVirtualVisitsQuery.data?.length ?? 0) > 0,
     [fetchStorageVirtualVisitsQuery.data],
   );
   const hasVideos = useMemo(
-    () => fetchStorageVideosQuery.data?.length > 0 || selectedProperty.property_videos?.length > 0,
-    [fetchStorageVideosQuery.data, selectedProperty.property_videos],
+    () => (fetchStorageVideosQuery.data?.length ?? 0) > 0 || (selectedProperty?.property_videos?.length ?? 0) > 0,
+    [fetchStorageVideosQuery.data, selectedProperty?.property_videos],
   );
-  const hasPlans = useMemo(() => fetchStoragePlansQuery.data?.length > 0, [fetchStoragePlansQuery.data]);
+  const hasPlans = useMemo(() => (fetchStoragePlansQuery.data?.length ?? 0) > 0, [fetchStoragePlansQuery.data]);
 
   const navigationItems: GaleryViewerNavigationItem[] = useMemo(() => {
     return [
@@ -96,7 +105,7 @@ export function AppartementGaleryViewer({
         disabled: !hasVirtualVisits,
       },
       {
-        label: 'Videos',
+        label: 'Vidéos',
         value: 'videos',
         icon: <VideosIcon />,
         disabled: !hasVideos,
@@ -108,7 +117,7 @@ export function AppartementGaleryViewer({
         disabled: !hasPlans,
       },
     ];
-  }, [hasPhotos, hasVirtualVisits, hasPlans]);
+  }, [hasPhotos, hasVirtualVisits, hasVideos, hasPlans]);
 
   // TODO maybe create a computed value automatically recalculated when selectedProperty changes
   const propertyPhotosFilepathToDataMap = useMemo(() => {
@@ -148,7 +157,7 @@ export function AppartementGaleryViewer({
     if (!navigationItems) return null;
     if (!selectedTab) return navigationItems[0];
 
-    return navigationItems.find((navItem) => navItem.value === selectedTab);
+    return navigationItems.find((navItem) => navItem.value === selectedTab) || navigationItems[0];
   }, [selectedTab, navigationItems]);
 
   useEffect(() => {
@@ -156,19 +165,19 @@ export function AppartementGaleryViewer({
   }, [defaultTab]);
 
   async function fetchPropertyPhotos() {
-    return await getPublicPropertyPhotosFromStorage(selectedProperty.property_id);
+    return (await getPublicPropertyPhotosFromStorage(selectedProperty?.property_id)) || [];
   }
 
   async function fetchPropertyVirtualVisits() {
-    return await getPublicPropertyVirtualVisitsFromStorage(selectedProperty.property_id);
+    return (await getPublicPropertyVirtualVisitsFromStorage(selectedProperty?.property_id)) || [];
   }
 
   async function fetchPropertyVideos() {
-    return await getPublicPropertyVideosFromStorage(selectedProperty.property_id);
+    return (await getPublicPropertyVideosFromStorage(selectedProperty?.property_id)) || [];
   }
 
   async function fetchPropertyPlans() {
-    return await getPublicPropertyPlansFromStorage(selectedProperty.property_id);
+    return (await getPublicPropertyPlansFromStorage(selectedProperty?.property_id)) || [];
   }
 
   function isSelectedTab(tab: AppartmentGalerySummaryTabs) {

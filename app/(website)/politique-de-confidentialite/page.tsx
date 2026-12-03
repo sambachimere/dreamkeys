@@ -117,9 +117,9 @@ export default function Page() {
           <p>
             Notre site Web peut inclure des liens vers des sites Web externes
             exploités par d'autres organisations. Ils peuvent recueillir des
-            renseignements personnels auprès des visiteurs de leur site. Hello
-            Syndic et Flatlooker ne peuvent garantir le contenu ou les pratiques
-            de confidentialité des sites Web externes et n'acceptent aucune
+            renseignements personnels auprès des visiteurs de leur site. DreamKeys
+            ne peut garantir le contenu ou les pratiques
+            de confidentialité des sites Web externes et n'accepte aucune
             responsabilité pour ces sites Web.
           </p>
         </div>

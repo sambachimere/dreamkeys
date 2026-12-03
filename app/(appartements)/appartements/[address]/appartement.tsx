@@ -1,6 +1,7 @@
 "use client";
 
-import { memo, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ClockIcon } from "@heroicons/react/24/outline";
 import { XMarkIcon } from "@heroicons/react/24/outline";
@@ -21,9 +22,7 @@ import { PropertyEnergyCosts } from "@/components/views/appartments/appartment-d
 import { PropertyCharacteristics } from "@/components/views/appartments/appartment-details/property-characteristics";
 import { PropertyGeneralFeatures } from "@/types/database/Properties/PropertyGeneralFeatures";
 import { PropertyAssetsList } from "@/components/views/appartments/appartment-details/property-assets";
-import { MapContainer, TileLayer } from "react-leaflet";
 import { PropertyGeoCoords } from "@/types/database/Properties/PropertyGeoCoords";
-import { CustomMarker } from "@/components/ui/custom/map/custom-marker";
 import { PropertySmallCard } from "@/components/views/properties/property-small-card";
 import { LatLngBounds } from "@/types/core/map/lat-lng-bounds";
 import { metersToCoordDegs } from "@/lib/geo-coords/geo-coords-utils";
@@ -40,6 +39,23 @@ import { applicationsServiceClient } from "@/services/supabase/applications/appl
 import { Properties } from "@/services/supabase/properties/properties-service";
 import { propertiesServiceClient } from "@/services/supabase/properties/properties-service-client";
 import { Applications } from "@/services/supabase/applications/applications-service";
+
+const PropertyMapLocation = dynamic(
+  () => import("@/components/views/appartments/appartment-details/property-map-location"),
+  { ssr: false },
+);
+
+const AVAILABILITY_LABELS: Record<string, string> = {
+  NOW: "Disponible immédiatement",
+  LESS_THAN_A_MONTH: "Disponible sous un mois",
+  IN_THREE_MONTHS: "Disponible sous 3 mois",
+  LATER: "Disponibilité ultérieure",
+};
+
+function formatAvailability(availability?: string | null): string {
+  if (!availability) return "Disponibilité sur demande";
+  return AVAILABILITY_LABELS[availability.toUpperCase()] || `Disponibilité : ${availability.toLowerCase()}`;
+}
 
 /** In meters */
 const NEARBY_PROPERTIES_RADIUS = 2000;
@@ -66,16 +82,16 @@ export function Appartement({
   const router = useRouter();
   const propertyGeneralFeatures = property?.general_features as PropertyGeneralFeatures;
 
-  const [selectedProperty, setSelectedProperty] = usePropertiesStore((state) => [
+  const [, setSelectedProperty] = usePropertiesStore((state) => [
     state.selectedProperty,
     state.setSelectedProperty,
   ]);
 
   const [applicationData, setApplicationData] = useState(application);
   const [showApplicationModal, setShowApplicationModal] = useState(false);
-  const [mapBounds, setMapBounds] = useState<L.LatLngBounds>(null);
+  const [mapBounds, setMapBounds] = useState<any>(null);
   const [nearbyProperties, setNearbyProperties] = useState<Properties["Row"][]>([]);
-  const [isPropertyOccupied, setIsPropertyOccupied] = useState(false);
+  const [isPropertyOccupied, setIsPropertyOccupied] = useState(Boolean(property?.is_rented));
 
   const ongoingApplicationQuery = useQuery({
     queryKey: ["ongoingApplication", property?.property_id, user?.id],
@@ -86,6 +102,7 @@ export function Appartement({
 
       return _ongoingApplication;
     },
+    enabled: Boolean(user?.id && tenantFile?.tenant_file_id),
   });
 
   useEffect(() => {
@@ -264,9 +281,11 @@ export function Appartement({
     }
   };
 
-  if (!selectedProperty) {
+  if (!property) {
     return <p className="text-xl text-pinkDK">Bien en cours de chargement...</p>;
   }
+
+  const firstMonthTotal = (propertyGeneralFeatures?.rental_fees || 0) + (property.rent || 0);
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-5 sm:px-6 2xl:px-0">
@@ -275,7 +294,7 @@ export function Appartement({
       </header>
 
       <div className="flex flex-col gap-8">
-        <AppartmentGalerySummary propertyPublicMediaFile={propertyPublicMediaFile} />
+        <AppartmentGalerySummary property={property} propertyPublicMediaFile={propertyPublicMediaFile} />
 
         <PropertyCharacteristics property={property} />
       </div>
@@ -289,7 +308,7 @@ export function Appartement({
                   <ClockIcon className="h-10 w-10 text-pinkDK" />
                 </div>
                 <div className="flex w-full flex-col">
-                  <p className="mb-1 text-xl font-bold">3 jours restant</p>
+                  <p className="mb-1 text-xl font-bold">3 jours restants</p>
                   <p className="text-xs">Ce propriétaire va bientôt sélectionner son futur locataire.</p>
                 </div>
               </Card>
@@ -301,7 +320,7 @@ export function Appartement({
                 {!isPropertyOccupied ? (
                   <div className="flex items-center">
                     <span className="mr-2 h-2 w-2 rounded-full bg-greenDK shadow-[0px_0px_4px_1px_#50FB94]"></span>
-                    <p className="text-sm">Disponibilité {property.availability.toLowerCase()}</p>
+                    <p className="text-sm">{formatAvailability(property.availability)}</p>
                   </div>
                 ) : null}
               </div>
@@ -312,7 +331,7 @@ export function Appartement({
 
               <div className="mb-4 flex flex-col gap-2 pl-1">
                 <div className="flex justify-between">
-                  <p className="text-sm font-semibold underline">Dépot de garantie</p>
+                  <p className="text-sm font-semibold underline">Dépôt de garantie</p>
                   <p className="text-sm">{propertyGeneralFeatures?.security_deposit || "N/A"}€</p>
                 </div>
                 <div className="flex justify-between">
@@ -331,9 +350,7 @@ export function Appartement({
                 <div className="flex gap-2">
                   <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
                     <p className="mb-2 text-sm font-semibold">Premier mois</p>
-                    <p className="text-lg font-bold">
-                      {propertyGeneralFeatures?.rental_fees + property.rent || "N/A"}€
-                    </p>
+                    <p className="text-lg font-bold">{firstMonthTotal || "N/A"}€</p>
                   </div>
                   <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
                     <p className="mb-2 text-sm font-semibold">Les mois suivants</p>
@@ -347,44 +364,22 @@ export function Appartement({
                   <Separator className="mb-3 mt-5" />
                   <div className="flex flex-col text-center">
                     <p className="mb-2 text-xl font-bold">
-                      <span className="text-pinkDK">3</span> jours restant
+                      <span className="text-pinkDK">3</span> jours restants
                     </p>
                     <p className="text-sm">Ce logement ne sera bientôt plus disponible</p>
                   </div>
                 </>
               ) : null}
             </Card>
-
-            {/* TODO */}
-            {/* <div className="flex flex-col">
-              <div className="mb-4 flex items-center gap-3 px-2">
-                <Avatar>
-                  <AvatarImage src="https://github.com/shadcn.png" />
-                  <AvatarFallback>CN</AvatarFallback>
-                </Avatar>
-                <div className="text-black">
-                  <p className="text-sm font-bold lg:text-base">Ce logement est présenté par Paul</p>
-                </div>
-              </div>
-
-              <div className="mb-2 flex flex-col px-2 text-xs">
-                <p>Paul est actuellement en ligne.</p>
-                <p>Commencez la discussion si vous avez la moindre question.</p>
-              </div>
-
-              <button className="rounded-md bg-gray-800 p-3 font-bold text-white" onClick={() => {}}>
-                Discuter avec Paul
-              </button>
-            </div> */}
           </div>
 
           <div>
             <h3 className="mb-5 ml-8 text-xl font-bold text-black">
-              Description <span className="text-white">- DK-{property.reference}</span>
+              Description <span className="text-sm font-normal text-gray-400">· Réf. DK-{property.reference}</span>
             </h3>
 
             {property?.webpage_description ? (
-              <p className="text-sm lg:text-base">property?.webpage_description</p>
+              <p className="leading-relaxed text-gray-700 text-sm lg:text-base">{property.webpage_description}</p>
             ) : (
               <p className="ml-8 text-sm text-gray-500 lg:text-base">Description à venir</p>
             )}
@@ -418,7 +413,7 @@ export function Appartement({
               </div>
 
               <div className="flex w-full flex-col">
-                <p className="mb-1 text-xl font-bold">3 jours restant</p>
+                <p className="mb-1 text-xl font-bold">3 jours restants</p>
                 <p className="text-xs">Ce propriétaire va bientôt sélectionner son futur locataire.</p>
               </div>
             </Card>
@@ -436,7 +431,7 @@ export function Appartement({
                 ) : (
                   <>
                     <span className="mr-2 h-2 w-2 rounded-full bg-greenDK shadow-[0px_0px_4px_1px_#50FB94]"></span>
-                    <p className="text-sm">Disponibilité {property.availability.toLowerCase()}</p>
+                    <p className="text-sm">{formatAvailability(property.availability)}</p>
                   </>
                 )}
               </div>
@@ -448,7 +443,7 @@ export function Appartement({
 
             <div className="mb-4 flex flex-col gap-2 pl-1">
               <div className="flex justify-between">
-                <p className="text-sm font-semibold underline">Dépot de garantie</p>
+                <p className="text-sm font-semibold underline">Dépôt de garantie</p>
                 <p className="text-sm">{propertyGeneralFeatures?.security_deposit || "N/A"}€</p>
               </div>
               <div className="flex justify-between">
@@ -467,7 +462,7 @@ export function Appartement({
               <div className="flex gap-2">
                 <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
                   <p className="mb-2 text-sm font-semibold">Premier mois</p>
-                  <p className="text-lg font-bold">{propertyGeneralFeatures?.rental_fees + property.rent || "N/A"}€</p>
+                  <p className="text-lg font-bold">{firstMonthTotal || "N/A"}€</p>
                 </div>
                 <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
                   <p className="mb-2 text-sm font-semibold">Les mois suivants</p>
@@ -481,7 +476,7 @@ export function Appartement({
                 <Separator className="mb-3 mt-5" />
                 <div className="flex flex-col text-center">
                   <p className="mb-2 text-xl font-bold">
-                    <span className="text-pinkDK">3</span> jours restant
+                    <span className="text-pinkDK">3</span> jours restants
                   </p>
                   <p className="text-sm">Ce logement ne sera bientôt plus disponible</p>
                 </div>
@@ -564,40 +559,6 @@ export function Appartement({
   );
 }
 
-type PropertyMapLocationProps = {
-  property: Properties["Row"];
-  onBoundsLoaded?: (bounds: L.LatLngBounds) => void;
-};
-const PropertyMapLocation = memo(({ property, onBoundsLoaded }: PropertyMapLocationProps) => {
-  const propertyGeoCoords = property?.geo_coords as PropertyGeoCoords;
-
-  return (
-    <div className="leaftlet-container aspect-square h-full w-full md:aspect-video">
-      <MapContainer
-        className="z-0 h-full w-full"
-        ref={(map) => {
-          if (!map) return;
-          console.log("[PropertyMapLocation] setting bounds", map.getBounds());
-          onBoundsLoaded?.(map.getBounds());
-        }}
-        center={[propertyGeoCoords.lat, propertyGeoCoords.lng]}
-        zoom={14}
-        scrollWheelZoom={false}
-      >
-        <TileLayer
-          attribution='<a href="https://jawg.io" title="Tiles Courtesy of Jawg Maps" target="_blank">&copy; <b>Jawg</b>Maps</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=FDNXXSskGjmIB6w9d06uOPGOgZk0KytljnrMcrguxC0GTjmXbsmvlZFVqSJgD2fR"
-        />
-        <CustomMarker
-          position={[propertyGeoCoords.lat, propertyGeoCoords.lng]}
-          showDetails={true}
-          property={property}
-        />
-      </MapContainer>
-    </div>
-  );
-});
-
 export type ApplicationModalProps = {
   showApplicationModal: boolean;
   setShowApplicationModal: (show: boolean) => void;
@@ -671,7 +632,7 @@ export function ApplicationModal({
                   {rentalStartDate ? (
                     format(new Date(rentalStartDate), "PPP", { locale: fr })
                   ) : (
-                    <span>Selectionner une date</span>
+                    <span>Sélectionner une date</span>
                   )}
                   <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                 </Button>
@@ -679,8 +640,10 @@ export function ApplicationModal({
               <PopoverContent className="z-[1000] w-auto p-0" align="start">
                 <Calendar
                   mode="single"
-                  selected={new Date(rentalStartDate)}
-                  onSelect={(date) => onChangeRentalStartDate(date.toISOString())}
+                  selected={rentalStartDate ? new Date(rentalStartDate) : undefined}
+                  onSelect={(date) => {
+                    if (date) onChangeRentalStartDate(date.toISOString());
+                  }}
                   disabled={(date) => date < new Date()}
                   initialFocus
                 />

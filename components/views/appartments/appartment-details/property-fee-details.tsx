@@ -7,7 +7,7 @@ export type PropertyFeeDetailsProps = {
   property: Properties["Row"];
 };
 export function PropertyFeeDetails({ property }: PropertyFeeDetailsProps) {
-  const propertyChargesDetails = property?.charges_details as PropertyChargesDetails;
+  const propertyChargesDetails = (property?.charges_details || {}) as PropertyChargesDetails;
   const includedChargesDetails = Object.entries(propertyChargesDetails).filter(
     ([key, value]) => value === true && key !== "charges_types",
   );

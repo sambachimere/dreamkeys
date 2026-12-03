@@ -1,16 +1,14 @@
 import { getSession } from "@/services/server/auth-service";
 import { AppartmentsLayout } from "./appartments-layout";
-import { getProfileByUserId } from "@/services/client/profile-service";
+import { getProfileByUserId } from "@/services/server/profile-service";
 
 export default async function AppartmentLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
-  const userProfile = await getProfileByUserId({ userId: session?.user?.id });
+  const userProfile = session?.user?.id ? await getProfileByUserId({ userId: session.user.id }) : null;
 
   return (
     <div>
-      <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-
-      <AppartmentsLayout children={children} userProfile={userProfile} />
+      <AppartmentsLayout userProfile={userProfile}>{children}</AppartmentsLayout>
     </div>
   );
 }

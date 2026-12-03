@@ -20,37 +20,27 @@ export function AppartmentMap({ children, properties, defaultPosition, onMoveEnd
 
   useEffect(() => {
     setIsMounted(true);
-    console.log("%cmont AppartmentMap", "color: green");
-
     return () => {
       mapRef.current = null;
-      console.log("%cunmount AppartmentMap", "color: red");
     };
   }, []);
 
   useEffect(() => {
-    if (!mapRef.current) {
-      return;
-    }
-    if (!defaultPosition) {
-      // console.log("defaultPosition is null");
+    if (!mapRef.current || !defaultPosition) {
       return;
     }
 
-    console.log("defaultPosition changed", defaultPosition);
-    mapRef.current.flyTo([defaultPosition.lat, defaultPosition.lng], 13);
+    const isFranceOverview = Math.abs(defaultPosition.lat - 46.603354) < 0.01 && Math.abs(defaultPosition.lng - 2.3522) < 0.01;
+    mapRef.current.flyTo([defaultPosition.lat, defaultPosition.lng], isFranceOverview ? 6 : 13);
   }, [defaultPosition]);
 
   // * MAP INIT WITH EVENTS SETUP
   function _onMapInit() {
-    console.log("_onMapInit", mapRef.current.getBounds());
-
-    mapRef.current.on("zoomend", function () {
-      console.log("ZOOM END");
-    });
+    setTimeout(() => {
+      mapRef.current?.invalidateSize();
+    }, 150);
 
     mapRef.current.on("moveend", function () {
-      console.log("moveend bounds", mapRef.current.getBounds());
       const bounds = mapRef.current.getBounds();
       onMoveEnd?.(bounds);
     });
@@ -78,33 +68,32 @@ export function AppartmentMap({ children, properties, defaultPosition, onMoveEnd
         }}
         style={{
           height: "100%",
+          width: "100%",
         }}
-        center={[48.85717, 2.3414]}
-        zoom={13}
+        center={[46.603354, 2.3522]}
+        zoom={6}
         doubleClickZoom={false}
         scrollWheelZoom={true}
         inertia={true}
       >
-        {/* <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-        /> */}
         <TileLayer
-          attribution='<a href="https://jawg.io" title="Tiles Courtesy of Jawg Maps" target="_blank">&copy; <b>Jawg</b>Maps</a> &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://tile.jawg.io/jawg-streets/{z}/{x}/{y}{r}.png?access-token=FDNXXSskGjmIB6w9d06uOPGOgZk0KytljnrMcrguxC0GTjmXbsmvlZFVqSJgD2fR"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png"
         />
 
-        {properties?.map((property: Properties["Row"]) => {
-          return (
-            <CustomMarker
-              key={property.property_id}
-              position={[property.geo_coords?.["lat"], property.geo_coords?.["lng"]]}
-              showDetails={property.property_id === showMarkerId}
-              property={property}
-              onClick={(e) => handleMarkerClick(e, property)}
-            />
-          );
-        })}
+        {properties
+          ?.filter((property) => property.geo_coords?.["lat"] && property.geo_coords?.["lng"])
+          .map((property: Properties["Row"]) => {
+            return (
+              <CustomMarker
+                key={property.property_id}
+                position={[property.geo_coords?.["lat"], property.geo_coords?.["lng"]]}
+                showDetails={property.property_id === showMarkerId}
+                property={property}
+                onClick={(e) => handleMarkerClick(e, property)}
+              />
+            );
+          })}
       </MapContainer>
     </div>
   );

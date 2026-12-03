@@ -14,10 +14,11 @@ export type PropertyCharacteristicsProps = {
   property: Properties['Row'];
 };
 export function PropertyCharacteristics({ property }: PropertyCharacteristicsProps) {
-  const propertyMeasures = property.measures as PropertyMeasures;
+  const propertyMeasures = (property?.measures || {}) as PropertyMeasures;
 
   // Luminosity score
-  const luminosityScore = Math.min(100, (15 - propertyMeasures.num_of_windows) * 10);
+  const numWindows = propertyMeasures.num_of_windows ?? 3;
+  const luminosityScore = Math.max(0, Math.min(100, (15 - numWindows) * 10));
 
   // Sound score
   const soundIntensityOpen = propertyMeasures.sound_intensity_with_windows_open || 0;

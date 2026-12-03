@@ -10,8 +10,8 @@ export type PropertyAssetsListProps = {
 };
 export function PropertyAssetsList({ property }: PropertyAssetsListProps) {
   const { t } = useTranslation();
-  const propertyGeneralFeature = property?.general_features as PropertyGeneralFeatures;
-  const propertyFurnitureAndEquipment = property?.furniture_and_equipment as PropertyFurnitureAndEquipment;
+  const propertyGeneralFeature = (property?.general_features || {}) as PropertyGeneralFeatures;
+  const propertyFurnitureAndEquipment = (property?.furniture_and_equipment || {}) as PropertyFurnitureAndEquipment;
 
   const propertyAssets: PropertyAssets = {
     airConditioner: propertyGeneralFeature.air_conditioner,
@@ -19,7 +19,8 @@ export function PropertyAssetsList({ property }: PropertyAssetsListProps) {
     babyBed: propertyGeneralFeature.baby_bed,
     cellar: propertyGeneralFeature.cellar,
     elevator: propertyGeneralFeature.elevator,
-    equipedKitchen: propertyFurnitureAndEquipment.kitchen.plates || propertyFurnitureAndEquipment.kitchen.oven,
+    equipedKitchen:
+      propertyFurnitureAndEquipment?.kitchen?.plates || propertyFurnitureAndEquipment?.kitchen?.oven,
     garage: propertyGeneralFeature.garage,
     janitor: propertyGeneralFeature.security,
     parking: propertyGeneralFeature.parking,

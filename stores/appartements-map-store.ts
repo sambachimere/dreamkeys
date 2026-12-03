@@ -5,15 +5,15 @@ import { devtools } from "zustand/middleware";
 import { MapFilters } from "@/types/core/map/map-filters";
 import { LatLngBounds } from "@/types/core/map/lat-lng-bounds";
 
-const DEFAULT_POSITION = { lat: 48.85717, lng: 2.3414 };
+const DEFAULT_POSITION = { lat: 46.603354, lng: 2.3522 };
 const DEFAULT_BOUNDS: LatLngBounds = {
   northEast: {
-    lat: 48.92892817257389,
-    lng: 2.4489212036132817,
+    lat: 51.2,
+    lng: 9.6,
   },
   southWest: {
-    lat: 48.78549131191832,
-    lng: 2.234001159667969,
+    lat: 41.3,
+    lng: -5.2,
   },
 };
 

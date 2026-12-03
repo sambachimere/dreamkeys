@@ -1,4 +1,5 @@
 import '@/styles/globals.css';
+import 'leaflet/dist/leaflet.css';
 
 import { Metadata } from 'next';
 import { DM_Sans } from 'next/font/google';
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title: siteConfig.name,
   metadataBase: new URL(siteConfig.url),
   description: siteConfig.description,
-  keywords: ['Location', 'Gestion Locative', 'Propriétaire', 'Locataire', 'Radix UI'],
+  keywords: ['Location', 'Gestion Locative', 'Propriétaire', 'Locataire', 'Immobilier'],
   icons: {
     icon: '/favicon.png',
   },
@@ -25,7 +26,7 @@ const dmSans = DM_Sans({
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={dmSans.className}>
+    <html lang="fr" className={dmSans.className}>
       <body>
         <ReactQueryProvider>{children}</ReactQueryProvider>
         <Toaster />

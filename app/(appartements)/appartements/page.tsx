@@ -24,7 +24,7 @@ const AppartmentMap = memo(dynamic(() => import("@/components/views/appartments/
 // FOR DEV - To prevent MapContainer is already initialized error on hot reload
 // import AppartmentMap from "@/components/views/appartments/appartment-map";
 
-const DEFAULT_POSITION = { lat: 48.85717, lng: 2.3414 };
+const DEFAULT_POSITION = { lat: 46.603354, lng: 2.3522 };
 
 export default function AppartmentPage() {
   const { t } = useTranslation();

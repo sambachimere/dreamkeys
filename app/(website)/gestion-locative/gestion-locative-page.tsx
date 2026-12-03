@@ -1,10 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { MapContainer, TileLayer, useMap } from "react-leaflet";
 import { Check } from "lucide-react";
+
+const GestionLocativeMap = dynamic(() => import("./gestion-locative-map"), { ssr: false });
 
 import { MapPinIcon } from "@heroicons/react/24/solid";
 import { ChevronRightIcon } from "@heroicons/react/20/solid";
@@ -140,27 +142,7 @@ export function GestionLocativePage() {
           </div>
 
           <div className="z-30 h-[350px] w-full sm:h-full">
-            <MapContainer
-              doubleClickZoom={false}
-              // ref={(map) => {
-              //   if (!map || mapRef.current) return;
-              //   mapRef.current = map;
-              //   _onMapInit();
-              // }}
-              style={{
-                height: "100%",
-              }}
-              center={[48.85717, 2.3414]}
-              zoom={13}
-              scrollWheelZoom={true}
-              inertia={true}
-              className="rounded-2xl"
-            >
-              <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-                url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-              />
-            </MapContainer>
+            <GestionLocativeMap />
           </div>
         </div>
       </div>

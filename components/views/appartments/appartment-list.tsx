@@ -58,7 +58,9 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
     <div className="h-full w-full bg-white p-4">
       <header className="mb-4 flex flex-col items-center justify-between gap-2 sm:flex-row">
         <div>
-          <h1 className="whitespace-nowrap text-lg font-bold">{properties.length} logements disponibles</h1>
+          <h1 className="whitespace-nowrap text-lg font-bold">
+            {properties.length} {properties.length > 1 ? "logements disponibles" : "logement disponible"}
+          </h1>
         </div>
         <div className="flex items-center gap-2 whitespace-nowrap">
           <p>Trier par : </p>
@@ -69,14 +71,14 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
             }}
           >
             <SelectTrigger className="w-[180px]">
-              <SelectValue placeholder="Selectionner un ordre" />
+              <SelectValue placeholder="Sélectionner un ordre" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
                 <SelectItem value={PropertiesSortBy.PRICE_ASC}>Loyer croissant</SelectItem>
                 <SelectItem value={PropertiesSortBy.PRICE_DSC}>Loyer décroissant</SelectItem>
-                <SelectItem value={PropertiesSortBy.SURFACE_ASC}>Surface croissant</SelectItem>
-                <SelectItem value={PropertiesSortBy.SURFACE_DSC}>Surface décroissant</SelectItem>
+                <SelectItem value={PropertiesSortBy.SURFACE_ASC}>Surface croissante</SelectItem>
+                <SelectItem value={PropertiesSortBy.SURFACE_DSC}>Surface décroissante</SelectItem>
                 <SelectItem value={PropertiesSortBy.PRICE_SURFACE_ASC}>Prix au m² croissant</SelectItem>
                 <SelectItem value={PropertiesSortBy.PRICE_SURFACE_DSC}>Prix au m² décroissant</SelectItem>
               </SelectGroup>
@@ -85,8 +87,9 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
         </div>
       </header>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {properties?.sort(_propertiesCompareFn).map((property) => {
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+        {[...(properties || [])].sort(_propertiesCompareFn).map((property) => {
+          const roomLabel = property.number_of_rooms === "1" ? "Studio" : `${property.number_of_rooms} pièces`;
           return (
             <div
               key={property.property_id}
@@ -101,28 +104,27 @@ export function AppartmentList({ children, properties }: AppartementSearchProps)
 
               <Link
                 href={`/appartements/${property.webpage_slug}`}
-                className="flex h-full w-full flex-col justify-between px-3 py-2"
+                className="flex h-full w-full flex-col justify-between gap-2 px-3 py-3"
               >
-                <h4 className="text-sm font-semibold text-black">{property.address}</h4>
-                <div className="text-sm">
+                <h4 className="line-clamp-2 text-sm font-semibold text-black">
+                  {property.webpage_title || property.address}
+                </h4>
+                <div className="space-y-1 text-sm">
                   <p className="font-semibold text-pinkDK">
-                    {property.rent.toLocaleString("fr")}€ cc <span className="text-black">-</span> {property.surface}m²
+                    {property.rent.toLocaleString("fr")} € cc <span className="text-black">·</span> {property.surface} m²
                   </p>
-                  <div className="flex items-center gap-2 ">
-                    <p>{property.number_of_rooms} pièces</p>
-
-                    <span className="rounded-full bg-grayDK p-[3px]"></span>
-
-                    <p>{property.furnished ? t(property.furnished) : t(PropertyFurnitures.NOT_FURNISHED)}</p>
-
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-600">
+                    <span className="whitespace-nowrap">{roomLabel}</span>
+                    <span className="rounded-full bg-grayDK p-[2px]"></span>
+                    <span className="whitespace-nowrap">
+                      {property.furnished ? t(property.furnished) : t(PropertyFurnitures.NOT_FURNISHED)}
+                    </span>
                     {property.floor_nb !== null && (
                       <>
-                        <span className="rounded-full bg-grayDK p-[3px]"></span>
-                        <p>
-                          {property.floor_nb === 0 //
-                            ? "RDC"
-                            : `${property.floor_nb}e étage`}
-                        </p>
+                        <span className="rounded-full bg-grayDK p-[2px]"></span>
+                        <span className="whitespace-nowrap">
+                          {property.floor_nb === 0 ? "RDC" : `${property.floor_nb}e étage`}
+                        </span>
                       </>
                     )}
                   </div>

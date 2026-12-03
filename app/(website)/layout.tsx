@@ -46,11 +46,6 @@ export default async function RootLayout({
 
   return (
     <div className={dmSans.className}>
-      <link
-        rel="stylesheet"
-        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      />
-
       <div className="pt-header">
         <ReactQueryProvider>
           <Navbar userProfile={userProfile} />

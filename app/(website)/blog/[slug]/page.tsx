@@ -244,20 +244,20 @@ export default async function Page({ params }: Props) {
                 </svg>
                 <input
                   name="email"
-                  aria-label="your email"
+                  aria-label="votre email"
                   type="email"
-                  placeholder="Your email to get all updates"
+                  placeholder="Votre adresse e-mail"
                   className="w-full rounded-full border border-gray-200 bg-white py-2.5 pl-12 pr-5 text-sm placeholder-gray-500 shadow shadow-gray-600/10 invalid:border-red-500 dark:border-gray-700 dark:bg-gray-900 dark:placeholder-gray-200 dark:shadow-blue-900/20"
                 />
               </div>
               <button
                 type="submit"
-                aria-label="send"
+                aria-label="S'inscrire"
                 name="subscribe"
                 className="dark:before:bg-primaryLight relative flex h-11 w-16 items-center justify-center px-6 before:absolute before:inset-0 before:rounded-full before:bg-primary before:transition-transform before:duration-300 active:duration-75 active:before:scale-95 sm:w-max"
               >
                 <span className="relative hidden text-base font-semibold leading-3 text-white dark:text-gray-900 sm:block">
-                  Subscribe
+                  S'inscrire
                 </span>
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
