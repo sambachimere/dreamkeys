@@ -1,3 +1,5 @@
+"use client";
+
 import dynamic from "next/dynamic";
 
 const Step1 = dynamic(() => import("./step-1").then((m) => m.Step1), {
