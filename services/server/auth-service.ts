@@ -1,8 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 
 export async function getSession() {
-  const supabase = createClient();
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return null;
+  }
+
   try {
+    const supabase = createClient();
     const {
       data: { session },
     } = await supabase.auth.getSession();
@@ -14,9 +18,12 @@ export async function getSession() {
 }
 
 export async function getUser() {
-  const supabase = createClient();
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return null;
+  }
 
   try {
+    const supabase = createClient();
     const { data, error } = await supabase.auth.getUser();
 
     if (error) {

@@ -43,6 +43,10 @@ const SELECT_PROPERTIES_WITH_ALL_RELATIONS = `
 `;
 
 export async function getFeaturedProperties() {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return [] as Properties["Row"][];
+  }
+
   const supabase = createClient();
 
   const { data, error, status } = await supabase //

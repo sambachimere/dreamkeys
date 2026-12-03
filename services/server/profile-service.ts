@@ -6,12 +6,11 @@ import { Properties } from "./properties-service";
 export type Profiles = Database["public"]["Tables"]["profiles"];
 
 export async function getProfileByUserId(params: { userId: string }) {
-  const supabase = createClient();
-
   if (!params.userId) {
-    console.warn("Unabled to retrieve user profile: Missing params");
     return;
   }
+
+  const supabase = createClient();
 
   const { data, error, status } = await supabase //
     .from("profiles")
