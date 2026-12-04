@@ -36,7 +36,7 @@ export default async function Layout({ children }) {
   ]);
 
   const godsons = (await sponsorshipService.getGodsons(user?.id)) as GodsonsType[];
-  const demoRole = getDemoRoleForEmail(user.email);
+  const demoRole = getDemoRoleForEmail(user.email || (profile as any)?.email);
 
   return (
     <>

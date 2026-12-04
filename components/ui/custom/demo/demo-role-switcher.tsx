@@ -59,7 +59,10 @@ export function DemoRoleSwitcher({ initialRole }: DemoRoleSwitcherProps) {
 
   if (collapsed) {
     return (
-      <aside aria-label="Ouvrir la barre de démonstration" className="fixed bottom-4 left-4 z-50 hidden sm:flex">
+      <aside
+        aria-label="Ouvrir la barre de démonstration"
+        className="fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 sm:flex"
+      >
         <button
           type="button"
           onClick={() => setCollapsed(false)}
@@ -76,7 +79,7 @@ export function DemoRoleSwitcher({ initialRole }: DemoRoleSwitcherProps) {
   return (
     <aside
       aria-label="Barre de navigation démo"
-      className="fixed bottom-4 left-4 z-50 hidden items-center gap-1 rounded-full border border-white/15 bg-darkBlueDK/95 p-1.5 text-xs text-white shadow-elevated backdrop-blur-md sm:flex"
+      className="fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-darkBlueDK/95 p-1.5 text-xs text-white shadow-elevated backdrop-blur-md sm:flex"
     >
       <button
         type="button"

@@ -57,6 +57,9 @@ export function DemoAccessPanel() {
         return;
       }
 
+      if (typeof window !== "undefined") {
+        sessionStorage.removeItem("dk-demo-bar-hidden");
+      }
       if (typeof document !== "undefined") {
         document.cookie = `dk_demo_role=${role}; path=/; max-age=86400; samesite=lax`;
       }
