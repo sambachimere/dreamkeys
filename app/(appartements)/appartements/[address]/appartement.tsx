@@ -39,6 +39,7 @@ import { applicationsServiceClient } from "@/services/supabase/applications/appl
 import { Properties } from "@/services/supabase/properties/properties-service";
 import { propertiesServiceClient } from "@/services/supabase/properties/properties-service-client";
 import { Applications } from "@/services/supabase/applications/applications-service";
+import { formatCurrency, formatSurface } from "@/lib/formatters";
 
 const PropertyMapLocation = dynamic(
   () => import("@/components/views/appartments/appartment-details/property-map-location"),
@@ -327,19 +328,19 @@ export function Appartement({
         <span className="truncate text-slate-800">{property.address}</span>
       </nav>
 
-      <header className="mb-6 space-y-3">
+      <header className="mb-7 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-darkBlueDK">
+          <span className="inline-flex items-center rounded-full bg-[#F7F5F2] px-3 py-1 text-xs font-semibold text-darkBlueDK">
             {roomLabel}
           </span>
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-darkBlueDK">
-            {property.surface} m²
+          <span className="inline-flex items-center rounded-full bg-[#F7F5F2] px-3 py-1 text-xs font-semibold tabular-nums text-darkBlueDK">
+            {formatSurface(property.surface)}
           </span>
-          <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-darkBlueDK">
+          <span className="inline-flex items-center rounded-full bg-[#F7F5F2] px-3 py-1 text-xs font-semibold text-darkBlueDK">
             {furnishedLabel}
           </span>
           {property.floor ? (
-            <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-darkBlueDK">
+            <span className="inline-flex items-center rounded-full bg-[#F7F5F2] px-3 py-1 text-xs font-semibold text-darkBlueDK">
               {property.floor}
             </span>
           ) : null}
@@ -348,34 +349,33 @@ export function Appartement({
               DPE {energyLetter}
             </span>
           ) : null}
-          <span className="ml-auto text-xs font-medium text-slate-400">Réf. DK-{property.reference}</span>
+          <span className="ml-auto text-xs font-medium tabular-nums text-slate-400">Réf. DK-{property.reference}</span>
         </div>
 
-        <h1 className="text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl lg:text-4xl">
+        <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl lg:text-[2.5rem] lg:leading-[1.12]">
           {property?.webpage_title || property.address}
         </h1>
-        <p className="text-sm text-slate-600">{property.address}</p>
+        <p className="text-sm text-slate-500">{property.address}</p>
       </header>
 
-      <div className="flex flex-col gap-8">
+      <div className="flex flex-col gap-6">
         <AppartmentGalerySummary property={property} propertyPublicMediaFile={propertyPublicMediaFile} />
 
         <PropertyCharacteristics property={property} />
       </div>
 
-      <div className="property-details flex flex-col gap-10 py-8 lg:flex-row lg:items-start">
-        <div className="min-w-0 flex-1 space-y-8">
+      <div className="property-details flex flex-col gap-10 py-10 lg:flex-row lg:items-start">
+        <div className="min-w-0 flex-1 space-y-10">
           <div className="description-mobile lg:hidden">
-            <Card className="rounded-2xl border-slate-200/90 p-5 shadow-surface">
+            <Card className="rounded-2xl border-stone-200/90 p-5 shadow-surface">
               <div className="mb-5 space-y-1 text-darkBlueDK">
                 <p className="text-2xl font-bold tracking-tight tabular-nums">
-                  {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
+                  {formatCurrency(property.rent)}
                   <span className="text-sm font-normal text-slate-500"> / mois HC</span>
                 </p>
                 {property.charges ? (
                   <p className="text-xs tabular-nums text-slate-500">
-                    + {property.charges.toLocaleString("fr-FR")}&nbsp;€ de charges (
-                    {((property.rent || 0) + property.charges).toLocaleString("fr-FR")}&nbsp;€ CC)
+                    + {formatCurrency(property.charges)} de charges ({formatCurrency((property.rent || 0) + property.charges)} CC)
                   </p>
                 ) : null}
                 <div className="flex items-center pt-1">
@@ -397,58 +397,48 @@ export function Appartement({
                 <_ApplicationButton />
               </div>
 
-              <div className="mb-4 space-y-2 border-t border-slate-100 pt-4 text-sm tabular-nums">
+              <div className="mb-4 space-y-2 border-t border-stone-100 pt-4 text-sm tabular-nums">
                 <div className="flex justify-between">
                   <span className="text-slate-600">Dépôt de garantie</span>
                   <span className="font-semibold text-darkBlueDK">
-                    {propertyGeneralFeatures?.security_deposit
-                      ? `${propertyGeneralFeatures.security_deposit.toLocaleString("fr-FR")}\u00A0€`
-                      : "N/A"}
+                    {formatCurrency(propertyGeneralFeatures?.security_deposit)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Honoraires de location (ALUR)</span>
                   <span className="font-semibold text-darkBlueDK">
-                    {propertyGeneralFeatures?.rental_fees
-                      ? `${propertyGeneralFeatures.rental_fees.toLocaleString("fr-FR")}\u00A0€`
-                      : "N/A"}
+                    {formatCurrency(propertyGeneralFeatures?.rental_fees)}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Loyer mensuel HC</span>
-                  <span className="font-semibold text-darkBlueDK">
-                    {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
-                  </span>
+                  <span className="font-semibold text-darkBlueDK">{formatCurrency(property.rent)}</span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2.5 tabular-nums">
-                <div className="rounded-xl bg-slate-50 p-3 text-center">
+                <div className="rounded-xl bg-[#F7F5F2] p-3 text-center">
                   <p className="text-xs font-medium text-slate-500">Premier mois</p>
-                  <p className="mt-1 text-base font-bold text-darkBlueDK">
-                    {firstMonthTotal ? `${firstMonthTotal.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
-                  </p>
+                  <p className="mt-1 text-base font-bold text-darkBlueDK">{formatCurrency(firstMonthTotal)}</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3 text-center">
+                <div className="rounded-xl bg-[#F7F5F2] p-3 text-center">
                   <p className="text-xs font-medium text-slate-500">Mois suivants</p>
-                  <p className="mt-1 text-base font-bold text-darkBlueDK">
-                    {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
-                  </p>
+                  <p className="mt-1 text-base font-bold text-darkBlueDK">{formatCurrency(property.rent)}</p>
                 </div>
               </div>
             </Card>
           </div>
 
           <section className="space-y-3">
-            <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">À propos de ce logement</h2>
+            <h2 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK">À propos de ce logement</h2>
             {property?.webpage_description ? (
-              <p className="text-sm leading-relaxed text-slate-700 lg:text-base">{property.webpage_description}</p>
+              <p className="text-sm leading-relaxed text-slate-600 lg:text-base">{property.webpage_description}</p>
             ) : (
               <p className="text-sm text-slate-500 lg:text-base">Description à venir</p>
             )}
           </section>
 
-          <Separator />
+          <Separator className="bg-stone-200/80" />
 
           <section>
             <PropertyAssetsList property={property} />
@@ -456,14 +446,16 @@ export function Appartement({
 
           {nearbyTransports.length > 0 ? (
             <>
-              <Separator />
+              <Separator className="bg-stone-200/80" />
               <section className="space-y-4">
-                <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">Transports à proximité</h2>
+                <h2 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK">
+                  Transports à proximité
+                </h2>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {nearbyTransports.map((transport, idx) => (
                     <div
                       key={`${transport.station}-${idx}`}
-                      className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-3"
+                      className="flex items-center justify-between rounded-xl border border-stone-200/80 bg-[#F7F5F2]/70 px-4 py-3"
                     >
                       <div className="flex items-center gap-3">
                         <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-darkBlueDK px-2 text-xs font-bold text-white">
@@ -486,32 +478,32 @@ export function Appartement({
             </>
           ) : null}
 
-          <Separator />
+          <Separator className="bg-stone-200/80" />
 
           <section>
             <PropertyFeeDetails property={property} />
           </section>
 
-          <Separator />
+          <Separator className="bg-stone-200/80" />
 
           <section className="space-y-4">
-            <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">Dépenses énergétiques</h2>
+            <h2 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK">Dépenses énergétiques</h2>
             <PropertyEnergyCosts property={property} />
           </section>
         </div>
 
-        <aside className="description-desktop sticky top-24 z-20 hidden w-[360px] shrink-0 flex-col gap-4 lg:flex">
-          <Card className="rounded-2xl border-slate-200/90 bg-white p-6 shadow-elevated">
+        <aside className="description-desktop sticky top-24 z-20 hidden w-[368px] shrink-0 flex-col gap-4 lg:flex">
+          <Card className="rounded-2xl border-stone-200/90 bg-white p-6 shadow-elevated">
             <div className="mb-5 space-y-1 text-darkBlueDK">
               <p className="text-2xl font-bold tracking-tight tabular-nums">
-                {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
+                {formatCurrency(property.rent)}
                 <span className="text-sm font-normal text-slate-500"> / mois HC</span>
               </p>
               {property.charges ? (
                 <p className="text-xs tabular-nums text-slate-500">
-                  + {property.charges.toLocaleString("fr-FR")}&nbsp;€ de charges · Total{" "}
+                  + {formatCurrency(property.charges)} de charges · Total{" "}
                   <span className="font-semibold text-slate-700">
-                    {((property.rent || 0) + property.charges).toLocaleString("fr-FR")}&nbsp;€ CC
+                    {formatCurrency((property.rent || 0) + property.charges)} CC
                   </span>
                 </p>
               ) : null}
@@ -534,50 +526,40 @@ export function Appartement({
               <_ApplicationButton />
             </div>
 
-            <div className="mb-4 space-y-2.5 border-t border-slate-100 pt-4 text-sm tabular-nums">
+            <div className="mb-4 space-y-2.5 border-t border-stone-100 pt-4 text-sm tabular-nums">
               <div className="flex justify-between">
                 <span className="text-slate-600">Dépôt de garantie</span>
                 <span className="font-semibold text-darkBlueDK">
-                  {propertyGeneralFeatures?.security_deposit
-                    ? `${propertyGeneralFeatures.security_deposit.toLocaleString("fr-FR")}\u00A0€`
-                    : "N/A"}
+                  {formatCurrency(propertyGeneralFeatures?.security_deposit)}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-600">Honoraires de location</span>
                 <span className="font-semibold text-darkBlueDK">
-                  {propertyGeneralFeatures?.rental_fees
-                    ? `${propertyGeneralFeatures.rental_fees.toLocaleString("fr-FR")}\u00A0€`
-                    : "N/A"}
+                  {formatCurrency(propertyGeneralFeatures?.rental_fees)}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-600">Loyer mensuel HC</span>
-                <span className="font-semibold text-darkBlueDK">
-                  {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
-                </span>
+                <span className="font-semibold text-darkBlueDK">{formatCurrency(property.rent)}</span>
               </div>
             </div>
 
-            <div className="space-y-2 border-t border-slate-100 pt-4 tabular-nums">
+            <div className="space-y-2 border-t border-stone-100 pt-4 tabular-nums">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Estimation locataire</p>
               <div className="grid grid-cols-2 gap-2.5">
-                <div className="rounded-xl bg-slate-50 p-3 text-center">
+                <div className="rounded-xl bg-[#F7F5F2] p-3 text-center">
                   <p className="text-xs font-medium text-slate-500">Premier mois</p>
-                  <p className="mt-1 text-base font-bold text-darkBlueDK">
-                    {firstMonthTotal ? `${firstMonthTotal.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
-                  </p>
+                  <p className="mt-1 text-base font-bold text-darkBlueDK">{formatCurrency(firstMonthTotal)}</p>
                 </div>
-                <div className="rounded-xl bg-slate-50 p-3 text-center">
+                <div className="rounded-xl bg-[#F7F5F2] p-3 text-center">
                   <p className="text-xs font-medium text-slate-500">Mois suivants</p>
-                  <p className="mt-1 text-base font-bold text-darkBlueDK">
-                    {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
-                  </p>
+                  <p className="mt-1 text-base font-bold text-darkBlueDK">{formatCurrency(property.rent)}</p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
+            <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-[#F7F5F2] p-3 text-xs text-slate-600">
               <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-pinkDK" aria-hidden="true" />
               <p>
                 Logement vérifié par DreamKeys. Réponse rapide sous 24 à 48&nbsp;h ouvrées après dépôt de votre dossier
@@ -588,9 +570,9 @@ export function Appartement({
         </aside>
       </div>
 
-      <section className="property-location mb-10 space-y-3">
-        <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">Où se situe le logement</h2>
-        <p className="text-sm text-slate-600">{property.address}</p>
+      <section className="property-location mb-12 space-y-3">
+        <h2 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK">Où se situe le logement</h2>
+        <p className="text-sm text-slate-500">{property.address}</p>
 
         <PropertyMapLocation
           property={property}
@@ -603,9 +585,9 @@ export function Appartement({
       </section>
 
       {nearbyProperties.length > 0 ? (
-        <section className="property-location mb-10 space-y-4">
-          <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">
-            Autres logements à proximité de {property.address}
+        <section className="property-location mb-12 space-y-5">
+          <h2 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK">
+            Autres logements à proximité
           </h2>
 
           <div className="flex flex-wrap items-center justify-center gap-6 lg:justify-start">

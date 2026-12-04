@@ -11,6 +11,7 @@ const DEMO_CITIES = [
   { name: "Lyon 4e", rent: "1\u00A0320\u00A0€", lng: 4.8321, lat: 45.7746 },
   { name: "Bordeaux", rent: "1\u00A0290\u00A0€", lng: -0.5706, lat: 44.8535 },
   { name: "Nice", rent: "1\u00A0180\u00A0€", lng: 7.2725, lat: 43.6968 },
+  { name: "Lille", rent: "1\u00A0150\u00A0€", lng: 3.0631, lat: 50.6406 },
   { name: "Nantes", rent: "740\u00A0€", lng: -1.5642, lat: 47.2063 },
 ];
 

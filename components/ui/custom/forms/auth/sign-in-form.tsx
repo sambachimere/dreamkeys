@@ -43,7 +43,9 @@ export async function SignInForm({ searchParams }: { searchParams: { message: st
     const session = await getSession();
     const userProfile = await getProfileByUserId({ userId: session?.user?.id });
 
-    // console.log("SignInForm -> userProfile: ", userProfile);
+    if (session?.user?.email?.toLowerCase() === "admin@dreamkeys-demo.fr") {
+      return redirect("/admin/dashboard");
+    }
 
     if (userProfile?.first_connection) {
       // * /user layout should handle the redirection to the corresponding onboarding page
@@ -55,6 +57,7 @@ export async function SignInForm({ searchParams }: { searchParams: { message: st
     } else if (userProfile?.last_active_dashboard === "tenant") {
       return redirect("/user/tenant");
     }
+    return redirect("/user/owner");
   };
 
   return (

@@ -6,6 +6,7 @@ import { PropertyChargesDetails } from "@/types/database/Properties/PropertyChar
 export type PropertyFeeDetailsProps = {
   property: Properties["Row"];
 };
+
 export function PropertyFeeDetails({ property }: PropertyFeeDetailsProps) {
   const propertyChargesDetails = (property?.charges_details || {}) as PropertyChargesDetails;
   const includedChargesDetails = Object.entries(propertyChargesDetails).filter(
@@ -15,49 +16,51 @@ export function PropertyFeeDetails({ property }: PropertyFeeDetailsProps) {
     ([key, value]) => (value === false || value === null) && key !== "charges_types",
   );
 
-  console.log("test", {
-    propertyChargesDetails,
-    includedChargesDetails,
-    nonIncludedChargesDetails,
-  });
-
   return (
-    <div className="property-fee-details">
-      <div className="mb-8">
-        <h3 className="mb-5 ml-8 text-xl font-bold text-black">Inclus dans les charges</h3>
-        <div className="flex flex-wrap items-center gap-5">
-          {includedChargesDetails.length ? (
-            includedChargesDetails.map(([key]) => (
-              <div key={`includedChargesDetails-${key}`} className="flex w-[calc(50%-1.25rem)] items-center gap-2">
+    <div className="property-fee-details space-y-8">
+      <div className="space-y-4">
+        <h2 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK">Inclus dans les charges</h2>
+        {includedChargesDetails.length ? (
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {includedChargesDetails.map(([key]) => (
+              <div
+                key={`includedChargesDetails-${key}`}
+                className="flex items-center gap-3 rounded-xl border border-stone-200/70 bg-white px-4 py-3 text-sm font-medium text-darkBlueDK"
+              >
                 <img
                   src={FEE_DETAILS_ICON_PUBLIC_PATH_MAP[key]}
-                  alt={FEE_DETAILS_ICON_PUBLIC_PATH_MAP[key]}
-                  className="h-6 min-h-6 w-6 min-w-6 object-contain"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-5 w-5 shrink-0 object-contain opacity-85"
                 />
-                <p>{chargesDetailsKeyMapping[key]}</p>
+                <span>{chargesDetailsKeyMapping[key]}</span>
               </div>
-            ))
-          ) : (
-            <p className="ml-8 text-gray-500">Aucune charge incluse</p>
-          )}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-sm text-slate-500">Aucune charge spécifique incluse.</p>
+        )}
       </div>
 
       {nonIncludedChargesDetails.length ? (
-        <div className="mb-8">
-          <h3 className="mb-5 ml-8 text-xl font-bold text-black">Non inclus dans les charges</h3>
-          <div className="flex flex-wrap items-center gap-5">
+        <div className="space-y-4">
+          <h3 className="text-lg font-semibold tracking-tight text-darkBlueDK">Non inclus dans les charges</h3>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {nonIncludedChargesDetails.map(([key]) => (
-              <div key={`nonIncludedChargesDetails-${key}`} className="flex w-[calc(50%-1.25rem)] items-center gap-2">
-                <div className="relative flex h-6 min-h-6 w-6 min-w-6 items-center justify-center">
+              <div
+                key={`nonIncludedChargesDetails-${key}`}
+                className="flex items-center gap-3 rounded-xl border border-stone-200/60 bg-stone-50/70 px-4 py-3 text-sm text-slate-500"
+              >
+                <div className="relative flex h-5 w-5 shrink-0 items-center justify-center opacity-55">
                   <img
                     src={FEE_DETAILS_ICON_PUBLIC_PATH_MAP[key]}
-                    alt={FEE_DETAILS_ICON_PUBLIC_PATH_MAP[key]}
-                    className="absolute left-0 top-0 h-6 min-h-6 w-6 min-w-6 object-contain"
+                    alt=""
+                    aria-hidden="true"
+                    className="h-5 w-5 object-contain"
                   />
-                  <span className="z-10 h-[130%] rotate-45 border border-[rgb(47,46,45)]"></span>
+                  <span className="absolute h-[120%] rotate-45 border border-slate-500" />
                 </div>
-                <p>{chargesDetailsKeyMapping[key]}</p>
+                <span>{chargesDetailsKeyMapping[key]}</span>
               </div>
             ))}
           </div>

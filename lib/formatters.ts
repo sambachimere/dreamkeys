@@ -39,14 +39,22 @@ export function formatAvailability(availability?: string | null): string {
   return AVAILABILITY_LABELS[availability.toUpperCase()] || `Disponibilité : ${availability.toLowerCase()}`;
 }
 
+export function formatFrenchNumber(amount?: number | null): string {
+  if (amount === null || amount === undefined || Number.isNaN(amount)) return "N/A";
+  const rounded = Math.round(amount);
+  const sign = rounded < 0 ? "−" : "";
+  const digits = Math.abs(rounded).toString().replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0");
+  return `${sign}${digits}`;
+}
+
 export function formatCurrency(amount?: number | null): string {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return "N/A";
-  return `${Math.round(amount).toLocaleString("fr-FR")}\u00A0€`;
+  return `${formatFrenchNumber(amount)}\u00A0€`;
 }
 
 export function formatSurface(surface?: number | null): string {
   if (surface === null || surface === undefined || Number.isNaN(surface)) return "N/A";
-  return `${Math.round(surface).toLocaleString("fr-FR")}\u00A0m²`;
+  return `${formatFrenchNumber(surface)}\u00A0m²`;
 }
 
 export function getFirstPropertyPhotoUrl(

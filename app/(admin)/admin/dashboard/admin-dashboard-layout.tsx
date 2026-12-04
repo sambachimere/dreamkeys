@@ -57,7 +57,7 @@ const navigation = [
     current: false,
   },
   {
-    name: "Dossiers locatif",
+    name: "Dossiers locatifs",
     href: "/admin/dashboard/rental-files",
     icon: FolderIcon,
     current: false,

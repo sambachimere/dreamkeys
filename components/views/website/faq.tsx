@@ -35,22 +35,33 @@ const FAQ_ITEMS = [
 
 export function Faq() {
   return (
-    <Accordion
-      type="single"
-      collapsible
-      defaultValue="faq-1"
-      className="mx-auto w-full max-w-4xl divide-y divide-slate-200 rounded-2xl border border-slate-200/80 bg-white px-5 shadow-surface sm:px-7"
-    >
-      {FAQ_ITEMS.map((item) => (
-        <AccordionItem key={item.id} value={item.id} className="border-b-0">
-          <AccordionTrigger className="py-5 text-left text-base font-semibold text-darkBlueDK hover:text-pinkDK hover:no-underline sm:text-lg">
-            {item.question}
-          </AccordionTrigger>
-          <AccordionContent className="pb-5 text-sm leading-relaxed text-slate-600 sm:text-base">
-            {item.answer}
-          </AccordionContent>
-        </AccordionItem>
-      ))}
-    </Accordion>
+    <section id="faq" className="border-y border-stone-200/70 bg-[#F7F5F2] px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
+      <div className="mx-auto max-w-4xl space-y-10">
+        <div className="text-center">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Questions fréquentes</p>
+          <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
+            Des questions ? Voici nos réponses.
+          </h2>
+        </div>
+
+        <Accordion
+          type="single"
+          collapsible
+          defaultValue="faq-1"
+          className="w-full divide-y divide-stone-200/80 rounded-2xl border border-stone-200/80 bg-white px-6 shadow-surface sm:px-8"
+        >
+          {FAQ_ITEMS.map((item) => (
+            <AccordionItem key={item.id} value={item.id} className="border-b-0">
+              <AccordionTrigger className="py-5 text-left text-base font-semibold text-darkBlueDK hover:text-pinkDK hover:no-underline sm:text-lg">
+                {item.question}
+              </AccordionTrigger>
+              <AccordionContent className="pb-5 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {item.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+      </div>
+    </section>
   );
 }

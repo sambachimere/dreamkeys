@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 export type PropertyAssetsListProps = {
   property: Properties["Row"];
 };
+
 export function PropertyAssetsList({ property }: PropertyAssetsListProps) {
   const { t } = useTranslation();
   const propertyGeneralFeature = (property?.general_features || {}) as PropertyGeneralFeatures;
@@ -29,22 +30,26 @@ export function PropertyAssetsList({ property }: PropertyAssetsListProps) {
     waterHeating: propertyGeneralFeature.water_heating,
   };
 
+  const activeAssets = Object.entries(propertyAssets).filter(([, value]) => Boolean(value));
+
   return (
-    <div className="property-assets flex h-fit flex-col gap-5 py-2">
-      <h3 className="ml-8 text-xl font-bold text-black">Les atouts de ce logement</h3>
-      <div className="flex flex-wrap items-center gap-5">
-        {Object.entries(propertyAssets)
-          .filter(([_, value]) => Boolean(value))
-          .map(([key]) => (
-            <div key={`includedChargesDetails-${key}`} className="flex h-fit w-[calc(50%-1.25rem)] items-center gap-2">
-              <img
-                src={ASSETS_ICON_PUBLIC_PATH_MAP[key]}
-                alt={ASSETS_ICON_PUBLIC_PATH_MAP[key]}
-                className="h-6 min-h-6 w-6 min-w-6 object-contain"
-              />
-              <p>{t(`_PROPERTY_ASSETS_${key}`)}</p>
-            </div>
-          ))}
+    <div className="property-assets space-y-5">
+      <h2 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK">Les atouts de ce logement</h2>
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        {activeAssets.map(([key]) => (
+          <div
+            key={`propertyAsset-${key}`}
+            className="flex items-center gap-3 rounded-xl border border-stone-200/70 bg-[#F7F5F2]/60 px-4 py-3 text-sm font-medium text-darkBlueDK"
+          >
+            <img
+              src={ASSETS_ICON_PUBLIC_PATH_MAP[key]}
+              alt=""
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 object-contain opacity-85"
+            />
+            <span>{t(`_PROPERTY_ASSETS_${key}`)}</span>
+          </div>
+        ))}
       </div>
     </div>
   );

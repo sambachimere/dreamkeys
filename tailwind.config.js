@@ -20,9 +20,14 @@ module.exports = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+      },
       colors: {
         // darkBlueDK: "#1C2E41",
         // greenDK: '#00b28e',
+        alabaster: "#F7F5F2",
         blackDK: "#222222",
         darkBlueDK: "#172D45",
         orangeDK: "#ff7300",
@@ -136,7 +141,7 @@ module.exports = {
         "tremor-metric": ["1.875rem", { lineHeight: "2.25rem" }],
       },
       height: {
-        header: "4rem",
+        header: "4.5rem",
         "100dvh": "100dvh",
         "onboarding-header": "5rem",
         "onboarding-footer": "8rem",
@@ -145,7 +150,7 @@ module.exports = {
         "100dvw": "100dvw",
       },
       spacing: {
-        header: "4rem",
+        header: "4.5rem",
         "100dvh": "100dvh",
         "100dvw": "100dvw",
         "onboarding-header": "5rem",

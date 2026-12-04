@@ -13,15 +13,21 @@ const OWNER_STEPS = [
   },
   {
     num: "02",
-    title: "Mise en valeur & sélection des dossiers",
+    title: "Mise en valeur & reportage HD",
     description:
-      "Nous réalisons les visuels et la diffusion multi-portails, puis vérifions chaque pièce justificative. Vous gardez toujours le choix final du locataire.",
+      "Notre équipe réalise les visuels architecturaux, la diffusion multi-portails et les diagnostics pour louer en moins de 15\u00A0jours.",
   },
   {
     num: "03",
-    title: "Suivi mensuel clair et sans contrainte",
+    title: "Sélection rigoureuse des dossiers",
     description:
-      "Encaissement des loyers, quittances automatiques, suivi comptable et validation des devis d'intervention en un clic depuis votre espace.",
+      "Chaque pièce justificative est vérifiée par un conseiller dédié. Vous comparez les candidatures et gardez toujours le choix final.",
+  },
+  {
+    num: "04",
+    title: "Suivi financier clair et sans contrainte",
+    description:
+      "Versement des loyers à J+5, quittances automatiques, suivi comptable et validation des devis d'intervention en un clic.",
   },
 ];
 
@@ -36,7 +42,7 @@ const TENANT_STEPS = [
     num: "02",
     title: "Visitez dans les moindres recoins",
     description:
-      "Parcourez les photos haute définition, mesures d'isolation et visites enrichies avant même de vous déplacer.",
+      "Parcourez les photos haute définition, mesures d'isolation acoustique et visites enrichies avant même de vous déplacer.",
   },
   {
     num: "03",
@@ -61,21 +67,21 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
   const steps = ownerTabIsActive ? OWNER_STEPS : TENANT_STEPS;
 
   return (
-    <section className="bg-darkBlueDK px-5 py-16 text-white md:py-24">
-      <div className="mx-auto max-w-7xl space-y-12">
+    <section className="bg-darkBlueDK px-5 py-20 text-white sm:px-6 lg:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl space-y-14">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-pinkDK">Notre méthode</p>
-          <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Notre méthode</p>
+          <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[2.6rem]">
             Une expérience locative simple, rapide et 100&nbsp;% transparente
           </h2>
-          <p className="mt-3 text-pretty text-sm text-slate-300 sm:text-base">
+          <p className="mt-4 text-pretty text-sm text-slate-300 sm:text-base">
             Fini les allers-retours inutiles et la paperasse : tout est centralisé sur votre espace DreamKeys.
           </p>
 
           <div
             role="tablist"
             aria-label="Choisir votre profil"
-            className="mt-7 inline-flex rounded-full border border-white/15 bg-white/5 p-1 backdrop-blur-sm"
+            className="mt-8 inline-flex rounded-full border border-white/15 bg-white/5 p-1 backdrop-blur-sm"
           >
             <button
               type="button"
@@ -102,7 +108,7 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
           </div>
         </div>
 
-        <div className="grid items-center gap-10 lg:grid-cols-12">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="flex flex-col items-center space-y-4 lg:col-span-4">
             <div className="w-52 overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-2 shadow-elevated sm:w-60">
               <GuidedTourVideo />
@@ -116,17 +122,17 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
             </Link>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
             {steps.map((step) => (
               <div
                 key={step.num}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-white/20 hover:bg-white/[0.06]"
+                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition-colors hover:border-white/20 hover:bg-white/[0.06]"
               >
                 <div className="space-y-3">
-                  <span className="tabular-nums inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pinkDK/20 text-xs font-bold text-pinkDK">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pinkDK/20 text-xs font-bold tabular-nums text-pinkDK">
                     {step.num}
                   </span>
-                  <h3 className="text-lg font-bold tracking-tight text-white">{step.title}</h3>
+                  <h3 className="text-lg font-semibold tracking-tight text-white">{step.title}</h3>
                   <p className="text-sm leading-relaxed text-slate-300">{step.description}</p>
                 </div>
               </div>
@@ -134,7 +140,7 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-3 pt-2 sm:flex-row">
+        <div className="flex flex-col items-center justify-center gap-4 pt-2 sm:flex-row">
           <Button
             asChild
             className="h-11 rounded-full bg-pinkDK px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK/90"

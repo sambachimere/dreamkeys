@@ -29,37 +29,37 @@ export type SellsSpeechProps = {};
 
 export function SellsSpeech({}: SellsSpeechProps) {
   return (
-    <section className="bg-white px-5 py-16 md:py-24">
+    <section className="bg-white px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl space-y-12">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-pinkDK">Pourquoi DreamKeys</p>
-          <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Pourquoi DreamKeys</p>
+          <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
             Plus simple, plus rapide et plus transparent.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
           {BENEFITS.map(({ icon: Icon, title, description }) => (
             <Card
               key={title}
-              className="rounded-2xl border-slate-200/80 bg-white shadow-surface transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-elevated"
+              className="rounded-2xl border-stone-200/80 bg-white shadow-surface transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-elevated"
             >
-              <CardContent className="space-y-4 p-7">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-slate-100 text-darkBlueDK">
+              <CardContent className="space-y-4 p-8">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#F7F5F2] text-darkBlueDK">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold tracking-tight text-darkBlueDK">{title}</h3>
+                <h3 className="text-lg font-semibold tracking-tight text-darkBlueDK">{title}</h3>
                 <p className="text-sm leading-relaxed text-slate-600">{description}</p>
               </CardContent>
             </Card>
           ))}
         </div>
 
-        <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-[#F5F3EF] p-8 shadow-surface sm:p-10 md:p-12">
+        <div className="overflow-hidden rounded-3xl border border-stone-200/80 bg-[#F7F5F2] p-8 sm:p-10 md:p-12">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-2xl space-y-2">
-              <p className="text-xs font-semibold uppercase tracking-widest text-pinkDK">Espace bailleur</p>
-              <h3 className="text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Espace bailleur</p>
+              <h3 className="font-serif text-balance text-2xl font-medium tracking-tight text-darkBlueDK sm:text-3xl">
                 Vous êtes propriétaire ? Nous trouvons votre locataire en moins de 15&nbsp;jours.
               </h3>
               <p className="text-sm text-slate-600 sm:text-base">

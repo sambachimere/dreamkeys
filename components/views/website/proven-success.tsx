@@ -11,21 +11,23 @@ import CartPro from "@/public/logos/carte-pro.png";
 
 export function ProvenSuccess() {
   return (
-    <section className="border-t border-slate-200/70 bg-[#FAF9F7] px-5 py-16 md:py-24">
+    <section className="bg-white px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl space-y-12">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-widest text-pinkDK">Confiance & conformité</p>
-          <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
-            Une agence immobilière agréée, pensée pour durer
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">
+            Confiance &amp; conformité
+          </p>
+          <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
+            Une agence immobilière agréée, pensée pour durer.
           </h2>
           <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
             Déjà plébiscitée par des milliers de locataires et propriétaires bailleurs partout en France pour sa
             transparence et sa réactivité.
           </p>
-          <div className="mt-6 flex justify-center">
+          <div className="mt-7 flex justify-center">
             <Button
               asChild
-              className="h-11 rounded-full bg-pinkDK px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK/90"
+              className="h-11 rounded-full bg-darkBlueDK px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK"
             >
               <Link href="/gestion-locative" className="inline-flex items-center gap-2">
                 <span>Découvrir les tarifs propriétaires</span>
@@ -35,8 +37,8 @@ export function ProvenSuccess() {
           </div>
         </div>
 
-        <div className="grid items-center gap-8 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-surface">
+        <div className="grid items-stretch gap-8 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-3xl border border-stone-200/80 bg-[#F7F5F2] p-3">
             <Image
               src={Tenants}
               alt="Locataires et propriétaires satisfaits par DreamKeys"
@@ -44,14 +46,14 @@ export function ProvenSuccess() {
             />
           </div>
 
-          <Card className="rounded-3xl border-slate-200/80 bg-white shadow-surface">
+          <Card className="flex flex-col justify-center rounded-3xl border-stone-200/80 bg-white shadow-surface">
             <CardContent className="space-y-6 p-7 sm:p-10">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                    Garantie financière & carte pro.
+                    Garantie financière &amp; carte pro.
                   </p>
-                  <h3 className="mt-1 text-xl font-bold tracking-tight text-darkBlueDK sm:text-2xl">
+                  <h3 className="mt-1 font-serif text-2xl font-medium tracking-tight text-darkBlueDK">
                     Une agence immobilière agréée
                   </h3>
                 </div>
@@ -64,8 +66,8 @@ export function ProvenSuccess() {
                 financières assurées par Galian.
               </p>
 
-              <div className="grid grid-cols-3 items-center gap-4 border-t border-slate-100 pt-6">
-                <div className="flex h-16 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 px-3">
+              <div className="grid grid-cols-3 items-center gap-4 border-t border-stone-100 pt-6">
+                <div className="flex h-16 items-center justify-center rounded-xl border border-stone-200/80 bg-[#F7F5F2]/70 px-3">
                   <Image
                     src="/logos/galian.svg"
                     alt="Logo Galian"
@@ -74,7 +76,7 @@ export function ProvenSuccess() {
                     className="max-h-10 w-auto object-contain"
                   />
                 </div>
-                <div className="flex h-16 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 px-3">
+                <div className="flex h-16 items-center justify-center rounded-xl border border-stone-200/80 bg-[#F7F5F2]/70 px-3">
                   <Image
                     src="/logos/cci.jpeg"
                     alt="Logo CCI Paris Île-de-France"
@@ -83,7 +85,7 @@ export function ProvenSuccess() {
                     className="max-h-10 w-auto object-contain"
                   />
                 </div>
-                <div className="flex h-16 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 px-3">
+                <div className="flex h-16 items-center justify-center rounded-xl border border-stone-200/80 bg-[#F7F5F2]/70 px-3">
                   <Image
                     src="/logos/la-french-tech.webp"
                     alt="Logo La French Tech"

@@ -15,6 +15,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Badge } from "@/components/ui/badge";
 import { PropertiesSortBy } from "@/types/core/properties/properties-sort-by";
 import { initI18n } from "@/i18n/i18n";
 import { CustomSwiper } from "@/components/ui/custom/custom-swiper";
@@ -56,26 +57,26 @@ export function AppartmentList({ properties = [], isLoading = false }: Apparteme
   }
 
   return (
-    <div className="h-full w-full overflow-y-auto bg-white p-4 sm:p-5">
-      <header className="mb-5 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+    <div className="h-full w-full overflow-y-auto bg-white px-5 py-6 sm:px-7">
+      <header className="mb-6 flex flex-col items-start justify-between gap-3 border-b border-stone-100 pb-4 sm:flex-row sm:items-center">
         <div>
           {isLoading ? (
             <Skeleton className="h-6 w-44 rounded-lg" />
           ) : (
-            <h1 className="tabular-nums whitespace-nowrap text-lg font-bold tracking-tight text-darkBlueDK">
+            <h1 className="tabular-nums whitespace-nowrap text-base font-semibold tracking-tight text-darkBlueDK sm:text-lg">
               {properties.length} {properties.length > 1 ? "logements disponibles" : "logement disponible"}
             </h1>
           )}
         </div>
-        <div className="flex items-center gap-2 whitespace-nowrap text-sm text-slate-600">
-          <span>Trier par :</span>
+        <div className="flex items-center gap-2.5 whitespace-nowrap text-sm text-slate-500">
+          <span>Trier par</span>
           <Select
             value={sortBy}
             onValueChange={(value) => {
               setSortBy(value as PropertiesSortBy);
             }}
           >
-            <SelectTrigger className="h-9 w-[190px] rounded-lg border-slate-200 bg-white text-sm">
+            <SelectTrigger className="h-9 w-[185px] rounded-full border-stone-200 bg-white px-3.5 text-sm font-medium text-darkBlueDK shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
               <SelectValue placeholder="Sélectionner un ordre" />
             </SelectTrigger>
             <SelectContent>
@@ -93,72 +94,73 @@ export function AppartmentList({ properties = [], isLoading = false }: Apparteme
       </header>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2">
           {Array.from({ length: 6 }).map((_, idx) => (
-            <div key={idx} className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-surface">
-              <Skeleton className="aspect-[5/3] w-full rounded-none" />
-              <div className="space-y-2.5 p-3.5">
+            <div key={idx} className="space-y-3">
+              <Skeleton className="aspect-[4/3] w-full rounded-2xl" />
+              <div className="space-y-2">
                 <Skeleton className="h-4 w-4/5" />
+                <Skeleton className="h-3.5 w-3/5" />
                 <Skeleton className="h-4 w-2/5" />
-                <Skeleton className="h-3 w-3/4" />
               </div>
             </div>
           ))}
         </div>
       ) : properties.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/70 px-6 py-16 text-center">
-          <MapPin className="h-8 w-8 text-slate-400" />
-          <h2 className="mt-3 text-base font-semibold text-darkBlueDK">Aucun logement dans cette zone</h2>
-          <p className="mt-1 max-w-sm text-sm text-slate-500">
-            Dézoomez la carte ou ajustez vos filtres pour découvrir nos biens disponibles à Paris, Lyon, Bordeaux, Nice
-            et Nantes.
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-stone-200 bg-[#F7F5F2]/60 px-6 py-16 text-center">
+          <MapPin className="h-8 w-8 text-slate-400" aria-hidden="true" />
+          <h2 className="mt-3 font-serif text-xl font-medium text-darkBlueDK">Aucun logement dans cette zone</h2>
+          <p className="mt-1.5 max-w-sm text-sm text-slate-500">
+            Dézoomez la carte ou ajustez vos filtres pour découvrir nos biens disponibles à Paris, Lyon, Bordeaux, Nice,
+            Nantes et Lille.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2">
           {[...properties].sort(_propertiesCompareFn).map((property) => {
             const images = (property?.property_photos || []).map((media: PropertyMedia) => getPropertyMediaSrc(media));
+            const cityLabel = (property.address || "").split(",").pop()?.trim() || property.address;
+
             return (
-              <article
-                key={property.property_id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-surface transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-elevated"
-              >
-                <div className="aspect-[5/3] w-full overflow-hidden bg-slate-100">
-                  <CustomSwiper className="aspect-[5/3] h-full w-full" imagesPath={images} />
+              <article key={property.property_id} className="group flex flex-col">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-100">
+                  <CustomSwiper className="aspect-[4/3] h-full w-full" imagesPath={images} />
+                  <Badge className="pointer-events-none absolute left-3 top-3 z-10 rounded-full border-0 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-darkBlueDK shadow-sm backdrop-blur-sm hover:bg-white">
+                    {formatFurnished(property.furnished)}
+                  </Badge>
                 </div>
 
                 <Link
                   href={`/appartements/${property.webpage_slug}`}
-                  className="flex flex-1 flex-col justify-between gap-2.5 p-3.5"
+                  className="mt-3 flex flex-1 flex-col justify-between gap-1.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK focus-visible:ring-offset-2"
                 >
                   <div className="space-y-1">
-                    <h2 className="line-clamp-2 text-sm font-bold leading-snug text-darkBlueDK transition-colors group-hover:text-pinkDK">
+                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500">
+                      <span className="truncate">{cityLabel}</span>
+                      <span className="shrink-0 tabular-nums">
+                        {formatRoomLong(property.number_of_rooms)} · {formatSurface(property.surface)}
+                        {property.floor_nb !== null
+                          ? ` · ${property.floor_nb === 0 ? "RDC" : `${property.floor_nb}e`}`
+                          : ""}
+                      </span>
+                    </div>
+
+                    <h2 className="line-clamp-1 text-[15px] font-semibold leading-snug tracking-tight text-darkBlueDK transition-colors group-hover:text-pinkDK">
                       {property.webpage_title || property.address}
                     </h2>
+
                     <p className="truncate text-xs text-slate-500">{property.address}</p>
                   </div>
 
-                  <div className="space-y-1.5 border-t border-slate-100 pt-2.5">
-                    <p className="tabular-nums text-sm font-bold text-pinkDK">
-                      {formatCurrency(property.rent)}
-                      <span className="font-normal text-slate-500"> / mois</span>
-                      <span className="mx-1.5 text-slate-300">·</span>
-                      <span className="text-darkBlueDK">{formatSurface(property.surface)}</span>
-                    </p>
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-slate-600">
-                      <span className="whitespace-nowrap">{formatRoomLong(property.number_of_rooms)}</span>
-                      <span className="h-1 w-1 rounded-full bg-slate-300" aria-hidden="true" />
-                      <span className="whitespace-nowrap">{formatFurnished(property.furnished)}</span>
-                      {property.floor_nb !== null && (
-                        <>
-                          <span className="h-1 w-1 rounded-full bg-slate-300" aria-hidden="true" />
-                          <span className="whitespace-nowrap">
-                            {property.floor_nb === 0 ? "RDC" : `${property.floor_nb}e\u00A0étage`}
-                          </span>
-                        </>
-                      )}
-                    </div>
-                  </div>
+                  <p className="pt-1 text-[15px] font-bold tabular-nums text-darkBlueDK">
+                    {formatCurrency(property.rent)}
+                    <span className="text-xs font-normal text-slate-500"> / mois HC</span>
+                    {property.charges ? (
+                      <span className="ml-1.5 text-xs font-normal text-slate-400">
+                        (+ {formatCurrency(property.charges)} ch.)
+                      </span>
+                    ) : null}
+                  </p>
                 </Link>
               </article>
             );

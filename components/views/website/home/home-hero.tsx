@@ -24,17 +24,20 @@ export function HomeHero({}: HomeHeroProps) {
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-darkBlueDK/85 via-darkBlueDK/70 to-darkBlueDK/85"
+        className="absolute inset-0 bg-gradient-to-b from-darkBlueDK/80 via-darkBlueDK/65 to-darkBlueDK/85"
       />
 
       <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-5 py-14 sm:py-16 md:py-20">
         <div className="max-w-3xl text-center">
-          <h1 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-200/90">
+            Immobilier résidentiel &amp; gestion locative en France
+          </p>
+          <h1 className="mt-3 font-serif text-balance text-3xl font-medium tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]">
             Visitez et louez votre logement depuis chez vous.
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-slate-200 sm:text-base md:text-lg">
-            L&apos;agence immobilière 100&nbsp;% digitale pour louer sans stress et piloter votre patrimoine en toute
-            transparence à Paris, Lyon, Bordeaux, Nice et Nantes.
+          <p className="mx-auto mt-4 max-w-2xl text-pretty text-sm leading-relaxed text-stone-200/95 sm:text-base">
+            L&apos;agence immobilière digitale pour louer en toute sérénité et piloter votre patrimoine à Paris, Lyon,
+            Bordeaux, Nice, Nantes et Lille.
           </p>
         </div>
 
@@ -42,7 +45,7 @@ export function HomeHero({}: HomeHeroProps) {
           <HomeHeroCard />
         </div>
 
-        <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-xs font-medium text-slate-100 sm:text-sm">
+        <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-2.5 text-xs font-medium text-stone-100/95 sm:text-sm">
           {TRUST_SIGNALS.map(({ icon: Icon, label }) => (
             <li key={label} className="inline-flex items-center gap-2">
               <Icon className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />

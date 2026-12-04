@@ -1,146 +1,55 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
-import { PlusCircleIcon } from "@heroicons/react/24/solid";
+import { Plus } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 import { PropertyCard } from "@/components/views/properties/property-card";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { OwnerFooterNavigation } from "@/components/views/owner/owner-footer-navigation";
 
 export const PropertiesPage = ({ session, profile, userProperties }) => {
-  const [fetchUserProperties, isUserPropertiesLoading] = usePropertiesStore((state) => [
-    state.fetchUserProperties,
-    state.isUserPropertiesLoading,
-  ]);
-  const [openCreatePropertyModal, setOpenCreatePropertyModal] = useState(false);
-  const [status, setStatus] = useState([
-    {
-      id: "toComplete",
-      name: "À compléter",
-      checked: false,
-    },
-  ]);
-  const [displayStatus, setDisplayStatus] = useState(false);
-
-  function handleStatusChange(e) {
-    setStatus((prev) => {
-      return prev.map((s) => {
-        if (e.target.id === s.id) {
-          return { ...s, checked: !s.checked };
-        } else if (e.target.id === s.id) {
-          return { ...s, checked: !s.checked };
-        } else {
-          return s;
-        }
-      });
-    });
-  }
+  const [fetchUserProperties] = usePropertiesStore((state) => [state.fetchUserProperties]);
 
   useEffect(() => {
     if (!session?.user?.id) {
       return;
     }
-
-    retrieveUserProperties();
-  }, [session]);
-
-  // useEffect(() => {
-  //   console.log("properties", userProperties);
-  // }, [userProperties]);
-
-  async function retrieveUserProperties() {
-    if (!session?.user?.id) {
-      console.warn("No active user");
-      return;
-    }
-
-    fetchUserProperties({ userId: session?.user?.id });
-  }
+    fetchUserProperties({ userId: session.user.id });
+  }, [session, fetchUserProperties]);
 
   return (
-    <div className="p-5 text-blackDK lg:p-10">
-      <header className="mb-8 flex items-center gap-2 font-semibold md:gap-4">
-        <h2 className="text-xl sm:text-2xl md:text-3xl">Information sur mes logements</h2>
-        {/* <Image src={PinkKey} alt="Clef rose icon" className="w-8" /> */}
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
+      <header className="flex flex-col justify-between gap-4 border-b border-stone-200/80 pb-6 sm:flex-row sm:items-end">
+        <div className="space-y-1">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Patrimoine</p>
+          <h1 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK sm:text-3xl">
+            Mes logements sous gestion
+          </h1>
+          <p className="text-sm text-slate-600">
+            Consultez vos biens confiés à DreamKeys, leurs documents officiels et leur statut locatif.
+          </p>
+        </div>
+
+        <Button
+          asChild
+          className="rounded-full bg-darkBlueDK px-5 text-sm font-semibold text-white hover:bg-pinkDK"
+        >
+          <Link href="/user/owner/properties/create/your-property/step-1" className="inline-flex items-center gap-2">
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Confier un nouveau logement</span>
+          </Link>
+        </Button>
       </header>
 
-      <div className="mb-6">
-        <Link className="group flex w-fit items-center gap-2" href="/user/owner/properties/create/your-property/step-1">
-          <PlusCircleIcon className="w-8 text-pinkDK" />
-          <p className="text-left font-semibold transition-colors duration-300 group-hover:text-pinkDK md:text-lg">
-            Confier un logement en location ou gestion à Dreamkeys
-          </p>
-        </Link>
-      </div>
-
-      <div className="grid w-full items-center gap-3 sm:grid-cols-2 sm:gap-8">
-        {/* TODO: Search filter */}
-        {/* <div className="flex items-center border border-gray-500 rounded-full overflow-hidden">
-              <input
-                className="w-full border-none outline-none focus:outline-none"
-                type="text"
-                placeholder="Rechercher par ID, adresse, surface, prix..."
-              />
-              <button className="p-2 h-full">
-                <MagnifyingGlassIcon className="w-6" />
-              </button>
-            </div> */}
-
-        {/* TODO: Filter by property status */}
-        <div className="relative">
-          {/* <button
-                onClick={(e) => setDisplayStatus(!displayStatus)}
-                className={`flex items-center py-2 px-4 border border-dashed border-grayDK rounded-full hover:bg-[#f0faf8] hover:text-greenDK hover:border-greenDK transition duration-300 ease-in-out ${
-                  displayStatus ? "bg-[#f0faf8] text-greenDK border-greenDK" : ""
-                }`}
-              >
-                Statut
-                {displayStatus ? (
-                  <ChevronUpIcon className="ml-1 h-5 w-5" aria-hidden="true" />
-                ) : (
-                  <ChevronDownIcon className="ml-1 h-5 w-5" aria-hidden="true" />
-                )}
-              </button> */}
-          {displayStatus && (
-            <div className="absolute space-y-2 rounded-[8px] bg-white p-4 shadow-shadowDK ">
-              {status.map((flat) => (
-                <div className="flex items-center space-x-2" key={flat.id}>
-                  <input
-                    id={flat.id}
-                    type="checkbox"
-                    checked={flat.checked}
-                    onChange={(e) => handleStatusChange(e)}
-                    style={{ appearance: "none" }}
-                    className="cursor-pointer border-2 border-greenDK p-1 text-greenDK outline-none"
-                  />
-                  <label htmlFor={flat.id}>{flat.name}</label>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-        {/* Filter */}
-        {/* <div className="flex items-center gap-2">
-            <label>Filtrer</label> */}
-
-        {/* TODO implement filter & remake custom div based generic select component for better styling control */}
-        {/* <select className="border-none outline-none focus:outline-none cursor-pointer text-greenDK [&>*]:text-black [&>*]:p-4">
-              <option value="all-user-properties">Tous mes biens</option>
-              <option value="all-user-properties">Tous mes biens</option>
-              <option value="all-user-properties">Tous mes biens</option>
-              <option value="all-user-properties">Tous mes biens</option>
-            </select>
-          </div> */}
-      </div>
-
-      {/* Properties list */}
-      <div className="flex flex-col gap-4 pb-8">
+      <div className="flex flex-col gap-5 pb-8">
         {userProperties?.map((property) => (
           <PropertyCard key={property.property_id} property={property} profile={profile} />
         ))}
       </div>
 
-      <div className="border-t py-10">
+      <div className="border-t border-stone-200/80 py-10">
         <OwnerFooterNavigation />
       </div>
     </div>

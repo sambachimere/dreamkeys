@@ -36,14 +36,7 @@ export function HomePage({ userProfile, featuredProperties }) {
 
       <ApplicationExplaination ownerTabIsActive={ownerTabIsActive} setOwnerTabIsActive={setOwnerTabIsActive} />
 
-      <div id="faq" className="space-y-5 px-5 py-10 md:space-y-10 md:py-20">
-        <div className="pb-5 md:pb-10">
-          <h2 className="text-center text-2xl font-semibold leading-normal text-blackDK md:text-4xl lg:text-5xl">
-            Des questions ? Voici des réponses.
-          </h2>
-        </div>
-        <Faq />
-      </div>
+      <Faq />
 
       <ProvenSuccess />
     </div>
