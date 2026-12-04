@@ -11,7 +11,7 @@ const FAQ_ITEMS = [
     id: "faq-2",
     question: "Comment visiter un logement sur DreamKeys ?",
     answer:
-      "Chaque annonce présente des photos haute définition, des mesures précises (luminosité, isolation acoustique, DPE/GES) et, selon les biens, une visite virtuelle 360° ou vidéo guidée pour vous permettre de candidater en toute confiance.",
+      "Chaque annonce présente 5 photos haute définition, des mesures précises (luminosité, isolation acoustique, DPE/GES) et une visite virtuelle 360° interactive pour vous permettre de candidater en toute confiance.",
   },
   {
     id: "faq-3",
@@ -33,7 +33,7 @@ const FAQ_ITEMS = [
   },
 ];
 
-export function Faq() {
+export function Faq({ defaultOpenId = "faq-1" }: { defaultOpenId?: string }) {
   return (
     <section id="faq" className="border-y border-stone-200/70 bg-[#F7F5F2] px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-4xl space-y-10">
@@ -47,7 +47,7 @@ export function Faq() {
         <Accordion
           type="single"
           collapsible
-          defaultValue="faq-1"
+          defaultValue={defaultOpenId}
           className="w-full divide-y divide-stone-200/80 rounded-2xl border border-stone-200/80 bg-white px-6 shadow-surface sm:px-8"
         >
           {FAQ_ITEMS.map((item) => (

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight, Compass, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
@@ -100,6 +100,8 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
     return parts[parts.length - 1]?.trim() || property.address;
   }, [property.address]);
 
+  const hasVirtualVisit = (property.property_virtual_visits?.length ?? 0) > 0;
+
   return (
     <article className="flex h-full flex-col">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-200/70">
@@ -115,6 +117,12 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
           <Badge className="rounded-full border-0 bg-white/95 px-3 py-1 text-[11px] font-semibold tracking-wide text-darkBlueDK shadow-sm backdrop-blur-sm hover:bg-white">
             {property.is_rented ? "Loué" : formatFurnished(property.furnished)}
           </Badge>
+          {hasVirtualVisit ? (
+            <Badge className="inline-flex items-center gap-1 rounded-full border-0 bg-darkBlueDK/85 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white shadow-sm backdrop-blur-sm hover:bg-darkBlueDK">
+              <Compass className="h-3 w-3" aria-hidden="true" />
+              <span>360°</span>
+            </Badge>
+          ) : null}
         </div>
       </div>
 
@@ -130,7 +138,7 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
             </span>
           </div>
 
-          <h3 className="line-clamp-1 text-base font-semibold tracking-tight text-darkBlueDK transition-colors group-hover:text-pinkDK">
+          <h3 className="line-clamp-2 min-h-[2.65rem] text-base font-semibold leading-snug tracking-tight text-darkBlueDK transition-colors group-hover:text-pinkDK">
             {property.webpage_title || property.address}
           </h3>
         </div>

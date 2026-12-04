@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { Compass, MapPin } from "lucide-react";
 
 import { getPropertyMediaSrc, Properties } from "@/services/client/properties-service";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
@@ -19,12 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { PropertiesSortBy } from "@/types/core/properties/properties-sort-by";
 import { initI18n } from "@/i18n/i18n";
 import { CustomSwiper } from "@/components/ui/custom/custom-swiper";
-import {
-  formatCurrency,
-  formatFurnished,
-  formatRoomLong,
-  formatSurface,
-} from "@/lib/formatters";
+import { formatCurrency, formatFurnished, formatRoomLong, formatSurface } from "@/lib/formatters";
 
 initI18n();
 
@@ -32,9 +27,10 @@ export type AppartementSearchProps = {
   children?: React.ReactNode;
   properties?: Properties["Row"][];
   isLoading?: boolean;
+  onHoverProperty?: (propertyId: number | null) => void;
 };
 
-export function AppartmentList({ properties = [], isLoading = false }: AppartementSearchProps) {
+export function AppartmentList({ properties = [], isLoading = false, onHoverProperty }: AppartementSearchProps) {
   const [sortBy, setSortBy] = useState(PropertiesSortBy.PRICE_ASC);
 
   function _propertiesCompareFn(propertyA: Properties["Row"], propertyB: Properties["Row"]): number {
@@ -64,7 +60,7 @@ export function AppartmentList({ properties = [], isLoading = false }: Apparteme
             <Skeleton className="h-6 w-44 rounded-lg" />
           ) : (
             <h1 className="tabular-nums whitespace-nowrap text-base font-semibold tracking-tight text-darkBlueDK sm:text-lg">
-              {properties.length} {properties.length > 1 ? "logements disponibles" : "logement disponible"}
+              {properties.length} {properties.length > 1 ? "logements sélectionnés" : "logement sélectionné"}
             </h1>
           )}
         </div>
@@ -111,27 +107,47 @@ export function AppartmentList({ properties = [], isLoading = false }: Apparteme
           <MapPin className="h-8 w-8 text-slate-400" aria-hidden="true" />
           <h2 className="mt-3 font-serif text-xl font-medium text-darkBlueDK">Aucun logement dans cette zone</h2>
           <p className="mt-1.5 max-w-sm text-sm text-slate-500">
-            Dézoomez la carte ou ajustez vos filtres pour découvrir nos biens disponibles à Paris, Lyon, Bordeaux, Nice,
-            Nantes et Lille.
+            Dézoomez la carte ou ajustez vos filtres pour découvrir nos biens à Paris, Lyon, Bordeaux, Nice, Nantes et
+            Lille.
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-x-6 gap-y-9 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-6 gap-y-9 pb-14 sm:grid-cols-2 lg:pb-6">
           {[...properties].sort(_propertiesCompareFn).map((property) => {
             const images = (property?.property_photos || []).map((media: PropertyMedia) => getPropertyMediaSrc(media));
             const cityLabel = (property.address || "").split(",").pop()?.trim() || property.address;
+            const detailHref = `/appartements/${property.webpage_slug}`;
+            const hasVirtualVisit = (property.property_virtual_visits?.length ?? 0) > 0;
 
             return (
-              <article key={property.property_id} className="group flex flex-col">
+              <article
+                key={property.property_id}
+                onMouseEnter={() => onHoverProperty?.(property.property_id)}
+                onMouseLeave={() => onHoverProperty?.(null)}
+                className="group flex flex-col"
+              >
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-stone-100">
-                  <CustomSwiper className="aspect-[4/3] h-full w-full" imagesPath={images} />
-                  <Badge className="pointer-events-none absolute left-3 top-3 z-10 rounded-full border-0 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-darkBlueDK shadow-sm backdrop-blur-sm hover:bg-white">
-                    {formatFurnished(property.furnished)}
-                  </Badge>
+                  <CustomSwiper
+                    className="aspect-[4/3] h-full w-full"
+                    imagesPath={images}
+                    alt={property.webpage_title || property.address}
+                    href={detailHref}
+                  />
+                  <div className="pointer-events-none absolute left-3 top-3 z-10 flex items-center gap-1.5">
+                    <Badge className="rounded-full border-0 bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-darkBlueDK shadow-sm backdrop-blur-sm hover:bg-white">
+                      {property.is_rented ? "Loué" : formatFurnished(property.furnished)}
+                    </Badge>
+                    {hasVirtualVisit ? (
+                      <Badge className="inline-flex items-center gap-1 rounded-full border-0 bg-darkBlueDK/85 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm hover:bg-darkBlueDK">
+                        <Compass className="h-3 w-3" aria-hidden="true" />
+                        <span>360°</span>
+                      </Badge>
+                    ) : null}
+                  </div>
                 </div>
 
                 <Link
-                  href={`/appartements/${property.webpage_slug}`}
+                  href={detailHref}
                   className="mt-3 flex flex-1 flex-col justify-between gap-1.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK focus-visible:ring-offset-2"
                 >
                   <div className="space-y-1">
@@ -145,7 +161,7 @@ export function AppartmentList({ properties = [], isLoading = false }: Apparteme
                       </span>
                     </div>
 
-                    <h2 className="line-clamp-1 text-[15px] font-semibold leading-snug tracking-tight text-darkBlueDK transition-colors group-hover:text-pinkDK">
+                    <h2 className="line-clamp-2 text-[15px] font-semibold leading-snug tracking-tight text-darkBlueDK transition-colors group-hover:text-pinkDK">
                       {property.webpage_title || property.address}
                     </h2>
 

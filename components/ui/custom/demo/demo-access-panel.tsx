@@ -96,7 +96,7 @@ export function DemoAccessPanel() {
                     {label}{" "}
                     <span className="font-normal text-slate-500">· {persona}</span>
                   </p>
-                  <p className="truncate text-xs text-slate-500">{description}</p>
+                  <p className="text-xs leading-snug text-slate-500">{description}</p>
                 </div>
               </div>
               {isLoading ? (

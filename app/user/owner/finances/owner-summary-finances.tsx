@@ -56,35 +56,33 @@ export function OwnerSummaryFinances({ user }: Props) {
   });
 
   useEffect(() => {
-    if (!user) {
+    if (!user?.id) {
       return;
     }
 
     initalLoad();
     retrieveOwnerProperties();
-    // retrieveOwnerProfitsByPeriod(2023, 1, 2023, 5, user.id);
-  }, [user]);
+  }, [user?.id]);
 
   useEffect(() => {
-    // console.log("date:", date);
+    if (!user?.id) {
+      return;
+    }
     const startDate = date?.from?.toISOString().split("T")[0];
     const endDate = date?.to?.toISOString().split("T")[0];
 
     const fetchData = async () => {
-      const data = await fetchUserMonthlyProfitsByPeriod({
+      await fetchUserMonthlyProfitsByPeriod({
         userId: user.id,
         startDate: startDate,
         endDate: endDate,
       });
     };
     fetchData().catch(console.error);
-  }, [date]);
-
-  useEffect(() => {
-    console.log("userMonthlyProfitsByPeriod: ", userMonthlyProfitsByPeriod);
-  }, [userMonthlyProfitsByPeriod]);
+  }, [date, user?.id]);
 
   async function initalLoad() {
+    if (!user?.id) return;
     const startDate = date?.from?.toISOString().split("T")[0];
     const endDate = date?.to?.toISOString().split("T")[0];
     await fetchUserMonthlyProfitsByPeriod({
@@ -95,9 +93,10 @@ export function OwnerSummaryFinances({ user }: Props) {
   }
 
   async function retrieveOwnerProperties() {
+    if (!user?.id) return;
     const _properties = await getUserProperties({ userId: user.id });
     if (!_properties) {
-      return console.warn("No property retrieved");
+      return;
     }
     setProperties(_properties);
   }
@@ -222,10 +221,8 @@ function PropertySummaryFinances({ property }) {
       ownerId: property.owner_id,
     })) as any;
 
-    console.log("PropertySummaryFinances -> validated application", _validateApplication);
-
     if (!_validateApplication) {
-      return console.warn("No validated application retrieved");
+      return;
     }
 
     const _paymentsByPeriod = await getPaymentsByApplicationIdByPeriod({
@@ -234,11 +231,7 @@ function PropertySummaryFinances({ property }) {
       endDate: _validateApplication?.application_rental_end_date || new Date().toISOString(),
     });
 
-    // console.log("PropertySummaryFinances -> payments by period", _paymentsByPeriod);
     const groupedPaymentsWithTotals = groupPaymentsByMonthAndYear(_paymentsByPeriod);
-    console.log("groupedPaymentsWithTotals: ", groupedPaymentsWithTotals);
-
-    // console.log(groupedPayments);
 
     setValidatedApplication(_validateApplication);
     setGroupedPayments(groupedPaymentsWithTotals);
@@ -312,32 +305,32 @@ function PropertySummaryFinances({ property }) {
         return (
           <StatusCard
             monthlyPaymentsStatus={monthlyPaymentsStatus}
-            statusBadgeStyle={"bg-greenDK text-white"}
-            noteDotStyle={"bg-greenDK"}
+            statusBadgeStyle={"bg-emerald-600 text-white"}
+            noteDotStyle={"bg-emerald-600"}
           />
         );
       case PaymentStatus.CALL:
         return (
           <StatusCard
             monthlyPaymentsStatus={monthlyPaymentsStatus}
-            statusBadgeStyle={"bg-blue-500 text-white"}
-            noteDotStyle={"bg-blue-500"}
+            statusBadgeStyle={"bg-blue-600 text-white"}
+            noteDotStyle={"bg-blue-600"}
           />
         );
       case PaymentStatus.FIRST_RECOVERY:
         return (
           <StatusCard
             monthlyPaymentsStatus={monthlyPaymentsStatus}
-            statusBadgeStyle={"bg-blue-500 text-white"}
-            noteDotStyle={"bg-blue-500"}
+            statusBadgeStyle={"bg-amber-600 text-white"}
+            noteDotStyle={"bg-amber-600"}
           />
         );
       default:
         return (
           <StatusCard
-            monthlyPaymentsStatus={{ status: "Aucuns", note: "Aucunes transactions effectuées à ce jour." }}
-            statusBadgeStyle={"bg-yellowDK"}
-            noteDotStyle={"bg-yellowDK"}
+            monthlyPaymentsStatus={{ status: "À jour", note: "Aucune opération en attente sur la période." }}
+            statusBadgeStyle={"bg-slate-100 text-darkBlueDK"}
+            noteDotStyle={"bg-slate-400"}
           />
         );
     }
@@ -345,11 +338,11 @@ function PropertySummaryFinances({ property }) {
 
   return (
     <div
-      className={`h-full rounded-[16px] border bg-cardLightGrayDK ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}
+      className={`h-full rounded-2xl border border-slate-200/80 bg-white shadow-surface ${property?.gainsByPropertyByPeriod?.length > 0 ? "pb-7" : ""}`}
     >
       <div
         className={`flex flex-col items-center justify-between lg:flex-row xl:h-[255px] ${
-          property?.gainsByPropertyByPeriod?.length > 0 ? "border-b" : ""
+          property?.gainsByPropertyByPeriod?.length > 0 ? "border-b border-slate-100" : ""
         }`}
       >
         <Link
@@ -369,10 +362,10 @@ function PropertySummaryFinances({ property }) {
                 alt={property?.property_medias?.[0]?.description || property.webpage_title || property.address}
                 width={320}
                 height={208}
-                className="h-44 w-full rounded-2xl object-cover object-center sm:h-48 sm:w-1/2 md:w-1/3 lg:min-w-[220px]"
+                className="h-44 w-full rounded-xl object-cover object-center sm:h-48 sm:w-1/2 md:w-1/3 lg:min-w-[220px]"
               />
             ) : (
-              <div className="flex h-44 w-full flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center text-slate-600 sm:h-48 sm:w-1/2 md:w-1/3 lg:min-w-[220px]">
+              <div className="flex h-44 w-full flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-6 text-center text-slate-600 sm:h-48 sm:w-1/2 md:w-1/3 lg:min-w-[220px]">
                 <Cog6ToothIcon className="h-8 w-8 shrink-0 text-slate-400" aria-hidden="true" />
                 <h3 className="text-sm font-medium md:text-base">Annonce en cours de création par DreamKeys</h3>
               </div>
@@ -405,90 +398,78 @@ function PropertySummaryFinances({ property }) {
           {displayMonthlyPaymentsStatus(property?.monthly_payment_status)}
         </div>
       </div>
-      {/* {property?.gainsByPropertyByPeriod?.length > 0 ? ( */}
       {groupedPayments?.length > 0 ? (
-        <div>
-          <div className="flex flex-col items-start gap-2 p-7 text-lg sm:flex-row sm:items-center sm:text-2xl">
-            <h3 className="">Location</h3>
-            <p className="text-greenDK underline">
+        <div className="border-t border-slate-100">
+          <div className="flex flex-col items-start gap-2 p-6 text-base sm:flex-row sm:items-center sm:text-lg">
+            <h3 className="font-semibold text-darkBlueDK">Location</h3>
+            <p className="font-medium text-emerald-700 tabular-nums">
               du {formatDate(validatedApplication?.application_rental_start_date)} au{" "}
               {validatedApplication?.application_rental_end_date
                 ? formatDate(validatedApplication?.application_rental_end_date)
                 : formatDate(Date.now())}
             </p>
-
-            {/* TODO: */}
-            {/* <Comboboxes data={locationsPeriod} width="w-[295px]" /> */}
           </div>
 
-          <div className="h-full gap-4 px-5 text-center">
-            {/* <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-lg sm:text-xl  justify-center mb-4">
-                <p className="font-semibold">Paiements effectués par</p>
-                <Comboboxes data={tenantsNames} width="w-[230px]" />
-              </div> */}
-
+          <div className="h-full gap-4 px-5 pb-5 text-center">
             <div className="flex flex-col justify-center sm:flex-row sm:gap-3">
               <div className="flex w-full overflow-x-auto">
                 {groupedPayments?.map((payments, i) => (
                   <div key={`gainsByPropertyByMonth-${i}`} className="flex flex-col items-center gap-1">
-                    {/* <div key={`gainsByPropertyByMonth-${i}`}> */}
                     {payments.payments
                       ?.sort((a, b) => paymentTypeOrder[a.payment_type] - paymentTypeOrder[b.payment_type])
                       .map((payment) => (
                         <div
-                          key={`${payment.payment_id}-${i}}`}
-                          className={`${payment.jsxInfos.color} ${payment.jsxInfos.textColor} flex w-52 items-center justify-center p-3 text-center`}
+                          key={`${payment.payment_id}-${i}`}
+                          className={`${payment.jsxInfos?.color || "bg-slate-200"} ${payment.jsxInfos?.textColor || "text-darkBlueDK"} flex w-52 items-center justify-center rounded-md p-3 text-center tabular-nums`}
                           style={{
-                            height: `${Math.round((payment.payment_amount / payments.totalAmount) * 100)}%`,
+                            height: `${payments.totalAmount ? Math.round((payment.payment_amount / payments.totalAmount) * 100) : 100}%`,
                           }}
                         >
-                          <div key={payment.payment_amount}>
-                            <p>{payment.payment_amount}€</p>
-                          </div>
+                          <p className="text-sm font-medium">{formatCurrency(payment.payment_amount)}</p>
                         </div>
                       ))}
-                    <div className="mx-2 my-1 w-52 text-center text-grayDK">
+                    <div className="mx-2 my-1 w-52 text-center text-xs font-medium text-slate-500">
                       <p>{formatYearMonth(payments.yearMonth)}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-5 flex w-fit flex-col gap-1 sm:mt-0">
-                {Object.entries(paymentTypeOrder).map(([paymentType, order]) => (
+              <div className="mt-5 flex w-fit flex-col gap-1.5 text-left text-xs text-slate-600 sm:mt-0">
+                {Object.entries(paymentTypeOrder).map(([paymentType]) => (
                   <div key={paymentType} className="flex items-center gap-2">
-                    <div className={`h-5 w-7 ${paymentTypesColors[paymentType]} rounded-[2px]`} />
+                    <div className={`h-4 w-6 shrink-0 ${paymentTypesColors[paymentType]} rounded`} />
                     <p className="sm:whitespace-nowrap">{paymentType}</p>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div
-              // onClick={handleDisplayPaymentsDetailsByProperty}
+            <button
+              type="button"
               onClick={() => setShowPaymentsDetails(!showPaymentsDetails)}
-              className="flex cursor-pointer items-center justify-center space-x-1 py-5"
+              className="mx-auto flex items-center justify-center gap-1.5 py-5 text-sm font-medium text-darkBlueDK transition-colors hover:text-pinkDK"
             >
-              <h3 className="underline">Afficher le détail des versements</h3>
-              {/* {property.displayPaymentsDetails ? ( */}
+              <span className="underline underline-offset-4">
+                {showPaymentsDetails ? "Masquer le détail des versements" : "Afficher le détail des versements"}
+              </span>
               {showPaymentsDetails ? (
-                <ChevronUpIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <ChevronUpIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
               ) : (
-                <ChevronDownIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <ChevronDownIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
               )}
-            </div>
+            </button>
 
-            {/* {property.displayPaymentsDetails ? ( */}
             {showPaymentsDetails ? (
-              <div className="">
+              <div className="overflow-x-auto rounded-xl border border-slate-200/80 text-left">
                 <Table>
-                  <TableHeader className="text-md bg-gray-200">
-                    <TableRow className="hover:bg-gray-200">
-                      <TableHead className="text-center font-semibold text-[#646464]">Date</TableHead>
-                      <TableHead className="text-center font-semibold text-[#646464]">Montant</TableHead>
-                      <TableHead className="text-center font-semibold text-[#646464]">Compte bénéficiaire</TableHead>
-                      <TableHead className="text-center font-semibold text-[#646464]">Type</TableHead>
-                      <TableHead className="text-center font-semibold text-[#646464]">Note</TableHead>
+                  <TableHeader className="bg-slate-50">
+                    <TableRow className="hover:bg-slate-50">
+                      <TableHead className="font-semibold text-slate-600">Date</TableHead>
+                      <TableHead className="font-semibold text-slate-600">Montant</TableHead>
+                      <TableHead className="font-semibold text-slate-600">Compte bénéficiaire</TableHead>
+                      <TableHead className="font-semibold text-slate-600">Type</TableHead>
+                      <TableHead className="font-semibold text-slate-600">Note</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -496,45 +477,21 @@ function PropertySummaryFinances({ property }) {
                       ?.flatMap((group) => group.payments)
                       .sort((a, b) => new Date(b.payment_date).getTime() - new Date(a.payment_date).getTime())
                       .map((payment, i) => (
-                        <TableRow className="hover:bg-gray-50" key={`${payment.payment_id}-${i}`}>
-                          <TableCell className="font-semibold">{formatDate(payment.payment_date)}</TableCell>
-                          <TableCell>{payment.payment_amount}€</TableCell>
-                          <TableCell>{payment.payment_beneficiary_account?.account_owner}</TableCell>
-                          <TableCell>{payment.payment_type}</TableCell>
-                          <TableCell>{payment.payment_note}</TableCell>
+                        <TableRow className="hover:bg-slate-50/70" key={`${payment.payment_id}-${i}`}>
+                          <TableCell className="font-medium tabular-nums text-darkBlueDK">
+                            {formatDate(payment.payment_date)}
+                          </TableCell>
+                          <TableCell className="font-semibold tabular-nums text-darkBlueDK">
+                            {formatCurrency(payment.payment_amount)}
+                          </TableCell>
+                          <TableCell className="text-slate-600">
+                            {payment.payment_beneficiary_account?.account_owner || "—"}
+                          </TableCell>
+                          <TableCell className="text-slate-600">{payment.payment_type}</TableCell>
+                          <TableCell className="text-slate-500">{payment.payment_note || "—"}</TableCell>
                         </TableRow>
                       ))}
                   </TableBody>
-
-                  {/* <TableBody>
-                      {groupedPayments?.map((payments, i) =>
-                        payments.payments.map((payment) => (
-                          <TableRow className="hover:bg-gray-50" key={`${payment.payment_id}-${i}}`}>
-                            <TableCell className="font-semibold">{formatDate(payment.payment_date)}</TableCell>
-                            <TableCell>{payment.payment_amount}€</TableCell>
-                            <TableCell>{payment.payment_beneficiary_account?.account_owner}</TableCell>
-                            <TableCell>{payment.payment_type}</TableCell>
-                            <TableCell>{payment.payment_note}</TableCell>
-                          </TableRow>
-                        ))
-                      )}
-                    </TableBody> */}
-                  {/* <TableBody>
-                      {property?.gainsByPropertyByPeriod
-                        ?.slice(0)
-                        .reverse()
-                        .map((gainsByPropertyByMonth, i) =>
-                          gainsByPropertyByMonth?.map((gainByPropertyByMonth) => (
-                            <TableRow className="hover:bg-gray-50" key={`${gainByPropertyByMonth.payment_id}-${i}}`}>
-                              <TableCell className="font-semibold">{gainByPropertyByMonth.formattedDate}</TableCell>
-                              <TableCell>{gainByPropertyByMonth.amount}€</TableCell>
-                              <TableCell>{gainByPropertyByMonth.beneficiary_account?.account_owner}€</TableCell>
-                              <TableCell>{gainByPropertyByMonth.type.name}</TableCell>
-                              <TableCell>{gainByPropertyByMonth.note}</TableCell>
-                            </TableRow>
-                          ))
-                        )}
-                    </TableBody> */}
                 </Table>
               </div>
             ) : null}

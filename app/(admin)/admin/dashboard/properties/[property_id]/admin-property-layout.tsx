@@ -1,132 +1,104 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { toast } from "react-hot-toast";
+import { Archive, ChevronRight } from "lucide-react";
 
-import { ChevronRightIcon } from "@heroicons/react/20/solid";
-import { ArchiveBoxIcon } from "@heroicons/react/24/outline";
-
+import { Button } from "@/components/ui/button";
+import { formatCurrency, formatFurnished, formatRoomShort, formatSurface } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 import { deleteProperties } from "@/services/client/properties-service";
 
 export const AdminPropertyLayout = ({ children, property }) => {
   const pathname = usePathname();
-  // const numberOfProperties = properties?.length;
+  const router = useRouter();
+  const propertyId = property?.property_id;
 
-  function displayNumberOfRooms() {
-    return property?.number_of_rooms > 1 ? `T${property?.number_of_rooms}` : `Studio`;
+  if (!property || !propertyId) {
+    return null;
   }
 
   async function handleDeleteProperty() {
-    const response = confirm("Êtes-vous sûr de vouloir supprimer ce bien ?");
-
+    const response = confirm("Êtes-vous sûr de vouloir archiver ce bien ?");
     if (!response) {
       return;
     }
 
-    if (!property) return;
     try {
-      await deleteProperties({ propertyId: property.property_id });
-      toast.success("Le bien a bien été supprimé");
+      await deleteProperties({ propertyId });
+      toast.success("Le bien a bien été archivé");
+      router.push("/admin/dashboard/properties");
     } catch (error) {
       console.error(error);
-      toast.error("Une erreur est survenue lors de la suppression du bien");
+      toast.error("Une erreur est survenue lors de l'archivage du bien");
     }
   }
 
-  return (
-    <div className="m-4">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="text-2xl md:text-3xl">Détails de la propriété</h2>
+  const tabs = [
+    { href: `/admin/dashboard/properties/${propertyId}`, label: "Général" },
+    { href: `/admin/dashboard/properties/${propertyId}/supporting-documents`, label: "Justificatifs" },
+    { href: `/admin/dashboard/properties/${propertyId}/webpage`, label: "Page internet" },
+    { href: `/admin/dashboard/properties/${propertyId}/finances`, label: "Finances" },
+    { href: `/admin/dashboard/properties/${propertyId}/documents`, label: "Documents" },
+  ];
 
-        <div className="flex items-center gap-8">
-          <button
-            onClick={() => handleDeleteProperty()}
-            className="flex items-center gap-2 border border-red-500 px-3 py-2 font-semibold hover:text-red-500"
-          >
-            <ArchiveBoxIcon className="w-7" />
-            <p className="">Archiver la propriété</p>
-          </button>
+  return (
+    <div className="p-4 sm:p-6">
+      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+            Administration · Détails de la propriété
+          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-1.5">
+            <Link
+              href="/admin/dashboard/properties"
+              className="text-sm font-medium text-slate-500 transition-colors hover:text-darkBlueDK sm:text-base"
+            >
+              Toutes les propriétés
+            </Link>
+            <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            <h1 className="font-serif text-xl font-medium tracking-tight text-darkBlueDK sm:text-2xl">
+              {property.address}
+            </h1>
+          </div>
+          <p className="mt-1 text-sm text-slate-600 tabular-nums sm:text-base">
+            {formatSurface(property.surface)} · {formatRoomShort(property.number_of_rooms)} ·{" "}
+            {formatFurnished(property.furnished)} · {formatCurrency(property.rent)} / mois
+          </p>
         </div>
+
+        <Button
+          type="button"
+          variant="outline"
+          onClick={handleDeleteProperty}
+          className="w-fit rounded-full border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+        >
+          <Archive className="mr-2 h-4 w-4" aria-hidden="true" />
+          Archiver la propriété
+        </Button>
       </header>
 
-      <div className="flex flex-col items-center justify-between md:flex-row">
-        <div>
-          <div className="flex flex-wrap items-center py-3">
-            <Link href="/admin/dashboard/properties">
-              <p className="text-md text-[#24b47e] underline sm:text-2xl">Toutes les propriétés</p>
+      <nav aria-label="Onglets de la propriété" className="my-6 flex overflow-x-auto border-b border-slate-200">
+        {tabs.map((tab) => {
+          const isActive = pathname === tab.href;
+          return (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              className={cn(
+                "whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition-colors sm:px-5",
+                isActive
+                  ? "border-pinkDK text-pinkDK"
+                  : "border-transparent text-slate-600 hover:border-slate-300 hover:text-darkBlueDK",
+              )}
+            >
+              {tab.label}
             </Link>
-            <ChevronRightIcon className="h-7 w-7 text-[#24b47e]" />
+          );
+        })}
+      </nav>
 
-            <h2 className="text-md text-greenDK sm:text-2xl">{property?.address}</h2>
-          </div>
-          <h3 className="tex-md sm:text-xl">
-            {property?.surface} m² - {displayNumberOfRooms()} - {property?.furnished ? "Meublé" : "Non meublé"} -{" "}
-            {property?.rent}€ / mois
-          </h3>
-        </div>
-      </div>
-
-      <div className="py-4">
-        <div className="flex border-b">
-          <Link
-            href={`/admin/dashboard/properties/${property?.property_id}`}
-            className={cn(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
-              pathname === `/admin/dashboard/properties/${property.property_id}`
-                ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200",
-            )}
-          >
-            Général
-          </Link>
-          <Link
-            href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`}
-            className={cn(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
-              pathname === `/admin/dashboard/properties/${property.property_id}/supporting-documents`
-                ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200",
-            )}
-          >
-            Justificatifs
-          </Link>
-          <Link
-            href={`/admin/dashboard/properties/${property.property_id}/webpage`}
-            className={cn(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
-              pathname === `/admin/dashboard/properties/${property.property_id}/webpage`
-                ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200",
-            )}
-          >
-            Page internet
-          </Link>
-          <Link
-            href={`/admin/dashboard/properties/${property.property_id}/finances`}
-            className={cn(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
-              pathname === `/admin/dashboard/properties/${property.property_id}/finances`
-                ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200",
-            )}
-          >
-            Finances
-          </Link>
-          <Link
-            href={`/admin/dashboard/properties/${property.property_id}/documents`}
-            className={cn(
-              "border-b px-2 py-2 text-sm transition-colors duration-300 sm:px-4 sm:text-lg",
-              pathname === `/admin/dashboard/properties/${property.property_id}/documents`
-                ? "border-greenDK text-greenDK"
-                : "border-transparent hover:border-gray-200",
-            )}
-          >
-            Documents
-          </Link>
-        </div>
-      </div>
       {children}
     </div>
   );

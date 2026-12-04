@@ -923,9 +923,9 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
         </button>
 
         {!showUpdateInterventionCause ? (
-          <div className="">
-            {intervention.cause.split("\n").map((line, i) => (
-              <p key={i} className="text-gray-500">
+          <div className="space-y-1">
+            {(intervention.cause || "Aucune description renseignée.").split("\n").map((line, i) => (
+              <p key={i} className="text-sm text-slate-600">
                 {line}
               </p>
             ))}
@@ -933,11 +933,11 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
         ) : (
           <div className="flex w-full flex-col gap-4">
             <textarea
-              className="w-full"
+              className="w-full rounded-xl border border-slate-200 p-3 text-sm"
               name="intervention_cause_update"
               id="intervention_cause_update"
-              rows={intervention.cause.split("\n").length}
-              value={tmpInterventionCause || intervention.cause}
+              rows={(intervention.cause || "").split("\n").length || 3}
+              value={tmpInterventionCause || intervention.cause || ""}
               onChange={(e) => setTmpInterventionCause(e.target.value)}
             />
 
@@ -1426,9 +1426,9 @@ export const TenantInterventionDetailsPage = ({ interventionId, session, interve
         </div>
       )} */}
 
-      <div className="flex flex-col gap-4 rounded-xl border border-black bg-lightGrayDK p-6">
-        <header className="">
-          <h3 className="text-xl font-semibold">Visuels de l'incidents</h3>
+      <div className="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-surface">
+        <header>
+          <h3 className="text-lg font-semibold text-darkBlueDK">Visuels de l&apos;incident</h3>
         </header>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">

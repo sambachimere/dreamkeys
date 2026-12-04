@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { Star } from "lucide-react";
+import { BadgeCheck, Star } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -7,26 +6,29 @@ const REVIEWS = [
   {
     headline: "Un appartement fidèle en tout point à l'annonce.",
     quote:
-      "Contrairement aux agences classiques où les photos grand angle masquent souvent les défauts, tout était transparent dès le début : mesures précises, DPE détaillé et signature du bail en ligne en moins de 48\u00A0heures.",
+      "Contrairement aux agences classiques où les photos grand angle masquent souvent les défauts, tout était transparent dès le début : visite 360°, DPE détaillé et signature du bail en ligne en moins de 48\u00A0heures.",
     author: "Justine M.",
+    initials: "JM",
     role: "Locataire · Paris 11e",
-    avatar: "/images/avatars/avatar-1.webp",
+    tone: "bg-[#172D45] text-white",
   },
   {
     headline: "Mon T3 lyonnais loué en 9\u00A0jours sans paperasse.",
     quote:
       "J'ai pu comparer des dossiers complets et vérifiés directement depuis mon espace propriétaire. Les loyers sont suivis mois par mois et les interventions techniques sont validées en un clic.",
     author: "Claire M.",
+    initials: "CM",
     role: "Propriétaire bailleur · Lyon 4e",
-    avatar: "/images/avatars/avatar-2.webp",
+    tone: "bg-[#F7F5F2] text-darkBlueDK ring-1 ring-stone-200",
   },
   {
     headline: "Une gestion locative claire et sans frais cachés.",
     quote:
       "Pour notre SCI familiale à Nantes et Lille, disposer d'un récapitulatif financier exportable et de quittances automatiques nous fait gagner plusieurs heures chaque mois. L'équipe est toujours réactive.",
     author: "Antoine L.",
+    initials: "AL",
     role: "Propriétaire SCI · Nantes & Lille",
-    avatar: "/images/avatars/avatar-4.webp",
+    tone: "bg-stone-800 text-stone-50",
   },
 ];
 
@@ -53,10 +55,16 @@ export function CustomerReview({}: CustomerReviewProps) {
             >
               <CardContent className="flex h-full flex-col justify-between gap-6 p-7">
                 <div className="space-y-4">
-                  <div className="flex items-center gap-1 text-emerald-600" aria-label="Note de 5 sur 5">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-4 w-4 fill-current" aria-hidden="true" />
-                    ))}
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-0.5 text-amber-500" aria-label="Note de 5 sur 5">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400">
+                      <BadgeCheck className="h-3.5 w-3.5 text-darkBlueDK/60" aria-hidden="true" />
+                      <span>Avis vérifié</span>
+                    </span>
                   </div>
 
                   <h3 className="font-serif text-xl font-medium leading-snug text-darkBlueDK">
@@ -67,16 +75,15 @@ export function CustomerReview({}: CustomerReviewProps) {
                 </div>
 
                 <div className="flex items-center gap-3.5 border-t border-stone-100 pt-5">
-                  <Image
-                    src={review.avatar}
-                    alt={review.author}
-                    width={40}
-                    height={40}
-                    className="h-10 w-10 rounded-full object-cover ring-2 ring-[#F7F5F2]"
-                  />
-                  <div>
-                    <p className="text-sm font-semibold text-darkBlueDK">{review.author}</p>
-                    <p className="text-xs text-slate-500">{review.role}</p>
+                  <div
+                    aria-hidden="true"
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-serif text-sm font-medium tracking-wide ${review.tone}`}
+                  >
+                    {review.initials}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-darkBlueDK">{review.author}</p>
+                    <p className="truncate text-xs text-slate-500">{review.role}</p>
                   </div>
                 </div>
               </CardContent>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, Globe, KeyRound, Loader2, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Building2, ChevronLeft, ChevronRight, Globe, KeyRound, Loader2, ShieldCheck, Sparkles, X } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
@@ -22,6 +22,7 @@ export function DemoRoleSwitcher() {
   const pathname = usePathname();
   const [activeRole, setActiveRole] = useState<DemoRole | null>(null);
   const [switchingRole, setSwitchingRole] = useState<DemoRole | null>(null);
+  const [collapsed, setCollapsed] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
@@ -36,18 +37,25 @@ export function DemoRoleSwitcher() {
     let mounted = true;
     const supabase = createClient();
 
-    supabase.auth.getUser().then(({ data }) => {
+    function syncEmail(email?: string | null) {
       if (!mounted) return;
-      const email = data?.user?.email?.toLowerCase();
-      if (email && email in DEMO_EMAILS) {
-        setActiveRole(DEMO_EMAILS[email]);
+      const lower = email?.toLowerCase();
+      if (lower && lower in DEMO_EMAILS) {
+        setActiveRole(DEMO_EMAILS[lower]);
       } else {
         setActiveRole(null);
       }
+    }
+
+    supabase.auth.getUser().then(({ data }) => syncEmail(data?.user?.email));
+
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      syncEmail(session?.user?.email);
     });
 
     return () => {
       mounted = false;
+      sub?.subscription?.unsubscribe();
     };
   }, [pathname]);
 
@@ -82,15 +90,37 @@ export function DemoRoleSwitcher() {
     return null;
   }
 
+  if (collapsed) {
+    return (
+      <aside aria-label="Ouvrir la barre de démonstration" className="fixed bottom-4 left-4 z-50 hidden sm:flex">
+        <button
+          type="button"
+          onClick={() => setCollapsed(false)}
+          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-darkBlueDK/95 px-3 py-2 text-xs font-semibold text-white shadow-elevated backdrop-blur-md transition-colors hover:bg-darkBlueDK focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pinkDK"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+          <span>Démo</span>
+          <ChevronRight className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
+        </button>
+      </aside>
+    );
+  }
+
   return (
     <aside
       aria-label="Barre de navigation démo"
-      className="fixed bottom-4 right-4 z-50 hidden items-center gap-1 rounded-full border border-white/15 bg-darkBlueDK/95 p-1.5 text-xs text-white shadow-elevated backdrop-blur-md sm:flex"
+      className="fixed bottom-4 left-4 z-50 hidden items-center gap-1 rounded-full border border-white/15 bg-darkBlueDK/95 p-1.5 text-xs text-white shadow-elevated backdrop-blur-md sm:flex"
     >
-      <span className="inline-flex items-center gap-1.5 px-2.5 font-semibold text-emerald-300">
+      <button
+        type="button"
+        onClick={() => setCollapsed(true)}
+        aria-label="Réduire la barre de démonstration"
+        className="inline-flex items-center gap-1 rounded-full px-2 py-1 font-semibold text-emerald-300 transition-colors hover:bg-white/10"
+      >
         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
         <span>Démo</span>
-      </span>
+        <ChevronLeft className="h-3 w-3 text-slate-400" aria-hidden="true" />
+      </button>
 
       <Link
         href="/"

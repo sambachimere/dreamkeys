@@ -252,7 +252,12 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                         <Fragment key={tenant.tenant_id}>
                           <tr className="transition-colors hover:bg-slate-50/60">
                             <td className="px-5 py-4 font-medium text-darkBlueDK">
-                              {tenant.tenant_type ? t("_TenantTypes_" + tenant.tenant_type) : "Locataire"}
+                              <span className="inline-flex items-center gap-1.5">
+                                <span className="font-semibold">Locataire</span>
+                                <span className="text-xs text-slate-400">
+                                  · {tenant.tenant_type ? t("_TenantTypes_" + tenant.tenant_type) : "Titulaire"}
+                                </span>
+                              </span>
                             </td>
                             <td className="px-5 py-4 text-slate-700">
                               {tenant.firstname && tenant.lastname ? `${tenant.firstname} ${tenant.lastname}` : "—"}
@@ -302,9 +307,15 @@ export const TenantHomePage = ({ tenantFile, tenants, userProfile, applications 
                                   className="bg-slate-50/30 transition-colors hover:bg-slate-50/80"
                                 >
                                   <td className="px-5 py-4 font-medium text-slate-700">
-                                    {guarantor.guarantor_type
-                                      ? t("_GuarantorTypes_" + guarantor.guarantor_type)
-                                      : "Garant"}
+                                    <span className="inline-flex items-center gap-1.5">
+                                      <span className="font-semibold text-darkBlueDK">Garant</span>
+                                      <span className="text-xs text-slate-400">
+                                        ·{" "}
+                                        {guarantor.guarantor_type
+                                          ? t("_GuarantorTypes_" + guarantor.guarantor_type)
+                                          : "Caution"}
+                                      </span>
+                                    </span>
                                   </td>
                                   <td className="px-5 py-4 text-slate-700">
                                     {guarantor.firstname && guarantor.lastname

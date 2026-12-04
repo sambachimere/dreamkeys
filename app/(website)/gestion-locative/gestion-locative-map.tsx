@@ -21,13 +21,14 @@ export default function GestionLocativeMap() {
   const lookupPosition = useAppartmentsMapStore((state) => state.lookupPosition);
 
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
+    const container = containerRef.current;
+    if (!container || mapRef.current) return;
 
     const map = new maplibregl.Map({
-      container: containerRef.current,
+      container,
       style: MAP_STYLE_URL,
-      center: [2.3522, 46.603354],
-      zoom: 5.0,
+      center: [2.45, 47.0],
+      zoom: 4.85,
       scrollZoom: false,
       attributionControl: { compact: true },
     });
@@ -35,20 +36,38 @@ export default function GestionLocativeMap() {
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
     DEMO_CITIES.forEach((city) => {
-      const el = document.createElement("div");
-      el.className =
-        "tabular-nums rounded-full border border-slate-900/10 bg-white/95 px-2.5 py-1 text-xs font-semibold text-darkBlueDK shadow-[0_2px_10px_rgba(15,23,42,0.16)] backdrop-blur-sm";
-      el.innerHTML = `<span>${city.name}</span> <span style="color:#FF385D;font-weight:700;margin-left:3px;">${city.rent}</span>`;
-      new maplibregl.Marker({ element: el, anchor: "center" }).setLngLat([city.lng, city.lat]).addTo(map);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `${city.name} — loyer observé ${city.rent}`);
+      btn.className =
+        "tabular-nums cursor-pointer rounded-full border border-stone-900/10 bg-white/95 px-2.5 py-1 text-xs font-semibold text-darkBlueDK shadow-[0_2px_10px_rgba(15,23,42,0.16)] backdrop-blur-sm transition-[transform,background-color,color] hover:scale-105 hover:bg-darkBlueDK hover:text-white";
+      btn.innerHTML = `<span>${city.name}</span> <span style="color:#FA0751;font-weight:700;margin-left:3px;">${city.rent}</span>`;
+      btn.addEventListener("click", () => {
+        map.flyTo({ center: [city.lng, city.lat], zoom: 11.5, duration: 700 });
+      });
+      new maplibregl.Marker({ element: btn, anchor: "center" }).setLngLat([city.lng, city.lat]).addTo(map);
     });
 
-    map.on("load", () => {
-      map.resize();
-    });
+    const handleResize = () => {
+      try {
+        map.resize();
+      } catch {
+        // ignore if destroyed
+      }
+    };
+
+    map.on("load", handleResize);
+    map.on("style.load", handleResize);
+
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
+    window.addEventListener("resize", handleResize);
 
     mapRef.current = map;
 
     return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", handleResize);
       map.remove();
       mapRef.current = null;
     };
@@ -70,7 +89,7 @@ export default function GestionLocativeMap() {
   }, [lookupPosition]);
 
   return (
-    <div className="relative h-full min-h-[360px] w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-surface">
+    <div className="relative h-full w-full bg-[#EFECE7]">
       <div ref={containerRef} className="h-full w-full" />
     </div>
   );

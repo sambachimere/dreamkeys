@@ -1,98 +1,88 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRightIcon } from "@heroicons/react/20/solid";
-import { Cog6ToothIcon } from "@heroicons/react/24/outline";
 import { usePathname } from "next/navigation";
+import { ChevronRight, Settings } from "lucide-react";
+
+import { formatCurrency, formatFurnished, formatRoomShort, formatSurface } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 
 export const PropertyLayout = ({ children, properties, property }) => {
   const pathname = usePathname();
-  const numberOfProperties = properties?.length;
+  const numberOfProperties = properties?.length ?? 0;
+  const propertyId = property?.property_id;
 
-  function displayNumberOfRooms() {
-    return property?.number_of_rooms > 1 ? `T${property?.number_of_rooms}` : `Studio`;
+  if (!property || !propertyId) {
+    return null;
   }
 
+  const tabs = [
+    { href: `/user/owner/properties/${propertyId}`, label: "Général" },
+    { href: `/user/owner/properties/${propertyId}/supporting-documents`, label: "Justificatifs" },
+    { href: `/user/owner/properties/${propertyId}/finances`, label: "Finances" },
+    { href: `/user/owner/properties/${propertyId}/documents`, label: "Documents" },
+  ];
+
   return (
-    <div className="w-full p-4 text-blackDK">
-      <div className="flex w-full flex-col justify-between md:flex-row md:items-center">
-        <div className="flex flex-col gap-4">
-          <h2 className="text-base sm:text-lg md:text-xl">Détails de ma propriété</h2>
-          <div className="flex flex-wrap items-center ">
+    <div className="w-full p-4 text-darkBlueDK sm:p-6">
+      <div className="flex w-full flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div className="flex flex-col gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+            Détails de ma propriété
+          </p>
+          <div className="flex flex-wrap items-center gap-1.5">
             {numberOfProperties > 1 && (
               <>
-                <Link href="/user/owner/properties">
-                  <p className="text-base font-semibold hover:underline sm:text-lg md:text-xl lg:text-2xl">
-                    Tous mes biens
-                  </p>
+                <Link
+                  href="/user/owner/properties"
+                  className="text-base font-medium text-slate-500 transition-colors hover:text-darkBlueDK sm:text-lg"
+                >
+                  Tous mes biens
                 </Link>
-                <ChevronRightIcon className="h-7 w-7" />
+                <ChevronRight className="h-5 w-5 text-slate-400" aria-hidden="true" />
               </>
             )}
-            <h2 className="text-base font-semibold sm:text-lg md:text-xl lg:text-2xl">{property?.address}</h2>
+            <h1 className="font-serif text-xl font-medium tracking-tight text-darkBlueDK sm:text-2xl lg:text-3xl">
+              {property.address}
+            </h1>
           </div>
-          <h3 className="text-base sm:text-lg md:text-xl lg:text-2xl">
-            {property?.surface} m² - {displayNumberOfRooms()} - {property?.furnished ? "Meublé" : "Non meublé"} -{" "}
-            {property?.rent}€ / mois
-          </h3>
+          <p className="text-sm text-slate-600 tabular-nums sm:text-base">
+            {formatSurface(property.surface)} · {formatRoomShort(property.number_of_rooms)} ·{" "}
+            {formatFurnished(property.furnished)} · {formatCurrency(property.rent)} / mois
+          </p>
         </div>
-        {/* {!property?.announcement_is_created && ( */}
 
-        {!property?.published && (
-          <div className="hidden w-60 flex-col items-center justify-center text-center text-grayDK md:flex">
-            <Cog6ToothIcon className="h-9 w-9 shrink-0 text-grayDK" aria-hidden="true" />
-            <h3 className="text-wrap text-lg">Annonce en cours de création par DreamKeys</h3>
+        {!property.published && (
+          <div className="hidden items-center gap-3 rounded-2xl border border-slate-200/80 bg-slate-50 px-4 py-3 text-slate-600 md:flex">
+            <Settings className="h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+            <p className="text-xs font-medium leading-snug">
+              Annonce en cours de création
+              <br />
+              par DreamKeys
+            </p>
           </div>
         )}
       </div>
 
-      <div className="my-4 mt-8 flex border-b">
-        <Link
-          href={`/user/owner/properties/${property?.property_id}`}
-          className={cn(
-            "border-b px-2 py-2 text-sm font-medium transition-colors duration-300 sm:px-4 sm:text-base",
-            pathname === `/user/owner/properties/${property.property_id}`
-              ? "border-pinkDK text-pinkDK"
-              : "border-transparent hover:border-gray-200",
-          )}
-        >
-          Général
-        </Link>
-        <Link
-          href={`/user/owner/properties/${property.property_id}/supporting-documents`}
-          className={cn(
-            "border-b px-2 py-2 text-sm font-medium transition-colors duration-300 sm:px-4 sm:text-base",
-            pathname === `/user/owner/properties/${property.property_id}/supporting-documents`
-              ? "border-pinkDK text-pinkDK"
-              : "border-transparent hover:border-gray-200",
-          )}
-        >
-          Justificatifs
-        </Link>
-        <Link
-          href={`/user/owner/properties/${property.property_id}/finances`}
-          className={cn(
-            "border-b px-2 py-2 text-sm font-medium transition-colors duration-300 sm:px-4 sm:text-base",
-            pathname === `/user/owner/properties/${property.property_id}/finances`
-              ? "border-pinkDK text-pinkDK"
-              : "border-transparent hover:border-gray-200",
-          )}
-        >
-          Finances
-        </Link>
-        <Link
-          href={`/user/owner/properties/${property.property_id}/documents`}
-          className={cn(
-            "border-b px-2 py-2 text-sm font-medium transition-colors duration-300 sm:px-4 sm:text-base",
-            pathname === `/user/owner/properties/${property.property_id}/documents`
-              ? "border-pinkDK text-pinkDK"
-              : "border-transparent hover:border-gray-200",
-          )}
-        >
-          Documents
-        </Link>
-      </div>
+      <nav aria-label="Navigation du bien" className="my-6 flex overflow-x-auto border-b border-slate-200">
+        {tabs.map((tab) => {
+          const isActive = pathname === tab.href;
+          return (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              className={cn(
+                "whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition-colors sm:px-5",
+                isActive
+                  ? "border-pinkDK text-pinkDK"
+                  : "border-transparent text-slate-600 hover:border-slate-300 hover:text-darkBlueDK",
+              )}
+            >
+              {tab.label}
+            </Link>
+          );
+        })}
+      </nav>
 
       {children}
     </div>

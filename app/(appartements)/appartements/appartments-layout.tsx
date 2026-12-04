@@ -13,20 +13,16 @@ export type AppartmentsLayoutProps = {
   children: React.ReactNode;
   userProfile: Profiles["Row"];
 };
+
 export function AppartmentsLayout({ children, userProfile }: AppartmentsLayoutProps) {
   const params = useParams();
-  console.log("params: ", params);
-  function isNavbarFullWidth() {
-    if (params.address) {
-      return false;
-    }
-    return true;
-  }
+  const isDetailPage = Boolean(params?.address);
+
   return (
     <div className="pt-header">
-      <Navbar fullWidth={isNavbarFullWidth()} userProfile={userProfile} />
+      <Navbar fullWidth={!isDetailPage} userProfile={userProfile} />
 
-      <div className="relative h-[calc(100vh-4rem)]">
+      <div className={isDetailPage ? "relative min-h-[calc(100dvh-4.5rem)]" : "relative h-[calc(100dvh-4.5rem)] overflow-hidden"}>
         <ClientSideWrapper>{children}</ClientSideWrapper>
       </div>
     </div>

@@ -1,13 +1,28 @@
-import { RoomIconMap } from '@/lib/properties/room-icons/room-icon';
-import { cn } from '@/lib/utils';
-import { usePropertiesStore } from '@/stores/properties/properties-store';
-import { PropertyVirtualVisit } from '@/types/database/Properties/property-medias/PropertyVirtualVisit';
-import { RoomType } from '@/types/database/Properties/RoomType';
-import { PublicMediaFile } from '@/types/database/storage/public-media-storage';
-import { ChevronUpIcon } from '@heroicons/react/24/solid';
-import { useCallback, useMemo, useState } from 'react';
-import { ReactPhotoSphereViewer } from 'react-photo-sphere-viewer';
-import PulseLoader from 'react-spinners/PulseLoader';
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
+import { Compass, Loader2 } from "lucide-react";
+
+import { cn } from "@/lib/utils";
+import { usePropertiesStore } from "@/stores/properties/properties-store";
+import { PropertyVirtualVisit } from "@/types/database/Properties/property-medias/PropertyVirtualVisit";
+import { RoomType } from "@/types/database/Properties/RoomType";
+import { PublicMediaFile } from "@/types/database/storage/public-media-storage";
+import { Properties } from "@/services/client/properties-service";
+
+const ReactPhotoSphereViewer = dynamic(
+  () => import("react-photo-sphere-viewer").then((mod) => mod.ReactPhotoSphereViewer),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#0B1220] text-stone-300">
+        <Loader2 className="h-6 w-6 animate-spin text-white" aria-hidden="true" />
+        <p className="text-sm font-medium">Chargement de la visite 360°…</p>
+      </div>
+    ),
+  },
+);
 
 type VirtualVisitNavigationItem = {
   filePath: string;
@@ -17,147 +32,107 @@ type VirtualVisitNavigationItem = {
 };
 
 export type VirtualVisitProps = {
+  property?: Properties["Row"];
   images: PublicMediaFile[];
   isError?: boolean;
   isLoading?: boolean;
 };
-export function VirtualVisit({
-  images = [],
-  isError = false,
-  isLoading = false,
-}: VirtualVisitProps) {
-  const [selectedProperty] = usePropertiesStore((state) => [
-    state.selectedProperty,
-  ]);
-  const [currentImage, setCurrentImage] = useState(images?.[0].url);
-  const [showMobileNavigation, setShowMobileNavigation] = useState(false);
 
-  const virtualVisitsFilepathToDescriptionMap = useMemo(() => {
-    const propertyVirtualVisit = (selectedProperty?.property_virtual_visits ||
-      []) as PropertyVirtualVisit[];
-
-    const propertyVirtualVisitMap = propertyVirtualVisit.reduce(
-      (acc, virtualVisit: PropertyVirtualVisit) => {
-        return {
-          ...acc,
-          [virtualVisit.image_filepath]: virtualVisit,
-        };
-      },
-      {} as { [filepath: string]: PropertyVirtualVisit },
-    );
-
-    return propertyVirtualVisitMap;
-  }, [selectedProperty]);
+export function VirtualVisit({ property, images = [], isLoading = false }: VirtualVisitProps) {
+  const [storeProperty] = usePropertiesStore((state) => [state.selectedProperty]);
+  const selectedProperty = property || storeProperty;
 
   const virtualVisitsNavigation: VirtualVisitNavigationItem[] = useMemo(() => {
-    return images.map((image) => {
-      const _virtualVisitsFilepathToDescriptionMap =
-        virtualVisitsFilepathToDescriptionMap[image.filePath] ?? null;
+    const metadataList = (selectedProperty?.property_virtual_visits || []) as PropertyVirtualVisit[];
+    const metadataMap = metadataList.reduce(
+      (acc, item) => {
+        if (item?.image_filepath) {
+          acc[item.image_filepath] = item;
+        }
+        return acc;
+      },
+      {} as Record<string, PropertyVirtualVisit>,
+    );
 
+    return (images || []).map((image, idx) => {
+      const meta = metadataMap[image.filePath];
       return {
         filePath: image.filePath,
-        description:
-          _virtualVisitsFilepathToDescriptionMap.description || image.filePath,
-        type: _virtualVisitsFilepathToDescriptionMap.type || RoomType.Other,
+        description: meta?.description || `Pièce ${idx + 1}`,
+        type: meta?.type || RoomType.Other,
         url: image.url,
       };
     });
-  }, [images, virtualVisitsFilepathToDescriptionMap]);
+  }, [images, selectedProperty]);
 
-  const currentNavigationItem = useMemo(() => {
-    return virtualVisitsNavigation.find((image) => image.url === currentImage);
-  }, [virtualVisitsNavigation, currentImage]);
+  const [currentUrl, setCurrentUrl] = useState<string>(virtualVisitsNavigation[0]?.url || "");
 
-  const DynamicReactPhotoSphereViewer = useCallback(() => {
+  useEffect(() => {
+    if (virtualVisitsNavigation.length > 0 && !virtualVisitsNavigation.some((i) => i.url === currentUrl)) {
+      setCurrentUrl(virtualVisitsNavigation[0].url);
+    }
+  }, [virtualVisitsNavigation, currentUrl]);
+
+  if (isLoading) {
     return (
-      <ReactPhotoSphereViewer //
-        src={currentImage}
-        height={'100vh'}
-        width={'100%'}
-        defaultZoomLvl={0}
-      ></ReactPhotoSphereViewer>
+      <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-stone-300">
+        <Loader2 className="h-6 w-6 animate-spin text-white" aria-hidden="true" />
+        <p className="text-sm font-medium">Chargement de la visite virtuelle…</p>
+      </div>
     );
-  }, [currentImage]);
-
-  function changeImage(url: string) {
-    setCurrentImage(url);
   }
 
-  function isCurrentImageUrl(url: string) {
-    return currentImage === url;
-  }
-
-  const ImagesNavigation = useCallback(() => {
-    return virtualVisitsNavigation.map((image) => {
-      const _propertyVirtualVisit =
-        virtualVisitsFilepathToDescriptionMap[image.filePath] ?? null;
-      const _Icon = () =>
-        RoomIconMap[image.type] ?? RoomIconMap[RoomType.Other];
-
-      return (
-        <button
-          className={cn(
-            'grid w-full grid-cols-[1fr_4fr] items-center gap-2 text-center',
-            isCurrentImageUrl(image.url) ? 'fill-greenDK text-greenDK' : '',
-          )}
-          onClick={() => changeImage(image.url)}
-        >
-          <div className="h-6 w-6">
-            <_Icon />
-          </div>
-          {_propertyVirtualVisit.description || image.filePath}
-        </button>
-      );
-    });
-  }, [images, currentImage, virtualVisitsFilepathToDescriptionMap]);
-
-  if (!selectedProperty) {
+  if (!currentUrl || virtualVisitsNavigation.length === 0) {
     return (
-      <div className="flex h-full w-full items-center justify-center">
-        <PulseLoader color="#00b28e" />
+      <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-center text-stone-300">
+        <Compass className="h-7 w-7 text-stone-400" aria-hidden="true" />
+        <p className="text-sm font-medium">Visite virtuelle 360° en cours de préparation pour ce logement.</p>
       </div>
     );
   }
 
   return (
-    <div className="flex h-full w-full items-center justify-center">
-      <DynamicReactPhotoSphereViewer />
+    <div className="relative h-full w-full overflow-hidden bg-[#0B1220]">
+      <ReactPhotoSphereViewer
+        key={currentUrl}
+        src={currentUrl}
+        height="100%"
+        width="100%"
+        defaultZoomLvl={25}
+        navbar={["zoom", "fullscreen"]}
+      />
 
-      <nav className="virtual-visit-desktop-navigation fixed right-0 top-0 hidden h-full w-[calc(100%/8)] flex-col items-end justify-center gap-8 lg:flex lg:items-center">
-        <div className="flex h-full max-w-max flex-col items-end justify-center gap-4 px-4">
-          <ImagesNavigation />
-        </div>
-      </nav>
-
-      <div className="virtual-visit-mobile-navigation-toggler absolute bottom-0 z-[100] h-8 w-36 lg:hidden">
-        <button
-          className="flex w-full items-center justify-center gap-2"
-          onClick={() => setShowMobileNavigation(true)}
-        >
-          <div className="h-6 w-6">
-            {RoomIconMap[currentNavigationItem.type] ||
-              RoomIconMap[RoomType.Other]}
-          </div>
-          <p className="w-full">
-            {currentNavigationItem.description ||
-              currentNavigationItem.filePath}
-          </p>
-          <div className="absolute -right-6">
-            <ChevronUpIcon className="h-4 w-4" />
-          </div>
-        </button>
+      {/* Subtle interaction cue */}
+      <div className="pointer-events-none absolute left-4 top-4 z-20 hidden items-center gap-2 rounded-full border border-white/15 bg-darkBlueDK/80 px-3.5 py-1.5 text-xs font-medium text-stone-100 backdrop-blur-md sm:inline-flex">
+        <Compass className="h-3.5 w-3.5 text-pinkDK" aria-hidden="true" />
+        <span>Glissez pour explorer à 360°</span>
       </div>
 
-      {showMobileNavigation && (
-        <div
-          className="virtual-visit-mobile-navigation absolute z-20 flex h-full w-full flex-col items-center justify-center bg-black bg-opacity-50"
-          onClick={() => setShowMobileNavigation(false)}
+      {/* Clean floating room switcher bar */}
+      {virtualVisitsNavigation.length > 1 ? (
+        <nav
+          aria-label="Pièces de la visite virtuelle 360°"
+          className="absolute bottom-14 left-1/2 z-20 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1.5 overflow-x-auto rounded-full border border-white/15 bg-darkBlueDK/85 p-1.5 shadow-elevated backdrop-blur-md"
         >
-          <div className="mb-12 flex h-full w-36 flex-col items-start justify-end gap-5">
-            <ImagesNavigation />
-          </div>
-        </div>
-      )}
+          {virtualVisitsNavigation.map((item) => {
+            const active = item.url === currentUrl;
+            return (
+              <button
+                key={item.filePath}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setCurrentUrl(item.url)}
+                className={cn(
+                  "whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:text-sm",
+                  active ? "bg-white text-darkBlueDK shadow-sm" : "text-stone-200 hover:bg-white/10 hover:text-white",
+                )}
+              >
+                {item.description}
+              </button>
+            );
+          })}
+        </nav>
+      ) : null}
     </div>
   );
 }

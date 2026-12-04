@@ -42,22 +42,23 @@ export function TenantSearchDetailsPage({ applications }: TenantSearchDetailsPag
         </div>
       </header>
 
-      <div className="flex w-fit flex-col gap-4 rounded-xl bg-lightGrayDK p-4">
-        <TenantSearchPropertyDetails property={applications?.[0].properties} />
+      {applications?.[0]?.properties ? (
+        <div className="flex w-fit flex-col gap-4 rounded-2xl border border-stone-200/80 bg-[#F7F5F2] p-5">
+          <TenantSearchPropertyDetails property={applications[0].properties} />
 
-        <div className="flex h-fit w-fit items-center gap-4 px-4">
-          <div>
-            <AvatarItem />
-          </div>
+          <div className="flex h-fit w-fit items-center gap-4 px-2">
+            <AvatarItem fallback={String(currentApplications.length)} />
 
-          <div>
-            <p className="text-sm font-semibold md:text-base">
-              Vous avez reçu <span className="text-pinkDK">{currentApplications.length}</span> candidatures
-            </p>
-            <p className="text-xs md:text-sm">Veuillez choisir votre futur locataire</p>
+            <div>
+              <p className="text-sm font-semibold text-darkBlueDK md:text-base">
+                Vous avez reçu <span className="tabular-nums text-pinkDK">{currentApplications.length}</span>{" "}
+                {currentApplications.length > 1 ? "candidatures" : "candidature"}
+              </p>
+              <p className="text-xs text-slate-600 md:text-sm">Comparez les dossiers vérifiés pour choisir votre locataire</p>
+            </div>
           </div>
         </div>
-      </div>
+      ) : null}
 
       <ApplicationsList />
     </div>

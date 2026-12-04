@@ -203,75 +203,82 @@ export const TenantCreateInterventionPage = ({ session, currentConfirmedApplicat
         </Link>
       </header>
 
-      <div className="mb-8 flex flex-col gap-5">
-        <h2 className="text-xl font-semibold">Quel est la nature de votre incident ?</h2>
+      <div className="mb-8 flex flex-col gap-4">
+        <h2 className="text-lg font-semibold text-darkBlueDK">Quelle est la nature de votre incident ?</h2>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
-          {Object.values(IncidentTypes).map((incidentType: IncidentTypes) => (
-            <div
-              key={`incident-type-${incidentType}`}
-              className={cn(
-                "grid aspect-[4/2] h-full w-full cursor-pointer grid-rows-[2fr_1fr] items-center gap-4 p-4 text-center",
-                "rounded border-dashed hover:border-pinkDK hover:text-pinkDK",
-                createInterventionForm?.intervention_type === incidentType
-                  ? "border-2 border-pinkDK text-pinkDK"
-                  : "border border-gray-400",
-              )}
-              onClick={() =>
-                setCreateInterventionForm((curr) => {
-                  // const _incidentType = curr.intervention_type === incidentType ? null : incidentType;
-                  const _incidentType = incidentType;
-                  return { ...curr, intervention_type: _incidentType };
-                })
-              }
-            >
-              <div className="flex h-full max-h-14 w-full items-center justify-center sm:max-h-20">
-                <_IncidentIconByType incidentType={incidentType} />
-              </div>
-              <p className="text-sm font-semibold md:text-base">{fromIncidentTypeToText(incidentType)}</p>
-            </div>
-          ))}
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+          {Object.values(IncidentTypes).map((incidentType: IncidentTypes) => {
+            const active = createInterventionForm?.intervention_type === incidentType;
+            return (
+              <button
+                type="button"
+                aria-pressed={active}
+                key={`incident-type-${incidentType}`}
+                className={cn(
+                  "flex min-h-[120px] w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border p-4 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+                  active
+                    ? "border-darkBlueDK bg-darkBlueDK text-white shadow-sm"
+                    : "border-stone-200 bg-white text-darkBlueDK hover:border-darkBlueDK hover:bg-[#F7F5F2]/70",
+                )}
+                onClick={() =>
+                  setCreateInterventionForm((curr) => ({
+                    ...curr,
+                    intervention_type: incidentType,
+                  }))
+                }
+              >
+                <div className="flex h-10 w-10 items-center justify-center">
+                  <_IncidentIconByType incidentType={incidentType} />
+                </div>
+                <span className="text-sm font-semibold leading-snug">{fromIncidentTypeToText(incidentType)}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      <div className="mb-8 flex flex-col gap-5">
-        <h2 className="text-xl font-semibold">Décrivez nous votre incident </h2>
+      <div className="mb-8 flex flex-col gap-3">
+        <label htmlFor="tenant-incident-cause" className="text-lg font-semibold text-darkBlueDK">
+          Décrivez-nous votre incident
+        </label>
         <textarea
+          id="tenant-incident-cause"
           value={createInterventionForm?.cause || ""}
           onChange={(e) => {
             setCreateInterventionForm((curr) => ({ ...curr, cause: e.target.value }));
           }}
           rows={5}
-          className="rounded-lg border border-black"
+          placeholder="Précisez la pièce concernée, la date d'apparition et toute information utile pour l'artisan…"
+          className="rounded-2xl border border-stone-200 bg-white p-4 text-base text-darkBlueDK placeholder:text-slate-400 focus:border-darkBlueDK focus:outline-none md:text-sm"
         />
       </div>
 
-      <div className="mb-8 flex flex-col gap-5">
-        <h2 className="text-xl font-semibold">Ajouter des photos de votre incident </h2>
+      <div className="mb-8 flex flex-col gap-4">
+        <h2 className="text-lg font-semibold text-darkBlueDK">Ajouter des photos de votre incident</h2>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {tmpInterventionMedias.map((imageFile, i) => (
-            <div key={`selected-property-image-${imageFile.file.name}`} className="group relative aspect-square w-full">
+            <div key={`selected-property-image-${imageFile.file.name}`} className="group relative aspect-square w-full overflow-hidden rounded-2xl">
               <img
                 src={URL.createObjectURL(imageFile.file)}
                 alt={imageFile.file.name}
                 className="aspect-square w-full object-cover object-center"
               />
-              <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                <button type="button" onClick={() => handleDeleteTmpImageFile(i)}>
-                  <TrashIcon className="w-7 text-white hover:text-greenDK" />
+              <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center opacity-0 transition-opacity group-hover:bg-black/50 group-hover:opacity-100">
+                <button type="button" aria-label="Supprimer le média" onClick={() => handleDeleteTmpImageFile(i)}>
+                  <TrashIcon className="w-7 text-white hover:text-pinkDK" />
                 </button>
               </div>
             </div>
           ))}
 
-          <div className="flex aspect-square h-full w-full items-center justify-center border border-black font-semibold hover:text-pinkDK">
+          <div className="flex aspect-square h-full w-full items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-[#F7F5F2]/60 font-semibold text-darkBlueDK transition-colors hover:border-darkBlueDK">
             <label
-              className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 border p-10 text-center"
+              className="flex h-full w-full cursor-pointer flex-col items-center justify-center gap-2 p-6 text-center text-sm"
               htmlFor="type_update_input"
             >
-              <PlusIcon className="w-7" />
-              <span>Ajouter des medias</span>
+              <PlusIcon className="w-6 text-slate-500" />
+              <span>Ajouter des médias</span>
             </label>
             <input
               style={{

@@ -23,10 +23,11 @@ export const PropertyMapLocation = memo(({ property, onBoundsLoaded }: PropertyM
   onBoundsLoadedRef.current = onBoundsLoaded;
 
   useEffect(() => {
-    if (!containerRef.current || !propertyGeoCoords?.lat || !propertyGeoCoords?.lng) return;
+    const container = containerRef.current;
+    if (!container || !propertyGeoCoords?.lat || !propertyGeoCoords?.lng) return;
 
     const map = new maplibregl.Map({
-      container: containerRef.current,
+      container,
       style: MAP_STYLE_URL,
       center: [propertyGeoCoords.lng, propertyGeoCoords.lat],
       zoom: 14.5,
@@ -40,7 +41,7 @@ export const PropertyMapLocation = memo(({ property, onBoundsLoaded }: PropertyM
     markerEl.className = "flex flex-col items-center";
     markerEl.innerHTML = `
       <div style="display:flex;align-items:center;gap:6px;background:#172D45;color:#fff;padding:7px 13px;border-radius:9999px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 6px 20px rgba(23,45,69,0.32);border:2px solid #fff;">
-        <span style="width:8px;height:8px;border-radius:9999px;background:#FF385D;display:inline-block;"></span>
+        <span style="width:8px;height:8px;border-radius:9999px;background:#FA0751;display:inline-block;"></span>
         <span>${formatCurrency(property.rent)} / mois</span>
       </div>
       <div style="width:10px;height:10px;background:#172D45;transform:rotate(45deg);margin-top:-6px;border-right:2px solid #fff;border-bottom:2px solid #fff;"></div>
@@ -50,14 +51,27 @@ export const PropertyMapLocation = memo(({ property, onBoundsLoaded }: PropertyM
       .setLngLat([propertyGeoCoords.lng, propertyGeoCoords.lat])
       .addTo(map);
 
+    const handleResize = () => {
+      try {
+        map.resize();
+      } catch {
+        // ignore if destroyed
+      }
+    };
+
     map.on("load", () => {
-      map.resize();
+      handleResize();
       onBoundsLoadedRef.current?.(map.getBounds());
     });
+    map.on("style.load", handleResize);
+
+    const resizeObserver = new ResizeObserver(handleResize);
+    resizeObserver.observe(container);
 
     mapRef.current = map;
 
     return () => {
+      resizeObserver.disconnect();
       map.remove();
       mapRef.current = null;
     };
@@ -68,7 +82,7 @@ export const PropertyMapLocation = memo(({ property, onBoundsLoaded }: PropertyM
   }
 
   return (
-    <div className="relative aspect-square h-full w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100 shadow-surface md:aspect-video">
+    <div className="relative h-[360px] w-full overflow-hidden rounded-2xl border border-stone-200/80 bg-[#EFECE7] shadow-surface sm:h-[420px]">
       <div ref={containerRef} className="h-full w-full" />
     </div>
   );

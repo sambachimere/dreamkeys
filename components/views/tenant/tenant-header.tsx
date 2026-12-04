@@ -17,6 +17,7 @@ export type TenantHeaderProps = {
   openProfileTab: () => void;
   isAdmin: boolean;
 };
+
 export function TenantHeader({
   userProfile,
   setSidebarOpen,
@@ -28,91 +29,94 @@ export function TenantHeader({
   const { tenantTab } = useLayoutSlideOverStore();
   const { notSeenNotifications } = useNotificationsStore();
 
+  const initials =
+    userProfile?.first_name?.charAt(0) && userProfile?.last_name?.charAt(0)
+      ? `${userProfile.first_name.charAt(0)}${userProfile.last_name.charAt(0)}`
+      : "DK";
+
   return (
-    <div className="tenant-header fixed z-50 flex w-full items-center justify-between border-b bg-white px-5">
-      <button type="button" className="-m-2.5 flex flex-1 p-2.5 text-gray-700 lg:hidden" onClick={setSidebarOpen}>
-        <span className="sr-only">Open sidebar</span>
+    <header className="tenant-header fixed z-50 flex h-[64px] w-full items-center justify-between border-b border-stone-200/80 bg-white/95 px-5 backdrop-blur-md sm:h-[72px]">
+      <button
+        type="button"
+        aria-label="Ouvrir la navigation"
+        className="-m-2.5 flex flex-1 p-2.5 text-darkBlueDK lg:hidden"
+        onClick={setSidebarOpen}
+      >
         <Bars3Icon className="h-6 w-6" aria-hidden="true" />
       </button>
 
       <div className="hidden items-center gap-2 lg:flex lg:flex-1">
         <Link
           href="/user/tenant/partners"
-          className="rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-pinkDK/90"
+          className="rounded-full bg-darkBlueDK px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-pinkDK"
         >
           Économisez 400&nbsp;€ sur votre loyer
         </Link>
 
-        {isAdmin && (
+        {isAdmin ? (
           <Link
-            href="/admin"
-            className="rounded-full border border-pinkDK bg-white px-4 py-2 text-sm font-semibold text-pinkDK transition-colors hover:bg-pinkDK hover:text-white"
+            href="/admin/dashboard"
+            className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-darkBlueDK transition-colors hover:border-darkBlueDK hover:bg-[#F7F5F2]"
           >
-            Mon dashboard admin
+            Back-office agence
           </Link>
-        )}
+        ) : null}
       </div>
 
       <div className="flex flex-1 items-stretch justify-center">
-        <div className="flex flex-shrink-0 items-center">
+        <div className="flex shrink-0 items-center">
           <Link href="/user/tenant" className="flex h-8 shrink-0 items-center" aria-label="Accueil espace locataire">
-            <Image src={DreamKeysMapPinLogo} alt="Logo DreamKeys" className="w-12 sm:w-16" />
+            <Image src={DreamKeysMapPinLogo} alt="Logo DreamKeys" className="w-10 sm:w-12" />
           </Link>
         </div>
       </div>
 
       <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3">
-        <div
+        <button
+          type="button"
+          aria-label="Voir les notifications"
           className={cn(
-            "cursor-pointer border-b-4 border-transparent py-2 text-black hover:border-blackDK sm:py-4",
-            tenantTab === LayoutSlideOverTabs.NOTIFICATIONS && "border-blackDK",
+            "relative flex h-10 w-10 items-center justify-center rounded-full text-darkBlueDK transition-colors hover:bg-[#F7F5F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+            tenantTab === LayoutSlideOverTabs.NOTIFICATIONS && "bg-[#F7F5F2]",
           )}
           onClick={openNotificationsTab}
         >
-          <span className="sr-only">Voir les notifications</span>
-          <div className="relative h-fit w-fit">
-            <BellIcon className="h–[30px] w-[30px] sm:h-[35px] sm:w-[35px]" aria-hidden="true" />
-            {notSeenNotifications.length > 0 && (
-              <div className="absolute -left-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-pinkDK text-xs text-white">
-                {notSeenNotifications.length}
-              </div>
-            )}
-          </div>
-        </div>
-        <div
+          <BellIcon className="h-6 w-6" aria-hidden="true" />
+          {notSeenNotifications.length > 0 ? (
+            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-pinkDK text-[10px] font-bold text-white">
+              {notSeenNotifications.length}
+            </span>
+          ) : null}
+        </button>
+
+        <button
+          type="button"
+          aria-label="Voir le centre d'aide"
           className={cn(
-            "cursor-pointer border-b-4 border-transparent py-2 text-black hover:border-blackDK sm:py-4",
-            tenantTab === LayoutSlideOverTabs.HELP && "border-blackDK",
+            "flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-[#F7F5F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+            tenantTab === LayoutSlideOverTabs.HELP && "bg-[#F7F5F2]",
           )}
           onClick={openHelpTab}
         >
-          <span className="sr-only">Voir le centre d'aide</span>
-          <Image
-            src={HelpIcon}
-            alt="Help Icon"
-            className="h–[30px] w-[30px] cursor-pointer p-[2px] sm:h-[35px] sm:w-[35px]"
-            aria-hidden="true"
-          />
-        </div>
-        <div
+          <Image src={HelpIcon} alt="" aria-hidden="true" className="h-6 w-6 object-contain" />
+        </button>
+
+        <button
+          type="button"
+          aria-label="Voir le profil"
           className={cn(
-            "cursor-pointer border-b-4 border-transparent py-2 text-black hover:border-blackDK sm:py-4",
-            tenantTab === LayoutSlideOverTabs.PROFILE && "border-blackDK",
+            "rounded-full p-0.5 transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+            tenantTab === LayoutSlideOverTabs.PROFILE && "ring-2 ring-darkBlueDK",
           )}
           onClick={openProfileTab}
         >
-          <span className="sr-only">Voir le profile</span>
           <AvatarComp
-            classnames="text-xs text-white h-[35px] w-[35px] p-[2px] sm:p-[0.5px]"
-            avatarFallbackClassnames="bg-pinkDK"
-            initials={
-              userProfile?.first_name && userProfile?.last_name
-                ? `${userProfile?.first_name.charAt(0)}${userProfile?.last_name.charAt(0)}`
-                : "U"
-            }
+            classnames="text-xs text-white h-9 w-9 font-semibold"
+            avatarFallbackClassnames="bg-darkBlueDK text-white"
+            initials={initials}
           />
-        </div>
+        </button>
       </div>
-    </div>
+    </header>
   );
 }

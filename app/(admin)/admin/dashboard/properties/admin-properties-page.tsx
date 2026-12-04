@@ -8,8 +8,9 @@ import { PropertiesWithAllRelations } from "@/services/client/properties-service
 export type AdminPropertiesPageProps = {
   properties: PropertiesWithAllRelations[];
 };
-export const AdminPropertiesPage = ({ properties }: AdminPropertiesPageProps) => {
-  const sortedProperties = properties.sort(
+
+export const AdminPropertiesPage = ({ properties = [] }: AdminPropertiesPageProps) => {
+  const sortedProperties = [...properties].sort(
     (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
   );
 
@@ -24,36 +25,43 @@ export const AdminPropertiesPage = ({ properties }: AdminPropertiesPageProps) =>
     },
     [[], []] as [PropertiesWithAllRelations[], PropertiesWithAllRelations[]],
   );
-  console.log("AdminPropertiesPageProps -> properties: ", properties);
 
   return (
-    <div className="space-y-8 p-4">
-      <header className="">
-        <h2 className="text-4xl">Logements</h2>
+    <div className="mx-auto max-w-7xl space-y-8 px-5 py-8 sm:px-6 lg:px-8">
+      <header className="space-y-1">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pinkDK">Parc immobilier</p>
+        <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK">Logements sous gestion</h1>
       </header>
 
-      {/* Properties list */}
-      <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-pinkDK underline">Logements non publiés</h3>
+      {unpublishedProperties.length > 0 ? (
+        <>
+          <section className="space-y-4">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+              En préparation ({unpublishedProperties.length})
+            </h2>
 
-        <div className="grid grid-cols-3 gap-4">
-          {unpublishedProperties.map((property) => (
-            <AdminSmallPropertyCard key={property.property_id} property={property} />
-          ))}
-        </div>
-      </div>
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+              {unpublishedProperties.map((property) => (
+                <AdminSmallPropertyCard key={property.property_id} property={property} />
+              ))}
+            </div>
+          </section>
 
-      <Separator />
+          <Separator className="bg-stone-200/80" />
+        </>
+      ) : null}
 
-      <div className="space-y-4">
-        <h3 className="text-lg font-semibold text-pinkDK underline">Logements publiés</h3>
+      <section className="space-y-4">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+          Logements publiés ({publishedProperties.length})
+        </h2>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {publishedProperties.map((property) => (
             <AdminSmallPropertyCard key={property.property_id} property={property} />
           ))}
         </div>
-      </div>
+      </section>
     </div>
   );
 };

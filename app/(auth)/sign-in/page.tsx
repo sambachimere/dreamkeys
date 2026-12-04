@@ -19,7 +19,7 @@ export default function AuthenticationPage({ searchParams }: { searchParams: { m
     <div className="grid min-h-screen bg-[#F7F5F2] text-darkBlueDK lg:grid-cols-2">
       <div className="relative flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-16">
         <Link href="/" className="absolute left-6 top-6 flex items-center gap-2 transition-opacity hover:opacity-80">
-          <Image src={DreamKeysMapPinLogo} alt="Logo DreamKeys" className="w-10 sm:w-11" />
+          <Image src={DreamKeysMapPinLogo} alt="Logo DreamKeys" className="w-9 sm:w-10" />
           <span className="text-lg font-bold tracking-tight text-darkBlueDK">DreamKeys</span>
         </Link>
 
@@ -56,7 +56,8 @@ export default function AuthenticationPage({ searchParams }: { searchParams: { m
         </div>
       </div>
 
-      <div className="relative hidden flex-col justify-between overflow-hidden bg-darkBlueDK p-12 text-white lg:flex">
+      {/* Sticky 100vh right editorial panel so headline & bullets stay cleanly above the 720px fold */}
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-darkBlueDK p-12 text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
         <Image
           src="/images/hero-paris-haussmann.jpg"
           alt="Appartement haussmannien géré par DreamKeys"

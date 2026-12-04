@@ -13,9 +13,9 @@ const OWNER_STEPS = [
   },
   {
     num: "02",
-    title: "Mise en valeur & reportage HD",
+    title: "Mise en valeur & visite 360°",
     description:
-      "Notre équipe réalise les visuels architecturaux, la diffusion multi-portails et les diagnostics pour louer en moins de 15\u00A0jours.",
+      "Notre équipe réalise les visuels architecturaux, la visite virtuelle 360° et les diagnostics pour louer en moins de 15\u00A0jours.",
   },
   {
     num: "03",
@@ -42,7 +42,7 @@ const TENANT_STEPS = [
     num: "02",
     title: "Visitez dans les moindres recoins",
     description:
-      "Parcourez les photos haute définition, mesures d'isolation acoustique et visites enrichies avant même de vous déplacer.",
+      "Parcourez les photos haute définition, mesures d'isolation acoustique et visites virtuelles 360° avant même de vous déplacer.",
   },
   {
     num: "03",
@@ -72,7 +72,7 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Notre méthode</p>
           <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[2.6rem]">
-            Une expérience locative simple, rapide et 100&nbsp;% transparente
+            Une expérience locative simple, rapide et 100&nbsp;% transparente.
           </h2>
           <p className="mt-4 text-pretty text-sm text-slate-300 sm:text-base">
             Fini les allers-retours inutiles et la paperasse : tout est centralisé sur votre espace DreamKeys.
@@ -108,14 +108,12 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
           </div>
         </div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-12">
-          <div className="flex flex-col items-center space-y-4 lg:col-span-4">
-            <div className="w-52 overflow-hidden rounded-3xl border border-white/15 bg-white/5 p-2 shadow-elevated sm:w-60">
-              <GuidedTourVideo />
-            </div>
+        <div role="tabpanel" className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="flex flex-col items-center space-y-5 lg:col-span-4">
+            <GuidedTourVideo surface="dark" />
             <Link
               href="/appartements/t2-haussmannien-lumineux-oberkampf-paris-11"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 underline-offset-4 transition-colors hover:text-white hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-200 underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               <span>Voir un exemple d&apos;annonce détaillée</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

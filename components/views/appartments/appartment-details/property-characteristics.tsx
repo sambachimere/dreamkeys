@@ -1,4 +1,4 @@
-import { Droplets, Sun, Volume2, CalendarClock } from "lucide-react";
+import { CalendarClock, Droplets, Sun, Volume2 } from "lucide-react";
 
 import { Progress } from "@/components/ui/progress";
 import { Properties } from "@/services/client/properties-service";
@@ -25,54 +25,55 @@ export function PropertyCharacteristics({ property }: PropertyCharacteristicsPro
   return (
     <section
       aria-label="Mesures de confort du logement"
-      className="rounded-2xl border border-stone-200/80 bg-[#F7F5F2] p-5 sm:p-6"
+      className="border-y border-stone-200/80 py-6"
     >
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-stone-200/70 pb-3.5">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-slate-500">
           Relevés de confort vérifiés sur place
         </p>
         {property.rent_duration_min ? (
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-darkBlueDK tabular-nums">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium tabular-nums text-darkBlueDK">
             <CalendarClock className="h-3.5 w-3.5 text-pinkDK" aria-hidden="true" />
             Bail minimum {property.rent_duration_min}&nbsp;mois
           </span>
         ) : null}
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-        <div className="space-y-2.5 rounded-xl border border-stone-200/70 bg-white p-4">
+      {/* Flat hairline-divided architectural strip — zero nested cards */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-stone-200/80">
+        <div className="space-y-2 sm:pr-6">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-darkBlueDK">
-              <Sun className="h-4 w-4 text-amber-500" aria-hidden="true" />
+              <Sun className="h-4 w-4 text-slate-500" aria-hidden="true" />
               Luminosité
             </span>
             <span className="text-sm font-bold tabular-nums text-darkBlueDK">{luminosityScore}&nbsp;%</span>
           </div>
-          <Progress value={luminosityScore} className="h-2 bg-stone-100" indicatorBgColorClassNames="bg-emerald-600" />
+          <Progress value={luminosityScore} className="h-1.5 bg-stone-200/80" indicatorBgColorClassNames="bg-darkBlueDK" />
           <p className="text-xs tabular-nums text-slate-500">{numWindows} fenêtres mesurées</p>
         </div>
 
-        <div className="space-y-2.5 rounded-xl border border-stone-200/70 bg-white p-4">
+        <div className="space-y-2 sm:px-6">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-darkBlueDK">
-              <Volume2 className="h-4 w-4 text-darkBlueDK" aria-hidden="true" />
+              <Volume2 className="h-4 w-4 text-slate-500" aria-hidden="true" />
               Calme acoustique
             </span>
             <span className="text-sm font-bold tabular-nums text-darkBlueDK">{soundScore}&nbsp;%</span>
           </div>
-          <Progress value={soundScore} className="h-2 bg-stone-100" indicatorBgColorClassNames="bg-darkBlueDK" />
+          <Progress value={soundScore} className="h-1.5 bg-stone-200/80" indicatorBgColorClassNames="bg-darkBlueDK" />
           <p className="text-xs tabular-nums text-slate-500">{soundIntensityClosed}&nbsp;dB fenêtres fermées</p>
         </div>
 
-        <div className="space-y-2.5 rounded-xl border border-stone-200/70 bg-white p-4">
+        <div className="space-y-2 sm:pl-6">
           <div className="flex items-center justify-between">
             <span className="inline-flex items-center gap-2 text-sm font-semibold text-darkBlueDK">
-              <Droplets className="h-4 w-4 text-sky-600" aria-hidden="true" />
+              <Droplets className="h-4 w-4 text-slate-500" aria-hidden="true" />
               Hygrométrie
             </span>
             <span className="text-sm font-bold tabular-nums text-darkBlueDK">{humidityScore}&nbsp;%</span>
           </div>
-          <Progress value={humidityScore} className="h-2 bg-stone-100" indicatorBgColorClassNames="bg-sky-600" />
+          <Progress value={humidityScore} className="h-1.5 bg-stone-200/80" indicatorBgColorClassNames="bg-darkBlueDK" />
           <p className="text-xs text-slate-500">Zone de confort optimal (40–60&nbsp;%)</p>
         </div>
       </div>

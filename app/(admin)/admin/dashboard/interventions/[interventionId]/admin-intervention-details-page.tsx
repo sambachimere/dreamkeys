@@ -46,12 +46,15 @@ import { DocumentStatus } from "@/lib/properties-documents-utils";
 import { useInterventionsStore } from "@/stores/interventions-store";
 import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
 
+import { formatCurrency, formatSurface } from "@/lib/formatters";
+import { InterventionWithAllRelations } from "@/services/client/intervention-service";
+
 const INITIAL_STATUSES: StatusCardInput[] = [
   {
     title: "Demande",
     statuses: [
       {
-        label: "Declaration de l'incident",
+        label: "Déclaration de l'incident",
         status: null,
       },
       {
@@ -64,11 +67,11 @@ const INITIAL_STATUSES: StatusCardInput[] = [
     title: "Devis",
     statuses: [
       {
-        label: "Redaction du devis",
+        label: "Rédaction du devis",
         status: null,
       },
       {
-        label: "Traitement par votre gestionnaire",
+        label: "Validation par le propriétaire",
         status: null,
       },
     ],
@@ -81,7 +84,7 @@ const INITIAL_STATUSES: StatusCardInput[] = [
         status: null,
       },
       {
-        label: "Realisation de l'intervention",
+        label: "Réalisation de l'intervention",
         status: null,
       },
     ],
@@ -90,11 +93,11 @@ const INITIAL_STATUSES: StatusCardInput[] = [
     title: "Facturation",
     statuses: [
       {
-        label: "Redaction de la facture",
+        label: "Rédaction de la facture",
         status: null,
       },
       {
-        label: "Validation proprietaire",
+        label: "Validation propriétaire",
         status: null,
       },
     ],
@@ -109,28 +112,42 @@ const INITIAL_PAYMENT = {
   note: "",
 };
 
-export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
+export const AdminInterventionDetailsPage = ({
+  interventionId,
+  session,
+  initialIntervention = null,
+}: {
+  interventionId: string;
+  session: any;
+  initialIntervention?: InterventionWithAllRelations | null;
+}) => {
   const router = useRouter();
   const { t } = useTranslation();
 
-  const [selectedIntervention, fetchUserInterventionById, isSelectedInterventionLoading] = useInterventionsStore(
-    (state) => [state.selectedIntervention, state.fetchUserInterventionById, state.isSelectedInterventionLoading],
-  );
+  const [storeIntervention, fetchUserInterventionById, isStoreLoading] = useInterventionsStore((state) => [
+    state.selectedIntervention,
+    state.fetchUserInterventionById,
+    state.isSelectedInterventionLoading,
+  ]);
+
+  const selectedIntervention =
+    storeIntervention && String(storeIntervention.intervention_id) === String(interventionId)
+      ? storeIntervention
+      : initialIntervention;
+  const isSelectedInterventionLoading = !selectedIntervention && isStoreLoading;
 
   const [statuses, setStatuses] = useState<StatusCardInput[]>([...INITIAL_STATUSES]);
   const [quotationFileSrc, setQuotationFileSrc] = useState<string | null>(null);
   const [interventionBillSrc, setInterventionBillSrc] = useState<string | null>(null);
-  // temp-error-type-fix?
   const [interventionMediaSrcMap, setInterventionMediaSrcMap] = useState({});
   const [quotationsSrcMap, setQuotationsSrcMap] = useState({});
   const [realisationMediaSrcMap, setRealisationMediaSrcMap] = useState({});
   const [billSrcMap, setBillSrcMap] = useState("");
   const [showUpdateInterventionCause, setShowUpdateInterventionCause] = useState(false);
   const [tmpInterventionCause, setTmpInterventionCause] = useState<string>("");
-  const [interventionDate, setInterventionDate] = useState<string>(selectedIntervention?.intervention_datetime);
+  const [interventionDate, setInterventionDate] = useState<string>(selectedIntervention?.intervention_datetime || "");
   const [payment, setPayment] = useState<Payments["Row"]>(INITIAL_PAYMENT as Payments["Row"]);
-  // const [interventionPayment, setInterventionPayment] = useState<Payments["Row"] | null>(null);
-  const [interventionPayment, setInterventionPayment] = useState(null);
+  const [interventionPayment, setInterventionPayment] = useState<any>(selectedIntervention?.payments || null);
   const [openQuotationDialog, setOpenQuotationDialog] = useState(null);
   const [openRealisationMediaDialog, setOpenRealisationMediaDialog] = useState(null);
   const [openBillDialog, setOpenBillDialog] = useState(null);
@@ -161,10 +178,6 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
     slide: 1,
   });
 
-  // useEffect(() => {
-  //   console.log("selectedIntervention?.intervention_datetime", selectedIntervention?.intervention_datetime);
-  // }, [selectedIntervention?.intervention_datetime]);
-
   function toggleLightboxOnSlide(index: number) {
     setLightboxController({
       toggler: !lightboxController.toggler,
@@ -173,7 +186,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
   }
 
   useEffect(() => {
-    if (!interventionId || !session?.user?.id) {
+    if (!interventionId || !session?.user?.id || initialIntervention) {
       return;
     }
 
@@ -181,7 +194,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
       userId: session?.user?.id,
       interventionId: Number(interventionId),
     });
-  }, [session?.user?.id, interventionId]);
+  }, [session?.user?.id, interventionId, initialIntervention]);
 
   useEffect(() => {
     if (!selectedIntervention) {
@@ -193,7 +206,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
         title: "Demande",
         statuses: [
           {
-            label: "Declaration de l'incident",
+            label: "Déclaration de l'incident",
             status: DocumentStatus.APPROVED,
           },
           {
@@ -206,13 +219,13 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
         title: "Devis",
         statuses: [
           {
-            label: "Redaction du devis",
+            label: "Rédaction du devis",
             status: getDocumentStatusByFieldState(selectedIntervention.quotation_status, {
               isNullPending: selectedIntervention.review_status,
             }),
           },
           {
-            label: "Validation par le proprietaire",
+            label: "Validation par le propriétaire",
             status: getDocumentStatusByFieldState(selectedIntervention.quotation_owner_validation, {
               isNullPending: selectedIntervention.quotation_status,
             }),
@@ -229,7 +242,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
             }),
           },
           {
-            label: "Realisation de l'intervention",
+            label: "Réalisation de l'intervention",
             status: getDocumentStatusByFieldState(selectedIntervention.intervention_status, {
               isNullPending: selectedIntervention.intervention_datetime !== null,
             }),
@@ -240,13 +253,13 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
         title: "Facturation",
         statuses: [
           {
-            label: "Redaction de la facture",
+            label: "Rédaction de la facture",
             status: getDocumentStatusByFieldState(selectedIntervention.intervention_bill_status, {
               isNullPending: selectedIntervention.intervention_status,
             }),
           },
           {
-            label: "Validation proprietaire",
+            label: "Validation propriétaire",
             status: getDocumentStatusByFieldState(selectedIntervention.intervention_bill_owner_validation, {
               isNullPending: selectedIntervention.intervention_bill_status,
             }),
@@ -255,7 +268,6 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
       },
     ];
 
-    // Fixed files fetching
     if (selectedIntervention.quotation_path) {
       fetchQuotationFileSrc();
     }
@@ -279,11 +291,8 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
     if (selectedIntervention.intervention_bill_path) {
       fetchBillFileSrc();
     }
-    // Dynamic files fetching
 
     setStatuses(_statuses);
-
-    console.log("AdminInterventionDetailsPage -> selectedIntervention", selectedIntervention);
   }, [selectedIntervention]);
 
   useEffect(() => {
@@ -799,7 +808,7 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
         interventionId: selectedIntervention.intervention_id,
       });
       toast.success("Intervention supprimée");
-      router.push("/user/owner/interventions");
+      router.push("/admin/dashboard/interventions");
     } catch (error) {
       toast.error("Erreur lors de la suppression de l'intervention");
       console.error("handleDeleteIntervention error: ", error);
@@ -1199,59 +1208,57 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
       </Link>
 
       <div className="mb-8 flex flex-col gap-3">
-        <div className="flex flex-wrap items-center justify-between">
-          <div className="items-center gap-2 text-xl text-greenDK sm:flex sm:text-3xl">
-            <p>{selectedIntervention.properties.address}</p>
-            <span className="hidden sm:block">•</span>
-            <div className="flex items-center gap-2">
-              <p>{selectedIntervention.properties.surface}m² </p>
-              <span className="h-[3px] w-3 rounded bg-greenDK" /> {selectedIntervention.properties.rent}€
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="items-center gap-2 text-xl font-medium text-darkBlueDK sm:flex sm:text-2xl">
+            <p>{selectedIntervention.properties?.address || "Adresse indisponible"}</p>
+            <span className="hidden text-slate-300 sm:block">•</span>
+            <div className="flex items-center gap-2 text-slate-600 tabular-nums">
+              <p>{formatSurface(selectedIntervention.properties?.surface)}</p>
+              <span className="text-slate-300">·</span>
+              <p>{formatCurrency(selectedIntervention.properties?.rent)}</p>
             </div>
           </div>
-          <Link
-            href={`/admin/dashboard/rental-files/${selectedIntervention.tenant_file_id}/applicants`}
-            className="w-fit rounded-full border bg-greenDK px-4 py-2 text-lg text-white"
-          >
-            Voir le dossier locatif
-          </Link>
+          {selectedIntervention.tenant_file_id ? (
+            <Link
+              href={`/admin/dashboard/rental-files/${selectedIntervention.tenant_file_id}/applicants`}
+              className="w-fit rounded-full bg-darkBlueDK px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pinkDK"
+            >
+              Voir le dossier locatif
+            </Link>
+          ) : null}
         </div>
-        <div className="items-center gap-2 text-xl sm:flex">
+        <div className="items-center gap-2 text-base text-slate-700 sm:flex">
           <div className="flex items-center gap-2">
             <div className="w-6">
               <_IconByIncidentType
                 incidentType={selectedIntervention.intervention_type as IncidentTypes}
-                classNames="h-8"
+                classNames="h-6"
               />
             </div>
-            {/* <p className="text-2xl">{t(selectedIntervention.intervention_type)}</p> */}
-            <p className="text-2xl">
+            <p className="text-lg font-medium text-darkBlueDK">
               {fromIncidentTypeToText(selectedIntervention.intervention_type as IncidentTypes)}
             </p>
           </div>
-          <span className="h-[3px] w-3 rounded bg-greenDK"></span>
+          <span className="hidden text-slate-300 sm:inline">•</span>
 
-          {/* temp-error-type-fix? */}
           {selectedIntervention?.created_at && (
-            <p className="translate-y-[1px]">
-              Déclaré le <span>{format(new Date(selectedIntervention?.created_at), "dd/MM/yyyy 'à' HH:mm")}</span>
+            <p className="text-sm text-slate-500 tabular-nums">
+              Déclaré le <span>{format(new Date(selectedIntervention.created_at), "dd/MM/yyyy 'à' HH:mm")}</span>
             </p>
           )}
         </div>
       </div>
 
       {/* intervention description */}
-      <div className="mb-8 flex flex-col gap-2 rounded-md p-4 shadow-shadowDK">
+      <div className="mb-8 flex flex-col gap-2 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-surface">
         <header className="flex justify-between">
-          <h3 className="mb-2 text-xl">Description de l'intervention</h3>
-          {/* <button onClick={() => setShowUpdateInterventionCause((curr) => !curr)}>
-            <PencilSquareIcon className="w-7 text-grayDK hover:text-greenDK" />
-          </button> */}
+          <h3 className="mb-1 text-lg font-semibold text-darkBlueDK">Description de l&apos;intervention</h3>
         </header>
 
         {!showUpdateInterventionCause ? (
-          <div className="">
-            {selectedIntervention.cause.split("\n").map((line, i) => (
-              <p key={i} className="text-gray-500">
+          <div className="space-y-1">
+            {(selectedIntervention.cause || "Aucune description renseignée.").split("\n").map((line, i) => (
+              <p key={i} className="text-sm leading-relaxed text-slate-600">
                 {line}
               </p>
             ))}
@@ -1259,11 +1266,11 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
         ) : (
           <div className="flex w-full flex-col gap-4">
             <textarea
-              className="w-full"
+              className="w-full rounded-xl border border-slate-200 p-3 text-sm"
               name="intervention_cause_update"
               id="intervention_cause_update"
-              rows={selectedIntervention.cause.split("\n").length}
-              value={tmpInterventionCause || selectedIntervention.cause}
+              rows={(selectedIntervention.cause || "").split("\n").length || 3}
+              value={tmpInterventionCause || selectedIntervention.cause || ""}
               onChange={(e) => setTmpInterventionCause(e.target.value)}
             />
 
@@ -2324,99 +2331,98 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
         </div>
       )}
 
-      {selectedIntervention.quotation_owner_validation && (
-        <div className="mb-7 flex w-fit flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
-          <header className="text-greenDK">
-            <h3 className="text-2xl">Devis</h3>
-          </header>
+      {selectedIntervention.quotation_owner_validation &&
+        Array.isArray(selectedIntervention.quotations) &&
+        selectedIntervention.quotations.filter((quotation: MediaWithDescriptionAndStatus) => quotation?.status === true)
+          .length > 0 && (
+          <div className="mb-7 flex w-fit flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-surface">
+            <header className="text-darkBlueDK">
+              <h3 className="text-xl font-semibold">Devis validé</h3>
+            </header>
 
-          <div className="w-fit">
-            {selectedIntervention.quotations
-              .filter((quotation: MediaWithDescriptionAndStatus) => quotation.status === true)
-              .map((quotation: MediaWithDescriptionAndStatus, index) =>
-                isPdf(quotation?.filepath) ? (
-                  <div
-                    key={`intervention_quotations-${quotation?.description}-${quotation?.filepath}`}
-                    className="flex flex-col items-center justify-center"
-                  >
-                    <div className="group relative">
-                      <iframe
-                        src={quotation?.filepath && quotationsSrcMap[quotation?.filepath]}
-                        title="PDF Viewer"
-                        className="aspect-square max-h-52 w-full"
-                      />
-                      <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                        <Dialog open={openQuotationDialog} onOpenChange={setOpenQuotationDialog}>
-                          <button onClick={() => setOpenQuotationDialog(index)}>
-                            <MagnifyingGlassIcon className="w-7 cursor-pointer text-white hover:text-greenDK" />
+            <div className="w-fit">
+              {(selectedIntervention.quotations || [])
+                .filter((quotation: MediaWithDescriptionAndStatus) => quotation?.status === true)
+                .map((quotation: MediaWithDescriptionAndStatus, index) =>
+                  isPdf(quotation?.filepath) ? (
+                    <div
+                      key={`intervention_quotations-${quotation?.description}-${quotation?.filepath}`}
+                      className="flex flex-col items-center justify-center"
+                    >
+                      <div className="group relative">
+                        <iframe
+                          src={quotation?.filepath && quotationsSrcMap[quotation?.filepath]}
+                          title="PDF Viewer"
+                          className="aspect-square max-h-52 w-full"
+                        />
+                        <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                          <Dialog open={openQuotationDialog} onOpenChange={setOpenQuotationDialog}>
+                            <button type="button" onClick={() => setOpenQuotationDialog(index)}>
+                              <MagnifyingGlassIcon className="w-7 cursor-pointer text-white hover:text-pinkDK" />
+                            </button>
+                            <DialogContent className="flex flex-col items-center md:max-w-fit">
+                              <iframe
+                                src={quotation?.filepath && quotationsSrcMap[quotation?.filepath]}
+                                title="PDF Viewer"
+                                className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
+                              />
+                            </DialogContent>
+                          </Dialog>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="mt-4 rounded-full border border-darkBlueDK px-5 py-2 text-sm font-medium text-darkBlueDK transition-colors hover:bg-darkBlueDK hover:text-white"
+                        onClick={() => setOpenQuotationDialog(true)}
+                      >
+                        Voir le devis sélectionné
+                      </button>
+                    </div>
+                  ) : (
+                    <div key={`intervention_quotations-${quotation?.description}-${quotation?.filepath}`}>
+                      <div className="group relative">
+                        <img
+                          src={quotation?.filepath && quotationsSrcMap[quotation?.filepath]}
+                          alt={quotation?.filepath || "Devis"}
+                          className="aspect-square max-h-52 w-full rounded-xl object-cover"
+                        />
+                        <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setSelectedQuotationLightboxController({
+                                toggler: !selectedQuotationLightboxController.toggler,
+                                slide: index + 1,
+                              })
+                            }
+                          >
+                            <MagnifyingGlassIcon className="w-7 text-white hover:text-pinkDK" />
                           </button>
-                          <DialogContent className="flex flex-col items-center md:max-w-fit">
-                            <iframe
-                              src={quotation?.filepath && quotationsSrcMap[quotation?.filepath]}
-                              title="PDF Viewer"
-                              className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
-                            />
-                          </DialogContent>
-                        </Dialog>
+                        </div>
                       </div>
-                      <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                        <button onClick={() => setOpenQuotationDialog(true)}>
-                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                        </button>
-                      </div>
+
+                      <button
+                        type="button"
+                        className="mt-4 rounded-full border border-darkBlueDK px-5 py-2 text-sm font-medium text-darkBlueDK transition-colors hover:bg-darkBlueDK hover:text-white"
+                        onClick={() =>
+                          setSelectedQuotationLightboxController({
+                            toggler: !selectedQuotationLightboxController.toggler,
+                            slide: 1,
+                          })
+                        }
+                      >
+                        Voir le devis sélectionné
+                      </button>
                     </div>
+                  ),
+                )}
 
-                    <button
-                      className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
-                      onClick={() => setOpenQuotationDialog(true)}
-                    >
-                      Voir le devis sélectionné
-                    </button>
-                  </div>
-                ) : (
-                  <div key={`intervention_quotations-${quotation?.description}-${quotation?.filepath}`}>
-                    <div className="group relative">
-                      <img
-                        src={quotation?.filepath && quotationsSrcMap[quotation?.filepath]}
-                        alt={quotation?.filepath}
-                        className="aspect-square max-h-52 w-full"
-                      />
-                      <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setSelectedQuotationLightboxController({
-                              toggler: !selectedQuotationLightboxController.toggler,
-                              slide: index + 1,
-                            })
-                          }
-                        >
-                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                        </button>
-                      </div>
-                    </div>
-
-                    <button
-                      className="mt-4 rounded-full border border-greenDK px-5 py-2 text-greenDK"
-                      onClick={() =>
-                        setSelectedQuotationLightboxController({
-                          toggler: !selectedQuotationLightboxController.toggler,
-                          slide: 1,
-                        })
-                      }
-                    >
-                      Voir le devis sélectionné
-                    </button>
-                  </div>
-                ),
-              )}
-
-            {selectedIntervention.quotations && (
               <FsLightbox
                 toggler={selectedQuotationLightboxController.toggler}
                 sources={[
-                  ...selectedIntervention.quotations
-                    .filter((quotation: MediaWithDescriptionAndStatus) => quotation.status === true)
+                  ...(selectedIntervention.quotations || [])
+                    .filter((quotation: MediaWithDescriptionAndStatus) => quotation?.status === true)
                     .map(
                       (quotation: MediaWithDescriptionAndStatus) =>
                         quotation?.filepath && quotationsSrcMap[quotation?.filepath],
@@ -2424,33 +2430,32 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
                 ]}
                 types={[
                   ...new Array(
-                    selectedIntervention.quotations.filter(
-                      (quotation: MediaWithDescriptionAndStatus) => quotation.status === true,
+                    (selectedIntervention.quotations || []).filter(
+                      (quotation: MediaWithDescriptionAndStatus) => quotation?.status === true,
                     ).length,
                   ).fill("image"),
                 ]}
                 slide={selectedQuotationLightboxController.slide}
               />
-            )}
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      <div className="flex flex-col gap-4 rounded-lg p-6 shadow-shadowDK">
-        <header className="text-greenDK">
-          <h3 className="text-2xl">Visuels de l'incidents</h3>
+      <div className="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-surface">
+        <header className="text-darkBlueDK">
+          <h3 className="text-lg font-semibold">Visuels de l&apos;incident</h3>
         </header>
 
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-          {selectedIntervention.intervention_medias &&
-            selectedIntervention.intervention_medias.map((media: MediaWithDescription, index: number) => (
-              <div key={`intervention_medias-${media.description}-${media.filepath}`} className="group relative">
+        {Array.isArray(selectedIntervention.intervention_medias) && selectedIntervention.intervention_medias.length > 0 ? (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+            {selectedIntervention.intervention_medias.map((media: MediaWithDescription, index: number) => (
+              <div key={`intervention_medias-${media?.description}-${media?.filepath}-${index}`} className="group relative">
                 <img
-                  src={media.filepath && interventionMediaSrcMap[media.filepath]}
-                  alt={media.filepath}
-                  className="aspect-square max-h-52 w-full"
+                  src={media?.filepath && interventionMediaSrcMap[media.filepath]}
+                  alt={media?.description || media?.filepath || "Visuel de l'incident"}
+                  className="aspect-square max-h-52 w-full rounded-xl object-cover"
                 />
-                <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 rounded-xl opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                   <button
                     type="button"
                     onClick={() =>
@@ -2460,33 +2465,49 @@ export const AdminInterventionDetailsPage = ({ interventionId, session }) => {
                       })
                     }
                   >
-                    <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                    <MagnifyingGlassIcon className="w-7 text-white hover:text-pinkDK" />
                   </button>
                 </div>
               </div>
             ))}
 
-          {selectedIntervention.intervention_medias && (
             <FsLightbox
               toggler={interventionLightboxController.toggler}
               sources={[
                 ...selectedIntervention.intervention_medias.map(
-                  (media: MediaWithDescription) => media.filepath && interventionMediaSrcMap[media.filepath],
+                  (media: MediaWithDescription) => media?.filepath && interventionMediaSrcMap[media.filepath],
                 ),
               ]}
               types={[...new Array(selectedIntervention.intervention_medias.length).fill("image")]}
               slide={interventionLightboxController.slide}
             />
-          )}
-        </div>
+          </div>
+        ) : (
+          <p className="text-sm text-slate-500">Aucun visuel n&apos;a été joint à cette déclaration.</p>
+        )}
       </div>
       {selectedIntervention.review_status === null || selectedIntervention.review_status === false ? (
-        <button className="mt-4 w-fit rounded-full bg-greenDK px-4 py-2 text-white" onClick={startInterventionReview}>
-          Commencer le traitement de l'intervention
+        <button
+          type="button"
+          className="mt-5 w-fit rounded-full bg-darkBlueDK px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pinkDK"
+          onClick={startInterventionReview}
+        >
+          Commencer le traitement de l&apos;intervention
         </button>
       ) : null}
     </div>
   ) : (
-    <div>{t("Loading intervention...")}</div>
+    <div className="mx-auto max-w-2xl p-8 text-center">
+      <h2 className="font-serif text-2xl font-medium text-darkBlueDK">Intervention introuvable</h2>
+      <p className="mt-2 text-sm text-slate-600">
+        Impossible de charger cette intervention. Vérifiez qu&apos;elle existe toujours.
+      </p>
+      <Link
+        href="/admin/dashboard/interventions"
+        className="mt-6 inline-flex rounded-full bg-darkBlueDK px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pinkDK"
+      >
+        Retour aux interventions
+      </Link>
+    </div>
   );
 };

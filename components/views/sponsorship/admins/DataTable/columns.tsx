@@ -17,16 +17,16 @@ enum COLUMN_ID {
 
 export enum TITLE  {
 	T1 = "ID",
-	T2 = "Nom parrain",
-	T3 = "Prénom parrain",
-	T4 = "Email parrain",
-	T5 = "Tel parrain",
-	T6 = "Nom filleul",
-	T7 = "Prénom filleul",
-	T8 = "Email filleul",
-	T9 = "Tel filleul",
-	T10 = "Crée le",
-	T11 = "Traité"
+	T2 = "Prénom parrain",
+	T3 = "Nom parrain",
+	T4 = "E-mail parrain",
+	T5 = "Tél. parrain",
+	T6 = "Prénom filleul",
+	T7 = "Nom filleul",
+	T8 = "E-mail filleul",
+	T9 = "Tél. filleul",
+	T10 = "Créé le",
+	T11 = "Statut"
 }
 
 export enum ACCESSOR_KEY {

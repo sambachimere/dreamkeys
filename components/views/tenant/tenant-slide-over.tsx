@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -45,6 +45,15 @@ interface TenantSlideOverProps {
 export function TenantSlideOver({ user, userProfile, godsons }: TenantSlideOverProps) {
   const { tenantSlideOverIsOpen, closeTenantSlideOver, tenantTab } = useLayoutSlideOverStore();
 
+  useEffect(() => {
+    if (!tenantSlideOverIsOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeTenantSlideOver();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [tenantSlideOverIsOpen, closeTenantSlideOver]);
+
   function _RenderTab() {
     if (tenantTab === LayoutSlideOverTabs.NOTIFICATIONS) {
       return <NotificationsList user={user} />;
@@ -65,6 +74,8 @@ export function TenantSlideOver({ user, userProfile, godsons }: TenantSlideOverP
         onClick={() => closeTenantSlideOver()}
       ></div>
       <div
+        role={tenantSlideOverIsOpen ? "dialog" : undefined}
+        aria-modal={tenantSlideOverIsOpen ? "true" : undefined}
         className={cn(
           "fixed right-0 top-0 z-40 h-[100dvh] overflow-hidden overscroll-contain bg-white transition-[width] duration-300",
           tenantSlideOverIsOpen ? "w-full md:w-[50vw] xl:w-[33vw] 2xl:w-[30vw]" : "w-0",
@@ -82,54 +93,56 @@ function HelpTab() {
   const { closeTenantSlideOver } = useLayoutSlideOverStore();
   return (
     <div className="mt-[56px] flex h-full flex-col overflow-y-scroll bg-white pb-[65px] shadow-xl sm:mt-[72px]">
-      <div className="cursor-pointer border-b py-4" onClick={closeTenantSlideOver}>
+      <button type="button" className="w-full cursor-pointer border-b py-4 text-left" onClick={closeTenantSlideOver}>
         <div className="flex items-center justify-between px-4">
-          <ArrowLeftIcon className="w-8 text-blackDK" />
-          <p className="text-lg font-semibold leading-6 text-blackDK lg:text-xl">Besoin d'aide ?</p>
-          <div />
+          <ArrowLeftIcon className="w-7 text-darkBlueDK" />
+          <p className="text-lg font-semibold leading-6 text-darkBlueDK lg:text-xl">Besoin d&apos;aide ?</p>
+          <div className="w-7" />
         </div>
-      </div>
+      </button>
       <div className="relative mt-6 flex h-full flex-col justify-between">
-        <div className="">
-          <div className="flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center text-blackDK sm:px-6">
+        <div>
+          <div className="flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center text-darkBlueDK sm:px-6">
             <h2 className="text-xl font-semibold lg:text-2xl">Questions fréquentes</h2>
-            <p className="text-sm lg:text-base">
+            <p className="text-sm text-slate-600 lg:text-base">
               Pour vous aider, nous ajoutons régulièrement les réponses à vos questions les plus fréquentes.
             </p>
-            <a
-              href="/#faq"
-              target="_blank"
-              className="w-60 rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:text-base"
-            >
-              CONSULTER LA FAQ
-            </a>
-          </div>
-          <div className="flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center text-blackDK sm:px-6">
-            <h2 className="text-xl font-semibold lg:text-2xl">Votre service client</h2>
-            <p className="text-sm lg:text-base">
-              Notre équipe est là pour vous accompagner du lundi au vendredi de 9:00 à 22:00 et tout le week-end de
-              10:00 à 18:00.
-            </p>
             <Link
-              href="#"
-              className="w-60 rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white transition hover:bg-pinkDK hover:text-white lg:text-base"
+              href="/#faq"
+              onClick={closeTenantSlideOver}
+              className="w-60 rounded-full bg-darkBlueDK px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pinkDK"
             >
-              OUVRIR LE CHAT
+              Consulter la FAQ
             </Link>
+          </div>
+          <div className="flex flex-col items-center justify-center gap-4 px-4 pb-8 text-center text-darkBlueDK sm:px-6">
+            <h2 className="text-xl font-semibold lg:text-2xl">Votre service client</h2>
+            <p className="text-sm text-slate-600 lg:text-base">
+              Notre équipe est là pour vous accompagner du lundi au vendredi de 9h00 à 20h00 et le week-end de 10h00 à
+              18h00.
+            </p>
+            <a
+              href="mailto:support@dreamkeys.fr?subject=Accompagnement%20locataire%20DreamKeys"
+              className="w-60 rounded-full bg-pinkDK px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-pinkDK/90"
+            >
+              Contacter un conseiller
+            </a>
             <a
               href="mailto:support@dreamkeys.fr"
-              target="_blank"
-              className="w-60 rounded-full bg-[#EFEFF2] px-4 py-2 text-sm font-semibold text-blackDK transition lg:text-base"
+              className="w-60 rounded-full bg-[#F7F5F2] px-4 py-2.5 text-sm font-semibold text-darkBlueDK transition-colors hover:bg-stone-200/70"
             >
               support@dreamkeys.fr
             </a>
           </div>
         </div>
 
-        <div className="flex cursor-pointer items-center justify-between gap-4 border-t px-4 py-6 text-lg font-semibold text-blackDK sm:px-6 lg:text-xl">
-          <p>Mon gestionnaire</p>
-          <ChatBubbleOvalLeftEllipsisIcon className="w-9 text-pinkDK lg:w-10" />
-        </div>
+        <a
+          href="mailto:support@dreamkeys.fr?subject=Message%20pour%20mon%20gestionnaire"
+          className="flex items-center justify-between gap-4 border-t px-4 py-6 text-lg font-semibold text-darkBlueDK transition-colors hover:bg-[#F7F5F2] sm:px-6"
+        >
+          <span>Mon gestionnaire</span>
+          <ChatBubbleOvalLeftEllipsisIcon className="w-8 text-pinkDK" />
+        </a>
       </div>
     </div>
   );
@@ -138,8 +151,6 @@ function HelpTab() {
 function ProfileTab({ userProfile, godsons }) {
   const { section } = useLayoutSlideOverStore();
   const [showSponsorshipPage, setShowSponsorshipPage] = useState(false);
-
-  console.log("ProfileTab section: ", section);
 
   function pageToShow() {
     if (showSponsorshipPage || section === LayoutSlideOverSections.SPONSORSHIP) {
@@ -153,30 +164,24 @@ function ProfileTab({ userProfile, godsons }) {
 }
 
 function HomeProfileTab({ onShowSponsorshipPageClick }) {
-  const router = useRouter();
   const supabase = createClient();
   const [userProfile] = useProfilesStore((state) => [state.userProfile, state.fetchUserProfile]);
 
-  // useEffect(() => {
-  //   console.log("HomeProfileTab -> userProfile: ", userProfile);
-  // }, []);
-
   async function handleSignOut() {
     try {
-      await updateUserProfileByUserId({
-        userId: userProfile?.profile_id,
-        updateParams: {
-          ...userProfile,
-          last_active_dashboard: "owner",
-        },
-      });
+      if (userProfile?.profile_id) {
+        await updateUserProfileByUserId({
+          userId: userProfile.profile_id,
+          updateParams: {
+            ...userProfile,
+            last_active_dashboard: "tenant",
+          },
+        }).catch(() => {});
+      }
 
       await supabase.auth.signOut();
-
-      router.push("/");
-    } catch (error) {
-      alert("Erreur lors de la mise à jour du dashboard actif");
-      console.warn(error);
+    } finally {
+      window.location.href = "/";
     }
   }
 

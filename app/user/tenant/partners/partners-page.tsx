@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
+import Image, { StaticImageData } from "next/image";
+import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 
-import MBSLogo from "@/public/logos/partners/mbs-logo.svg";
-import HBSLogo from "@/public/logos/partners/hbs-logo.jpeg";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
 import EngieLogo from "@/public/logos/partners/engie-logo.png";
 import FreeLogo from "@/public/logos/partners/free-logo.svg";
 import IlekLogo from "@/public/logos/partners/ilek-logo.png";
@@ -14,244 +16,269 @@ import NextoriesLogo from "@/public/logos/partners/nextories-logo.png";
 import MonPetitPlacementLogo from "@/public/logos/partners/mon-petit-placement-logo.svg";
 import ClimbLogo from "@/public/logos/partners/climb-logo.png";
 import PapernestLogo from "@/public/logos/partners/papernest-logo.png";
+import MBSLogo from "@/public/logos/partners/mbs-logo.svg";
+import HBSLogo from "@/public/logos/partners/hbs-logo.jpeg";
 
-const partnersInfos = [
-  {
-    id: "partnerMBS",
-    logo: MBSLogo,
-    secteur: "Plomberie et travaux tout corps d'état",
-    description: {
-      __html:
-        "Une entreprise dynamique, familiale et expérimentée, à votre écoute. Spécialisée dans la recherche de fuite, le dégorgement, la plomberie, la couverture et les travaux tout corps d'état. Faire appel à MBS Services & Travaux c’est avant tout choisir la qualité, l’excellence et la tranquillité. Chaque situation est traitée de la meilleure des manières.",
-    },
-    knowMore: false,
-    button: {
-      title: "Découvrir MBS",
-      url: "https://www.mbs-services.fr/",
-    },
-  },
-  {
-    id: "partnerHBS",
-    logo: HBSLogo,
-    secteur: "Couverture",
-    description: {
-      __html:
-        "Une entreprise dynamique, familiale et expérimentée, à votre écoute. Spécialisée dans la recherche de fuite, le dégorgement, la plomberie, la couverture et les travaux tout corps d'état. Faire appel à MBS Services & Travaux c’est avant tout choisir la qualité, l’excellence et la tranquillité. Chaque situation est traitée de la meilleure des manières.",
-    },
-    knowMore: false,
-    button: {
-      title: "Découvrir HBS",
-      url: "https://www.mbs-services.fr/",
-    },
-  },
-  {
-    id: "partnerEngie",
-    logo: EngieLogo,
-    secteur: "Fournisseur de gaz",
-    description: {
-      __html:
-        "Le premier fournisseur de gaz naturel en France. Engie vous permet de souscrire à votre contrat gaz en 5 minutes, sans engagement et sans frais d’annulation.",
-    },
-    knowMore: false,
-    button: {
-      title: "Découvrir Engie",
-      url: "https://particuliers.engie.fr/fournisseur-energie.html",
-    },
-  },
-  {
-    id: "partnerFree",
-    logo: FreeLogo,
-    secteur: "Box internet",
-    description: {
-      __html:
-        "<div><p style='margin-bottom: 10px'>Choisissez Free pour la box internet de votre futur logement. Vous pouvez bénéficier de réductions sur vos freebox et vos forfaits mobiles.</p><p>Free c'est le <strong>N°1 du débit fibre</strong> depuis 2 ans.</p></div>",
-    },
-    knowMore: true,
-    knowMoreIsOpen: false,
-    knowMoreText: {
-      __html:
-        "<div><p style='margin-bottom: 10px'>Pourquoi passer par Free pour sa box internet :</p><ul style='display: block; list-style-type: disc; margin-bottom: 5px; padding-left: 40px'><li><p>93% de leurs abonnés recommandent Free</p></li><li><p>Un service abonnés disponible tous les jours de 7h à minuit</p></li><li><p>+ de 180 boutiques en France</p></li><li><p>Le débit fibre Free classé n°1</p></li><li><p>Des prix avantageux pour toute la famille</p></li></ul></div>",
-    },
-    button: {
-      title: "Choisissez votre Freebox",
-      url: "https://www.free.fr/freebox/?pk_campaign=comparateurs-filrouge-&pk_source=puremium&pk_medium=affiliation&pk_content=home&s=1524&t=1025157f5b3daa73204477543c677",
-    },
-  },
-  {
-    id: "partnerIlek",
-    logo: IlekLogo,
-    secteur: "Fournisseur d'électricité et gaz",
-    description: {
-      __html:
-        "Emménagez en toute sérénité grâce à notre partenaire énergie ilek. Le fournisseur de gaz et électricité ilek promet une énergie verte aux mêmes tarifs qu'EDF. ⚡️",
-    },
-    knowMore: true,
-    knowMoreIsOpen: false,
-    knowMoreText: {
-      __html:
-        "<div><p style='margin-bottom: 10px'>ilek est un fournisseur d’énergie renouvelable et locale qui s’engage à rendre l’énergie plus verte en France. En proposant de l’électricité et du gaz uniquement produit en circuit court, chaque française et français peut ainsi soutenir le développement de cette filière et participer à la transition énergétique. Avec ilek, on connait l’origine de son énergie et on sait que sa facture contribue à cette transformation pour la planète.</p><p>Et en bonus : le service client aussi, est français et engagé !</p></div>",
-    },
-    button: {
-      title: "20€ offerts chez ilek",
-      url: "https://www.ilek.fr/particuliers/",
-    },
-  },
+type PartnerItem = {
+  id: string;
+  name: string;
+  logo: StaticImageData | string;
+  sector: string;
+  paragraphs: string[];
+  bullets?: string[];
+  moreParagraphs?: string[];
+  moreBullets?: string[];
+  ctaLabel: string;
+  ctaUrl: string;
+};
+
+const TENANT_PARTNERS: PartnerItem[] = [
   {
     id: "partnerLuko",
+    name: "Luko",
     logo: LukoLogo,
-    secteur: "Assurance habitation",
-    description: {
-      __html:
-        "<div><p style='margin-bottom: 10px'>DreamKeys s'associe à Luko pour vous <b>offrir 1 mois sur votre assurance Habitation</b> 🏠</p><p style='margin-bottom: 10px'>Luko, c'est la néo-assurance habitation #1 en Europe : </p><ul style='display:block;list-style-type: disc;margin-bottom: 10px;padding-left: 40px;'><li><p>+350k assurés</p></li><li><p>Assuré(e) en 2mn, et 20% moins cher en moyenne que le marché </p></li><li><p>Remboursements 2x plus rapides en cas de sinistres</p></li></ul></div>",
-    },
-    knowMore: true,
-    knowMoreIsOpen: false,
-    knowMoreText: {
-      __html:
-        "Que vous veniez d'emménager ou que vous changiez d'assureur, vous pouvez bénéficier des services de Luko en quelques clics. Nous avons choisi Luko car nous partageons le même ADN : un service 100% digital, simple et transparent. Nous avons négocié votre premier mois d'assurance habitation offert si vous souscrivez via l'interface DreamKeys.",
-    },
-    button: {
-      title: "1 mois offert chez Luko",
-      url: "https://www.luko.eu/fr/",
-    },
-  },
-  {
-    id: "partnerNextories",
-    logo: NextoriesLogo,
-    secteur: "Plateforme de déménageurs",
-    description: {
-      __html:
-        "<div><p style='margin-bottom: 10px'>Nextories vous accompagne dans votre déménagement du début à la fin !</p><ul style='display: block; list-style-type: disc; margin-bottom: 5px; padding-left: 40px'><li><p><strong>100% Gratuit</strong> et <strong>sans engagement</strong></p></li><li><p><strong>Personnalisé :</strong> un interlocuteur dédié, vous accompagne tout au long de votre projet.</p></li><li><p><strong>Garanti zéro mauvaise surprise :</strong> une estimation rigoureuse et exhaustive, par visio-conférence.</p></li><li><p><strong>Premium :</strong> des déménageurs professionnels, sélectionnés et certifiés pour la qualité et le sérieux de leurs prestations, validés par nos avis clients.</p></li></ul></div>",
-    },
-    knowMore: true,
-    knowMoreIsOpen: false,
-    knowMoreText: {
-      __html:
-        "<div><p style='margin-bottom: 10px'>Nextories vous accompagne sur ces différentes étapes :</p><ul style='display: block; list-style-type: decimal; margin-bottom: 5px; padding-left: 40px'><li><p><strong>Evaluation du besoin :</strong>un expert est attribué à chaque utilisateur qui bénéficie d'un accompagnementpersonnalisé.</p></li><li><p><strong>La sélection des meilleures offres :</strong> après la mise en concurrence de notre réseau de déménageursprofessionnels, l’utilisateur accède à un comparatif des meilleures offres présélectionnées. projet.</p></li><li><p><strong>Le choix du prestataire :</strong> l’utilisateur choisi un déménageur en toute transparence sur la base despropositions transmises par Nextories.</p></li></ul></div>",
-    },
-    button: {
-      title: "Déménagez avec Nextories",
-      url: "https://www.nextories.com/",
-    },
-  },
-  {
-    id: "partnerMonPetitPlacement",
-    logo: MonPetitPlacementLogo,
-    secteur: "Plateforme d'investissement",
-    description: {
-      __html:
-        "<div><p style='margin-bottom: 10px'>🚀 Donne un coup de booste à ton épargne avec Mon Petit Placement</p><p style='margin-bottom: 10px'>DreamKeys s'associe à Mon Petit Placement pour rendre <strong>l'investissement accessible à tous</strong>. Grâce à DreamKeys,vous pouvez bénéficiez de <strong>30% de réduction</strong> sur leurs commissions.</p><p style='margin-bottom: 10px'>C’est LA solution simple et efficace pour faire fructifier ton épargne et accéder aux meilleurs placements dès 300€ et enmoins de 10 minutes !</p><p style='margin-bottom: 10px'></div>",
-    },
-    knowMore: true,
-    knowMoreIsOpen: false,
-    knowMoreText: {
-      __html:
-        "<div><p style='margin-bottom: 10px'>Et tu n’es pas seul ! Leur équipe d’experts construit avec toi une stratégie d’investissement sur-mesure, à ton image et estdisponible 7j/7 pour t’aiguiller et répondre à toutes tes questions.</p><p style='margin-bottom: 10px'>Un placement gagnant-gagnant ! Avec leur commission à la performance, ils alignent leurs intérêts avec les tiens et serémunèrent uniquement si ton investissement performe.</p><p style='margin-bottom: 10px'>Le petit plus ? Tu peux aussi investir en accord avec tes valeurs, grâce à leurs portefeuilles thématiques : climat, égalité,solidarité, santé, technologie ou encore emploi, il y en a pour tous les goûts ! Code promotionnel : DreamKeys30</p></div>",
-    },
-    button: {
-      title: "30% offers sur vos commissions",
-      url: "https://www.monpetitplacement.fr",
-    },
-  },
-  {
-    id: "partnerClimb",
-    logo: ClimbLogo,
-    secteur: "Réduction d’impôts",
-    description: {
-      __html:
-        "<div><p style='margin-bottom: 10px'>Les experts Climb vous accompagnent et vous aident à réduire vos impôts. En moyenne, vous économiserez 4500€ / an. 800 000 utilisateurs leur ont déjà fait confiance et ont attribué la note de 4,9/5 à leur service.</p><p>Bénéficiez de l'accompagnement des experts Climb gratuitement dans l'aide à la déclaration de vos revenus (partage d'écran et une prise en main complète sur impots.gouv).</p></div>",
-    },
-    button: {
-      title: "Découvrir Climb",
-      url: "https://www.weareclimb.fr/",
-    },
+    sector: "Assurance habitation",
+    paragraphs: [
+      "DreamKeys s’associe à Luko pour vous offrir votre 1er\u00A0mois d’assurance habitation lors de votre emménagement.",
+    ],
+    bullets: [
+      "Attestation d’assurance immédiate en 2\u00A0minutes",
+      "Tarifs jusqu’à 20\u00A0% plus avantageux en moyenne",
+      "Indemnisation accélérée en cas de sinistre",
+    ],
+    moreParagraphs: [
+      "Que vous veniez d’emménager ou souhaitiez changer d’assureur, profitez d’un service 100\u00A0% digital et de votre premier mois offert via DreamKeys.",
+    ],
+    ctaLabel: "1\u00A0mois offert chez Luko",
+    ctaUrl: "https://www.luko.eu/fr/",
   },
   {
     id: "partnerPapernest",
+    name: "Papernest",
     logo: PapernestLogo,
-    secteur: "La conciergerie 2.0",
-    description: {
-      __html:
-        "Papernest est une conciergerie administrative qui s’occupe gratuitement de tester votre éligibilité puis de trouver pour vous la meilleure offre de box internet pour votre nouveau logement. Ne perdez plus de temps pour trouver les meilleures offres, notre partenaire papernest s’en charge pour vous ! Il s’occupe de tout, de la souscription à la résiliation. C’est simple, rapide et 100% gratuit.",
-    },
-    button: {
-      title: "Découvrir Papernest",
-      url: "https://app.papernest.com/",
-    },
+    sector: "Conciergerie emménagement",
+    paragraphs: [
+      "Conciergerie administrative 100\u00A0% gratuite qui teste votre éligibilité et s’occupe du transfert de vos contrats d’énergie, internet et courrier.",
+    ],
+    ctaLabel: "Découvrir Papernest",
+    ctaUrl: "https://app.papernest.com/",
+  },
+  {
+    id: "partnerIlek",
+    name: "ilek",
+    logo: IlekLogo,
+    sector: "Électricité verte & biogaz",
+    paragraphs: [
+      "Emménagez en toute sérénité grâce à ilek\u00A0: électricité renouvelable et gaz vert produits en France, avec un service client français et engagé.",
+    ],
+    moreParagraphs: [
+      "En choisissant ilek, vous connaissez l’origine locale de votre énergie et soutenez directement des producteurs indépendants.",
+    ],
+    ctaLabel: "20\u00A0€ offerts chez ilek",
+    ctaUrl: "https://www.ilek.fr/particuliers/",
+  },
+  {
+    id: "partnerFree",
+    name: "Free",
+    logo: FreeLogo,
+    sector: "Box internet & fibre",
+    paragraphs: [
+      "Équipez votre nouveau logement en très haut débit fibre et profitez d’avantages tarifaires sur vos forfaits Freebox et mobiles.",
+    ],
+    moreParagraphs: ["Pourquoi choisir Free pour votre box internet\u00A0:"],
+    moreBullets: [
+      "93\u00A0% des abonnés recommandent Free",
+      "Service abonnés disponible 7\u00A0j/7 de 7\u00A0h à minuit",
+      "Plus de 180\u00A0boutiques en France",
+    ],
+    ctaLabel: "Choisir votre Freebox",
+    ctaUrl: "https://www.free.fr/freebox/",
+  },
+  {
+    id: "partnerNextories",
+    name: "Nextories",
+    logo: NextoriesLogo,
+    sector: "Plateforme de déménageurs",
+    paragraphs: [
+      "Nextories vous accompagne dans votre déménagement du début à la fin grâce à des déménageurs certifiés.",
+    ],
+    bullets: [
+      "100\u00A0% gratuit et sans engagement",
+      "Interlocuteur dédié et estimation rigoureuse en visioconférence",
+      "Devis comparables et transparents sans mauvaise surprise",
+    ],
+    ctaLabel: "Déménager avec Nextories",
+    ctaUrl: "https://www.nextories.com/",
+  },
+  {
+    id: "partnerEngie",
+    name: "Engie",
+    logo: EngieLogo,
+    sector: "Fournisseur de gaz naturel",
+    paragraphs: [
+      "Premier fournisseur de gaz naturel en France. Souscrivez votre contrat gaz en 5\u00A0minutes, sans engagement et sans frais d’annulation.",
+    ],
+    ctaLabel: "Découvrir Engie",
+    ctaUrl: "https://particuliers.engie.fr/fournisseur-energie.html",
+  },
+  {
+    id: "partnerMonPetitPlacement",
+    name: "Mon Petit Placement",
+    logo: MonPetitPlacementLogo,
+    sector: "Épargne et investissement",
+    paragraphs: [
+      "Faites fructifier votre épargne dès 300\u00A0€ en moins de 10\u00A0minutes. Avec DreamKeys, bénéficiez de 30\u00A0% de réduction sur vos commissions (code\u00A0: DreamKeys30).",
+    ],
+    ctaLabel: "30\u00A0% offerts sur vos commissions",
+    ctaUrl: "https://www.monpetitplacement.fr",
+  },
+  {
+    id: "partnerClimb",
+    name: "Climb",
+    logo: ClimbLogo,
+    sector: "Déclaration & fiscalité",
+    paragraphs: [
+      "Les conseillers Climb vous accompagnent gratuitement pour optimiser votre déclaration de revenus et réduire vos impôts.",
+    ],
+    ctaLabel: "Découvrir Climb",
+    ctaUrl: "https://www.weareclimb.fr/",
+  },
+  {
+    id: "partnerMBS",
+    name: "MBS Services & Travaux",
+    logo: MBSLogo,
+    sector: "Plomberie et dépannage",
+    paragraphs: [
+      "Entreprise familiale spécialisée en plomberie, recherche de fuite et travaux tout corps d’état pour des interventions rapides et soignées.",
+    ],
+    ctaLabel: "Découvrir MBS",
+    ctaUrl: "https://www.mbs-services.fr/",
+  },
+  {
+    id: "partnerHBS",
+    name: "HBS Couverture",
+    logo: HBSLogo,
+    sector: "Couverture et étanchéité",
+    paragraphs: [
+      "Artisans couvreurs spécialisés dans la réparation de toitures, zinguerie et étanchéité des terrasses.",
+    ],
+    ctaLabel: "Contacter HBS",
+    ctaUrl: "mailto:partenaires@dreamkeys.fr?subject=Demande%20d%27information%20HBS%20Couverture",
   },
 ];
 
 export const PartnersPage = () => {
-  const [partners, setPartners] = useState(partnersInfos);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
 
-  function handleOnKnowMoreClick(partnerId) {
-    setPartners((prevState: any) => {
-      const newState = prevState.map((partner) => {
-        if (partner.id === partnerId) {
-          return {
-            ...partner,
-            knowMoreIsOpen: !partner.knowMoreIsOpen,
-          };
-        }
-
-        return partner;
-      });
-
-      return newState;
-    });
+  function toggleExpanded(id: string) {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
   }
 
   return (
-    <>
-      <div className="m-5 space-y-10">
-        <h1 className="text-3xl font-semibold sm:text-4xl">Nos partenaires</h1>
-        <p>
-          DreamKeys fait équipe avec des prestataires de confiance, pour vous assurer un séjour de qualité dans votre
-          logement.
+    <div className="mx-auto max-w-6xl space-y-8 p-4 sm:p-6">
+      <div className="space-y-2">
+        <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
+          Nos partenaires
+        </h1>
+        <p className="max-w-2xl text-pretty text-sm text-slate-600 sm:text-base">
+          DreamKeys fait équipe avec des prestataires de confiance pour faciliter votre emménagement et votre
+          quotidien dans votre logement.
         </p>
-
-        <div className="grid gap-10 sm:grid-cols-2">
-          {partners.map((partner) => (
-            <div key={partner.id} className="flex min-h-96 flex-col justify-between space-y-5 p-10 shadow-shadowDK">
-              <div className="space-y-5">
-                <Image src={partner.logo} alt="" className="w-32" />
-                <p className="text-gray-700">{partner.secteur}</p>
-                <p dangerouslySetInnerHTML={partner.description} />
-                {partner.knowMore && (
-                  <div className="space-y-5">
-                    {partner.knowMoreIsOpen && (
-                      <div>
-                        <p dangerouslySetInnerHTML={partner.knowMoreText} />
-                      </div>
-                    )}
-                    <button
-                      onClick={() => handleOnKnowMoreClick(partner.id)}
-                      className="flex items-center space-x-1 text-greenDK"
-                    >
-                      {partner.knowMoreIsOpen ? (
-                        <ChevronUpIcon className="h-6 w-6" aria-hidden="true" />
-                      ) : (
-                        <ChevronDownIcon className="h-6 w-6" aria-hidden="true" />
-                      )}
-                      <p>En savoir plus</p>
-                    </button>
-                  </div>
-                )}
-              </div>
-              <div className="pt-5">
-                <a
-                  href={partner.button.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 rounded-full bg-greenDK px-4 py-2 text-white"
-                >
-                  {partner.button.title}
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
       </div>
-    </>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        {TENANT_PARTNERS.map((partner) => {
+          const isOpen = !!expandedIds[partner.id];
+          const hasMore = Boolean(partner.moreParagraphs?.length || partner.moreBullets?.length);
+
+          return (
+            <Card
+              key={partner.id}
+              className="flex flex-col justify-between border-slate-200/80 bg-white shadow-surface"
+            >
+              <CardContent className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex h-12 items-center">
+                      <Image
+                        src={partner.logo}
+                        alt={partner.name}
+                        className="max-h-11 w-auto max-w-[140px] object-contain"
+                      />
+                    </div>
+                    <Badge
+                      variant="secondary"
+                      className="rounded-full bg-slate-100 text-xs font-medium text-slate-700"
+                    >
+                      {partner.sector}
+                    </Badge>
+                  </div>
+
+                  <div className="space-y-2.5 text-sm leading-relaxed text-slate-600">
+                    {partner.paragraphs.map((text, idx) => (
+                      <p key={idx}>{text}</p>
+                    ))}
+                    {partner.bullets && (
+                      <ul className="list-disc space-y-1 pl-5 text-slate-600">
+                        {partner.bullets.map((bullet, idx) => (
+                          <li key={idx}>{bullet}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  {hasMore && (
+                    <div className="space-y-3 pt-1">
+                      {isOpen && (
+                        <div className="space-y-2 rounded-xl border border-slate-100 bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-600">
+                          {partner.moreParagraphs?.map((text, idx) => (
+                            <p key={idx}>{text}</p>
+                          ))}
+                          {partner.moreBullets && (
+                            <ul className="list-disc space-y-1 pl-5">
+                              {partner.moreBullets.map((bullet, idx) => (
+                                <li key={idx}>{bullet}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => toggleExpanded(partner.id)}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-darkBlueDK transition-colors hover:text-pinkDK"
+                      >
+                        {isOpen ? (
+                          <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                        )}
+                        <span>{isOpen ? "Masquer les détails" : "En savoir plus"}</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="pt-2">
+                  <Button
+                    asChild
+                    className="rounded-full bg-darkBlueDK px-5 text-sm font-semibold text-white hover:bg-pinkDK"
+                  >
+                    <a
+                      href={partner.ctaUrl}
+                      target={partner.ctaUrl.startsWith("http") ? "_blank" : undefined}
+                      rel={partner.ctaUrl.startsWith("http") ? "noopener noreferrer" : undefined}
+                    >
+                      <span>{partner.ctaLabel}</span>
+                      <ExternalLink className="ml-2 h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
   );
 };

@@ -5,17 +5,12 @@ export type AvatarItemProps = {
   alt?: string;
   fallback?: string;
 };
-export function AvatarItem({ avatarSrc, alt, fallback }: AvatarItemProps) {
+
+export function AvatarItem({ avatarSrc, alt = "Candidat DreamKeys", fallback = "DK" }: AvatarItemProps) {
   return (
-    <Avatar className="-ml-2 h-10 w-10 border border-blackDK">
-      <AvatarImage
-        src={
-          avatarSrc ||
-          "https://w7.pngwing.com/pngs/505/761/png-transparent-login-computer-icons-avatar-icon-monochrome-black-silhouette.png"
-        }
-        alt={alt || "@shadcn"}
-      />
-      <AvatarFallback>{fallback || "?"}</AvatarFallback>
+    <Avatar className="h-10 w-10 border border-stone-200 bg-darkBlueDK text-white">
+      {avatarSrc ? <AvatarImage src={avatarSrc} alt={alt} /> : null}
+      <AvatarFallback className="bg-darkBlueDK text-xs font-semibold text-white">{fallback}</AvatarFallback>
     </Avatar>
   );
 }

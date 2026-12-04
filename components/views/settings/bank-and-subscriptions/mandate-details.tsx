@@ -12,11 +12,13 @@ import { UpdateRentalOffersModal } from "@/components/views/settings/bank-and-su
 import { UpdateManagementOffersModal } from "@/components/views/settings/bank-and-subscriptions/update-management-offers";
 import { UpdateInsuranceModal } from "@/components/views/settings/bank-and-subscriptions/update-insurance-modal";
 
+import { formatCurrency, formatSurface } from "@/lib/formatters";
+
 export type MandateDetailsProps = {
   mandate: MandatesWithAllRelations;
 };
 export function MandateDetails({ mandate }: MandateDetailsProps) {
-  const property = mandate.properties;
+  const property = mandate?.properties;
   const { t } = useTranslation();
 
   const [showUpdateIbanModal, setShowUpdateIbanModal] = useState(false);
@@ -41,32 +43,33 @@ export function MandateDetails({ mandate }: MandateDetailsProps) {
   }
 
   return (
-    <div className="mandate-details overflow-hidden rounded-xl border">
-      <header className="border-b bg-cardLightGrayDK p-3 px-4">
-        <p className="text-lg font-semibold">
+    <div className="mandate-details overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-surface">
+      <header className="border-b border-slate-100 bg-slate-50/70 px-5 py-3.5">
+        <p className="text-base font-semibold text-darkBlueDK tabular-nums">
           Mandat n°<span className="text-pinkDK">{mandate.id}</span>
         </p>
       </header>
 
-      <div className="flex gap-4 border-b p-3 px-4">
-        {property.property_photos?.length > 0 ? (
+      <div className="flex items-center gap-4 border-b border-slate-100 px-5 py-4">
+        {property?.property_photos?.length > 0 ? (
           <img
-            src={propertiesServiceClient.getPropertyMediaSrc(property.property_photos?.[0] as PropertyMedia)}
-            alt={property.address}
-            className="aspect-square h-24 w-24 min-w-24 rounded-md object-cover"
+            src={propertiesServiceClient.getPropertyMediaSrc(property.property_photos[0] as PropertyMedia)}
+            alt={property?.address || "Bien sous mandat"}
+            className="aspect-square h-20 w-20 min-w-20 rounded-xl object-cover"
           />
         ) : (
           <Image
             src={ProprietyCreationInProgress}
-            alt="Image logement en cours de création"
-            className="h-24 w-24 min-w-24 object-contain"
+            alt="Logement en cours de création"
+            className="h-20 w-20 min-w-20 rounded-xl object-contain"
           />
         )}
 
-        <div className="flex flex-col">
-          <p className="font-semibold">{property.address}</p>
-          <p>
-            {property.surface}m² <span className="font-bold">-</span> {property.rent}€
+        <div className="flex flex-col gap-1">
+          <p className="font-semibold text-darkBlueDK">{property?.address || "Adresse en cours de renseignement"}</p>
+          <p className="text-sm text-slate-600 tabular-nums">
+            {formatSurface(property?.surface)} <span className="mx-1 text-slate-300">·</span>{" "}
+            {formatCurrency(property?.rent)}
           </p>
         </div>
       </div>

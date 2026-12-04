@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, CheckCircle2, FileCheck2, ShieldCheck } from "lucide-react";
 
@@ -30,38 +31,83 @@ const PILLARS = [
   },
 ];
 
+const KEY_FIGURES = [
+  { value: "< 15\u00A0j", label: "Délai moyen de relocation" },
+  { value: "3,9\u00A0%", label: "Gestion locative TTC sans frais cachés" },
+  { value: "48\u00A0h", label: "Réponse moyenne sur dossier complet" },
+  { value: "6 villes", label: "Métropoles couvertes en France" },
+];
+
 export default function Page() {
   return (
     <div className="bg-white">
-      <section className="border-b border-stone-200/80 bg-[#F7F5F2] px-5 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">À propos de DreamKeys</p>
-          <h1 className="mt-3 font-serif text-balance text-3xl font-medium leading-tight tracking-tight text-darkBlueDK sm:text-5xl">
-            Réinventer la location et la gestion locative en France.
-          </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-slate-600 md:text-lg">
-            DreamKeys associe l&apos;exigence d&apos;une agence immobilière agréée à la fluidité du numérique : visites
-            enrichies, dossiers vérifiés, bail électronique et pilotage financier transparent pour les propriétaires
-            comme pour les locataires.
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <Button
-              asChild
-              className="h-11 rounded-full bg-darkBlueDK px-7 text-sm font-semibold text-white transition-colors hover:bg-pinkDK"
-            >
-              <Link href="/appartements" className="inline-flex items-center gap-2">
-                <span>Découvrir nos logements</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="h-11 rounded-full border-stone-300 bg-white px-7 text-sm font-semibold text-darkBlueDK transition-colors hover:border-darkBlueDK hover:bg-darkBlueDK hover:text-white"
-            >
-              <Link href="/gestion-locative">Confier mon bien</Link>
-            </Button>
+      <section className="border-b border-stone-200/80 bg-[#F7F5F2] px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="space-y-6 lg:col-span-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">À propos de DreamKeys</p>
+            <h1 className="font-serif text-balance text-3xl font-medium leading-[1.12] tracking-tight text-darkBlueDK sm:text-5xl">
+              Réinventer la location et la gestion locative en France.
+            </h1>
+            <p className="text-pretty text-base leading-relaxed text-slate-600">
+              DreamKeys associe l&apos;exigence d&apos;une agence immobilière agréée à la fluidité du numérique : visites
+              virtuelles 360°, dossiers vérifiés, bail électronique et pilotage financier transparent pour les
+              propriétaires comme pour les locataires.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Button
+                asChild
+                className="h-11 rounded-full bg-darkBlueDK px-7 text-sm font-semibold text-white transition-colors hover:bg-pinkDK"
+              >
+                <Link href="/appartements" className="inline-flex items-center gap-2">
+                  <span>Découvrir nos logements</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 rounded-full border-stone-300 bg-white px-7 text-sm font-semibold text-darkBlueDK transition-colors hover:border-darkBlueDK hover:bg-darkBlueDK hover:text-white"
+              >
+                <Link href="/gestion-locative">Confier mon bien</Link>
+              </Button>
+            </div>
           </div>
+
+          <div className="grid grid-cols-12 gap-4 lg:col-span-6">
+            <div className="relative col-span-7 aspect-[4/5] overflow-hidden rounded-3xl bg-stone-200">
+              <Image
+                src="/images/paris-facade-agency.jpg"
+                alt="Immeuble résidentiel haussmannien géré par DreamKeys"
+                fill
+                priority
+                sizes="(max-width: 1024px) 60vw, 30vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative col-span-5 mt-8 aspect-[3/4] overflow-hidden rounded-3xl bg-stone-200">
+              <Image
+                src="/images/about-editorial-interior.jpg"
+                alt="Loggia lumineuse donnant sur la Loire"
+                fill
+                sizes="(max-width: 1024px) 40vw, 20vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial KPI band */}
+      <section className="border-b border-stone-200/80 bg-white px-5 py-12 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 md:grid-cols-4">
+          {KEY_FIGURES.map((item) => (
+            <div key={item.label} className="space-y-1">
+              <p className="font-serif text-3xl font-medium tracking-tight tabular-nums text-darkBlueDK sm:text-4xl">
+                {item.value}
+              </p>
+              <p className="text-xs font-medium text-slate-500 sm:text-sm">{item.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 

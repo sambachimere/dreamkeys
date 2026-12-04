@@ -1,6 +1,8 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useEffect, useRef, useState } from "react";
-import { v4 as uuidv4 } from "uuid";
 
 export type MultipleChoiceFormLabels = {
   title: string;
@@ -26,68 +28,73 @@ export function MultipleChoiceForm({
   onValueSubmit,
   onReset,
 }: MultipleChoiceFormProps) {
-  const _uuid = useRef<string>(uuidv4());
-  const [_selectedValues, _setSelectedValues] = useState<string[]>([...(defaultChoices ?? [])]);
+  const [selectedValues, setSelectedValues] = useState<string[]>([...(defaultChoices ?? [])]);
 
   useEffect(() => {
-    _setSelectedValues(defaultChoices ? [...defaultChoices] : []);
+    setSelectedValues(defaultChoices ? [...defaultChoices] : []);
   }, [defaultChoices]);
 
   function handleValuesSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    onValueSubmit?.(_selectedValues);
+    onValueSubmit?.(selectedValues);
   }
 
   function handleReset() {
-    _setSelectedValues([]);
+    setSelectedValues([]);
     onValueSubmit?.([]);
     onReset?.([]);
   }
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={handleValuesSubmit}>
+    <form className="flex flex-col gap-5" onSubmit={handleValuesSubmit}>
       <header>
-        <h2 className="text-lg text-gray-600">
-          {/* Combien de pièces ? */}
-          {labels.title}
-        </h2>
+        <h2 className="text-sm font-semibold tracking-tight text-darkBlueDK">{labels.title}</h2>
       </header>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {choices.map((choice) => {
+          const active = selectedValues.includes(choice.value);
           return (
             <button
-              key={`${_uuid.current}-${choice.value}`}
+              key={choice.value}
+              type="button"
+              aria-pressed={active}
               className={cn(
-                "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-pinkDK",
-                _selectedValues.includes(choice.value) ? "border-pinkDK text-pinkDK" : "border-dashed border-gray-400",
+                "inline-flex items-center justify-center rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+                active
+                  ? "border-darkBlueDK bg-darkBlueDK text-white shadow-sm"
+                  : "border-stone-200 bg-white text-darkBlueDK hover:border-darkBlueDK hover:bg-[#F7F5F2]",
               )}
               onClick={() => {
-                if (_selectedValues.includes(choice.value)) {
-                  _setSelectedValues(_selectedValues.filter((value) => value !== choice.value));
+                if (active) {
+                  setSelectedValues(selectedValues.filter((v) => v !== choice.value));
                 } else {
-                  _setSelectedValues([..._selectedValues, choice.value]);
+                  setSelectedValues([...selectedValues, choice.value]);
                 }
               }}
-              type="button"
             >
-              <p>{choice.label ?? choice.value}</p>
+              {choice.label ?? choice.value}
             </button>
           );
         })}
       </div>
 
-      <footer className="flex justify-between">
-        <button className="font-bold text-grayDK hover:text-gray-400" type="button" onClick={handleReset}>
-          {">"} Effacer
+      <footer className="flex items-center justify-between border-t border-stone-100 pt-3">
+        <button
+          type="button"
+          onClick={handleReset}
+          className="text-xs font-semibold text-slate-500 underline-offset-4 transition-colors hover:text-darkBlueDK hover:underline"
+        >
+          Réinitialiser
         </button>
 
-        <button
-          className="rounded-full border-2 border-pinkDK bg-pinkDK px-4 py-1 text-white hover:bg-white hover:text-pinkDK"
+        <Button
           type="submit"
+          size="sm"
+          className="h-9 rounded-full bg-darkBlueDK px-5 text-xs font-semibold text-white transition-colors hover:bg-pinkDK"
         >
-          Afficher les logements
-        </button>
+          Appliquer
+        </Button>
       </footer>
     </form>
   );

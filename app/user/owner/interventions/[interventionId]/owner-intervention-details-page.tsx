@@ -854,9 +854,9 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
         </button>
 
         {!showUpdateInterventionCause ? (
-          <div className="">
-            {intervention.cause.split("\n").map((line, i) => (
-              <p key={i} className="text-gray-500">
+          <div className="space-y-1">
+            {(intervention.cause || "Aucune description renseignée.").split("\n").map((line, i) => (
+              <p key={i} className="text-sm text-slate-600">
                 {line}
               </p>
             ))}
@@ -864,11 +864,11 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
         ) : (
           <div className="flex w-full flex-col gap-4">
             <textarea
-              className="w-full"
+              className="w-full rounded-xl border border-slate-200 p-3 text-sm"
               name="intervention_cause_update"
               id="intervention_cause_update"
-              rows={intervention.cause.split("\n").length}
-              value={tmpInterventionCause || intervention.cause}
+              rows={(intervention.cause || "").split("\n").length || 3}
+              value={tmpInterventionCause || intervention.cause || ""}
               onChange={(e) => setTmpInterventionCause(e.target.value)}
             />
 
@@ -1540,151 +1540,153 @@ export const InterventionDetailsPage = ({ interventionId, session, intervention 
         </div>
       )}
 
-      {intervention.quotation_owner_validation && (
-        <div className="mb-7 flex w-fit flex-col gap-4 rounded-xl border border-black bg-lightGrayDK p-6">
-          <header className="">
-            <h3 className="text-xl font-semibold">Devis</h3>
-          </header>
+      {intervention.quotation_owner_validation &&
+        Array.isArray(intervention.quotations) &&
+        intervention.quotations.filter((quotation: MediaWithDescriptionAndStatus) => quotation?.status === true)
+          .length > 0 && (
+          <div className="mb-7 flex w-fit flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-surface">
+            <header>
+              <h3 className="text-lg font-semibold text-darkBlueDK">Devis validé</h3>
+            </header>
 
-          <div className="w-fit">
-            {intervention.quotations
-              .filter((quotation: MediaWithDescriptionAndStatus) => quotation.status === true)
-              .map((quotation: MediaWithDescriptionAndStatus, index: number) =>
-                isPdf(quotation.filepath) ? (
-                  <div
-                    key={`intervention_quotations-${quotation.description}-${quotation.filepath}`}
-                    className="flex flex-col items-center justify-center"
-                  >
-                    <div className="group relative">
-                      <iframe
-                        src={quotation.filepath && quotationSrcMap[quotation.filepath]}
-                        title="PDF Viewer"
-                        className="aspect-square max-h-52 w-full"
-                      />
-                      <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                        <Dialog open={openQuotationDialog} onOpenChange={setOpenQuotationDialog}>
-                          <button onClick={() => setOpenQuotationDialog(index)}>
-                            <MagnifyingGlassIcon className="w-7 cursor-pointer text-white hover:text-greenDK" />
+            <div className="w-fit">
+              {(intervention.quotations || [])
+                .filter((quotation: MediaWithDescriptionAndStatus) => quotation?.status === true)
+                .map((quotation: MediaWithDescriptionAndStatus, index: number) =>
+                  isPdf(quotation?.filepath) ? (
+                    <div
+                      key={`intervention_quotations-${quotation?.description}-${quotation?.filepath}`}
+                      className="flex flex-col items-center justify-center"
+                    >
+                      <div className="group relative">
+                        <iframe
+                          src={quotation?.filepath && quotationSrcMap[quotation.filepath]}
+                          title="PDF Viewer"
+                          className="aspect-square max-h-52 w-full"
+                        />
+                        <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                          <Dialog open={openQuotationDialog} onOpenChange={setOpenQuotationDialog}>
+                            <button type="button" onClick={() => setOpenQuotationDialog(index)}>
+                              <MagnifyingGlassIcon className="w-7 cursor-pointer text-white hover:text-pinkDK" />
+                            </button>
+                            <DialogContent className="flex flex-col items-center md:max-w-fit">
+                              <iframe
+                                src={quotation?.filepath && quotationSrcMap[quotation.filepath]}
+                                title="PDF Viewer"
+                                className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
+                              />
+                            </DialogContent>
+                          </Dialog>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="mt-4 rounded-full bg-darkBlueDK px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-pinkDK"
+                        onClick={() => setOpenQuotationDialog(true)}
+                      >
+                        Voir le devis sélectionné
+                      </button>
+                    </div>
+                  ) : (
+                    <div key={`intervention_quotations-${quotation?.description}-${quotation?.filepath}`}>
+                      <div className="group relative">
+                        <img
+                          src={quotation?.filepath && quotationSrcMap[quotation.filepath]}
+                          alt={quotation?.filepath || "Devis"}
+                          className="aspect-square max-h-52 w-full rounded-xl object-cover"
+                        />
+                        <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setQuotationLightboxController({
+                                toggler: !quotationLightboxController.toggler,
+                                slide: index + 1,
+                              })
+                            }
+                          >
+                            <MagnifyingGlassIcon className="w-7 text-white hover:text-pinkDK" />
                           </button>
-                          <DialogContent className="flex flex-col items-center md:max-w-fit">
-                            <iframe
-                              src={quotation.filepath && quotationSrcMap[quotation.filepath]}
-                              title="PDF Viewer"
-                              className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
-                            />
-                          </DialogContent>
-                        </Dialog>
+                        </div>
                       </div>
-                      <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                        <button onClick={() => setOpenQuotationDialog(true)}>
-                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                        </button>
-                      </div>
+
+                      <button
+                        type="button"
+                        className="mt-4 rounded-full bg-darkBlueDK px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-pinkDK"
+                        onClick={() =>
+                          setQuotationLightboxController({
+                            toggler: !quotationLightboxController.toggler,
+                            slide: index + 1,
+                          })
+                        }
+                      >
+                        Voir le devis sélectionné
+                      </button>
                     </div>
-
-                    <button
-                      className="mt-4 rounded-lg bg-blackDK px-5 py-2 text-white transition-colors duration-300 hover:opacity-90"
-                      onClick={() => setOpenQuotationDialog(true)}
-                    >
-                      Voir le devis sélectionné
-                    </button>
-                  </div>
-                ) : (
-                  <div key={`intervention_quotations-${quotation.description}-${quotation.filepath}`}>
-                    <div className="group relative">
-                      <img
-                        src={quotation.filepath && quotationSrcMap[quotation.filepath]}
-                        alt={quotation.filepath}
-                        className="aspect-square max-h-52 w-full"
-                      />
-                      <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setQuotationLightboxController({
-                              toggler: !quotationLightboxController.toggler,
-                              slide: index + 1,
-                            })
-                          }
-                        >
-                          <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
-                        </button>
-                      </div>
-                    </div>
-
-                    <button
-                      className="mt-4 rounded-lg bg-blackDK px-5 py-2 text-white transition-colors duration-300 hover:opacity-90"
-                      onClick={() =>
-                        setQuotationLightboxController({
-                          toggler: !quotationLightboxController.toggler,
-                          slide: index + 1,
-                        })
-                      }
-                    >
-                      Voir le devis sélectionné
-                    </button>
-                  </div>
-                ),
-              )}
-
-            <FsLightbox
-              toggler={quotationLightboxController.toggler}
-              sources={[
-                ...intervention.quotations
-                  .filter((quotation: MediaWithDescriptionAndStatus) => quotation.status === true)
-                  .map(
-                    (quotation: MediaWithDescriptionAndStatus) =>
-                      quotation.filepath && quotationSrcMap[quotation.filepath],
                   ),
-              ]}
-              types={[
-                ...new Array(
-                  intervention.quotations.filter(
-                    (quotation: MediaWithDescriptionAndStatus) => quotation.status === true,
-                  ).length,
-                ).fill("image"),
-              ]}
-              slide={quotationLightboxController.slide}
-            />
-          </div>
-        </div>
-      )}
+                )}
 
-      <div className="flex flex-col gap-4 rounded-xl border border-black bg-lightGrayDK p-6">
-        <header className="">
-          <h3 className="text-xl font-semibold">Visuels de l'incidents</h3>
+              <FsLightbox
+                toggler={quotationLightboxController.toggler}
+                sources={[
+                  ...(intervention.quotations || [])
+                    .filter((quotation: MediaWithDescriptionAndStatus) => quotation?.status === true)
+                    .map(
+                      (quotation: MediaWithDescriptionAndStatus) =>
+                        quotation?.filepath && quotationSrcMap[quotation.filepath],
+                    ),
+                ]}
+                types={[
+                  ...new Array(
+                    (intervention.quotations || []).filter(
+                      (quotation: MediaWithDescriptionAndStatus) => quotation?.status === true,
+                    ).length,
+                  ).fill("image"),
+                ]}
+                slide={quotationLightboxController.slide}
+              />
+            </div>
+          </div>
+        )}
+
+      <div className="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-surface">
+        <header>
+          <h3 className="text-lg font-semibold text-darkBlueDK">Visuels de l&apos;incident</h3>
         </header>
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-          {/* // temp-error-type-fix? */}
-          {intervention.intervention_medias &&
+          {Array.isArray(intervention.intervention_medias) && intervention.intervention_medias.length > 0 ? (
             intervention.intervention_medias.map((media: MediaWithDescription, index: number) => (
-              <div key={`intervention_medias-${media.description}-${media.filepath}`} className="group relative">
-                {/* // temp-error-type-fix? */}
+              <div key={`intervention_medias-${media?.description}-${media?.filepath}-${index}`} className="group relative">
                 <img
-                  src={media.filepath && interventionMediaSrcMap[media.filepath]}
-                  alt={media.filepath}
-                  className="aspect-square max-h-52 w-full object-cover object-center"
+                  src={media?.filepath && interventionMediaSrcMap[media.filepath]}
+                  alt={media?.description || media?.filepath || "Visuel de l'incident"}
+                  className="aspect-square max-h-52 w-full rounded-xl object-cover object-center"
                 />
-                <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
+                <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 rounded-xl opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
                   <button type="button" onClick={() => toggleLightboxOnSlide(index)}>
-                    <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+                    <MagnifyingGlassIcon className="w-7 text-white hover:text-pinkDK" />
                   </button>
 
-                  {/* // temp-error-type-fix? */}
                   {isQuotationComingSoon() && (
                     <button
                       type="button"
                       onClick={() => {
-                        media.filepath ? handleMediasDelete(media.filepath) : null;
+                        media?.filepath ? handleMediasDelete(media.filepath) : null;
                       }}
                     >
-                      <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                      <TrashIcon className="w-7 text-white hover:text-pinkDK" />
                     </button>
                   )}
                 </div>
               </div>
-            ))}
+            ))
+          ) : (
+            <p className="col-span-full text-sm text-slate-500">
+              Aucun visuel n&apos;a été joint à cette déclaration.
+            </p>
+          )}
 
           {/* // temp-error-type-fix? */}
           {intervention.intervention_medias && (

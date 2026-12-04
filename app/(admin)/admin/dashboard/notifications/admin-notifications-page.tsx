@@ -1,102 +1,60 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
+import { ArrowRight, Bell, FileText, Wrench } from "lucide-react";
 
-import { ChevronRightIcon, HomeModernIcon } from "@heroicons/react/24/outline";
+type AdminNotificationItem = {
+  id: string;
+  category: "application" | "intervention";
+  title: string;
+  subtitle: string;
+  href: string;
+  dateLabel: string;
+};
 
-export const AdminNotificationsPage = () => {
-  const [categories, setCategories] = useState([
-    { id: "housingInformations", name: "Informations logements", checked: false },
-    { id: "preferences", name: "Préférences", checked: false },
-  ]);
-  const [flats, setFlats] = useState([
-    {
-      id: "flatOne",
-      name: "#37011 - 66 Avenue Des Champs-Élysées, 75008, Paris - 87 m² - 1 300 € - Étage non précisé",
-      checked: false,
-    },
-    {
-      id: "flatTwo",
-      name: "#37011 - 66 Avenue Des Champs-Élysées, 75008, Paris - 87 m² - 1 300 € - Étage non précisé",
-      checked: false,
-    },
-  ]);
-  const [displayCategories, setDisplayCategories] = useState(false);
-  const [displayFlats, setDisplayFlats] = useState(false);
-  const [notRead, setNotRead] = useState(false);
-
-  function handleOnClick(e, stateToChange) {
-    e.stopPropagation();
-
-    if (stateToChange === "categories") {
-      setDisplayCategories(!displayCategories);
-      setDisplayFlats(false);
-    } else if (stateToChange === "flats") {
-      setDisplayFlats(!displayFlats);
-      setDisplayCategories(false);
-    }
-  }
-
-  function handleChange(e, stateToChange) {
-    // // console.log("e", e.target.id);
-    if (stateToChange === "categories") {
-      setCategories((prev) => {
-        return prev.map((category) => {
-          if (e.target.id === category.id) {
-            return { ...category, checked: !category.checked };
-          } else if (e.target.id === category.id) {
-            return { ...category, checked: !category.checked };
-          } else {
-            return category;
-          }
-        });
-      });
-    } else if (stateToChange === "flats") {
-      setFlats((prev) => {
-        return prev.map((flat) => {
-          if (e.target.id === flat.id) {
-            return { ...flat, checked: !flat.checked };
-          } else if (e.target.id === flat.id) {
-            return { ...flat, checked: !flat.checked };
-          } else {
-            return flat;
-          }
-        });
-      });
-    }
-  }
-
+export const AdminNotificationsPage = ({ notifications = [] }: { notifications?: AdminNotificationItem[] }) => {
   return (
-    <>
-      <div className="m-4 space-y-5">
-        <div className="text-3xl">Centre de notifications</div>
+    <div className="mx-auto max-w-5xl space-y-6 px-5 py-8 sm:px-6 lg:px-8">
+      <header className="space-y-1">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pinkDK">Back-office agence</p>
+        <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK">Centre de notifications</h1>
+      </header>
 
-        <div>
-          {[1, 2, 3].map((item) => (
-            <Link href="#">
-              <div className="flex flex-wrap items-center justify-between p-2">
-                <div className="flex items-center gap-2">
-                  <div className="border-greenDK hidden rounded-full border p-2 sm:block">
-                    <HomeModernIcon className="text-greenDK h-5 w-5 shrink-0" aria-hidden="true" />
-                  </div>
-                  <div className="">
-                    <p className="text-grayDK">
-                      #37011 - 66 Avenue Des Champs-Élysées, 75008, Paris - 87 m² - 1 300 € - Étage non précisé
-                    </p>
-                    <p>Informations manquantes pour le transfert de gestion</p>
-                  </div>
-                </div>
-                <div className="mt-2 flex items-center space-x-2">
-                  <p>Il y a environ un mois</p>
-                  <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                </div>
-              </div>
-              <hr />
-            </Link>
-          ))}
+      {notifications.length === 0 ? (
+        <div className="rounded-2xl border border-stone-200/80 bg-white p-10 text-center shadow-surface">
+          <Bell className="mx-auto h-7 w-7 text-slate-400" aria-hidden="true" />
+          <p className="mt-3 font-serif text-xl font-medium text-darkBlueDK">Aucune alerte récente</p>
         </div>
-      </div>
-    </>
+      ) : (
+        <div className="divide-y divide-stone-200/80 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-surface">
+          {notifications.map((item) => {
+            const Icon = item.category === "intervention" ? Wrench : FileText;
+            return (
+              <Link
+                key={item.id}
+                href={item.href}
+                className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-[#F7F5F2]/70"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7F5F2] text-darkBlueDK">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-darkBlueDK group-hover:text-pinkDK">
+                      {item.title}
+                    </p>
+                    <p className="truncate text-xs text-slate-500">{item.subtitle}</p>
+                  </div>
+                </div>
+                <div className="flex shrink-0 items-center gap-2 text-xs text-slate-400">
+                  <span>{item.dateLabel}</span>
+                  <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-darkBlueDK" />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
   );
 };

@@ -21,22 +21,19 @@ export function PropertyFeeDetails({ property }: PropertyFeeDetailsProps) {
       <div className="space-y-4">
         <h2 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK">Inclus dans les charges</h2>
         {includedChargesDetails.length ? (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-3.5 sm:grid-cols-2">
             {includedChargesDetails.map(([key]) => (
-              <div
-                key={`includedChargesDetails-${key}`}
-                className="flex items-center gap-3 rounded-xl border border-stone-200/70 bg-white px-4 py-3 text-sm font-medium text-darkBlueDK"
-              >
+              <li key={`includedChargesDetails-${key}`} className="flex items-center gap-3.5 text-[15px] text-darkBlueDK">
                 <img
                   src={FEE_DETAILS_ICON_PUBLIC_PATH_MAP[key]}
                   alt=""
                   aria-hidden="true"
-                  className="h-5 w-5 shrink-0 object-contain opacity-85"
+                  className="h-5 w-5 shrink-0 object-contain opacity-80"
                 />
-                <span>{chargesDetailsKeyMapping[key]}</span>
-              </div>
+                <span className="font-medium">{chargesDetailsKeyMapping[key]}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         ) : (
           <p className="text-sm text-slate-500">Aucune charge spécifique incluse.</p>
         )}
@@ -44,26 +41,23 @@ export function PropertyFeeDetails({ property }: PropertyFeeDetailsProps) {
 
       {nonIncludedChargesDetails.length ? (
         <div className="space-y-4">
-          <h3 className="text-lg font-semibold tracking-tight text-darkBlueDK">Non inclus dans les charges</h3>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <h3 className="text-base font-semibold tracking-tight text-slate-600">Non inclus dans les charges</h3>
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
             {nonIncludedChargesDetails.map(([key]) => (
-              <div
-                key={`nonIncludedChargesDetails-${key}`}
-                className="flex items-center gap-3 rounded-xl border border-stone-200/60 bg-stone-50/70 px-4 py-3 text-sm text-slate-500"
-              >
-                <div className="relative flex h-5 w-5 shrink-0 items-center justify-center opacity-55">
+              <li key={`nonIncludedChargesDetails-${key}`} className="flex items-center gap-3.5 text-sm text-slate-400">
+                <div className="relative flex h-5 w-5 shrink-0 items-center justify-center opacity-45">
                   <img
                     src={FEE_DETAILS_ICON_PUBLIC_PATH_MAP[key]}
                     alt=""
                     aria-hidden="true"
                     className="h-5 w-5 object-contain"
                   />
-                  <span className="absolute h-[120%] rotate-45 border border-slate-500" />
+                  <span className="absolute h-[120%] rotate-45 border border-slate-400" />
                 </div>
-                <span>{chargesDetailsKeyMapping[key]}</span>
-              </div>
+                <span className="line-through decoration-stone-300">{chargesDetailsKeyMapping[key]}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       ) : null}
     </div>

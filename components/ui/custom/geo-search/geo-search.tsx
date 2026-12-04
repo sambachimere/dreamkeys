@@ -1,26 +1,29 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { MapPin } from "lucide-react";
+
 import { getAutoCompleteSuggestions, getLookupDetails } from "@/services/client/geo-encoder-service";
 import { Autocomplete } from "@/types/lib/HERE/autocomplete";
 import { Lookup } from "@/types/lib/HERE/lookup";
-import { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 export type GeoSearchProps = {
   id?: string;
   onLookupResult?: (lookupResult: Lookup) => void;
+  onTextChange?: (text: string) => void;
   propertyAddres?: string;
   className?: string;
   inputClassName?: string;
   dropdownClassName?: string;
   placeholder?: string;
   direction?: "top" | "bottom";
-
   /** on init -> will trigger autocomplete search and lookup for the first result */
   defaultValue?: string;
 };
 
 const SEARCH_DEBOUNCE_TIME = 150;
-let _searchDebouncer: NodeJS.Timeout;
 
 export function GeoSearch({
   id,
@@ -32,13 +35,16 @@ export function GeoSearch({
   placeholder,
   direction = "bottom",
   onLookupResult,
+  onTextChange,
 }: GeoSearchProps) {
   const currentAutocompleteController = useRef<AbortController | null>(null);
   const currentLookupController = useRef<AbortController | null>(null);
-  const searchBarRef = useRef<HTMLDivElement>(null);
+  const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const [searchText, setSearchText] = useState(propertyAddres || "");
+  const [searchText, setSearchText] = useState(propertyAddres || defaultValue || "");
   const [searchResults, setSearchResults] = useState<Autocomplete[]>([]);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   useEffect(() => {
     if (!defaultValue) {
@@ -54,7 +60,6 @@ export function GeoSearch({
 
       const selectResult = autocompleteResult?.items?.[0];
       if (!selectResult) {
-        console.warn("No result found for :", defaultValue, selectResult);
         return;
       }
 
@@ -69,30 +74,21 @@ export function GeoSearch({
   }, []);
 
   useEffect(() => {
-    if (!searchBarRef.current || searchResults.length === 0) {
-      window.removeEventListener("click", handleWindowClick);
-      return;
+    function handleWindowClick(e: MouseEvent) {
+      if (!containerRef.current) return;
+      if (!containerRef.current.contains(e.target as Node)) {
+        setSearchResults([]);
+        setActiveIndex(-1);
+      }
     }
 
-    window.addEventListener("click", handleWindowClick);
-
-    return () => {
-      window.removeEventListener("click", handleWindowClick);
-    };
-  }, [searchBarRef.current, searchResults]);
-
-  function handleWindowClick(this: Window, e: MouseEvent) {
-    if (!searchBarRef.current) {
-      return;
+    if (searchResults.length > 0) {
+      window.addEventListener("click", handleWindowClick);
+      return () => window.removeEventListener("click", handleWindowClick);
     }
+  }, [searchResults.length]);
 
-    if (!searchBarRef.current.contains(e.target as Node)) {
-      setSearchResults([]);
-      return;
-    }
-  }
-
-  function _clearCurrentControllersIfExist() {
+  function clearCurrentControllers() {
     if (currentAutocompleteController.current) {
       currentAutocompleteController.current.abort();
       currentAutocompleteController.current = null;
@@ -105,19 +101,21 @@ export function GeoSearch({
   }
 
   async function handleSearch(currentSearchText: string) {
-    _clearCurrentControllersIfExist();
+    clearCurrentControllers();
     setSearchText(currentSearchText);
+    setActiveIndex(-1);
+    onTextChange?.(currentSearchText);
 
-    if (_searchDebouncer) {
-      clearTimeout(_searchDebouncer);
+    if (debounceRef.current) {
+      clearTimeout(debounceRef.current);
     }
 
-    if (!currentSearchText) {
+    if (!currentSearchText.trim()) {
       setSearchResults([]);
       return;
     }
 
-    _searchDebouncer = setTimeout(async () => {
+    debounceRef.current = setTimeout(async () => {
       const autocompleteResult = getAutoCompleteSuggestions({
         q: currentSearchText,
         lang: "fr,en",
@@ -125,17 +123,19 @@ export function GeoSearch({
       });
 
       currentAutocompleteController.current = autocompleteResult.controller;
-      const _searchResult = await autocompleteResult.result;
+      const res = await autocompleteResult.result;
       currentAutocompleteController.current = null;
 
-      setSearchResults(_searchResult?.items || []);
+      setSearchResults(res?.items || []);
     }, SEARCH_DEBOUNCE_TIME);
   }
 
   async function handleSelect(selectResult: Autocomplete) {
-    _clearCurrentControllersIfExist();
+    clearCurrentControllers();
     setSearchText(selectResult.address.label);
     setSearchResults([]);
+    setActiveIndex(-1);
+    onTextChange?.(selectResult.address.label);
 
     const lookupResponse = getLookupDetails({
       id: selectResult.id,
@@ -148,12 +148,35 @@ export function GeoSearch({
     onLookupResult?.(lookupResult);
   }
 
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (!searchResults.length) return;
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev + 1) % searchResults.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActiveIndex((prev) => (prev <= 0 ? searchResults.length - 1 : prev - 1));
+    } else if (e.key === "Enter" && activeIndex >= 0 && searchResults[activeIndex]) {
+      e.preventDefault();
+      handleSelect(searchResults[activeIndex]);
+    } else if (e.key === "Escape") {
+      setSearchResults([]);
+      setActiveIndex(-1);
+    }
+  }
+
+  const isOpen = searchResults.length > 0;
+
   return (
-    <div className={cn("relative w-full", className)}>
+    <div ref={containerRef} className={cn("relative w-full", className)}>
       <Input
         id={id}
+        role="combobox"
+        aria-expanded={isOpen}
+        aria-autocomplete="list"
         className={cn(
-          "w-full rounded-full border border-slate-300 focus:border-darkBlueDK focus-visible:ring-darkBlueDK/20 focus-visible:ring-offset-0",
+          "w-full rounded-full border border-stone-200 focus:border-darkBlueDK focus-visible:ring-darkBlueDK/20 focus-visible:ring-offset-0",
           inputClassName,
         )}
         type="text"
@@ -161,37 +184,37 @@ export function GeoSearch({
         placeholder={placeholder || "Rechercher une adresse, une ville…"}
         value={searchText}
         onChange={(e) => handleSearch(e.target.value)}
+        onKeyDown={handleKeyDown}
       />
 
-      <div
-        role="listbox"
-        className={cn(
-          "absolute z-50 flex w-full items-center justify-center",
-          "overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-elevated",
-          direction === "bottom" ? "-bottom-2 translate-y-full flex-col" : "-top-2 -translate-y-full flex-col-reverse",
-          searchResults?.length > 0 ? "visible" : "hidden",
-          dropdownClassName,
-        )}
-        ref={searchBarRef}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {searchResults.map((result) => {
-          return (
+      {isOpen ? (
+        <div
+          role="listbox"
+          className={cn(
+            "absolute left-0 z-50 flex w-full min-w-[260px] flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white py-1.5 shadow-elevated",
+            direction === "bottom" ? "top-full mt-2" : "bottom-full mb-2",
+            dropdownClassName,
+          )}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {searchResults.map((result, idx) => (
             <button
               type="button"
               role="option"
+              aria-selected={idx === activeIndex}
               key={result.id}
               className={cn(
-                "flex w-full cursor-pointer flex-row items-center justify-between px-4 py-3 text-left text-sm text-darkBlueDK transition-colors",
-                "hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none",
+                "flex w-full cursor-pointer items-center gap-2.5 px-4 py-2.5 text-left text-sm text-darkBlueDK transition-colors",
+                idx === activeIndex ? "bg-[#F7F5F2]" : "hover:bg-[#F7F5F2]",
               )}
               onClick={() => handleSelect(result)}
             >
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-slate-400" aria-hidden="true" />
               <span className="truncate">{result.address.label}</span>
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -173,6 +173,13 @@ export function Navbar({ fullWidth = false, userProfile }: { fullWidth?: boolean
                     {item.name}
                   </Link>
                 ))}
+                <Link
+                  href="/gestion-locative"
+                  onClick={() => setMenuOpen(false)}
+                  className="mt-1 block rounded-xl bg-darkBlueDK px-3 py-2 text-center text-sm font-semibold text-white transition-colors hover:bg-pinkDK sm:hidden"
+                >
+                  Proposer mon bien
+                </Link>
                 <Separator className="my-1.5" />
               </div>
 
