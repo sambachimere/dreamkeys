@@ -52,8 +52,8 @@ export function ApplicationExplaination({ ownerTabIsActive, setOwnerTabIsActive 
 
         {ownerTabIsActive ? <OwnerApplicationFeatures /> : <TenantApplicationFeatures />}
 
-        {ownerTabIsActive ? (
-          <div className="flex justify-center pt-4">
+        <div className="flex justify-center pt-4">
+          {ownerTabIsActive ? (
             <Button
               asChild
               className="h-11 rounded-full bg-darkBlueDK px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK"
@@ -63,8 +63,18 @@ export function ApplicationExplaination({ ownerTabIsActive, setOwnerTabIsActive 
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
-          </div>
-        ) : null}
+          ) : (
+            <Button
+              asChild
+              className="h-11 rounded-full bg-darkBlueDK px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK"
+            >
+              <Link href="/appartements" className="inline-flex items-center gap-2">
+                <span>Parcourir les logements</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+          )}
+        </div>
       </div>
     </section>
   );

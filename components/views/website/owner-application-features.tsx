@@ -91,7 +91,7 @@ export function OwnerApplicationFeatures() {
           } hover:bg-blackDK h-full w-full rounded-full py-5 hover:text-white md:text-xl lg:py-2`}
           onClick={() => handleApplicationFeaturesClick('rentTracking')}
         >
-          Suivi des loyer en un clic
+          Suivi des loyers en un clic
         </Button>
         <Button
           className={`${

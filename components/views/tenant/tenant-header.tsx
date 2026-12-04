@@ -35,18 +35,18 @@ export function TenantHeader({
         <Bars3Icon className="h-6 w-6" aria-hidden="true" />
       </button>
 
-      <div className="hidden lg:flex lg:flex-1">
+      <div className="hidden items-center gap-2 lg:flex lg:flex-1">
         <Link
-          href="#"
-          className="rounded-full bg-pinkDK px-4 py-2 font-semibold text-white transition hover:bg-pinkDK hover:text-white"
+          href="/user/tenant/partners"
+          className="rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-pinkDK/90"
         >
-          Économisez 400€ sur votre loyer
+          Économisez 400&nbsp;€ sur votre loyer
         </Link>
 
         {isAdmin && (
           <Link
             href="/admin"
-            className="rounded-full border-2 border-pinkDK bg-white px-4 py-2 font-semibold text-pinkDK transition hover:bg-pinkDK hover:text-white"
+            className="rounded-full border border-pinkDK bg-white px-4 py-2 text-sm font-semibold text-pinkDK transition-colors hover:bg-pinkDK hover:text-white"
           >
             Mon dashboard admin
           </Link>
@@ -55,8 +55,8 @@ export function TenantHeader({
 
       <div className="flex flex-1 items-stretch justify-center">
         <div className="flex flex-shrink-0 items-center">
-          <Link href="/user/owner" className="flex h-8 shrink-0 items-center">
-            <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-12 sm:w-16" />
+          <Link href="/user/tenant" className="flex h-8 shrink-0 items-center" aria-label="Accueil espace locataire">
+            <Image src={DreamKeysMapPinLogo} alt="Logo DreamKeys" className="w-12 sm:w-16" />
           </Link>
         </div>
       </div>

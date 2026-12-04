@@ -46,7 +46,7 @@ export function PropertyEnergyCosts({ property }: PropertyEnergyCostsProps) {
                       consumptionLetter={energyExpenses?.["consumption"]?.letter}
                       consumptionNumber={energyExpenses?.["consumption"]?.number}
                     />
-                    <p className="text-xs">kWh/m2.an</p>
+                    <p className="text-xs">kWh/m².an</p>
                   </div>
 
                   <div className="h-[40px] w-[1px] bg-grayDK" />
@@ -56,7 +56,7 @@ export function PropertyEnergyCosts({ property }: PropertyEnergyCostsProps) {
                       consumptionLetter={energyExpenses?.["emission"]?.letter}
                       consumptionNumber={energyExpenses?.["emission"]?.number}
                     />
-                    <p className="text-xs">kg CO2/m2.an</p>
+                    <p className="text-xs">kg CO₂/m².an</p>
                   </div>
                 </div>
               </div>
@@ -64,8 +64,8 @@ export function PropertyEnergyCosts({ property }: PropertyEnergyCostsProps) {
           </TableRow>
           <TableRow className="flex flex-col items-center justify-between bg-lightGrayDK sm:flex-row">
             <TableCell className="flex w-full flex-col items-center justify-center border-b py-3 font-medium sm:border-b-0 sm:border-r">
-              <p>Estimation des coûts d'énergie du logement</p>
-              <p className="font-bold">Entre 340.0 et 500.0 €/an</p>
+              <p>Estimation des coûts d&apos;énergie du logement</p>
+              <p className="font-bold tabular-nums">Entre 340 et 500&nbsp;€ / an</p>
             </TableCell>
           </TableRow>
         </TableBody>

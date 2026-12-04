@@ -46,7 +46,7 @@ const navigation: NavigationItem[] = [
     current: false,
   },
   {
-    name: "Mes Incidents",
+    name: "Mes incidents",
     href: "/user/tenant/interventions",
     icon: WrenchScrewdriverIcon,
     current: false,

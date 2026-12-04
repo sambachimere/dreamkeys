@@ -67,7 +67,7 @@ const initialAppartmentsMapState: AppartmentsMapState = {
 
 export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
   devtools(
-    (set) => ({
+    (set, get) => ({
       // STATES/GETTERS - Use for generic get logic
       ...initialAppartmentsMapState,
 
@@ -90,7 +90,9 @@ export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
 
       // SIDE-EFFECTS - Use for async logic/logic while setting/altering state
       fetchPropertiesByCoordinates: async (params: { mapBounds: LatLngBounds; filters?: MapFilters }) => {
-        set({ isLoading: true });
+        if (get().properties.length === 0) {
+          set({ isLoading: true });
+        }
         try {
           const { mapBounds, filters } = params;
           const properties = (await getAvailablePropertiesByCoordinates({ mapBounds })) || [];

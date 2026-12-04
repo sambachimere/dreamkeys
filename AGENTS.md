@@ -10,7 +10,7 @@ All changes must preserve high visual polish, accessibility, French typographic 
 
 - **UI Components:** Standardize exclusively on **shadcn/ui** (`components/ui/*` + `lucide-react` icons). Do **not** introduce new `@mui/*`, `@headlessui/*`, or `@tremor/*` components.
 - **Charts:** Use `recharts` wrapped in shadcn/ui `Card`s (`components/ui/custom/line-chart.tsx`).
-- **Maps:** Use **MapLibre GL** (`maplibre-gl`) with the free OpenFreeMap Bright vector style (`https://tiles.openfreemap.org/styles/bright`).
+- **Maps:** Use **MapLibre GL v5** (`maplibre-gl@^5`, which ships an inlined Blob Web Worker compatible with Next.js 14 Webpack) with the free OpenFreeMap Bright vector style (`https://tiles.openfreemap.org/styles/bright`).
   - Always load map components with `next/dynamic(..., { ssr: false })` inside a `'use client'` module to prevent SSR `window is not defined` errors.
   - Never use CARTO or Jawg raster tiles without valid credentials.
 - **Database & Storage:** Supabase (`services/supabase/*`, `services/client/*`). Keep all Supabase clients lazily initialized so `next build` succeeds even if runtime env vars are absent during static analysis.

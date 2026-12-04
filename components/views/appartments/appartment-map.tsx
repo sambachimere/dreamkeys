@@ -35,6 +35,8 @@ export function AppartmentMap({ properties = [], defaultPosition, onMoveEnd }: A
   const mapRef = useRef<maplibregl.Map | null>(null);
   const markersRef = useRef<maplibregl.Marker[]>([]);
   const activePopupRef = useRef<maplibregl.Popup | null>(null);
+  const markersSignatureRef = useRef<string>("");
+  const isProgrammaticFlyRef = useRef<boolean>(false);
   const onMoveEndRef = useRef(onMoveEnd);
 
   onMoveEndRef.current = onMoveEnd;
@@ -56,8 +58,12 @@ export function AppartmentMap({ properties = [], defaultPosition, onMoveEnd }: A
       map.resize();
     });
 
-    map.on("moveend", () => {
-      onMoveEndRef.current?.(map.getBounds());
+    map.on("moveend", (event: any) => {
+      // Only refetch bounds after explicit user pan/zoom or address search flyTo — never on popup auto-pan
+      if (event?.originalEvent || isProgrammaticFlyRef.current) {
+        isProgrammaticFlyRef.current = false;
+        onMoveEndRef.current?.(map.getBounds());
+      }
     });
 
     mapRef.current = map;
@@ -69,7 +75,9 @@ export function AppartmentMap({ properties = [], defaultPosition, onMoveEnd }: A
       window.removeEventListener("resize", handleResize);
       markersRef.current.forEach((m) => m.remove());
       markersRef.current = [];
+      markersSignatureRef.current = "";
       activePopupRef.current?.remove();
+      activePopupRef.current = null;
       map.remove();
       mapRef.current = null;
     };
@@ -82,9 +90,12 @@ export function AppartmentMap({ properties = [], defaultPosition, onMoveEnd }: A
     const isFranceOverview =
       Math.abs(defaultPosition.lat - 46.603354) < 0.01 && Math.abs(defaultPosition.lng - 2.3522) < 0.01;
 
+    if (isFranceOverview) return;
+
+    isProgrammaticFlyRef.current = true;
     map.flyTo({
       center: [defaultPosition.lng, defaultPosition.lat],
-      zoom: isFranceOverview ? 5.3 : 12.5,
+      zoom: 12.5,
       duration: 700,
     });
   }, [defaultPosition]);
@@ -93,12 +104,18 @@ export function AppartmentMap({ properties = [], defaultPosition, onMoveEnd }: A
     const map = mapRef.current;
     if (!map) return;
 
-    markersRef.current.forEach((m) => m.remove());
-    markersRef.current = [];
-
     const validProperties = (properties || []).filter(
       (p) => typeof p.geo_coords?.["lat"] === "number" && typeof p.geo_coords?.["lng"] === "number",
     );
+
+    const nextSignature = validProperties.map((p) => `${p.property_id}:${p.rent}:${p.webpage_slug}`).join("|");
+    if (nextSignature === markersSignatureRef.current && markersRef.current.length > 0) {
+      return;
+    }
+
+    markersSignatureRef.current = nextSignature;
+    markersRef.current.forEach((m) => m.remove());
+    markersRef.current = [];
 
     validProperties.forEach((property) => {
       const lat = property.geo_coords["lat"] as number;
@@ -130,23 +147,31 @@ export function AppartmentMap({ properties = [], defaultPosition, onMoveEnd }: A
             <div style="font-size:13px;font-weight:700;color:#172D45;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${title}</div>
             <div style="font-size:11px;color:#64748b;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${address}</div>
             <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f1f5f9;padding-top:8px;">
-              <span style="font-size:14px;font-weight:700;color:#FF385D;font-variant-numeric:tabular-nums;">${escapeHtml(priceLabel)} / mois</span>
+              <span style="font-size:14px;font-weight:700;color:#FA0751;font-variant-numeric:tabular-nums;">${escapeHtml(priceLabel)} / mois</span>
               <span style="font-size:12px;font-weight:600;color:#172D45;">Voir →</span>
             </div>
           </div>
         </a>
       `;
 
-      const popup = new maplibregl.Popup({ offset: 18, maxWidth: "260px" }).setHTML(popupHtml);
+      const popup = new maplibregl.Popup({
+        offset: 18,
+        maxWidth: "260px",
+        closeOnClick: true,
+        focusAfterOpen: false,
+      }).setHTML(popupHtml);
 
-      pill.addEventListener("click", (e) => {
-        e.stopPropagation();
-        activePopupRef.current?.remove();
-        popup.setLngLat([lng, lat]).addTo(map);
+      popup.on("open", () => {
+        if (activePopupRef.current && activePopupRef.current !== popup) {
+          activePopupRef.current.remove();
+        }
         activePopupRef.current = popup;
       });
 
-      const marker = new maplibregl.Marker({ element: pill, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
+      const marker = new maplibregl.Marker({ element: pill, anchor: "center" })
+        .setLngLat([lng, lat])
+        .setPopup(popup)
+        .addTo(map);
       markersRef.current.push(marker);
     });
   }, [properties]);

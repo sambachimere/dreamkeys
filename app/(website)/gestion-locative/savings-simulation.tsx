@@ -47,13 +47,14 @@ export function SavingsSimulation() {
 
       <div className="mt-8 flex flex-col items-center justify-center gap-4">
         <div className="flex flex-col items-center">
-          <div className="inline-flex items-baseline justify-center gap-1">
+          <div className="inline-flex items-baseline justify-center gap-1.5">
             <Label htmlFor="monthly-rent-simulator" className="sr-only">
               Loyer mensuel en euros
             </Label>
             <Input
               id="monthly-rent-simulator"
-              className="h-auto w-[140px] border-0 bg-transparent p-0 text-right text-4xl font-bold tracking-tight tabular-nums text-emerald-600 shadow-none focus-visible:ring-0 sm:w-[180px] sm:text-5xl md:text-6xl"
+              style={{ width: `${Math.max(3, String(monthlyRent).length) + 1}ch` }}
+              className="h-auto border-0 bg-transparent p-0 text-center text-4xl font-bold tracking-tight tabular-nums text-emerald-600 shadow-none focus-visible:ring-0 sm:text-5xl md:text-6xl"
               type="number"
               min={300}
               max={5000}

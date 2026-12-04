@@ -106,13 +106,14 @@ export function GestionLocativePage() {
               <div className="space-y-5">
                 <div className="text-center">
                   <p className="text-sm font-medium text-slate-500">Vous pourriez percevoir jusqu&apos;à</p>
-                  <div className="mt-2 inline-flex items-baseline justify-center gap-1">
+                  <div className="mt-2 inline-flex items-baseline justify-center gap-1.5">
                     <Label htmlFor="annual-revenue-input" className="sr-only">
                       Revenus locatifs annuels estimés en euros
                     </Label>
                     <Input
                       id="annual-revenue-input"
-                      className="h-auto w-[170px] border-0 bg-transparent p-0 text-right text-4xl font-bold tracking-tight tabular-nums text-darkBlueDK shadow-none focus-visible:ring-0 sm:w-[210px] sm:text-5xl"
+                      style={{ width: `${Math.max(4, String(annualRevenue).length) + 1}ch` }}
+                      className="h-auto border-0 bg-transparent p-0 text-center text-4xl font-bold tracking-tight tabular-nums text-darkBlueDK shadow-none focus-visible:ring-0 sm:text-5xl"
                       type="number"
                       min={0}
                       max={100000}
@@ -337,7 +338,7 @@ export function GestionLocativePage() {
               premiumServices={
                 <>
                   <Service text="Règlement de vos charges de copropriété" premium />
-                  <Service text="Relocation offerte si votre locataire reste moins de 6\u00A0mois" premium />
+                  <Service text={"Relocation offerte si votre locataire reste moins de 6\u00A0mois"} premium />
                   <Service
                     text="Gestion intégrale du contentieux en cas d'impayé"
                     premium
