@@ -61,7 +61,7 @@ export function OwnerSlideOver({ user, userProfile, godsons }: OwnerSlideOverPro
       ></div>
       <div
         className={cn(
-          "fixed right-0 top-0 z-40 h-[100dvh] overflow-hidden bg-white transition-all duration-300",
+          "fixed right-0 top-0 z-40 h-[100dvh] overflow-hidden overscroll-contain bg-white transition-[width] duration-300",
           isOpen ? "w-full md:w-[50vw] xl:w-[33vw] 2xl:w-[30vw]" : "w-0",
         )}
       >

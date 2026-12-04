@@ -1,203 +1,148 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import Image from 'next/image';
+import { useState } from "react";
+import Image from "next/image";
 
-import { Slider } from '@/components/ui/slider';
-import { Input } from '@/components/ui/input';
+import { Slider } from "@/components/ui/slider";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
-import LogoNoBG from '@/public/logos/logo-no-bg.png';
-import { formatNumber } from '@/lib/utils';
+import LogoNoBG from "@/public/logos/logo-no-bg.png";
+import { formatCurrency } from "@/lib/formatters";
 
 export function SavingsSimulation() {
-  const [value, setValue] = useState(589);
+  const [monthlyRent, setMonthlyRent] = useState(1200);
 
-  const agencyManagementFees = formatNumber(value * 0.2);
-  const agencyGliFees = formatNumber(value * 0.1);
-  const agencyTotalFees = formatNumber(agencyManagementFees + agencyGliFees);
+  // Annual fee comparison: traditional agency (~8% management + ~3.5% GLI) vs DreamKeys (3.9% management + 2.5% GLI)
+  const annualRent = monthlyRent * 12;
+  const agencyManagementFees = Math.round(annualRent * 0.08);
+  const agencyGliFees = Math.round(annualRent * 0.035);
+  const agencyTotalFees = agencyManagementFees + agencyGliFees;
 
-  const dreamKeysManagementFees = formatNumber(value * 0.1);
-  const dreamKeysGliFees = formatNumber(value * 0.05);
-  const dreamKeysTotalFees = formatNumber(
-    dreamKeysManagementFees + dreamKeysGliFees,
-  );
+  const dreamKeysManagementFees = Math.round(annualRent * 0.039);
+  const dreamKeysGliFees = Math.round(annualRent * 0.025);
+  const dreamKeysTotalFees = dreamKeysManagementFees + dreamKeysGliFees;
+  const annualSavings = Math.max(0, agencyTotalFees - dreamKeysTotalFees);
 
-  function handleValueChange(e) {
-    const newValue = e.target.value;
-    setValue(Number(newValue));
+  function handleValueChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const parsed = Number(e.target.value);
+    if (Number.isNaN(parsed)) return;
+    setMonthlyRent(Math.max(0, Math.min(5000, parsed)));
   }
 
-  function handleSliderChange(newValue) {
-    setValue(newValue[0]);
+  function handleSliderChange(newValue: number[]) {
+    if (typeof newValue[0] === "number") {
+      setMonthlyRent(newValue[0]);
+    }
   }
 
   return (
-    <div className="mx-auto max-w-7xl rounded-2xl bg-white p-5 sm:pb-20 md:p-20 md:pb-28">
-      <div className="space-y-3 pb-5 text-center text-xl font-semibold text-blackDK sm:text-2xl md:pb-10 md:text-4xl lg:text-5xl">
-        <h1 className="text-center font-semibold">
-          Simulez combien <br className="hidden sm:block" /> vous pourriez
-          économiser par an.
-        </h1>
+    <div className="mx-auto max-w-6xl rounded-3xl border border-slate-200/90 bg-white p-6 shadow-surface sm:p-10 md:p-14">
+      <div className="mx-auto max-w-2xl space-y-2 text-center">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-700">Comparateur annuel</p>
+        <h2 className="text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
+          Simulez vos économies par an.
+        </h2>
       </div>
-      <div className="flex flex-col items-center justify-center gap-4">
+
+      <div className="mt-8 flex flex-col items-center justify-center gap-4">
         <div className="flex flex-col items-center">
-          <div className="relative flex items-center text-center text-4xl font-semibold text-[#04A357] sm:text-5xl md:text-7xl">
+          <div className="inline-flex items-baseline justify-center gap-1">
+            <Label htmlFor="monthly-rent-simulator" className="sr-only">
+              Loyer mensuel en euros
+            </Label>
             <Input
-              className="h-fit max-w-[150px] border-0 text-center text-4xl font-semibold text-[#04A357] sm:text-5xl md:max-w-[232px] md:text-7xl"
+              id="monthly-rent-simulator"
+              className="h-auto w-[140px] border-0 bg-transparent p-0 text-right text-4xl font-bold tracking-tight tabular-nums text-emerald-600 shadow-none focus-visible:ring-0 sm:w-[180px] sm:text-5xl md:text-6xl"
               type="number"
-              value={value}
+              min={300}
+              max={5000}
+              step={50}
+              inputMode="numeric"
+              value={monthlyRent}
               onChange={handleValueChange}
             />
-            <h2 className="absolute -right-9 text-4xl font-semibold text-[#04A357] sm:text-5xl md:text-7xl">
+            <span className="text-3xl font-bold text-emerald-600 sm:text-4xl md:text-5xl" aria-hidden="true">
               €
-            </h2>
+            </span>
           </div>
-          <p className="text-center text-lg text-blackDK sm:text-xl md:text-2xl">
-            Entrez votre loyer{' '}
-            <span className="font-semibold underline">mensuel</span>
+          <p className="mt-1 text-center text-sm text-slate-600 sm:text-base">
+            Pour un loyer <span className="font-semibold text-darkBlueDK underline underline-offset-4">mensuel</span>{" "}
+            charges comprises
           </p>
         </div>
+
         <Slider
-          value={[value]}
+          aria-label="Loyer mensuel simulé"
+          value={[monthlyRent]}
+          min={400}
           max={5000}
           step={50}
-          className="my-5 md:my-10 md:w-[50%]"
+          className="my-4 w-full max-w-md"
           onValueChange={handleSliderChange}
         />
       </div>
-      <div>
-        <ComparisonAgencyAndDreamkeys
-          agencyManagementFees={agencyManagementFees}
-          agencyGliFees={agencyGliFees}
-          agencyTotalFees={agencyTotalFees}
-          dreamKeysManagementFees={dreamKeysManagementFees}
-          dreamKeysGliFees={dreamKeysGliFees}
-          dreamKeysTotalFees={dreamKeysTotalFees}
-        />
-        <MobileComparisonAgencyAndDreamkeys
-          agencyManagementFees={agencyManagementFees}
-          agencyGliFees={agencyGliFees}
-          agencyTotalFees={agencyTotalFees}
-          dreamKeysManagementFees={dreamKeysManagementFees}
-          dreamKeysGliFees={dreamKeysGliFees}
-          dreamKeysTotalFees={dreamKeysTotalFees}
-        />
-      </div>
-    </div>
-  );
-}
 
-function ComparisonAgencyAndDreamkeys({
-  agencyManagementFees,
-  agencyGliFees,
-  agencyTotalFees,
-  dreamKeysManagementFees,
-  dreamKeysGliFees,
-  dreamKeysTotalFees,
-}) {
-  return (
-    <div className="mx-auto mt-12 hidden max-w-3xl grid-cols-2 rounded-2xl bg-[#F7F7F7] p-1 drop-shadow-2xl sm:grid">
-      <div className="relative flex flex-col gap-4 p-5 text-blackDK md:p-10">
-        <h3 className="absolute -top-12 left-1/2 -translate-x-1/2 text-lg font-semibold md:text-xl">
-          Agence
-        </h3>
-        <div className="text-center">
-          <h3 className="text-3xl font-semibold text-blackDK md:text-5xl">
-            0€
-          </h3>
-          <p className="text-md md:text-lg">économies par an</p>
-        </div>
-        <div className="flex items-center justify-between md:text-xl">
-          <p className="font-semibold">Frais de gestion</p>
-          <p>{agencyManagementFees}€</p>
-        </div>
-        <div className="flex items-center justify-between md:text-xl">
-          <p className="font-semibold">Frais de GLI</p>
-          <p>{agencyGliFees}€</p>
-        </div>
-        <h3 className="absolute -bottom-14 left-1/2 -translate-x-1/2 whitespace-nowrap text-center text-lg font-semibold md:text-xl">
-          Total des frais{' '}
-          <span className="text-pinkDK">{agencyTotalFees}€</span>
-        </h3>
-      </div>
-      <div className="relative flex flex-col justify-center gap-4 rounded-2xl bg-[#04A357] p-5 text-white md:p-10">
-        <Image
-          src={LogoNoBG}
-          alt="Logo DreamKeys"
-          className="absolute -top-12 left-1/2 w-32 -translate-x-1/2 md:w-36"
-        />
-        <div className="text-center">
-          <h3 className="text-3xl font-semibold md:text-5xl">
-            {formatNumber(agencyTotalFees - dreamKeysTotalFees)}€
-          </h3>
-          <p className="text-md md:text-lg">économies par an</p>
-        </div>
-        <div className="flex items-center justify-between md:text-xl">
-          <p className="font-semibold">Frais de gestion</p>
-          <p>{dreamKeysManagementFees}€</p>
-        </div>
-        <div className="flex items-center justify-between md:text-xl">
-          <p className="font-semibold">Frais de GLI</p>
-          <p>{dreamKeysGliFees}€</p>
-        </div>
-        <h3 className="absolute -bottom-14 left-1/2 -translate-x-1/2 whitespace-nowrap text-center text-lg font-semibold text-blackDK md:text-xl">
-          Total des frais{' '}
-          <span className="text-[#04A357]">{dreamKeysTotalFees}€</span>
-        </h3>
-      </div>
-    </div>
-  );
-}
+      <div className="mx-auto mt-8 grid max-w-3xl gap-5 sm:grid-cols-2">
+        <div className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-200 bg-slate-50/80 p-6 text-darkBlueDK">
+          <div>
+            <p className="text-center text-sm font-semibold uppercase tracking-wide text-slate-500">
+              Agence traditionnelle
+            </p>
+            <div className="mt-3 text-center">
+              <p className="text-3xl font-bold tracking-tight tabular-nums text-darkBlueDK sm:text-4xl">
+                0&nbsp;€
+              </p>
+              <p className="mt-1 text-xs text-slate-500">d&apos;économies par an</p>
+            </div>
+          </div>
 
-function MobileComparisonAgencyAndDreamkeys({
-  agencyManagementFees,
-  agencyGliFees,
-  agencyTotalFees,
-  dreamKeysManagementFees,
-  dreamKeysGliFees,
-  dreamKeysTotalFees,
-}) {
-  return (
-    // <div className="bg-[#F7F7F7] rounded-2xl drop-shadow-2xl sm:grid grid-cols-2 max-w-3xl mx-auto p-1 mt-12 hidden">
-    <div className="mt-5 space-y-5 sm:hidden md:mt-12">
-      <div className="flex flex-col gap-4 rounded-2xl bg-[#F7F7F7] p-5 text-blackDK">
-        <h3 className="text-center text-lg font-semibold">Agence</h3>
-        <div className="text-center">
-          <h3 className="text-3xl font-semibold text-blackDK">0€</h3>
-          <p className="text-md">économies par an</p>
+          <div className="space-y-3 border-y border-slate-200/80 py-4 text-sm tabular-nums">
+            <div className="flex items-center justify-between">
+              <span className="text-slate-600">Frais de gestion (~8&nbsp;%)</span>
+              <span className="font-semibold">{formatCurrency(agencyManagementFees)}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-slate-600">Assurance GLI (~3,5&nbsp;%)</span>
+              <span className="font-semibold">{formatCurrency(agencyGliFees)}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-sm tabular-nums">
+            <span className="font-semibold text-slate-700">Total annuel estimé</span>
+            <span className="text-base font-bold text-pinkDK">{formatCurrency(agencyTotalFees)}</span>
+          </div>
         </div>
-        <div className="flex items-center justify-between">
-          <p className="font-semibold">Frais de gestion</p>
-          <p>{agencyManagementFees}€</p>
+
+        <div className="flex flex-col justify-between gap-5 rounded-2xl bg-darkBlueDK p-6 text-white shadow-elevated">
+          <div>
+            <div className="flex justify-center">
+              <Image src={LogoNoBG} alt="DreamKeys" className="h-auto w-28 brightness-0 invert" />
+            </div>
+            <div className="mt-3 text-center">
+              <p className="text-3xl font-bold tracking-tight tabular-nums text-emerald-400 sm:text-4xl">
+                {formatCurrency(annualSavings)}
+              </p>
+              <p className="mt-1 text-xs text-slate-300">d&apos;économies estimées par an</p>
+            </div>
+          </div>
+
+          <div className="space-y-3 border-y border-white/10 py-4 text-sm tabular-nums">
+            <div className="flex items-center justify-between">
+              <span className="text-slate-300">Frais de gestion (3,9&nbsp;%)</span>
+              <span className="font-semibold">{formatCurrency(dreamKeysManagementFees)}</span>
+            </div>
+            <div className="flex items-center justify-between">
+              <span className="text-slate-300">Assurance GLI (2,5&nbsp;%)</span>
+              <span className="font-semibold">{formatCurrency(dreamKeysGliFees)}</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-sm tabular-nums">
+            <span className="font-semibold text-slate-200">Total annuel estimé</span>
+            <span className="text-base font-bold text-emerald-400">{formatCurrency(dreamKeysTotalFees)}</span>
+          </div>
         </div>
-        <div className="flex items-center justify-between">
-          <p className="font-semibold">Frais de GLI</p>
-          <p>{agencyGliFees}€</p>
-        </div>
-        <h3 className="mt-5 whitespace-nowrap text-center text-lg font-semibold underline">
-          Total des frais{' '}
-          <span className="text-pinkDK">{agencyTotalFees}€</span>
-        </h3>
-      </div>
-      <div className="flex flex-col justify-center gap-4 rounded-2xl bg-[#04A357] p-5 text-white">
-        <Image src={LogoNoBG} alt="Logo DreamKeys" className="mx-auto w-32" />
-        <div className="text-center">
-          <h3 className="text-3xl font-semibold">
-            {formatNumber(agencyTotalFees - dreamKeysTotalFees)}€
-          </h3>
-          <p className="text-md">économies par an</p>
-        </div>
-        <div className="flex items-center justify-between">
-          <p className="font-semibold">Frais de gestion</p>
-          <p>{dreamKeysManagementFees}€</p>
-        </div>
-        <div className="flex items-center justify-between">
-          <p className="font-semibold">Frais de GLI</p>
-          <p>{dreamKeysGliFees}€</p>
-        </div>
-        <h3 className="mt-5 whitespace-nowrap text-center text-lg font-semibold underline">
-          Total des frais <span className="">{dreamKeysTotalFees}€</span>
-        </h3>
       </div>
     </div>
   );

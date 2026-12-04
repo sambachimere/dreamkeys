@@ -19,7 +19,7 @@ const Progress = React.forwardRef<React.ElementRef<typeof ProgressPrimitive.Root
     >
       <ProgressPrimitive.Indicator
         className={cn(
-          'h-full w-full flex-1 rounded-full transition-all',
+          'h-full w-full flex-1 rounded-full transition-transform',
           props.indicatorClassNames,
           props.indicatorBgColorClassNames ?? 'bg-primary',
         )}

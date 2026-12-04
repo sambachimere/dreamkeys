@@ -128,20 +128,20 @@ function StepLabelAndIcon(params: { color: string; icon: () => JSX.Element; labe
 export function ComputedStepLabelAndIcon({ intervention }: { intervention?: InterventionWithAllRelations | null }) {
   const stepLabelAndIcon = {
     color: "text-blue-600",
-    label: "Traitement par votre gestionaire",
+    label: "Traitement par votre gestionnaire",
     icon: () => <ArrowPathIcon className="w-5" />,
   };
 
   // Review Status
   if (intervention?.review_status === null) {
     stepLabelAndIcon.color = "text-blue-600";
-    stepLabelAndIcon.label = "Traitement par votre gestionaire";
+    stepLabelAndIcon.label = "Traitement par votre gestionnaire";
     stepLabelAndIcon.icon = () => <ArrowPathIcon className="w-5" />;
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }
   if (intervention?.review_status === false) {
     stepLabelAndIcon.color = "text-red-600";
-    stepLabelAndIcon.label = "Traitement rejecté par votre gestionaire";
+    stepLabelAndIcon.label = "Demande rejetée par votre gestionnaire";
     stepLabelAndIcon.icon = () => <XMarkIcon className="w-5" />;
     return <StepLabelAndIcon {...stepLabelAndIcon} />;
   }

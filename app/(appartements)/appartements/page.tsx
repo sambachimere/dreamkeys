@@ -29,10 +29,11 @@ const DEFAULT_POSITION = { lat: 46.603354, lng: 2.3522 };
 export default function AppartmentPage() {
   const { t } = useTranslation();
   const {
-    lookupPosition, // The position of the last lookup, used to center the map (AppartmentMap) via defaultPosition prop with useEffect
+    lookupPosition,
     mapBounds,
     properties,
     filters,
+    isLoading,
     setLookupPosition,
     setMapBounds,
     setFilters,
@@ -47,18 +48,17 @@ export default function AppartmentPage() {
 
       const isPriceInRange =
         filters.rent?.min !== null || filters.rent?.max !== null
-          ? rent >= filters.rent.min && rent <= filters.rent.max
+          ? rent >= (filters.rent.min ?? 0) && rent <= (filters.rent.max ?? Number.POSITIVE_INFINITY)
           : true;
       const isSurfaceInRange =
         filters.surface?.min !== null || filters.surface?.max !== null
-          ? surface >= filters.surface.min && surface <= filters.surface.max
+          ? surface >= (filters.surface.min ?? 0) && surface <= (filters.surface.max ?? Number.POSITIVE_INFINITY)
           : true;
       const isNbFloorInRange =
         filters.nbFloor?.min !== null || filters.nbFloor?.max !== null
-          ? floor_count >= filters.nbFloor.min && floor_count <= filters.nbFloor.max
+          ? floor_count >= (filters.nbFloor.min ?? 0) && floor_count <= (filters.nbFloor.max ?? Number.POSITIVE_INFINITY)
           : true;
 
-      // ! TODO Room filter might not be consistent with the database
       const isNbRoomsValid = filters.nbRooms.length > 0 ? filters.nbRooms.includes(number_of_rooms) : true;
       const isFurnituresValid = filters.furnitures.length > 0 ? filters.furnitures.includes(furnished) : true;
       const isHasElevatorValid = filters.hasElevator !== null ? filters.hasElevator === has_elevator : true;
@@ -487,7 +487,7 @@ export default function AppartmentPage() {
             showList ? "" : "hidden lg:block",
           )}
         >
-          <AppartmentList properties={filteredProperties} />
+          <AppartmentList properties={filteredProperties} isLoading={isLoading} />
         </div>
 
         <div className="fixed bottom-2 left-1/2 z-20 flex -translate-x-1/2 items-center justify-center lg:hidden">

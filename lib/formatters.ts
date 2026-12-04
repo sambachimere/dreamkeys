@@ -11,7 +11,7 @@ const FURNISHED_LABELS: Record<string, string> = {
 const AVAILABILITY_LABELS: Record<string, string> = {
   NOW: "Disponible immédiatement",
   LESS_THAN_A_MONTH: "Disponible sous un mois",
-  IN_THREE_MONTHS: "Disponible sous 3 mois",
+  IN_THREE_MONTHS: "Disponible sous 3\u00A0mois",
   LATER: "Disponibilité ultérieure",
 };
 
@@ -31,7 +31,7 @@ export function formatRoomLong(rooms?: string | number | null): string {
   if (!rooms) return "Appartement";
   const str = String(rooms).trim();
   if (str === "1" || str.toLowerCase() === "studio") return "Studio";
-  return `${str} pièces`;
+  return `${str}\u00A0pièces`;
 }
 
 export function formatAvailability(availability?: string | null): string {
@@ -41,7 +41,12 @@ export function formatAvailability(availability?: string | null): string {
 
 export function formatCurrency(amount?: number | null): string {
   if (amount === null || amount === undefined || Number.isNaN(amount)) return "N/A";
-  return `${Math.round(amount).toLocaleString("fr-FR")} €`;
+  return `${Math.round(amount).toLocaleString("fr-FR")}\u00A0€`;
+}
+
+export function formatSurface(surface?: number | null): string {
+  if (surface === null || surface === undefined || Number.isNaN(surface)) return "N/A";
+  return `${Math.round(surface).toLocaleString("fr-FR")}\u00A0m²`;
 }
 
 export function getFirstPropertyPhotoUrl(

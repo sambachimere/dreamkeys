@@ -1,89 +1,102 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { StyledLink } from "@/components/ui/custom/styled-link";
-
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import Tenants from "@/public/images/tenants.webp";
-import PinkCircle from "@/public/icons/pink-circle.webp";
 import CartPro from "@/public/logos/carte-pro.png";
-
-import { cn } from "@/lib/utils";
 
 export function ProvenSuccess() {
   return (
-    <div className="relative space-y-5 overflow-hidden bg-[#F5F5F7] py-10 md:space-y-10 md:py-20">
-      <div className="space-y-5 text-center text-blackDK lg:space-y-10">
-        <h1 className="px-5 text-center text-2xl font-semibold leading-normal md:text-4xl lg:text-5xl">
-          DreamKeys un <span className="rounded-xl border-2 border-black px-4">succès</span> reconnu !
-        </h1>
-        <h2 className="sm:text-md mx-auto max-w-5xl px-5 md:text-xl lg:text-2xl">
-          Dreamkeys a su séduire rapidement plus de 9 800 locataires en moins de 6 mois et 2300 propriétaires. Merci à
-          vous pour cette confiance en notre service.
-        </h2>
-        <div className="flex items-center justify-center pb-5 lg:pb-20">
-          <StyledLink
-            href="/gestion-locative"
-            className={cn(
-              "text-md flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center font-medium text-white hover:bg-pinkDK hover:text-white md:text-lg lg:text-xl",
-            )}
-            name="Je découvre les tarifs propriétaire"
-          />
-        </div>
-
-        <div className="mx-auto grid gap-10 lg:grid-cols-2">
-          <Image src={Tenants} alt="Happy Tenants" className="h-full w-full object-contain" />
-          <div>
-            <div className="relative z-10 mx-5 flex h-full max-w-[620px] flex-col justify-between space-y-5 rounded-2xl bg-white p-5 shadow-lg sm:mx-auto md:space-y-5 md:p-10 lg:mx-0">
-              <div className="flex items-center justify-between">
-                <h2 className="text-left text-xl font-semibold text-blackDK lg:text-2xl xl:text-4xl">
-                  Une agence <br /> immobilière agrée
-                </h2>
-                {/* <div className="h-20 w-20 border-2 border-blackDK"></div> */}
-                <Image src={CartPro} alt="Carte professionnelle logo" className="w-28 sm:w-32" />
-              </div>
-
-              <p className="md:text-md text-left xl:text-lg">
-                Dreamkeys est titulaire d'une carte professionnelle de gestion délivrée par la Chambre du Commerce et
-                d'Industrie de Paris Île-de-France, et ses garanties financières sont assurées par Galian.
-              </p>
-
-              <div className="flex items-end justify-between gap-5">
-                <div className="flex h-fit items-center justify-center rounded-xl border-[3px] border-blackDK px-4 py-2 sm:rounded-[22px]">
-                  <Image
-                    src="/logos/galian.svg"
-                    alt="Galian Logo"
-                    width="150"
-                    height="100"
-                    className="w-[100px] md:w-[120px] xl:w-[150px] 2xl:w-[150px]"
-                  />
-                </div>
-                <div className="flex h-fit items-center justify-center rounded-xl border-[3px] border-blackDK px-4 py-2 sm:rounded-[22px]">
-                  <Image
-                    src="/logos/cci.jpeg"
-                    alt="Galian Logo"
-                    width="250"
-                    height="100"
-                    className="w-[125px] md:w-[145px] xl:w-[185px] 2xl:w-[185px]"
-                  />
-                </div>
-                <div className="flex h-full items-center justify-center ">
-                  <Image
-                    src="/logos/la-french-tech.webp"
-                    alt="La French Tech Logo"
-                    width="250"
-                    height="100"
-                    className="w-[100px] "
-                  />
-                </div>
-              </div>
-            </div>
+    <section className="border-t border-slate-200/70 bg-[#FAF9F7] px-5 py-16 md:py-24">
+      <div className="mx-auto max-w-7xl space-y-12">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-semibold uppercase tracking-widest text-pinkDK">Confiance & conformité</p>
+          <h2 className="mt-2 text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
+            Une agence immobilière agréée, pensée pour durer
+          </h2>
+          <p className="mt-3 text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">
+            Déjà plébiscitée par des milliers de locataires et propriétaires bailleurs partout en France pour sa
+            transparence et sa réactivité.
+          </p>
+          <div className="mt-6 flex justify-center">
+            <Button
+              asChild
+              className="h-11 rounded-full bg-pinkDK px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK/90"
+            >
+              <Link href="/gestion-locative" className="inline-flex items-center gap-2">
+                <span>Découvrir les tarifs propriétaires</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
           </div>
         </div>
-      </div>
 
-      <Image src={PinkCircle} alt="Background Section Pink Circle" className="absolute -left-[600px] -top-32" />
-      <Image src={PinkCircle} alt="Background Section Pink Circle" className="absolute -bottom-32 -right-[600px]" />
-    </div>
+        <div className="grid items-center gap-8 lg:grid-cols-2">
+          <div className="overflow-hidden rounded-3xl border border-slate-200/80 bg-white p-4 shadow-surface">
+            <Image
+              src={Tenants}
+              alt="Locataires et propriétaires satisfaits par DreamKeys"
+              className="h-full max-h-[380px] w-full rounded-2xl object-cover"
+            />
+          </div>
+
+          <Card className="rounded-3xl border-slate-200/80 bg-white shadow-surface">
+            <CardContent className="space-y-6 p-7 sm:p-10">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                    Garantie financière & carte pro.
+                  </p>
+                  <h3 className="mt-1 text-xl font-bold tracking-tight text-darkBlueDK sm:text-2xl">
+                    Une agence immobilière agréée
+                  </h3>
+                </div>
+                <Image src={CartPro} alt="Badge carte professionnelle immobilière" className="w-20 shrink-0 sm:w-24" />
+              </div>
+
+              <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
+                DreamKeys est titulaire d&apos;une carte professionnelle de transaction et de gestion immobilière
+                délivrée par la Chambre de Commerce et d&apos;Industrie de Paris Île-de-France, avec garanties
+                financières assurées par Galian.
+              </p>
+
+              <div className="grid grid-cols-3 items-center gap-4 border-t border-slate-100 pt-6">
+                <div className="flex h-16 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 px-3">
+                  <Image
+                    src="/logos/galian.svg"
+                    alt="Logo Galian"
+                    width={120}
+                    height={60}
+                    className="max-h-10 w-auto object-contain"
+                  />
+                </div>
+                <div className="flex h-16 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 px-3">
+                  <Image
+                    src="/logos/cci.jpeg"
+                    alt="Logo CCI Paris Île-de-France"
+                    width={160}
+                    height={60}
+                    className="max-h-10 w-auto object-contain"
+                  />
+                </div>
+                <div className="flex h-16 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/70 px-3">
+                  <Image
+                    src="/logos/la-french-tech.webp"
+                    alt="Logo La French Tech"
+                    width={120}
+                    height={60}
+                    className="max-h-10 w-auto object-contain"
+                  />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
   );
 }

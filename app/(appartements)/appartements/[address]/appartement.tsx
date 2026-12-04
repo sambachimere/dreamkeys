@@ -206,83 +206,92 @@ export function Appartement({
     if (!user) {
       return (
         <>
-          <button
-            onClick={() => router.push("/sign-in")}
-            className="w-full rounded-lg bg-pinkDK py-3 font-bold text-white"
+          <Button
+            asChild
+            className="h-11 w-full rounded-xl bg-pinkDK text-sm font-semibold text-white hover:bg-pinkDK/90"
           >
-            Déposer ma candidature
-          </button>
-          <p className="px-14 text-center text-xs text-gray-500">Aucun montant ne vous sera débité pour le moment</p>
+            <Link href="/sign-in">Déposer ma candidature</Link>
+          </Button>
+          <p className="px-6 text-center text-xs text-slate-500">Aucun montant ne vous sera débité pour le moment</p>
         </>
       );
     }
 
     if (ongoingApplicationQuery.data) {
       return (
-        <button
+        <Button
           disabled
-          className="w-full rounded-lg bg-pinkDK py-3 font-bold text-white hover:brightness-105 disabled:opacity-70"
+          className="h-11 w-full rounded-xl bg-slate-200 text-sm font-semibold text-slate-600"
         >
-          Vous êtes déjà locataire d'un bien
-        </button>
+          Vous êtes déjà locataire d&apos;un bien
+        </Button>
       );
     }
 
     if (isPropertyOccupied) {
       return (
-        <button
+        <Button
           disabled
-          className="w-full rounded-lg bg-pinkDK py-3 font-bold text-white hover:brightness-105 disabled:opacity-70"
+          className="h-11 w-full rounded-xl bg-slate-200 text-sm font-semibold text-slate-600"
         >
           Logement déjà loué
-        </button>
+        </Button>
       );
     }
 
     if (applicationData?.status === ApplicationStatuses.CONFIRMED) {
       return (
-        <Link href="/user/tenant">
-          <p className="mb-2 w-full rounded-lg text-center text-lg font-semibold text-pinkDK">
+        <div className="space-y-2">
+          <p className="w-full text-center text-sm font-semibold text-emerald-700">
             Vous êtes locataire de ce bien
           </p>
-          <p className="w-full rounded-lg bg-pinkDK py-3 text-center font-bold text-white">Voir votre dashboard</p>
-        </Link>
+          <Button
+            asChild
+            className="h-11 w-full rounded-xl bg-pinkDK text-sm font-semibold text-white hover:bg-pinkDK/90"
+          >
+            <Link href="/user/tenant">Voir mon tableau de bord</Link>
+          </Button>
+        </div>
       );
     } else if (applicationData) {
       return (
-        <Link href="/user/tenant/applications">
-          <p className="w-full rounded-lg bg-pinkDK py-3 text-center font-bold text-white">Voir ma candidature</p>
-        </Link>
+        <Button
+          asChild
+          className="h-11 w-full rounded-xl bg-pinkDK text-sm font-semibold text-white hover:bg-pinkDK/90"
+        >
+          <Link href="/user/tenant/applications">Voir ma candidature</Link>
+        </Button>
       );
     } else {
       return (
         <>
           {!tenantFile?.file_is_complete ? (
-            <p className="w-full text-center text-xs">
-              Votre dossier est introuvable ou incomplet, veuillez le completer depuis{" "}
-              <a className="font-semibold text-pinkDK underline" href="/user/tenant/applicants" target="_blank">
-                votre espace utilisateur
-              </a>{" "}
-              pour continuer
+            <p className="w-full rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-center text-xs text-amber-900">
+              Votre dossier locatif est incomplet.{" "}
+              <Link className="font-semibold text-pinkDK underline underline-offset-2" href="/user/tenant/applicants">
+                Complétez-le depuis votre espace
+              </Link>{" "}
+              pour candidater.
             </p>
           ) : null}
 
-          <button
+          <Button
+            type="button"
             onClick={() => setShowApplicationModal(true)}
             disabled={!tenantFile?.file_is_complete}
-            className="w-full rounded-lg bg-pinkDK py-3 font-bold text-white hover:brightness-105 disabled:opacity-70"
+            className="h-11 w-full rounded-xl bg-pinkDK text-sm font-semibold text-white hover:bg-pinkDK/90"
           >
             Déposer ma candidature
-          </button>
+          </Button>
 
-          <p className="px-14 text-center text-xs text-gray-500">Aucun montant ne vous sera débité pour le moment</p>
+          <p className="px-6 text-center text-xs text-slate-500">Aucun montant ne vous sera débité pour le moment</p>
         </>
       );
     }
   };
 
   if (!property) {
-    return <p className="text-xl text-pinkDK">Bien en cours de chargement...</p>;
+    return <p className="text-xl text-pinkDK">Bien en cours de chargement…</p>;
   }
 
   const firstMonthTotal = (propertyGeneralFeatures?.rental_fees || 0) + (property.rent || 0);
@@ -357,15 +366,16 @@ export function Appartement({
       <div className="property-details flex flex-col gap-10 py-8 lg:flex-row lg:items-start">
         <div className="min-w-0 flex-1 space-y-8">
           <div className="description-mobile lg:hidden">
-            <Card className="rounded-2xl border-slate-200/90 p-5 shadow-sm">
+            <Card className="rounded-2xl border-slate-200/90 p-5 shadow-surface">
               <div className="mb-5 space-y-1 text-darkBlueDK">
-                <p className="text-2xl font-bold tracking-tight">
-                  {property.rent ? property.rent.toLocaleString("fr-FR") : "N/A"} €
+                <p className="text-2xl font-bold tracking-tight tabular-nums">
+                  {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
                   <span className="text-sm font-normal text-slate-500"> / mois HC</span>
                 </p>
                 {property.charges ? (
-                  <p className="text-xs text-slate-500">
-                    + {property.charges.toLocaleString("fr-FR")} € de charges ({((property.rent || 0) + property.charges).toLocaleString("fr-FR")} € CC)
+                  <p className="text-xs tabular-nums text-slate-500">
+                    + {property.charges.toLocaleString("fr-FR")}&nbsp;€ de charges (
+                    {((property.rent || 0) + property.charges).toLocaleString("fr-FR")}&nbsp;€ CC)
                   </p>
                 ) : null}
                 <div className="flex items-center pt-1">
@@ -387,12 +397,12 @@ export function Appartement({
                 <_ApplicationButton />
               </div>
 
-              <div className="mb-4 space-y-2 border-t border-slate-100 pt-4 text-sm">
+              <div className="mb-4 space-y-2 border-t border-slate-100 pt-4 text-sm tabular-nums">
                 <div className="flex justify-between">
                   <span className="text-slate-600">Dépôt de garantie</span>
                   <span className="font-semibold text-darkBlueDK">
                     {propertyGeneralFeatures?.security_deposit
-                      ? `${propertyGeneralFeatures.security_deposit.toLocaleString("fr-FR")} €`
+                      ? `${propertyGeneralFeatures.security_deposit.toLocaleString("fr-FR")}\u00A0€`
                       : "N/A"}
                   </span>
                 </div>
@@ -400,29 +410,29 @@ export function Appartement({
                   <span className="text-slate-600">Honoraires de location (ALUR)</span>
                   <span className="font-semibold text-darkBlueDK">
                     {propertyGeneralFeatures?.rental_fees
-                      ? `${propertyGeneralFeatures.rental_fees.toLocaleString("fr-FR")} €`
+                      ? `${propertyGeneralFeatures.rental_fees.toLocaleString("fr-FR")}\u00A0€`
                       : "N/A"}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-600">Loyer mensuel HC</span>
                   <span className="font-semibold text-darkBlueDK">
-                    {property.rent ? `${property.rent.toLocaleString("fr-FR")} €` : "N/A"}
+                    {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
                   </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-2 gap-2.5 tabular-nums">
                 <div className="rounded-xl bg-slate-50 p-3 text-center">
                   <p className="text-xs font-medium text-slate-500">Premier mois</p>
                   <p className="mt-1 text-base font-bold text-darkBlueDK">
-                    {firstMonthTotal ? `${firstMonthTotal.toLocaleString("fr-FR")} €` : "N/A"}
+                    {firstMonthTotal ? `${firstMonthTotal.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
                   </p>
                 </div>
                 <div className="rounded-xl bg-slate-50 p-3 text-center">
                   <p className="text-xs font-medium text-slate-500">Mois suivants</p>
                   <p className="mt-1 text-base font-bold text-darkBlueDK">
-                    {property.rent ? `${property.rent.toLocaleString("fr-FR")} €` : "N/A"}
+                    {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
                   </p>
                 </div>
               </div>
@@ -465,8 +475,8 @@ export function Appartement({
                         </div>
                       </div>
                       {transport.distance ? (
-                        <span className="text-xs font-medium text-slate-500">
-                          {transport.distance} m · {Math.max(1, Math.round(transport.distance / 80))} min
+                        <span className="text-xs font-medium tabular-nums text-slate-500">
+                          {transport.distance}&nbsp;m · {Math.max(1, Math.round(transport.distance / 80))}&nbsp;min
                         </span>
                       ) : null}
                     </div>
@@ -491,17 +501,17 @@ export function Appartement({
         </div>
 
         <aside className="description-desktop sticky top-24 z-20 hidden w-[360px] shrink-0 flex-col gap-4 lg:flex">
-          <Card className="rounded-2xl border-slate-200/90 bg-white p-6 shadow-md">
+          <Card className="rounded-2xl border-slate-200/90 bg-white p-6 shadow-elevated">
             <div className="mb-5 space-y-1 text-darkBlueDK">
-              <p className="text-2xl font-bold tracking-tight">
-                {property.rent ? property.rent.toLocaleString("fr-FR") : "N/A"} €
+              <p className="text-2xl font-bold tracking-tight tabular-nums">
+                {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
                 <span className="text-sm font-normal text-slate-500"> / mois HC</span>
               </p>
               {property.charges ? (
-                <p className="text-xs text-slate-500">
-                  + {property.charges.toLocaleString("fr-FR")} € de charges · Total{" "}
+                <p className="text-xs tabular-nums text-slate-500">
+                  + {property.charges.toLocaleString("fr-FR")}&nbsp;€ de charges · Total{" "}
                   <span className="font-semibold text-slate-700">
-                    {((property.rent || 0) + property.charges).toLocaleString("fr-FR")} € CC
+                    {((property.rent || 0) + property.charges).toLocaleString("fr-FR")}&nbsp;€ CC
                   </span>
                 </p>
               ) : null}
@@ -524,12 +534,12 @@ export function Appartement({
               <_ApplicationButton />
             </div>
 
-            <div className="mb-4 space-y-2.5 border-t border-slate-100 pt-4 text-sm">
+            <div className="mb-4 space-y-2.5 border-t border-slate-100 pt-4 text-sm tabular-nums">
               <div className="flex justify-between">
                 <span className="text-slate-600">Dépôt de garantie</span>
                 <span className="font-semibold text-darkBlueDK">
                   {propertyGeneralFeatures?.security_deposit
-                    ? `${propertyGeneralFeatures.security_deposit.toLocaleString("fr-FR")} €`
+                    ? `${propertyGeneralFeatures.security_deposit.toLocaleString("fr-FR")}\u00A0€`
                     : "N/A"}
                 </span>
               </div>
@@ -537,40 +547,40 @@ export function Appartement({
                 <span className="text-slate-600">Honoraires de location</span>
                 <span className="font-semibold text-darkBlueDK">
                   {propertyGeneralFeatures?.rental_fees
-                    ? `${propertyGeneralFeatures.rental_fees.toLocaleString("fr-FR")} €`
+                    ? `${propertyGeneralFeatures.rental_fees.toLocaleString("fr-FR")}\u00A0€`
                     : "N/A"}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-600">Loyer mensuel HC</span>
                 <span className="font-semibold text-darkBlueDK">
-                  {property.rent ? `${property.rent.toLocaleString("fr-FR")} €` : "N/A"}
+                  {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
                 </span>
               </div>
             </div>
 
-            <div className="space-y-2 border-t border-slate-100 pt-4">
+            <div className="space-y-2 border-t border-slate-100 pt-4 tabular-nums">
               <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Estimation locataire</p>
               <div className="grid grid-cols-2 gap-2.5">
                 <div className="rounded-xl bg-slate-50 p-3 text-center">
                   <p className="text-xs font-medium text-slate-500">Premier mois</p>
                   <p className="mt-1 text-base font-bold text-darkBlueDK">
-                    {firstMonthTotal ? `${firstMonthTotal.toLocaleString("fr-FR")} €` : "N/A"}
+                    {firstMonthTotal ? `${firstMonthTotal.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
                   </p>
                 </div>
                 <div className="rounded-xl bg-slate-50 p-3 text-center">
                   <p className="text-xs font-medium text-slate-500">Mois suivants</p>
                   <p className="mt-1 text-base font-bold text-darkBlueDK">
-                    {property.rent ? `${property.rent.toLocaleString("fr-FR")} €` : "N/A"}
+                    {property.rent ? `${property.rent.toLocaleString("fr-FR")}\u00A0€` : "N/A"}
                   </p>
                 </div>
               </div>
             </div>
 
             <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
-              <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-pinkDK" />
+              <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-pinkDK" aria-hidden="true" />
               <p>
-                Logement vérifié par DreamKeys. Réponse rapide sous 24 à 48 h ouvrées après dépôt de votre dossier
+                Logement vérifié par DreamKeys. Réponse rapide sous 24 à 48&nbsp;h ouvrées après dépôt de votre dossier
                 complet.
               </p>
             </div>
@@ -626,7 +636,7 @@ export type ApplicationModalProps = {
   address: string;
   rentalStartDate: string;
   onChangeRentalStartDate: (date: string) => void;
-  apply: () => void;
+  apply: () => void | Promise<void>;
 };
 export function ApplicationModal({
   showApplicationModal,
@@ -636,58 +646,81 @@ export function ApplicationModal({
   onChangeRentalStartDate,
   apply,
 }: ApplicationModalProps) {
+  const [dateError, setDateError] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  async function handleSubmit() {
+    if (!rentalStartDate) {
+      setDateError(true);
+      return;
+    }
+    setDateError(false);
+    setIsSubmitting(true);
+    try {
+      await apply();
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
   return (
     <Modal
       showModal={showApplicationModal}
       setShowModal={setShowApplicationModal}
       backdropClassnames=""
-      className="flex h-[calc(100%-100px)] w-full flex-col gap-8 overflow-y-auto rounded-xl bg-white p-4 sm:w-2/3 md:h-fit xl:w-1/3"
+      className="flex h-[calc(100%-100px)] w-full flex-col gap-6 overflow-y-auto overscroll-contain rounded-2xl border border-slate-200 bg-white p-5 shadow-elevated sm:w-2/3 md:h-fit xl:w-1/3"
     >
       <div className="h-full w-full">
-        <div className="flex justify-end px-5">
-          <XMarkIcon
+        <div className="flex justify-end">
+          <button
+            type="button"
+            aria-label="Fermer la fenêtre de candidature"
             onClick={() => setShowApplicationModal(false)}
-            className="h-6 w-6 shrink-0 cursor-pointer overflow-hidden text-gray-400 group-hover:text-secondary"
-            aria-hidden="true"
-          />
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-slate-100 hover:text-darkBlueDK focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK"
+          >
+            <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+          </button>
         </div>
-        <div className="space-y-10 px-5 pb-10 text-center sm:pb-5">
-          <p className="text-2xl font-semibold text-black">Envoyer ma fiche</p>
-          <p className="">
-            Nous vous fournirons une réponse d'ici 24h. Si la réponse est positive, les prochaines étapes seront les
-            suivantes :
+
+        <div className="space-y-6 px-3 pb-6 text-center sm:px-4">
+          <h2 className="text-2xl font-bold tracking-tight text-darkBlueDK">Envoyer ma candidature</h2>
+          <p className="text-sm leading-relaxed text-slate-600">
+            Nous vous fournirons une réponse sous 24 à 48&nbsp;h ouvrées. Si votre dossier est retenu, les prochaines
+            étapes seront les suivantes :
           </p>
 
-          <div>
-            <ol className="list-decimal space-y-2 pl-3 text-left">
-              <li>
-                Vous nous transmettrez les <strong>pièces justificatives de votre dossier</strong> sur la plateforme.
-              </li>
-              <li>
-                Nous vous enverrons un <strong>contrat de location</strong> pour signature électronique.
-              </li>
-              <li>
-                Une fois votre dossier validé par le propriétaire, un agent prendra rendez-vous avec vous pour réaliser
-                l'
-                <strong>état des lieux d'entrée</strong> dans le logement.
-              </li>
-            </ol>
-          </div>
+          <ol className="list-decimal space-y-2 pl-5 text-left text-sm text-slate-700">
+            <li>
+              Transmission de vos <strong>pièces justificatives</strong> vérifiées sur la plateforme.
+            </li>
+            <li>
+              Envoi de votre <strong>contrat de location</strong> pour signature électronique.
+            </li>
+            <li>
+              Prise de rendez-vous avec un conseiller pour l&apos;<strong>état des lieux d&apos;entrée</strong> et la
+              remise des clés.
+            </li>
+          </ol>
 
-          <p className="font-semibold text-orangeDK">
-            La location de cet appartement se fait 100% en ligne. Aucune visite en physique ne sera organisée dans ce
-            bien. Les logements présentés sur la plateforme ont été vérifiés par nos soins.
+          <p className="rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs font-medium leading-relaxed text-amber-900">
+            La location de cet appartement se fait 100&nbsp;% en ligne. Tous les logements présentés sur DreamKeys ont
+            été vérifiés sur place par nos équipes.
           </p>
 
-          <div className="relative flex w-full flex-col space-y-2">
-            <label className="font-semibold">Date souhaitée d'emménagement</label>
+          <div className="relative flex w-full flex-col space-y-2 text-left">
+            <label htmlFor="rental-start-date-btn" className="text-sm font-semibold text-darkBlueDK">
+              Date souhaitée d&apos;emménagement
+            </label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button
-                  variant={"outline"}
+                  id="rental-start-date-btn"
+                  type="button"
+                  variant="outline"
                   className={cn(
-                    "text-md flex w-full justify-between rounded-full border border-[#A8A8A8] py-6 text-left font-normal placeholder:text-[#9E9E9E]",
-                    !rentalStartDate && "text-muted-foreground",
+                    "flex h-12 w-full justify-between rounded-xl border-slate-300 px-4 text-left text-base font-normal md:text-sm",
+                    !rentalStartDate && "text-slate-500",
+                    dateError && !rentalStartDate && "border-pinkDK ring-1 ring-pinkDK",
                   )}
                 >
                   {rentalStartDate ? (
@@ -695,7 +728,7 @@ export function ApplicationModal({
                   ) : (
                     <span>Sélectionner une date</span>
                   )}
-                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" aria-hidden="true" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="z-[1000] w-auto p-0" align="start">
@@ -703,28 +736,31 @@ export function ApplicationModal({
                   mode="single"
                   selected={rentalStartDate ? new Date(rentalStartDate) : undefined}
                   onSelect={(date) => {
-                    if (date) onChangeRentalStartDate(date.toISOString());
+                    if (date) {
+                      onChangeRentalStartDate(date.toISOString());
+                      setDateError(false);
+                    }
                   }}
                   disabled={(date) => date < new Date()}
                   initialFocus
                 />
               </PopoverContent>
             </Popover>
+            {dateError && !rentalStartDate ? (
+              <p role="alert" className="text-xs font-medium text-pinkDK">
+                Veuillez sélectionner une date souhaitée d&apos;emménagement pour continuer.
+              </p>
+            ) : null}
           </div>
 
-          <div>
-            {!rentalStartDate ? (
-              <p className="text-pinkDK">Veuillez indiquer une date souhaitée d'emménagement</p>
-            ) : null}
-            <button
-              className="w-full rounded-full bg-pinkDK py-3 text-white disabled:cursor-not-allowed disabled:bg-pinkDK/50"
-              onClick={apply}
-              disabled={!rentalStartDate}
-              aria-disabled={!rentalStartDate}
-            >
-              Postuler pour le {address}
-            </button>
-          </div>
+          <Button
+            type="button"
+            disabled={isSubmitting}
+            className="h-12 w-full rounded-full bg-pinkDK text-sm font-semibold text-white hover:bg-pinkDK/90"
+            onClick={handleSubmit}
+          >
+            {isSubmitting ? "Envoi en cours…" : `Postuler pour le ${address}`}
+          </Button>
         </div>
       </div>
     </Modal>

@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { Dispatch, SetStateAction, useEffect } from "react";
 
 type ModalProps = {
   children?: React.ReactNode;
@@ -18,23 +18,39 @@ export function Modal({
   className,
   backdropClickThrough = true,
 }: ModalProps) {
+  useEffect(() => {
+    if (!showModal) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowModal(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showModal, setShowModal]);
+
   function handleBackdropClick(e: React.MouseEvent<HTMLDivElement, MouseEvent>) {
     if (!backdropClickThrough) {
       e.stopPropagation();
     }
 
-    setShowModal((curr) => !curr);
+    setShowModal(false);
   }
 
   return showModal ? (
     <div
+      role="dialog"
+      aria-modal="true"
       className={cn(
         backdropClassnames,
-        "fixed left-0 top-0 z-[100] flex h-full w-full items-center justify-center bg-[rgba(0,0,0,0.2)] px-4",
+        "fixed inset-0 z-[100] flex h-full w-full items-center justify-center overscroll-contain bg-slate-950/45 px-4 backdrop-blur-[2px]",
       )}
       onClick={handleBackdropClick}
     >
-      <div className={cn(className, "flex items-center justify-center")} onClick={(e) => e.stopPropagation()}>
+      <div
+        className={cn(className, "flex overscroll-contain items-center justify-center shadow-elevated")}
+        onClick={(e) => e.stopPropagation()}
+      >
         {children}
       </div>
     </div>

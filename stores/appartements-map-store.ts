@@ -24,6 +24,7 @@ export type AppartmentsMapState = {
   filters: MapFilters;
   sortBy: "price_asc" | "price_dsc" | "surface_asc" | "surface_dsc" | "price_surface_asc" | "price_surface_dsc";
   properties: Properties["Row"][];
+  isLoading: boolean;
 };
 
 export type AppartmentsMapActions = {
@@ -61,6 +62,7 @@ const initialAppartmentsMapState: AppartmentsMapState = {
   },
   sortBy: "price_asc",
   properties: [],
+  isLoading: true,
 };
 
 export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
@@ -88,48 +90,52 @@ export const useAppartmentsMapStore = create<AppartmentsMapStore>()(
 
       // SIDE-EFFECTS - Use for async logic/logic while setting/altering state
       fetchPropertiesByCoordinates: async (params: { mapBounds: LatLngBounds; filters?: MapFilters }) => {
-        const { mapBounds, filters } = params;
-        const properties = await getAvailablePropertiesByCoordinates({ mapBounds });
+        set({ isLoading: true });
+        try {
+          const { mapBounds, filters } = params;
+          const properties = (await getAvailablePropertiesByCoordinates({ mapBounds })) || [];
 
-        console.log("fetched properties", properties);
-        // filter fetched properties
-        const filteredProperties =
-          filters != null
-            ? properties.filter((property) => {
-                const { rent, surface, number_of_rooms, floor_count, furnished, has_elevator, has_garage } = property;
+          const filteredProperties =
+            filters != null
+              ? properties.filter((property) => {
+                  const { rent, surface, number_of_rooms, floor_count, furnished, has_elevator, has_garage } = property;
 
-                const isPriceInRange =
-                  filters.rent?.min !== null || filters.rent?.max !== null
-                    ? rent >= filters.rent.min && rent <= filters.rent.max
-                    : true;
-                const isSurfaceInRange =
-                  filters.surface?.min !== null || filters.surface?.max !== null
-                    ? surface >= filters.surface.min && surface <= filters.surface.max
-                    : true;
-                const isNbFloorInRange =
-                  filters.nbFloor?.min !== null || filters.nbFloor?.max !== null
-                    ? floor_count >= filters.nbFloor.min && floor_count <= filters.nbFloor.max
-                    : true;
+                  const isPriceInRange =
+                    filters.rent?.min !== null || filters.rent?.max !== null
+                      ? rent >= (filters.rent.min ?? 0) && rent <= (filters.rent.max ?? Number.POSITIVE_INFINITY)
+                      : true;
+                  const isSurfaceInRange =
+                    filters.surface?.min !== null || filters.surface?.max !== null
+                      ? surface >= (filters.surface.min ?? 0) &&
+                        surface <= (filters.surface.max ?? Number.POSITIVE_INFINITY)
+                      : true;
+                  const isNbFloorInRange =
+                    filters.nbFloor?.min !== null || filters.nbFloor?.max !== null
+                      ? floor_count >= (filters.nbFloor.min ?? 0) &&
+                        floor_count <= (filters.nbFloor.max ?? Number.POSITIVE_INFINITY)
+                      : true;
 
-                // ! TODO Room filter might not be consistent with the database
-                const isNbRoomsValid = filters.nbRooms.length > 0 ? filters.nbRooms.includes(number_of_rooms) : true;
-                const isFurnituresValid = filters.furnitures.length > 0 ? filters.furnitures.includes(furnished) : true;
-                const isHasElevatorValid = filters.hasElevator !== null ? filters.hasElevator === has_elevator : true;
-                const isHasGarageValid = filters.hasGarage !== null ? filters.hasGarage === has_garage : true;
+                  const isNbRoomsValid = filters.nbRooms.length > 0 ? filters.nbRooms.includes(number_of_rooms) : true;
+                  const isFurnituresValid = filters.furnitures.length > 0 ? filters.furnitures.includes(furnished) : true;
+                  const isHasElevatorValid = filters.hasElevator !== null ? filters.hasElevator === has_elevator : true;
+                  const isHasGarageValid = filters.hasGarage !== null ? filters.hasGarage === has_garage : true;
 
-                return (
-                  isPriceInRange &&
-                  isSurfaceInRange &&
-                  isNbFloorInRange &&
-                  isNbRoomsValid &&
-                  isFurnituresValid &&
-                  isHasElevatorValid &&
-                  isHasGarageValid
-                );
-              })
-            : properties;
+                  return (
+                    isPriceInRange &&
+                    isSurfaceInRange &&
+                    isNbFloorInRange &&
+                    isNbRoomsValid &&
+                    isFurnituresValid &&
+                    isHasElevatorValid &&
+                    isHasGarageValid
+                  );
+                })
+              : properties;
 
-        set({ properties: filteredProperties });
+          set({ properties: filteredProperties, isLoading: false });
+        } catch {
+          set({ isLoading: false });
+        }
       },
     }),
     {

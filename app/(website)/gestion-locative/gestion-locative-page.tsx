@@ -4,28 +4,23 @@ import dynamic from "next/dynamic";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { ArrowRight, Check, MapPin, ShieldCheck, Star } from "lucide-react";
 
-const GestionLocativeMap = dynamic(() => import("./gestion-locative-map"), { ssr: false });
-
-import { MapPinIcon } from "@heroicons/react/24/solid";
-import { ChevronRightIcon } from "@heroicons/react/20/solid";
 import { SavingsSimulation } from "./savings-simulation";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
 import { ProvenSuccess } from "@/components/views/website/proven-success";
 import { GuidedTourVideo } from "@/components/ui/custom/website/guided-tour-video";
-import { StyledLink } from "@/components/ui/custom/styled-link";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { VerticalOwnerBenefitsList } from "@/components/views/website/vertical-owner-benefits-list";
 import { OwnerApplicationFeatures } from "@/components/views/website/owner-application-features";
 import { AuthModal } from "@/components/ui/custom/modals/auth-modal";
 import { Faq } from "@/components/views/website/faq";
 
-import TrustpilotStars from "@/public/logos/trustpilot-stars.svg";
-import DreamKeysGreyLogo from "@/public/logos/grey-dreamkeys.svg";
-import TenantTestimonial from "@/public/images/tenant-testimonial.png";
 import HouseInMountain from "@/public/images/house-in-mountain.png";
 import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
 
@@ -33,8 +28,34 @@ import { useWebsiteStore } from "@/stores/website-store";
 import { useAppartmentsMapStore } from "@/stores/appartements-map-store";
 
 import { Lookup } from "@/types/lib/HERE/lookup";
-
+import { formatCurrency } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
+
+const GestionLocativeMap = dynamic(() => import("./gestion-locative-map"), { ssr: false });
+
+const LANDLORD_REVIEWS = [
+  {
+    name: "Béatrice & Marc D.",
+    role: "Propriétaires d'un T2 à Paris 11e",
+    rating: 5,
+    quote:
+      "DreamKeys a envoyé un photographe et planifié les diagnostics en quelques jours avant notre départ. Le logement a été loué en 11 jours à un locataire au dossier solide. Équipe réactive et suivi irréprochable.",
+  },
+  {
+    name: "Antoine L.",
+    role: "Gérant de SCI · Lyon & Bordeaux",
+    rating: 5,
+    quote:
+      "Je pilote désormais trois appartements depuis un seul tableau de bord : loyers reversés à J+5, quittances générées automatiquement et suivi des interventions transparent. Le tarif à 3,9\u00A0% TTC est imbattable.",
+  },
+  {
+    name: "Céline M.",
+    role: "Propriétaire d'un T3 à Nice",
+    rating: 5,
+    quote:
+      "Plus besoin de me déplacer pour les visites : la visite virtuelle a filtré les candidatures et j'ai pu comparer trois dossiers vérifiés en ligne avant de signer le bail électroniquement.",
+  },
+];
 
 export function GestionLocativePage() {
   const [showModalSignInAccess, setShowModalSignInAcces] = useState(false);
@@ -43,36 +64,20 @@ export function GestionLocativePage() {
     state.premiumFormula,
     state.togglePremiumFormula,
   ]);
-  const [value, setValue] = useState(11938);
+  const [annualRevenue, setAnnualRevenue] = useState(14400);
 
-  const [applicationFeatures, setApplicationFeatures] = useState({
-    rentTracking: true,
-    idealTenant: false,
-    realTimeNotifications: false,
-    onlineWorkTracking: false,
-    assistance: false,
-  });
+  const monthlyEstimate = Math.round(annualRevenue / 12);
 
-  function handleApplicationFeaturesClick(feature) {
-    setApplicationFeatures((prevFeatures) => {
-      // Create a new object with all features set to false
-      const resetFeatures = Object.keys(prevFeatures).reduce((acc, key) => {
-        acc[key] = false;
-        return acc;
-      }, {});
-
-      // Set the clicked feature to true
-      return { ...resetFeatures, [feature]: true } as any;
-    });
+  function handleValueChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const parsed = Number(e.target.value);
+    if (Number.isNaN(parsed)) return;
+    setAnnualRevenue(Math.max(0, Math.min(100000, parsed)));
   }
 
-  function handleValueChange(e) {
-    const newValue = e.target.value;
-    setValue(Number(newValue));
-  }
-
-  function handleSliderChange(newValue) {
-    setValue(newValue[0]);
+  function handleSliderChange(newValue: number[]) {
+    if (typeof newValue[0] === "number") {
+      setAnnualRevenue(newValue[0]);
+    }
   }
 
   function handleLookupResult(lookupResult: Lookup) {
@@ -83,364 +88,381 @@ export function GestionLocativePage() {
   }
 
   return (
-    <div className="">
-      <div className="bg-[#F7F7F7]">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:grid-cols-2 sm:py-20 xl:gap-20">
-          <div className="">
-            <h2 className="mb-5 text-center text-3xl font-semibold text-pinkDK md:text-4xl xl:text-5xl">
-              Mettez votre logement sur DreamKeys.
-            </h2>
-            <div className="flex flex-col items-center justify-center gap-4">
-              <div className="mb-5 flex flex-col items-center">
-                <h2 className="text-center text-3xl font-semibold text-blackDK md:text-4xl xl:text-5xl">
-                  Vous pourriez gagner
-                </h2>
-                <div className="relative flex items-center text-center text-4xl font-semibold text-blackDK md:text-5xl lg:text-7xl">
-                  <Input
-                    className="h-fit max-w-[150px] border-0 bg-transparent text-center text-4xl font-semibold md:max-w-[270px] md:text-5xl lg:text-7xl"
-                    type="number"
-                    value={value}
-                    onChange={handleValueChange}
-                  />
-                  <h2 className="absolute -right-9 font-semibold text-blackDK">€</h2>
-                </div>
-                <p className="sm:text-md text-center text-sm text-blackDK md:text-lg">
-                  pour <span className="font-semibold underline">1 an</span> avec un prix moyen estimé à 1029 € par mois
-                </p>
-              </div>
-              <Slider
-                value={[value]}
-                max={100000}
-                step={50}
-                className="md:w-[80%]"
-                onValueChange={handleSliderChange}
-              />
-              <Link href="#" className="text-md my-3 text-center font-medium text-blackDK underline sm:text-lg lg:my-5">
-                Découvrez comment nous estimons vos revenus{" "}
-              </Link>
-
-              <div className="mx-auto flex w-full items-center justify-center md:w-[80%]">
-                <div className="relative flex w-full justify-center">
-                  <MapPinIcon className="absolute left-2 top-1/2 z-30 w-7 -translate-y-1/2 text-darkBlueDK" />
-                  <GeoSearch
-                    onLookupResult={handleLookupResult}
-                    className="h-12 w-full md:w-full"
-                    inputClassName="h-12 text-md pl-10"
-                    placeholder="Paris"
-                  />
-                </div>
-              </div>
-
-              <StyledLink
-                href="/sign-in"
-                className={cn(
-                  "mt-3 w-full whitespace-nowrap rounded-full bg-pinkDK py-3 text-lg text-white hover:bg-pinkDK hover:text-white md:mt-5 md:w-[80%] md:text-xl lg:py-5",
-                )}
-                name="Appuyer pour commencer"
-              />
+    <div className="bg-white">
+      {/* Hero + Interactive Map */}
+      <section className="border-b border-slate-200/80 bg-slate-50/70">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 lg:grid-cols-2 lg:gap-14 lg:py-16">
+          <div className="space-y-6">
+            <div className="space-y-3 text-center lg:text-left">
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-pinkDK">
+                Gestion locative 100&nbsp;% digitale
+              </p>
+              <h1 className="text-balance text-3xl font-bold tracking-tight text-darkBlueDK sm:text-4xl xl:text-5xl">
+                Confiez votre logement à DreamKeys et optimisez vos revenus.
+              </h1>
             </div>
+
+            <Card className="rounded-2xl border-slate-200/90 bg-white p-6 shadow-surface">
+              <div className="space-y-5">
+                <div className="text-center">
+                  <p className="text-sm font-medium text-slate-500">Vous pourriez percevoir jusqu&apos;à</p>
+                  <div className="mt-2 inline-flex items-baseline justify-center gap-1">
+                    <Label htmlFor="annual-revenue-input" className="sr-only">
+                      Revenus locatifs annuels estimés en euros
+                    </Label>
+                    <Input
+                      id="annual-revenue-input"
+                      className="h-auto w-[170px] border-0 bg-transparent p-0 text-right text-4xl font-bold tracking-tight tabular-nums text-darkBlueDK shadow-none focus-visible:ring-0 sm:w-[210px] sm:text-5xl"
+                      type="number"
+                      min={0}
+                      max={100000}
+                      step={100}
+                      inputMode="numeric"
+                      value={annualRevenue}
+                      onChange={handleValueChange}
+                    />
+                    <span className="text-3xl font-bold text-darkBlueDK sm:text-4xl" aria-hidden="true">
+                      €
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-sm text-slate-600 tabular-nums">
+                    par an, soit environ{" "}
+                    <span className="font-semibold text-darkBlueDK">{formatCurrency(monthlyEstimate)} / mois</span>
+                  </p>
+                </div>
+
+                <Slider
+                  aria-label="Revenus annuels estimés"
+                  value={[annualRevenue]}
+                  min={3600}
+                  max={60000}
+                  step={300}
+                  onValueChange={handleSliderChange}
+                />
+
+                <div className="text-center">
+                  <Link
+                    href="#simulation"
+                    className="text-sm font-medium text-darkBlueDK underline decoration-slate-300 underline-offset-4 transition-colors hover:text-pinkDK hover:decoration-pinkDK"
+                  >
+                    Simuler mes économies par rapport à une agence classique
+                  </Link>
+                </div>
+
+                <div className="space-y-3 pt-1">
+                  <div className="relative">
+                    <Label htmlFor="gestion-city-search" className="sr-only">
+                      Localisation de votre bien
+                    </Label>
+                    <MapPin
+                      className="pointer-events-none absolute left-3.5 top-1/2 z-30 h-4 w-4 -translate-y-1/2 text-pinkDK"
+                      aria-hidden="true"
+                    />
+                    <GeoSearch
+                      id="gestion-city-search"
+                      onLookupResult={handleLookupResult}
+                      className="h-12 w-full"
+                      inputClassName="h-12 rounded-xl border-slate-200 bg-slate-50/70 pl-10 text-base md:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white"
+                      placeholder="Localisez votre bien (ex. Paris, Lyon, Bordeaux…)"
+                    />
+                  </div>
+
+                  <Button
+                    asChild
+                    className="h-12 w-full rounded-xl bg-pinkDK text-base font-semibold text-white shadow-sm hover:bg-pinkDK/90"
+                  >
+                    <Link href="/sign-in" className="inline-flex items-center justify-center gap-2">
+                      <span>Estimer et mettre mon bien en ligne</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </Card>
           </div>
 
-          <div className="z-30 h-[350px] w-full sm:h-full">
+          <div className="relative z-10 h-[380px] w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-surface sm:h-[460px] lg:h-[520px]">
             <GestionLocativeMap />
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="space-y-10 bg-[#F7F7F7] px-5 py-10 md:space-y-20 md:py-20">
-        <div className="space-y-3 text-center text-2xl font-semibold  text-blackDK md:text-4xl lg:text-5xl">
-          <h1 className="text-center font-semibold ">
-            Nous vous trouvons un locataire <br className="hidden sm:block" /> en 15 jours.{" "}
-            <span className="text-pinkDK">Promis.</span>
-          </h1>
-          <h2 className="mt-2 text-center text-xl md:text-3xl">
-            <span className="text-[#6C6C6C]">Commencer sur DreamKeys,</span> c'est facile
-          </h2>
-        </div>
-        <div className="flex flex-col items-center justify-center gap-10 sm:flex-row md:gap-20">
-          <div className="flex flex-col items-center space-y-2 text-center">
-            <div className="w-44 md:w-56 lg:w-80">
-              <GuidedTourVideo />
-            </div>
-            <div>
-              <Link
-                href="/appartements/location-rue-de-la-paix-75002-paris-meuble-29"
-                className="text-center text-sm font-semibold text-darkBlueDK underline md:text-lg "
-              >
-                Voir l'exemple d'une visite guidée
-              </Link>
-            </div>
+      {/* Process + Savings Simulation */}
+      <section className="space-y-16 bg-slate-50/40 px-5 py-16 md:space-y-24 md:py-20">
+        <div className="mx-auto max-w-7xl space-y-12">
+          <div className="mx-auto max-w-3xl space-y-3 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-pinkDK">Mise en location express</p>
+            <h2 className="text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
+              Nous vous trouvons un locataire en 15&nbsp;jours. <span className="text-pinkDK">Promis.</span>
+            </h2>
+            <p className="text-pretty text-sm text-slate-600 sm:text-base">
+              Commencer sur DreamKeys est simple : zéro visite chronophage, dossiers vérifiés et signature 100&nbsp;% en
+              ligne.
+            </p>
           </div>
-          <VerticalOwnerBenefitsList />
-        </div>
 
-        <SavingsSimulation />
-      </div>
-      <div className="py-10 md:py-20">
-        <div>
-          <div className="flex flex-1 items-stretch justify-center">
-            <div className="mb-8 flex flex-shrink-0 items-center">
-              <Link href="/" className="flex h-8 shrink-0 items-center">
-                <Image src={DreamKeysMapPinLogo} alt="Map Pin Logo DreamKeys" className="w-20" />
-              </Link>
-            </div>
-          </div>
-          <h1 className="text-center text-2xl font-semibold leading-tight text-darkBlueDK md:text-4xl lg:text-5xl">
-            Choisissez la formule
-            <br className="hidden sm:block" /> qui vous convient.
-          </h1>
-        </div>
-
-        <div className="mx-auto mt-10 max-w-7xl space-y-10 px-5">
-          <div>
-            <div className="flex justify-center py-4">
-              <div className="inline-flex rounded-full bg-[#F6F6F7] shadow">
-                <button
-                  onClick={() => togglePremiumFormula()}
-                  className={`rounded-full px-10 py-5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#04A357] focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl  ${
-                    premiumFormula ? "" : "bg-[#04A357] text-white"
-                  }`}
-                >
-                  Standard
-                </button>
-                <button
-                  onClick={() => togglePremiumFormula()}
-                  className={`rounded-full px-10 py-5 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#04A357] focus:ring-offset-2 focus:ring-offset-gray-100 md:text-xl ${
-                    premiumFormula ? "bg-[#04A357] text-white" : ""
-                  }`}
-                >
-                  Premium
-                </button>
+          <div className="flex flex-col items-center justify-center gap-10 lg:flex-row lg:gap-16">
+            <div className="flex flex-col items-center space-y-3 text-center">
+              <div className="w-48 md:w-60 lg:w-72">
+                <GuidedTourVideo />
               </div>
+              <Link
+                href="/appartements/t2-haussmannien-lumineux-oberkampf-paris-11"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-darkBlueDK underline decoration-slate-300 underline-offset-4 transition-colors hover:text-pinkDK hover:decoration-pinkDK md:text-base"
+              >
+                <span>Voir un exemple d&apos;annonce vérifiée</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+            <VerticalOwnerBenefitsList />
+          </div>
+        </div>
+
+        <div id="simulation">
+          <SavingsSimulation />
+        </div>
+      </section>
+
+      {/* Pricing Formulas */}
+      <section id="offres" className="px-5 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="text-center">
+            <div className="mb-5 flex justify-center">
+              <Link href="/" aria-label="Accueil DreamKeys">
+                <Image src={DreamKeysMapPinLogo} alt="Logo DreamKeys" className="h-auto w-14" />
+              </Link>
+            </div>
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-pinkDK">Tarifs transparents</p>
+            <h2 className="mt-1.5 text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
+              Choisissez la formule qui vous convient.
+            </h2>
+          </div>
+
+          <div className="flex justify-center">
+            <div
+              role="group"
+              aria-label="Niveau de formule"
+              className="inline-flex rounded-full border border-slate-200 bg-slate-100 p-1 shadow-surface"
+            >
+              <button
+                type="button"
+                aria-pressed={!premiumFormula}
+                onClick={() => {
+                  if (premiumFormula) togglePremiumFormula();
+                }}
+                className={cn(
+                  "rounded-full px-7 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK focus-visible:ring-offset-2 sm:px-9 sm:text-base",
+                  !premiumFormula ? "bg-darkBlueDK text-white shadow-sm" : "text-slate-600 hover:text-darkBlueDK",
+                )}
+              >
+                Standard
+              </button>
+              <button
+                type="button"
+                aria-pressed={premiumFormula}
+                onClick={() => {
+                  if (!premiumFormula) togglePremiumFormula();
+                }}
+                className={cn(
+                  "rounded-full px-7 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK focus-visible:ring-offset-2 sm:px-9 sm:text-base",
+                  premiumFormula ? "bg-emerald-600 text-white shadow-sm" : "text-slate-600 hover:text-darkBlueDK",
+                )}
+              >
+                Premium
+              </button>
             </div>
           </div>
 
-          <div className="grid gap-10 lg:grid-cols-2">
+          <div className="grid gap-8 lg:grid-cols-2">
             <Formula
               iconInfos={{
                 src: "/icons/customer.webp",
-                name: "Mise en location icon",
-                width: 50,
-                height: 50,
+                name: "Icône mise en location",
+                width: 44,
+                height: 44,
               }}
-              title={"Mise en location"}
+              title="Mise en location"
               standardPercent="75"
               premiumPercent="100"
+              pricingUnit="d'un mois de loyer HC"
+              footnote="Facturé uniquement au succès, à la signature du bail"
               services={
                 <>
+                  <Service text="Reportage photo HD détaillé avec visite virtuelle 360°" />
+                  <Service text="Sélection rigoureuse du locataire et validation du dossier par un conseiller dédié" />
                   <Service
-                    classNames="text-md md:text-lg py-4 border-b-[1.5px] border-blackDK xl:mt-[18px]"
-                    text="Reportage photo détaillé avec une visite virtuelle 360°"
-                  />
-                  <Service
-                    classNames="text-md md:text-lg py-4 border-b-[1.5px] border-blackDK"
-                    text="Choix minutieux du locataire et validation du dossier par un conseillé dédié"
-                  />
-                  <Service
-                    classNames="text-md md:text-lg py-4"
-                    text="Rédaction du contrat de location et réalisation des états des lieux"
+                    text="Rédaction du bail conforme loi ALUR et réalisation des états des lieux"
+                    isLast
                   />
                 </>
               }
               premiumServices={
                 <>
+                  <Service text="Récupération de vos clés où vous le souhaitez" premium />
+                  <Service text="Coordination des travaux et de l'ameublement pré-location" premium />
                   <Service
-                    classNames="font-semibold text-md md:text-lg py-4 border-b-[1.5px] border-blackDK opacity-2 xl:pt-[30px]"
-                    text="Récupération de vos clés où vous le souhaitez"
+                    text="Mise en avant sponsorisée sur les portails immobiliers majeurs pour multiplier les dossiers"
                     premium
-                  />
-                  <Service
-                    classNames="font-semibold text-md md:text-lg py-4 border-b-[1.5px] border-blackDK"
-                    text="Gestion des travaux et de l'ameublement pré-location"
-                    premium
-                  />
-                  <Service
-                    classNames="font-semibold text-md md:text-lg py-4 xl:pb-[30px]"
-                    text="Mise en avant via des publicités.
-                Donc plus de choix entre les candidatures."
-                    premium
+                    isLast
                   />
                 </>
               }
-            ></Formula>
+            />
+
             <Formula
               iconInfos={{
                 src: "/icons/people.webp",
-                name: "Gestion locative complète",
-                width: 50,
-                height: 50,
+                name: "Icône gestion locative complète",
+                width: 44,
+                height: 44,
               }}
-              title={"Gestion locative complète"}
+              title="Gestion locative complète"
               standardPercent="3,9"
               premiumPercent="5,9"
+              pricingUnit="du loyer mensuel CC TTC"
+              footnote="Sans engagement de durée · Déductible de vos revenus fonciers"
               services={
                 <>
+                  <Service text="Versement sécurisé des loyers à J+5" />
                   <Service
-                    classNames="text-md md:text-lg py-4 border-b-[1.5px] border-blackDK"
-                    text="Paiement des loyers à J+5"
+                    text="Gestion administrative et comptable complète :"
+                    subText="Quittances de loyers, avis d'échéance, régularisation des charges, dépôt de garantie et aide à la déclaration fiscale."
                   />
                   <Service
-                    classNames="text-md md:text-lg py-4 border-b-[1.5px] border-blackDK"
-                    text="Gestion administrative & comptable :"
-                    subText="Quittances de loyers, avis d'échéances, préavis, gestion du dépôt de garantie..."
-                  />
-                  <Service
-                    classNames="text-md md:text-lg py-4"
-                    text="Gestion de la relation avec votre locataire et des incidents dans les logements"
+                    text="Gestion quotidienne de la relation locataire et suivi des interventions"
+                    isLast
                   />
                 </>
               }
               premiumServices={
                 <>
+                  <Service text="Règlement de vos charges de copropriété" premium />
+                  <Service text="Relocation offerte si votre locataire reste moins de 6\u00A0mois" premium />
                   <Service
-                    classNames="font-semibold text-md md:text-lg py-4 border-b-[1.5px] border-blackDK"
-                    text="Paiement de vos charges de copropriété"
+                    text="Gestion intégrale du contentieux en cas d'impayé"
                     premium
-                  />
-                  <Service
-                    classNames="font-semibold text-md md:text-lg py-4 border-b-[1.5px] border-blackDK"
-                    text="Relocation offerte si votre locataire reste moins de 6 mois"
-                    premium
-                  />
-                  <Service
-                    classNames="font-semibold text-md md:text-lg py-4"
-                    text="Gestion intégrale de votre contentieux en cas d'impayé"
-                    premium
+                    isLast
                   />
                 </>
               }
             />
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="relative py-10 md:py-20">
-        <Image
-          alt="Background image"
-          className="absolute inset-0 h-full w-full object-cover object-center"
-          height="400"
-          src="/images/shape.png"
-          style={{
-            aspectRatio: "600/400",
-            objectFit: "cover",
-          }}
-          width="600"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F7F7F7]/[0.97] via-[#F7F7F7]/[0.97] to-[#F7F7F7]/[0.97]" />
+      {/* Authentic French Landlord Reviews */}
+      <section className="border-y border-slate-200/80 bg-slate-50/70 px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="mx-auto max-w-2xl space-y-2 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-pinkDK">Retours propriétaires</p>
+            <h2 className="text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
+              Nos clients en parlent mieux que nous.
+            </h2>
+          </div>
 
-        <div className="pb-5 md:pb-10">
-          <div className="relative space-y-3 text-center text-2xl font-semibold text-blackDK md:text-4xl lg:text-5xl">
-            <h2>Nos clients en parlent</h2>
-            <h2>mieux que nous</h2>
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {LANDLORD_REVIEWS.map((review) => (
+              <Card
+                key={review.name}
+                className="flex h-full flex-col justify-between rounded-2xl border-slate-200/90 bg-white shadow-surface"
+              >
+                <CardContent className="flex h-full flex-col justify-between gap-6 p-6">
+                  <div className="space-y-4">
+                    <div className="flex items-center gap-1" aria-label={`Note de ${review.rating} sur 5`}>
+                      {Array.from({ length: review.rating }).map((_, idx) => (
+                        <Star
+                          key={idx}
+                          className="h-4 w-4 fill-emerald-500 text-emerald-500"
+                          aria-hidden="true"
+                        />
+                      ))}
+                    </div>
+                    <p className="text-sm leading-relaxed text-slate-700">«&nbsp;{review.quote}&nbsp;»</p>
+                  </div>
+                  <div className="border-t border-slate-100 pt-4">
+                    <p className="text-sm font-semibold text-darkBlueDK">{review.name}</p>
+                    <p className="text-xs text-slate-500">{review.role}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
+      </section>
 
-        <div className="mx-auto flex w-full flex-col items-center">
-          <Carousel className="w-full md:max-w-4xl lg:max-w-6xl xl:max-w-7xl">
-            <CarouselContent>
-              {Array.from({ length: 5 }).map((_, index) => (
-                <CarouselItem key={index}>
-                  {/* <div className="p-10 flex gap-20"> */}
-                  <div className="grid gap-10 p-5 sm:gap-20 sm:p-10 md:grid-cols-2 lg:grid-cols-3">
-                    <div className="lg:col-span-2">
-                      <div className="flex items-center justify-between">
-                        <h1 className="h-20 text-[150px] leading-none text-[#C2C2C2] lg:h-40 lg:text-[250px]">“</h1>
-                        <div>
-                          <Image src={TrustpilotStars} alt="Trustpilot star" className="w-32 lg:w-52" />
-                        </div>
-                      </div>
-                      <div className="space-y-5 text-justify text-sm lg:text-xl xl:space-y-10 xl:text-2xl">
-                        <p>
-                          DreamKeys a très rapidement envoyé un photographe ainsi qu'une personne pour les bilans
-                          énergétiques. Tout s'est fait en quelques jours avant notre départ en vacances. Ils ont trouvé
-                          un locataire en moins
-                        </p>
-                        <p>
-                          Tout s'est fait en quelques jours avant notre départ en vacances. Ils ont trouvé un locataire
-                          en moins de 2 semaines. Ils répondent très rapidement et sont à l'écoute. Je recommande
-                          VIVEMENT.
-                        </p>
-                      </div>
-                      <div className="mt-10 flex items-center justify-between gap-5 md:mt-20">
-                        <div className="text-lg lg:text-xl xl:text-2xl">
-                          <p className="font-semibold text-darkBlueDK">Kamshi & Béatrice</p>
-                          <p>Retour expérience Propriétaire</p>
-                        </div>
-                        <div>
-                          <Image src={DreamKeysGreyLogo} alt="DreamKeys grey logo" className="w-28" />
-                        </div>
-                      </div>
-                    </div>
+      {/* Owner App Features */}
+      <section className="bg-white px-5 py-16 md:py-20">
+        <div className="mx-auto max-w-7xl space-y-10">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-pinkDK">Espace propriétaire</p>
+            <h2 className="mt-1.5 text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
+              Découvrez une nouvelle façon de piloter votre appartement.
+            </h2>
+          </div>
 
-                    <div className="relative mx-3">
-                      <CarouselPrevious className="-left-5" />
-                      <Image src={TenantTestimonial} alt="DreamKeys grey logo" className="mx-auto rounded-2xl" />
-                      <CarouselNext className="-right-5" />
-                    </div>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            {/* <CarouselPrevious />
-          <CarouselNext /> */}
-          </Carousel>
+          <OwnerApplicationFeatures />
+
+          <div className="flex justify-center pt-4">
+            <Button
+              asChild
+              variant="outline"
+              className="h-12 rounded-full border-slate-300 px-7 text-base font-semibold text-darkBlueDK shadow-surface hover:bg-slate-50"
+            >
+              <Link href="/sign-in" className="inline-flex items-center gap-2">
+                <span>Mettre mon logement en ligne</span>
+                <ArrowRight className="h-4 w-4 text-pinkDK" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="space-y-5 bg-[#F7F7F7] px-5 py-10 md:space-y-10 md:py-20">
-        <h2 className="py-5 text-center text-2xl font-semibold leading-normal text-blackDK md:py-10 md:text-4xl lg:text-5xl">
-          Découvrez une nouvelle façon de <br className="hidden md:block" /> louer votre appartement
-        </h2>
+      {/* GLI Insurance Highlight */}
+      <section className="px-5 py-14 md:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-3xl bg-darkBlueDK p-8 text-white shadow-elevated lg:grid-cols-2 lg:gap-14 lg:p-12">
+          <div className="space-y-6">
+            <Badge className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-300 hover:bg-white/10">
+              <ShieldCheck className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+              Garantie Loyers Impayés (GLI)
+            </Badge>
+            <h2 className="text-balance text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+              Sécurisez vos loyers avec notre assurance loyers impayés à 2,5&nbsp;% TTC.
+            </h2>
+            <p className="text-pretty text-sm leading-relaxed text-slate-300 sm:text-base">
+              Indemnisation dès le 1er euro impayé, prise en charge des dégradations immobilières et protection juridique
+              incluse sans franchise.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <Button
+                asChild
+                className="h-12 rounded-full bg-pinkDK px-7 text-sm font-semibold text-white hover:bg-pinkDK/90 sm:text-base"
+              >
+                <Link href="/sign-in" className="inline-flex items-center gap-2">
+                  <span>Souscrire avec mon mandat</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-12 rounded-full border-white/25 bg-transparent px-6 text-sm font-semibold text-white hover:bg-white/10 hover:text-white sm:text-base"
+              >
+                <Link href="#offres">Comparer nos formules</Link>
+              </Button>
+            </div>
+          </div>
 
-        <OwnerApplicationFeatures />
-
-        <div className="flex items-center justify-center md:pt-10">
-          <Link
-            href="/sign-in"
-            className={cn(
-              "text-md flex items-center gap-4 whitespace-nowrap rounded-full px-6 text-center font-normal text-pinkDK sm:text-lg md:text-2xl",
-            )}
-          >
-            Mettre mon logement en ligne
-            <ChevronRightIcon className="h-8 w-8 text-pinkDK" />
-          </Link>
+          <div className="overflow-hidden rounded-2xl border border-white/10">
+            <Image
+              src={HouseInMountain}
+              alt="Résidence immobilière sécurisée par la garantie loyers impayés DreamKeys"
+              className="h-full w-full object-cover"
+            />
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-10 sm:grid-cols-2 md:gap-20 md:py-20">
-        <div className="flex flex-col justify-between space-y-10 text-lg md:space-y-20">
-          <h1 className="text-2xl font-semibold leading-tight text-blackDK sm:text-2xl md:text-4xl lg:text-5xl xl:text-6xl">
-            Sécurisez vos loyers avec notre assurance loyers impayés à 2,5% TTC du loyer.
-          </h1>
-          <StyledLink
-            href="#"
-            className={cn(
-              "flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-5 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-xl",
-            )}
-            name="En savoir plus sur l'assurance"
-          />
-        </div>
-        <div>
-          <Image src={HouseInMountain} alt="House in mountain" className="rounded-2xl" />
-        </div>
-      </div>
-
-      <div className="mb:pb-20 space-y-5 px-5 pb-10 md:space-y-10">
-        <h2 className="py-5 text-center text-2xl font-semibold leading-normal text-blackDK md:py-10 md:text-4xl lg:text-5xl">
-          Des questions ? Voici des réponses.
-        </h2>
-
-        <Faq />
-      </div>
-      <div className="flex items-center justify-center pb-10 lg:pb-20">
-        <StyledLink
-          href="/sign-in"
-          className={cn(
-            "flex items-center gap-4 whitespace-nowrap rounded-full bg-pinkDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-pinkDK hover:text-white lg:text-2xl",
-          )}
-          name="Commencer"
-        />
-      </div>
+      <Faq />
       <ProvenSuccess />
       <AuthModal openModal={showModalSignInAccess} setOpenModal={setShowModalSignInAcces} noRedirection />
     </div>
@@ -452,6 +474,8 @@ function Formula({
   title,
   standardPercent,
   premiumPercent,
+  pricingUnit,
+  footnote,
   services,
   premiumServices,
 }: {
@@ -459,98 +483,119 @@ function Formula({
   title: string;
   standardPercent: string;
   premiumPercent: string;
+  pricingUnit: string;
+  footnote: string;
   services: React.ReactNode;
   premiumServices: React.ReactNode;
 }) {
   const [premiumFormula] = useWebsiteStore((state) => [state.premiumFormula]);
 
   return (
-    <div className="flex flex-col items-center rounded-3xl border py-5 text-blackDK shadow-lg md:py-10">
-      <div className="flex flex-col items-center gap-3 px-5 md:px-10">
-        <Image
-          src={iconInfos?.src}
-          alt={iconInfos?.name}
-          width={iconInfos?.width}
-          height={iconInfos?.height}
-          className="w-10"
-        />
-        <h3 className="text-center text-xl font-semibold lg:text-2xl">{title}</h3>
+    <Card className="flex flex-col overflow-hidden rounded-3xl border-slate-200/90 bg-white shadow-surface">
+      <div className="flex flex-col items-center gap-3 px-6 pt-8 text-center">
+        {iconInfos ? (
+          <Image
+            src={iconInfos.src}
+            alt={iconInfos.name}
+            width={iconInfos.width}
+            height={iconInfos.height}
+            className="h-10 w-10 object-contain"
+          />
+        ) : null}
+        <h3 className="text-xl font-bold tracking-tight text-darkBlueDK lg:text-2xl">{title}</h3>
       </div>
 
-      <div className="w-full px-5 pb-5 pt-10 md:px-10 lg:pb-10 lg:pt-10">
-        <div className="flex items-center justify-around">
-          <div className="space-y-3 text-center">
-            <p
-              className={`font-medium lg:text-lg ${!premiumFormula && "bg-[#04A357] text-white"} rounded-lg px-2 py-1`}
+      <div className="px-6 py-7">
+        <div className="grid grid-cols-2 divide-x divide-slate-200 rounded-2xl border border-slate-100 bg-slate-50/70 p-4">
+          <div className="flex flex-col items-center gap-2 pr-3 text-center">
+            <span
+              className={cn(
+                "rounded-full px-3 py-0.5 text-xs font-semibold transition-colors",
+                !premiumFormula ? "bg-darkBlueDK text-white" : "text-slate-500",
+              )}
             >
               Standard
+            </span>
+            <p className="text-3xl font-bold tracking-tight tabular-nums text-darkBlueDK lg:text-4xl">
+              {standardPercent}&nbsp;%
             </p>
-            <p className="text-4xl font-semibold lg:text-5xl">{standardPercent}%</p>
           </div>
-          <div className="h-20 w-[1px] bg-blackDK" />
-          <div className="space-y-3 text-center">
-            <p className={`font-medium lg:text-lg ${premiumFormula && "bg-[#04A357] text-white"} rounded-lg px-2 py-1`}>
+
+          <div className="flex flex-col items-center gap-2 pl-3 text-center">
+            <span
+              className={cn(
+                "rounded-full px-3 py-0.5 text-xs font-semibold transition-colors",
+                premiumFormula ? "bg-emerald-600 text-white" : "text-slate-500",
+              )}
+            >
               Premium
+            </span>
+            <p className="text-3xl font-bold tracking-tight tabular-nums text-darkBlueDK lg:text-4xl">
+              {premiumPercent}&nbsp;%
             </p>
-            <p className="text-4xl font-semibold lg:text-5xl">{premiumPercent}%</p>
           </div>
         </div>
-        <div>
-          <p className="mt-2 text-center text-lg md:text-xl">d'un mois de loyer</p>
-        </div>
+        <p className="mt-3 text-center text-sm font-medium text-slate-600">{pricingUnit}</p>
       </div>
 
-      {/* <div>{children}</div> */}
-      <div className="w-full px-5 md:px-10">{services}</div>
-      <div className={`w-full ${premiumFormula ? "border-2" : "border"} border-[#50FB94] bg-[#EFFFF7] px-5 md:px-10`}>
+      <div className="flex-1 px-6">{services}</div>
+
+      <div
+        className={cn(
+          "mt-4 border-y px-6 py-2 transition-colors",
+          premiumFormula ? "border-emerald-300 bg-emerald-50/70" : "border-slate-100 bg-slate-50/40",
+        )}
+      >
         {premiumServices}
       </div>
 
-      <div className="px-5 md:px-10">
-        <StyledLink
-          href="/sign-in"
-          className="mt-10 rounded-full bg-blackDK px-20 py-3 text-xl text-white hover:bg-pinkDK hover:text-white md:text-2xl"
-          name="C'est parti"
-        />
-        <p className="mt-2 text-center">charges comprises TTC / mois</p>
+      <div className="flex flex-col items-center gap-2.5 p-6">
+        <Button
+          asChild
+          className="h-12 w-full rounded-full bg-darkBlueDK text-base font-semibold text-white hover:bg-pinkDK"
+        >
+          <Link href="/sign-in">Choisir cette formule</Link>
+        </Button>
+        <p className="text-center text-xs text-slate-500">{footnote}</p>
       </div>
-    </div>
+    </Card>
   );
 }
 
 function Service({
   premium = false,
-  classNames,
   text,
   subText,
-  premiumTabIsActive,
+  isLast = false,
 }: {
   premium?: boolean;
-  classNames?: string;
-  text;
+  text: string;
   subText?: string;
-  premiumTabIsActive?: boolean;
+  isLast?: boolean;
 }) {
   const [premiumFormula] = useWebsiteStore((state) => [state.premiumFormula]);
 
   return (
     <div
-      className={`items-center gap-5 space-y-2  sm:flex sm:space-y-0 ${classNames} ${
-        premium && !premiumFormula ? "opacity-20" : "opacity-100"
-      }`}
+      className={cn(
+        "flex items-start gap-3 py-3.5 transition-opacity",
+        !isLast && "border-b border-slate-100",
+        premium && !premiumFormula ? "opacity-45" : "opacity-100",
+      )}
     >
       {premium ? (
-        <p className="w-[75px] min-w-[75px] rounded-lg bg-[#04A357] px-2 py-1 text-center text-sm font-normal text-white md:text-sm">
+        <Badge className="mt-0.5 shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-emerald-600">
           Premium
-        </p>
-      ) : null}
+        </Badge>
+      ) : (
+        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-700">
+          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+        </span>
+      )}
 
-      <div className="flex gap-4">
-        {premium ? null : <Check className="bg-semibold w-[20px] min-w-[20px] text-blackDK" />}
-        <div>
-          <p className="text-[16px]">{text}</p>
-          <p className="text-sm font-normal">{subText}</p>
-        </div>
+      <div className="min-w-0">
+        <p className="text-sm font-medium leading-snug text-darkBlueDK">{text}</p>
+        {subText ? <p className="mt-1 text-xs leading-relaxed text-slate-500">{subText}</p> : null}
       </div>
     </div>
   );

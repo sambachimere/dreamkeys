@@ -17,6 +17,7 @@ import {
   formatCurrency,
   formatFurnished,
   formatRoomLong,
+  formatSurface,
   getFirstPropertyPhotoUrl,
 } from "@/lib/formatters";
 
@@ -41,19 +42,19 @@ export function SpotlightProperties({ featuredProperties }: SpotlightPropertiesP
       <div className="mx-auto max-w-7xl space-y-10">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-pinkDK">Sélection en France</p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-pinkDK">Sélection en France</p>
+            <h2 className="mt-1.5 text-balance text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
               Nos logements à la une
             </h2>
           </div>
           <Button
             asChild
             variant="outline"
-            className="rounded-full border-slate-300 bg-white px-5 font-semibold text-darkBlueDK hover:bg-slate-100"
+            className="rounded-full border-slate-200 bg-white px-5 font-semibold text-darkBlueDK shadow-surface hover:bg-slate-100"
           >
             <Link href="/appartements" className="inline-flex items-center gap-2">
               <span>Voir tous les logements</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
         </div>
@@ -63,7 +64,7 @@ export function SpotlightProperties({ featuredProperties }: SpotlightPropertiesP
             <Link
               href={`/appartements/${fetchedFeaturedProperty.webpage_slug}`}
               key={fetchedFeaturedProperty.property_id}
-              className="group block h-full"
+              className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK focus-visible:ring-offset-2"
             >
               <SpotlightProperty property={fetchedFeaturedProperty} />
             </Link>
@@ -100,7 +101,7 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
   }, [property.address]);
 
   return (
-    <Card className="flex h-full flex-col overflow-hidden rounded-2xl border-slate-200/80 bg-white shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg">
+    <Card className="flex h-full flex-col overflow-hidden rounded-2xl border-slate-200/80 bg-white shadow-surface transition-[transform,box-shadow] duration-200 group-hover:-translate-y-1 group-hover:shadow-elevated">
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
         <Image
           alt={property.webpage_title || property.address}
@@ -126,12 +127,12 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
       <CardContent className="flex flex-1 flex-col justify-between gap-4 p-5">
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500">
-            <span className="inline-flex items-center gap-1 truncate">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-pinkDK" />
+            <span className="inline-flex min-w-0 items-center gap-1">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-pinkDK" aria-hidden="true" />
               <span className="truncate">{cityLabel}</span>
             </span>
-            <span className="shrink-0">
-              {formatRoomLong(property.number_of_rooms)} · {property.surface} m²
+            <span className="shrink-0 tabular-nums">
+              {formatRoomLong(property.number_of_rooms)} · {formatSurface(property.surface)}
             </span>
           </div>
 
@@ -142,17 +143,17 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
 
         <div className="flex items-end justify-between border-t border-slate-100 pt-3">
           <div>
-            <p className="text-xl font-bold tracking-tight text-darkBlueDK">
+            <p className="text-xl font-bold tracking-tight tabular-nums text-darkBlueDK">
               {formatCurrency(property.rent)}
               <span className="text-xs font-normal text-slate-500"> / mois HC</span>
             </p>
             {property.charges ? (
-              <p className="text-xs text-slate-500">+ {formatCurrency(property.charges)} de charges</p>
+              <p className="text-xs tabular-nums text-slate-500">+ {formatCurrency(property.charges)} de charges</p>
             ) : null}
           </div>
           <PropertyLiveVistorCount
             property={property}
-            className="px-0 text-xs"
+            className="px-0 text-xs tabular-nums"
             suffixMessage="en ligne"
             suffixMessageClassName="font-medium text-slate-500"
             countClassName="font-semibold text-pinkDK"

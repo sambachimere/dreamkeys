@@ -1,101 +1,161 @@
-import { useEffect, useRef, useState } from "react";
-import { MapContainer, TileLayer } from "react-leaflet";
-import L from "leaflet";
+"use client";
+
+import { useEffect, useRef } from "react";
+import * as maplibregl from "maplibre-gl";
 import { Properties } from "@/services/client/properties-service";
 import { Position } from "@/types/lib/HERE/lookup";
-import { Loader } from "@/components/ui/custom/loader/loader";
-import { CustomMarker } from "@/components/ui/custom/map/custom-marker";
+import {
+  formatCurrency,
+  formatFurnished,
+  formatRoomShort,
+  formatSurface,
+  getFirstPropertyPhotoUrl,
+} from "@/lib/formatters";
+
+const MAP_STYLE_URL = "https://tiles.openfreemap.org/styles/bright";
+
+function escapeHtml(text?: string | null): string {
+  return String(text || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 export type AppartmentMapProps = {
   children?: React.ReactNode;
   properties?: Properties["Row"][];
   defaultPosition?: Position;
-  onMoveEnd?: (bounds: L.LatLngBounds) => void;
+  onMoveEnd?: (bounds: any) => void;
 };
 
-export function AppartmentMap({ children, properties, defaultPosition, onMoveEnd }: AppartmentMapProps) {
-  const [isMounted, setIsMounted] = useState(false);
-  const [showMarkerId, setShowMarkerId] = useState(null);
-  const mapRef = useRef<L.Map>(null);
+export function AppartmentMap({ properties = [], defaultPosition, onMoveEnd }: AppartmentMapProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<maplibregl.Map | null>(null);
+  const markersRef = useRef<maplibregl.Marker[]>([]);
+  const activePopupRef = useRef<maplibregl.Popup | null>(null);
+  const onMoveEndRef = useRef(onMoveEnd);
+
+  onMoveEndRef.current = onMoveEnd;
 
   useEffect(() => {
-    setIsMounted(true);
+    if (!containerRef.current || mapRef.current) return;
+
+    const map = new maplibregl.Map({
+      container: containerRef.current,
+      style: MAP_STYLE_URL,
+      center: [2.3522, 46.603354],
+      zoom: 5.3,
+      attributionControl: { compact: true },
+    });
+
+    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
+
+    map.on("load", () => {
+      map.resize();
+    });
+
+    map.on("moveend", () => {
+      onMoveEndRef.current?.(map.getBounds());
+    });
+
+    mapRef.current = map;
+
+    const handleResize = () => map.resize();
+    window.addEventListener("resize", handleResize);
+
     return () => {
+      window.removeEventListener("resize", handleResize);
+      markersRef.current.forEach((m) => m.remove());
+      markersRef.current = [];
+      activePopupRef.current?.remove();
+      map.remove();
       mapRef.current = null;
     };
   }, []);
 
   useEffect(() => {
-    if (!mapRef.current || !defaultPosition) {
-      return;
-    }
+    const map = mapRef.current;
+    if (!map || !defaultPosition?.lat || !defaultPosition?.lng) return;
 
-    const isFranceOverview = Math.abs(defaultPosition.lat - 46.603354) < 0.01 && Math.abs(defaultPosition.lng - 2.3522) < 0.01;
-    mapRef.current.flyTo([defaultPosition.lat, defaultPosition.lng], isFranceOverview ? 6 : 13);
+    const isFranceOverview =
+      Math.abs(defaultPosition.lat - 46.603354) < 0.01 && Math.abs(defaultPosition.lng - 2.3522) < 0.01;
+
+    map.flyTo({
+      center: [defaultPosition.lng, defaultPosition.lat],
+      zoom: isFranceOverview ? 5.3 : 12.5,
+      duration: 700,
+    });
   }, [defaultPosition]);
 
-  // * MAP INIT WITH EVENTS SETUP
-  function _onMapInit() {
-    setTimeout(() => {
-      mapRef.current?.invalidateSize();
-    }, 150);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
 
-    mapRef.current.on("moveend", function () {
-      const bounds = mapRef.current.getBounds();
-      onMoveEnd?.(bounds);
+    markersRef.current.forEach((m) => m.remove());
+    markersRef.current = [];
+
+    const validProperties = (properties || []).filter(
+      (p) => typeof p.geo_coords?.["lat"] === "number" && typeof p.geo_coords?.["lng"] === "number",
+    );
+
+    validProperties.forEach((property) => {
+      const lat = property.geo_coords["lat"] as number;
+      const lng = property.geo_coords["lng"] as number;
+      const priceLabel = formatCurrency(property.rent);
+
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.setAttribute("aria-label", `${property.webpage_title || property.address} — ${priceLabel} par mois`);
+      pill.className =
+        "tabular-nums cursor-pointer rounded-full border border-slate-900/10 bg-white px-3 py-1.5 text-xs font-bold text-slate-900 shadow-[0_2px_8px_rgba(15,23,42,0.18)] transition-[transform,background-color,color] duration-150 hover:z-20 hover:scale-105 hover:bg-darkBlueDK hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pinkDK";
+      pill.textContent = priceLabel;
+
+      const photoUrl = escapeHtml(getFirstPropertyPhotoUrl(property.property_photos));
+      const title = escapeHtml(property.webpage_title || property.address);
+      const address = escapeHtml(property.address);
+      const specs = escapeHtml(
+        `${formatRoomShort(property.number_of_rooms)} · ${formatSurface(property.surface)} · ${formatFurnished(property.furnished)}`,
+      );
+      const slug = encodeURIComponent(property.webpage_slug || "");
+
+      const popupHtml = `
+        <a href="/appartements/${slug}" style="display:block;width:248px;text-decoration:none;color:inherit;background:#fff;">
+          <div style="position:relative;height:132px;width:100%;overflow:hidden;background:#f1f5f9;">
+            <img src="${photoUrl}" alt="${title}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <div style="padding:12px;">
+            <div style="font-size:11px;font-weight:600;color:#64748b;margin-bottom:4px;">${specs}</div>
+            <div style="font-size:13px;font-weight:700;color:#172D45;line-height:1.3;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${title}</div>
+            <div style="font-size:11px;color:#64748b;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${address}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f1f5f9;padding-top:8px;">
+              <span style="font-size:14px;font-weight:700;color:#FF385D;font-variant-numeric:tabular-nums;">${escapeHtml(priceLabel)} / mois</span>
+              <span style="font-size:12px;font-weight:600;color:#172D45;">Voir →</span>
+            </div>
+          </div>
+        </a>
+      `;
+
+      const popup = new maplibregl.Popup({ offset: 18, maxWidth: "260px" }).setHTML(popupHtml);
+
+      pill.addEventListener("click", (e) => {
+        e.stopPropagation();
+        activePopupRef.current?.remove();
+        popup.setLngLat([lng, lat]).addTo(map);
+        activePopupRef.current = popup;
+      });
+
+      const marker = new maplibregl.Marker({ element: pill, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
+      markersRef.current.push(marker);
     });
-    mapRef.current.on("click", function () {
-      setShowMarkerId(null);
-    });
-  }
-
-  function handleMarkerClick(e: L.LeafletMouseEvent, property: Properties["Row"]) {
-    setShowMarkerId(property.property_id === showMarkerId ? null : property.property_id);
-  }
-
-  // RENDERING IF-GUARDS
-  if (!isMounted) {
-    return <Loader />;
-  }
+  }, [properties]);
 
   return (
-    <div className="h-full w-full">
-      <MapContainer
-        ref={(map) => {
-          if (!map || mapRef.current) return;
-          mapRef.current = map;
-          _onMapInit();
-        }}
-        style={{
-          height: "100%",
-          width: "100%",
-        }}
-        center={[46.603354, 2.3522]}
-        zoom={6}
-        doubleClickZoom={false}
-        scrollWheelZoom={true}
-        inertia={true}
-      >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png"
-        />
-
-        {properties
-          ?.filter((property) => property.geo_coords?.["lat"] && property.geo_coords?.["lng"])
-          .map((property: Properties["Row"]) => {
-            return (
-              <CustomMarker
-                key={property.property_id}
-                position={[property.geo_coords?.["lat"], property.geo_coords?.["lng"]]}
-                showDetails={property.property_id === showMarkerId}
-                property={property}
-                onClick={(e) => handleMarkerClick(e, property)}
-              />
-            );
-          })}
-      </MapContainer>
+    <div className="relative h-full w-full bg-slate-100">
+      <div ref={containerRef} className="h-full w-full" />
     </div>
   );
 }
+
 export default AppartmentMap;

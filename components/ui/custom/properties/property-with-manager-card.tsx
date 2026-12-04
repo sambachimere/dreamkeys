@@ -31,7 +31,7 @@ export function PropertyWithManagerCard({ property }) {
   const coverImageUrl = fetchedPropertyPhotos?.[0]?.url || fallbackPhoto;
 
   return (
-    <Card className="group flex h-full flex-col overflow-hidden rounded-2xl border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <Card className="group flex h-full flex-col overflow-hidden rounded-2xl border-slate-200/80 bg-white shadow-surface transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-elevated">
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
         <Image
           alt={property.webpage_title || property.address}

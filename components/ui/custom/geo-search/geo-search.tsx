@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 export type GeoSearchProps = {
+  id?: string;
   onLookupResult?: (lookupResult: Lookup) => void;
   propertyAddres?: string;
   className?: string;
@@ -22,6 +23,7 @@ const SEARCH_DEBOUNCE_TIME = 150;
 let _searchDebouncer: NodeJS.Timeout;
 
 export function GeoSearch({
+  id,
   defaultValue,
   propertyAddres,
   className,
@@ -116,8 +118,6 @@ export function GeoSearch({
     }
 
     _searchDebouncer = setTimeout(async () => {
-      console.log("searching for: ", currentSearchText);
-
       const autocompleteResult = getAutoCompleteSuggestions({
         q: currentSearchText,
         lang: "fr,en",
@@ -128,8 +128,7 @@ export function GeoSearch({
       const _searchResult = await autocompleteResult.result;
       currentAutocompleteController.current = null;
 
-      console.log("autocomplete: ", currentSearchText, autocompleteResult);
-      setSearchResults(_searchResult.items);
+      setSearchResults(_searchResult?.items || []);
     }, SEARCH_DEBOUNCE_TIME);
   }
 
@@ -146,27 +145,29 @@ export function GeoSearch({
     const lookupResult = await lookupResponse.result;
     currentLookupController.current = null;
 
-    console.log("lookup: ", selectResult.id, lookupResult);
     onLookupResult?.(lookupResult);
   }
 
   return (
     <div className={cn("relative w-full", className)}>
-      <Input //
+      <Input
+        id={id}
         className={cn(
-          "w-full rounded-full border-[2px] border-[#172D45] focus:border-pinkDK focus-visible:ring-pinkDK/0 focus-visible:ring-offset-0",
+          "w-full rounded-full border border-slate-300 focus:border-darkBlueDK focus-visible:ring-darkBlueDK/20 focus-visible:ring-offset-0",
           inputClassName,
         )}
         type="text"
-        placeholder={placeholder || "Rechercher une adresse, un lieu, ..."}
+        autoComplete="off"
+        placeholder={placeholder || "Rechercher une adresse, une ville…"}
         value={searchText}
         onChange={(e) => handleSearch(e.target.value)}
       />
 
-      <div //
+      <div
+        role="listbox"
         className={cn(
           "absolute z-50 flex w-full items-center justify-center",
-          "overflow-hidden rounded-[30px] border bg-white shadow-shadowDK",
+          "overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-elevated",
           direction === "bottom" ? "-bottom-2 translate-y-full flex-col" : "-top-2 -translate-y-full flex-col-reverse",
           searchResults?.length > 0 ? "visible" : "hidden",
           dropdownClassName,
@@ -176,16 +177,18 @@ export function GeoSearch({
       >
         {searchResults.map((result) => {
           return (
-            <div
+            <button
+              type="button"
+              role="option"
               key={result.id}
               className={cn(
-                "flex w-full cursor-pointer flex-row items-center justify-between px-4 py-3",
-                " hover:bg-pinkDK hover:text-white",
+                "flex w-full cursor-pointer flex-row items-center justify-between px-4 py-3 text-left text-sm text-darkBlueDK transition-colors",
+                "hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:outline-none",
               )}
               onClick={() => handleSelect(result)}
             >
-              <p>{result.address.label}</p>
-            </div>
+              <span className="truncate">{result.address.label}</span>
+            </button>
           );
         })}
       </div>

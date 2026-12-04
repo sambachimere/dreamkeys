@@ -1,46 +1,38 @@
 "use client";
 
-import Image from "next/image";
+import { useEffect } from "react";
+import Link from "next/link";
+import { ArrowRight, MapPin, Search } from "lucide-react";
 
 import { Card } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { StyledLink } from "@/components/ui/custom/styled-link";
 import { useAppartmentsMapStore } from "@/stores/appartements-map-store";
 import { Lookup } from "@/types/lib/HERE/lookup";
 import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
 import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-
-import MagnifyingGlass from "@/public/icons/magnifying-glass.png";
-import { MapPinIcon } from "@heroicons/react/24/solid";
 import useQueryParams from "@/hooks/useQueryParams";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { getAutoCompleteSuggestions, getLookupDetails } from "@/services/client/geo-encoder-service";
 
 export function HomeHeroCard() {
   const { queryParamsObject, queryParamsString, updateQueryParams } = useQueryParams();
   const { filters, setLookupResult, setLookupPosition, setFilters } = useAppartmentsMapStore();
 
   useEffect(() => {
-    async function initAppartmentsMapStoreFromQueryParams() {
-      const rentMax = queryParamsObject["rentMax"];
-      const surfaceMin = queryParamsObject["surfaceMin"];
+    const rentMax = queryParamsObject["rentMax"];
+    const surfaceMin = queryParamsObject["surfaceMin"];
 
-      setFilters({
-        ...filters,
-        rent: {
-          min: 0,
-          max: Number(rentMax) || null,
-        },
-        surface: {
-          min: Number(surfaceMin) || null,
-          max: null,
-        },
-      });
-    }
-    initAppartmentsMapStoreFromQueryParams();
+    setFilters({
+      ...filters,
+      rent: {
+        min: rentMax ? 0 : null,
+        max: Number(rentMax) || null,
+      },
+      surface: {
+        min: Number(surfaceMin) || null,
+        max: null,
+      },
+    });
   }, [queryParamsObject]);
 
   function handleLookupResult(lookupResult: Lookup) {
@@ -53,110 +45,144 @@ export function HomeHeroCard() {
     updateQueryParams({ locationQuery: lookupResult.title });
   }
 
-  function handleBudgetChange(value: number) {
-    setFilters({
-      ...filters,
-      rent: {
-        min: 0,
-        max: value,
-      },
-    });
+  function handleBudgetChange(raw: string) {
+    const value = Number(raw);
+    if (!raw || Number.isNaN(value) || value <= 0) {
+      setFilters({ ...filters, rent: { min: null, max: null } });
+      updateQueryParams({ rentMax: null });
+      return;
+    }
+    setFilters({ ...filters, rent: { min: 0, max: value } });
     updateQueryParams({ rentMax: String(value) });
   }
 
-  function handleSurfaceChange(value: number) {
-    setFilters({
-      ...filters,
-      surface: {
-        min: value,
-        max: null,
-      },
-    });
+  function handleSurfaceChange(raw: string) {
+    const value = Number(raw);
+    if (!raw || Number.isNaN(value) || value <= 0) {
+      setFilters({ ...filters, surface: { min: null, max: null } });
+      updateQueryParams({ surfaceMin: null });
+      return;
+    }
+    setFilters({ ...filters, surface: { min: value, max: null } });
     updateQueryParams({ surfaceMin: String(value) });
   }
 
+  const searchHref = queryParamsString ? `/appartements?${queryParamsString}` : "/appartements";
+
   return (
-    <Card className="w-full lg:w-[800px]">
+    <Card className="mx-auto w-full max-w-[820px] rounded-2xl border border-white/20 bg-white shadow-elevated">
       <Tabs defaultValue="tenant" className="w-full">
-        <TabsList className="h-full w-full bg-white p-0">
+        <TabsList className="grid h-auto w-full grid-cols-2 rounded-b-none rounded-t-2xl border-b border-slate-200/80 bg-slate-50/90 p-1.5">
           <TabsTrigger
-            className="text-md w-full rounded-none rounded-tl-lg border-b-2 border-b-[#F6F6F7] bg-[#F6F6F7] py-4 font-semibold text-[#C2C2C2] data-[state=active]:border-b-pinkDK data-[state=active]:text-pinkDK data-[state=active]:shadow-none sm:text-lg md:text-xl"
             value="tenant"
+            className="rounded-xl py-2.5 text-sm font-semibold text-slate-600 transition-colors data-[state=active]:bg-white data-[state=active]:text-darkBlueDK data-[state=active]:shadow-sm sm:text-base"
           >
-            Locataire
+            Je cherche un logement
           </TabsTrigger>
           <TabsTrigger
-            className="text-md w-full rounded-none rounded-tr-lg border-b-2 border-b-[#F6F6F7] bg-[#F6F6F7] py-4 font-semibold text-[#C2C2C2] data-[state=active]:border-b-pinkDK data-[state=active]:text-pinkDK data-[state=active]:shadow-none sm:text-lg md:text-xl"
             value="owner"
+            className="rounded-xl py-2.5 text-sm font-semibold text-slate-600 transition-colors data-[state=active]:bg-white data-[state=active]:text-darkBlueDK data-[state=active]:shadow-sm sm:text-base"
           >
-            Propriétaire
+            Je suis propriétaire
           </TabsTrigger>
         </TabsList>
-        <TabsContent value="tenant" className="mt-0 space-y-5 p-5 sm:p-10">
-          <div className="relative">
-            <MapPinIcon className="absolute left-2 top-1/2 z-30 w-7 -translate-y-1/2 text-darkBlueDK" />
-            <GeoSearch
-              defaultValue={queryParamsObject["locationQuery"]}
-              className="h-12 sm:w-full"
-              inputClassName="h-12 text-md pl-10 border-[1px] border-borderGreyDK"
-              placeholder="Dans quelle ville souhaitez vous vivre?"
-              onLookupResult={handleLookupResult}
-            />
+
+        <TabsContent value="tenant" className="mt-0 space-y-4 p-5 sm:p-6">
+          <div className="space-y-1.5">
+            <Label htmlFor="hero-location" className="sr-only">
+              Ville ou quartier souhaité
+            </Label>
+            <div className="relative">
+              <MapPin
+                className="pointer-events-none absolute left-3.5 top-1/2 z-30 h-4 w-4 -translate-y-1/2 text-pinkDK"
+                aria-hidden="true"
+              />
+              <GeoSearch
+                id="hero-location"
+                defaultValue={queryParamsObject["locationQuery"]}
+                className="h-12 w-full"
+                inputClassName="h-12 rounded-xl border-slate-200 bg-slate-50/60 pl-10 text-base md:text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white"
+                placeholder="Indiquez une ville ou un quartier (ex : Paris, Lyon, Bordeaux…)"
+                onLookupResult={handleLookupResult}
+              />
+            </div>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
-            <Input
-              className="text-md h-12 rounded-full border-[1px] border-borderGreyDK text-center focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0"
-              placeholder="Budget max"
-              type="number"
-              min={0}
-              defaultValue={queryParamsObject["rentMax"]}
-              onChange={(e) => handleBudgetChange(Number(e.target.value))}
-            />
-            <Input
-              className="text-md hidden h-12 rounded-full border-[1px] border-borderGreyDK text-center focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 sm:block"
-              placeholder="Surface m2 min"
-              type="number"
-              min={0}
-              defaultValue={queryParamsObject["surfaceMin"]}
-              onChange={(e) => handleSurfaceChange(Number(e.target.value))}
-            />
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div>
+              <Label htmlFor="hero-budget" className="sr-only">
+                Budget maximum par mois
+              </Label>
+              <Input
+                id="hero-budget"
+                className="tabular-nums h-11 rounded-xl border-slate-200 bg-slate-50/60 px-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white md:text-sm"
+                placeholder="Budget max (€/mois)…"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                defaultValue={queryParamsObject["rentMax"]}
+                onChange={(e) => handleBudgetChange(e.target.value)}
+              />
+            </div>
 
-            <Link href={"/appartements?" + queryParamsString}>
-              <Button
-                className={cn(
-                  "text-md hidden h-12 w-full items-center gap-2 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:flex",
-                )}
-              >
-                <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="h-5 w-5 " />
-                Trouver un logement
-              </Button>
-            </Link>
-          </div>
+            <div>
+              <Label htmlFor="hero-surface" className="sr-only">
+                Surface minimum en m²
+              </Label>
+              <Input
+                id="hero-surface"
+                className="tabular-nums h-11 rounded-xl border-slate-200 bg-slate-50/60 px-3.5 text-base text-slate-900 placeholder:text-slate-400 focus:bg-white md:text-sm"
+                placeholder="Surface min (m²)…"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                defaultValue={queryParamsObject["surfaceMin"]}
+                onChange={(e) => handleSurfaceChange(e.target.value)}
+              />
+            </div>
 
-          <Link href={"/appartements?" + queryParamsString}>
             <Button
-              className={cn(
-                "text-md h-12 w-full whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-center text-sm font-semibold text-white hover:bg-pinkDK hover:text-white md:hidden",
-              )}
+              asChild
+              className="h-11 w-full rounded-xl bg-pinkDK px-5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK/90"
             >
-              <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="mr-3 h-5 w-5" />
-              Trouver un logement
+              <Link href={searchHref} className="inline-flex items-center justify-center gap-2">
+                <Search className="h-4 w-4" aria-hidden="true" />
+                <span>Trouver un logement</span>
+              </Link>
             </Button>
-          </Link>
+          </div>
         </TabsContent>
-        <TabsContent value="owner" className="mt-0 space-y-5 p-5 sm:p-10">
-          <div className="flex flex-col items-center gap-4 text-center">
-            <h3 className="text-md md:text-lg">
-              Mettez votre logement sur Dreamkeys et on s'occupe de vous trouver <br /> des locataires.{" "}
-              <span className="text-pinkDK">Gagnez de l'argent en toute simplicité.</span>
-            </h3>
 
-            <StyledLink
-              className="sm:text-md w-full rounded-[10px] bg-pinkDK px-4 py-3 text-center font-semibold text-white sm:w-1/2 md:text-lg lg:text-xl"
-              href="/gestion-locative"
-              name="Estimer mon loyer"
-            />
+        <TabsContent value="owner" className="mt-0 p-5 sm:p-7">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <div className="space-y-1.5">
+              <h2 className="text-lg font-bold tracking-tight text-darkBlueDK sm:text-xl">
+                Confiez votre bien à DreamKeys et louez en moins de 15&nbsp;jours.
+              </h2>
+              <p className="mx-auto max-w-xl text-sm text-slate-600">
+                Estimation gratuite, sélection rigoureuse des dossiers, bail électronique et gestion locative complète
+                dès 3,9&nbsp;% TTC.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+              <Button
+                asChild
+                className="h-11 rounded-xl bg-pinkDK px-6 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK/90"
+              >
+                <Link href="/gestion-locative" className="inline-flex items-center gap-2">
+                  <span>Estimer mon loyer</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 rounded-xl border-slate-200 px-5 text-sm font-semibold text-darkBlueDK hover:bg-slate-50"
+              >
+                <Link href="/sign-in">Accéder à mon espace</Link>
+              </Button>
+            </div>
           </div>
         </TabsContent>
       </Tabs>

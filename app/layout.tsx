@@ -1,13 +1,20 @@
 import '@/styles/globals.css';
 import 'leaflet/dist/leaflet.css';
+import 'maplibre-gl/dist/maplibre-gl.css';
 
-import { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { DM_Sans } from 'next/font/google';
 import { Toaster as ReactHotToast } from 'react-hot-toast';
 
 import { siteConfig } from '@/config/site';
 import { Toaster } from '@/components/ui/toaster';
 import { ReactQueryProvider } from '@/components/providers/react-query-provider';
+
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
+  width: 'device-width',
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title: siteConfig.name,
@@ -27,8 +34,20 @@ const dmSans = DM_Sans({
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={dmSans.className}>
+      <head>
+        <link rel="preconnect" href="https://zfedtiqpbvtbgljaimui.supabase.co" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://tiles.openfreemap.org" crossOrigin="anonymous" />
+      </head>
       <body>
-        <ReactQueryProvider>{children}</ReactQueryProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-darkBlueDK focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+        >
+          Aller au contenu principal
+        </a>
+        <ReactQueryProvider>
+          <div id="main-content">{children}</div>
+        </ReactQueryProvider>
         <Toaster />
         <ReactHotToast />
       </body>

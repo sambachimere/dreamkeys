@@ -30,6 +30,13 @@ import {
 
 import { DatePickerWithRange } from "@/components/ui/custom/date-picker-with-range";
 import { cn, formatDate, formatYearMonth } from "@/lib/utils";
+import {
+  formatCurrency,
+  formatFurnished,
+  formatRoomShort,
+  formatSurface,
+  getFirstPropertyPhotoUrl,
+} from "@/lib/formatters";
 
 type Props = {
   user: any;
@@ -351,44 +358,45 @@ function PropertySummaryFinances({ property }) {
           }}
           className="w-full"
         >
-          <div className="flex h-full flex-col gap-3 p-5 sm:flex-row sm:gap-7 md:p-7">
-            {property?.property_medias && property?.property_medias[0]?.image_filepath ? (
+          <div className="flex h-full flex-col gap-4 p-5 sm:flex-row sm:gap-6 md:p-7">
+            {property?.property_medias?.[0]?.image_filepath || (Array.isArray(property?.property_photos) && property.property_photos.length > 0) ? (
               <Image
-                src={`${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`}
-                alt={property.property_medias[0].description}
-                width={100}
-                height={100}
-                className="w-full rounded-[16px] object-cover object-center sm:h-52 sm:w-1/2 md:w-1/3 lg:min-w-[220px]"
+                src={
+                  property?.property_medias?.[0]?.image_filepath
+                    ? `${SUPABASE_PUBLIC_STORAGE_URL}/properties/${property.property_medias[0].image_filepath}`
+                    : getFirstPropertyPhotoUrl(property.property_photos)
+                }
+                alt={property?.property_medias?.[0]?.description || property.webpage_title || property.address}
+                width={320}
+                height={208}
+                className="h-44 w-full rounded-2xl object-cover object-center sm:h-48 sm:w-1/2 md:w-1/3 lg:min-w-[220px]"
               />
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center gap-3 rounded-[16px] border border-black p-7 text-center sm:h-52 sm:w-1/2 md:w-1/3 lg:min-w-[220px]">
-                <Cog6ToothIcon className="h-9 w-9 shrink-0" aria-hidden="true" />
-                <h3 className="text-base md:text-lg">Annonce en cours de création par DreamKeys</h3>
+              <div className="flex h-44 w-full flex-col items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center text-slate-600 sm:h-48 sm:w-1/2 md:w-1/3 lg:min-w-[220px]">
+                <Cog6ToothIcon className="h-8 w-8 shrink-0 text-slate-400" aria-hidden="true" />
+                <h3 className="text-sm font-medium md:text-base">Annonce en cours de création par DreamKeys</h3>
               </div>
             )}
-            <div className="flex h-full flex-col justify-center gap-2 text-sm">
-              <p className="text-base font-semibold md:text-lg">{property.address}</p>
-              <div className="flex items-center gap-6">
-                <HomeIcon className="w-5" />
-                <p className="text-md">
-                  {property.number_of_rooms
-                    ? property.number_of_rooms === "1"
-                      ? "Studio"
-                      : "T" + property.number_of_rooms + " -"
-                    : null}{" "}
-                  {property.furnished ? property.furnished : null}
+            <div className="flex h-full flex-col justify-center gap-2.5 text-sm">
+              <p className="text-base font-semibold text-darkBlueDK md:text-lg">{property.address}</p>
+              <div className="flex items-center gap-3 text-slate-600">
+                <HomeIcon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                <p>
+                  {formatRoomShort(property.number_of_rooms)} · {formatFurnished(property.furnished)}
                 </p>
               </div>
-              <div className="flex items-start gap-6">
-                <CreditCardIcon className="mt-1 w-5" />
+              <div className="flex items-start gap-3 tabular-nums">
+                <CreditCardIcon className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                 <div>
-                  <p className="text-md">{property.rent}€/mois</p>
-                  <p className="text-sm text-[#A8A8A8]">Dont {property.charges}€ de charges</p>
+                  <p className="font-semibold text-darkBlueDK">{formatCurrency(property.rent)} / mois</p>
+                  {property.charges ? (
+                    <p className="text-xs text-slate-500">Dont {formatCurrency(property.charges)} de charges</p>
+                  ) : null}
                 </div>
               </div>
-              <div className="flex items-center gap-6">
-                <ArrowsPointingOutIcon className="w-5" />
-                <p className="text-md">{property.surface?.toLocaleString("fr")} m²</p>
+              <div className="flex items-center gap-3 tabular-nums text-slate-600">
+                <ArrowsPointingOutIcon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                <p>{formatSurface(property.surface)}</p>
               </div>
             </div>
           </div>

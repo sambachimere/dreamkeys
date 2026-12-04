@@ -7,25 +7,25 @@ export function VerticalTenantBenefitsList() {
         <ListItem
           num={1}
           title="Choisissez votre futur logement."
-          text="Indiquez une localisation, puis parcourez des milliers de logement mises à disposition par les propriétaires."
+          text="Indiquez une localisation, puis parcourez nos logements vérifiés partout en France."
           liClassnames="sm:h-40"
         />
         <ListItem
           num={2}
-          title="Visitez dans les moindre recoins."
-          text={`Faites une visite complète grâce à une <span class="text-pinkDK">vidéo guidée par un agent immobilier</span>. Ce n'est pas tout, grâce à la fonction “3D” vous pourrez visiter pièce par pièce dans les moindre recoins votre futur logement.`}
+          title="Visitez dans les moindres recoins."
+          text={`Faites une visite complète grâce à une <span class="text-pinkDK">vidéo guidée par un conseiller immobilier</span>. Avec la visite 3D, parcourez chaque pièce dans les moindres recoins depuis chez vous.`}
           liClassnames="sm:h-40"
         />
         <ListItem
           num={3}
           title="Déposez votre dossier en ligne."
-          text="Une fois que vous avez trouvé ce que vous cherchez, renseignez-vous sur les critères, lisez l'annonce, puis déposez votre dossier en quelques clics."
+          text="Une fois le logement idéal sélectionné, consultez les critères de l'annonce puis déposez votre dossier complet en quelques clics."
           liClassnames="sm:h-40"
         />
         <ListItem
           num={4}
           title="Faites vos cartons."
-          text={`<p>La confirmation d'un bail prend généralement 48 heures.</p><p>Une fois que le propriétaire a approuvé votre dossier, préparez vous à emménager.</p><p>Si celui-ci ne correspond pas à la visite virtuelle, vous pouvez <span class="text-pinkDK">vous rétracter sans frais</span> lors de ce rendez-vous.</p>`}
+          text={`<p>La réponse sur votre dossier intervient généralement sous 48\u00A0heures.</p><p>Une fois votre candidature approuvée par le propriétaire, signez votre bail en ligne et préparez votre emménagement.</p><p>Si le bien ne correspond pas à la visite virtuelle, vous pouvez <span class="text-pinkDK">vous rétracter sans frais</span> lors de l'état des lieux d'entrée.</p>`}
           liClassnames="sm:h-fit"
           last
         />
