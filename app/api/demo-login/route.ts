@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
@@ -43,14 +44,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const response = NextResponse.json({ ok: true, redirectTo: account.redirectTo });
-    response.cookies.set("dk_demo_role", role, {
+    cookies().set("dk_demo_role", role, {
       httpOnly: false,
       sameSite: "lax",
       path: "/",
       maxAge: 60 * 60 * 24,
     });
-    return response;
+
+    return NextResponse.json({ ok: true, role, redirectTo: account.redirectTo });
   } catch {
     return NextResponse.json({ error: "Erreur serveur lors de la connexion démo." }, { status: 500 });
   }

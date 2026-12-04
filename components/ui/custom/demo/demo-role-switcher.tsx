@@ -6,17 +6,8 @@ import { usePathname } from "next/navigation";
 import { Building2, ChevronLeft, ChevronRight, Globe, KeyRound, Loader2, ShieldCheck, Sparkles, X } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/client";
+import { DemoRole, getDemoRoleForEmail } from "@/lib/demo";
 import { cn } from "@/lib/utils";
-
-type DemoRole = "owner" | "tenant" | "admin";
-
-const DEMO_EMAILS: Record<string, DemoRole> = {
-  "claire.moreau@dreamkeys-demo.fr": "owner",
-  "antoine.lefebvre@dreamkeys-demo.fr": "owner",
-  "lucas.bernard@dreamkeys-demo.fr": "tenant",
-  "sophie.dupont@dreamkeys-demo.fr": "tenant",
-  "admin@dreamkeys-demo.fr": "admin",
-};
 
 export function DemoRoleSwitcher() {
   const pathname = usePathname();
@@ -26,68 +17,53 @@ export function DemoRoleSwitcher() {
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get("clean") === "1" || sessionStorage.getItem("dk-demo-bar-hidden") === "1") {
-        setDismissed(true);
-        return;
-      }
+    if (typeof window === "undefined") return;
 
-      const cookieMatch = document.cookie.match(/(?:^|;\s*)dk_demo_role=(owner|tenant|admin)(?:;|$)/);
-      if (cookieMatch) {
-        setActiveRole(cookieMatch[1] as DemoRole);
-      }
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("clean") === "1" || sessionStorage.getItem("dk-demo-bar-hidden") === "1") {
+      setDismissed(true);
+      return;
     }
 
+    // 1. Server-verified role marker emitted by Owner / Tenant / Admin layouts
+    const domRole = document
+      .querySelector("[data-dk-demo-role]")
+      ?.getAttribute("data-dk-demo-role") as DemoRole | null;
+    if (domRole && (domRole === "owner" || domRole === "tenant" || domRole === "admin")) {
+      setActiveRole(domRole);
+      document.cookie = `dk_demo_role=${domRole}; path=/; max-age=86400; samesite=lax`;
+      return;
+    }
+
+    // 2. Client cookie persisted across public pages when navigating from a demo dashboard
+    const cookieMatch = document.cookie.match(/(?:^|;\s*)dk_demo_role=(owner|tenant|admin)(?:;|$)/);
+    if (cookieMatch) {
+      setActiveRole(cookieMatch[1] as DemoRole);
+    } else {
+      setActiveRole(null);
+    }
+
+    // 3. Fallback Supabase auth inspection (e.g., manual sign-in with demo credentials)
     let mounted = true;
-    const supabase = createClient();
-
-    function syncEmail(email?: string | null) {
-      if (!mounted) return;
-      const lower = email?.toLowerCase();
-      if (lower && lower in DEMO_EMAILS) {
-        const detected = DEMO_EMAILS[lower];
-        setActiveRole(detected);
-        if (typeof document !== "undefined") {
-          document.cookie = `dk_demo_role=${detected}; path=/; max-age=86400; samesite=lax`;
-        }
-      }
+    try {
+      const supabase = createClient();
+      supabase.auth
+        .getUser()
+        .then(({ data }) => {
+          if (!mounted) return;
+          const detected = getDemoRoleForEmail(data?.user?.email);
+          if (detected) {
+            setActiveRole(detected);
+            document.cookie = `dk_demo_role=${detected}; path=/; max-age=86400; samesite=lax`;
+          }
+        })
+        .catch(() => {});
+    } catch {
+      // ignore if client env vars are unavailable
     }
-
-    supabase.auth
-      .getSession()
-      .then(({ data }) => {
-        if (data?.session?.user?.email) {
-          syncEmail(data.session.user.email);
-        }
-      })
-      .catch(() => {});
-
-    supabase.auth
-      .getUser()
-      .then(({ data }) => {
-        if (data?.user?.email) {
-          syncEmail(data.user.email);
-        }
-      })
-      .catch(() => {});
-
-    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === "SIGNED_OUT") {
-        if (typeof document !== "undefined") {
-          document.cookie = "dk_demo_role=; path=/; max-age=0";
-        }
-        if (mounted) setActiveRole(null);
-        return;
-      }
-      if (session?.user?.email) {
-        syncEmail(session.user.email);
-      }
-    });
 
     return () => {
       mounted = false;
-      sub?.subscription?.unsubscribe();
     };
   }, [pathname]);
 
@@ -102,6 +78,9 @@ export function DemoRoleSwitcher() {
       });
       const data = await res.json();
       if (res.ok && data?.redirectTo) {
+        if (typeof document !== "undefined") {
+          document.cookie = `dk_demo_role=${role}; path=/; max-age=86400; samesite=lax`;
+        }
         window.location.href = data.redirectTo;
         return;
       }

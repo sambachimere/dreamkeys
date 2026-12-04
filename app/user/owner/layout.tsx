@@ -11,6 +11,8 @@ import { UserTypes } from "@/types/database/user-types";
 import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
 import { usersAdminServiceAdmin } from "@/services/supabase/users-admin/users-admin-service-server";
 
+import { getDemoRoleForEmail } from "@/lib/demo";
+
 export default async function Layout({ children }) {
   const user = await getUser();
   if (!user?.id) {
@@ -33,17 +35,20 @@ export default async function Layout({ children }) {
   ]);
 
   const godsons = (await sponsorshipService.getGodsons(user?.id)) as GodsonsType[];
+  const demoRole = getDemoRoleForEmail(user.email);
 
   return (
-    <OwnerDashboardLayout
-      user={user}
-      profile={profile}
-      godsons={godsons}
-      userPublishedPropertiesIds={userPublishedPropertiesIds}
-      userRentedPropertiesIds={userRentedPropertiesIds}
-      isAdmin={isAdmin}
-    >
-      {children}
-    </OwnerDashboardLayout>
+    <div data-dk-demo-role={demoRole || undefined}>
+      <OwnerDashboardLayout
+        user={user}
+        profile={profile}
+        godsons={godsons}
+        userPublishedPropertiesIds={userPublishedPropertiesIds}
+        userRentedPropertiesIds={userRentedPropertiesIds}
+        isAdmin={isAdmin}
+      >
+        {children}
+      </OwnerDashboardLayout>
+    </div>
   );
 }

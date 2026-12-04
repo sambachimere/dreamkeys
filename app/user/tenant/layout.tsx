@@ -11,6 +11,8 @@ import { UserTypes } from "@/types/database/user-types";
 import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-service";
 import { usersAdminServiceAdmin } from "@/services/supabase/users-admin/users-admin-service-server";
 
+import { getDemoRoleForEmail } from "@/lib/demo";
+
 export default async function Layout({ children }) {
   const user = await getUser();
   if (!user?.id) {
@@ -38,21 +40,22 @@ export default async function Layout({ children }) {
     currentConfirmedApplication = await getCurrentConfirmedApplicationByTenantFile({
       tenantFileId: tenantFile?.tenant_file_id,
     });
-    console.log("currentConfirmedApplication: ", currentConfirmedApplication);
   }
 
   const godsons = (await sponsorshipService.getGodsons(user?.id)) as GodsonsType[];
-  // console.log(godsons);
+  const demoRole = getDemoRoleForEmail(user.email);
 
   return (
-    <TenantDashboardLayout
-      user={user}
-      godsons={godsons}
-      applications={applications}
-      currentConfirmedApplication={currentConfirmedApplication}
-      isAdmin={isAdmin}
-    >
-      {children}
-    </TenantDashboardLayout>
+    <div data-dk-demo-role={demoRole || undefined}>
+      <TenantDashboardLayout
+        user={user}
+        godsons={godsons}
+        applications={applications}
+        currentConfirmedApplication={currentConfirmedApplication}
+        isAdmin={isAdmin}
+      >
+        {children}
+      </TenantDashboardLayout>
+    </div>
   );
 }
