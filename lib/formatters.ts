@@ -1,0 +1,58 @@
+import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
+import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
+
+const FURNISHED_LABELS: Record<string, string> = {
+  FURNISHED: "Meublé",
+  NOT_FURNISHED: "Non meublé",
+  PARTIALLY_FURNISHED: "Semi-meublé",
+  UNKNOWN: "Non précisé",
+};
+
+const AVAILABILITY_LABELS: Record<string, string> = {
+  NOW: "Disponible immédiatement",
+  LESS_THAN_A_MONTH: "Disponible sous un mois",
+  IN_THREE_MONTHS: "Disponible sous 3 mois",
+  LATER: "Disponibilité ultérieure",
+};
+
+export function formatFurnished(value?: string | null): string {
+  if (!value) return "Non meublé";
+  return FURNISHED_LABELS[value.toUpperCase()] || value;
+}
+
+export function formatRoomShort(rooms?: string | number | null): string {
+  if (!rooms) return "Appartement";
+  const str = String(rooms).trim();
+  if (str === "1" || str.toLowerCase() === "studio") return "Studio";
+  return `T${str}`;
+}
+
+export function formatRoomLong(rooms?: string | number | null): string {
+  if (!rooms) return "Appartement";
+  const str = String(rooms).trim();
+  if (str === "1" || str.toLowerCase() === "studio") return "Studio";
+  return `${str} pièces`;
+}
+
+export function formatAvailability(availability?: string | null): string {
+  if (!availability) return "Disponibilité sur demande";
+  return AVAILABILITY_LABELS[availability.toUpperCase()] || `Disponibilité : ${availability.toLowerCase()}`;
+}
+
+export function formatCurrency(amount?: number | null): string {
+  if (amount === null || amount === undefined || Number.isNaN(amount)) return "N/A";
+  return `${Math.round(amount).toLocaleString("fr-FR")} €`;
+}
+
+export function getFirstPropertyPhotoUrl(
+  propertyPhotos?: unknown,
+  fallback = "/images/propriety-creation-in-progress.webp",
+): string {
+  const photos = Array.isArray(propertyPhotos) ? (propertyPhotos as PropertyMedia[]) : [];
+  const firstPath = photos[0]?.image_filepath;
+  if (!firstPath) return fallback;
+  if (firstPath.startsWith("http://") || firstPath.startsWith("https://") || firstPath.startsWith("/")) {
+    return firstPath;
+  }
+  return `${SUPABASE_PUBLIC_STORAGE_URL}/properties/${firstPath}`;
+}

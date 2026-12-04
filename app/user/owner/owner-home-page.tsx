@@ -1,30 +1,24 @@
 "use client";
 
 import { useState, useEffect, Fragment } from "react";
-import { useRouter } from "next/navigation";
 import { format } from "date-fns";
 import Image from "next/image";
 import Link from "next/link";
-import { HomeModernIcon, ChevronRightIcon, Cog6ToothIcon } from "@heroicons/react/24/outline";
-import { PlusCircleIcon } from "@heroicons/react/24/solid";
+import { ArrowRight, CalendarRange, TrendingUp, Users, Wrench } from "lucide-react";
 
 import { getUserCurrentApplicationCount } from "@/services/client/application-service";
 import { getUserCurrentInterventionCount } from "@/services/client/intervention-service";
 import { Profiles } from "@/services/client/profile-service";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
-import { Compte, Incident, Logement, Parrainage, Virement } from "@/components/ui/custom/liens-rapides";
-import { useProfilesStore } from "@/stores/profiles-store";
-import { displayCurrentOrPreviousMonth, truncateSentence } from "@/lib/utils";
-import { getPropertyMediaSrc } from "@/services/client/properties-service";
-import { PropertyMedia } from "@/types/database/Properties/property-medias/PropertyMedia";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { formatCurrency } from "@/lib/formatters";
 
-import GreenCoins from "@/public/icons/green-coins.png";
 import ProprietyCreationInProgress from "@/public/images/propriety-creation-in-progress.png";
 import { PropertyWithManagerCard } from "@/components/ui/custom/properties/property-with-manager-card";
 import { OwnerFooterNavigation } from "@/components/views/owner/owner-footer-navigation";
 
 export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, currentYearBenefit }) {
-  const router = useRouter();
   const [fetchUserProperties, userProperties] = usePropertiesStore((state) => [
     state.fetchUserProperties,
     state.userProperties,
@@ -34,185 +28,169 @@ export function OwnerHomePage({ session, userProfile, currentMonthlyBenefit, cur
   const [interventionCount, setInterventionCount] = useState(0);
 
   useEffect(() => {
-    if (!session?.user?.id) {
-      console.log("No session found");
-      return;
-    }
-
-    initialLoad();
-  }, [session]);
-
-  async function initialLoad() {
-    fetchUserProperties({ userId: session?.user.id });
-    fetchUserPropertyApplicationCount(session?.user.id);
-    fetchUserPropertyInterventionCount(session?.user.id);
-  }
-
-  async function fetchUserPropertyApplicationCount(userId: Profiles["Row"]["profile_id"]) {
-    const applicationCount = (await getUserCurrentApplicationCount({ userId })) || 0;
-    setApplicationCount(applicationCount);
-  }
-
-  async function fetchUserPropertyInterventionCount(userId: Profiles["Row"]["profile_id"]) {
-    const interventionCount = (await getUserCurrentInterventionCount({ userId })) || 0;
-    setInterventionCount(interventionCount);
-  }
+    if (!session?.user?.id) return;
+    fetchUserProperties({ userId: session.user.id });
+    getUserCurrentApplicationCount({ userId: session.user.id }).then((c) => setApplicationCount(c || 0));
+    getUserCurrentInterventionCount({ userId: session.user.id }).then((c) => setInterventionCount(c || 0));
+  }, [session?.user?.id]);
 
   return (
     <>
-      <div className="space-y-10 p-5 text-blackDK lg:p-10">
-        <h1 className="text-4xl font-semibold sm:text-5xl">
-          Bonjour <span className="text-pinkDK">{userProfile?.first_name}</span>
-        </h1>
-
-        <div className="items-center space-y-20 sm:flex sm:space-x-6 sm:space-y-0">
-          <div className="relative w-full space-y-5 rounded-[24px] border-[3px] border-blackDK p-5 text-center sm:w-[343px]">
-            <p>Montant viré sur votre compte</p>
-            <div className="flex items-center justify-between text-greenDK">
-              <Image src={GreenCoins} alt="Green coins icon" className="w-8" />
-              {/* <p className="text-4xl font-bold">{currentMonthlyProfit}€</p> */}
-              <p className="text-4xl font-semibold text-[#04A357] lg:text-5xl">
-                {currentMonthlyBenefit ? currentMonthlyBenefit : 0} €
-              </p>
-              <div className="w-4" />
-            </div>
-            <Link
-              href="owner/finances"
-              className="absolute -bottom-14 left-1/2 flex -translate-x-1/2 items-center justify-between gap-2 rounded-full bg-[#EFEFF2] px-4 py-2 font-semibold text-blackDK"
-            >
-              <span>Détails</span>
-              <PlusCircleIcon className="w-6 text-[#04A357]" />
+      <div className="space-y-8 p-5 text-darkBlueDK lg:p-10">
+        <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-sm font-medium text-slate-500">Tableau de bord propriétaire</p>
+            <h1 className="mt-1 text-3xl font-bold tracking-tight text-darkBlueDK sm:text-4xl">
+              Bonjour <span className="text-pinkDK">{userProfile?.first_name}</span>
+            </h1>
+          </div>
+          <Button
+            asChild
+            className="w-fit rounded-full bg-darkBlueDK px-5 font-semibold text-white hover:bg-darkBlueDK/90"
+          >
+            <Link href="/user/owner/properties" className="inline-flex items-center gap-2">
+              <span>Gérer mes biens</span>
+              <ArrowRight className="h-4 w-4" />
             </Link>
+          </Button>
+        </header>
 
-            {/* TODO: */}
-            {/* <p className="text-grayDK">
-              Pas d'intervention en {displayCurrentOrPreviousMonth(0)} {getCurrentYear}
-            </p> */}
-          </div>
-          <div className="w-full space-y-5 rounded-[24px] border-[3px] border-blackDK p-5 text-center sm:w-[343px]">
-            <p>Total depuis le début de {format(new Date(), "yyyy")}</p>
-            <div className="flex items-center justify-between text-greenDK">
-              <Image src={GreenCoins} alt="Green coins icon" className="w-8" />
-              {/* <p className="text-4xl font-bold">{currentYearProfit}€</p> */}
-              <p className="text-4xl font-semibold text-blackDK lg:text-5xl">
-                {currentYearBenefit?.annual_benefit ? currentYearBenefit.annual_benefit : 0}€
-              </p>
-              <div className="w-4" />
-            </div>
-            {/* TODO: */}
-            {/* <p className="text-grayDK">0 jour de vacance locative</p> */}
-          </div>
-          {/* TODO: */}
-          {/* <div className="space-y-5 p-5 rounded-[8px] shadow-[0_10px_20px_#0066511a] w-full sm:w-[343px]">
-            <p>Suivi des versements</p>
-            <div className="space-y-5">
-              <div className="flex items-center justify-between space-x-6">
-                <div className="w-full">
-                  <div className="w-full flex items-center justify-between">
-                    <p className="text-start text-grayDK">{displayCurrentOrPreviousMonth(3)}</p>
-                    <p className="text-start text-greenDK">0%</p>
-                  </div>
-                  <div className="w-full h-2 bg-grayDK/[0.3] rounded-full" />
-                </div>
-                <div className="w-full">
-                  <div className="w-full flex items-center justify-between">
-                    <p className="text-start text-grayDK">{displayCurrentOrPreviousMonth(2)}</p>
-                    <p className="text-start text-greenDK">0%</p>
-                  </div>
-                  <div className="w-full h-2 bg-grayDK/[0.3] rounded-full" />
-                </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <Card className="rounded-2xl border-slate-200/80 bg-white shadow-sm">
+            <CardContent className="flex h-full flex-col justify-between gap-4 p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Montant viré ce mois
+                </p>
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
+                  <TrendingUp className="h-4 w-4" />
+                </span>
               </div>
-              <div className="flex items-center justify-between space-x-6">
-                <div className="w-full">
-                  <div className="w-full flex items-center justify-between">
-                    <p className="text-start text-grayDK">{displayCurrentOrPreviousMonth(1)}</p>
-                    <p className="text-start text-greenDK">0%</p>
-                  </div>
-                  <div className="w-full h-2 bg-grayDK/[0.3] rounded-full" />
-                </div>
-                <div className="w-full">
-                  <div className="w-full flex items-center justify-between">
-                    <p className="text-start text-grayDK">{displayCurrentOrPreviousMonth(0)}</p>
-                    <p className="text-start text-greenDK">0%</p>
-                  </div>
-                  <div className="w-full h-2 bg-grayDK/[0.3] rounded-full" />
-                </div>
+              <div>
+                <p className="text-3xl font-bold tracking-tight text-emerald-700">
+                  {formatCurrency(currentMonthlyBenefit || 0)}
+                </p>
+                <Link
+                  href="/user/owner/finances"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-darkBlueDK hover:text-pinkDK"
+                >
+                  <span>Voir le détail</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
               </div>
-            </div>
-          </div> */}
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl border-slate-200/80 bg-white shadow-sm">
+            <CardContent className="flex h-full flex-col justify-between gap-4 p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+                  Total en {format(new Date(), "yyyy")}
+                </p>
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-darkBlueDK">
+                  <CalendarRange className="h-4 w-4" />
+                </span>
+              </div>
+              <div>
+                <p className="text-3xl font-bold tracking-tight text-darkBlueDK">
+                  {formatCurrency(currentYearBenefit?.annual_benefit || 0)}
+                </p>
+                <p className="mt-2 text-xs text-slate-500">Revenus nets cumulés</p>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl border-slate-200/80 bg-white shadow-sm">
+            <CardContent className="flex h-full flex-col justify-between gap-4 p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Candidatures</p>
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-pinkDK/10 text-pinkDK">
+                  <Users className="h-4 w-4" />
+                </span>
+              </div>
+              <div>
+                <p className="text-3xl font-bold tracking-tight text-darkBlueDK">{applicationCount}</p>
+                <Link
+                  href="/user/owner/tenant-search"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-darkBlueDK hover:text-pinkDK"
+                >
+                  <span>Consulter les dossiers</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="rounded-2xl border-slate-200/80 bg-white shadow-sm">
+            <CardContent className="flex h-full flex-col justify-between gap-4 p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Incidents</p>
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
+                  <Wrench className="h-4 w-4" />
+                </span>
+              </div>
+              <div>
+                <p className="text-3xl font-bold tracking-tight text-darkBlueDK">{interventionCount}</p>
+                <Link
+                  href="/user/owner/interventions"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-darkBlueDK hover:text-pinkDK"
+                >
+                  <span>Suivre les interventions</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
-        {/* TODO: to delete if not needed anymore */}
-        {/* <div>
-          <h3 className="mb-2 text-lg font-semibold">Notifications</h3>
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <div className="space-y-2 rounded-[8px] border-l-[5px] border-greenDK p-5 shadow-[0_10px_20px_#0066511a]">
-              <div className="flex items-center space-x-3">
-                <p className="text-4xl text-greenDK">0</p>
-                <p>nouvelle notifications</p>
-              </div>
-              <div className="flex items-center space-x-2 text-greenDK">
-                <ChevronRightIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
-                <p>Anciennes notifications</p>
-              </div>
+        {userProperties.length > 0 ? (
+          <section className="space-y-4 border-t border-slate-200/80 pt-8">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">
+                Mes logements ({userProperties.length})
+              </h2>
+              <Link
+                href="/user/owner/properties"
+                className="text-sm font-semibold text-pinkDK hover:underline"
+              >
+                Tout voir
+              </Link>
             </div>
-            <div className="space-y-2 rounded-[8px] border-l-[5px] border-orangeDK p-5 shadow-[0_10px_20px_#0066511a]">
-              <div className="flex items-center space-x-3">
-                <p className="text-4xl text-orangeDK">1</p>
-                <p>transfert en cours</p>
-              </div>
-              <div className="flex items-center space-x-2 text-orangeDK">
-                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <p>Compléter les informations</p>
-              </div>
-            </div>
-          </div>
-        </div> */}
 
-        {userProperties.length ? (
-          <div className="space-y-2">
-            <div className="flex items-center gap-5 overflow-x-scroll border-t pt-10 sm:mt-20">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
               {userProperties.map((property) => (
                 <Fragment key={property.property_id}>
                   {property.property_medias?.length === 0 || !property.property_medias ? (
                     <Link
                       href={`/user/owner/properties/${property.property_id}`}
-                      className="flex h-[298px] min-w-[300px] max-w-[600px] flex-col items-center rounded-[16px] bg-[#EFEFF2] p-5 px-5 text-blackDK 2xl:min-w-[600px] 2xl:flex-row 2xl:p-0 2xl:px-10"
-                      key={property.address}
+                      className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-5 text-darkBlueDK transition hover:shadow-md"
                     >
-                      <div className="flex h-2/3 flex-col justify-around gap-2">
-                        <p className="text-base font-semibold 2xl:text-lg">Votre logement est en cours de création</p>
-                        <p className="2xl:text-md text-sm">{property.address}</p>
-                        <p className="2xl:text-md text-sm font-medium text-[#04A357]">
-                          {property.surface} m² - {property.rent} €
+                      <div className="space-y-1.5">
+                        <p className="text-sm font-semibold">Logement en cours de création</p>
+                        <p className="text-xs text-slate-600">{property.address}</p>
+                        <p className="text-sm font-semibold text-emerald-700">
+                          {property.surface} m² · {formatCurrency(property.rent)}
                         </p>
                       </div>
                       <Image
                         src={ProprietyCreationInProgress}
-                        alt="Image logement en cours de création"
-                        className="w-40 2xl:w-96"
+                        alt="Logement en cours de création"
+                        className="mx-auto mt-4 w-32"
                       />
                     </Link>
                   ) : (
-                    <Link
-                      href={`/user/owner/properties/${property.property_id}`}
-                      className="min-w-[300px] md:h-[298px]"
-                      key={property.address}
-                    >
+                    <Link href={`/user/owner/properties/${property.property_id}`} className="block h-full">
                       <PropertyWithManagerCard property={property} />
                     </Link>
                   )}
                 </Fragment>
               ))}
             </div>
-          </div>
+          </section>
         ) : null}
-
-        <div className="border-t pt-10">
-          <OwnerFooterNavigation />
-        </div>
       </div>
+
+      <OwnerFooterNavigation />
     </>
   );
 }

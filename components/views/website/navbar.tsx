@@ -1,55 +1,56 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
-import { Disclosure } from "@headlessui/react";
+import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
+import { LayoutDashboard, LogOut, Menu, Search, UserPlus } from "lucide-react";
 
-import { AuthModal } from "@/components/ui/custom/modals/auth-modal";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { AvatarImage, AvatarFallback, Avatar } from "@/components/ui/avatar";
 import { useToast } from "@/components/ui/use-toast";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { MenuIcon } from "@/components/ui/custom/svgs/menu-icon";
+import { Separator } from "@/components/ui/separator";
 import { AvatarComp } from "@/components/ui/custom/avatar-comp";
 
 import Logo from "@/public/logos/logo.png";
-import MagnifyingGlassDark from "@/public/icons/magnifying-glass-dark.png";
 
 import { getPropertyByReference } from "@/services/client/properties-service";
-import { StyledLink } from "@/components/ui/custom/styled-link";
 import { createClient } from "@/lib/supabase/client";
-
 import { cn } from "@/lib/utils";
 
-const navigation = [
-  { name: "Vous êtes propriétaire ?", href: "#", current: false },
-  { name: "Nous contacter", href: "#", current: false },
+const NAV_LINKS = [
+  { name: "Logements", href: "/appartements" },
+  { name: "Gestion locative", href: "/gestion-locative" },
+  { name: "Blog", href: "/blog" },
+  { name: "À propos", href: "/a-propos" },
 ];
 
 export function Navbar({ fullWidth = false, userProfile }) {
   const supabase = createClient();
   const router = useRouter();
+  const pathname = usePathname();
   const { toast } = useToast();
 
   const [searchQuery, setSearchQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  async function handleSearchSubmit(e) {
+  async function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
 
     const referenceNumber = searchQuery.match(/\d+/)?.[0];
-    // console.log("handleSearchSubmit -> referenceNumber", referenceNumber);
+    if (!referenceNumber) {
+      router.push("/appartements");
+      return;
+    }
 
     const result = await getPropertyByReference(referenceNumber);
 
-    if (result.length > 0) {
+    if (result?.length > 0) {
       router.push(`/appartements/${result[0].webpage_slug}`);
     } else {
-      console.log("Property not found");
       toast({
-        title: "Aucune propriété trouvée",
+        title: "Aucun logement trouvé pour cette référence",
         variant: "pink",
       });
     }
@@ -57,138 +58,152 @@ export function Navbar({ fullWidth = false, userProfile }) {
 
   async function handleLogout() {
     await supabase.auth.signOut();
-    window.location.reload();
+    window.location.href = "/";
   }
 
+  const dashboardHref =
+    userProfile?.last_active_dashboard === "owner" ? "/user/owner" : "/user/tenant";
+  const initials =
+    userProfile?.first_name?.charAt(0) && userProfile?.last_name?.charAt(0)
+      ? `${userProfile.first_name.charAt(0)}${userProfile.last_name.charAt(0)}`
+      : "DK";
+
   return (
-    <>
-      <Disclosure as="nav" className="fixed top-0 z-50 h-header w-full bg-white drop-shadow-sm">
-        {({ open }) => (
-          <>
-            <div className={`mx-auto px-2 ${fullWidth ? "w-full px-10 sm:px-5" : "max-w-7xl px-5 2xl:px-0"}`}>
-              <div className="relative flex h-16 items-center justify-between">
-                <div className="flex flex-1 items-stretch justify-start">
-                  <div className="flex flex-shrink-0 items-center">
-                    <Link href="/" className="flex h-8 shrink-0 items-center">
-                      <Image src={Logo} alt="Logo DreamKeys" className="w-52" />
-                    </Link>
-                  </div>
-                </div>
-                <div className="absolute inset-y-0 right-0 flex items-center pr-0 sm:static sm:inset-auto sm:ml-6">
-                  <div className="flex items-center space-x-4">
-                    <div className="relative">
-                      <Image
-                        src={MagnifyingGlassDark}
-                        alt="Magnifying glass icon"
-                        className="absolute right-4 top-1/2 z-50 h-4 w-4 -translate-y-1/2"
-                      />
-                      <form onSubmit={handleSearchSubmit}>
-                        <Input
-                          placeholder="Reference"
-                          className="hidden rounded-full border-[1px] border-borderGreyDK focus:border-pinkDK focus-visible:ring-pinkDK/20 focus-visible:ring-offset-0 md:block"
-                          onChange={(e) => setSearchQuery(e.target.value)}
-                        />
-                      </form>
-                    </div>
-                    {/* <Button
-                      className={cn(
-                        'hidden whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:block',
-                      )}
-                      onClick={() => router.push('/gestion-locative')}
-                    >
-                      Proposer mon logement
-                    </Button> */}
-                    <StyledLink
-                      href="/gestion-locative"
-                      className={cn(
-                        "hidden h-10 whitespace-nowrap rounded-full bg-pinkDK px-4 py-2 text-sm font-semibold text-white hover:bg-pinkDK hover:text-white sm:flex",
-                      )}
-                      name="Proposer mon logement"
-                    />
+    <nav
+      aria-label="Navigation principale"
+      className="fixed top-0 z-50 h-header w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-md"
+    >
+      <div
+        className={cn(
+          "mx-auto flex h-16 items-center justify-between gap-4",
+          fullWidth ? "w-full px-4 sm:px-6" : "max-w-7xl px-4 sm:px-6 lg:px-8",
+        )}
+      >
+        <div className="flex items-center gap-8">
+          <Link href="/" className="flex shrink-0 items-center transition-opacity hover:opacity-90">
+            <Image src={Logo} alt="Logo DreamKeys" className="h-auto w-36 sm:w-44" priority />
+          </Link>
 
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <div className="flex cursor-pointer items-center justify-between gap-2 rounded-full border-[1px] border-borderGreyDK bg-white p-1 transition-all duration-75 hover:shadow-md">
-                          <MenuIcon className="text-darkBlueDk mx-2 h-4 w-4" />
-                          <AvatarComp
-                            classnames="h-8 w-8 text-white text-xs"
-                            avatarFallbackClassnames="bg-pinkDK"
-                            initials={`${userProfile && userProfile?.first_name?.charAt(0) && userProfile?.last_name?.charAt(0) ? userProfile?.first_name?.charAt(0) + userProfile?.last_name?.charAt(0) : "U"}`}
-                          />
-                        </div>
-                      </PopoverTrigger>
-                      <PopoverContent
-                        // className="rounded-md shadow-lg ring-1 ring-black ring-opacity-5 p-0 bg-white border-0"
-                        className="rounded-md bg-white p-0 shadow-lg"
-                        align="end"
-                      >
-                        <div className="py-1">
-                          {userProfile ? (
-                            <>
-                              <Link
-                                className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 "
-                                // TODO: there is more scenarios
-                                href={`${userProfile?.last_active_dashboard === "owner" ? "/user/owner" : "/user/tenant"}`}
-                                role="menuitem"
-                              >
-                                Voir mon profil
-                              </Link>
-                              <button
-                                className="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                                role="menuitem"
-                                onClick={handleLogout}
-                              >
-                                <p>Deconnexion</p>
-                              </button>
-                            </>
-                          ) : (
-                            <>
-                              <Link
-                                className="inline-block w-full justify-start rounded-none border-0 bg-white px-4 py-2 text-start text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900"
-                                href="/sign-in"
-                              >
-                                Connexion
-                              </Link>
-                              <Link
-                                className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 sm:hidden"
-                                href="#"
-                                role="menuitem"
-                              >
-                                Confier mon logement à DreamKeys
-                              </Link>
-                            </>
-                          )}
-                        </div>
-                      </PopoverContent>
-                    </Popover>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div className="hidden items-center gap-1 lg:flex">
+            {NAV_LINKS.map((item) => {
+              const isActive = pathname === item.href || pathname?.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={cn(
+                    "rounded-full px-3.5 py-2 text-sm font-medium transition-colors",
+                    isActive
+                      ? "bg-slate-100 text-darkBlueDK"
+                      : "text-slate-600 hover:bg-slate-100/70 hover:text-darkBlueDK",
+                  )}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
 
-            <Disclosure.Panel className="sm:hidden">
-              <div className="space-y-1 border-t px-2 pb-3 pt-2">
-                {navigation.map((item) => (
-                  <Disclosure.Button
-                    key={item.name}
-                    as="a"
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <form onSubmit={handleSearchSubmit} className="relative hidden md:block">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Input
+              aria-label="Rechercher par référence"
+              placeholder="Réf. bien (ex : 1001)"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="h-9 w-44 rounded-full border-slate-200 bg-slate-50/80 pl-9 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white lg:w-52"
+            />
+          </form>
+
+          <Button
+            asChild
+            size="sm"
+            className="hidden h-9 rounded-full bg-pinkDK px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-pinkDK/90 sm:inline-flex"
+          >
+            <Link href="/gestion-locative">Proposer mon bien</Link>
+          </Button>
+
+          <Popover open={menuOpen} onOpenChange={setMenuOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                aria-label="Ouvrir le menu utilisateur"
+                className="flex items-center gap-2 rounded-full border border-slate-200 bg-white p-1 pl-2.5 shadow-sm transition hover:border-slate-300 hover:shadow"
+              >
+                <Menu className="h-4 w-4 text-slate-600" />
+                <AvatarComp
+                  classnames="h-7 w-7 text-white text-xs font-semibold"
+                  avatarFallbackClassnames="bg-darkBlueDK text-white"
+                  initials={initials}
+                />
+              </button>
+            </PopoverTrigger>
+            <PopoverContent className="w-60 rounded-xl border-slate-200 p-1.5 shadow-lg" align="end">
+              <div className="lg:hidden">
+                {NAV_LINKS.map((item) => (
+                  <Link
+                    key={item.href}
                     href={item.href}
-                    className={cn(
-                      item.current ? "bg-greenDK text-white" : "hover:bg-greenDK hover:text-white",
-                      "block rounded-md px-3 py-2 text-base font-medium",
-                    )}
-                    aria-current={item.current ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-darkBlueDK"
                   >
                     {item.name}
-                  </Disclosure.Button>
+                  </Link>
                 ))}
+                <Separator className="my-1.5" />
               </div>
-            </Disclosure.Panel>
-          </>
-        )}
-      </Disclosure>
-      {/* TODO: to delete if not needed. Samba */}
-      {/* {showModalSignInAccess && <AuthModal openModal={showModalSignInAccess} setOpenModal={setShowModalSignInAcces} />} */}
-    </>
+
+              {userProfile ? (
+                <div className="space-y-0.5">
+                  <div className="px-3 py-1.5">
+                    <p className="truncate text-sm font-semibold text-slate-900">
+                      {userProfile.first_name} {userProfile.last_name}
+                    </p>
+                    <p className="truncate text-xs text-slate-500">{userProfile.email}</p>
+                  </div>
+                  <Separator className="my-1" />
+                  <Link
+                    href={dashboardHref}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-darkBlueDK"
+                  >
+                    <LayoutDashboard className="h-4 w-4 text-slate-500" />
+                    <span>Mon espace</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium text-red-600 transition hover:bg-red-50"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    <span>Déconnexion</span>
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-0.5">
+                  <Link
+                    href="/sign-in"
+                    onClick={() => setMenuOpen(false)}
+                    className="block rounded-lg px-3 py-2 text-sm font-semibold text-darkBlueDK transition hover:bg-slate-100"
+                  >
+                    Connexion
+                  </Link>
+                  <Link
+                    href="/sign-up"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100"
+                  >
+                    <UserPlus className="h-4 w-4 text-slate-500" />
+                    <span>Créer un compte</span>
+                  </Link>
+                </div>
+              )}
+            </PopoverContent>
+          </Popover>
+        </div>
+      </div>
+    </nav>
   );
 }

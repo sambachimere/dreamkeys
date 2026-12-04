@@ -1,73 +1,88 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Dot } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
-import { cn } from "@/lib/utils";
-import { truncateSentence } from "@/lib/utils";
-import { AvatarImage, AvatarFallback, Avatar } from "@/components/ui/avatar";
-import { Card } from "@/components/ui/card";
-import { StyledLink } from "@/components/ui/custom/styled-link";
-import MagnifyingGlass from "@/public/icons/magnifying-glass.png";
+import { useMemo } from "react";
+
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Properties,
   getFeaturedProperties,
   getPublicPropertyPhotosFromStorage,
 } from "@/services/client/properties-service";
-import { useMemo } from "react";
 import { PropertyLiveVistorCount } from "@/components/views/appartments/appartment-details/property-live-vistor-count";
-import { useTranslation } from "react-i18next";
+import {
+  formatCurrency,
+  formatFurnished,
+  formatRoomLong,
+  getFirstPropertyPhotoUrl,
+} from "@/lib/formatters";
 
 export type SpotlightPropertiesProps = {
   featuredProperties: Properties["Row"][];
 };
+
 export function SpotlightProperties({ featuredProperties }: SpotlightPropertiesProps) {
-  const {
-    isLoading,
-    isError,
-    data: fetchedFeaturedProperties,
-  } = useQuery({
+  const { isLoading, data: fetchedFeaturedProperties } = useQuery({
     queryKey: ["featuredProperties"],
     queryFn: getFeaturedProperties,
     initialData: featuredProperties,
     staleTime: 0,
   });
 
-  if (isLoading) {
+  if (isLoading || !fetchedFeaturedProperties?.length) {
     return null;
   }
 
   return (
-    <div className="space-y-10 bg-lightGrayDK px-5 pt-10 md:pt-20">
-      <div className="mx-auto grid w-fit gap-5 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-        {fetchedFeaturedProperties.map((fetchedFeaturedProperty, index) => (
-          <Link
-            href={`/appartements/${fetchedFeaturedProperty.webpage_slug}`}
-            key={fetchedFeaturedProperty.property_id}
+    <section className="bg-slate-50/80 px-5 py-16 md:py-20">
+      <div className="mx-auto max-w-7xl space-y-10">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-wider text-pinkDK">Sélection en France</p>
+            <h2 className="mt-1 text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl md:text-4xl">
+              Nos logements à la une
+            </h2>
+          </div>
+          <Button
+            asChild
+            variant="outline"
+            className="rounded-full border-slate-300 bg-white px-5 font-semibold text-darkBlueDK hover:bg-slate-100"
           >
-            <SpotlightProperty property={fetchedFeaturedProperty} />
-          </Link>
-        ))}
+            <Link href="/appartements" className="inline-flex items-center gap-2">
+              <span>Voir tous les logements</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {fetchedFeaturedProperties.map((fetchedFeaturedProperty) => (
+            <Link
+              href={`/appartements/${fetchedFeaturedProperty.webpage_slug}`}
+              key={fetchedFeaturedProperty.property_id}
+              className="group block h-full"
+            >
+              <SpotlightProperty property={fetchedFeaturedProperty} />
+            </Link>
+          ))}
+        </div>
       </div>
-      <div className="flex items-center justify-center pb-5">
-        <StyledLink
-          href="/appartements"
-          className={cn(
-            "flex items-center gap-4 whitespace-nowrap rounded-full bg-blackDK px-6 py-3 text-center text-lg font-medium text-white hover:bg-blackDK hover:text-white lg:text-xl",
-          )}
-          name="Découvrir nos logements"
-        >
-          <Image src={MagnifyingGlass} alt="Magnifying glass icon" className="h-5 w-5 md:h-6 md:w-6 " />
-        </StyledLink>
-      </div>
-    </div>
+    </section>
   );
 }
 
 type SpotlightPropertyProps = {
   property: Properties["Row"];
 };
+
 function SpotlightProperty({ property }: SpotlightPropertyProps) {
-  const { t } = useTranslation();
+  const fallbackPhoto = useMemo(
+    () => getFirstPropertyPhotoUrl(property.property_photos),
+    [property.property_photos],
+  );
 
   const { data: fetchedSpotlightPropertyFilePhotos } = useQuery({
     queryKey: ["spotlightPropertyFilePhotos", property.property_id],
@@ -76,66 +91,74 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
   });
 
   const coverImageUrl = useMemo(() => {
-    return fetchedSpotlightPropertyFilePhotos[0]?.url || "/images/propriety-creation-in-progress.webp"; // Placeholder image URL
-  }, [fetchedSpotlightPropertyFilePhotos]);
+    return fetchedSpotlightPropertyFilePhotos?.[0]?.url || fallbackPhoto;
+  }, [fetchedSpotlightPropertyFilePhotos, fallbackPhoto]);
+
+  const cityLabel = useMemo(() => {
+    const parts = (property.address || "").split(",");
+    return parts[parts.length - 1]?.trim() || property.address;
+  }, [property.address]);
 
   return (
-    <div className="flex flex-col items-center">
-      <PropertyLiveVistorCount
-        property={property}
-        suffixMessage="visiteurs en ce moment"
-        suffixMessageClassName="font-light text-pinkDK"
-        countClassName="font-bold text-pinkDK"
-      />
-
-      <Card className="group relative mt-4">
-        <div
-          className={cn(
-            "absolute left-3 top-3 z-30 mb-3 inline-block rounded-sm bg-[#C7F7EC] px-2 py-1 text-[12px] font-medium text-greenDK",
-          )}
-        >
-          À la une
+    <Card className="flex h-full flex-col overflow-hidden rounded-2xl border-slate-200/80 bg-white shadow-sm transition-all duration-200 group-hover:-translate-y-1 group-hover:shadow-lg">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
+        <Image
+          alt={property.webpage_title || property.address}
+          src={coverImageUrl}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          priority
+        />
+        <div className="absolute left-3 top-3 flex items-center gap-2">
+          <Badge className="rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-darkBlueDK shadow-sm hover:bg-white">
+            {property.is_rented ? "Loué" : "À la une"}
+          </Badge>
+          <Badge
+            variant="secondary"
+            className="rounded-full bg-darkBlueDK/85 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm hover:bg-darkBlueDK/85"
+          >
+            {formatFurnished(property.furnished)}
+          </Badge>
         </div>
+      </div>
 
-        <div className="relative">
-          <Image
-            alt={`${property.address} property cover image`}
-            className="rounded-t-lg"
-            height="200"
-            src={coverImageUrl}
-            style={{
-              aspectRatio: "300/200",
-              objectFit: "cover",
-            }}
-            width="300"
-            priority
-          />
-
-          <Avatar className="absolute -bottom-6 left-1/2 -translate-x-1/2">
-            <AvatarImage alt="Profile picture" src="/images/stephanie.webp" className="object-cover" />
-            <AvatarFallback>U</AvatarFallback>
-          </Avatar>
-        </div>
-
-        <div className="mt-5 flex flex-col items-center justify-center gap-1 p-4 text-base">
-          <div className="flex items-center text-black">
-            <p className="font-semibold">
-              <span className="">{property.number_of_rooms}</span> pièces
-            </p>
-            <Dot className="w-5 text-pinkDK" />
-            <p className="font-semibold">
-              <span className="">{property.surface}</span>
-              m²
-            </p>
-            <Dot className="w-5 text-pinkDK" />
-            <p className="font-semibold">
-              <span className="">{t(property.furnished)}</span>
-            </p>
+      <CardContent className="flex flex-1 flex-col justify-between gap-4 p-5">
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2 text-xs font-medium text-slate-500">
+            <span className="inline-flex items-center gap-1 truncate">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-pinkDK" />
+              <span className="truncate">{cityLabel}</span>
+            </span>
+            <span className="shrink-0">
+              {formatRoomLong(property.number_of_rooms)} · {property.surface} m²
+            </span>
           </div>
-          <div className="white text-center text-gray-400">{truncateSentence(property.address, 30)}</div>
-          <div className="text-2xl font-bold text-darkGrayDK group-hover:text-pinkDK">{property.rent}€ cc</div>
+
+          <h3 className="line-clamp-2 text-base font-bold leading-snug text-darkBlueDK transition-colors group-hover:text-pinkDK">
+            {property.webpage_title || property.address}
+          </h3>
         </div>
-      </Card>
-    </div>
+
+        <div className="flex items-end justify-between border-t border-slate-100 pt-3">
+          <div>
+            <p className="text-xl font-bold tracking-tight text-darkBlueDK">
+              {formatCurrency(property.rent)}
+              <span className="text-xs font-normal text-slate-500"> / mois HC</span>
+            </p>
+            {property.charges ? (
+              <p className="text-xs text-slate-500">+ {formatCurrency(property.charges)} de charges</p>
+            ) : null}
+          </div>
+          <PropertyLiveVistorCount
+            property={property}
+            className="px-0 text-xs"
+            suffixMessage="en ligne"
+            suffixMessageClassName="font-medium text-slate-500"
+            countClassName="font-semibold text-pinkDK"
+          />
+        </div>
+      </CardContent>
+    </Card>
   );
 }

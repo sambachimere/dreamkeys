@@ -32,7 +32,7 @@ export function SellsSpeech({}: SellsSpeechProps) {
           />
           <BenefitCard
             logo={Clock}
-            title="Qualitée assurée"
+            title="Qualité assurée"
             description="Chaque logement Dreamkeys est minutieusement contrôlé par nos agents pour s'assurer qu'il correspond parfaitement aux visuels présentées."
           />
         </div>

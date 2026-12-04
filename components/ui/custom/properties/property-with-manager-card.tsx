@@ -1,71 +1,79 @@
 'use client';
 
 import Image from 'next/image';
+import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Dot } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 
-import { AvatarImage, AvatarFallback, Avatar } from '@/components/ui/avatar';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import { getPublicPropertyPhotosFromStorage } from '@/services/client/properties-service';
-
-import { truncateSentence } from '@/lib/utils';
+import {
+  formatCurrency,
+  formatFurnished,
+  formatRoomLong,
+  getFirstPropertyPhotoUrl,
+} from '@/lib/formatters';
 
 export function PropertyWithManagerCard({ property }) {
-  const {
-    isLoading,
-    isError,
-    data: fetchedSpotlightPropertyFilePhotos,
-  } = useQuery({
-    queryKey: ['spotlightPropertyFilePhotos'],
+  const fallbackPhoto = useMemo(
+    () => getFirstPropertyPhotoUrl(property?.property_photos),
+    [property?.property_photos],
+  );
+
+  const { data: fetchedPropertyPhotos } = useQuery({
+    queryKey: ['ownerPropertyCardPhotos', property?.property_id],
     queryFn: () => getPublicPropertyPhotosFromStorage(property?.property_id),
+    enabled: Boolean(property?.property_id),
     initialData: [],
   });
 
-  const coverImageUrl = fetchedSpotlightPropertyFilePhotos[1]?.url || ''; // Placeholder image URL
+  const coverImageUrl = fetchedPropertyPhotos?.[0]?.url || fallbackPhoto;
 
   return (
-    <Card className="border-blackDK relative border">
-      <div className="text-greenDK absolute left-3 top-3 z-30 mb-3 inline-block rounded-sm bg-[#C7F7EC] px-2 py-1 text-[12px] font-medium">
-        À la une
-      </div>
-
-      <div className="relative">
+    <Card className="group flex h-full flex-col overflow-hidden rounded-2xl border-slate-200/80 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100">
         <Image
-          alt={`${property.address} property cover image`}
-          className="h-40 rounded-t-lg"
-          height="200"
+          alt={property.webpage_title || property.address}
           src={coverImageUrl}
-          style={{
-            aspectRatio: '300/200',
-            objectFit: 'cover',
-          }}
-          width="300"
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+          className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        <Avatar className="absolute -bottom-6 left-1/2 -translate-x-1/2">
-          <AvatarImage
-            alt="Profile picture"
-            src="/images/stephanie.webp"
-            className="object-cover"
-          />
-          <AvatarFallback>U</AvatarFallback>
-        </Avatar>
+        <div className="absolute left-3 top-3 flex items-center gap-1.5">
+          <Badge
+            className={
+              property.is_rented
+                ? 'rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-semibold text-white hover:bg-emerald-600'
+                : 'rounded-full bg-white/95 px-2.5 py-0.5 text-xs font-semibold text-darkBlueDK shadow-sm hover:bg-white'
+            }
+          >
+            {property.is_rented ? 'Loué' : 'En recherche'}
+          </Badge>
+        </div>
       </div>
 
-      <div className="mt-5 flex flex-col items-center justify-center gap-1 p-4">
-        <div className="text-md flex items-center text-gray-500">
-          <span>{property.number_of_rooms} pièces</span>
-          <Dot className="w-5" />
-          <span>{property.surface}m²</span>
-          <Dot className="w-5" />
-          <span>{property.furnished}</span>
+      <CardContent className="flex flex-1 flex-col justify-between gap-3 p-4">
+        <div className="space-y-1.5">
+          <p className="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-pinkDK" />
+            <span className="truncate">{property.address}</span>
+          </p>
+          <p className="text-xs font-medium text-slate-600">
+            {formatRoomLong(property.number_of_rooms)} · {property.surface} m² · {formatFurnished(property.furnished)}
+          </p>
         </div>
-        <div className="text-md white text-grayDK text-center">
-          {truncateSentence(property.address, 25)}
+
+        <div className="flex items-baseline justify-between border-t border-slate-100 pt-2.5">
+          <span className="text-lg font-bold tracking-tight text-emerald-700">
+            {formatCurrency(property.rent)}
+            <span className="text-xs font-normal text-slate-500"> / mois</span>
+          </span>
+          {property.charges ? (
+            <span className="text-xs text-slate-400">+{formatCurrency(property.charges)} ch.</span>
+          ) : null}
         </div>
-        <div className="text-xl font-bold text-[#04A357]">
-          {property.rent}€ cc
-        </div>
-      </div>
+      </CardContent>
     </Card>
   );
 }

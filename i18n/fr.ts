@@ -139,5 +139,5 @@ export default {
   _PROPERTY_ASSETS_parking: "Parking",
   _PROPERTY_ASSETS_pmrAccessibility: "Accès handicapé",
   _PROPERTY_ASSETS_seaView: "Vue sur la mer",
-  _PROPERTY_ASSETS_waterHeating: "Chaffage eau",
+  _PROPERTY_ASSETS_waterHeating: "Chauffe-eau",
 };

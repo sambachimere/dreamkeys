@@ -286,11 +286,66 @@ export function Appartement({
   }
 
   const firstMonthTotal = (propertyGeneralFeatures?.rental_fees || 0) + (property.rent || 0);
+  const nearbyTransports = (
+    Array.isArray(property.nearby_transports) ? property.nearby_transports : []
+  ) as Array<{
+    type?: string | null;
+    train_type?: string | null;
+    line?: string | null;
+    station?: string | null;
+    distance?: number | null;
+  }>;
+  const energyLetter = (property.energy_expenses as any)?.consumption?.letter;
+  const furnishedLabel =
+    property.furnished === "FURNISHED"
+      ? "Meublé"
+      : property.furnished === "PARTIALLY_FURNISHED"
+        ? "Semi-meublé"
+        : "Non meublé";
+  const roomLabel = property.number_of_rooms === "1" ? "Studio" : `T${property.number_of_rooms}`;
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-5 sm:px-6 2xl:px-0">
-      <header className="mb-5">
-        <h1 className="mb-2 text-xl font-bold text-black lg:text-3xl">{property?.webpage_title}</h1>
+    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <nav aria-label="Fil d'Ariane" className="mb-4 flex items-center gap-2 text-xs font-medium text-slate-500">
+        <Link href="/" className="transition-colors hover:text-darkBlueDK">
+          Accueil
+        </Link>
+        <span>/</span>
+        <Link href="/appartements" className="transition-colors hover:text-darkBlueDK">
+          Logements
+        </Link>
+        <span>/</span>
+        <span className="truncate text-slate-800">{property.address}</span>
+      </nav>
+
+      <header className="mb-6 space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-darkBlueDK">
+            {roomLabel}
+          </span>
+          <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-darkBlueDK">
+            {property.surface} m²
+          </span>
+          <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-darkBlueDK">
+            {furnishedLabel}
+          </span>
+          {property.floor ? (
+            <span className="inline-flex items-center rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-darkBlueDK">
+              {property.floor}
+            </span>
+          ) : null}
+          {energyLetter ? (
+            <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              DPE {energyLetter}
+            </span>
+          ) : null}
+          <span className="ml-auto text-xs font-medium text-slate-400">Réf. DK-{property.reference}</span>
+        </div>
+
+        <h1 className="text-2xl font-bold tracking-tight text-darkBlueDK sm:text-3xl lg:text-4xl">
+          {property?.webpage_title || property.address}
+        </h1>
+        <p className="text-sm text-slate-600">{property.address}</p>
       </header>
 
       <div className="flex flex-col gap-8">
@@ -299,139 +354,167 @@ export function Appartement({
         <PropertyCharacteristics property={property} />
       </div>
 
-      <div className="property-details flex gap-10 py-5 sm:py-10 2xl:px-0">
-        <div className="w-full">
-          <div className="description-mobile mb-8 h-fit flex-col lg:hidden">
-            {!isPropertyOccupied ? (
-              <Card className="mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">
-                <div className="w-10">
-                  <ClockIcon className="h-10 w-10 text-pinkDK" />
-                </div>
-                <div className="flex w-full flex-col">
-                  <p className="mb-1 text-xl font-bold">3 jours restants</p>
-                  <p className="text-xs">Ce propriétaire va bientôt sélectionner son futur locataire.</p>
-                </div>
-              </Card>
-            ) : null}
-
-            <Card className="mb-6 rounded-2xl p-5 shadow-shadowCardDK">
-              <div className="mb-5 flex flex-col pl-1 text-black">
-                <p className="ml-4 text-lg font-bold">{property.rent || "N/A"}€ cc / mois</p>
-                {!isPropertyOccupied ? (
-                  <div className="flex items-center">
-                    <span className="mr-2 h-2 w-2 rounded-full bg-greenDK shadow-[0px_0px_4px_1px_#50FB94]"></span>
-                    <p className="text-sm">{formatAvailability(property.availability)}</p>
-                  </div>
+      <div className="property-details flex flex-col gap-10 py-8 lg:flex-row lg:items-start">
+        <div className="min-w-0 flex-1 space-y-8">
+          <div className="description-mobile lg:hidden">
+            <Card className="rounded-2xl border-slate-200/90 p-5 shadow-sm">
+              <div className="mb-5 space-y-1 text-darkBlueDK">
+                <p className="text-2xl font-bold tracking-tight">
+                  {property.rent ? property.rent.toLocaleString("fr-FR") : "N/A"} €
+                  <span className="text-sm font-normal text-slate-500"> / mois HC</span>
+                </p>
+                {property.charges ? (
+                  <p className="text-xs text-slate-500">
+                    + {property.charges.toLocaleString("fr-FR")} € de charges ({((property.rent || 0) + property.charges).toLocaleString("fr-FR")} € CC)
+                  </p>
                 ) : null}
+                <div className="flex items-center pt-1">
+                  {isPropertyOccupied ? (
+                    <>
+                      <span className="mr-2 h-2 w-2 rounded-full bg-pinkDK"></span>
+                      <p className="text-xs font-medium text-slate-700">Location en cours</p>
+                    </>
+                  ) : (
+                    <>
+                      <span className="mr-2 h-2 w-2 rounded-full bg-greenDK"></span>
+                      <p className="text-xs font-medium text-emerald-700">{formatAvailability(property.availability)}</p>
+                    </>
+                  )}
+                </div>
               </div>
 
               <div className="mb-5 flex flex-col justify-center gap-2">
                 <_ApplicationButton />
               </div>
 
-              <div className="mb-4 flex flex-col gap-2 pl-1">
+              <div className="mb-4 space-y-2 border-t border-slate-100 pt-4 text-sm">
                 <div className="flex justify-between">
-                  <p className="text-sm font-semibold underline">Dépôt de garantie</p>
-                  <p className="text-sm">{propertyGeneralFeatures?.security_deposit || "N/A"}€</p>
+                  <span className="text-slate-600">Dépôt de garantie</span>
+                  <span className="font-semibold text-darkBlueDK">
+                    {propertyGeneralFeatures?.security_deposit
+                      ? `${propertyGeneralFeatures.security_deposit.toLocaleString("fr-FR")} €`
+                      : "N/A"}
+                  </span>
                 </div>
                 <div className="flex justify-between">
-                  <p className="text-sm font-semibold underline">Honoraires de location</p>
-                  <p className="text-sm">{propertyGeneralFeatures?.rental_fees || "N/A"}€</p>
+                  <span className="text-slate-600">Honoraires de location (ALUR)</span>
+                  <span className="font-semibold text-darkBlueDK">
+                    {propertyGeneralFeatures?.rental_fees
+                      ? `${propertyGeneralFeatures.rental_fees.toLocaleString("fr-FR")} €`
+                      : "N/A"}
+                  </span>
                 </div>
                 <div className="flex justify-between">
-                  <p className="text-sm font-semibold underline">Loyer mensuel</p>
-                  <p className="text-sm">{property.rent || "N/A"}€</p>
+                  <span className="text-slate-600">Loyer mensuel HC</span>
+                  <span className="font-semibold text-darkBlueDK">
+                    {property.rent ? `${property.rent.toLocaleString("fr-FR")} €` : "N/A"}
+                  </span>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2">
-                <p className="pl-1 text-xl font-bold">Total</p>
-
-                <div className="flex gap-2">
-                  <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
-                    <p className="mb-2 text-sm font-semibold">Premier mois</p>
-                    <p className="text-lg font-bold">{firstMonthTotal || "N/A"}€</p>
-                  </div>
-                  <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
-                    <p className="mb-2 text-sm font-semibold">Les mois suivants</p>
-                    <p className="text-lg font-bold">{property.rent || "N/A"}€</p>
-                  </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl bg-slate-50 p-3 text-center">
+                  <p className="text-xs font-medium text-slate-500">Premier mois</p>
+                  <p className="mt-1 text-base font-bold text-darkBlueDK">
+                    {firstMonthTotal ? `${firstMonthTotal.toLocaleString("fr-FR")} €` : "N/A"}
+                  </p>
+                </div>
+                <div className="rounded-xl bg-slate-50 p-3 text-center">
+                  <p className="text-xs font-medium text-slate-500">Mois suivants</p>
+                  <p className="mt-1 text-base font-bold text-darkBlueDK">
+                    {property.rent ? `${property.rent.toLocaleString("fr-FR")} €` : "N/A"}
+                  </p>
                 </div>
               </div>
-
-              {!isPropertyOccupied ? (
-                <>
-                  <Separator className="mb-3 mt-5" />
-                  <div className="flex flex-col text-center">
-                    <p className="mb-2 text-xl font-bold">
-                      <span className="text-pinkDK">3</span> jours restants
-                    </p>
-                    <p className="text-sm">Ce logement ne sera bientôt plus disponible</p>
-                  </div>
-                </>
-              ) : null}
             </Card>
           </div>
 
-          <div>
-            <h3 className="mb-5 ml-8 text-xl font-bold text-black">
-              Description <span className="text-sm font-normal text-gray-400">· Réf. DK-{property.reference}</span>
-            </h3>
-
+          <section className="space-y-3">
+            <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">À propos de ce logement</h2>
             {property?.webpage_description ? (
-              <p className="leading-relaxed text-gray-700 text-sm lg:text-base">{property.webpage_description}</p>
+              <p className="text-sm leading-relaxed text-slate-700 lg:text-base">{property.webpage_description}</p>
             ) : (
-              <p className="ml-8 text-sm text-gray-500 lg:text-base">Description à venir</p>
+              <p className="text-sm text-slate-500 lg:text-base">Description à venir</p>
             )}
-          </div>
+          </section>
 
-          <Separator className="my-5" />
+          <Separator />
 
-          <div>
+          <section>
             <PropertyAssetsList property={property} />
-          </div>
+          </section>
 
-          <Separator className="my-5" />
-
-          <div>
-            <PropertyFeeDetails property={property} />
-          </div>
-
-          <Separator className="my-5" />
-
-          <div>
-            <h3 className="mb-5 ml-8 text-xl font-bold text-black">Dépenses énergétiques</h3>
-            <PropertyEnergyCosts property={property} />
-          </div>
-        </div>
-
-        <div className="description-desktop sticky top-20 z-20 hidden h-fit min-w-[350px] flex-col lg:flex">
-          {!isPropertyOccupied ? (
-            <Card className="z-20 mb-4 flex items-center gap-8 rounded-2xl py-4 pl-8 pr-4 shadow-shadowCardDK">
-              <div className="w-10">
-                <ClockIcon className="h-10 w-10 text-pinkDK" />
-              </div>
-
-              <div className="flex w-full flex-col">
-                <p className="mb-1 text-xl font-bold">3 jours restants</p>
-                <p className="text-xs">Ce propriétaire va bientôt sélectionner son futur locataire.</p>
-              </div>
-            </Card>
+          {nearbyTransports.length > 0 ? (
+            <>
+              <Separator />
+              <section className="space-y-4">
+                <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">Transports à proximité</h2>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {nearbyTransports.map((transport, idx) => (
+                    <div
+                      key={`${transport.station}-${idx}`}
+                      className="flex items-center justify-between rounded-xl border border-slate-200/80 bg-slate-50/70 px-4 py-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-darkBlueDK px-2 text-xs font-bold text-white">
+                          {transport.line || transport.train_type || "T"}
+                        </span>
+                        <div>
+                          <p className="text-sm font-semibold text-darkBlueDK">{transport.station}</p>
+                          <p className="text-xs text-slate-500">{transport.train_type || transport.type}</p>
+                        </div>
+                      </div>
+                      {transport.distance ? (
+                        <span className="text-xs font-medium text-slate-500">
+                          {transport.distance} m · {Math.max(1, Math.round(transport.distance / 80))} min
+                        </span>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </>
           ) : null}
 
-          <Card className="z-20 mb-6 rounded-2xl p-5 shadow-shadowCardDK">
-            <div className="mb-5 flex flex-col pl-1 text-black">
-              <p className="ml-4 text-lg font-bold">{property.rent || "N/A"}€ cc / mois</p>
-              <div className="flex items-center">
+          <Separator />
+
+          <section>
+            <PropertyFeeDetails property={property} />
+          </section>
+
+          <Separator />
+
+          <section className="space-y-4">
+            <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">Dépenses énergétiques</h2>
+            <PropertyEnergyCosts property={property} />
+          </section>
+        </div>
+
+        <aside className="description-desktop sticky top-24 z-20 hidden w-[360px] shrink-0 flex-col gap-4 lg:flex">
+          <Card className="rounded-2xl border-slate-200/90 bg-white p-6 shadow-md">
+            <div className="mb-5 space-y-1 text-darkBlueDK">
+              <p className="text-2xl font-bold tracking-tight">
+                {property.rent ? property.rent.toLocaleString("fr-FR") : "N/A"} €
+                <span className="text-sm font-normal text-slate-500"> / mois HC</span>
+              </p>
+              {property.charges ? (
+                <p className="text-xs text-slate-500">
+                  + {property.charges.toLocaleString("fr-FR")} € de charges · Total{" "}
+                  <span className="font-semibold text-slate-700">
+                    {((property.rent || 0) + property.charges).toLocaleString("fr-FR")} € CC
+                  </span>
+                </p>
+              ) : null}
+              <div className="flex items-center pt-1.5">
                 {isPropertyOccupied ? (
                   <>
-                    <span className="mr-2 h-2 w-2 rounded-full bg-pinkDK shadow-[0px_0px_4px_1px_#FF385D]"></span>
-                    <p className="text-sm">Location en cours</p>
+                    <span className="mr-2 h-2 w-2 rounded-full bg-pinkDK"></span>
+                    <p className="text-xs font-semibold text-slate-700">Location en cours</p>
                   </>
                 ) : (
                   <>
-                    <span className="mr-2 h-2 w-2 rounded-full bg-greenDK shadow-[0px_0px_4px_1px_#50FB94]"></span>
-                    <p className="text-sm">{formatAvailability(property.availability)}</p>
+                    <span className="mr-2 h-2 w-2 rounded-full bg-greenDK"></span>
+                    <p className="text-xs font-semibold text-emerald-700">{formatAvailability(property.availability)}</p>
                   </>
                 )}
               </div>
@@ -441,76 +524,63 @@ export function Appartement({
               <_ApplicationButton />
             </div>
 
-            <div className="mb-4 flex flex-col gap-2 pl-1">
+            <div className="mb-4 space-y-2.5 border-t border-slate-100 pt-4 text-sm">
               <div className="flex justify-between">
-                <p className="text-sm font-semibold underline">Dépôt de garantie</p>
-                <p className="text-sm">{propertyGeneralFeatures?.security_deposit || "N/A"}€</p>
+                <span className="text-slate-600">Dépôt de garantie</span>
+                <span className="font-semibold text-darkBlueDK">
+                  {propertyGeneralFeatures?.security_deposit
+                    ? `${propertyGeneralFeatures.security_deposit.toLocaleString("fr-FR")} €`
+                    : "N/A"}
+                </span>
               </div>
               <div className="flex justify-between">
-                <p className="text-sm font-semibold underline">Honoraires de location</p>
-                <p className="text-sm">{propertyGeneralFeatures?.rental_fees || "N/A"}€</p>
+                <span className="text-slate-600">Honoraires de location</span>
+                <span className="font-semibold text-darkBlueDK">
+                  {propertyGeneralFeatures?.rental_fees
+                    ? `${propertyGeneralFeatures.rental_fees.toLocaleString("fr-FR")} €`
+                    : "N/A"}
+                </span>
               </div>
               <div className="flex justify-between">
-                <p className="text-sm font-semibold underline">Loyer mensuel</p>
-                <p className="text-sm">{property.rent || "N/A"}€</p>
+                <span className="text-slate-600">Loyer mensuel HC</span>
+                <span className="font-semibold text-darkBlueDK">
+                  {property.rent ? `${property.rent.toLocaleString("fr-FR")} €` : "N/A"}
+                </span>
               </div>
             </div>
 
-            <div className="flex flex-col gap-2">
-              <p className="pl-1 text-xl font-bold">Total</p>
-
-              <div className="flex gap-2">
-                <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
-                  <p className="mb-2 text-sm font-semibold">Premier mois</p>
-                  <p className="text-lg font-bold">{firstMonthTotal || "N/A"}€</p>
-                </div>
-                <div className="flex w-full flex-col items-center justify-center rounded-lg bg-lightGrayDK px-2 py-4 text-center">
-                  <p className="mb-2 text-sm font-semibold">Les mois suivants</p>
-                  <p className="text-lg font-bold">{property.rent || "N/A"}€</p>
-                </div>
-              </div>
-            </div>
-
-            {!isPropertyOccupied ? (
-              <>
-                <Separator className="mb-3 mt-5" />
-                <div className="flex flex-col text-center">
-                  <p className="mb-2 text-xl font-bold">
-                    <span className="text-pinkDK">3</span> jours restants
+            <div className="space-y-2 border-t border-slate-100 pt-4">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Estimation locataire</p>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl bg-slate-50 p-3 text-center">
+                  <p className="text-xs font-medium text-slate-500">Premier mois</p>
+                  <p className="mt-1 text-base font-bold text-darkBlueDK">
+                    {firstMonthTotal ? `${firstMonthTotal.toLocaleString("fr-FR")} €` : "N/A"}
                   </p>
-                  <p className="text-sm">Ce logement ne sera bientôt plus disponible</p>
                 </div>
-              </>
-            ) : null}
-          </Card>
-
-          {/* TODO */}
-          {/* <div className="z-20 flex flex-col ">
-            <div className="mb-4 flex items-center gap-3 px-2">
-              <Avatar>
-                <AvatarImage src="https://github.com/shadcn.png" />
-                <AvatarFallback>CN</AvatarFallback>
-              </Avatar>
-              <div className="text-black">
-                <p className="text-sm font-bold lg:text-base">Ce logement est présenté par Paul</p>
+                <div className="rounded-xl bg-slate-50 p-3 text-center">
+                  <p className="text-xs font-medium text-slate-500">Mois suivants</p>
+                  <p className="mt-1 text-base font-bold text-darkBlueDK">
+                    {property.rent ? `${property.rent.toLocaleString("fr-FR")} €` : "N/A"}
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div className="mb-2 flex flex-col px-2 text-xs">
-              <p>Paul est actuellement en ligne.</p>
-              <p>Commencez la discussion si vous avez la moindre question.</p>
+            <div className="mt-4 flex items-start gap-2.5 rounded-xl bg-slate-50 p-3 text-xs text-slate-600">
+              <ClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-pinkDK" />
+              <p>
+                Logement vérifié par DreamKeys. Réponse rapide sous 24 à 48 h ouvrées après dépôt de votre dossier
+                complet.
+              </p>
             </div>
-
-            <button className="rounded-md bg-gray-800 p-3 font-bold text-white" onClick={() => {}}>
-              Discuter avec Paul
-            </button>
-          </div> */}
-        </div>
+          </Card>
+        </aside>
       </div>
 
-      <div className="property-location mb-8">
-        <p className="mb-4 text-xl font-bold text-black">Où se situe le logement</p>
-        <p className="mb-4 text-sm">{property.address}</p>
+      <section className="property-location mb-10 space-y-3">
+        <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">Où se situe le logement</h2>
+        <p className="text-sm text-slate-600">{property.address}</p>
 
         <PropertyMapLocation
           property={property}
@@ -520,32 +590,23 @@ export function Appartement({
             }
           }}
         />
-      </div>
+      </section>
 
       {nearbyProperties.length > 0 ? (
-        <div className="property-location">
-          <p className="mb-2 text-xl font-bold text-black">Nos autres logements à proximité de {property.address}</p>
+        <section className="property-location mb-10 space-y-4">
+          <h2 className="text-xl font-bold tracking-tight text-darkBlueDK">
+            Autres logements à proximité de {property.address}
+          </h2>
 
-          <div className="flex flex-wrap items-center justify-center gap-8 lg:justify-start">
-            {nearbyProperties.map((property) => (
-              <PropertySmallCard key={`PropertySmallCard-${property.property_id}`} property={property} />
+          <div className="flex flex-wrap items-center justify-center gap-6 lg:justify-start">
+            {nearbyProperties.map((nearby) => (
+              <PropertySmallCard key={`PropertySmallCard-${nearby.property_id}`} property={nearby} />
             ))}
           </div>
-        </div>
+        </section>
       ) : null}
 
-      {/* FOOTER START */}
-      {/* <div className="mobile-footer fixed bottom-0 left-0 z-30 flex h-20 w-full items-center justify-between border-t bg-white p-5 lg:hidden">
-        <button className="rounded-full border border-pinkDK px-5 py-3 text-pinkDK" onClick={() => {}}>
-          Visite virtuelle
-        </button>
-        <button className="rounded-full bg-pinkDK px-5 py-3 text-white" onClick={() => setShowApplicationModal(true)}>
-          Candidater
-        </button>
-      </div> */}
-
       <AlternateFooter />
-      {/* FOOTER END */}
 
       <ApplicationModal
         showApplicationModal={showApplicationModal}

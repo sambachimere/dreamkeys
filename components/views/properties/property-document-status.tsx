@@ -147,7 +147,7 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
         ) : null}
         {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 ? (
           <p className="h-full border-l-2 border-red-500 pl-4 font-semibold">
-            <span className="mr-1 text-red-500">{documentStatusCounts[DocumentStatus.REJECTED]}</span>documents rejectés
+            <span className="mr-1 text-red-500">{documentStatusCounts[DocumentStatus.REJECTED]}</span>documents rejetés
           </p>
         ) : null}
       </div>
