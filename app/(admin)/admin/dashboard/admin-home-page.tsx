@@ -41,6 +41,15 @@ const APPLICATION_STATUS_META: Record<string, { label: string; className: string
   REJECTED: { label: "Refusée", className: "bg-rose-50 text-rose-700" },
 };
 
+const INTERVENTION_LABELS: Record<string, string> = {
+  plumbing_damage: "Plomberie",
+  electricity_damage: "Électricité",
+  heating_damage: "Chauffage",
+  locksmith_damage: "Serrurerie",
+  water_damage: "Dégât des eaux",
+  other: "Maintenance",
+};
+
 export function AdminHomePage({
   properties = [],
   applications = [],
@@ -51,14 +60,14 @@ export function AdminHomePage({
   const totalProperties = properties.length;
   const rentedCount = properties.filter((p) => p.is_rented).length;
   const totalMonthlyRent = properties.reduce((acc, p) => acc + (Number(p.rent) || 0) + (Number(p.charges) || 0), 0);
-  const openInterventions = interventions.filter((i) => !i.intervention_completed_status).length;
+  const openInterventions = interventions.filter((i) => !i.intervention_status).length;
   const propertyById = new Map(properties.map((p) => [p.property_id, p]));
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 p-5 sm:p-8">
       {/* Header */}
-      <header className="flex flex-col justify-between gap-4 border-b border-stone-200/80 pb-6 sm:flex-row sm:items-end">
-        <div className="space-y-1">
+      <header className="flex flex-col justify-between gap-4 border-b border-stone-200/80 pb-6 lg:flex-row lg:items-end">
+        <div className="min-w-0 space-y-1">
           <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Back-office agence</p>
           <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
             Pilotage du parc &amp; des opérations
@@ -68,17 +77,17 @@ export function AdminHomePage({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5 sm:flex-nowrap">
           <Button
             asChild
             variant="outline"
-            className="rounded-full border-stone-200 bg-white text-sm font-semibold text-darkBlueDK shadow-surface hover:bg-[#F7F5F2]"
+            className="whitespace-nowrap rounded-full border-stone-200 bg-white text-sm font-semibold text-darkBlueDK shadow-surface hover:bg-[#F7F5F2]"
           >
-            <Link href="/appartements">Voir le catalogue public</Link>
+            <Link href="/appartements">Catalogue public</Link>
           </Button>
           <Button
             asChild
-            className="rounded-full bg-darkBlueDK text-sm font-semibold text-white hover:bg-pinkDK"
+            className="whitespace-nowrap rounded-full bg-darkBlueDK text-sm font-semibold text-white hover:bg-pinkDK"
           >
             <Link href="/admin/dashboard/properties" className="inline-flex items-center gap-2">
               <span>Gérer les logements</span>
@@ -290,15 +299,16 @@ export function AdminHomePage({
               ) : (
                 interventions.slice(0, 4).map((item) => {
                   const prop = propertyById.get(item.property_id);
-                  const isDone = Boolean(item.intervention_completed_status);
+                  const isDone = Boolean(item.intervention_status);
+                  const typeLabel = INTERVENTION_LABELS[item.intervention_type] || "Maintenance";
                   return (
                     <div key={item.intervention_id} className="flex items-center justify-between gap-3 px-5 py-3.5">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-semibold text-darkBlueDK">
-                          {item.title || item.incident_type || "Intervention"}
+                          {typeLabel} · {item.cause || "Intervention technique"}
                         </p>
                         <p className="truncate text-xs text-slate-500">
-                          {prop?.address || `Logement #${item.property_id}`}
+                          {prop?.webpage_title || prop?.address || `Logement #${item.property_id}`}
                         </p>
                       </div>
                       <Badge

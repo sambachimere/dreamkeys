@@ -47,8 +47,8 @@ export function AppartmentMap({ properties = [], defaultPosition, onMoveEnd }: A
     const map = new maplibregl.Map({
       container: containerRef.current,
       style: MAP_STYLE_URL,
-      center: [2.3522, 46.603354],
-      zoom: 5.3,
+      center: [2.45, 47.0],
+      zoom: 4.85,
       attributionControl: { compact: true },
     });
 

@@ -29,7 +29,7 @@ export default async function Page() {
       .limit(8),
     supabaseAdmin
       .from("interventions")
-      .select("intervention_id, title, incident_type, review_status, intervention_completed_status, created_at, property_id")
+      .select("intervention_id, intervention_type, cause, review_status, intervention_status, payment_status, created_at, property_id")
       .order("created_at", { ascending: false })
       .limit(6),
     supabaseAdmin.from("tenant_files").select("tenant_file_id, file_is_complete"),
