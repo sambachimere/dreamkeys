@@ -12,6 +12,7 @@ import { GodsonsType, sponsorshipService } from "@/services/client/sponsorship-s
 import { usersAdminServiceAdmin } from "@/services/supabase/users-admin/users-admin-service-server";
 
 import { getDemoRoleForEmail } from "@/lib/demo";
+import { DemoRoleSwitcher } from "@/components/ui/custom/demo/demo-role-switcher";
 
 export default async function Layout({ children }) {
   const user = await getUser();
@@ -38,7 +39,7 @@ export default async function Layout({ children }) {
   const demoRole = getDemoRoleForEmail(user.email);
 
   return (
-    <div data-dk-demo-role={demoRole || undefined}>
+    <>
       <OwnerDashboardLayout
         user={user}
         profile={profile}
@@ -49,6 +50,7 @@ export default async function Layout({ children }) {
       >
         {children}
       </OwnerDashboardLayout>
-    </div>
+      {demoRole ? <DemoRoleSwitcher initialRole={demoRole} /> : null}
+    </>
   );
 }

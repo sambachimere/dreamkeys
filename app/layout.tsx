@@ -9,7 +9,6 @@ import { Toaster as ReactHotToast } from 'react-hot-toast';
 import { siteConfig } from '@/config/site';
 import { Toaster } from '@/components/ui/toaster';
 import { ReactQueryProvider } from '@/components/providers/react-query-provider';
-import { DemoRoleSwitcher } from '@/components/ui/custom/demo/demo-role-switcher';
 
 export const viewport: Viewport = {
   themeColor: '#ffffff',
@@ -55,7 +54,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </a>
         <ReactQueryProvider>
           <div id="main-content">{children}</div>
-          <DemoRoleSwitcher />
         </ReactQueryProvider>
         <Toaster />
         <ReactHotToast />

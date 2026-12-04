@@ -5,67 +5,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Building2, ChevronLeft, ChevronRight, Globe, KeyRound, Loader2, ShieldCheck, Sparkles, X } from "lucide-react";
 
-import { createClient } from "@/lib/supabase/client";
-import { DemoRole, getDemoRoleForEmail } from "@/lib/demo";
+import { DemoRole } from "@/lib/demo";
 import { cn } from "@/lib/utils";
 
-export function DemoRoleSwitcher() {
+type DemoRoleSwitcherProps = {
+  initialRole: DemoRole;
+};
+
+export function DemoRoleSwitcher({ initialRole }: DemoRoleSwitcherProps) {
   const pathname = usePathname();
-  const [activeRole, setActiveRole] = useState<DemoRole | null>(null);
   const [switchingRole, setSwitchingRole] = useState<DemoRole | null>(null);
   const [collapsed, setCollapsed] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-
     const params = new URLSearchParams(window.location.search);
     if (params.get("clean") === "1" || sessionStorage.getItem("dk-demo-bar-hidden") === "1") {
       setDismissed(true);
-      return;
     }
-
-    // 1. Server-verified role marker emitted by Owner / Tenant / Admin layouts
-    const domRole = document
-      .querySelector("[data-dk-demo-role]")
-      ?.getAttribute("data-dk-demo-role") as DemoRole | null;
-    if (domRole && (domRole === "owner" || domRole === "tenant" || domRole === "admin")) {
-      setActiveRole(domRole);
-      document.cookie = `dk_demo_role=${domRole}; path=/; max-age=86400; samesite=lax`;
-      return;
-    }
-
-    // 2. Client cookie persisted across public pages when navigating from a demo dashboard
-    const cookieMatch = document.cookie.match(/(?:^|;\s*)dk_demo_role=(owner|tenant|admin)(?:;|$)/);
-    if (cookieMatch) {
-      setActiveRole(cookieMatch[1] as DemoRole);
-    } else {
-      setActiveRole(null);
-    }
-
-    // 3. Fallback Supabase auth inspection (e.g., manual sign-in with demo credentials)
-    let mounted = true;
-    try {
-      const supabase = createClient();
-      supabase.auth
-        .getUser()
-        .then(({ data }) => {
-          if (!mounted) return;
-          const detected = getDemoRoleForEmail(data?.user?.email);
-          if (detected) {
-            setActiveRole(detected);
-            document.cookie = `dk_demo_role=${detected}; path=/; max-age=86400; samesite=lax`;
-          }
-        })
-        .catch(() => {});
-    } catch {
-      // ignore if client env vars are unavailable
-    }
-
-    return () => {
-      mounted = false;
-    };
-  }, [pathname]);
+  }, []);
 
   async function switchRole(role: DemoRole) {
     if (switchingRole) return;
@@ -78,9 +37,6 @@ export function DemoRoleSwitcher() {
       });
       const data = await res.json();
       if (res.ok && data?.redirectTo) {
-        if (typeof document !== "undefined") {
-          document.cookie = `dk_demo_role=${role}; path=/; max-age=86400; samesite=lax`;
-        }
         window.location.href = data.redirectTo;
         return;
       }
@@ -97,7 +53,7 @@ export function DemoRoleSwitcher() {
     }
   }
 
-  if (!activeRole || dismissed) {
+  if (dismissed) {
     return null;
   }
 
@@ -147,7 +103,7 @@ export function DemoRoleSwitcher() {
         onClick={() => switchRole("owner")}
         className={cn(
           "inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 font-medium transition-colors",
-          activeRole === "owner" && pathname?.startsWith("/user/owner")
+          initialRole === "owner" && pathname?.startsWith("/user/owner")
             ? "bg-white text-darkBlueDK"
             : "text-slate-200 hover:bg-white/10 hover:text-white",
         )}
@@ -166,7 +122,7 @@ export function DemoRoleSwitcher() {
         onClick={() => switchRole("tenant")}
         className={cn(
           "inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 font-medium transition-colors",
-          activeRole === "tenant" && pathname?.startsWith("/user/tenant")
+          initialRole === "tenant" && pathname?.startsWith("/user/tenant")
             ? "bg-white text-darkBlueDK"
             : "text-slate-200 hover:bg-white/10 hover:text-white",
         )}
@@ -185,7 +141,7 @@ export function DemoRoleSwitcher() {
         onClick={() => switchRole("admin")}
         className={cn(
           "inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 font-medium transition-colors",
-          activeRole === "admin" && pathname?.startsWith("/admin")
+          initialRole === "admin" && pathname?.startsWith("/admin")
             ? "bg-pinkDK text-white"
             : "text-slate-200 hover:bg-white/10 hover:text-white",
         )}

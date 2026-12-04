@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 import { getSession } from "@/services/server/auth-service";
 import { getDemoRoleForEmail } from "@/lib/demo";
+import { DemoRoleSwitcher } from "@/components/ui/custom/demo/demo-role-switcher";
 
 export default async function Layout({ children }) {
   const session = await getSession();
@@ -16,9 +17,10 @@ export default async function Layout({ children }) {
   const demoRole = getDemoRoleForEmail(session.user?.email);
 
   return (
-    <div data-dk-demo-role={demoRole || undefined}>
+    <>
       <AdminDashboardLayout session={session}>{children}</AdminDashboardLayout>
+      {demoRole ? <DemoRoleSwitcher initialRole={demoRole} /> : null}
       <Toaster />
-    </div>
+    </>
   );
 }
