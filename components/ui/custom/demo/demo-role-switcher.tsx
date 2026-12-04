@@ -32,6 +32,11 @@ export function DemoRoleSwitcher() {
         setDismissed(true);
         return;
       }
+
+      const cookieMatch = document.cookie.match(/(?:^|;\s*)dk_demo_role=(owner|tenant|admin)(?:;|$)/);
+      if (cookieMatch) {
+        setActiveRole(cookieMatch[1] as DemoRole);
+      }
     }
 
     let mounted = true;
@@ -41,16 +46,43 @@ export function DemoRoleSwitcher() {
       if (!mounted) return;
       const lower = email?.toLowerCase();
       if (lower && lower in DEMO_EMAILS) {
-        setActiveRole(DEMO_EMAILS[lower]);
-      } else {
-        setActiveRole(null);
+        const detected = DEMO_EMAILS[lower];
+        setActiveRole(detected);
+        if (typeof document !== "undefined") {
+          document.cookie = `dk_demo_role=${detected}; path=/; max-age=86400; samesite=lax`;
+        }
       }
     }
 
-    supabase.auth.getUser().then(({ data }) => syncEmail(data?.user?.email));
+    supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        if (data?.session?.user?.email) {
+          syncEmail(data.session.user.email);
+        }
+      })
+      .catch(() => {});
 
-    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
-      syncEmail(session?.user?.email);
+    supabase.auth
+      .getUser()
+      .then(({ data }) => {
+        if (data?.user?.email) {
+          syncEmail(data.user.email);
+        }
+      })
+      .catch(() => {});
+
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT") {
+        if (typeof document !== "undefined") {
+          document.cookie = "dk_demo_role=; path=/; max-age=0";
+        }
+        if (mounted) setActiveRole(null);
+        return;
+      }
+      if (session?.user?.email) {
+        syncEmail(session.user.email);
+      }
     });
 
     return () => {

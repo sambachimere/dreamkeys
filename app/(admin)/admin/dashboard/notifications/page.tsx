@@ -23,11 +23,34 @@ export default async function Page() {
       .limit(8),
   ]);
 
+  const formatApplicationStatus = (status: string | null | undefined) => {
+    switch (status) {
+      case "CONFIRMED":
+        return "Bail confirmé";
+      case "VALIDATED":
+        return "Validée";
+      case "PENDING":
+        return "En attente";
+      case "REFUSED":
+        return "Refusée";
+      case "CANCELLED":
+        return "Annulée";
+      default:
+        return "En attente";
+    }
+  };
+
+  const formatInterventionStatus = (status: boolean | null | undefined) => {
+    if (status === true) return "Terminée";
+    if (status === false) return "Annulée";
+    return "Ouverte";
+  };
+
   const notifications = [
     ...(applications || []).map((app: any) => ({
       id: `app-${app.application_id}`,
       category: "application" as const,
-      title: `Candidature : ${app.name || "Dossier locataire"} (${app.status || "En attente"})`,
+      title: `Candidature : ${app.name || "Dossier locataire"} (${formatApplicationStatus(app.status)})`,
       subtitle: app.properties?.address || "Logement DreamKeys",
       href: app.properties?.webpage_slug
         ? `/admin/dashboard/applications/${app.properties.webpage_slug}/application/${app.application_id}`
@@ -38,7 +61,7 @@ export default async function Page() {
       id: `int-${item.intervention_id}`,
       category: "intervention" as const,
       title: `Intervention : ${item.cause || "Demande technique"}`,
-      subtitle: `${item.properties?.address || "Logement"} · ${item.intervention_status || "Ouverte"}`,
+      subtitle: `${item.properties?.address || "Logement"} · ${formatInterventionStatus(item.intervention_status)}`,
       href: `/admin/dashboard/interventions/${item.intervention_id}`,
       dateLabel: item.created_at ? formatDate(item.created_at) : "",
     })),

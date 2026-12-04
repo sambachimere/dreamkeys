@@ -33,12 +33,18 @@ export default async function Page() {
       .order("created_at", { ascending: false }),
   ]);
 
+  const formatInterventionStatus = (status: boolean | null | undefined) => {
+    if (status === true) return "Terminée";
+    if (status === false) return "Annulée";
+    return "En cours";
+  };
+
   const notifications = [
     ...(interventions || []).map((item: any) => ({
       id: `int-${item.intervention_id}`,
       category: "intervention" as const,
       title: `Intervention : ${item.cause || "Demande technique"}`,
-      subtitle: `${item.properties?.address || "Votre logement"} · Statut : ${item.intervention_status || "En cours"}`,
+      subtitle: `${item.properties?.address || "Votre logement"} · Statut : ${formatInterventionStatus(item.intervention_status)}`,
       href: `/user/owner/interventions/${item.intervention_id}`,
       dateLabel: item.created_at ? formatDate(item.created_at) : "",
     })),

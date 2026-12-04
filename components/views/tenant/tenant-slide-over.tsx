@@ -181,7 +181,10 @@ function HomeProfileTab({ onShowSponsorshipPageClick }) {
 
       await supabase.auth.signOut();
     } finally {
-      window.location.href = "/";
+      if (typeof document !== "undefined") {
+        document.cookie = "dk_demo_role=; path=/; max-age=0";
+      }
+      window.location.href = "/sign-in";
     }
   }
 
