@@ -4,20 +4,21 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { DateRange } from "react-day-picker";
-import { startOfYear, addDays, format } from "date-fns";
+import { startOfYear, endOfYear } from "date-fns";
 
 import {
   ChevronDownIcon,
   ChevronUpIcon,
   Cog6ToothIcon,
-  MagnifyingGlassIcon,
   HomeIcon,
   CreditCardIcon,
   ArrowsPointingOutIcon,
 } from "@heroicons/react/24/outline";
 
-import { getOwnerMonthlyGainsByProperty, getOwnerMonthlySpendingsByProperty } from "@/services/client/payments-service";
-import { usePaymentsStore } from "@/stores/payments-store";
+import {
+  GetUserMonthlyProfitByPeriod,
+  getUserMonthlyProfitsByPeriod,
+} from "@/services/client/payments-service";
 import { getUserProperties, Properties } from "@/services/client/properties-service";
 import { SUPABASE_PUBLIC_STORAGE_URL } from "@/lib/supabase";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -40,57 +41,48 @@ import {
 
 type Props = {
   user: any;
+  initialMonthlyProfits?: GetUserMonthlyProfitByPeriod[];
+  initialProperties?: Properties["Row"][];
 };
 
-export function OwnerSummaryFinances({ user }: Props) {
-  const [properties, setProperties] = useState<Properties["Row"][]>([]);
-
-  const [userMonthlyProfitsByPeriod, fetchUserMonthlyProfitsByPeriod] = usePaymentsStore((state) => [
-    state.userMonthlyProfitsByPeriod,
-    state.fetchUserMonthlyProfitsByPeriod,
-  ]);
+export function OwnerSummaryFinances({
+  user,
+  initialMonthlyProfits = [],
+  initialProperties = [],
+}: Props) {
+  const [properties, setProperties] = useState<Properties["Row"][]>(initialProperties);
+  const [userMonthlyProfitsByPeriod, setUserMonthlyProfitsByPeriod] =
+    useState<GetUserMonthlyProfitByPeriod[]>(initialMonthlyProfits);
 
   const [date, setDate] = useState<DateRange | undefined>({
     from: startOfYear(new Date()),
-    to: addDays(new Date(), 0),
+    to: endOfYear(new Date()),
   });
 
   useEffect(() => {
-    if (!user?.id) {
+    if (!user?.id || initialProperties.length > 0) {
       return;
     }
-
-    initalLoad();
     retrieveOwnerProperties();
-  }, [user?.id]);
+  }, [user?.id, initialProperties.length]);
 
   useEffect(() => {
-    if (!user?.id) {
+    if (!user?.id || !date?.from) {
       return;
     }
-    const startDate = date?.from?.toISOString().split("T")[0];
-    const endDate = date?.to?.toISOString().split("T")[0];
+    const startDate = date.from.toISOString().split("T")[0];
+    const endDate = (date.to || date.from).toISOString().split("T")[0];
 
     const fetchData = async () => {
-      await fetchUserMonthlyProfitsByPeriod({
+      const profits = await getUserMonthlyProfitsByPeriod({
         userId: user.id,
-        startDate: startDate,
-        endDate: endDate,
+        startDate,
+        endDate,
       });
+      setUserMonthlyProfitsByPeriod(profits);
     };
     fetchData().catch(console.error);
   }, [date, user?.id]);
-
-  async function initalLoad() {
-    if (!user?.id) return;
-    const startDate = date?.from?.toISOString().split("T")[0];
-    const endDate = date?.to?.toISOString().split("T")[0];
-    await fetchUserMonthlyProfitsByPeriod({
-      userId: user.id,
-      startDate: startDate,
-      endDate: endDate,
-    });
-  }
 
   async function retrieveOwnerProperties() {
     if (!user?.id) return;
@@ -508,23 +500,21 @@ function PropertySummaryFinances({ property }) {
 
 function StatusCard({ monthlyPaymentsStatus, statusBadgeStyle, noteDotStyle }) {
   return (
-    <div className="flex h-full flex-col justify-between gap-5 rounded-[16px] border border-[#C2C2C2] bg-white p-5 sm:p-7">
-      <div className="flex flex-col items-center gap-3 text-center text-lg sm:text-xl">
-        <p className="font-semibold">Statut des paiements</p>
-        <div
+    <div className="flex h-full flex-col justify-between gap-4 rounded-xl border border-slate-200/80 bg-slate-50/50 p-5">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-xs font-medium text-slate-500">Statut des paiements</p>
+        <span
           className={cn(
-            "h-fit w-fit rounded-full bg-yellowDK px-4 py-2 text-center text-base font-semibold",
+            "inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium",
             statusBadgeStyle,
           )}
         >
-          <p>{monthlyPaymentsStatus?.status}</p>
-        </div>
+          {monthlyPaymentsStatus?.status}
+        </span>
       </div>
-      <div className="flex items-center justify-center text-center">
-        <div className="flex items-center gap-2 lg:flex-col 2xl:flex-row">
-          <div className={cn("h-3 w-3 rounded-full bg-yellowDK", noteDotStyle)} />
-          <p className="text-xs leading-none sm:text-base lg:text-sm">{monthlyPaymentsStatus?.note}</p>
-        </div>
+      <div className="flex items-start gap-2.5">
+        <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", noteDotStyle)} aria-hidden="true" />
+        <p className="text-xs leading-relaxed text-slate-600">{monthlyPaymentsStatus?.note}</p>
       </div>
     </div>
   );

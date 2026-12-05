@@ -1,6 +1,8 @@
 import { AdminPropertyWithApplicationsCard } from "@/app/(admin)/admin/dashboard/applications/admin-property-with-applications-card";
 import { getPropertiesWithAllRelationsFiltered } from "@/services/admin/properties-service";
 
+export const dynamic = "force-dynamic";
+
 export default async function Page() {
   const propertiesWithAllRelations = await getPropertiesWithAllRelationsFiltered();
 

@@ -23,6 +23,7 @@ const SELECT_PROPERTIES_WITH_ALL_RELATIONS = `
 `;
 
 export async function getPropertiesWithAllRelations() {
+  unstable_noStore();
   const { data, error, status } = await supabaseAdmin //
     .from("properties")
     .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
@@ -37,6 +38,7 @@ export async function getPropertiesWithAllRelations() {
 }
 
 export async function getPropertiesWithAllRelationsFiltered(filters: { published?: boolean } = {}) {
+  unstable_noStore();
   const { data, error, status } = await supabaseAdmin //
     .from("properties")
     .select(SELECT_PROPERTIES_WITH_ALL_RELATIONS)
@@ -52,6 +54,7 @@ export async function getPropertiesWithAllRelationsFiltered(filters: { published
 }
 
 export async function getPropertiesByIdWithAllRelations(params: { propertyId: Properties["Row"]["property_id"] }) {
+  unstable_noStore();
   if (!params.propertyId) {
     return console.warn("Unable to retrieve property: Missing params");
   }

@@ -289,24 +289,48 @@ export const getUserMonthlyProfitsByPeriod = async (params: {
   startDate: string;
   endDate: string;
 }) => {
-  const { data, error, status } = await supabase.rpc('get_user_monthly_profits_by_period', {
-    user_id: params.userId,
-    start_date: params.startDate,
-    end_date: params.endDate,
-  });
+  if (!params.userId) return [];
+
+  let query = supabase
+    .from('payments')
+    .select('date, amount, receiver, sender')
+    .or(`receiver.eq.${params.userId},sender.eq.${params.userId}`)
+    .order('date', { ascending: true });
+
+  if (params.startDate) {
+    query = query.gte('date', params.startDate);
+  }
+  if (params.endDate) {
+    query = query.lte('date', params.endDate);
+  }
+
+  const { data, error, status } = await query;
 
   if (error && status !== 406) {
     console.warn(error);
-  }
-
-  // console.log("getUserMonthlyProfitsByPeriod data: ", data);
-  // console.log("getUserMonthlyProfitsByPeriod error: ", error);
-
-  if (!data) {
     return [];
   }
 
-  return data as GetUserMonthlyProfitByPeriod[];
+  if (!data || data.length === 0) {
+    return [];
+  }
+
+  const byMonth: Record<string, number> = {};
+  for (const row of data) {
+    if (!row?.date) continue;
+    const monthKey = String(row.date).slice(0, 7); // YYYY-MM
+    const amount = Math.abs(Number(row.amount) || 0);
+    if (!byMonth[monthKey]) byMonth[monthKey] = 0;
+    if (row.receiver === params.userId) byMonth[monthKey] += amount;
+    if (row.sender === params.userId) byMonth[monthKey] -= amount;
+  }
+
+  return Object.entries(byMonth)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([monthKey, total_profit]) => ({
+      date: `${monthKey}-01`,
+      total_profit: Math.round(total_profit * 100) / 100,
+    })) as GetUserMonthlyProfitByPeriod[];
 };
 
 // TODO: move to supabase-admin.ts - start

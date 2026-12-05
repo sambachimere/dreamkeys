@@ -1510,7 +1510,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
               <Table>
                 <TableBody className="border">
                   <TableRow className="bg-gray-50">
-                    <TableCell className="w-full space-y-3 border-b font-semibold">Metro</TableCell>
+                    <TableCell className="w-full space-y-3 border-b font-semibold text-darkBlueDK">Métro</TableCell>
                   </TableRow>
 
                   {nearbyTransports?.map((transport, i) =>

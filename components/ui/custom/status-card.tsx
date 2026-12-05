@@ -1,11 +1,5 @@
+import { AlertCircle, AlertTriangle, CheckCircle2, Clock, Minus } from "lucide-react";
 import { DocumentStatus } from "@/lib/properties-documents-utils";
-import { MinusSmallIcon } from "@heroicons/react/20/solid";
-import {
-  CheckCircleIcon,
-  ExclamationCircleIcon,
-  ClockIcon,
-  ExclamationTriangleIcon,
-} from "@heroicons/react/24/outline";
 import { cn } from "@/lib/utils";
 
 export type StatusCardInput = {
@@ -21,8 +15,8 @@ export type StatusCardsProps = {
   statuses: StatusCardInput[];
   isPendingValid?: boolean;
 };
-export function StatusCards({ children, statuses, isPendingValid }: StatusCardsProps) {
-  // console.log("StatusCards -> statuses", statuses);
+
+export function StatusCards({ statuses, isPendingValid }: StatusCardsProps) {
   function isCurrentGroupValid(statusCardInput: StatusCardInput) {
     const isNotValid = statusCardInput.statuses.some((status) =>
       isPendingValid
@@ -38,56 +32,59 @@ export function StatusCards({ children, statuses, isPendingValid }: StatusCardsP
     return !isNotValid;
   }
 
-  const _IconByDocumentStatus = ({ documentStatus }: { documentStatus: DocumentStatus }) => {
+  function renderIcon(documentStatus: DocumentStatus | null) {
     switch (documentStatus) {
       case DocumentStatus.APPROVED:
-        return <CheckCircleIcon className="w-6 text-green-500" />;
+        return <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />;
       case DocumentStatus.MISSING:
-        return <ExclamationCircleIcon className="w-6 text-red-500" />;
+        return <AlertCircle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />;
       case DocumentStatus.PENDING:
-        return <ClockIcon className="w-6 text-yellow-500" />;
+        return <Clock className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />;
       case DocumentStatus.REJECTED:
-        return <ExclamationTriangleIcon className="w-6 text-red-500" />;
+        return <AlertTriangle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />;
       case null:
-        return <MinusSmallIcon className="w-6 text-grayDK" />;
+      default:
+        return <Minus className="h-4 w-4 shrink-0 text-slate-300" aria-hidden="true" />;
     }
-  };
+  }
 
   return statuses ? (
     <div
-      className="gap-4 sm:grid"
-      style={{
-        gridTemplateColumns: `repeat(${statuses.length}, minmax(auto, 1fr))`,
-      }}
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
     >
-      {statuses.map((statusGroup) => (
-        <div className="flex flex-col" key={`status-${statusGroup.title}`}>
+      {statuses.map((statusGroup) => {
+        const complete = isCurrentGroupValid(statusGroup);
+        return (
           <div
-            className={cn(
-              "flex justify-center rounded-md px-10 py-4",
-              isCurrentGroupValid(statusGroup) ? "bg-greenDK text-white" : "bg-gray-200",
-            )}
+            className="flex flex-col overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-surface"
+            key={`status-${statusGroup.title}`}
           >
-            <h2>{statusGroup.title}</h2>
-          </div>
+            <div
+              className={cn(
+                "flex items-center justify-between border-b px-4 py-2.5 text-xs font-semibold",
+                complete
+                  ? "border-emerald-200/80 bg-emerald-50/70 text-emerald-800"
+                  : "border-slate-200/80 bg-slate-50/70 text-darkBlueDK",
+              )}
+            >
+              <span>{statusGroup.title}</span>
+              {complete ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" /> : null}
+            </div>
 
-          <div className="flex flex-col p-2">
-            {/* temp-error-type-fix? */}
-            {statusGroup.statuses.map((status: any) => (
-              <div className="flex items-center gap-2" key={`${statusGroup.title}-${status.label}`}>
-                <div className="min-w-6">
-                  <_IconByDocumentStatus documentStatus={status.status} />
+            <div className="flex flex-col gap-2 p-4">
+              {statusGroup.statuses.map((status) => (
+                <div className="flex items-start gap-2" key={`${statusGroup.title}-${status.label}`}>
+                  <div className="mt-0.5">{renderIcon(status.status)}</div>
+                  <p className="text-xs leading-snug text-slate-600">{status.label}</p>
                 </div>
-                <p className="text-sm">{status.label}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   ) : (
-    <div className="">
-      <p className="text-center">Aucun status</p>
-    </div>
+    <p className="text-center text-sm text-slate-500">Aucun statut</p>
   );
 }
+
