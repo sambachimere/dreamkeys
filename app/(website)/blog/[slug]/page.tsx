@@ -2,7 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowLeft, ArrowRight, Calendar } from "lucide-react";
+import { ArrowLeft, Calendar } from "lucide-react";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 
@@ -94,11 +94,9 @@ export default async function Page({ params }: Props) {
           {post.content ? <MdxContent className="space-y-4" source={post.content} /> : null}
         </div>
 
-        {/* Editorial CTA replacing dead newsletter POST form and English share links */}
-        <div className="mx-auto mt-14 max-w-3xl rounded-3xl bg-darkBlueDK p-8 text-white sm:p-10">
+        <div className="mx-auto mt-14 max-w-3xl rounded-2xl bg-darkBlueDK p-8 text-white sm:p-10">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="space-y-2">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Passer à l&apos;action</p>
               <h2 className="font-serif text-2xl font-medium tracking-tight text-white">
                 Prêt à louer ou confier votre logement ?
               </h2>
@@ -111,10 +109,7 @@ export default async function Page({ params }: Props) {
                 asChild
                 className="h-10 rounded-full bg-pinkDK px-5 text-sm font-semibold text-white hover:bg-pinkDK/90"
               >
-                <Link href="/appartements" className="inline-flex items-center gap-1.5">
-                  <span>Voir les logements</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <Link href="/appartements">Voir les logements</Link>
               </Button>
               <Button
                 asChild

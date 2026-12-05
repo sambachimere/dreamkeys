@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { GuidedTourVideo } from "@/components/ui/custom/website/guided-tour-video";
@@ -9,13 +8,13 @@ const OWNER_STEPS = [
     num: "01",
     title: "Estimez et inscrivez votre bien en ligne",
     description:
-      "Renseignez les caractéristiques de votre logement en quelques minutes et signez votre mandat de gestion 100\u00A0% électroniquement.",
+      "Renseignez les caractéristiques de votre logement en quelques minutes et signez votre mandat de gestion électroniquement.",
   },
   {
     num: "02",
-    title: "Mise en valeur & visite 360°",
+    title: "Mise en valeur et visite 360°",
     description:
-      "Notre équipe réalise les visuels architecturaux, la visite virtuelle 360° et les diagnostics pour louer en moins de 15\u00A0jours.",
+      "Notre équipe réalise les photographies, la visite virtuelle 360° et les diagnostics pour louer en moins de 15\u00A0jours.",
   },
   {
     num: "03",
@@ -54,7 +53,7 @@ const TENANT_STEPS = [
     num: "04",
     title: "Signez votre bail sous 48\u00A0h",
     description:
-      "Dès validation du propriétaire, signez votre contrat électroniquement et préparez votre état des lieux d'entrée en toute sérénité.",
+      "Dès validation du propriétaire, signez votre contrat électroniquement et préparez votre état des lieux d'entrée simplement.",
   },
 ];
 
@@ -70,9 +69,8 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
     <section className="bg-darkBlueDK px-5 py-20 text-white sm:px-6 lg:px-8 lg:py-28">
       <div className="mx-auto max-w-7xl space-y-14">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Notre méthode</p>
-          <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[2.6rem]">
-            Une expérience locative simple, rapide et 100&nbsp;% transparente.
+          <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[2.6rem]">
+            Une expérience locative simple, rapide et transparente.
           </h2>
           <p className="mt-4 text-pretty text-sm text-slate-300 sm:text-base">
             Fini les allers-retours inutiles et la paperasse : tout est centralisé sur votre espace DreamKeys.
@@ -81,7 +79,7 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
           <div
             role="tablist"
             aria-label="Choisir votre profil"
-            className="mt-8 inline-flex rounded-full border border-white/15 bg-white/5 p-1 backdrop-blur-sm"
+            className="mt-8 inline-flex rounded-full border border-white/15 bg-white/5 p-1"
           >
             <button
               type="button"
@@ -113,48 +111,32 @@ export function UserJourney({ ownerTabIsActive, setOwnerTabIsActive }: UserJourn
             <GuidedTourVideo surface="dark" />
             <Link
               href="/appartements/t2-haussmannien-lumineux-oberkampf-paris-11"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-stone-200 underline-offset-4 transition-colors hover:text-white hover:underline"
+              className="text-sm font-medium text-stone-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
             >
-              <span>Voir un exemple d&apos;annonce détaillée</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Voir un exemple d&apos;annonce détaillée
             </Link>
           </div>
 
-          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-8">
+          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-8">
             {steps.map((step) => (
-              <div
-                key={step.num}
-                className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.04] p-7 transition-colors hover:border-white/20 hover:bg-white/[0.06]"
-              >
-                <div className="space-y-3">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-pinkDK/20 text-xs font-bold tabular-nums text-pinkDK">
-                    {step.num}
-                  </span>
-                  <h3 className="text-lg font-semibold tracking-tight text-white">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-slate-300">{step.description}</p>
-                </div>
+              <div key={step.num} className="space-y-2.5 border-t border-white/15 pt-5">
+                <span className="font-serif text-sm text-pinkDK tabular-nums">{step.num}</span>
+                <h3 className="text-lg font-semibold tracking-tight text-white">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-slate-300">{step.description}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-4 pt-2 sm:flex-row">
+        <div className="flex justify-center pt-2">
           <Button
             asChild
-            className="h-11 rounded-full bg-pinkDK px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK/90"
+            className="h-11 rounded-full bg-pinkDK px-7 text-sm font-semibold text-white transition-colors hover:bg-pinkDK/90"
           >
-            <Link
-              href={ownerTabIsActive ? "/gestion-locative" : "/appartements"}
-              className="inline-flex items-center gap-2"
-            >
-              <span>{ownerTabIsActive ? "Découvrir la gestion locative" : "Parcourir les logements"}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <Link href={ownerTabIsActive ? "/gestion-locative" : "/appartements"}>
+              {ownerTabIsActive ? "Découvrir la gestion locative" : "Parcourir les logements"}
             </Link>
           </Button>
-          <span className="inline-flex items-center gap-1.5 text-xs text-slate-300">
-            <CheckCircle2 className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-            <span>Sans engagement · 100&nbsp;% en ligne</span>
-          </span>
         </div>
       </div>
     </section>

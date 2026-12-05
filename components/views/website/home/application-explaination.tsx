@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { OwnerApplicationFeatures } from "@/components/views/website/owner-application-features";
@@ -15,8 +14,7 @@ export function ApplicationExplaination({ ownerTabIsActive, setOwnerTabIsActive 
     <section className="bg-white px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl space-y-12">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Plateforme dédiée</p>
-          <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
+          <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
             Tout votre suivi locatif réuni au même endroit.
           </h2>
 
@@ -53,27 +51,14 @@ export function ApplicationExplaination({ ownerTabIsActive, setOwnerTabIsActive 
         {ownerTabIsActive ? <OwnerApplicationFeatures /> : <TenantApplicationFeatures />}
 
         <div className="flex justify-center pt-4">
-          {ownerTabIsActive ? (
-            <Button
-              asChild
-              className="h-11 rounded-full bg-darkBlueDK px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK"
-            >
-              <Link href="/gestion-locative" className="inline-flex items-center gap-2">
-                <span>Mettre mon logement en ligne</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-          ) : (
-            <Button
-              asChild
-              className="h-11 rounded-full bg-darkBlueDK px-7 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK"
-            >
-              <Link href="/appartements" className="inline-flex items-center gap-2">
-                <span>Parcourir les logements</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-          )}
+          <Button
+            asChild
+            className="h-11 rounded-full bg-darkBlueDK px-7 text-sm font-semibold text-white transition-colors hover:bg-pinkDK"
+          >
+            <Link href={ownerTabIsActive ? "/gestion-locative" : "/appartements"}>
+              {ownerTabIsActive ? "Mettre mon logement en ligne" : "Parcourir les logements"}
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

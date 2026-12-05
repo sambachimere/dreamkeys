@@ -143,12 +143,18 @@ export function AppartmentMap({
       const lng = property.geo_coords["lng"] as number;
       const priceLabel = formatCurrency(property.rent);
 
+      const wrapper = document.createElement("div");
+      wrapper.style.display = "inline-flex";
+      wrapper.style.alignItems = "center";
+      wrapper.style.justifyContent = "center";
+
       const pill = document.createElement("button");
       pill.type = "button";
       pill.setAttribute("aria-label", `${property.webpage_title || property.address} — ${priceLabel} par mois`);
       pill.className =
-        "tabular-nums cursor-pointer rounded-full border border-stone-900/10 bg-white px-3 py-1.5 text-xs font-bold text-darkBlueDK shadow-[0_2px_10px_rgba(15,23,42,0.18)] transition-[transform,background-color,color] duration-150 hover:z-20 hover:scale-105 hover:bg-darkBlueDK hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pinkDK";
+        "tabular-nums cursor-pointer rounded-full border border-stone-900/10 bg-white px-3 py-1.5 text-xs font-bold text-darkBlueDK shadow-[0_2px_10px_rgba(15,23,42,0.18)] transition-[transform,background-color,color] duration-150 hover:scale-105 hover:bg-darkBlueDK hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pinkDK";
       pill.textContent = priceLabel;
+      wrapper.appendChild(pill);
 
       const photoUrl = escapeHtml(getFirstPropertyPhotoUrl(property.property_photos));
       const title = escapeHtml(property.webpage_title || property.address);
@@ -171,7 +177,7 @@ export function AppartmentMap({
             <div style="font-size:11px;color:#64748b;margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${address}</div>
             <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f1f0ec;padding-top:8px;">
               <span style="font-size:14px;font-weight:700;color:#172D45;font-variant-numeric:tabular-nums;">${escapeHtml(priceLabel)} <span style="font-size:11px;font-weight:400;color:#64748b;">/ mois</span></span>
-              <span style="font-size:12px;font-weight:600;color:#FA0751;">Découvrir →</span>
+              <span style="font-size:12px;font-weight:600;color:#FA0751;">Découvrir</span>
             </div>
           </div>
         </a>
@@ -191,7 +197,7 @@ export function AppartmentMap({
         activePopupRef.current = popup;
       });
 
-      const marker = new maplibregl.Marker({ element: pill, anchor: "center" })
+      const marker = new maplibregl.Marker({ element: wrapper, anchor: "center" })
         .setLngLat([lng, lat])
         .setPopup(popup)
         .addTo(map);
@@ -199,13 +205,13 @@ export function AppartmentMap({
     });
   }, [properties]);
 
-  // Synchronize hover highlight between listing cards and map pills
+  // Synchronize hover highlight between listing cards and map pills (never touch MapLibre's root element transform)
   useEffect(() => {
     markersRef.current.forEach(({ id, pill, marker }) => {
       const isHovered = hoveredPropertyId === id;
       pill.style.backgroundColor = isHovered ? "#172D45" : "";
       pill.style.color = isHovered ? "#ffffff" : "";
-      pill.style.transform = isHovered ? "scale(1.12)" : "";
+      pill.style.transform = isHovered ? "scale(1.1)" : "";
       const wrapper = marker.getElement();
       if (wrapper) {
         wrapper.style.zIndex = isHovered ? "30" : "";

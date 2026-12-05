@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
 
 import { UserAuthForm } from "@/components/ui/custom/forms/auth/user-auth-form";
 import { QuestionButton } from "@/components/ui/custom/buttons/question-button";
@@ -29,7 +28,6 @@ export default function SignUpPage({ searchParams }: SignUpProps) {
 
         <div className="mx-auto w-full max-w-md space-y-6 pt-14 lg:pt-8">
           <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Inscription gratuite</p>
             <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
               Bienvenue sur DreamKeys
             </h1>
@@ -47,7 +45,7 @@ export default function SignUpPage({ searchParams }: SignUpProps) {
           </div>
 
           <p className="text-center text-sm text-slate-600">
-            Vous avez déjà un compte ?{" "}
+            Vous avez déjà un compte&nbsp;?{" "}
             <Link href="/sign-in" className="font-semibold text-pinkDK underline-offset-4 hover:underline">
               Se connecter
             </Link>
@@ -74,25 +72,13 @@ export default function SignUpPage({ searchParams }: SignUpProps) {
         </div>
 
         <div className="relative z-10 max-w-lg space-y-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">
-            Locataires &amp; propriétaires
-          </p>
           <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight text-white xl:text-4xl">
             Une expérience immobilière transparente du premier clic jusqu&apos;aux clés.
           </h2>
-          <ul className="space-y-3 text-sm text-stone-200">
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span>Dossier locatif unique chiffré et réutilisable sur chaque annonce</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span>Gestion locative complète dès 3,9&nbsp;% TTC sans engagement</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span>Signature électronique du bail et suivi des interventions 7j/7</span>
-            </li>
+          <ul className="divide-y divide-white/10 border-y border-white/10 text-sm text-stone-200">
+            <li className="py-3">Dossier locatif unique chiffré et réutilisable sur chaque annonce</li>
+            <li className="py-3">Gestion locative complète dès 3,9&nbsp;% TTC sans engagement</li>
+            <li className="py-3">Signature électronique du bail et suivi des interventions 7j/7</li>
           </ul>
         </div>
       </div>

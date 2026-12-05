@@ -1,35 +1,50 @@
+import { redirect } from "next/navigation";
 import { getSession } from "@/services/server/auth-service";
+import { getProfileByUserId } from "@/services/server/profile-service";
+import { getUserPropertiesWithAllRelations } from "@/services/server/properties-service";
+import { getOwnerAnnualBenefit, getOwnerCurrentMonthlyBenefit } from "@/services/server/payments-service";
+import { createClient } from "@/lib/supabase/server";
 import { OwnerHomePage } from "./owner-home-page";
-import {
-  getOwnerAnnualBenefit,
-  getOwnerCurrentMonthlyBenefit,
-  getOwnerMonthlyProfitByDatetime,
-} from "@/services/server/payments-service";
-import { subMonths } from "date-fns";
-import { getProfileByUserId } from "@/services/client/profile-service";
 
 export default async function Page() {
   const session = await getSession();
 
   if (!session?.user?.id) {
-    return { redirect: "/login" };
+    redirect("/sign-in");
   }
 
-  const userProfile = await getProfileByUserId({ userId: session.user.id });
-  const ownerAnnualBenefit = await getOwnerAnnualBenefit({ ownerId: session.user.id });
-  // console.log("ownerAnnualBenefit", ownerAnnualBenefit);
-  const currentYear = new Date().getFullYear();
-  // TODO check - this might be wrong
-  const currentYearBenefit = (ownerAnnualBenefit as any[]).filter((result) => {
-    const resultYear = new Date(result.year).getFullYear();
-    return resultYear === currentYear;
-  })[0];
-  console.log("currentYearBenefit: ", currentYearBenefit);
+  const supabase = createClient();
 
-  // TODO check - this might be wrong
-  let currentMonthlyBenefit: any = await getOwnerCurrentMonthlyBenefit({ ownerId: session.user.id });
-  currentMonthlyBenefit = currentMonthlyBenefit?.[0]?.monthly_benefit;
-  // console.log("currentMonthlyBenefit", currentMonthlyBenefit);
+  const [
+    userProfile,
+    ownerAnnualBenefit,
+    rawMonthlyBenefit,
+    initialProperties,
+    { count: applicationCount },
+    { count: interventionCount },
+  ] = await Promise.all([
+    getProfileByUserId({ userId: session.user.id }).catch(() => null),
+    getOwnerAnnualBenefit({ ownerId: session.user.id }).catch(() => []),
+    getOwnerCurrentMonthlyBenefit({ ownerId: session.user.id }).catch(() => []),
+    getUserPropertiesWithAllRelations({ userId: session.user.id }).catch(() => []),
+    supabase
+      .from("applications")
+      .select("application_id, properties!inner(owner_id)", { count: "exact", head: true })
+      .eq("properties.owner_id", session.user.id),
+    supabase
+      .from("interventions")
+      .select("intervention_id, properties!inner(owner_id)", { count: "exact", head: true })
+      .eq("properties.owner_id", session.user.id),
+  ]);
+
+  const currentYear = new Date().getFullYear();
+  const currentYearBenefit = Array.isArray(ownerAnnualBenefit)
+    ? (ownerAnnualBenefit as any[]).find((result) => new Date(result.year).getFullYear() === currentYear)
+    : null;
+
+  const currentMonthlyBenefit = Array.isArray(rawMonthlyBenefit)
+    ? (rawMonthlyBenefit as any[])?.[0]?.monthly_benefit ?? 0
+    : 0;
 
   return (
     <OwnerHomePage
@@ -37,8 +52,9 @@ export default async function Page() {
       userProfile={userProfile}
       currentMonthlyBenefit={currentMonthlyBenefit}
       currentYearBenefit={currentYearBenefit}
+      initialProperties={initialProperties || []}
+      initialApplicationCount={applicationCount || 0}
+      initialInterventionCount={interventionCount || 0}
     />
   );
 }
-
-// 024be305-b385-44f7-9ff6-49f882cdd648

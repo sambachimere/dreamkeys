@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2 } from "lucide-react";
 
 import { SignInForm } from "@/components/ui/custom/forms/auth/sign-in-form";
 import { DemoAccessPanel } from "@/components/ui/custom/demo/demo-access-panel";
@@ -25,7 +24,6 @@ export default function AuthenticationPage({ searchParams }: { searchParams: { m
 
         <div className="mx-auto w-full max-w-md space-y-6 pt-14 lg:pt-8">
           <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Espace sécurisé</p>
             <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
               Connexion à votre espace
             </h1>
@@ -40,7 +38,7 @@ export default function AuthenticationPage({ searchParams }: { searchParams: { m
             <div className="absolute inset-0 flex items-center">
               <span className="w-full border-t border-stone-200" />
             </div>
-            <div className="relative flex justify-center text-xs uppercase">
+            <div className="relative flex justify-center text-xs">
               <span className="bg-[#F7F5F2] px-3 font-medium text-slate-400">ou avec vos identifiants</span>
             </div>
           </div>
@@ -48,7 +46,7 @@ export default function AuthenticationPage({ searchParams }: { searchParams: { m
           <SignInForm searchParams={searchParams} />
 
           <p className="text-center text-sm text-slate-600">
-            Pas encore de compte ?{" "}
+            Pas encore de compte&nbsp;?{" "}
             <Link href="/sign-up" className="font-semibold text-pinkDK underline-offset-4 hover:underline">
               Créer un compte
             </Link>
@@ -56,7 +54,7 @@ export default function AuthenticationPage({ searchParams }: { searchParams: { m
         </div>
       </div>
 
-      {/* Sticky 100vh right editorial panel so headline & bullets stay cleanly above the 720px fold */}
+      {/* Sticky 100vh right editorial panel so headline & list stay cleanly above the 720px fold */}
       <div className="relative hidden flex-col justify-between overflow-hidden bg-darkBlueDK p-12 text-white lg:sticky lg:top-0 lg:flex lg:h-screen">
         <Image
           src="/images/hero-paris-haussmann.jpg"
@@ -76,25 +74,13 @@ export default function AuthenticationPage({ searchParams }: { searchParams: { m
         </div>
 
         <div className="relative z-10 max-w-lg space-y-6">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">
-            Plateforme tout-en-un · 3 rôles
-          </p>
           <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight text-white xl:text-4xl">
             Une seule plateforme pour les propriétaires, les locataires et votre agence.
           </h2>
-          <ul className="space-y-3 text-sm text-stone-200">
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span>Suivi financier en temps réel, quittances automatisées et fiscalité</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span>Dossiers locataires vérifiés, candidatures en ligne et bail électronique</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
-              <span>Back-office agence unifié : parc immobilier, dossiers et interventions</span>
-            </li>
+          <ul className="divide-y divide-white/10 border-y border-white/10 text-sm text-stone-200">
+            <li className="py-3">Suivi financier en temps réel, quittances automatisées et fiscalité</li>
+            <li className="py-3">Dossiers locataires vérifiés, candidatures en ligne et bail électronique</li>
+            <li className="py-3">Back-office agence unifié&nbsp;: parc immobilier, dossiers et interventions</li>
           </ul>
         </div>
       </div>

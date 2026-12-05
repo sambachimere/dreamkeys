@@ -38,9 +38,8 @@ export function Faq({ defaultOpenId = "faq-1" }: { defaultOpenId?: string }) {
     <section id="faq" className="border-y border-stone-200/70 bg-[#F7F5F2] px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-4xl space-y-10">
         <div className="text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Questions fréquentes</p>
-          <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
-            Des questions ? Voici nos réponses.
+          <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
+            Des questions&nbsp;? Voici nos réponses.
           </h2>
         </div>
 

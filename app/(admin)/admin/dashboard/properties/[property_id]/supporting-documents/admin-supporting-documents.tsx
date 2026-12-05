@@ -128,7 +128,7 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         },
       },
       {
-        title: "Diagnotics",
+        title: "Diagnostics",
         documents: {
           energy_diagnostic: {
             status: _documentsStatusMap.energy_diagnostic,
@@ -225,7 +225,7 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
     // }
 
     const _groupedDocumentsStatus = groupedDocumentsStatus.map((groupedDocumentStatus) => {
-      if (groupedDocumentStatus.title !== "Diagnotics") {
+      if (groupedDocumentStatus.title !== "Diagnostics") {
         return groupedDocumentStatus;
       }
 
@@ -385,23 +385,15 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         });
 
         refetch();
-        alert("(TODO create better modal) File uploaded !");
+        toast({ title: "Document envoyé avec succès." });
       } catch (error) {
         console.warn(error);
       }
     }
 
     function displayMissingDocumentPlaceholder() {
-      switch (documentInfo.status) {
-        case DocumentStatus.APPROVED:
-          return false;
-        case DocumentStatus.MISSING:
-          return true;
-        case DocumentStatus.PENDING:
-          return false;
-        case DocumentStatus.REJECTED:
-          return false;
-      }
+      if (!documentInfo.path) return true;
+      return documentInfo.status === DocumentStatus.MISSING;
     }
 
     const ref = useRef<HTMLInputElement>(null);
@@ -435,6 +427,9 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
     }
 
     function isDisabled() {
+      if (!documentInfo.path) {
+        return true;
+      }
       if (isDocumentOptional) {
         return false;
       }
@@ -442,87 +437,103 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
       return documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED;
     }
 
+    const fileUrl = documentInfo.path
+      ? getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })
+      : "";
+    const fileName = documentInfo.path ? documentInfo.path.split("/").pop() || documentInfo.path : "";
+
     return (
       <div
         key={`property-document-${documentName}-${documentInfo.status}`}
-        className="sm:h-42 grid gap-8 border-b p-4 sm:grid-cols-[2fr_5fr_1fr_1fr]"
+        className="grid items-center gap-6 border-b border-slate-100 p-4 sm:grid-cols-[2fr_4fr_1fr_1fr]"
       >
-        {/* File image */}
-        {displayMissingDocumentPlaceholder() ? (
-          <>
-            <div
-              onClick={handleClick}
-              className="flex flex-col items-center justify-center gap-2 rounded-md  border-2 p-4 "
-            >
-              <ExclamationCircleIcon className="h-7 w-7 " />
-              <span>Document manquant</span>
-              <input id={documentName} type="file" ref={ref} className="hidden" onChange={handleDocumentUpload} />
-            </div>
-          </>
-        ) : (
-          <div className="group relative flex h-full items-center justify-center overflow-hidden border">
-            {documentInfo.path && isPdf(documentInfo.path) ? (
-              <>
-                <iframe
-                  src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })}
-                  title="PDF Viewer"
-                />
-
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <div className="absolute left-0 top-0 flex h-full w-full cursor-pointer items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                      <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
-                    </div>
-                  </DialogTrigger>
-                  <DialogContent className="flex flex-col items-center md:max-w-fit">
-                    <iframe
-                      src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })}
-                      title="PDF Viewer"
-                      className="mt-4 h-[400px] w-full border md:h-[700px] md:w-[700px]"
-                    />
-                  </DialogContent>
-                </Dialog>
-              </>
-            ) : (
-              <>
-                <img
-                  src={getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })}
-                  alt={documentName}
-                />
-                <div
-                  className="absolute left-0 top-0 flex h-full w-full cursor-pointer items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100"
-                  onClick={() => toggleLightboxOnSlide(0)}
-                >
-                  <MagnifyingGlassIcon className="w-7 text-white group-hover:text-greenDK" />
-                </div>
-              </>
-            )}
-
-            <FsLightbox
-              toggler={lightboxController.toggler}
-              sources={[getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })]}
-              slide={lightboxController.slide}
+        {/* File preview or upload placeholder */}
+        {displayMissingDocumentPlaceholder() || !fileUrl ? (
+          <button
+            type="button"
+            onClick={handleClick}
+            className="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-4 text-xs font-medium text-slate-600 transition-colors hover:border-darkBlueDK hover:text-darkBlueDK"
+          >
+            <ExclamationCircleIcon className="h-5 w-5" />
+            <span>{isDocumentOptional ? "Optionnel — non fourni" : "Document manquant"}</span>
+            <input
+              id={`admin-upload-${propertyId}-${documentName}`}
+              type="file"
+              ref={ref}
+              className="hidden"
+              onChange={handleDocumentUpload}
             />
+          </button>
+        ) : (
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200/80 bg-slate-50/70 p-3">
+            <div className="min-w-0">
+              <p className="truncate text-xs font-medium text-darkBlueDK">{fileName}</p>
+              <div className="mt-1 flex items-center gap-3 text-xs">
+                {isPdf(documentInfo.path) ? (
+                  <Dialog>
+                    <DialogTrigger asChild>
+                      <button
+                        type="button"
+                        className="font-medium text-darkBlueDK underline decoration-slate-300 underline-offset-2 hover:text-pinkDK"
+                      >
+                        Aperçu PDF
+                      </button>
+                    </DialogTrigger>
+                    <DialogContent className="flex max-w-4xl flex-col items-center">
+                      <DialogHeader className="w-full">
+                        <DialogTitle>{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</DialogTitle>
+                      </DialogHeader>
+                      <iframe
+                        src={fileUrl}
+                        title={DOCUMENT_FIELD_LABEL_MAP[documentName].long}
+                        className="mt-2 h-[70vh] w-full rounded-lg border border-slate-200"
+                      />
+                    </DialogContent>
+                  </Dialog>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => toggleLightboxOnSlide(0)}
+                    className="font-medium text-darkBlueDK underline decoration-slate-300 underline-offset-2 hover:text-pinkDK"
+                  >
+                    Voir l&apos;image
+                  </button>
+                )}
+                <a
+                  href={fileUrl}
+                  download={fileName}
+                  className="text-slate-500 transition-colors hover:text-darkBlueDK"
+                >
+                  Télécharger
+                </a>
+              </div>
+            </div>
+
+            {!isPdf(documentInfo.path) && (
+              <FsLightbox toggler={lightboxController.toggler} sources={[fileUrl]} slide={lightboxController.slide} />
+            )}
           </div>
         )}
         {/* File Details */}
-        <div className="flex flex-col">
-          <h2 className="mb-2 text-lg">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-sm font-medium text-darkBlueDK">
             {DOCUMENT_FIELD_LABEL_MAP[documentName].long}
-            {isDocumentOptional ? <span className="ml-1 text-sm">(document optionnel)</span> : null}
+            {isDocumentOptional ? <span className="ml-1.5 text-xs font-normal text-slate-500">(optionnel)</span> : null}
           </h2>
-          <div className={cn("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
-            <div className="min-w-6">
-              <_IconByDocumentStatus documentStatus={documentInfo.status} />
+          {documentInfo.status ? (
+            <div className={cn("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
+              <div className="min-w-5">
+                <_IconByDocumentStatus documentStatus={documentInfo.status} />
+              </div>
+              <p className="text-xs font-semibold">
+                {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)}
+              </p>
             </div>
-            <p className="text-sm font-semibold">
-              {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)}
-            </p>
-          </div>
+          ) : null}
           {documentInfo.status === DocumentStatus.REJECTED && (
-            <p>
-              <span className="font-semibold">Raison du rejet:</span>{" "}
-              {propertyData?.properties_documents[0]?.rejects_reasons?.[documentName] || ""}
+            <p className="text-xs text-red-600">
+              <span className="font-semibold">Motif :</span>{" "}
+              {propertyData?.properties_documents[0]?.rejects_reasons?.[documentName] || "Pièce à renouveler."}
             </p>
           )}
         </div>
@@ -530,9 +541,10 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         {/* Validate Button */}
         <div className="hidden items-center justify-center sm:flex">
           <button
+            type="button"
             className={cn(
-              "border border-greenDK px-4 py-2 text-xl text-greenDK",
-              isDisabled() ? "cursor-not-allowed opacity-50" : "",
+              "rounded-full border border-emerald-600 px-4 py-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white",
+              isDisabled() ? "cursor-not-allowed opacity-40 hover:bg-transparent hover:text-emerald-700" : "",
             )}
             onClick={handleValidateDocument}
             disabled={isDisabled()}
@@ -551,11 +563,12 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
           />
         </div>
 
-        <div className="flex gap-5 sm:hidden">
+        <div className="flex gap-3 sm:hidden">
           <button
+            type="button"
             className={cn(
-              "border border-greenDK px-4 py-2 text-xl text-greenDK",
-              isDisabled() ? "cursor-not-allowed opacity-50" : "",
+              "rounded-full border border-emerald-600 px-4 py-1.5 text-xs font-semibold text-emerald-700",
+              isDisabled() ? "cursor-not-allowed opacity-40" : "",
             )}
             onClick={handleValidateDocument}
             disabled={isDisabled()}
@@ -576,47 +589,39 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
 
   return (
     <div className="mt-5 sm:mx-5">
-      {/* Alert div if documents are missing or invalid */}
       {!propertyInfosStatus.documents && (
-        <div className="mb-8 rounded-md border-l-8 border-pinkDK p-4 shadow-shadowDK">
-          <h2 className="text-md">
-            Vos documents sont obligatoires pour la mise en location et la gestion de votre bien. Nous ne procédrons pas
-            à la mise en location sans ces documents
-          </h2>
+        <div className="mb-6 rounded-xl border border-pinkDK/25 bg-pinkDK/[0.04] px-5 py-4 text-sm text-darkBlueDK">
+          Des justificatifs obligatoires sont encore manquants ou à vérifier avant la mise en location.
         </div>
       )}
 
       {/* Documents status */}
-      <div className="mb-8">
+      <div className="mb-6">
         <_DocumentsStatuses />
       </div>
 
-      {/* Tips div for documents updloads */}
-      <div className="mb-8 rounded-md border-l-8 border-greenDK p-4 shadow-shadowDK">
-        <h2 className="mb-1 text-lg text-greenDK">Ajout des documents</h2>
-        <h3 className="text-md">
-          La tailles des documents ne doit pas depasser <span className="text-greenDK">5 Mo</span>. pour Reducire la
-          taille de vos documents, vous pouvez utilisez le service{" "}
-          <a
-            rel="noopener"
-            target="_blank"
-            href="https://smallpdf.com/fr/compresser-pdf"
-            className="text-greenDK underline"
-          >
-            smallpdf
-          </a>{" "}
-          ou{" "}
-          <a
-            rel="noopener"
-            target="_blank"
-            href="https://www.ilovepdf.com/fr/compresser_pdf"
-            className="text-greenDK underline"
-          >
-            ilovepdf
-          </a>
-          .
-        </h3>
-      </div>
+      {/* Tips for document uploads */}
+      <p className="mb-6 text-xs text-slate-500">
+        Taille maximale par fichier : 5&nbsp;Mo (PDF, JPG ou PNG). Pour réduire la taille d&apos;un PDF :{" "}
+        <a
+          rel="noopener noreferrer"
+          target="_blank"
+          href="https://smallpdf.com/fr/compresser-pdf"
+          className="font-medium text-darkBlueDK underline underline-offset-2 hover:text-pinkDK"
+        >
+          Smallpdf
+        </a>{" "}
+        ou{" "}
+        <a
+          rel="noopener noreferrer"
+          target="_blank"
+          href="https://www.ilovepdf.com/fr/compresser_pdf"
+          className="font-medium text-darkBlueDK underline underline-offset-2 hover:text-pinkDK"
+        >
+          iLovePDF
+        </a>
+        .
+      </p>
 
       <div className="rounded-md shadow-shadowDK">
         <header className="hidden grid-cols-[2fr_5fr_1fr_1fr] gap-8 border-b bg-gray-100 p-4 sm:grid">

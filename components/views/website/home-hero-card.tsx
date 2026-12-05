@@ -176,7 +176,7 @@ export function HomeHeroCard() {
                     value={budgetRaw}
                     onChange={(e) => handleBudgetChange(e.target.value)}
                     placeholder="Ex. 1 800"
-                    className="w-full min-w-0 bg-transparent text-base font-medium tabular-nums text-darkBlueDK placeholder:font-normal placeholder:text-slate-400 focus:outline-none md:text-sm"
+                    className="h-6 w-full min-w-0 border-0 bg-transparent p-0 text-base font-medium tabular-nums text-darkBlueDK shadow-none placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-0 md:text-sm"
                   />
                   <span className="shrink-0 text-xs font-medium text-slate-400">€</span>
                 </div>
@@ -199,7 +199,7 @@ export function HomeHeroCard() {
                     value={surfaceRaw}
                     onChange={(e) => handleSurfaceChange(e.target.value)}
                     placeholder="Ex. 35"
-                    className="w-full min-w-0 bg-transparent text-base font-medium tabular-nums text-darkBlueDK placeholder:font-normal placeholder:text-slate-400 focus:outline-none md:text-sm"
+                    className="h-6 w-full min-w-0 border-0 bg-transparent p-0 text-base font-medium tabular-nums text-darkBlueDK shadow-none placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:ring-0 md:text-sm"
                   />
                   <span className="shrink-0 text-xs font-medium text-slate-400">m²</span>
                 </div>

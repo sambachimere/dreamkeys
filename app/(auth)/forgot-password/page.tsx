@@ -23,9 +23,8 @@ export default function ForgotPasswordPage() {
 
         <div className="mx-auto w-full max-w-md space-y-6 pt-14 lg:pt-8">
           <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Récupération d&apos;accès</p>
             <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
-              Mot de passe oublié ?
+              Mot de passe oublié&nbsp;?
             </h1>
             <p className="text-sm text-slate-600">
               Indiquez votre adresse e-mail pour recevoir un lien sécurisé de réinitialisation.
@@ -61,7 +60,6 @@ export default function ForgotPasswordPage() {
           <QuestionButton />
         </div>
         <div className="relative z-10 max-w-lg space-y-4">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Sécurité &amp; confidentialité</p>
           <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight text-white">
             Vos documents et données personnelles restent protégés en permanence.
           </h2>

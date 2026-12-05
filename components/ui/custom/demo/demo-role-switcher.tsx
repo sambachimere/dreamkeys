@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Building2, ChevronLeft, ChevronRight, Globe, KeyRound, Loader2, ShieldCheck, Sparkles, X } from "lucide-react";
+import { Building2, ChevronLeft, ChevronRight, Globe, KeyRound, Loader2, ShieldCheck, X } from "lucide-react";
 
 import { DemoRole } from "@/lib/demo";
 import { cn } from "@/lib/utils";
@@ -66,9 +66,9 @@ export function DemoRoleSwitcher({ initialRole }: DemoRoleSwitcherProps) {
         <button
           type="button"
           onClick={() => setCollapsed(false)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-darkBlueDK/95 px-3 py-2 text-xs font-semibold text-white shadow-elevated backdrop-blur-md transition-colors hover:bg-darkBlueDK focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pinkDK"
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-darkBlueDK/95 px-3.5 py-2 text-xs font-medium text-white shadow-elevated transition-colors hover:bg-darkBlueDK focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pinkDK"
         >
-          <Sparkles className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
           <span>Démo</span>
           <ChevronRight className="h-3.5 w-3.5 text-slate-300" aria-hidden="true" />
         </button>
@@ -79,15 +79,15 @@ export function DemoRoleSwitcher({ initialRole }: DemoRoleSwitcherProps) {
   return (
     <aside
       aria-label="Barre de navigation démo"
-      className="fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-darkBlueDK/95 p-1.5 text-xs text-white shadow-elevated backdrop-blur-md sm:flex"
+      className="fixed bottom-4 left-1/2 z-50 hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-darkBlueDK/95 p-1.5 text-xs text-white shadow-elevated sm:flex"
     >
       <button
         type="button"
         onClick={() => setCollapsed(true)}
         aria-label="Réduire la barre de démonstration"
-        className="inline-flex items-center gap-1 rounded-full px-2 py-1 font-semibold text-emerald-300 transition-colors hover:bg-white/10"
+        className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-medium text-slate-200 transition-colors hover:bg-white/10"
       >
-        <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
         <span>Démo</span>
         <ChevronLeft className="h-3 w-3 text-slate-400" aria-hidden="true" />
       </button>

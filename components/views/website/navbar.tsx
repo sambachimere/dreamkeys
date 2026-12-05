@@ -4,7 +4,7 @@ import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { LayoutDashboard, LogOut, Menu, Search, ShieldCheck, Sparkles, UserPlus } from "lucide-react";
+import { LayoutDashboard, LogIn, LogOut, Menu, Search, ShieldCheck, UserPlus } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -131,10 +131,7 @@ export function Navbar({ fullWidth = false, userProfile }: { fullWidth?: boolean
               size="sm"
               className="hidden h-9 rounded-full px-3.5 text-sm font-medium text-darkBlueDK hover:bg-[#F7F5F2] md:inline-flex"
             >
-              <Link href="/sign-in" className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-pinkDK" aria-hidden="true" />
-                <span>Démo</span>
-              </Link>
+              <Link href="/sign-in">Démo</Link>
             </Button>
           ) : null}
 
@@ -226,7 +223,7 @@ export function Navbar({ fullWidth = false, userProfile }: { fullWidth?: boolean
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-darkBlueDK transition-colors hover:bg-[#F7F5F2]"
                   >
-                    <Sparkles className="h-4 w-4 text-pinkDK" aria-hidden="true" />
+                    <LogIn className="h-4 w-4 text-slate-500" aria-hidden="true" />
                     <span>Connexion &amp; Démo 1 clic</span>
                   </Link>
                   <Link

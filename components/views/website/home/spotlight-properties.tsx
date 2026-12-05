@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Compass, MapPin } from "lucide-react";
+import { Compass, MapPin } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 
@@ -39,23 +39,15 @@ export function SpotlightProperties({ featuredProperties }: SpotlightPropertiesP
     <section className="bg-[#F7F5F2] px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-7xl space-y-12">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">
-              Collection résidentielle
-            </p>
-            <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
-              Nos logements à la une
-            </h2>
-          </div>
+          <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
+            Nos logements à la une
+          </h2>
           <Button
             asChild
             variant="outline"
-            className="h-10 rounded-full border-stone-300 bg-white px-5 text-sm font-medium text-darkBlueDK shadow-surface transition-colors hover:border-darkBlueDK hover:bg-darkBlueDK hover:text-white"
+            className="h-10 rounded-full border-stone-300 bg-white px-5 text-sm font-medium text-darkBlueDK transition-colors hover:border-darkBlueDK hover:bg-darkBlueDK hover:text-white"
           >
-            <Link href="/appartements" className="inline-flex items-center gap-2">
-              <span>Explorer toute la sélection</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <Link href="/appartements">Voir tous les logements</Link>
           </Button>
         </div>
 
@@ -110,15 +102,15 @@ function SpotlightProperty({ property }: SpotlightPropertyProps) {
           src={coverImageUrl}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           priority
         />
-        <div className="absolute left-3.5 top-3.5 flex items-center gap-2">
-          <Badge className="rounded-full border-0 bg-white/95 px-3 py-1 text-[11px] font-semibold tracking-wide text-darkBlueDK shadow-sm backdrop-blur-sm hover:bg-white">
+        <div className="absolute left-3 top-3 flex items-center gap-1.5">
+          <Badge className="rounded-md border-0 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-darkBlueDK shadow-sm hover:bg-white">
             {property.is_rented ? "Loué" : formatFurnished(property.furnished)}
           </Badge>
           {hasVirtualVisit ? (
-            <Badge className="inline-flex items-center gap-1 rounded-full border-0 bg-darkBlueDK/85 px-2.5 py-1 text-[11px] font-semibold tracking-wide text-white shadow-sm backdrop-blur-sm hover:bg-darkBlueDK">
+            <Badge className="inline-flex items-center gap-1 rounded-md border-0 bg-darkBlueDK/90 px-2 py-0.5 text-[11px] font-medium text-white hover:bg-darkBlueDK">
               <Compass className="h-3 w-3" aria-hidden="true" />
               <span>360°</span>
             </Badge>

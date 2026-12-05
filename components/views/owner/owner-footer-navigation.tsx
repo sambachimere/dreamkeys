@@ -1,132 +1,61 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowDownToLine, Building2, Gift, User, Wrench } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { SVGLogement, SVGCompte, SVGIncident, SVGParrainage, SVGVirement } from "@/components/ui/custom/svgs/svg-icons";
-
 import {
   LayoutSlideOverSections,
   LayoutSlideOverTabs,
   useLayoutSlideOverStore,
 } from "@/stores/layout-slide-over-store";
 
-enum OwnerFooterNav {
-  LOGEMENT = "/user/owner/properties",
-  VIREMENT = "/user/owner/finances/received-transfers",
-  INCIDENT = "/user/owner/interventions",
-  PARRAINAGE = "/user/owner/parrainage",
-  COMPTE = "/user/owner/edit/account",
-}
+const FOOTER_LINKS = [
+  { href: "/user/owner/properties", label: "Mes logements", icon: Building2 },
+  { href: "/user/owner/finances/received-transfers", label: "Mes virements", icon: ArrowDownToLine },
+  { href: "/user/owner/interventions", label: "Incidents", icon: Wrench },
+  { href: "/user/owner/parrainage", label: "Parrainage", icon: Gift, openSponsorshipDrawer: true },
+  { href: "/user/owner/edit/account", label: "Mon compte", icon: User },
+];
 
 export function OwnerFooterNavigation() {
-  const router = useRouter();
   const pathname = usePathname();
-
   const { toggleTab } = useLayoutSlideOverStore();
 
   return (
-    <div className="flex flex-wrap gap-3">
-      <Logement onLogementIconClick={() => router.push(OwnerFooterNav.LOGEMENT)} pathname={pathname} />
-      <Virement onVirementIconClick={() => router.push(OwnerFooterNav.VIREMENT)} pathname={pathname} />
-      <Incident onIncidentIconClick={() => router.push(OwnerFooterNav.INCIDENT)} pathname={pathname} />
-      <Parrainage
-        // onParrainageIconClick={() => router.push(OwnerFooterNav.PARRAINAGE)}
-        onParrainageIconClick={() => toggleTab(LayoutSlideOverTabs.PROFILE, LayoutSlideOverSections.SPONSORSHIP)}
-        pathname={pathname}
-      />
-      <Compte onCompteIconClick={() => router.push(OwnerFooterNav.COMPTE)} pathname={pathname} />
-    </div>
+    <nav aria-label="Raccourcis propriétaire" className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {FOOTER_LINKS.map((item) => {
+        const Icon = item.icon;
+        const isActive = pathname === item.href;
+        const tileClass = cn(
+          "flex items-center gap-3 rounded-xl border px-4 py-3.5 text-sm font-medium text-darkBlueDK transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+          isActive
+            ? "border-darkBlueDK bg-slate-50"
+            : "border-slate-200/80 bg-white hover:border-slate-300 hover:bg-slate-50/70",
+        );
+
+        if (item.openSponsorshipDrawer) {
+          return (
+            <button
+              key={item.href}
+              type="button"
+              onClick={() => toggleTab(LayoutSlideOverTabs.PROFILE, LayoutSlideOverSections.SPONSORSHIP)}
+              className={tileClass}
+            >
+              <Icon className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+              <span className="truncate">{item.label}</span>
+            </button>
+          );
+        }
+
+        return (
+          <Link key={item.href} href={item.href} className={tileClass}>
+            <Icon className="h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
+            <span className="truncate">{item.label}</span>
+          </Link>
+        );
+      })}
+    </nav>
   );
 }
-
-const Logement = ({ onLogementIconClick, pathname }) => {
-  return (
-    <div
-      onClick={onLogementIconClick}
-      className={cn(
-        "flex h-[100px] w-[150px] cursor-pointer flex-col items-center justify-between space-y-2 rounded-[24px] border-[3px] border-transparent bg-[#EFEFF2] p-4 hover:border-blackDK hover:bg-[#EFEFF2]",
-        pathname === OwnerFooterNav.LOGEMENT && "border-blackDK",
-      )}
-    >
-      <div className="w-7 text-blackDK">
-        <SVGLogement />
-      </div>
-      <div>
-        <p className="flex flex-col text-sm font-medium leading-tight">Mes logements</p>
-      </div>
-    </div>
-  );
-};
-const Virement = ({ onVirementIconClick, pathname }) => {
-  return (
-    <div
-      onClick={onVirementIconClick}
-      className={cn(
-        "flex h-[100px] w-[150px] cursor-pointer flex-col items-center justify-between space-y-2 rounded-[24px] border-[3px] border-transparent bg-[#EFEFF2] p-4 hover:border-blackDK hover:bg-[#EFEFF2]",
-        pathname === OwnerFooterNav.VIREMENT && "border-blackDK",
-      )}
-    >
-      <div className="w-6 text-blackDK">
-        <SVGVirement />
-      </div>
-      <div>
-        <p className="flex flex-col text-sm font-medium leading-tight">Mes virements</p>
-      </div>
-    </div>
-  );
-};
-const Incident = ({ onIncidentIconClick, pathname }) => {
-  return (
-    <div
-      onClick={onIncidentIconClick}
-      className={cn(
-        "flex h-[100px] w-[150px] cursor-pointer flex-col items-center justify-between space-y-2 rounded-[24px] border-[3px] border-transparent bg-[#EFEFF2] p-4 hover:border-blackDK hover:bg-[#EFEFF2]",
-        pathname === OwnerFooterNav.INCIDENT && "border-blackDK",
-      )}
-    >
-      <div className="w-9 text-blackDK">
-        <SVGIncident />
-      </div>
-      <div>
-        <p className="flex flex-col text-sm font-medium leading-tight">Incidents</p>
-      </div>
-    </div>
-  );
-};
-const Parrainage = ({ onParrainageIconClick, pathname }) => {
-  return (
-    <div
-      onClick={onParrainageIconClick}
-      className={cn(
-        "flex h-[100px] w-[150px] cursor-pointer flex-col items-center justify-between space-y-2 rounded-[24px] border-[3px] border-transparent bg-[#EFEFF2] p-4 hover:border-blackDK hover:bg-[#EFEFF2]",
-        pathname === OwnerFooterNav.PARRAINAGE && "border-blackDK",
-      )}
-    >
-      <div className="w-9 text-blackDK">
-        <SVGParrainage />
-      </div>
-      <div>
-        <p className="flex flex-col text-sm font-medium leading-tight">Parrainage</p>
-      </div>
-    </div>
-  );
-};
-const Compte = ({ onCompteIconClick, pathname }) => {
-  return (
-    <div
-      onClick={onCompteIconClick}
-      className={cn(
-        "flex h-[100px] w-[150px] cursor-pointer flex-col items-center justify-between space-y-2 rounded-[24px] border-[3px] border-transparent bg-[#EFEFF2] p-4 hover:border-blackDK hover:bg-[#EFEFF2]",
-        pathname === OwnerFooterNav.COMPTE && "border-blackDK",
-      )}
-    >
-      <div className="w-7 text-blackDK">
-        <SVGCompte />
-      </div>
-      <div>
-        <p className="flex flex-col text-sm leading-tight">Mon compte</p>
-      </div>
-    </div>
-  );
-};

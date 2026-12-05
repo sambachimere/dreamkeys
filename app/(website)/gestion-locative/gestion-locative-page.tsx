@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Building2, Check, KeyRound, MapPin, ShieldCheck, Sparkles, Star } from "lucide-react";
+import { Building2, Check, KeyRound, MapPin, Star } from "lucide-react";
 
 import { SavingsSimulation } from "./savings-simulation";
 import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
@@ -14,8 +14,7 @@ import { GuidedTourVideo } from "@/components/ui/custom/website/guided-tour-vide
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { VerticalOwnerBenefitsList } from "@/components/views/website/vertical-owner-benefits-list";
 import { OwnerApplicationFeatures } from "@/components/views/website/owner-application-features";
@@ -105,10 +104,7 @@ export function GestionLocativePage() {
       <section className="border-b border-stone-200/80 bg-[#F7F5F2]">
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-20">
           <div className="space-y-6">
-            <div className="space-y-3 text-center lg:text-left">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">
-                Gestion locative 100&nbsp;% digitale
-              </p>
+            <div className="text-center lg:text-left">
               <h1 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl xl:text-[3rem] xl:leading-[1.1]">
                 Confiez votre logement à DreamKeys et optimisez vos revenus.
               </h1>
@@ -117,9 +113,7 @@ export function GestionLocativePage() {
             <Card className="rounded-2xl border-stone-200/90 bg-white p-6 shadow-surface sm:p-7">
               <div className="space-y-5">
                 <div className="text-center">
-                  <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                    Revenus locatifs annuels estimés
-                  </p>
+                  <p className="text-xs font-medium text-slate-500">Revenus locatifs annuels estimés</p>
                   <p className="mt-2 font-serif text-4xl font-medium tracking-tight tabular-nums text-darkBlueDK sm:text-5xl">
                     {formatCurrency(annualRevenue)}
                   </p>
@@ -166,10 +160,7 @@ export function GestionLocativePage() {
                     asChild
                     className="h-12 w-full rounded-full bg-darkBlueDK text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK sm:text-base"
                   >
-                    <Link href="/sign-in" className="inline-flex items-center justify-center gap-2">
-                      <span>Estimer et mettre mon bien en ligne</span>
-                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </Link>
+                    <Link href="/sign-in">Estimer et mettre mon bien en ligne</Link>
                   </Button>
 
                   <div className="text-center">
@@ -195,9 +186,6 @@ export function GestionLocativePage() {
       <section className="bg-white px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl space-y-14">
           <div className="mx-auto max-w-3xl space-y-3 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">
-              Mise en location express
-            </p>
             <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
               Nous vous trouvons un locataire en 15&nbsp;jours. <span className="text-pinkDK">Promis.</span>
             </h2>
@@ -211,10 +199,9 @@ export function GestionLocativePage() {
               <GuidedTourVideo surface="light" />
               <Link
                 href="/appartements/t2-haussmannien-lumineux-oberkampf-paris-11"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-darkBlueDK underline decoration-stone-300 underline-offset-4 transition-colors hover:text-pinkDK hover:decoration-pinkDK"
+                className="text-sm font-semibold text-darkBlueDK underline decoration-stone-300 underline-offset-4 transition-colors hover:text-pinkDK hover:decoration-pinkDK"
               >
-                <span>Voir un exemple d&apos;annonce vérifiée</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                Voir un exemple d&apos;annonce vérifiée
               </Link>
             </div>
             <div className="lg:col-span-7">
@@ -233,8 +220,7 @@ export function GestionLocativePage() {
       <section id="offres" className="bg-white px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl space-y-12">
           <div className="text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Tarifs transparents</p>
-            <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
+            <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
               Choisissez la formule qui vous convient.
             </h2>
           </div>
@@ -331,37 +317,36 @@ export function GestionLocativePage() {
         </div>
       </section>
 
-      {/* Authentic French Landlord Reviews */}
+      {/* Authentic French Landlord Reviews — editorial borderless columns */}
       <section className="border-y border-stone-200/70 bg-[#F7F5F2] px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl space-y-12">
-          <div className="mx-auto max-w-2xl space-y-2 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Retours propriétaires</p>
+          <div className="mx-auto max-w-2xl text-center">
             <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
               Nos clients en parlent mieux que nous.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
             {LANDLORD_REVIEWS.map((review) => (
-              <Card
+              <figure
                 key={review.name}
-                className="flex h-full flex-col justify-between rounded-2xl border-stone-200/80 bg-white shadow-surface"
+                className="flex flex-col justify-between gap-6 border-t border-stone-300/80 pt-7"
               >
-                <CardContent className="flex h-full flex-col justify-between gap-6 p-7">
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-0.5 text-amber-500" aria-label={`Note de ${review.rating} sur 5`}>
-                      {Array.from({ length: review.rating }).map((_, idx) => (
-                        <Star key={idx} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                      ))}
-                    </div>
-                    <p className="text-sm leading-relaxed text-slate-600">«&nbsp;{review.quote}&nbsp;»</p>
+                <div className="space-y-4">
+                  <div className="flex items-center gap-0.5 text-amber-500" aria-label={`Note de ${review.rating} sur 5`}>
+                    {Array.from({ length: review.rating }).map((_, idx) => (
+                      <Star key={idx} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
+                    ))}
                   </div>
-                  <div className="border-t border-stone-100 pt-4">
-                    <p className="text-sm font-semibold text-darkBlueDK">{review.name}</p>
-                    <p className="text-xs text-slate-500">{review.role}</p>
-                  </div>
-                </CardContent>
-              </Card>
+                  <blockquote className="text-sm leading-relaxed text-slate-700 sm:text-[15px]">
+                    «&nbsp;{review.quote}&nbsp;»
+                  </blockquote>
+                </div>
+                <figcaption>
+                  <p className="text-sm font-semibold text-darkBlueDK">{review.name}</p>
+                  <p className="text-xs text-slate-500">{review.role}</p>
+                </figcaption>
+              </figure>
             ))}
           </div>
         </div>
@@ -371,8 +356,7 @@ export function GestionLocativePage() {
       <section className="bg-white px-5 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl space-y-12">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Espace propriétaire</p>
-            <h2 className="mt-2 font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
+            <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
               Découvrez une nouvelle façon de piloter votre appartement.
             </h2>
           </div>
@@ -385,10 +369,7 @@ export function GestionLocativePage() {
               variant="outline"
               className="h-12 rounded-full border-stone-300 px-7 text-sm font-semibold text-darkBlueDK shadow-surface hover:border-darkBlueDK hover:bg-darkBlueDK hover:text-white sm:text-base"
             >
-              <Link href="/sign-in" className="inline-flex items-center gap-2">
-                <span>Tester l&apos;espace propriétaire en 1 clic</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <Link href="/sign-in">Tester l&apos;espace propriétaire en 1 clic</Link>
             </Button>
           </div>
         </div>
@@ -397,11 +378,8 @@ export function GestionLocativePage() {
       {/* GLI Insurance Highlight — urban architectural interior */}
       <section className="bg-white px-5 pb-20 sm:px-6 lg:px-8 lg:pb-24">
         <div className="mx-auto grid max-w-7xl items-center gap-10 overflow-hidden rounded-3xl bg-darkBlueDK p-8 text-white shadow-elevated lg:grid-cols-2 lg:gap-14 lg:p-14">
-          <div className="space-y-6">
-            <Badge className="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-300 hover:bg-white/10">
-              <ShieldCheck className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-              Garantie Loyers Impayés (GLI)
-            </Badge>
+          <div className="space-y-5">
+            <p className="text-xs font-medium text-emerald-300">Garantie Loyers Impayés (GLI)</p>
             <h2 className="font-serif text-balance text-3xl font-medium tracking-tight sm:text-4xl">
               Sécurisez vos loyers avec notre assurance loyers impayés à 2,5&nbsp;% TTC.
             </h2>
@@ -414,10 +392,7 @@ export function GestionLocativePage() {
                 asChild
                 className="h-12 rounded-full bg-pinkDK px-7 text-sm font-semibold text-white hover:bg-pinkDK/90 sm:text-base"
               >
-                <Link href="/sign-in" className="inline-flex items-center gap-2">
-                  <span>Souscrire avec mon mandat</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                <Link href="/sign-in">Souscrire avec mon mandat</Link>
               </Button>
               <Button
                 asChild
@@ -519,14 +494,8 @@ function Formula({
           premiumFormula ? "border-emerald-200 bg-emerald-50/60" : "border-stone-100 bg-[#F7F5F2]/50",
         )}
       >
-        <p
-          className={cn(
-            "mb-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em]",
-            premiumFormula ? "text-emerald-800" : "text-slate-400",
-          )}
-        >
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Options incluses en formule Premium</span>
+        <p className={cn("mb-2 text-xs font-semibold", premiumFormula ? "text-emerald-800" : "text-slate-500")}>
+          Options incluses en formule Premium
         </p>
         {premiumServices}
       </div>

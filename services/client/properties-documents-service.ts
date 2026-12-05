@@ -155,8 +155,16 @@ export async function deletePropertyDocumentMediaFile(filePath: string) {
 
 // uploadPropertyDocumentMediaFile(38d256d4-5622-4dc6-ae9c-e9ee802458a0, kbis, file);
 
-export function getPropertyDocumentImageSrc({ propertyDocumentImagePath }: { propertyDocumentImagePath: string }) {
-  return `${SUPABASE_PUBLIC_STORAGE_URL}/property-documents/${propertyDocumentImagePath}`;
+export function getPropertyDocumentImageSrc({ propertyDocumentImagePath }: { propertyDocumentImagePath?: string | null }) {
+  const cleaned = (propertyDocumentImagePath || "").trim().replace(/^\/+/, "");
+  if (!cleaned) return "";
+  if (/^https?:\/\//i.test(cleaned)) return cleaned;
+  const encoded = cleaned
+    .split("/")
+    .filter(Boolean)
+    .map((segment) => encodeURIComponent(segment))
+    .join("/");
+  return `/api/property-documents/${encoded}`;
 }
 
 // TODO: move to supabase-admin.ts

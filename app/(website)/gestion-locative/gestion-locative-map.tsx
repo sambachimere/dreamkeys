@@ -36,16 +36,22 @@ export default function GestionLocativeMap() {
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
 
     DEMO_CITIES.forEach((city) => {
+      const wrapper = document.createElement("div");
+      wrapper.style.display = "inline-flex";
+      wrapper.style.alignItems = "center";
+      wrapper.style.justifyContent = "center";
+
       const btn = document.createElement("button");
       btn.type = "button";
       btn.setAttribute("aria-label", `${city.name} — loyer observé ${city.rent}`);
       btn.className =
-        "tabular-nums cursor-pointer rounded-full border border-stone-900/10 bg-white/95 px-2.5 py-1 text-xs font-semibold text-darkBlueDK shadow-[0_2px_10px_rgba(15,23,42,0.16)] backdrop-blur-sm transition-[transform,background-color,color] hover:scale-105 hover:bg-darkBlueDK hover:text-white";
+        "tabular-nums cursor-pointer rounded-full border border-stone-900/10 bg-white px-2.5 py-1 text-xs font-semibold text-darkBlueDK shadow-[0_2px_10px_rgba(15,23,42,0.16)] transition-[transform,background-color,color] duration-150 hover:scale-105 hover:bg-darkBlueDK hover:text-white";
       btn.innerHTML = `<span>${city.name}</span> <span style="color:#FA0751;font-weight:700;margin-left:3px;">${city.rent}</span>`;
       btn.addEventListener("click", () => {
         map.flyTo({ center: [city.lng, city.lat], zoom: 11.5, duration: 700 });
       });
-      new maplibregl.Marker({ element: btn, anchor: "center" }).setLngLat([city.lng, city.lat]).addTo(map);
+      wrapper.appendChild(btn);
+      new maplibregl.Marker({ element: wrapper, anchor: "center" }).setLngLat([city.lng, city.lat]).addTo(map);
     });
 
     const handleResize = () => {

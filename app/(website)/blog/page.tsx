@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { ArrowRight } from "lucide-react";
 
 import Avatar from "@/components/views/website/blog/avatar";
 import CoverImage from "@/components/views/website/blog/cover-image";
@@ -25,10 +24,8 @@ function HeroPost({
           <CoverImage image={coverImage} priority className="aspect-[16/10] w-full rounded-2xl object-cover" />
         </div>
         <div className="flex flex-col justify-center gap-6 lg:col-span-5">
-          <div className="space-y-3.5">
-            <span className="inline-block rounded-full bg-[#F7F5F2] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-pinkDK">
-              À la une
-            </span>
+          <div className="space-y-3">
+            <p className="text-xs font-medium text-pinkDK">Article à la une</p>
             <h2 className="font-serif text-2xl font-medium leading-snug tracking-tight text-darkBlueDK transition-colors group-hover:text-pinkDK sm:text-3xl">
               {title}
             </h2>
@@ -37,9 +34,8 @@ function HeroPost({
 
           <div className="flex items-center justify-between border-t border-stone-100 pt-5">
             {author ? <Avatar name={author.name} picture={author.picture} /> : <span />}
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-darkBlueDK transition-colors group-hover:text-pinkDK">
-              <span>Lire l&apos;article</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span className="text-sm font-semibold text-darkBlueDK underline decoration-stone-300 underline-offset-4 transition-colors group-hover:text-pinkDK group-hover:decoration-pinkDK">
+              Lire l&apos;article
             </span>
           </div>
         </div>
@@ -56,8 +52,7 @@ export default async function Page() {
       <section className="border-b border-stone-200/80 bg-[#F7F5F2] px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl space-y-12">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Le Journal DreamKeys</p>
-            <h1 className="mt-2 font-serif text-balance text-4xl font-medium tracking-tight text-darkBlueDK sm:text-5xl">
+            <h1 className="font-serif text-balance text-4xl font-medium tracking-tight text-darkBlueDK sm:text-5xl">
               Conseils patrimoniaux &amp; actualités immobilières.
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-pretty text-sm leading-relaxed text-slate-600 sm:text-base">

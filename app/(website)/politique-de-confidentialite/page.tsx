@@ -8,13 +8,12 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="bg-white pb-20">
-      <header className="border-b border-stone-200/80 bg-[#F7F5F2] px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mx-auto max-w-4xl text-center">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Protection des données</p>
-          <h1 className="mt-3 font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-5xl">
+      <header className="border-b border-slate-200 bg-white px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="mx-auto max-w-4xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-darkBlueDK sm:text-4xl">
             Politique de confidentialité
           </h1>
-          <p className="mt-3 text-sm text-slate-500">Conforme au RGPD (UE 2016/679) · Mise à jour mars 2026</p>
+          <p className="mt-2.5 text-sm text-slate-500">Conforme au RGPD (UE 2016/679) — Mise à jour mars 2026</p>
         </div>
       </header>
 

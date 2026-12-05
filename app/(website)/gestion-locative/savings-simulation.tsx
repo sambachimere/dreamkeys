@@ -30,8 +30,7 @@ export function SavingsSimulation() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-10">
-      <div className="mx-auto max-w-2xl space-y-2 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Comparateur annuel</p>
+      <div className="mx-auto max-w-2xl text-center">
         <h2 className="font-serif text-balance text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
           Simulez vos économies par an.
         </h2>

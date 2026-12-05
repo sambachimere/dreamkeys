@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Building2, KeyRound, Loader2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Building2, KeyRound, Loader2, ShieldCheck } from "lucide-react";
 
 type DemoRole = "owner" | "tenant" | "admin";
 
@@ -30,7 +30,7 @@ const DEMO_ROLES: Array<{
     role: "admin",
     label: "Back-office Agence",
     persona: "Équipe DreamKeys",
-    description: "Pilotage du parc sous gestion, dossiers et suivi opérationnel",
+    description: "Gestion du parc immobilier, dossiers et suivi opérationnel",
     icon: ShieldCheck,
   },
 ];
@@ -71,15 +71,10 @@ export function DemoAccessPanel() {
   }
 
   return (
-    <div className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-surface">
-      <div className="mb-3.5 flex items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-pinkDK">
-          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Accès démo instantané</span>
-        </div>
-        <span className="rounded-full bg-[#F7F5F2] px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
-          1 clic · sans inscription
-        </span>
+    <div className="rounded-2xl border border-stone-200/90 bg-white p-5">
+      <div className="mb-3.5 flex items-baseline justify-between gap-2">
+        <p className="text-sm font-semibold text-darkBlueDK">Accès démonstration</p>
+        <span className="text-xs text-slate-500">Sans inscription</span>
       </div>
 
       <div className="space-y-2.5">
