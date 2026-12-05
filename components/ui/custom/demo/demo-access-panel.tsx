@@ -15,7 +15,7 @@ const DEMO_ROLES: Array<{
   {
     role: "owner",
     label: "Espace Propriétaire",
-    persona: "Claire Moreau",
+    persona: "Jules César",
     description: "Patrimoine, revenus mensuels, candidatures et interventions",
     icon: Building2,
   },

@@ -1,6 +1,7 @@
 export type DemoRole = "owner" | "tenant" | "admin";
 
 export const DEMO_EMAILS: Record<string, DemoRole> = {
+  "jules.cesar@dreamkeys-demo.fr": "owner",
   "claire.moreau@dreamkeys-demo.fr": "owner",
   "antoine.lefebvre@dreamkeys-demo.fr": "owner",
   "lucas.bernard@dreamkeys-demo.fr": "tenant",
