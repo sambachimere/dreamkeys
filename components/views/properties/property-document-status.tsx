@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect, useMemo } from "react";
+import { useMemo } from "react";
+import { differenceInMonths, format } from "date-fns";
 
+import { Button } from "@/components/ui/button";
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import {
   DocumentStatus,
@@ -11,24 +13,36 @@ import {
   getPropertyDocumentsHighestStatus,
   DOCUMENT_STATUS_CRITICITY_MAP,
 } from "@/lib/properties-documents-utils";
-import { ExclamationCircleIcon, ClockIcon, XCircleIcon, CheckCircleIcon } from "@heroicons/react/24/outline";
 import { ApplicationStatuses } from "@/types/database/application-statuses";
-import { differenceInMonths, format } from "date-fns";
+import { formatCurrency } from "@/lib/formatters";
 
 export type PropertyDocumentStatusProps = {
   property: PropertiesWithAllRelations;
 };
+
 export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps) {
-  const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
-  const [documentStatusCounts, setDocumentStatusCounts] = useState<any>({
-    [DocumentStatus.MISSING]: 0,
-    [DocumentStatus.PENDING]: 0,
-    [DocumentStatus.APPROVED]: 0,
-    [DocumentStatus.REJECTED]: 0,
-  });
+  const { documentStatusCounts, highestDocumentStatus } = useMemo(() => {
+    const docRow = property?.properties_documents?.[0];
+    if (!docRow) {
+      return {
+        documentStatusCounts: {
+          [DocumentStatus.MISSING]: 0,
+          [DocumentStatus.PENDING]: 0,
+          [DocumentStatus.APPROVED]: 0,
+          [DocumentStatus.REJECTED]: 0,
+        },
+        highestDocumentStatus: DocumentStatus.MISSING,
+      };
+    }
+    const statusMap = getPropertyDocumentsStatusMap(docRow);
+    return {
+      documentStatusCounts: getDocumentStatusCount(statusMap),
+      highestDocumentStatus: getPropertyDocumentsHighestStatus(statusMap),
+    };
+  }, [property]);
 
   const currentConfirmedApplication = useMemo(() => {
-    return property.applications.find((application) => {
+    return (property.applications || []).find((application) => {
       const isCurrentPeriod =
         new Date(application.rental_start_date) <= new Date() &&
         (application.rental_end_date === null || new Date() <= new Date(application.rental_end_date));
@@ -37,149 +51,87 @@ export function PropertyDocumentStatus({ property }: PropertyDocumentStatusProps
     });
   }, [property.applications]);
 
-  useEffect(() => {
-    getCurrentPropertyDocumentsStatus(property);
-  }, [property]);
+  const missingCount = documentStatusCounts[DocumentStatus.MISSING] || 0;
+  const pendingCount = documentStatusCounts[DocumentStatus.PENDING] || 0;
+  const rejectedCount = documentStatusCounts[DocumentStatus.REJECTED] || 0;
+  const approvedCount = documentStatusCounts[DocumentStatus.APPROVED] || 0;
+  const isApproved = missingCount === 0 && pendingCount === 0 && rejectedCount === 0 && approvedCount > 0;
+  const needsAction = DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1;
 
-  const isApproved = useMemo(() => {
-    return (
-      !documentStatusCounts[DocumentStatus.MISSING] &&
-      !documentStatusCounts[DocumentStatus.PENDING] &&
-      !documentStatusCounts[DocumentStatus.REJECTED] &&
-      documentStatusCounts[DocumentStatus.APPROVED] > 0
-    );
-  }, [documentStatusCounts]);
-
-  function getCurrentPropertyDocumentsStatus(property: PropertiesWithAllRelations) {
-    if (!property.properties_documents) {
-      console.warn("No property document found");
-      return;
-    }
-
-    const propertyDocumentsStatusMap = getPropertyDocumentsStatusMap(property.properties_documents[0]);
-    const _documentStatusCounts = getDocumentStatusCount(propertyDocumentsStatusMap);
-    const _propertyDocumentsHighestStatus = getPropertyDocumentsHighestStatus(propertyDocumentsStatusMap);
-
-    setDocumentStatusCounts(_documentStatusCounts);
-    setHighestDocumentStatus(_propertyDocumentsHighestStatus);
-  }
-
-  const _DocumentStatusBadge = () => {
-    if ((documentStatusCounts[DocumentStatus.MISSING] || 0) > 0) {
-      return (
-        <div className="flex h-fit w-fit min-w-fit items-center justify-center gap-1 rounded-full bg-darkPinkDK px-4 py-2 text-sm text-white">
-          <p>Incomplet</p>
-        </div>
-      );
-    }
-
-    if ((documentStatusCounts[DocumentStatus.PENDING] || 0) > 0) {
-      return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-yellowDK px-4 py-2 text-sm text-white">
-          <p>En attente</p>
-        </div>
-      );
-    }
-
-    if ((documentStatusCounts[DocumentStatus.REJECTED] || 0) > 0) {
-      return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-red-500 px-4 py-2 text-sm text-white">
-          <p>Rejeté</p>
-        </div>
-      );
-    }
-
-    if ((documentStatusCounts[DocumentStatus.APPROVED] || 0) > 0) {
-      return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full bg-greenDK px-4 py-2 text-sm text-white">
-          <p>Complet</p>
-        </div>
-      );
-    }
-
-    return null;
-  };
-
-  function _StatusDetails() {
-    if (Boolean(currentConfirmedApplication)) {
-      const rentElaspedMonths = differenceInMonths(new Date(), new Date(currentConfirmedApplication.rental_start_date));
-      const generatedIncome = property.rent * rentElaspedMonths;
-
-      return (
-        <div className="my-2 flex h-full w-full items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <div className="h-4 w-4 min-w-4 rounded-full bg-[#21B86E]" />
-            <p className="text-sm font-semibold">
-              Loué depuis {format(new Date(currentConfirmedApplication.rental_start_date), "dd/MM/yyyy")}
-            </p>
-          </div>
-
-          <div className="w-full space-y-2 rounded-md bg-white p-2 text-center font-semibold text-blackDK sm:w-fit">
-            <p className="text-sm">Revenus générés</p>
-            <p className="">{generatedIncome.toLocaleString("fr")} €</p>
-          </div>
-        </div>
-      );
-    }
-
-    if (isApproved) {
-      return (
-        <div className="flex h-full min-h-[100px] w-full items-center justify-center gap-2">
-          <div className="h-4 w-4 rounded-full bg-[#21B86E]" />
-          <p className="text-sm font-semibold">En attente de candidatures</p>
-        </div>
-      );
-    }
-
-    return (
-      <div className="grid min-h-[10px] gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
-        {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 ? (
-          <p className="h-full border-l-2 border-darkPinkDK pl-4 font-semibold">
-            <span className="mr-1 text-darkPinkDK">{documentStatusCounts[DocumentStatus.MISSING]}</span>
-            documents manquants
-          </p>
-        ) : null}
-        {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 ? (
-          <p className="h-full border-l-2 border-blue-500 pl-4 font-semibold">
-            <span className="mr-1 text-blue-500">{documentStatusCounts[DocumentStatus.PENDING]}</span>documents en
-            verifications
-          </p>
-        ) : null}
-        {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 ? (
-          <p className="h-full border-l-2 border-red-500 pl-4 font-semibold">
-            <span className="mr-1 text-red-500">{documentStatusCounts[DocumentStatus.REJECTED]}</span>documents rejetés
-          </p>
-        ) : null}
-      </div>
-    );
-  }
+  const badge =
+    rejectedCount > 0
+      ? { label: "Pièce rejetée", cls: "bg-red-50 text-red-700" }
+      : missingCount > 0
+        ? { label: "Incomplet", cls: "bg-amber-50 text-amber-700" }
+        : pendingCount > 0
+          ? { label: "En vérification", cls: "bg-slate-100 text-slate-700" }
+          : { label: "Complet", cls: "bg-emerald-50 text-emerald-700" };
 
   return (
-    <div className="property-document-status flex h-full flex-col justify-between">
-      {!isApproved ? (
-        <div className="flex items-center justify-between gap-4 sm:justify-start xl:justify-between">
-          <p className="font-semibold">Statut du dossier</p>
-          <_DocumentStatusBadge />
+    <div className="flex h-full flex-col justify-between gap-4">
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-xs font-medium text-slate-500">Statut du dossier</span>
+          <span className={`inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium ${badge.cls}`}>
+            {badge.label}
+          </span>
         </div>
-      ) : null}
 
-      <_StatusDetails />
-
-      <div className="w-full">
-        <Link href={`/user/owner/properties/${property.property_id}/supporting-documents`}>
-          {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
-            // STATUS MISSING OR REJECTED
-            <button className="w-full rounded-lg bg-darkPinkDK px-4 py-2 font-semibold text-white transition-colors duration-300 hover:bg-opacity-90">
-              Télécharger les justificatifs
-            </button>
-          ) : (
-            // STATUS APPROVED OR PENDING
-            <button className="w-full rounded-md bg-greenDK px-4 py-2 font-semibold text-white transition-colors duration-300 hover:bg-opacity-90">
-              Voir les justificatifs
-            </button>
-          )}
-        </Link>
+        {currentConfirmedApplication ? (
+          <div className="space-y-1">
+            <p className="text-sm font-medium text-darkBlueDK">
+              Loué depuis le {format(new Date(currentConfirmedApplication.rental_start_date), "dd/MM/yyyy")}
+            </p>
+            <p className="text-xs text-slate-500 tabular-nums">
+              Revenus générés :{" "}
+              <span className="font-semibold text-emerald-700">
+                {formatCurrency(
+                  (property.rent || 0) *
+                    Math.max(1, differenceInMonths(new Date(), new Date(currentConfirmedApplication.rental_start_date))),
+                )}
+              </span>
+            </p>
+          </div>
+        ) : isApproved ? (
+          <p className="text-sm text-slate-600">Dossier complet — en attente de candidatures.</p>
+        ) : (
+          <ul className="space-y-1 text-xs tabular-nums">
+            {missingCount > 0 ? (
+              <li className="text-amber-700">
+                <span className="font-semibold">{missingCount}</span> document{missingCount > 1 ? "s" : ""} manquant
+                {missingCount > 1 ? "s" : ""}
+              </li>
+            ) : null}
+            {pendingCount > 0 ? (
+              <li className="text-slate-600">
+                <span className="font-semibold">{pendingCount}</span> document{pendingCount > 1 ? "s" : ""} en
+                vérification
+              </li>
+            ) : null}
+            {rejectedCount > 0 ? (
+              <li className="text-red-600">
+                <span className="font-semibold">{rejectedCount}</span> document{rejectedCount > 1 ? "s" : ""} rejeté
+                {rejectedCount > 1 ? "s" : ""}
+              </li>
+            ) : null}
+          </ul>
+        )}
       </div>
+
+      <Button
+        asChild
+        size="sm"
+        variant={needsAction ? "default" : "outline"}
+        className={
+          needsAction
+            ? "h-9 w-full rounded-lg bg-darkBlueDK text-xs font-medium text-white hover:bg-darkBlueDK/90"
+            : "h-9 w-full rounded-lg border-slate-200 bg-white text-xs font-medium text-darkBlueDK hover:bg-slate-50"
+        }
+      >
+        <Link href={`/user/owner/properties/${property.property_id}/supporting-documents`}>
+          {needsAction ? "Compléter les justificatifs" : "Voir les justificatifs"}
+        </Link>
+      </Button>
     </div>
   );
 }

@@ -1,44 +1,35 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { AlertCircle, Building2, FileText } from "lucide-react";
+import { useMemo } from "react";
+import { Building2, FileText } from "lucide-react";
 
 import { AdminPropertyDocumentStatus } from "@/components/views/properties/admin/admin-property-document-status";
-import { AdminInfosStatusBadge } from "@/components/views/properties/admin/admin-infos-status-badge";
 import { Button } from "@/components/ui/button";
-
-import { PropertiesWithAllRelations, getPropertyMediaSrc } from "@/services/client/properties-service";
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
-import { PropertyPhoto } from "@/types/database/Properties/PropertyPhoto";
-import { formatCurrency, formatSurface } from "@/lib/formatters";
+import { PropertiesWithAllRelations } from "@/services/client/properties-service";
+import { getPropertyInfosStatus } from "@/lib/properties/properties-utils";
+import { formatCurrency, formatSurface, getFirstPropertyPhotoUrl } from "@/lib/formatters";
 
 export type PropertyCardProps = {
   property: PropertiesWithAllRelations;
 };
 
 export function AdminSmallPropertyCard({ property }: PropertyCardProps) {
-  const [infosStatus, setInfosStatus] = useState<InfosStatus>({
-    documents: false,
-    medias: false,
-  });
-
-  useEffect(() => {
-    setInfosStatus(getPropertyInfosStatus(property));
-  }, [property]);
+  const infosStatus = useMemo(() => getPropertyInfosStatus(property), [property]);
+  const coverUrl = useMemo(() => getFirstPropertyPhotoUrl(property.property_photos), [property.property_photos]);
 
   const floorLabel =
     property.floor ||
     (property.floor_nb === 0 ? "Rez-de-chaussée" : property.floor_nb ? `${property.floor_nb}e étage` : "");
 
   return (
-    <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-stone-200/90 bg-white p-5 shadow-surface">
+    <article className="flex flex-col justify-between overflow-hidden rounded-xl border border-slate-200/80 bg-white p-5 shadow-surface">
       <div className="space-y-4">
         <div className="flex gap-4">
-          <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-xl border border-stone-200/80 bg-[#F7F5F2]">
+          <div className="relative h-24 w-28 shrink-0 overflow-hidden rounded-lg border border-slate-200/80 bg-slate-100">
             {property.property_photos?.length ? (
               <img
-                src={getPropertyMediaSrc(property.property_photos[0] as PropertyPhoto)}
+                src={coverUrl}
                 className="h-full w-full object-cover"
                 alt={property.webpage_title || property.address}
               />
@@ -51,10 +42,17 @@ export function AdminSmallPropertyCard({ property }: PropertyCardProps) {
           </div>
 
           <div className="min-w-0 flex-1 space-y-1">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 tabular-nums">
-              Réf. DK-{property.reference}
-            </p>
-            <p className="line-clamp-1 text-sm font-semibold text-darkBlueDK">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium tabular-nums text-slate-400">Réf. DK-{property.reference}</p>
+              <span
+                className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
+                  property.is_rented ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-700"
+                }`}
+              >
+                {property.is_rented ? "Loué" : "Disponible"}
+              </span>
+            </div>
+            <p className="line-clamp-1 text-sm font-semibold text-darkBlueDK" title={property.webpage_title || property.address}>
               {property.webpage_title || property.address}
             </p>
             <p className="truncate text-xs text-slate-500">{property.address}</p>
@@ -63,25 +61,18 @@ export function AdminSmallPropertyCard({ property }: PropertyCardProps) {
               {floorLabel ? ` · ${floorLabel}` : ""}
             </p>
             <p className="truncate text-xs text-slate-500">
-              Propriétaire :{" "}
-              <span className="font-semibold text-darkBlueDK">
+              Propriétaire&nbsp;:{" "}
+              <span className="font-medium text-darkBlueDK">
                 {property.profiles?.first_name || ""} {property.profiles?.last_name || "—"}
               </span>
             </p>
           </div>
         </div>
 
-        {!infosStatus.documents ? (
-          <div className="inline-flex items-center gap-1.5 rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800">
-            <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>Pièces ou informations complémentaires attendues</span>
-          </div>
-        ) : null}
-
-        <div className="border-t border-stone-100 pt-3">
+        <div className="border-t border-slate-100 pt-3">
           <Link
             href={`/admin/dashboard/properties/${property.property_id}/documents`}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-darkBlueDK underline decoration-stone-300 underline-offset-4 transition-colors hover:text-pinkDK"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-darkBlueDK"
           >
             <FileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Voir le mandat et les documents</span>
@@ -89,16 +80,26 @@ export function AdminSmallPropertyCard({ property }: PropertyCardProps) {
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-3 border-t border-stone-100 pt-4 sm:grid-cols-2">
-        <div className="flex flex-col justify-between gap-2.5">
-          <div className="space-y-1.5">
-            <p className="text-xs font-semibold text-darkBlueDK">Fiche du logement</p>
-            <AdminInfosStatusBadge infosStatus={infosStatus} />
+      <div className="mt-4 grid grid-cols-1 gap-4 border-t border-slate-100 pt-4 sm:grid-cols-2">
+        <div className="flex flex-col justify-between gap-3">
+          <div className="space-y-1">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-medium text-slate-500">Fiche du logement</p>
+              <span
+                className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
+                  infosStatus.documents && infosStatus.medias
+                    ? "bg-emerald-50 text-emerald-700"
+                    : "bg-amber-50 text-amber-700"
+                }`}
+              >
+                {infosStatus.documents && infosStatus.medias ? "Complète" : "À compléter"}
+              </span>
+            </div>
           </div>
           <Button
             asChild
             size="sm"
-            className="h-9 w-full rounded-full bg-darkBlueDK text-xs font-semibold text-white hover:bg-pinkDK"
+            className="h-9 w-full rounded-lg bg-darkBlueDK text-xs font-medium text-white hover:bg-darkBlueDK/90"
           >
             <Link href={`/admin/dashboard/properties/${property.property_id}`}>Gérer la fiche</Link>
           </Button>
@@ -108,6 +109,6 @@ export function AdminSmallPropertyCard({ property }: PropertyCardProps) {
           <AdminPropertyDocumentStatus property={property} />
         </div>
       </div>
-    </div>
+    </article>
   );
 }

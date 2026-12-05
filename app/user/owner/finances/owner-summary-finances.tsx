@@ -156,17 +156,21 @@ export function OwnerSummaryFinances({ user }: Props) {
           </div>
 
           <button
+            type="button"
             onClick={exportToCsv}
-            className="hidden rounded-full border border-black px-4 py-2 text-sm transition-colors duration-300 hover:bg-black/5 sm:flex"
+            className="hidden h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-darkBlueDK transition-colors hover:bg-slate-50 sm:inline-flex"
           >
-            Télécharger le récapitulatif .csv
+            Télécharger le récapitulatif (.csv)
           </button>
         </div>
         <Linechart benefitsSummaryData={userMonthlyProfitsByPeriod} />
-        {/* <ProfitChart data={chartData} /> */}
       </div>
-      <button onClick={exportToCsv} className="rounded-full border border-black px-4 py-2 text-sm sm:hidden">
-        Télécharger le récapitulatif .csv
+      <button
+        type="button"
+        onClick={exportToCsv}
+        className="inline-flex h-9 items-center rounded-lg border border-slate-200 bg-white px-3.5 text-xs font-medium text-darkBlueDK sm:hidden"
+      >
+        Télécharger le récapitulatif (.csv)
       </button>
       <div>
         <div className="mb-5 grid w-full items-center gap-8 sm:grid-cols-2">

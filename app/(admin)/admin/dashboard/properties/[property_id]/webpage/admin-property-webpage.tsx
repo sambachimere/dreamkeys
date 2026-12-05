@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-import { MinusCircleIcon, PlusCircleIcon } from "@heroicons/react/24/outline";
+import { Minus, Plus } from "lucide-react";
 
 import { GeoSearch } from "@/components/ui/custom/geo-search/geo-search";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { Card } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
+import { useToast } from "@/components/ui/use-toast";
 import { AdminPropertyPhotos } from "@/components/views/properties/admin/admin-property-photos";
 import { AdminPropertyVirtualVisit } from "@/components/views/properties/admin/admin-property-virtual-visit";
 import { AdminPropertyPlans } from "@/components/views/properties/admin/admin-property-plans";
@@ -22,8 +22,7 @@ import { PropertyNearbyTransports, PropertyTransportTypes } from "@/types/databa
 import { PropertyStates } from "@/types/database/owner-onboarding/property-states";
 import { Lookup } from "@/types/lib/HERE/lookup";
 
-import { generatePropertySlug } from "@/lib/utils";
-import { cn } from "@/lib/utils";
+import { cn, generatePropertySlug } from "@/lib/utils";
 import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
@@ -31,11 +30,13 @@ import { PropertiesWithAllRelations } from "@/services/client/properties-service
 import { usePropertiesStore } from "@/stores/properties/properties-store";
 
 export function AdminPropertyWebpage({ property }: { property: PropertiesWithAllRelations }) {
+  const { toast } = useToast();
   const [selectedProperty, setSelectedProperty] = usePropertiesStore((state) => [
     state.selectedProperty,
     state.setSelectedProperty,
   ]);
   const [propertyData, setPropertyData] = useState(property);
+  const [saving, setSaving] = useState(false);
   const [generalFeatures, setGeneralFeatures] = useState<PropertyGeneralFeatures>(
     property.general_features as PropertyGeneralFeatures,
   );
@@ -58,12 +59,11 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
 
   useEffect(() => {
     if (!property) return;
-
-    // console.log("[AdminPropertyWebpage] INIT selectedProperty", { property });
     setSelectedProperty(property);
   }, [property]);
 
   async function updatePropertyData(overrides = {}) {
+    setSaving(true);
     try {
       const _webpage_slug =
         propertyData.webpage_slug === null || propertyData.webpage_slug.trim() === ""
@@ -94,10 +94,15 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
 
       const { updatedProperty } = await response.json();
       setPropertyData(updatedProperty);
-      alert("Property updated");
+      toast({ title: "Annonce mise à jour avec succès." });
     } catch (error) {
-      console.error("Error updating property: ", error);
-      alert("Error updating property");
+      console.error("Error updating property:", error);
+      toast({
+        title: "Erreur lors de la mise à jour de l'annonce.",
+        variant: "destructive",
+      });
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -112,8 +117,6 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
   function handleLookupResult(lookupResult: Lookup) {
     if (!lookupResult?.position) return;
 
-    // console.log("handleLookupResult", { lookupResult });
-
     setPropertyData((curr) => ({
       ...curr,
       address: lookupResult.address.label,
@@ -122,279 +125,281 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
   }
 
   if (!selectedProperty) {
-    return <p>Loading...</p>;
+    return <p className="text-sm text-slate-500">Chargement…</p>;
   }
 
-  return (
-    <div className="my-5 space-y-5">
-      <div className="flex gap-20">
-        <div className="w-2/3 space-y-10">
-          <section className="general-informations space-y-5">
-            <p className="text-2xl leading-none text-greenDK">Informations générales</p>
-            <div>
-              <form className="">
-                <div className="space-y-5">
-                  <div className="item-center flex  flex-col gap-2 sm:gap-10">
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Titre</label>
-                      <input
-                        type="text"
-                        name="webpage_title"
-                        value={propertyData?.webpage_title || ""}
-                        onChange={(e) => {
-                          setPropertyData((curr) => ({ ...curr, webpage_title: e.target.value }));
-                        }}
-                        className="w-full rounded-full border border-grayDK"
-                      />
-                    </div>
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Slug (url de la propriété)</label>
-                      <p>{propertyData?.webpage_slug}</p>
-                    </div>
-                  </div>
-                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Description</label>
-                      <textarea
-                        name="webpage_description"
-                        value={propertyData?.webpage_description || ""}
-                        onChange={(e) => {
-                          setPropertyData((curr) => ({ ...curr, webpage_description: e.target.value }));
-                        }}
-                        className="w-full rounded-sm border border-grayDK"
-                        rows={7}
-                      />
-                    </div>
-                  </div>
-                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Nombre de pièces</label>
+  const roomChoices = [
+    { value: "1", label: "Studio" },
+    { value: "2", label: "2 pièces" },
+    { value: "3", label: "3 pièces" },
+    { value: "4", label: "4 pièces" },
+    { value: "5+", label: "5+ pièces" },
+  ];
 
-                      <div className="flex gap-2">
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+        <div className="min-w-0 flex-1 space-y-6">
+          <section className="space-y-5 rounded-xl border border-slate-200/80 bg-white p-6 shadow-surface">
+            <h2 className="text-base font-semibold text-darkBlueDK">Informations générales</h2>
+            <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5 sm:col-span-2">
+                  <label htmlFor="webpage-title" className="text-xs font-medium text-slate-600">
+                    Titre de l&apos;annonce
+                  </label>
+                  <input
+                    id="webpage-title"
+                    type="text"
+                    name="webpage_title"
+                    value={propertyData?.webpage_title || ""}
+                    onChange={(e) => {
+                      setPropertyData((curr) => ({ ...curr, webpage_title: e.target.value }));
+                    }}
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+                  />
+                </div>
+                <div className="space-y-1 sm:col-span-2">
+                  <p className="text-xs font-medium text-slate-500">Slug (URL de l&apos;annonce)</p>
+                  <p className="font-mono text-xs text-slate-600">/appartements/{propertyData?.webpage_slug || "—"}</p>
+                </div>
+                <div className="space-y-1.5 sm:col-span-2">
+                  <label htmlFor="webpage-description" className="text-xs font-medium text-slate-600">
+                    Description
+                  </label>
+                  <textarea
+                    id="webpage-description"
+                    name="webpage_description"
+                    value={propertyData?.webpage_description || ""}
+                    onChange={(e) => {
+                      setPropertyData((curr) => ({ ...curr, webpage_description: e.target.value }));
+                    }}
+                    className="w-full rounded-lg border border-slate-200 bg-white p-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+                    rows={5}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <p className="text-xs font-medium text-slate-600">Typologie</p>
+                  <div className="flex flex-wrap gap-1 rounded-lg bg-slate-100 p-1">
+                    {roomChoices.map((choice) => {
+                      const active = propertyData?.number_of_rooms === choice.value;
+                      return (
                         <button
-                          className={cn(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
-                            propertyData?.number_of_rooms === "1"
-                              ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400",
-                          )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "1" }))}
+                          key={choice.value}
                           type="button"
-                        >
-                          <p>studio</p>
-                        </button>
-                        <button
+                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: choice.value }))}
                           className={cn(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
-                            propertyData?.number_of_rooms === "2"
-                              ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400",
+                            "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
+                            active ? "bg-white text-darkBlueDK shadow-sm" : "text-slate-600 hover:text-darkBlueDK",
                           )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "2" }))}
-                          type="button"
                         >
-                          <p>2</p>
+                          {choice.label}
                         </button>
-                        <button
-                          className={cn(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
-                            propertyData?.number_of_rooms === "3"
-                              ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400",
-                          )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "3" }))}
-                          type="button"
-                        >
-                          <p>3</p>
-                        </button>
-                        <button
-                          className={cn(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
-                            propertyData?.number_of_rooms === "4"
-                              ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400",
-                          )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "4" }))}
-                          type="button"
-                        >
-                          <p>4</p>
-                        </button>
-                        <button
-                          className={cn(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
-                            propertyData?.number_of_rooms === "5+"
-                              ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400",
-                          )}
-                          onClick={() => setPropertyData((curr) => ({ ...curr, number_of_rooms: "5+" }))}
-                          type="button"
-                        >
-                          <p>5+</p>
-                        </button>
-                      </div>
-                    </div>
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Meublé?</label>
-                      <div className="flex gap-2">
-                        <button
-                          className={cn(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
-                            propertyData.furnished === PropertyStates.FURNISHED
-                              ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400",
-                          )}
-                          onClick={() => {
-                            setPropertyData({ ...propertyData, furnished: PropertyStates.FURNISHED });
-                          }}
-                          type="button"
-                        >
-                          <p>Meublé</p>
-                        </button>
-                        <button
-                          className={cn(
-                            "flex items-center justify-center gap-2 rounded-full border px-4 py-2 hover:border-greenDK",
-                            propertyData.furnished === PropertyStates.NOT_FURNISHED
-                              ? "border-greenDK text-greenDK"
-                              : "border-dashed border-gray-400",
-                          )}
-                          onClick={() => {
-                            setPropertyData({ ...propertyData, furnished: PropertyStates.NOT_FURNISHED });
-                          }}
-                          type="button"
-                        >
-                          <p>Non meublé</p>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Adresse</label>
-                      <GeoSearch onLookupResult={handleLookupResult} propertyAddres={propertyData?.address} />
-                    </div>
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Surface</label>
-                      <div className="flex items-center space-x-2">
-                        <MinusCircleIcon
-                          onClick={() => {
-                            setPropertyData((curr) => ({ ...curr, surface: Number(curr.surface) - 1 }));
-                          }}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
-                          aria-hidden="true"
-                        />
-                        <div className="relative flex w-[120px] items-center">
-                          <input
-                            className="w-full rounded-full border-grayDK px-5 font-bold"
-                            min="0"
-                            type="number"
-                            name="surface"
-                            value={propertyData?.surface || ""}
-                            onChange={(e) => {
-                              setPropertyData((curr) => ({ ...curr, surface: Number(e.target.value) }));
-                            }}
-                          />
-                          <p className="absolute left-[70px]">m2</p>
-                        </div>
-                        <PlusCircleIcon
-                          onClick={() => setPropertyData((curr) => ({ ...curr, surface: Number(curr.surface) + 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Loyer avec charges</label>
-                      <div className="flex items-center space-x-2">
-                        <MinusCircleIcon
-                          onClick={() => setPropertyData((curr) => ({ ...curr, rent: Number(curr.rent) - 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
-                          aria-hidden="true"
-                        />
-                        <div className="relative flex w-[120px] items-center">
-                          <input
-                            className="w-full rounded-full border-grayDK px-5 font-bold"
-                            min="0"
-                            type="number"
-                            name="rent"
-                            value={propertyData?.rent || ""}
-                            onChange={(e) => {
-                              setPropertyData((curr) => ({ ...curr, rent: Number(e.target.value) }));
-                            }}
-                          />
-                          <p className="absolute left-[70px]">€</p>
-                        </div>
-                        <PlusCircleIcon
-                          onClick={() => setPropertyData((curr) => ({ ...curr, rent: Number(curr.rent) + 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Montant des charges</label>
-                      <div className="flex items-center space-x-2">
-                        <MinusCircleIcon
-                          onClick={() => setPropertyData((curr) => ({ ...curr, charges: Number(curr.charges) - 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
-                          aria-hidden="true"
-                        />
-                        <div className="relative flex w-[120px] items-center">
-                          <input
-                            className="w-full rounded-full border-grayDK px-5 font-bold"
-                            min="0"
-                            type="number"
-                            name="charges"
-                            value={propertyData?.charges || ""}
-                            onChange={(e) => {
-                              setPropertyData((curr) => ({ ...curr, charges: Number(e.target.value) }));
-                            }}
-                          />
-                          <p className="absolute left-[70px]">€</p>
-                        </div>
-                        <PlusCircleIcon
-                          onClick={() => setPropertyData((curr) => ({ ...curr, charges: Number(curr.charges) + 1 }))}
-                          className="h-10 w-10 cursor-pointer text-greenDK"
-                          aria-hidden="true"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="item-center flex flex-col gap-2 sm:flex-row sm:gap-10">
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Disponibilité</label>
-                      <input
-                        type="text"
-                        name="availability"
-                        value={propertyData?.availability || ""}
-                        onChange={(e) => {
-                          setPropertyData((curr) => ({ ...curr, availability: e.target.value }));
-                        }}
-                        className="w-full rounded-full border border-grayDK"
-                      />
-                    </div>
-                    <div className="w-full space-y-2">
-                      <label className="font-semibold">Référence</label>
-                      <p>DK{propertyData?.reference}</p>
-                    </div>
+                      );
+                    })}
                   </div>
                 </div>
-              </form>
-            </div>
+
+                <div className="space-y-1.5">
+                  <p className="text-xs font-medium text-slate-600">Ameublement</p>
+                  <div className="flex w-fit gap-1 rounded-lg bg-slate-100 p-1">
+                    <button
+                      type="button"
+                      onClick={() => setPropertyData({ ...propertyData, furnished: PropertyStates.FURNISHED })}
+                      className={cn(
+                        "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+                        propertyData.furnished === PropertyStates.FURNISHED
+                          ? "bg-white text-darkBlueDK shadow-sm"
+                          : "text-slate-600 hover:text-darkBlueDK",
+                      )}
+                    >
+                      Meublé
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setPropertyData({ ...propertyData, furnished: PropertyStates.NOT_FURNISHED })}
+                      className={cn(
+                        "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+                        propertyData.furnished === PropertyStates.NOT_FURNISHED
+                          ? "bg-white text-darkBlueDK shadow-sm"
+                          : "text-slate-600 hover:text-darkBlueDK",
+                      )}
+                    >
+                      Non meublé
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-slate-600">Adresse</label>
+                  <GeoSearch onLookupResult={handleLookupResult} propertyAddres={propertyData?.address} />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="webpage-surface" className="text-xs font-medium text-slate-600">
+                    Surface habitable (m²)
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-label="Diminuer la surface"
+                      onClick={() =>
+                        setPropertyData((curr) => ({ ...curr, surface: Math.max(0, Number(curr.surface) - 1) }))
+                      }
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    >
+                      <Minus className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <div className="relative flex w-28 items-center">
+                      <input
+                        id="webpage-surface"
+                        className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 pr-9 text-sm font-medium tabular-nums text-darkBlueDK focus:border-darkBlueDK focus:outline-none"
+                        min="0"
+                        type="number"
+                        name="surface"
+                        value={propertyData?.surface || ""}
+                        onChange={(e) => {
+                          setPropertyData((curr) => ({ ...curr, surface: Number(e.target.value) }));
+                        }}
+                      />
+                      <span className="pointer-events-none absolute right-3 text-xs text-slate-500">m²</span>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label="Augmenter la surface"
+                      onClick={() => setPropertyData((curr) => ({ ...curr, surface: Number(curr.surface) + 1 }))}
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    >
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <label htmlFor="webpage-rent" className="text-xs font-medium text-slate-600">
+                    Loyer hors charges (€)
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-label="Diminuer le loyer"
+                      onClick={() =>
+                        setPropertyData((curr) => ({ ...curr, rent: Math.max(0, Number(curr.rent) - 10) }))
+                      }
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    >
+                      <Minus className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <div className="relative flex w-28 items-center">
+                      <input
+                        id="webpage-rent"
+                        className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 pr-8 text-sm font-medium tabular-nums text-darkBlueDK focus:border-darkBlueDK focus:outline-none"
+                        min="0"
+                        type="number"
+                        name="rent"
+                        value={propertyData?.rent || ""}
+                        onChange={(e) => {
+                          setPropertyData((curr) => ({ ...curr, rent: Number(e.target.value) }));
+                        }}
+                      />
+                      <span className="pointer-events-none absolute right-3 text-xs text-slate-500">€</span>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label="Augmenter le loyer"
+                      onClick={() => setPropertyData((curr) => ({ ...curr, rent: Number(curr.rent) + 10 }))}
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    >
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor="webpage-charges" className="text-xs font-medium text-slate-600">
+                    Montant des charges (€)
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      aria-label="Diminuer les charges"
+                      onClick={() =>
+                        setPropertyData((curr) => ({ ...curr, charges: Math.max(0, Number(curr.charges) - 5) }))
+                      }
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    >
+                      <Minus className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <div className="relative flex w-28 items-center">
+                      <input
+                        id="webpage-charges"
+                        className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 pr-8 text-sm font-medium tabular-nums text-darkBlueDK focus:border-darkBlueDK focus:outline-none"
+                        min="0"
+                        type="number"
+                        name="charges"
+                        value={propertyData?.charges || ""}
+                        onChange={(e) => {
+                          setPropertyData((curr) => ({ ...curr, charges: Number(e.target.value) }));
+                        }}
+                      />
+                      <span className="pointer-events-none absolute right-3 text-xs text-slate-500">€</span>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label="Augmenter les charges"
+                      onClick={() => setPropertyData((curr) => ({ ...curr, charges: Number(curr.charges) + 5 }))}
+                      className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    >
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <label htmlFor="webpage-availability" className="text-xs font-medium text-slate-600">
+                    Disponibilité
+                  </label>
+                  <input
+                    id="webpage-availability"
+                    type="text"
+                    name="availability"
+                    value={propertyData?.availability || ""}
+                    onChange={(e) => {
+                      setPropertyData((curr) => ({ ...curr, availability: e.target.value }));
+                    }}
+                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <p className="text-xs font-medium text-slate-600">Référence</p>
+                  <p className="flex h-10 items-center font-mono text-sm font-medium text-darkBlueDK">
+                    DK{propertyData?.reference}
+                  </p>
+                </div>
+              </div>
+            </form>
           </section>
 
-          <section className="property-images">
+          <section className="space-y-6">
             <AdminPropertyPhotos />
             <AdminPropertyVirtualVisit />
             <AdminPropertyVideo />
             <AdminPropertyPlans />
           </section>
 
-          <section className="property-caracteristics space-y-5">
-            <p className="text-2xl leading-none text-greenDK">Caractéristiques du bien</p>
+          <section className="space-y-5 rounded-xl border border-slate-200/80 bg-white p-6 shadow-surface">
+            <h2 className="text-base font-semibold text-darkBlueDK">Caractéristiques du bien</h2>
             <div className="space-y-3">
-              <p className="text-lg leading-none">Générales</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Générales</p>
               <Table>
                 <TableBody className="border">
                   <TableRow className="flex flex-col items-center justify-between sm:flex-row">
@@ -531,7 +536,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                   </TableRow>
                   <TableRow className="flex flex-col items-center justify-between sm:flex-row">
                     <TableCell className="flex w-full items-center justify-between font-medium sm:border-r">
-                      <p>Air conditionnée</p>
+                      <p>Climatisation</p>
                       <Switch
                         checked={generalFeatures?.air_conditioner}
                         onCheckedChange={() =>
@@ -540,7 +545,7 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       />
                     </TableCell>
                     <TableCell className="flex w-full items-center justify-between font-medium sm:border-r">
-                      <p>Chaffage eau</p>
+                      <p>Chauffe-eau</p>
                       <Switch
                         checked={generalFeatures?.water_heating}
                         onCheckedChange={() =>
@@ -1231,10 +1236,10 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             />
                           </TableCell>
                           <TableCell className="flex w-full items-center justify-between font-medium">
-                            <p>kWh/m2.an</p>
+                            <p>kWh/m²·an</p>
 
                             <input
-                              className="w-fit rounded-full border-grayDK px-5 text-center"
+                              className="h-9 w-24 rounded-lg border border-slate-200 px-3 text-center text-sm tabular-nums"
                               type="number"
                               name="consumption_number"
                               placeholder="230"
@@ -1253,14 +1258,14 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                   </TableRow>
                   <TableRow className="">
                     <TableCell className="w-full space-y-3 border-b font-medium">
-                      <p>Emission</p>
+                      <p>Émissions</p>
                       <div className="border">
                         <TableRow className="flex flex-col items-center justify-between sm:flex-row">
                           <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
                             <p>Lettre</p>
 
                             <input
-                              className="w-fit rounded-full border-grayDK px-5 text-center"
+                              className="h-9 w-20 rounded-lg border border-slate-200 px-3 text-center text-sm"
                               type="text"
                               name="emission_letter"
                               placeholder="D"
@@ -1274,10 +1279,10 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                             />
                           </TableCell>
                           <TableCell className="flex w-full items-center justify-between font-medium">
-                            <p>kg CO2/m2.an</p>
+                            <p>kg CO₂/m²·an</p>
 
                             <input
-                              className="w-fit rounded-full border-grayDK px-5 text-center"
+                              className="h-9 w-24 rounded-lg border border-slate-200 px-3 text-center text-sm tabular-nums"
                               type="number"
                               name="emission_number"
                               placeholder="38"
@@ -1580,17 +1585,18 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                       </div>
 
                       <button
+                        type="button"
                         onClick={() =>
                           setNearbyTransports((curr) => [...curr, { type: PropertyTransportTypes.METRO, ...metro }])
                         }
-                        className="mr-5 font-bold text-greenDK"
+                        className="mr-5 text-xs font-semibold text-darkBlueDK hover:text-pinkDK"
                       >
                         Ajouter
                       </button>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="bg-gray-50">
-                    <TableCell className="w-full space-y-3 border-b font-semibold">Bus</TableCell>
+                  <TableRow className="bg-slate-50/70">
+                    <TableCell className="w-full space-y-3 border-b font-semibold text-darkBlueDK">Bus</TableCell>
                   </TableRow>
                   {nearbyTransports?.map((transport, i) =>
                     transport?.type === PropertyTransportTypes.BUS ? (
@@ -1599,20 +1605,21 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         key={`$bus-${transport?.line}-${i}`}
                       >
                         <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
-                          <div className="space-y-2">
-                            <p className="font-semibold">Ligne</p>
-                            <p>{transport?.line}</p>
+                          <div className="space-y-1">
+                            <p className="text-xs font-medium text-slate-500">Ligne</p>
+                            <p className="text-sm text-darkBlueDK">{transport?.line}</p>
                           </div>
-                          <div className="space-y-2">
-                            <p className="font-semibold">Station</p>
-                            <p>{transport?.station}</p>
+                          <div className="space-y-1">
+                            <p className="text-xs font-medium text-slate-500">Station</p>
+                            <p className="text-sm text-darkBlueDK">{transport?.station}</p>
                           </div>
-                          <div className="space-y-2">
-                            <p className="font-semibold">Distance</p>
-                            <p>{transport?.distance}m</p>
+                          <div className="space-y-1">
+                            <p className="text-xs font-medium text-slate-500">Distance</p>
+                            <p className="text-sm tabular-nums text-darkBlueDK">{transport?.distance}&nbsp;m</p>
                           </div>
                           <button
-                            className="mr-5 font-bold text-red-500"
+                            type="button"
+                            className="mr-5 text-xs font-medium text-red-600 hover:text-red-700"
                             onClick={() => setNearbyTransports((curr) => curr.filter((_, index) => index !== i))}
                           >
                             Supprimer
@@ -1624,10 +1631,10 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
 
                   <TableRow className="flex flex-col items-center justify-between sm:flex-row">
                     <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
-                      <div className="space-y-2">
-                        <p>Ligne</p>
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-medium text-slate-500">Ligne</p>
                         <input
-                          className="w-[70px] rounded-full border-grayDK px-5 text-center"
+                          className="h-9 w-[72px] rounded-lg border border-slate-200 px-2.5 text-center text-sm"
                           min="0"
                           type="text"
                           name="bus_line"
@@ -1636,10 +1643,10 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           onChange={(e) => setBus((curr) => ({ ...curr, line: e.target.value }))}
                         />
                       </div>
-                      <div className="space-y-2">
-                        <p>Station</p>
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-medium text-slate-500">Station</p>
                         <input
-                          className="w-fit rounded-full border-grayDK px-5"
+                          className="h-9 w-fit rounded-lg border border-slate-200 px-3 text-sm"
                           type="text"
                           name="bus_station"
                           placeholder="Rambuteau"
@@ -1647,34 +1654,32 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           onChange={(e) => setBus((curr) => ({ ...curr, station: e.target.value }))}
                         />
                       </div>
-                      <div className="space-y-2">
-                        <p>Distance</p>
-                        <div className="relative flex w-[100px] items-center">
-                          <input
-                            className="w-full rounded-full border-grayDK px-5"
-                            min="0"
-                            type="number"
-                            name="bus_distance"
-                            placeholder="100"
-                            value={bus.distance || ""}
-                            onChange={(e) => setBus((curr) => ({ ...curr, distance: Number(e.target.value) }))}
-                          />
-                          <p className="absolute left-[60px]">m</p>
-                        </div>
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-medium text-slate-500">Distance (m)</p>
+                        <input
+                          className="h-9 w-[96px] rounded-lg border border-slate-200 px-3 text-sm tabular-nums"
+                          min="0"
+                          type="number"
+                          name="bus_distance"
+                          placeholder="100"
+                          value={bus.distance || ""}
+                          onChange={(e) => setBus((curr) => ({ ...curr, distance: Number(e.target.value) }))}
+                        />
                       </div>
 
                       <button
+                        type="button"
                         onClick={() =>
                           setNearbyTransports((curr) => [...curr, { type: PropertyTransportTypes.BUS, ...bus }])
                         }
-                        className="mr-5 font-bold text-greenDK"
+                        className="mr-5 text-xs font-semibold text-darkBlueDK hover:text-pinkDK"
                       >
                         Ajouter
                       </button>
                     </TableCell>
                   </TableRow>
-                  <TableRow className="bg-gray-50">
-                    <TableCell className="w-full space-y-3 border-b font-semibold">Train</TableCell>
+                  <TableRow className="bg-slate-50/70">
+                    <TableCell className="w-full space-y-3 border-b font-semibold text-darkBlueDK">Train / RER</TableCell>
                   </TableRow>
                   {nearbyTransports?.map((transport, i) =>
                     transport?.type === PropertyTransportTypes.TRAIN ? (
@@ -1683,24 +1688,25 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                         key={`$train-${transport?.line}-${i}`}
                       >
                         <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
-                          <div className="space-y-2">
-                            <p className="font-semibold">Type</p>
-                            <p>{transport?.train_type}</p>
+                          <div className="space-y-1">
+                            <p className="text-xs font-medium text-slate-500">Type</p>
+                            <p className="text-sm text-darkBlueDK">{transport?.train_type}</p>
                           </div>
-                          <div className="space-y-2">
-                            <p className="font-semibold">Ligne</p>
-                            <p>{transport?.line}</p>
+                          <div className="space-y-1">
+                            <p className="text-xs font-medium text-slate-500">Ligne</p>
+                            <p className="text-sm text-darkBlueDK">{transport?.line}</p>
                           </div>
-                          <div className="space-y-2">
-                            <p className="font-semibold">Station</p>
-                            <p>{transport?.station}</p>
+                          <div className="space-y-1">
+                            <p className="text-xs font-medium text-slate-500">Station</p>
+                            <p className="text-sm text-darkBlueDK">{transport?.station}</p>
                           </div>
-                          <div className="space-y-2">
-                            <p className="font-semibold">Distance</p>
-                            <p>{transport?.distance}m</p>
+                          <div className="space-y-1">
+                            <p className="text-xs font-medium text-slate-500">Distance</p>
+                            <p className="text-sm tabular-nums text-darkBlueDK">{transport?.distance}&nbsp;m</p>
                           </div>
                           <button
-                            className="mr-5 font-bold text-red-500"
+                            type="button"
+                            className="mr-5 text-xs font-medium text-red-600 hover:text-red-700"
                             onClick={() => setNearbyTransports((curr) => curr.filter((_, index) => index !== i))}
                           >
                             Supprimer
@@ -1712,10 +1718,10 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
 
                   <TableRow className="flex flex-col items-center justify-between sm:flex-row">
                     <TableCell className="flex w-full items-center justify-between border-b font-medium sm:border-b-0 sm:border-r">
-                      <div className="space-y-2">
-                        <p>Type</p>
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-medium text-slate-500">Type</p>
                         <input
-                          className="w-[100px] rounded-full border-grayDK px-5 text-center"
+                          className="h-9 w-[96px] rounded-lg border border-slate-200 px-3 text-center text-sm"
                           type="text"
                           name="train_type"
                           placeholder="RER"
@@ -1723,22 +1729,22 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           onChange={(e) => setTrain((curr) => ({ ...curr, train_type: e.target.value }))}
                         />
                       </div>
-                      <div className="space-y-2">
-                        <p>Ligne</p>
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-medium text-slate-500">Ligne</p>
                         <input
-                          className="w-[70px] rounded-full border-grayDK px-5 text-center"
+                          className="h-9 w-[72px] rounded-lg border border-slate-200 px-2.5 text-center text-sm"
                           min="0"
                           type="text"
                           name="train_line"
-                          placeholder="1"
+                          placeholder="A"
                           value={train.line || ""}
                           onChange={(e) => setTrain((curr) => ({ ...curr, line: e.target.value }))}
                         />
                       </div>
-                      <div className="space-y-2">
-                        <p>Station</p>
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-medium text-slate-500">Station</p>
                         <input
-                          className="w-fit rounded-full border-grayDK px-5"
+                          className="h-9 w-fit rounded-lg border border-slate-200 px-3 text-sm"
                           type="text"
                           name="train_station"
                           placeholder="Châtelet–Les Halles"
@@ -1746,27 +1752,25 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
                           onChange={(e) => setTrain((curr) => ({ ...curr, station: e.target.value }))}
                         />
                       </div>
-                      <div className="space-y-2">
-                        <p>Distance</p>
-                        <div className="relative flex w-[100px] items-center">
-                          <input
-                            className="w-full rounded-full border-grayDK px-5"
-                            min="0"
-                            type="number"
-                            name="train_distance"
-                            placeholder="100"
-                            value={train.distance || ""}
-                            onChange={(e) => setTrain((curr) => ({ ...curr, distance: Number(e.target.value) }))}
-                          />
-                          <p className="absolute left-[60px]">m</p>
-                        </div>
+                      <div className="space-y-1.5">
+                        <p className="text-xs font-medium text-slate-500">Distance (m)</p>
+                        <input
+                          className="h-9 w-[96px] rounded-lg border border-slate-200 px-3 text-sm tabular-nums"
+                          min="0"
+                          type="number"
+                          name="train_distance"
+                          placeholder="100"
+                          value={train.distance || ""}
+                          onChange={(e) => setTrain((curr) => ({ ...curr, distance: Number(e.target.value) }))}
+                        />
                       </div>
 
                       <button
+                        type="button"
                         onClick={() =>
                           setNearbyTransports((curr) => [...curr, { type: PropertyTransportTypes.TRAIN, ...train }])
                         }
-                        className="mr-5 font-bold text-greenDK"
+                        className="mr-5 text-xs font-semibold text-darkBlueDK hover:text-pinkDK"
                       >
                         Ajouter
                       </button>
@@ -1777,33 +1781,60 @@ export function AdminPropertyWebpage({ property }: { property: PropertiesWithAll
             </div>
           </section>
         </div>
-        <div className=" sticky top-0 min-w-[350px]">
-          <Card className="w-full space-y-5 p-5 shadow-shadowDK">
-            {propertyData?.published ? (
-              <a
-                href={`/appartements/${propertyData?.webpage_slug}`}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="block w-full rounded-full bg-greenDK py-3 text-center text-white"
+
+        <aside className="w-full shrink-0 lg:sticky lg:top-6 lg:w-[300px] lg:self-start">
+          <Card className="space-y-4 rounded-xl border border-slate-200/80 bg-white p-5 shadow-surface">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-sm font-semibold text-darkBlueDK">Publication</p>
+              <span
+                className={cn(
+                  "inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium",
+                  propertyData?.published ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600",
+                )}
               >
-                Voir le logement
-              </a>
-            ) : null}
-            <button
-              className={cn(
-                "w-full rounded-full bg-greenDK py-3 text-white",
-                propertyData?.published ? "bg-orangeDK text-white" : "bg-greenDK text-white",
-              )}
-              onClick={publishProperty}
-            >
-              {propertyData?.published ? "Dépublier" : "Publier"}
-            </button>
-            <button className={cn("w-full rounded-full bg-greenDK py-3 text-white")} onClick={updateProperty}>
-              Mettre à jour
-            </button>
+                {propertyData?.published ? "En ligne" : "Brouillon"}
+              </span>
+            </div>
+
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                disabled={saving}
+                className="h-9 w-full rounded-lg bg-darkBlueDK px-4 text-xs font-medium text-white transition-colors hover:bg-darkBlueDK/90 disabled:opacity-60"
+                onClick={updateProperty}
+              >
+                {saving ? "Enregistrement…" : "Enregistrer les modifications"}
+              </button>
+
+              <button
+                type="button"
+                disabled={saving}
+                className={cn(
+                  "h-9 w-full rounded-lg border px-4 text-xs font-medium transition-colors disabled:opacity-60",
+                  propertyData?.published
+                    ? "border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100"
+                    : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100",
+                )}
+                onClick={publishProperty}
+              >
+                {propertyData?.published ? "Dépublier l'annonce" : "Publier l'annonce"}
+              </button>
+
+              {propertyData?.published && propertyData?.webpage_slug ? (
+                <a
+                  href={`/appartements/${propertyData.webpage_slug}`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="flex h-9 w-full items-center justify-center rounded-lg border border-slate-200 bg-white px-4 text-xs font-medium text-darkBlueDK transition-colors hover:bg-slate-50"
+                >
+                  Voir l&apos;annonce publique
+                </a>
+              ) : null}
+            </div>
           </Card>
-        </div>
+        </aside>
       </div>
     </div>
   );
 }
+

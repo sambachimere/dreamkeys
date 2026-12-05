@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getUser } from "@/services/server/auth-service";
 import { TenantDashboardLayout } from "./tenant-dashboard-layout";
@@ -13,6 +14,10 @@ import { usersAdminServiceAdmin } from "@/services/supabase/users-admin/users-ad
 
 import { getDemoRoleForEmail } from "@/lib/demo";
 import { DemoRoleSwitcher } from "@/components/ui/custom/demo/demo-role-switcher";
+
+export const metadata: Metadata = {
+  title: "Espace Locataire | DreamKeys",
+};
 
 export default async function Layout({ children }) {
   const user = await getUser();
@@ -31,7 +36,6 @@ export default async function Layout({ children }) {
     return redirect("/user");
   }
 
-  // TODO refactor this - avoid implicit "any" type, make it more readable and predictable
   let applications = [];
   let currentConfirmedApplication = null;
 
@@ -50,6 +54,7 @@ export default async function Layout({ children }) {
     <>
       <TenantDashboardLayout
         user={user}
+        profile={profile}
         godsons={godsons}
         applications={applications}
         currentConfirmedApplication={currentConfirmedApplication}

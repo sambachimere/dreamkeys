@@ -171,129 +171,145 @@ export const Account = ({ session, profile }) => {
         },
       });
 
-      alert("Profile deleted!");
+      toast({ title: "Demande de suppression enregistrée." });
       router.push("/");
     } catch (error) {
-      alert("Error updating the profile!");
+      toast({ title: "Impossible de mettre à jour votre profil.", variant: "destructive" });
     }
   }
 
   return (
-    <div className="space-y-10">
-      <div>
-        <div className="rounded-[8px] shadow-shadowDK">
-          <div className="space-y-5 p-10">
-            <p className="text-xl font-medium leading-none text-pinkDK">Changer mes informations</p>
-            <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
-              <div className="w-full space-y-2">
-                <label className="font-semibold">Prénom</label>
-                <input
-                  type="text"
-                  name="first_name"
-                  value={userProfile?.first_name || ""}
-                  onChange={handleChange}
-                  className="w-full rounded-full border border-grayDK"
-                />
-              </div>
-              <div className="w-full space-y-2">
-                <label className="font-semibold">Nom</label>
-                <input
-                  type="text"
-                  name="last_name"
-                  value={userProfile?.last_name || ""}
-                  onChange={handleChange}
-                  className="w-full rounded-full border border-grayDK"
-                />
-              </div>
+    <div className="space-y-6">
+      <div className="divide-y divide-slate-200/80 rounded-xl border border-slate-200/80 bg-white shadow-surface">
+        <div className="space-y-4 p-6">
+          <h2 className="text-base font-semibold text-darkBlueDK">Coordonnées personnelles</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor="owner-first-name" className="text-xs font-medium text-slate-600">
+                Prénom
+              </label>
+              <input
+                id="owner-first-name"
+                type="text"
+                name="first_name"
+                value={userProfile?.first_name || ""}
+                onChange={handleChange}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
             </div>
-            <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
-              <div className="w-full space-y-2">
-                <label className="font-semibold">Adresse e-mail</label>
-                <input
-                  type="email"
-                  name="email"
-                  value={userProfile?.email || ""}
-                  onChange={handleChange}
-                  className="w-full rounded-full border border-grayDK"
-                />
-                {errors?.emailUpdate && <p className="text-red-500">{errors?.emailUpdate}</p>}
-                {updateEmailSent && (
-                  <p className="text-pinkDK">
-                    Des emails de confirmations ont été envoyés à{" "}
-                    <span className="underline">{userProfile?.email}</span>, ainsi qu'à votre{" "}
-                    <span className="underline">nouvelle adresse</span>. Merci de la confirmer d'ici 24h.
-                  </p>
-                )}
-              </div>
-              <div className="w-full space-y-2">
-                <label className="font-semibold">Numéro de téléphone</label>
-                <input
-                  type="tel"
-                  name="phone_number"
-                  value={userProfile?.phone_number || ""}
-                  onChange={handleChange}
-                  className="w-full rounded-full border border-grayDK"
-                />
-              </div>
+            <div className="space-y-1.5">
+              <label htmlFor="owner-last-name" className="text-xs font-medium text-slate-600">
+                Nom
+              </label>
+              <input
+                id="owner-last-name"
+                type="text"
+                name="last_name"
+                value={userProfile?.last_name || ""}
+                onChange={handleChange}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
             </div>
-          </div>
-          <hr />
-          <div className="space-y-5 p-10">
-            <p className="text-xl font-medium leading-none text-pinkDK">Changer mon mot de passe</p>
-            <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
-              <div className="w-full space-y-2">
-                <label className="font-semibold">Nouveau mot de passe</label>
-                <input
-                  type="password"
-                  name="newPassword"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full rounded-full border border-grayDK"
-                />
-                {passwordUpdated && <p className="text-pinkDK">Mot de passe mis à jour</p>}
-              </div>
-              <div className="w-full space-y-2">
-                <label className="font-semibold">Confirmation du nouveau mot de passe</label>
-                <input
-                  type="password"
-                  name="confirmNewPassword"
-                  value={confirmNewPassword}
-                  onChange={(e) => setConfirmNewPassword(e.target.value)}
-                  className="w-full rounded-full border border-grayDK"
-                />
-                {errors?.confirmationNewPassword && <p className="text-red-500">{errors?.confirmationNewPassword}</p>}
-              </div>
+            <div className="space-y-1.5">
+              <label htmlFor="owner-email" className="text-xs font-medium text-slate-600">
+                Adresse e-mail
+              </label>
+              <input
+                id="owner-email"
+                type="email"
+                name="email"
+                value={userProfile?.email || ""}
+                onChange={handleChange}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
+              {errors?.emailUpdate ? <p className="text-xs text-red-600">{errors.emailUpdate}</p> : null}
+              {updateEmailSent ? (
+                <p className="text-xs text-emerald-700">
+                  Des e-mails de confirmation ont été envoyés à <span className="underline">{userProfile?.email}</span>{" "}
+                  ainsi qu&apos;à votre nouvelle adresse (valables 24&nbsp;h).
+                </p>
+              ) : null}
             </div>
-          </div>
-          <hr />
-          <div className="space-y-5 p-10">
-            <div className="item-center flex flex-col gap-2 sm:flex-row ">
-              <p className="text-xl font-medium leading-none text-pinkDK">Mot de passe actuel</p>
-              <p>Obligatoire pour toute modification</p>
+            <div className="space-y-1.5">
+              <label htmlFor="owner-phone" className="text-xs font-medium text-slate-600">
+                Numéro de téléphone
+              </label>
+              <input
+                id="owner-phone"
+                type="tel"
+                name="phone_number"
+                value={userProfile?.phone_number || ""}
+                onChange={handleChange}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
             </div>
-            <div className="item-center flex flex-col gap-5 sm:mr-10 sm:flex-row sm:gap-10">
-              <div className="space-y-2 sm:w-1/2">
-                <label className="font-semibold">Mot de passe</label>
-                <input
-                  type="password"
-                  name="invalidCurrentPassword"
-                  value={currentPassword}
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full rounded-full border border-grayDK"
-                />
-              </div>
-            </div>
-            {errors?.invalidCurrentPassword && <p className="text-red-500">{errors?.invalidCurrentPassword}</p>}
           </div>
         </div>
-        <div className="flex justify-end">
-          <button onClick={updateProfile} className="mt-5 rounded-full bg-pinkDK px-4 py-2 text-white">
-            {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
-          </button>
+
+        <div className="space-y-4 p-6">
+          <h2 className="text-base font-semibold text-darkBlueDK">Sécurité &amp; mot de passe</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="space-y-1.5">
+              <label htmlFor="owner-current-password" className="text-xs font-medium text-slate-600">
+                Mot de passe actuel
+              </label>
+              <input
+                id="owner-current-password"
+                type="password"
+                name="invalidCurrentPassword"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                placeholder="Requis pour enregistrer"
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
+              {errors?.invalidCurrentPassword ? (
+                <p className="text-xs text-red-600">{errors.invalidCurrentPassword}</p>
+              ) : null}
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="owner-new-password" className="text-xs font-medium text-slate-600">
+                Nouveau mot de passe
+              </label>
+              <input
+                id="owner-new-password"
+                type="password"
+                name="newPassword"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
+              {passwordUpdated ? <p className="text-xs text-emerald-700">Mot de passe mis à jour.</p> : null}
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="owner-confirm-password" className="text-xs font-medium text-slate-600">
+                Confirmation
+              </label>
+              <input
+                id="owner-confirm-password"
+                type="password"
+                name="confirmNewPassword"
+                value={confirmNewPassword}
+                onChange={(e) => setConfirmNewPassword(e.target.value)}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
+              {errors?.confirmationNewPassword ? (
+                <p className="text-xs text-red-600">{errors.confirmationNewPassword}</p>
+              ) : null}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* <DeleteAccount session={session} userProfile={userProfile} /> */}
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={updateProfile}
+          disabled={loading}
+          className="h-9 rounded-lg bg-darkBlueDK px-5 text-sm font-medium text-white transition-colors hover:bg-darkBlueDK/90 disabled:opacity-60"
+        >
+          {loading ? "Enregistrement…" : "Enregistrer les modifications"}
+        </button>
+      </div>
     </div>
   );
 };

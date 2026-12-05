@@ -2,10 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import FsLightbox from "fslightbox-react";
-import { TrashIcon } from "lucide-react";
+import { Search, Trash2 } from "lucide-react";
 import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { AttributesOfProperties, KeyOfProperties, Properties } from "@/services/client/properties-service";
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import { UppyUploader } from "../../uppy-uploader";
 import { usePropertiesStore } from "@/stores/properties/properties-store";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -14,6 +13,20 @@ import { HandlePropertyVirtualVisitsGET } from "@/app/api/admin/handle-property-
 import { PropertyVirtualVisit } from "@/types/database/Properties/property-medias/PropertyVirtualVisit";
 import { Button } from "@/components/ui/button";
 import { RoomType } from "@/types/database/Properties/RoomType";
+
+const ROOM_OPTIONS: Array<{ value: RoomType; label: string }> = [
+  { value: RoomType.LivingRoom, label: "Salon / Séjour" },
+  { value: RoomType.Kitchen, label: "Cuisine" },
+  { value: RoomType.Bedroom, label: "Chambre" },
+  { value: RoomType.Bathroom, label: "Salle de bain" },
+  { value: RoomType.DiningRoom, label: "Salle à manger" },
+  { value: RoomType.Entry, label: "Entrée" },
+  { value: RoomType.Balcon, label: "Balcon / Terrasse" },
+  { value: RoomType.Dressing, label: "Dressing" },
+  { value: RoomType.Garden, label: "Jardin" },
+  { value: RoomType.Window, label: "Vue / Fenêtre" },
+  { value: RoomType.Other, label: "Autre" },
+];
 
 export type AdminPropertyVirtualVisitProps = {};
 export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
@@ -31,12 +44,12 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
   const updatePropertyVirtualVisitMutation = useMutation({
     mutationKey: [`updateVirtualVisitsForPropertyId${selectedProperty.property_id}`],
     mutationFn: (overrides: AttributesOfProperties) => updatePropertyData(overrides),
-    onSuccess(updatedProperty, variables, context) {
+    onSuccess(updatedProperty) {
       setSelectedProperty(updatedProperty);
-      toast.success("[Virtual Visits] Property updated", { position: "bottom-right" });
+      toast.success("Visites virtuelles mises à jour", { position: "bottom-right" });
     },
     onError: (error) => {
-      toast.error("[Virtual Visits] Error updating property", { position: "bottom-right" });
+      toast.error("Erreur lors de la mise à jour des visites virtuelles", { position: "bottom-right" });
       console.error(error);
     },
     onSettled: () => {
@@ -44,25 +57,16 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
     },
   });
 
-  // TODO maybe create a computed value automatically recalculated when selectedProperty changes
-  /** Map of virtual visits filepath to description, used to sync storage with DB */
   const virtualVisitsFilepathToDataMap: { [filepath: string]: PropertyVirtualVisit } = useMemo(() => {
     if (!selectedProperty.property_virtual_visits) {
       return {};
     }
 
     const _virtualVisits = selectedProperty.property_virtual_visits as PropertyVirtualVisit[];
-    const _virtualVisitsMap = _virtualVisits.reduce(
-      (cumul, current) => {
-        return {
-          ...cumul, //
-          [current.image_filepath]: current,
-        };
-      },
+    return _virtualVisits.reduce(
+      (cumul, current) => ({ ...cumul, [current.image_filepath]: current }),
       {} as { [filepath: string]: PropertyVirtualVisit },
     );
-
-    return _virtualVisitsMap;
   }, [selectedProperty.property_virtual_visits]);
 
   useEffect(() => {
@@ -77,33 +81,23 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
         }),
     ).then((res) => res.json());
 
-    return images as HandlePropertyVirtualVisitsGET;
+    return (Array.isArray(images) ? images : []) as HandlePropertyVirtualVisitsGET;
   }
 
-  /** Sync virtual visits storage with DB, storage is the trusted source of truth */
   async function syncVirtualVisitsStorageWithDB() {
     try {
-      const storageImages: HandlePropertyVirtualVisitsGET = await fetch(
-        `/api/admin/handle-property-virtual-visits?` +
-          new URLSearchParams({
-            propertyId: selectedProperty.property_id.toString(),
-          }),
-      ).then((res) => res.json());
+      const storageImages = await fetchPublicPropertyVirtualVisitsFromStorage();
+      if (!Array.isArray(storageImages) || storageImages.length === 0) return storageImages;
 
-      const mergedVirtualVisits = storageImages.map((storageImage) => {
-        const propertyVirtualVisit: PropertyVirtualVisit = {
-          image_filepath: storageImage.filePath,
-          description: virtualVisitsFilepathToDataMap[storageImage.filePath]?.description || "",
-          type: virtualVisitsFilepathToDataMap[storageImage.filePath]?.type,
-        };
-
-        return propertyVirtualVisit;
-      });
+      const mergedVirtualVisits = storageImages.map((storageImage) => ({
+        image_filepath: storageImage.filePath,
+        description: virtualVisitsFilepathToDataMap[storageImage.filePath]?.description || "",
+        type: virtualVisitsFilepathToDataMap[storageImage.filePath]?.type,
+      }));
 
       updatePropertyVirtualVisitMutation.mutate({ property_virtual_visits: mergedVirtualVisits });
       return storageImages;
     } catch (error) {
-      toast.error("Error syncing virtual visits storage with DB");
       console.error("[syncVirtualVisitsStorageWithDB] Error", error);
     }
   }
@@ -116,8 +110,7 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
       type: null,
     }));
 
-    const updatedVirtualVisits = [...currentVirtualVisits, ...newVirtualVisits];
-    updatePropertyVirtualVisitMutation.mutate({ property_virtual_visits: updatedVirtualVisits });
+    updatePropertyVirtualVisitMutation.mutate({ property_virtual_visits: [...currentVirtualVisits, ...newVirtualVisits] });
   }
 
   async function updatePropertyData(
@@ -139,21 +132,20 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
     }
 
     const { updatedProperty } = await response.json();
-
     return updatedProperty as Properties["Row"];
   }
 
   if (!selectedProperty) {
-    return <p className="text-2xl text-gray-500">Loading selected property...</p>;
+    return <p className="text-sm text-slate-500">Chargement du logement…</p>;
   }
 
   return (
-    <section className="admin-property-virtual-visit">
-      <header className="flex items-center gap-4">
-        <p className="mb-2 text-2xl text-greenDK">Visites virtuelles de la propriété</p>
-        <span>
-          {updatePropertyVirtualVisitMutation.isPending && <p className="text-gray-500">Updating property...</p>}
-        </span>
+    <section className="space-y-4 rounded-xl border border-slate-200/80 bg-white p-6 shadow-surface">
+      <header className="flex items-center justify-between gap-4">
+        <h3 className="text-base font-semibold text-darkBlueDK">Visites virtuelles 360°</h3>
+        {updatePropertyVirtualVisitMutation.isPending ? (
+          <span className="text-xs text-slate-500">Mise à jour…</span>
+        ) : null}
       </header>
 
       <UppyUploader
@@ -162,7 +154,7 @@ export function AdminPropertyVirtualVisit({}: AdminPropertyVirtualVisitProps) {
         folder={`${selectedProperty.property_id}/virtual-visits`}
         onFilesUploaded={handleFilesUpload}
       />
-      <div className="mb-8 flex flex-col gap-4 rounded-md border p-5">
+      <div className="rounded-lg border border-slate-200/80 bg-slate-50/40 p-4">
         <FileImagesForm
           virtualVisitsFilepathToDataMap={virtualVisitsFilepathToDataMap}
           fetchPropertyVirtualVisitsQuery={fetchPropertyVirtualVisitsQuery}
@@ -200,10 +192,7 @@ export function FileImagesForm({
   }, [virtualVisitsFilepathToDataMap]);
 
   async function handleMediasDelete(filePath: string) {
-    if (!fetchPropertyVirtualVisitsQuery.data) {
-      console.warn("No property medias");
-      return;
-    }
+    if (!fetchPropertyVirtualVisitsQuery.data) return;
 
     try {
       const response = await fetch("/api/admin/delete-property-media-file", {
@@ -219,10 +208,10 @@ export function FileImagesForm({
       const updatedMedias = selectedProperty.property_virtual_visits?.filter(
         (media: PropertyVirtualVisit) => media.image_filepath !== filePath,
       );
-      updatePropertyVirtualVisitMutation.mutate({ property_virtual_visits: updatedMedias });
+      updatePropertyVirtualVisitMutation?.mutate({ property_virtual_visits: updatedMedias });
     } catch (error) {
-      toast.error("Error deleting media");
-      console.error("Error deleting media: ", error);
+      toast.error("Erreur lors de la suppression de la visite virtuelle");
+      console.error("Error deleting media:", error);
     }
   }
 
@@ -236,83 +225,89 @@ export function FileImagesForm({
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const updatedPropertyVirtualVisit: PropertyVirtualVisit[] = Object.values(tmpVirtualVisitsFilepathToDescriptionMap);
-
-    updatePropertyVirtualVisitMutation.mutate({ property_virtual_visits: updatedPropertyVirtualVisit });
+    updatePropertyVirtualVisitMutation?.mutate({ property_virtual_visits: updatedPropertyVirtualVisit });
   }
 
   if (fetchPropertyVirtualVisitsQuery.isLoading) {
-    return <p className="text-2xl text-gray-500">Loading...</p>;
+    return <p className="text-sm text-slate-500">Chargement…</p>;
   }
 
   if (fetchPropertyVirtualVisitsQuery.isError) {
-    return <p className="text-2xl text-gray-500">Error</p>;
+    return <p className="text-sm text-red-600">Erreur lors du chargement des visites virtuelles.</p>;
   }
 
-  if (fetchPropertyVirtualVisitsQuery.data?.length === 0) {
-    return <p className="text-2xl text-gray-500">Aucunes visites virtuelles</p>;
+  if (!fetchPropertyVirtualVisitsQuery.data || fetchPropertyVirtualVisitsQuery.data.length === 0) {
+    return <p className="text-sm text-slate-500">Aucune visite virtuelle enregistrée.</p>;
   }
 
   return (
-    <form id="test-form" className="flex flex-col gap-4" onSubmit={handleSubmit}>
-      <div className="grid gap-2 sm:grid-cols-4">
-        {fetchPropertyVirtualVisitsQuery.data?.map((image, index: number) => (
-          <div key={`property-image-${image.url}`} className="group relative">
-            <div className="relative">
-              <img src={image.url} alt={`Property image ${image.url}`} className="aspect-square w-full object-cover" />
-              <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                <button title="zoom" type="button" onClick={() => toggleLightboxOnSlide(index)}>
-                  <MagnifyingGlassIcon className="w-7 text-white hover:text-greenDK" />
+    <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+      <div className="grid gap-3 sm:grid-cols-4">
+        {fetchPropertyVirtualVisitsQuery.data.map((image, index: number) => (
+          <div key={`property-image-${image.url}`} className="group space-y-2">
+            <div className="relative overflow-hidden rounded-lg border border-slate-200/80">
+              <img
+                src={image.url}
+                alt={`Panorama visite virtuelle ${index + 1}`}
+                className="aspect-square w-full object-cover"
+              />
+              <div className="absolute inset-0 flex items-center justify-center gap-3 bg-darkBlueDK/60 opacity-0 transition-opacity group-hover:opacity-100">
+                <button
+                  title="Agrandir"
+                  type="button"
+                  onClick={() => toggleLightboxOnSlide(index)}
+                  className="rounded-lg bg-white/90 p-2 text-darkBlueDK hover:bg-white"
+                >
+                  <Search className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <button title="delete" type="button" onClick={() => handleMediasDelete(image.filePath)}>
-                  <TrashIcon className="w-7 text-white hover:text-greenDK" />
+                <button
+                  title="Supprimer"
+                  type="button"
+                  onClick={() => handleMediasDelete(image.filePath)}
+                  className="rounded-lg bg-white/90 p-2 text-red-600 hover:bg-white"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </div>
-            <div className="relative">
-              <input type="hidden" name="image_filepath" value={image.filePath} />
-              <input
-                className="w-full"
-                type="text"
-                name="description"
-                defaultValue={virtualVisitsFilepathToDataMap[image.filePath]?.description || ""}
-                value={tmpVirtualVisitsFilepathToDescriptionMap[image.filePath]?.description || ""}
-                onChange={(e) =>
-                  setTmpVirtualVisitsFilepathToDescriptionMap((curr) => ({
-                    ...curr,
-                    [image.filePath]: {
-                      ...curr[image.filePath],
-                      description: e.target.value,
-                    },
-                  }))
-                }
-              />
-            </div>
+            <input type="hidden" name="image_filepath" value={image.filePath} />
+            <input
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-darkBlueDK focus:border-darkBlueDK focus:outline-none"
+              type="text"
+              name="description"
+              placeholder="Légende"
+              value={tmpVirtualVisitsFilepathToDescriptionMap[image.filePath]?.description || ""}
+              onChange={(e) =>
+                setTmpVirtualVisitsFilepathToDescriptionMap((curr) => ({
+                  ...curr,
+                  [image.filePath]: {
+                    ...curr[image.filePath],
+                    image_filepath: image.filePath,
+                    description: e.target.value,
+                  },
+                }))
+              }
+            />
             <select
-              className="w-full"
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-darkBlueDK focus:border-darkBlueDK focus:outline-none"
               name="type"
-              defaultValue={virtualVisitsFilepathToDataMap[image.filePath]?.type ?? RoomType.Other}
               value={tmpVirtualVisitsFilepathToDescriptionMap[image.filePath]?.type ?? RoomType.Other}
               onChange={(e) =>
                 setTmpVirtualVisitsFilepathToDescriptionMap((curr) => ({
                   ...curr,
                   [image.filePath]: {
                     ...curr[image.filePath],
+                    image_filepath: image.filePath,
                     type: e.target.value as RoomType,
                   },
                 }))
               }
             >
-              <option value={RoomType.Balcon}>Balcon</option>
-              <option value={RoomType.Bathroom}>Bathroom</option>
-              <option value={RoomType.Bedroom}>Bedroom</option>
-              <option value={RoomType.DiningRoom}>Dining Room</option>
-              <option value={RoomType.Dressing}>Dressing</option>
-              <option value={RoomType.Entry}>Entry</option>
-              <option value={RoomType.Garden}>Garden</option>
-              <option value={RoomType.Kitchen}>Kitchen</option>
-              <option value={RoomType.LivingRoom}>Living room</option>
-              <option value={RoomType.Window}>Window</option>
-              <option value={RoomType.Other}>Other</option>
+              {ROOM_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
             </select>
           </div>
         ))}
@@ -321,22 +316,24 @@ export function FileImagesForm({
       <footer className="flex justify-end gap-2">
         <Button
           type="button"
-          variant="secondary"
-          onClick={() => {
-            console.log("reset", virtualVisitsFilepathToDataMap);
-            setTmpVirtualVisitsFilepathToDescriptionMap({ ...virtualVisitsFilepathToDataMap });
-          }}
+          size="sm"
+          variant="outline"
+          className="h-9 rounded-lg border-slate-200"
+          onClick={() => setTmpVirtualVisitsFilepathToDescriptionMap({ ...virtualVisitsFilepathToDataMap })}
         >
-          Reset
+          Réinitialiser
         </Button>
-        <Button type="submit">Submit</Button>
+        <Button type="submit" size="sm" className="h-9 rounded-lg bg-darkBlueDK text-white hover:bg-darkBlueDK/90">
+          Enregistrer
+        </Button>
       </footer>
       <FsLightbox
         toggler={lightboxController.toggler}
-        sources={[...fetchPropertyVirtualVisitsQuery.data?.map((image) => image.url)]}
-        types={[...new Array(fetchPropertyVirtualVisitsQuery.data?.length).fill("image")]}
+        sources={fetchPropertyVirtualVisitsQuery.data.map((image) => image.url)}
+        types={new Array(fetchPropertyVirtualVisitsQuery.data.length).fill("image")}
         slide={lightboxController.slide}
       />
     </form>
   );
 }
+

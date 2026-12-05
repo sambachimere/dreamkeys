@@ -1,14 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/lib/supabase/client";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
-
-import { updateUserProfileByUserId, verifyUserPassword } from "@/services/client/profile-service";
 import { useRouter } from "next/navigation";
-import { DeleteAccount } from "./delete-account";
+import { createClient } from "@/lib/supabase/client";
+import { updateUserProfileByUserId, verifyUserPassword } from "@/services/client/profile-service";
 import { toast } from "@/components/ui/use-toast";
-import { set } from "date-fns";
+import { DeleteAccount } from "./delete-account";
 
 type ErrorsType = {
   invalidCurrentPassword?: string;
@@ -19,7 +16,6 @@ type ErrorsType = {
 export const TenantEditProfilePage = ({ session, profile }) => {
   const router = useRouter();
   const supabase = createClient();
-  // const [openDeleteAccordion, setOpenDeleteAccordion] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [userProfile, setUserProfile] = useState(profile);
@@ -33,27 +29,24 @@ export const TenantEditProfilePage = ({ session, profile }) => {
   useEffect(() => {
     if (!session) {
       router.push("/");
+      return;
     }
 
-    const { email } = session?.user;
-    // console.log("email coming from session: ", email);
-
-    if (userProfile?.email !== email) {
+    const { email } = session?.user || {};
+    if (email && userProfile?.email !== email) {
       updateUserProfileByUserId({
         userId: session?.user?.id,
-        updateParams: {
-          email,
-        },
+        updateParams: { email },
       });
 
-      setUserProfile({
-        ...userProfile,
+      setUserProfile((prev) => ({
+        ...prev,
         email,
-      });
+      }));
     }
   }, [session]);
 
-  function handleChange(e) {
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     const { name, value } = e.target;
     if (userProfile) {
       setUserProfile({
@@ -63,8 +56,27 @@ export const TenantEditProfilePage = ({ session, profile }) => {
     }
   }
 
+  async function checkCurrentPassword() {
+    try {
+      const verifyPassword = await verifyUserPassword({
+        password: currentPassword,
+      });
+      if (!verifyPassword) {
+        setErrors((prev) => ({
+          ...prev,
+          invalidCurrentPassword: "Mot de passe actuel incorrect.",
+        }));
+      }
+      return verifyPassword;
+    } catch (error) {
+      console.error("Error verifying password:", error);
+      return false;
+    }
+  }
+
   async function updateProfile() {
     setLoading(true);
+    setErrors({});
     const isPasswordValid = await checkCurrentPassword();
     if (!isPasswordValid) {
       setLoading(false);
@@ -72,7 +84,9 @@ export const TenantEditProfilePage = ({ session, profile }) => {
     }
 
     try {
-      updateUserProfileByUserId({
+      let hasError = false;
+
+      await updateUserProfileByUserId({
         userId: session?.user?.id,
         updateParams: {
           first_name: userProfile?.first_name,
@@ -85,31 +99,27 @@ export const TenantEditProfilePage = ({ session, profile }) => {
         const { data, error } = await supabase.auth.updateUser({
           email: userProfile?.email,
         });
-        // console.log("TenantEditProfilePage update email data: ", data);
-        if (data) {
+        if (error) {
+          hasError = true;
+          setErrors((prev) => ({
+            ...prev,
+            emailUpdate: "Erreur lors de la mise à jour de l'adresse e-mail.",
+          }));
+        } else if (data) {
           setUpdateEmailSent(true);
-        } else if (error) {
-          // console.error("error updating user email: ", error);
-          setErrors({
-            ...errors,
-            emailUpdate: "Erreur lors de la mise à jour de l'email",
-          });
-          setLoading(false);
         }
       }
 
       if (newPassword && newPassword === confirmNewPassword) {
-        // console.log("newPassword: ", newPassword);
         const { error } = await supabase.auth.updateUser({
           password: newPassword,
         });
         if (error) {
-          // console.error("error updating password: ", error);
-          setErrors({
-            ...errors,
-            confirmationNewPassword: "Erreur lors de la mise à jour du mot de passe",
-          });
-          setLoading(false);
+          hasError = true;
+          setErrors((prev) => ({
+            ...prev,
+            confirmationNewPassword: "Erreur lors de la mise à jour du mot de passe.",
+          }));
         } else {
           setNewPassword("");
           setConfirmNewPassword("");
@@ -117,224 +127,180 @@ export const TenantEditProfilePage = ({ session, profile }) => {
           setPasswordUpdated(true);
         }
       } else if (newPassword && newPassword !== confirmNewPassword) {
-        setErrors({
-          ...errors,
-          confirmationNewPassword: "Les mots de passe ne correspondent pas",
-        });
-        setLoading(false);
+        hasError = true;
+        setErrors((prev) => ({
+          ...prev,
+          confirmationNewPassword: "Les mots de passe ne correspondent pas.",
+        }));
       }
 
-      if (errors?.emailUpdate || errors?.confirmationNewPassword) {
+      if (hasError) {
         return;
       }
 
       toast({
         title: "Profil mis à jour",
       });
-
-      setErrors({});
     } catch (error) {
       toast({
         title: "Erreur lors de la mise à jour du profil",
-        variant: "orange",
+        variant: "destructive",
       });
     } finally {
       setLoading(false);
     }
   }
 
-  async function checkCurrentPassword() {
-    try {
-      const verifyPassword = await verifyUserPassword({
-        password: currentPassword,
-      });
-      // console.log("verifyPassword: ", verifyPassword);
-      if (!verifyPassword) {
-        setErrors({
-          ...errors,
-          invalidCurrentPassword: "Mot de passe incorrect",
-        });
-      }
-
-      return verifyPassword;
-    } catch (error) {
-      console.log("error: ", error);
-    }
-  }
-
-  async function handleDeleteAccount() {
-    try {
-      await updateUserProfileByUserId({
-        userId: session?.user?.id,
-        updateParams: {
-          ...userProfile,
-          to_be_deleted: true,
-        },
-      });
-
-      alert("Profile deleted!");
-      router.push("/");
-    } catch (error) {
-      alert("Error updating the profile!");
-    }
-  }
-
   return (
-    <>
-      <div className="m-5 space-y-10">
-        <h1 className="text-3xl font-semibold sm:text-5xl">Mon compte</h1>
+    <div className="mx-auto max-w-4xl space-y-6 px-4 py-6 text-darkBlueDK sm:px-6 lg:px-8 lg:py-8">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-darkBlueDK sm:text-3xl">Mon compte</h1>
+        <p className="mt-1 text-sm text-slate-500">
+          Gérez vos coordonnées personnelles et la sécurité de votre espace locataire.
+        </p>
+      </div>
 
-        <div>
-          <div className="rounded-[8px] shadow-shadowDK">
-            <div className="space-y-5 p-5 md:p-10">
-              <p className="text-xl font-medium leading-none text-pinkDK">Changer mes informations</p>
-              <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Prénom</label>
-                  <input
-                    type="text"
-                    name="first_name"
-                    value={userProfile?.first_name || ""}
-                    onChange={handleChange}
-                    className="w-full rounded-full border border-grayDK"
-                  />
-                </div>
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Nom</label>
-                  <input
-                    type="text"
-                    name="last_name"
-                    value={userProfile?.last_name || ""}
-                    onChange={handleChange}
-                    className="w-full rounded-full border border-grayDK"
-                  />
-                </div>
-              </div>
-              <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Adresse e-mail</label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={userProfile?.email || ""}
-                    onChange={handleChange}
-                    className="w-full rounded-full border border-grayDK"
-                  />
-                  {errors?.emailUpdate && <p className="text-red-500">{errors?.emailUpdate}</p>}
-                  {updateEmailSent && (
-                    <p className="text-greenDK">
-                      Des emails de confirmations ont été envoyés à{" "}
-                      <span className="underline">{userProfile?.email}</span>, ainsi qu'à votre{" "}
-                      <span className="underline">nouvelle adresse</span>. Merci de la confirmer d'ici 24h.
-                    </p>
-                  )}
-                </div>
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Numéro de téléphone</label>
-                  <input
-                    type="tel"
-                    name="phone_number"
-                    value={userProfile?.phone_number || ""}
-                    onChange={handleChange}
-                    className="w-full rounded-full border border-grayDK"
-                  />
-                </div>
-              </div>
+      <div className="divide-y divide-slate-200/80 rounded-xl border border-slate-200/80 bg-white shadow-surface">
+        <div className="space-y-4 p-6">
+          <h2 className="text-base font-semibold text-darkBlueDK">Coordonnées personnelles</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor="tenant-first-name" className="text-xs font-medium text-slate-600">
+                Prénom
+              </label>
+              <input
+                id="tenant-first-name"
+                type="text"
+                name="first_name"
+                value={userProfile?.first_name || ""}
+                onChange={handleChange}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
             </div>
-            <hr />
-            <div className="space-y-5 p-5 md:p-10">
-              <p className="text-xl font-medium leading-none text-pinkDK">Changer mon mot de passe</p>
-              <div className="item-center flex flex-col gap-5 sm:flex-row sm:gap-10">
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Nouveau mot de passe</label>
-                  <input
-                    type="password"
-                    name="newPassword"
-                    value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)}
-                    className="w-full rounded-full border border-grayDK"
-                  />
-                  {passwordUpdated && <p className="text-greenDK">Mot de passe mis à jour</p>}
-                </div>
-                <div className="w-full space-y-2">
-                  <label className="font-semibold">Confirmation du nouveau mot de passe</label>
-                  <input
-                    type="password"
-                    name="confirmNewPassword"
-                    value={confirmNewPassword}
-                    onChange={(e) => setConfirmNewPassword(e.target.value)}
-                    className="w-full rounded-full border border-grayDK"
-                  />
-                  {errors?.confirmationNewPassword && <p className="text-red-500">{errors?.confirmationNewPassword}</p>}
-                </div>
-              </div>
+            <div className="space-y-1.5">
+              <label htmlFor="tenant-last-name" className="text-xs font-medium text-slate-600">
+                Nom
+              </label>
+              <input
+                id="tenant-last-name"
+                type="text"
+                name="last_name"
+                value={userProfile?.last_name || ""}
+                onChange={handleChange}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
             </div>
-            <hr />
-            <div className="space-y-5 p-5 md:p-10">
-              <div className="item-center flex flex-col gap-2 sm:flex-row ">
-                <p className="text-xl font-medium leading-none text-pinkDK">Mot de passe actuel</p>
-                <p>Obligatoire pour toute modification</p>
-              </div>
-              <div className="item-center flex flex-col gap-5 sm:mr-10 sm:flex-row sm:gap-10">
-                <div className="space-y-2 sm:w-1/2">
-                  <label className="font-semibold">Mot de passe</label>
-                  <input
-                    type="password"
-                    name="invalidCurrentPassword"
-                    value={currentPassword}
-                    onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="w-full rounded-full border border-grayDK"
-                  />
-                </div>
-              </div>
-              {errors?.invalidCurrentPassword && <p className="text-red-500">{errors?.invalidCurrentPassword}</p>}
+            <div className="space-y-1.5">
+              <label htmlFor="tenant-email" className="text-xs font-medium text-slate-600">
+                Adresse e-mail
+              </label>
+              <input
+                id="tenant-email"
+                type="email"
+                name="email"
+                value={userProfile?.email || ""}
+                onChange={handleChange}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
+              {errors?.emailUpdate ? (
+                <p role="alert" className="text-xs text-red-600">
+                  {errors.emailUpdate}
+                </p>
+              ) : null}
+              {updateEmailSent ? (
+                <p className="text-xs text-emerald-700">
+                  Des e-mails de confirmation ont été envoyés à <span className="underline">{userProfile?.email}</span>{" "}
+                  ainsi qu&apos;à votre nouvelle adresse (valables 24&nbsp;h).
+                </p>
+              ) : null}
             </div>
-          </div>
-          <div className="flex justify-end">
-            <button
-              onClick={updateProfile}
-              className="mt-5 rounded-full bg-pinkDK px-4 py-2 text-white transition-colors duration-300 hover:bg-opacity-90"
-            >
-              {loading ? "Enregistrement en cours..." : "Enregistrer les modifications"}
-            </button>
+            <div className="space-y-1.5">
+              <label htmlFor="tenant-phone" className="text-xs font-medium text-slate-600">
+                Numéro de téléphone
+              </label>
+              <input
+                id="tenant-phone"
+                type="tel"
+                name="phone_number"
+                value={userProfile?.phone_number || ""}
+                onChange={handleChange}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
+            </div>
           </div>
         </div>
 
-        <DeleteAccount session={session} userProfile={userProfile} />
-        {/* <div
-          className="border-l-8 border-orange-600 rounded-md shadow-shadowDK cursor-pointer"
-          onClick={() => setOpenDeleteAccordion(!openDeleteAccordion)}
-        >
-          <div className="flex items-center justify-between border-b p-4">
-            <h2 className="text-lg font-medium text-orangeDK">Supprimer mon compte</h2>
-            <div className="border border-orangeDK p-2 rounded-full">
-              {openDeleteAccordion ? (
-                <ChevronUpIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-              ) : (
-                <ChevronDownIcon className="text-orangeDK h-6 w-6" aria-hidden="true" />
-              )}
+        <div className="space-y-4 p-6">
+          <h2 className="text-base font-semibold text-darkBlueDK">Sécurité &amp; mot de passe</h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="space-y-1.5">
+              <label htmlFor="tenant-current-password" className="text-xs font-medium text-slate-600">
+                Mot de passe actuel
+              </label>
+              <input
+                id="tenant-current-password"
+                type="password"
+                name="invalidCurrentPassword"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                placeholder="Requis pour enregistrer"
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
+              {errors?.invalidCurrentPassword ? (
+                <p role="alert" className="text-xs text-red-600">
+                  {errors.invalidCurrentPassword}
+                </p>
+              ) : null}
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="tenant-new-password" className="text-xs font-medium text-slate-600">
+                Nouveau mot de passe
+              </label>
+              <input
+                id="tenant-new-password"
+                type="password"
+                name="newPassword"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
+              {passwordUpdated ? <p className="text-xs text-emerald-700">Mot de passe mis à jour.</p> : null}
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="tenant-confirm-password" className="text-xs font-medium text-slate-600">
+                Confirmation
+              </label>
+              <input
+                id="tenant-confirm-password"
+                type="password"
+                name="confirmNewPassword"
+                value={confirmNewPassword}
+                onChange={(e) => setConfirmNewPassword(e.target.value)}
+                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+              />
+              {errors?.confirmationNewPassword ? (
+                <p role="alert" className="text-xs text-red-600">
+                  {errors.confirmationNewPassword}
+                </p>
+              ) : null}
             </div>
           </div>
-
-          {openDeleteAccordion ? (
-            <div
-              className="p-5"
-              onClick={(e) => {
-                e.stopPropagation();
-              }}
-            >
-              <p>
-                Vous n'êtes pas satisfait des services de DreamKeys ? Vous pouvez à tout moment supprimer votre compte. Attention,
-                cette action est irréversible.
-              </p>
-
-              <button onClick={handleDeleteAccount} className="px-4 py-2 bg-orangeDK text-white rounded-full mt-5">
-                Supprimer mon compte
-              </button>
-            </div>
-          ) : null}
-        </div> */}
+        </div>
       </div>
-    </>
+
+      <div className="flex justify-end">
+        <button
+          type="button"
+          onClick={updateProfile}
+          disabled={loading}
+          className="h-9 rounded-lg bg-darkBlueDK px-5 text-sm font-medium text-white transition-colors hover:bg-darkBlueDK/90 disabled:opacity-60"
+        >
+          {loading ? "Enregistrement…" : "Enregistrer les modifications"}
+        </button>
+      </div>
+
+      <DeleteAccount session={session} userProfile={userProfile} />
+    </div>
   );
 };
+

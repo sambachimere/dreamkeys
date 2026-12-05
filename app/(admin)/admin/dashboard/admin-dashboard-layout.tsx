@@ -1,13 +1,13 @@
 "use client";
 
-import { Fragment, useEffect, useState } from "react";
-import { Dialog, Transition } from "@headlessui/react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Bell,
   Building2,
+  ExternalLink,
   FileCheck2,
   Gift,
   Inbox,
@@ -48,7 +48,16 @@ export function AdminDashboardLayout({ session, children }: { session: any; chil
     if (session?.user?.id) {
       fetchUserProfile({ userId: session.user.id });
     }
-  }, [session?.user?.id]);
+  }, [session?.user?.id, fetchUserProfile]);
+
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [sidebarOpen]);
 
   async function handleSignOut() {
     try {
@@ -62,136 +71,131 @@ export function AdminDashboardLayout({ session, children }: { session: any; chil
   }
 
   function isActive(item: (typeof NAVIGATION)[number]) {
-    if (item.exact) return pathname === item.href;
-    return pathname === item.href || pathname?.startsWith(`${item.href}/`);
+    if (!pathname) return false;
+    const current = pathname.replace(/\/+$/, "") || "/";
+    const target = item.href.replace(/\/+$/, "") || "/";
+    if (item.exact) return current === target;
+    return current === target || current.startsWith(`${target}/`);
   }
 
   const navContent = (onNavigate?: () => void) => (
-    <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-4 pb-5 pt-4">
-      <div className="flex items-center justify-between px-2">
-        <Link href="/" className="flex h-12 shrink-0 items-center transition-opacity hover:opacity-85">
-          <Image src={Logo} alt="Logo DreamKeys" className="h-auto w-36" priority />
+    <div className="flex h-full flex-col bg-white">
+      <div className="flex h-14 shrink-0 items-center justify-between border-b border-slate-200/80 px-5">
+        <Link href="/" className="flex items-center transition-opacity hover:opacity-85">
+          <Image src={Logo} alt="DreamKeys" className="h-auto w-32" priority />
         </Link>
-        <span className="rounded-full bg-[#F7F5F2] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-pinkDK">
-          Agence
-        </span>
+        <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">Agence</span>
       </div>
 
-      <nav className="flex flex-1 flex-col" aria-label="Navigation back-office agence">
-        <ul role="list" className="flex flex-1 flex-col gap-y-6">
-          <li>
-            <ul role="list" className="space-y-1">
-              {NAVIGATION.map((item) => {
-                const active = isActive(item);
-                const Icon = item.icon;
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      onClick={onNavigate}
-                      className={cn(
-                        "group flex items-center gap-x-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
-                        active
-                          ? "bg-darkBlueDK text-white shadow-sm"
-                          : "text-slate-600 hover:bg-[#F7F5F2] hover:text-darkBlueDK",
-                      )}
-                    >
-                      <Icon
-                        className={cn(
-                          "h-4 w-4 shrink-0",
-                          active ? "text-white" : "text-slate-400 group-hover:text-darkBlueDK",
-                        )}
-                        aria-hidden="true"
-                      />
-                      <span>{item.name}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </li>
-
-          <li className="mt-auto border-t border-stone-200/80 pt-4">
-            <button
-              type="button"
-              onClick={handleSignOut}
-              className="flex w-full items-center gap-x-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50"
-            >
-              <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Se déconnecter</span>
-            </button>
-          </li>
+      <nav className="flex flex-1 flex-col justify-between overflow-y-auto px-3 py-4" aria-label="Navigation back-office agence">
+        <ul role="list" className="space-y-1">
+          {NAVIGATION.map((item) => {
+            const active = isActive(item);
+            const Icon = item.icon;
+            return (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={onNavigate}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-darkBlueDK text-white"
+                      : "text-slate-600 hover:bg-slate-100/80 hover:text-darkBlueDK",
+                  )}
+                >
+                  <Icon
+                    className={cn(
+                      "h-4 w-4 shrink-0",
+                      active ? "text-white" : "text-slate-400 group-hover:text-darkBlueDK",
+                    )}
+                    aria-hidden="true"
+                  />
+                  <span>{item.name}</span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
+
+        <div className="mt-6 border-t border-slate-200/80 pt-4 pb-14">
+          <button
+            type="button"
+            onClick={handleSignOut}
+            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-600 transition-colors hover:bg-red-50 hover:text-red-600"
+          >
+            <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Se déconnecter</span>
+          </button>
+        </div>
       </nav>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F5F2]/40">
-      <Transition.Root show={sidebarOpen} as={Fragment}>
-        <Dialog as="div" className="relative z-50 lg:hidden" onClose={setSidebarOpen}>
-          <Transition.Child
-            as={Fragment}
-            enter="transition-opacity ease-linear duration-200"
-            enterFrom="opacity-0"
-            enterTo="opacity-100"
-            leave="transition-opacity ease-linear duration-200"
-            leaveFrom="opacity-100"
-            leaveTo="opacity-0"
-          >
-            <div className="fixed inset-0 bg-darkBlueDK/60 backdrop-blur-xs" />
-          </Transition.Child>
-
-          <div className="fixed inset-0 flex">
-            <Transition.Child
-              as={Fragment}
-              enter="transition ease-in-out duration-200 transform"
-              enterFrom="-translate-x-full"
-              enterTo="translate-x-0"
-              leave="transition ease-in-out duration-200 transform"
-              leaveFrom="translate-x-0"
-              leaveTo="-translate-x-full"
+    <div className="min-h-screen bg-slate-50/50">
+      {sidebarOpen ? (
+        <div role="dialog" aria-modal="true" aria-label="Menu agence" className="fixed inset-0 z-50 flex lg:hidden">
+          <div className="fixed inset-0 bg-darkBlueDK/50" onClick={() => setSidebarOpen(false)} />
+          <div className="relative z-10 flex w-72 max-w-[85vw] flex-col overscroll-contain bg-white shadow-elevated">
+            {navContent(() => setSidebarOpen(false))}
+            <button
+              type="button"
+              aria-label="Fermer le menu"
+              onClick={() => setSidebarOpen(false)}
+              className="absolute -right-12 top-3 rounded-lg bg-white/15 p-2 text-white hover:bg-white/25"
             >
-              <Dialog.Panel className="relative mr-16 flex w-full max-w-xs flex-1">
-                <div className="absolute left-full top-0 flex w-16 justify-center pt-4">
-                  <button
-                    type="button"
-                    aria-label="Fermer le menu"
-                    className="rounded-full p-2 text-white hover:bg-white/10"
-                    onClick={() => setSidebarOpen(false)}
-                  >
-                    <X className="h-5 w-5" aria-hidden="true" />
-                  </button>
-                </div>
-                {navContent(() => setSidebarOpen(false))}
-              </Dialog.Panel>
-            </Transition.Child>
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
           </div>
-        </Dialog>
-      </Transition.Root>
+        </div>
+      ) : null}
 
-      {/* Desktop sidebar */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:z-40 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-stone-200/80">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-slate-200/80">
         {navContent()}
       </aside>
 
-      <div className="lg:pl-64">
-        <div className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-stone-200/80 bg-white/95 px-4 backdrop-blur-md lg:hidden">
-          <button
-            type="button"
-            aria-label="Ouvrir le menu"
-            className="rounded-lg p-2 text-darkBlueDK hover:bg-[#F7F5F2]"
-            onClick={() => setSidebarOpen(true)}
-          >
-            <Menu className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <span className="text-sm font-semibold text-darkBlueDK">Back-office DreamKeys</span>
-          <div className="w-9" />
-        </div>
+      <div className="flex min-h-screen flex-col lg:pl-64">
+        <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Ouvrir le menu"
+              className="-ml-1.5 rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-darkBlueDK lg:hidden"
+              onClick={() => setSidebarOpen(true)}
+            >
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            </button>
 
-        <main className="min-h-screen pb-16">
-          <div className="2xl:px-3">{children}</div>
-        </main>
+            <Link
+              href="/appartements"
+              className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-darkBlueDK transition-colors hover:bg-slate-50 sm:inline-flex"
+            >
+              <ExternalLink className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              <span>Voir les annonces</span>
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Link
+              href="/admin/dashboard/notifications"
+              aria-label="Notifications agence"
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-darkBlueDK"
+            >
+              <Bell className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <div className="mx-1 hidden h-5 w-px bg-slate-200 sm:block" aria-hidden="true" />
+            <div className="flex items-center gap-2.5 px-1">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-darkBlueDK text-xs font-semibold text-white">
+                DK
+              </span>
+              <span className="hidden text-xs font-medium text-darkBlueDK sm:inline">Équipe DreamKeys</span>
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1">{children}</main>
       </div>
     </div>
   );

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getSession } from "@/services/server/auth-service";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { getInterventionStatusInfo } from "@/lib/intervention-status";
 import { formatDate } from "@/lib/utils";
 import { AdminNotificationsPage } from "./admin-notifications-page";
 
@@ -18,7 +19,9 @@ export default async function Page() {
       .limit(8),
     supabaseAdmin
       .from("interventions")
-      .select("intervention_id, cause, intervention_status, created_at, properties(address)")
+      .select(
+        "intervention_id, cause, review_status, quotation_status, quotation_owner_validation, intervention_datetime, intervention_status, intervention_bill_path, intervention_bill_status, payment_status, created_at, properties(address)",
+      )
       .order("created_at", { ascending: false })
       .limit(8),
   ]);
@@ -40,12 +43,6 @@ export default async function Page() {
     }
   };
 
-  const formatInterventionStatus = (status: boolean | null | undefined) => {
-    if (status === true) return "Terminée";
-    if (status === false) return "Annulée";
-    return "Ouverte";
-  };
-
   const notifications = [
     ...(applications || []).map((app: any) => ({
       id: `app-${app.application_id}`,
@@ -57,14 +54,17 @@ export default async function Page() {
         : "/admin/dashboard/applications",
       dateLabel: app.created_at ? formatDate(app.created_at) : "",
     })),
-    ...(interventions || []).map((item: any) => ({
-      id: `int-${item.intervention_id}`,
-      category: "intervention" as const,
-      title: `Intervention : ${item.cause || "Demande technique"}`,
-      subtitle: `${item.properties?.address || "Logement"} · ${formatInterventionStatus(item.intervention_status)}`,
-      href: `/admin/dashboard/interventions/${item.intervention_id}`,
-      dateLabel: item.created_at ? formatDate(item.created_at) : "",
-    })),
+    ...(interventions || []).map((item: any) => {
+      const statusInfo = getInterventionStatusInfo(item);
+      return {
+        id: `int-${item.intervention_id}`,
+        category: "intervention" as const,
+        title: `Intervention : ${item.cause || "Demande technique"}`,
+        subtitle: `${item.properties?.address || "Logement"} · ${statusInfo.label}`,
+        href: `/admin/dashboard/interventions/${item.intervention_id}`,
+        dateLabel: item.created_at ? formatDate(item.created_at) : "",
+      };
+    }),
   ];
 
   return <AdminNotificationsPage notifications={notifications} />;

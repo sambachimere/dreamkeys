@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 import { updateUserProfileByUserId } from "@/services/client/profile-service";
-import { ChevronDownIcon, ChevronUpIcon } from "@heroicons/react/24/outline";
 import { toast } from "@/components/ui/use-toast";
 import { DeleteModal } from "@/components/ui/custom/modals/delete-modal";
 import { createClient } from "@/lib/supabase/client";
@@ -26,60 +26,61 @@ export function DeleteAccount({ session, userProfile }) {
       });
 
       toast({
-        title: "Votre compte a bien été supprimé. Vous allez être redirigé vers la page d'accueil.",
+        title: "Votre compte a bien été supprimé.",
       });
 
-      // router.push("/");
       router.refresh();
     } catch (error) {
       toast({
-        title: "Une erreur est survenue lors de la suppression de votre compte. Veuillez réessayer ou nous contacter.",
-        variant: "orange",
+        title: "Une erreur est survenue lors de la suppression de votre compte. Veuillez réessayer.",
+        variant: "destructive",
       });
     }
   }
+
   return (
-    <div
-      className="cursor-pointer rounded-md border-l-8 border-pinkDK shadow-shadowDK"
-      onClick={() => setOpenDeleteAccordion(!openDeleteAccordion)}
-    >
-      <div className="flex items-center justify-between border-b p-4">
-        <h2 className="text-lg font-medium text-black">Supprimer mon compte</h2>
-        <div className="rounded-full border border-pinkDK p-2">
-          {openDeleteAccordion ? (
-            <ChevronUpIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
-          ) : (
-            <ChevronDownIcon className="h-6 w-6 text-orangeDK" aria-hidden="true" />
-          )}
+    <div className="rounded-xl border border-slate-200/80 bg-white shadow-surface">
+      <button
+        type="button"
+        onClick={() => setOpenDeleteAccordion((prev) => !prev)}
+        aria-expanded={openDeleteAccordion}
+        className="flex w-full items-center justify-between px-6 py-4 text-left transition-colors hover:bg-slate-50/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK"
+      >
+        <div>
+          <h2 className="text-sm font-semibold text-darkBlueDK">Supprimer mon compte</h2>
+          <p className="text-xs text-slate-500">Clôturer définitivement votre espace locataire DreamKeys.</p>
         </div>
-      </div>
+        {openDeleteAccordion ? (
+          <ChevronUp className="h-4 w-4 text-slate-500" aria-hidden="true" />
+        ) : (
+          <ChevronDown className="h-4 w-4 text-slate-500" aria-hidden="true" />
+        )}
+      </button>
 
       {openDeleteAccordion ? (
-        <div
-          className="p-5"
-          onClick={(e) => {
-            e.stopPropagation();
-          }}
-        >
-          <p>
-            Vous n'êtes pas satisfait des services de DreamKeys ? Vous pouvez à tout moment supprimer votre compte.
-            Attention, cette action est irréversible.
+        <div className="space-y-4 border-t border-slate-100 px-6 py-4">
+          <p className="text-sm text-slate-600">
+            Vous pouvez supprimer votre compte à tout moment. Cette action est irréversible et entraînera la
+            fermeture de votre dossier locatif.
           </p>
 
           <button
-            onClick={() => setOpenDeleteModal(!openDeleteModal)}
-            className="mt-5 rounded-full bg-pinkDK px-4 py-2 text-white transition-colors duration-300 hover:opacity-90"
+            type="button"
+            onClick={() => setOpenDeleteModal(true)}
+            className="h-9 rounded-lg border border-red-200 bg-red-50 px-4 text-xs font-medium text-red-700 transition-colors hover:bg-red-100"
           >
             Supprimer mon compte
           </button>
         </div>
       ) : null}
+
       <DeleteModal
         openModal={openDeleteModal}
-        setOpenModal={() => setOpenDeleteModal(!openDeleteModal)}
+        setOpenModal={() => setOpenDeleteModal((prev) => !prev)}
         text="votre compte"
         handleDelete={handleDeleteAccount}
       />
     </div>
   );
 }
+

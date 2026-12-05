@@ -86,5 +86,35 @@ export function UppyUploader({ id, bucketName, folder, onFilesUploaded }: UppyUp
     });
   }, [id, bucketName, folder, onFilesUploaded]);
 
-  return <Dashboard key={id} id={id} uppy={uppy} height={275} showProgressDetails={true} />;
+    return (
+      <div className="overflow-hidden rounded-xl border border-slate-200/80">
+        <Dashboard
+          key={id}
+          id={id}
+          uppy={uppy}
+          height={220}
+          showProgressDetails={true}
+          locale={{
+            strings: {
+              dropPasteFiles: "Déposez vos fichiers ici ou %{browseFiles}",
+              dropPasteFolders: "Déposez vos fichiers ici ou %{browseFiles}",
+              dropPasteBoth: "Déposez vos fichiers ici ou %{browseFiles}",
+              browseFiles: "parcourez votre appareil",
+              addMore: "Ajouter",
+              addMoreFiles: "Ajouter d'autres fichiers",
+              cancel: "Annuler",
+              removeFile: "Retirer",
+              uploadXFiles: {
+                0: "Importer %{smart_count} fichier",
+                1: "Importer %{smart_count} fichiers",
+              },
+              uploadComplete: "Import terminé",
+              complete: "Terminé",
+              done: "Terminé",
+            },
+          }}
+        />
+      </div>
+    );
 }
+

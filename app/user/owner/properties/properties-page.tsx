@@ -20,36 +20,35 @@ export const PropertiesPage = ({ session, profile, userProperties }) => {
   }, [session, fetchUserProperties]);
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6 lg:px-8">
-      <header className="flex flex-col justify-between gap-4 border-b border-stone-200/80 pb-6 sm:flex-row sm:items-end">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <header className="flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-6 sm:flex-row sm:items-end">
         <div className="space-y-1">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-pinkDK">Patrimoine</p>
-          <h1 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK sm:text-3xl">
-            Mes logements sous gestion
+          <h1 className="text-2xl font-semibold tracking-tight text-darkBlueDK sm:text-3xl">
+            Mes logements
           </h1>
-          <p className="text-sm text-slate-600">
-            Consultez vos biens confiés à DreamKeys, leurs documents officiels et leur statut locatif.
+          <p className="text-sm text-slate-500">
+            Consultez vos biens confiés à DreamKeys, leurs pièces justificatives et leur statut locatif.
           </p>
         </div>
 
         <Button
           asChild
-          className="rounded-full bg-darkBlueDK px-5 text-sm font-semibold text-white hover:bg-pinkDK"
+          className="h-9 w-fit rounded-lg bg-darkBlueDK px-4 text-sm font-medium text-white hover:bg-darkBlueDK/90"
         >
-          <Link href="/user/owner/properties/create/your-property/step-1" className="inline-flex items-center gap-2">
+          <Link href="/user/owner/properties/create/your-property/step-1" className="inline-flex items-center gap-1.5">
             <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Confier un nouveau logement</span>
+            <span>Confier un logement</span>
           </Link>
         </Button>
       </header>
 
-      <div className="flex flex-col gap-5 pb-8">
+      <div className="flex flex-col gap-4">
         {userProperties?.map((property) => (
           <PropertyCard key={property.property_id} property={property} profile={profile} />
         ))}
       </div>
 
-      <div className="border-t border-stone-200/80 py-10">
+      <div className="border-t border-slate-200/80 pt-6">
         <OwnerFooterNavigation />
       </div>
     </div>

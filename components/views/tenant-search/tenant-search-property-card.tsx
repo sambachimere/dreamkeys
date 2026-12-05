@@ -1,3 +1,5 @@
+"use client";
+
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { TenantSearchPropertyDetails } from "@/components/views/tenant-search/tenant-search-property-details";
 import { TenantSearchPropertyStatus } from "@/components/views/tenant-search/tenant-search-property-status";
@@ -6,26 +8,21 @@ type TenantSearchPropertyCardProps = {
   property: PropertiesWithAllRelations;
   showStatus?: boolean;
 };
+
 export function TenantSearchPropertyCard({ property, showStatus = true }: TenantSearchPropertyCardProps) {
   return (
-    <div className="tenant-search-property-card grid grid-cols-1 rounded-xl bg-cardLightGrayDK p-4 sm:items-center lg:grid-cols-[5fr_auto_2fr] xl:h-[255px]">
-      <TenantSearchPropertyDetails property={property} />
+    <article className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-surface">
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className={showStatus ? "p-5 lg:col-span-8" : "p-5 lg:col-span-12"}>
+          <TenantSearchPropertyDetails property={property} />
+        </div>
 
-      {showStatus && (
-        <>
-          <div className="separator h-[1px] w-full bg-black sm:my-4 lg:mx-8 lg:h-[90%] lg:w-[1px]"></div>
-
-          <div className="tenant-search-property-status flex h-full flex-col items-center justify-start md:py-4">
-            <header className="mb-4 mt-4 sm:mb-4 sm:mt-0">
-              <p className="property-address text-lg font-semibold">Statut du logement</p>
-            </header>
-
-            <div className="property-status-content h-full w-full">
-              <TenantSearchPropertyStatus property={property} />
-            </div>
+        {showStatus ? (
+          <div className="flex flex-col justify-between gap-4 border-t border-slate-200/80 bg-slate-50/50 p-5 lg:col-span-4 lg:border-l lg:border-t-0">
+            <TenantSearchPropertyStatus property={property} />
           </div>
-        </>
-      )}
-    </div>
+        ) : null}
+      </div>
+    </article>
   );
 }

@@ -196,10 +196,14 @@ export async function GET(
   const lowerFile = fileName.toLowerCase();
   const docTitle =
     FILENAME_TITLES[lowerFile] ||
-    fileName
-      .replace(/\.[^.]+$/, "")
-      .replace(/[-_]+/g, " ")
-      .replace(/^\w/, (c) => c.toUpperCase());
+    (lowerFile.startsWith("devis-")
+      ? "Devis d'intervention artisan"
+      : lowerFile.startsWith("facture-")
+        ? "Facture d'intervention artisan"
+        : fileName
+            .replace(/\.[^.]+$/, "")
+            .replace(/[-_]+/g, " ")
+            .replace(/^\w/, (c) => c.toUpperCase()));
 
   const pdfBuffer = buildSamplePdf({
     docTitle,

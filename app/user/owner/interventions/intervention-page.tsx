@@ -1,99 +1,78 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { Session } from "@supabase/supabase-js";
-import { PlusCircleIcon } from "@heroicons/react/24/solid";
+import { Plus, Wrench } from "lucide-react";
 import { compareDesc } from "date-fns";
 
+import { Button } from "@/components/ui/button";
 import { InterventionCard } from "@/components/views/interventions/intervention-card";
-import { Loader } from "@/components/ui/custom/loader/loader";
 import { InterventionWithAllRelations } from "@/services/client/intervention-service";
-import { useInterventionsStore } from "@/stores/interventions-store";
 
 export type InterventionPageProps = {
   session: Session;
   initialInterventions?: InterventionWithAllRelations[];
 };
 
-export const InterventionPage = ({ session, initialInterventions }: InterventionPageProps) => {
-  const [userInterventions, setUserInterventionList, fetchUserInterventions, isUserInterventionsLoading] =
-    useInterventionsStore((state) => [
-      state.userInterventions,
-      state.setUserInterventionList,
-      state.fetchUserInterventions,
-      state.isUserInterventionsLoading,
-    ]);
-
-  useEffect(() => {
-    if (Array.isArray(initialInterventions)) {
-      setUserInterventionList(initialInterventions);
-      return;
-    }
-    if (session?.user?.id) {
-      fetchUserInterventions({ userId: session.user.id });
-    }
-  }, [session?.user?.id, initialInterventions]);
-
-  const list = Array.isArray(initialInterventions) ? initialInterventions : userInterventions || [];
-  const loading = Array.isArray(initialInterventions) ? false : isUserInterventionsLoading;
-
+export const InterventionPage = ({ session, initialInterventions = [] }: InterventionPageProps) => {
   const sortedInterventions = useMemo(() => {
-    return [...list].sort((a, b) => compareDesc(new Date(a.created_at), new Date(b.created_at)));
-  }, [list]);
+    const safeList = Array.isArray(initialInterventions) ? initialInterventions : [];
+    return [...safeList].sort((a, b) => compareDesc(new Date(a.created_at), new Date(b.created_at)));
+  }, [initialInterventions]);
 
   return (
-    <div className="intervention-page space-y-6 p-5 lg:p-10">
-      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <header className="flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-6 sm:flex-row sm:items-end">
         <div className="space-y-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pinkDK">Suivi technique</p>
-          <h1 className="font-serif text-2xl font-medium tracking-tight text-darkBlueDK md:text-3xl lg:text-4xl">
-            Mes incidents
-          </h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-darkBlueDK sm:text-3xl">Mes incidents</h1>
+          <p className="text-sm text-slate-500">
+            Suivez les demandes d&apos;intervention, validez les devis d&apos;artisans et consultez vos factures.
+          </p>
         </div>
 
-        <Link
-          className="inline-flex w-fit items-center gap-2 rounded-full bg-darkBlueDK px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-pinkDK"
-          href="/user/owner/interventions/create"
+        <Button
+          asChild
+          className="h-9 w-fit rounded-lg bg-darkBlueDK px-4 text-sm font-medium text-white hover:bg-darkBlueDK/90"
         >
-          <PlusCircleIcon className="h-5 w-5" aria-hidden="true" />
-          <span>Déclarer un incident</span>
-        </Link>
+          <Link href="/user/owner/interventions/create" className="inline-flex items-center gap-1.5">
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Déclarer un incident</span>
+          </Link>
+        </Button>
       </header>
 
-      <div className="incident-list-container flex w-full flex-col">
-        {loading ? (
-          <div className="py-12">
-            <Loader />
+      {sortedInterventions.length > 0 ? (
+        <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-surface">
+          <div className="hidden grid-cols-[minmax(220px,2.2fr)_1.2fr_1.8fr_110px] items-center gap-4 border-b border-slate-200/80 bg-slate-50/70 px-5 py-3 text-xs font-medium text-slate-500 md:grid">
+            <span>Logement</span>
+            <span>Nature de l&apos;incident</span>
+            <span>Statut</span>
+            <span className="text-right">Date</span>
           </div>
-        ) : sortedInterventions.length > 0 ? (
-          <>
-            <header className="hidden h-12 grid-cols-[40fr_20fr_30fr_15fr] items-center justify-items-start text-xs font-semibold uppercase tracking-wide text-slate-500 md:grid">
-              <p>Logement</p>
-              <p>Nature de l&apos;incident</p>
-              <p>Statut</p>
-              <p>Date</p>
-            </header>
 
-            <div className="flex flex-col gap-4">
-              {sortedInterventions.map((intervention) => (
-                <InterventionCard
-                  key={`${session?.user?.id}-${intervention.intervention_id}`}
-                  intervention={intervention}
-                />
-              ))}
-            </div>
-          </>
-        ) : (
-          <div className="rounded-2xl border border-stone-200/80 bg-[#F7F5F2]/60 p-10 text-center">
-            <p className="font-serif text-xl font-medium text-darkBlueDK">Aucun incident déclaré à ce jour</p>
-            <p className="mt-2 text-sm text-slate-600">
-              Dès qu&apos;un locataire ou vous-même déclarez une demande technique, vous pouvez suivre le devis, le
-              créneau et la facture ici.
-            </p>
+          <div className="divide-y divide-slate-100">
+            {sortedInterventions.map((intervention) => (
+              <InterventionCard
+                key={`${session?.user?.id}-${intervention.intervention_id}`}
+                intervention={intervention}
+                userType="owner"
+              />
+            ))}
           </div>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-white px-6 py-14 text-center shadow-surface">
+          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 text-darkBlueDK">
+            <Wrench className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <h2 className="mt-4 text-base font-semibold text-darkBlueDK">Aucun incident déclaré à ce jour</h2>
+          <p className="mt-1 max-w-md text-sm text-slate-500">
+            Dès qu&apos;un locataire ou vous-même déclarez une demande technique, vous pourrez suivre le devis, le
+            créneau et la facture ici.
+          </p>
+        </div>
+      )}
     </div>
   );
 };

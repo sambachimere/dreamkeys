@@ -1,11 +1,21 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { toast } from "react-hot-toast";
-import { Archive, ChevronRight } from "lucide-react";
+import { Archive, ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { formatCurrency, formatFurnished, formatRoomShort, formatSurface } from "@/lib/formatters";
 import { cn } from "@/lib/utils";
 import { deleteProperties } from "@/services/client/properties-service";
@@ -13,6 +23,8 @@ import { deleteProperties } from "@/services/client/properties-service";
 export const AdminPropertyLayout = ({ children, property }) => {
   const pathname = usePathname();
   const router = useRouter();
+  const [archiveOpen, setArchiveOpen] = useState(false);
+  const [archiving, setArchiving] = useState(false);
   const propertyId = property?.property_id;
 
   if (!property || !propertyId) {
@@ -20,18 +32,16 @@ export const AdminPropertyLayout = ({ children, property }) => {
   }
 
   async function handleDeleteProperty() {
-    const response = confirm("Êtes-vous sûr de vouloir archiver ce bien ?");
-    if (!response) {
-      return;
-    }
-
+    setArchiving(true);
     try {
       await deleteProperties({ propertyId });
-      toast.success("Le bien a bien été archivé");
+      toast.success("Le logement a été archivé.");
+      setArchiveOpen(false);
       router.push("/admin/dashboard/properties");
-    } catch (error) {
-      console.error(error);
-      toast.error("Une erreur est survenue lors de l'archivage du bien");
+    } catch {
+      toast.error("Impossible d'archiver ce logement pour le moment.");
+    } finally {
+      setArchiving(false);
     }
   }
 
@@ -44,39 +54,60 @@ export const AdminPropertyLayout = ({ children, property }) => {
   ];
 
   return (
-    <div className="p-4 sm:p-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">
-            Administration · Détails de la propriété
-          </p>
-          <div className="mt-1 flex flex-wrap items-center gap-1.5">
-            <Link
-              href="/admin/dashboard/properties"
-              className="text-sm font-medium text-slate-500 transition-colors hover:text-darkBlueDK sm:text-base"
-            >
-              Toutes les propriétés
-            </Link>
-            <ChevronRight className="h-4 w-4 text-slate-400" aria-hidden="true" />
-            <h1 className="font-serif text-xl font-medium tracking-tight text-darkBlueDK sm:text-2xl">
-              {property.address}
-            </h1>
-          </div>
-          <p className="mt-1 text-sm text-slate-600 tabular-nums sm:text-base">
-            {formatSurface(property.surface)} · {formatRoomShort(property.number_of_rooms)} ·{" "}
-            {formatFurnished(property.furnished)} · {formatCurrency(property.rent)} / mois
+    <div className="mx-auto max-w-7xl px-4 py-6 text-darkBlueDK sm:px-6 lg:px-8 lg:py-8">
+      <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="space-y-2">
+          <Link
+            href="/admin/dashboard/properties"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition-colors hover:text-darkBlueDK"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Tous les logements</span>
+          </Link>
+
+          <h1 className="text-2xl font-semibold tracking-tight text-darkBlueDK sm:text-3xl">{property.address}</h1>
+
+          <p className="text-sm text-slate-500 tabular-nums">
+            {formatRoomShort(property.number_of_rooms)} · {formatSurface(property.surface)} ·{" "}
+            {formatFurnished(property.furnished)} · {formatCurrency(property.rent)} / mois HC
           </p>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          onClick={handleDeleteProperty}
-          className="w-fit rounded-full border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
-        >
-          <Archive className="mr-2 h-4 w-4" aria-hidden="true" />
-          Archiver la propriété
-        </Button>
+        <Dialog open={archiveOpen} onOpenChange={setArchiveOpen}>
+          <DialogTrigger asChild>
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="h-9 w-fit rounded-lg border-slate-200 bg-white px-3.5 text-xs font-medium text-red-600 hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+            >
+              <Archive className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+              Archiver le bien
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Archiver ce logement&nbsp;?</DialogTitle>
+              <DialogDescription>
+                Le logement <span className="font-medium text-darkBlueDK">{property.address}</span> sera retiré du parc
+                actif.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button type="button" variant="outline" onClick={() => setArchiveOpen(false)} className="rounded-lg">
+                Annuler
+              </Button>
+              <Button
+                type="button"
+                disabled={archiving}
+                onClick={handleDeleteProperty}
+                className="rounded-lg bg-red-600 text-white hover:bg-red-700"
+              >
+                {archiving ? "Archivage…" : "Confirmer l'archivage"}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </header>
 
       <nav aria-label="Onglets de la propriété" className="my-6 flex overflow-x-auto border-b border-slate-200">
@@ -86,11 +117,12 @@ export const AdminPropertyLayout = ({ children, property }) => {
             <Link
               key={tab.href}
               href={tab.href}
+              aria-current={isActive ? "page" : undefined}
               className={cn(
-                "whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-medium transition-colors sm:px-5",
+                "whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium transition-colors",
                 isActive
-                  ? "border-pinkDK text-pinkDK"
-                  : "border-transparent text-slate-600 hover:border-slate-300 hover:text-darkBlueDK",
+                  ? "border-darkBlueDK text-darkBlueDK"
+                  : "border-transparent text-slate-500 hover:border-slate-300 hover:text-darkBlueDK",
               )}
             >
               {tab.label}

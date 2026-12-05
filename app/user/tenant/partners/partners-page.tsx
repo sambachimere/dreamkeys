@@ -175,18 +175,16 @@ export const PartnersPage = () => {
   }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 p-4 sm:p-6">
-      <div className="space-y-2">
-        <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK sm:text-4xl">
-          Nos partenaires
-        </h1>
-        <p className="max-w-2xl text-pretty text-sm text-slate-600 sm:text-base">
-          DreamKeys fait équipe avec des prestataires de confiance pour faciliter votre emménagement et votre
-          quotidien dans votre logement.
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 text-darkBlueDK sm:px-6 lg:px-8 lg:py-8">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold tracking-tight text-darkBlueDK sm:text-3xl">Nos partenaires</h1>
+        <p className="max-w-2xl text-pretty text-sm text-slate-500">
+          DreamKeys fait équipe avec des prestataires sélectionnés pour faciliter votre emménagement et votre quotidien
+          dans votre logement.
         </p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
         {TENANT_PARTNERS.map((partner) => {
           const isOpen = !!expandedIds[partner.id];
           const hasMore = Boolean(partner.moreParagraphs?.length || partner.moreBullets?.length);
@@ -194,27 +192,27 @@ export const PartnersPage = () => {
           return (
             <Card
               key={partner.id}
-              className="flex flex-col justify-between border-slate-200/80 bg-white shadow-surface"
+              className="flex flex-col justify-between rounded-xl border-slate-200/80 bg-white shadow-surface"
             >
-              <CardContent className="flex flex-1 flex-col justify-between gap-6 p-6 sm:p-7">
+              <CardContent className="flex flex-1 flex-col justify-between gap-5 p-6">
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-4">
-                    <div className="flex h-12 items-center">
+                    <div className="flex h-10 items-center">
                       <Image
                         src={partner.logo}
                         alt={partner.name}
-                        className="max-h-11 w-auto max-w-[140px] object-contain"
+                        className="max-h-9 w-auto max-w-[132px] object-contain"
                       />
                     </div>
                     <Badge
                       variant="secondary"
-                      className="rounded-full bg-slate-100 text-xs font-medium text-slate-700"
+                      className="rounded-md bg-slate-100 text-xs font-medium text-slate-600"
                     >
                       {partner.sector}
                     </Badge>
                   </div>
 
-                  <div className="space-y-2.5 text-sm leading-relaxed text-slate-600">
+                  <div className="space-y-2 text-sm leading-relaxed text-slate-600">
                     {partner.paragraphs.map((text, idx) => (
                       <p key={idx}>{text}</p>
                     ))}
@@ -228,9 +226,9 @@ export const PartnersPage = () => {
                   </div>
 
                   {hasMore && (
-                    <div className="space-y-3 pt-1">
+                    <div className="space-y-2.5 pt-1">
                       {isOpen && (
-                        <div className="space-y-2 rounded-xl border border-slate-100 bg-slate-50/70 p-4 text-sm leading-relaxed text-slate-600">
+                        <div className="space-y-2 rounded-lg border border-slate-200/70 bg-slate-50/70 p-3.5 text-sm leading-relaxed text-slate-600">
                           {partner.moreParagraphs?.map((text, idx) => (
                             <p key={idx}>{text}</p>
                           ))}
@@ -246,12 +244,12 @@ export const PartnersPage = () => {
                       <button
                         type="button"
                         onClick={() => toggleExpanded(partner.id)}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-darkBlueDK transition-colors hover:text-pinkDK"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-darkBlueDK transition-colors hover:text-pinkDK"
                       >
                         {isOpen ? (
-                          <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                          <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
                         ) : (
-                          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                          <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
                         )}
                         <span>{isOpen ? "Masquer les détails" : "En savoir plus"}</span>
                       </button>
@@ -259,10 +257,11 @@ export const PartnersPage = () => {
                   )}
                 </div>
 
-                <div className="pt-2">
+                <div className="border-t border-slate-100 pt-4">
                   <Button
                     asChild
-                    className="rounded-full bg-darkBlueDK px-5 text-sm font-semibold text-white hover:bg-pinkDK"
+                    size="sm"
+                    className="h-9 rounded-lg bg-darkBlueDK px-4 text-xs font-medium text-white hover:bg-darkBlueDK/90"
                   >
                     <a
                       href={partner.ctaUrl}
@@ -270,7 +269,7 @@ export const PartnersPage = () => {
                       rel={partner.ctaUrl.startsWith("http") ? "noopener noreferrer" : undefined}
                     >
                       <span>{partner.ctaLabel}</span>
-                      <ExternalLink className="ml-2 h-3.5 w-3.5" aria-hidden="true" />
+                      <ExternalLink className="ml-1.5 h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </Button>
                 </div>

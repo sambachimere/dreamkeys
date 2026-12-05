@@ -1,8 +1,6 @@
 "use client";
 
 import { AdminSmallPropertyCard } from "@/components/views/properties/admin/admin-small-property-card";
-import { Separator } from "@/components/ui/separator";
-
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 
 export type AdminPropertiesPageProps = {
@@ -27,32 +25,30 @@ export const AdminPropertiesPage = ({ properties = [] }: AdminPropertiesPageProp
   );
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-5 py-8 sm:px-6 lg:px-8">
-      <header className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-pinkDK">Parc immobilier</p>
-        <h1 className="font-serif text-3xl font-medium tracking-tight text-darkBlueDK">Logements sous gestion</h1>
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 text-darkBlueDK sm:px-6 lg:px-8 lg:py-8">
+      <header className="space-y-1 border-b border-slate-200/80 pb-6">
+        <h1 className="text-2xl font-semibold tracking-tight text-darkBlueDK sm:text-3xl">Logements sous gestion</h1>
+        <p className="text-sm text-slate-500">
+          Pilotez les mandats, la conformité des justificatifs et la diffusion des annonces du parc.
+        </p>
       </header>
 
       {unpublishedProperties.length > 0 ? (
-        <>
-          <section className="space-y-4">
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
-              En préparation ({unpublishedProperties.length})
-            </h2>
+        <section className="space-y-4">
+          <h2 className="text-sm font-semibold text-slate-600">
+            En préparation ({unpublishedProperties.length})
+          </h2>
 
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-              {unpublishedProperties.map((property) => (
-                <AdminSmallPropertyCard key={property.property_id} property={property} />
-              ))}
-            </div>
-          </section>
-
-          <Separator className="bg-stone-200/80" />
-        </>
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {unpublishedProperties.map((property) => (
+              <AdminSmallPropertyCard key={property.property_id} property={property} />
+            ))}
+          </div>
+        </section>
       ) : null}
 
       <section className="space-y-4">
-        <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">
+        <h2 className="text-sm font-semibold text-slate-600">
           Logements publiés ({publishedProperties.length})
         </h2>
 

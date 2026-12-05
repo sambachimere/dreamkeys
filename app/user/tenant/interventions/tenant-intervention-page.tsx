@@ -1,158 +1,82 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment, useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useMemo } from "react";
 import { Session } from "@supabase/supabase-js";
-
-import { TenantInterventionCard } from "./tenant-intervention-card";
-import { Loader } from "@/components/ui/custom/loader/loader";
-import { InterventionWithAllRelations } from "@/services/client/intervention-service";
-import { useInterventionsStore } from "@/stores/interventions-store";
-import { cn } from "@/lib/utils";
-import { PlusCircleIcon } from "@heroicons/react/24/solid";
+import { Plus, Wrench } from "lucide-react";
 import { compareDesc } from "date-fns";
+
+import { Button } from "@/components/ui/button";
 import { InterventionCard } from "@/components/views/interventions/intervention-card";
-import { StaticInterventionCard } from "@/components/ui/custom/interventions/static-intervention-card";
+import { InterventionWithAllRelations } from "@/services/client/intervention-service";
 
-export type InterventionPageProps = {
+export type TenantInterventionPageProps = {
   session: Session;
+  tenantFile?: any;
+  initialInterventions?: InterventionWithAllRelations[];
 };
-export const TenantInterventionPage = ({ session, tenantFile }) => {
-  const t = useTranslation();
-  const [userInterventions, fetchUserInterventions, fetchInterventionsByTenantFileId, isUserInterventionsLoading] =
-    useInterventionsStore((state) => [
-      state.userInterventions,
-      state.fetchUserInterventions,
-      state.fetchInterventionsByTenantFileId,
-      state.isUserInterventionsLoading,
-    ]);
 
-  const [interventionsByAdresses, setInterventionsByAdresses] = useState<InterventionWithAllRelations[][]>([]);
-
-  const [interventions, setInterventions] = useState<InterventionWithAllRelations[]>([]);
-
-  useEffect(() => {
-    if (!session?.user?.id) {
-      return;
-    }
-    console.log("TenantInterventionPage --> userId: ", session?.user?.id);
-
-    // fetchUserInterventions({ userId: session?.user?.id });
-    fetchInterventionsByTenantFileId({ tenantFileId: tenantFile.tenant_file_id });
-  }, [session?.user?.id]);
-
-  useEffect(() => {
-    // Aggregate by adresse
-    const interventions = userInterventions?.reduce(
-      (acc, curr) => {
-        const _currentPropertyId = curr.property_id;
-        const _currentPropertyInterventions = acc[_currentPropertyId] || [];
-
-        return {
-          ...acc,
-          [_currentPropertyId]: [..._currentPropertyInterventions, curr],
-        };
-      },
-      {} as { [propertyId: string]: InterventionWithAllRelations[] },
-    );
-
-    const _interventionsByAdresses = Object.entries(interventions).map(([propertyId, interventions]) => {
-      return interventions;
-    }) as InterventionWithAllRelations[][];
-
-    // console.log("TenantInterventionPage -> _interventionsByAdresses", _interventionsByAdresses);
-
-    // Flatten to prevent double iteration later on
-    const _flattenInterventionsByAdresses = Object.entries(interventions).flatMap(([propertyId, interventions]) => {
-      return interventions;
-    }) as InterventionWithAllRelations[];
-
-    setInterventions(_flattenInterventionsByAdresses);
-    setInterventionsByAdresses(_interventionsByAdresses);
-  }, [userInterventions]);
+export const TenantInterventionPage = ({
+  session,
+  initialInterventions = [],
+}: TenantInterventionPageProps) => {
+  const sortedInterventions = useMemo(() => {
+    const safeList = Array.isArray(initialInterventions) ? initialInterventions : [];
+    return [...safeList].sort((a, b) => compareDesc(new Date(a.created_at), new Date(b.created_at)));
+  }, [initialInterventions]);
 
   return (
-    <div className="intervention-page p-5 lg:p-10">
-      <header className="mb-8 space-y-2">
-        <p className="text-base md:text-lg lg:text-xl">Mes incidents</p>
-        <h2 className="text-2xl font-semibold md:text-3xl lg:text-4xl">Incidents</h2>
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 text-darkBlueDK sm:px-6 lg:px-8 lg:py-8">
+      <header className="flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-6 sm:flex-row sm:items-end">
+        <div className="space-y-1">
+          <h1 className="text-2xl font-semibold tracking-tight text-darkBlueDK sm:text-3xl">Mes incidents</h1>
+          <p className="text-sm text-slate-500">
+            Déclarez une demande technique dans votre logement et suivez son traitement en temps réel.
+          </p>
+        </div>
+
+        <Button
+          asChild
+          className="h-9 w-fit rounded-lg bg-darkBlueDK px-4 text-sm font-medium text-white hover:bg-darkBlueDK/90"
+        >
+          <Link href="/user/tenant/interventions/create" className="inline-flex items-center gap-1.5">
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Déclarer un incident</span>
+          </Link>
+        </Button>
       </header>
 
-      <div className="mb-6">
-        <div className="mb-6">
-          <Link className="group flex w-fit items-center gap-2" href="/user/tenant/interventions/create">
-            <PlusCircleIcon className="w-10 text-pinkDK" />
-            <p className="text-left text-lg font-semibold group-hover:text-pinkDK">Declarer un incident</p>
-          </Link>
-        </div>
-      </div>
-
-      <div className="tenant-incident-list-container flex w-full flex-col">
-        {interventions.length > 0 ? (
-          <>
-            <header className="hidden h-12 grid-cols-[40fr_20fr_30fr_15fr] items-center justify-items-start font-semibold md:grid">
-              <p>Logement</p>
-              <p>Nature incident</p>
-              <p>Status</p>
-              <p>Date de l'incident</p>
-            </header>
-
-            <div className="flex flex-col gap-4">
-              {isUserInterventionsLoading ? (
-                <Loader />
-              ) : (
-                interventions
-                  .sort((a, b) => {
-                    return compareDesc(new Date(a.created_at), new Date(b.created_at));
-                  })
-                  .map((intervention, interventionIndex) => (
-                    <InterventionCard
-                      key={`${session?.user?.id}-${intervention.intervention_id}`}
-                      intervention={intervention}
-                      userType="tenant"
-                    />
-                  ))
-              )}
-            </div>
-          </>
-        ) : (
-          <div>
-            <h3>Vous n'avez déclaré aucun incident à ce jour.</h3>
-            <div className="blur-sm">
-              <header className="hidden h-12 grid-cols-[40fr_20fr_30fr_15fr] items-center justify-items-start font-semibold md:grid">
-                <p>Logement</p>
-                <p>Nature incident</p>
-                <p>Status</p>
-                <p>Date de l'incident</p>
-              </header>
-
-              <div className="flex flex-col gap-4">
-                <StaticInterventionCard />
-              </div>
-            </div>
+      {sortedInterventions.length > 0 ? (
+        <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-surface">
+          <div className="hidden grid-cols-[minmax(220px,2.2fr)_1.2fr_1.8fr_110px] items-center gap-4 border-b border-slate-200/80 bg-slate-50/70 px-5 py-3 text-xs font-medium text-slate-500 md:grid">
+            <span>Logement</span>
+            <span>Nature de l&apos;incident</span>
+            <span>Statut</span>
+            <span className="text-right">Date</span>
           </div>
-        )}
-      </div>
 
-      {/* LIST INCIDENT BY ADRESSE */}
-      {/* <div className={cn("grid gap-4 sm:grid-cols-3 md:grid-cols-4")}>
-        {isUserInterventionsLoading ? (
-          <Loader />
-        ) : (
-          interventionsByAdresses.map((interventions, interventionsIndex) => (
-            <Fragment key={`${session?.user?.id}-${interventionsIndex}`}>
-              {interventions.map((intervention, interventionIndex) => (
-                <TenantInterventionCard
-                  key={`${session?.user?.id}-${intervention.intervention_id}`}
-                  intervention={intervention}
-                  isFirst={interventionIndex === 0}
-                />
-              ))}
-            </Fragment>
-          ))
-        )}
-      </div> */}
+          <div className="divide-y divide-slate-100">
+            {sortedInterventions.map((intervention) => (
+              <InterventionCard
+                key={`${session?.user?.id}-${intervention.intervention_id}`}
+                intervention={intervention}
+                userType="tenant"
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="flex flex-col items-center justify-center rounded-xl border border-slate-200/80 bg-white px-6 py-14 text-center shadow-surface">
+          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 text-darkBlueDK">
+            <Wrench className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <h2 className="mt-4 text-base font-semibold text-darkBlueDK">Aucun incident déclaré à ce jour</h2>
+          <p className="mt-1 max-w-md text-sm text-slate-500">
+            En cas de panne ou de fuite dans votre logement, déclarez un incident pour qu&apos;un artisan agréé
+            intervienne rapidement.
+          </p>
+        </div>
+      )}
     </div>
   );
 };

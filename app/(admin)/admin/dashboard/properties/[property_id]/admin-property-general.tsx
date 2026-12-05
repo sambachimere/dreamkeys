@@ -1,711 +1,630 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { CheckCircle2, Download, Eye, FileText, FolderOpen, ShieldAlert } from "lucide-react";
 
-import { ChevronRightIcon, ClockIcon, ExclamationCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
-
-import { InfosStatusBadge } from "@/components/views/properties/infos-status-badge";
-import { useToast } from "@/components/ui/use-toast";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useToast } from "@/components/ui/use-toast";
 
-import { formatDate, calculateAge } from "@/lib/utils";
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
+import { calculateAge, cn, formatDate } from "@/lib/utils";
+import {
+  formatAvailability,
+  formatCurrency,
+  formatFurnished,
+  formatRoomLong,
+  formatSurface,
+} from "@/lib/formatters";
 import {
   DocumentStatus,
   getDocumentStatusCount,
-  getPropertyDocumentsHighestStatus,
   getPropertyDocumentsStatusMap,
 } from "@/lib/properties-documents-utils";
-import { PropertyManagerTypes } from "@/lib/property-management-transfer-utils";
-import { cn } from "@/lib/utils";
 
-import { PropertiesWithAllRelations } from "@/services/client/properties-service";
 import { validateMandateSignature } from "@/services/client/mandates-legacy-service";
 import { validateOnboarding } from "@/services/client/profile-service";
-import { useQuery } from "@tanstack/react-query";
 
-import { default as reactHotToast } from "react-hot-toast";
-import { MandateMetadata } from "@/types/database/profiles/mandata-metadata";
-import { Modal } from "@/components/ui/custom/modals/modal";
-import { mandatesServiceClient } from "@/services/supabase/mandates/mandates-service-client";
+const TABS = [
+  { id: 1, label: "Logement" },
+  { id: 2, label: "Contact" },
+  { id: 3, label: "Projet" },
+  { id: 4, label: "Devis" },
+  { id: 5, label: "Mandat" },
+] as const;
+
+function formatRentalScope(value?: string | null) {
+  if (!value) return "—";
+  const upper = value.toUpperCase();
+  if (upper.includes("ENTIRE") || upper === "TOTAL" || upper === "TOTALE") return "Location entière";
+  if (upper.includes("PARTIAL") || upper === "PARTIELLE") return "Location partielle";
+  return value;
+}
+
+function formatBooleanLike(value: unknown) {
+  if (value === true || value === "YES" || value === "true" || value === "Oui") return "Oui";
+  if (value === false || value === "NO" || value === "false" || value === "Non") return "Non";
+  if (!value) return "—";
+  return String(value);
+}
+
+function formatServiceTier(value?: string | null) {
+  if (!value) return "Non souscrit";
+  const upper = value.toUpperCase();
+  if (upper === "STANDARD") return "Formule Standard";
+  if (upper === "PREMIUM") return "Formule Premium";
+  if (upper === "NONE" || upper === "NO") return "Non souscrit";
+  return value;
+}
 
 export const AdminPropertyGeneral = ({ property, validatedApplication, mandate, profile, signatories }) => {
   const { toast } = useToast();
   const router = useRouter();
+  const [step, setStep] = useState<number>(1);
+  const [submittingAction, setSubmittingAction] = useState<string | null>(null);
 
-  const mandateDocumentQuery = useQuery({
-    queryKey: ["mandate-document-url", property],
-    queryFn: generateMandateDocumentUrl,
-  });
-  const [showMandateModal, setShowMandateModal] = useState(false);
-
-  const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
-  // const [documentStatusCounts, setDocumentStatusCounts] = useState<{ [key in DocumentStatus]?: number }>({
-  //   [DocumentStatus.MISSING]: 0,
-  //   [DocumentStatus.PENDING]: 0,
-  //   [DocumentStatus.APPROVED]: 0,
-  //   [DocumentStatus.REJECTED]: 0,
-  // });
-  const [documentStatusCounts, setDocumentStatusCounts] = useState<any>({
-    [DocumentStatus.MISSING]: 0,
-    [DocumentStatus.PENDING]: 0,
-    [DocumentStatus.APPROVED]: 0,
-    [DocumentStatus.REJECTED]: 0,
-  });
-
-  const [infosStatus, setInfosStatus] = useState<InfosStatus>({
-    documents: false,
-    medias: false,
-  });
-  const [step, setStep] = useState(1);
-
-  useEffect(() => {
-    if (!property) return;
-
-    getCurrentPropertyInfoStatus(property);
-    getCurrentPropertyDocumentsStatus(property);
+  const documentStatusCounts = useMemo(() => {
+    const docRow = property?.properties_documents?.[0];
+    if (!docRow) {
+      return {
+        [DocumentStatus.MISSING]: 0,
+        [DocumentStatus.PENDING]: 0,
+        [DocumentStatus.APPROVED]: 0,
+        [DocumentStatus.REJECTED]: 0,
+      };
+    }
+    return getDocumentStatusCount(getPropertyDocumentsStatusMap(docRow));
   }, [property]);
 
-  function getCurrentPropertyInfoStatus(property: PropertiesWithAllRelations) {
-    const _infosStatus = getPropertyInfosStatus(property);
-    setInfosStatus(_infosStatus);
-  }
+  const missingCount = documentStatusCounts[DocumentStatus.MISSING] || 0;
+  const pendingCount = documentStatusCounts[DocumentStatus.PENDING] || 0;
+  const rejectedCount = documentStatusCounts[DocumentStatus.REJECTED] || 0;
 
-  function getCurrentPropertyDocumentsStatus(property: PropertiesWithAllRelations) {
-    if (!property?.properties_documents?.[0]) {
-      console.warn("No property document found");
-      return;
-    }
+  const docBadge =
+    rejectedCount > 0
+      ? { label: "Pièce rejetée", cls: "bg-red-50 text-red-700" }
+      : missingCount > 0
+        ? { label: "Incomplet", cls: "bg-amber-50 text-amber-700" }
+        : pendingCount > 0
+          ? { label: "En vérification", cls: "bg-slate-100 text-slate-700" }
+          : { label: "Complet", cls: "bg-emerald-50 text-emerald-700" };
 
-    const propertyDocumentsStatusMap = getPropertyDocumentsStatusMap(property.properties_documents[0]);
-    const _documentStatusCounts = getDocumentStatusCount(propertyDocumentsStatusMap);
-    const _propertyDocumentsHighestStatus = getPropertyDocumentsHighestStatus(propertyDocumentsStatusMap);
+  const mandateUrl = `/api/property-documents/${property.property_id}/mandat-gestion.pdf`;
+  const rentCC = (property?.rent || 0) + (property?.charges || 0);
 
-    setDocumentStatusCounts(_documentStatusCounts);
-    setHighestDocumentStatus(_propertyDocumentsHighestStatus);
-  }
+  const specs = [
+    { label: "Typologie", value: formatRoomLong(property?.number_of_rooms) },
+    { label: "Surface habitable", value: formatSurface(property?.surface) },
+    { label: "Ameublement", value: formatFurnished(property?.furnished) },
+    { label: "Loyer hors charges", value: `${formatCurrency(property?.rent)} / mois` },
+    { label: "Charges mensuelles", value: `${formatCurrency(property?.charges || 0)} / mois` },
+    { label: "Loyer charges comprises", value: `${formatCurrency(rentCC)} / mois` },
+    { label: "Publication", value: property?.published ? "En ligne sur DreamKeys" : "Brouillon" },
+    { label: "Statut locatif", value: property?.is_rented ? "Loué" : "En recherche de locataire" },
+  ];
 
-  async function generateMandateDocumentUrl() {
-    const mandatesMetadata = property.mandates?.[0]?.mandate_metadata as MandateMetadata;
-    const documentStoragePath = mandatesMetadata.document_storage_path;
+  const tenants = Array.isArray(validatedApplication?.tenants)
+    ? (validatedApplication.tenants as any[]).filter(Boolean)
+    : [];
+  const guarantors = Array.isArray(validatedApplication?.guarantors)
+    ? (validatedApplication.guarantors as any[]).filter(Boolean)
+    : [];
 
-    const blob = await mandatesServiceClient.getMandateDocumentBlob({ documentStoragePath });
-    const url = URL.createObjectURL(blob);
-
-    return {
-      url,
-      type: blob.type,
-    };
-  }
-
-  const _DocumentStatusBadge = () => {
-    if (!documentStatusCounts) return null;
-
-    if (documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0) {
-      return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
-          <ExclamationCircleIcon className="h-6" />
-          <p>Incomplet</p>
-        </div>
-      );
-    }
-
-    if (documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0) {
-      return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-yellow-500 px-2 py-2 text-yellow-500">
-          <ClockIcon className="h-6" />
-          <p>En attente</p>
-        </div>
-      );
-    }
-
-    if (documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0) {
-      return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-red-500">
-          <XCircleIcon className="h-6" />
-          <p>Rejeté</p>
-        </div>
-      );
-    }
-
-    return null;
-  };
-
-  function isTransferComplete() {
-    // TODO define how to know when transfer is complete
-    return false;
-  }
-
-  function isTransferInfoComplete() {
-    if (!property) return false;
-    if (!property.property_manager_type) return false;
-
-    const _isTransferInfoComplete =
-      property.property_manager_type === PropertyManagerTypes.AGENCY
-        ? // agency info
-          property.agency_address &&
-          property.agency_name &&
-          property.agent_fullname &&
-          property.agent_email &&
-          property.agent_phone_number &&
-          // mandate infos
-          property.agency_mandate_cancellation_step &&
-          property.when_to_contact_previous_agency &&
-          property.when_to_terminate_current_mandate &&
-          (property.mandate_signature_date || property.forget_mandate_signature_date)
-        : true;
-
-    return Boolean(_isTransferInfoComplete);
-  }
-
-  function isPropertyInfoComplete() {
-    return infosStatus.documents && infosStatus.medias;
-  }
-  function isPropertyDocumentProofComplete() {
-    return Object.values(documentStatusCounts).every((count) => count == 0);
-  }
-
-  function handleOnboardingValidation() {
+  async function handleOnboardingValidation() {
+    setSubmittingAction("onboarding");
     try {
-      validateOnboarding({ userId: property.owner_id });
-      validateMandateSignature({
+      await validateOnboarding({ userId: property.owner_id });
+      await validateMandateSignature({
         userId: property.owner_id,
         lastProfileMandateId: profile.last_mandate_id,
       });
-
-      router.refresh();
-    } catch (error) {
-      console.error(error);
-      toast({
-        title: "Une erreur est survenue, veuillez réessayer.",
-        variant: "orange",
-      });
-    } finally {
       toast({
         title: "Onboarding validé",
-        description: "Le propriétaire a maintenant accès à son dashboard",
+        description: "Le propriétaire a désormais accès à son tableau de bord.",
       });
-    }
-  }
-
-  function handleValidateMandateSignature() {
-    try {
-      validateMandateSignature({
-        userId: property.owner_id,
-        lastProfileMandateId: profile.last_mandate_id,
-      });
-
       router.refresh();
     } catch (error) {
       console.error(error);
       toast({
         title: "Une erreur est survenue, veuillez réessayer.",
-        variant: "orange",
+        variant: "destructive",
       });
     } finally {
-      toast({
-        title: "Signature du mandat validé",
-      });
+      setSubmittingAction(null);
     }
   }
 
-  function handleShowMandate() {
-    if (mandateDocumentQuery.isLoading) return;
-
-    if (mandateDocumentQuery.isError) {
-      reactHotToast.error("Erreur lors du chargement du mandat");
-      return;
-    }
-
-    if (mandateDocumentQuery.data.type.includes("application/pdf")) {
-      window.open(mandateDocumentQuery.data.url, "_blank");
-    } else {
-      setShowMandateModal(true);
+  async function handleValidateMandateSignature() {
+    setSubmittingAction("mandate");
+    try {
+      await validateMandateSignature({
+        userId: property.owner_id,
+        lastProfileMandateId: profile.last_mandate_id,
+      });
+      toast({
+        title: "Signature du mandat validée",
+      });
+      router.refresh();
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: "Une erreur est survenue, veuillez réessayer.",
+        variant: "destructive",
+      });
+    } finally {
+      setSubmittingAction(null);
     }
   }
 
   return (
-    <div>
-      <div>
-        <div className="mb-5">
-          <p className="mb-2 text-lg font-semibold">Statut du logement</p>
-          {property.is_rented ? (
-            <div className="flex flex-col gap-4">
-              <h1 className="text-lg text-greenDK underline">
-                Ce logement est en location depuis le {formatDate(validatedApplication?.application_rental_start_date)}
-              </h1>
-              <div className="flex flex-col justify-between gap-4 lg:flex-row">
-                <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">
-                  <p className="text-greenDK">Locataires</p>
-                  <Table className="border">
-                    <TableHeader>
-                      <TableRow className="bg-grayDK/10">
-                        <TableHead>Nom</TableHead>
-                        <TableHead>Âge</TableHead>
-                        <TableHead>Revenu</TableHead>
-                        <TableHead>Emploi</TableHead>
-                        <TableHead>Depuis le</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {validatedApplication?.tenants
-                        .filter((tenant) => tenant !== null)
-                        .map((tenant) => (
-                          <TableRow key={tenant.firstname}>
-                            <TableCell className="font-medium">{tenant.firstname}</TableCell>
-                            <TableCell className="font-medium">{calculateAge(tenant.date_of_birth)}</TableCell>
-                            <TableCell className="font-medium">{tenant.salary}€</TableCell>
-                            <TableCell className="font-medium">{tenant.professional_situation}</TableCell>
-                            <TableCell className="font-medium">{formatDate(tenant.job_start_date)}</TableCell>
-                          </TableRow>
-                        ))}
-                    </TableBody>
-                  </Table>
-                </div>
-                <div className="flex w-full flex-col gap-2 rounded-md p-4 shadow-shadowDK">
-                  <p className="text-greenDK">Garants</p>
-                  <Table className="border">
-                    <TableHeader>
-                      <TableRow className="bg-grayDK/10">
-                        <TableHead>Nom</TableHead>
-                        <TableHead>Âge</TableHead>
-                        <TableHead>Revenu</TableHead>
-                        <TableHead>Emploi</TableHead>
-                        <TableHead>Depuis le</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {validatedApplication?.guarantors
-                        .filter((guarantor) => guarantor !== null)
-                        .map((guarantor) => (
-                          <TableRow key={guarantor.firstname}>
-                            <TableCell className="font-medium">{guarantor.firstname}</TableCell>
-                            <TableCell className="font-medium">{calculateAge(guarantor.date_of_birth)}</TableCell>
-                            <TableCell className="font-medium">{guarantor.salary}€</TableCell>
-                            <TableCell className="font-medium">{guarantor.professional_situation}</TableCell>
-                            <TableCell className="font-medium">{formatDate(guarantor.job_start_date)}</TableCell>
-                          </TableRow>
-                        ))}
-                    </TableBody>
-                  </Table>
-                </div>
-              </div>
-              <Link
-                href={`/admin/dashboard/rental-files/${validatedApplication?.tenant_file_id}/applicants`}
-                className="w-fit rounded-full border bg-greenDK px-4 py-2 text-white"
+    <div className="space-y-6">
+      {/* Admin action banners (if signature or onboarding pending) */}
+      {(!mandate?.signed || !profile?.onboarding_completed) && (
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-amber-200/80 bg-amber-50/70 px-5 py-4">
+          <div className="flex items-start gap-3">
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+            <div className="space-y-0.5">
+              <p className="text-sm font-semibold text-darkBlueDK">
+                {!profile?.onboarding_completed
+                  ? "Accès propriétaire en attente de validation"
+                  : "Signature du mandat en attente de confirmation"}
+              </p>
+              <p className="text-xs text-slate-600">
+                {!profile?.onboarding_completed
+                  ? "Validez l'onboarding pour activer l'espace propriétaire et confirmer le mandat."
+                  : "Confirmez la réception du mandat signé pour finaliser la prise en gestion."}
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {!mandate?.signed && (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={submittingAction !== null}
+                onClick={handleValidateMandateSignature}
+                className="h-9 rounded-lg border-slate-200 bg-white text-xs font-medium text-darkBlueDK hover:bg-slate-50"
               >
-                Voir le dossier locatif
+                <CheckCircle2 className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                {submittingAction === "mandate" ? "Validation…" : "Valider le mandat"}
+              </Button>
+            )}
+            {!profile?.onboarding_completed && (
+              <Button
+                type="button"
+                size="sm"
+                disabled={submittingAction !== null}
+                onClick={handleOnboardingValidation}
+                className="h-9 rounded-lg bg-darkBlueDK text-xs font-medium text-white hover:bg-darkBlueDK/90"
+              >
+                {submittingAction === "onboarding" ? "Validation…" : "Valider l'onboarding"}
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Top 2-column summary cards */}
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <section className="flex flex-col justify-between gap-6 rounded-xl border border-slate-200/80 bg-white p-6 shadow-surface">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-base font-semibold text-darkBlueDK">Statut du dossier &amp; mandat</h2>
+              <span className={`inline-flex items-center rounded-md px-2.5 py-0.5 text-xs font-medium ${docBadge.cls}`}>
+                {docBadge.label}
+              </span>
+            </div>
+
+            {missingCount === 0 && pendingCount === 0 && rejectedCount === 0 ? (
+              <p className="text-sm text-slate-600">
+                Toutes les pièces obligatoires sont validées. Le dossier propriétaire est complet.
+              </p>
+            ) : (
+              <ul className="divide-y divide-slate-100 rounded-lg border border-slate-200/70 bg-slate-50/60 px-4 text-sm tabular-nums">
+                {missingCount > 0 ? (
+                  <li className="flex items-center justify-between py-2.5">
+                    <span className="text-slate-600">Pièces manquantes</span>
+                    <span className="font-semibold text-amber-700">{missingCount}</span>
+                  </li>
+                ) : null}
+                {pendingCount > 0 ? (
+                  <li className="flex items-center justify-between py-2.5">
+                    <span className="text-slate-600">Pièces en vérification</span>
+                    <span className="font-semibold text-darkBlueDK">{pendingCount}</span>
+                  </li>
+                ) : null}
+                {rejectedCount > 0 ? (
+                  <li className="flex items-center justify-between py-2.5">
+                    <span className="text-slate-600">Pièces rejetées</span>
+                    <span className="font-semibold text-red-600">{rejectedCount}</span>
+                  </li>
+                ) : null}
+              </ul>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  className="h-9 rounded-lg border-slate-200 bg-white text-xs font-medium text-darkBlueDK hover:bg-slate-50"
+                >
+                  <Eye className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                  Consulter le mandat
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-4xl">
+                <DialogHeader>
+                  <DialogTitle className="text-base font-semibold text-darkBlueDK">
+                    Mandat de gestion — {property.address}
+                  </DialogTitle>
+                </DialogHeader>
+                <iframe
+                  src={mandateUrl}
+                  title="Mandat de gestion locative"
+                  className="mt-2 h-[70vh] w-full rounded-lg border border-slate-200 bg-slate-50"
+                />
+                <div className="flex justify-end pt-2">
+                  <Button asChild size="sm" className="rounded-lg bg-darkBlueDK text-white hover:bg-darkBlueDK/90">
+                    <a href={mandateUrl} download={`mandat-gestion-${property.property_id}.pdf`}>
+                      <Download className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                      Télécharger le PDF
+                    </a>
+                  </Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+
+            <Button
+              asChild
+              size="sm"
+              className="h-9 rounded-lg bg-darkBlueDK px-4 text-xs font-medium text-white hover:bg-darkBlueDK/90"
+            >
+              <Link href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`}>
+                <FileText className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                Vérifier les justificatifs
               </Link>
-            </div>
-          ) : (
-            <div className="flex flex-col gap-3 sm:flex-row sm:gap-5">
-              <div className="flex flex-col justify-between gap-3 rounded-[8px] p-5 shadow-shadowDK sm:w-[500px]">
-                <div className="flex justify-between gap-2">
-                  <p className="">Statut du dossier</p>
-                  <_DocumentStatusBadge />
-                </div>
-
-                <div className="grid min-h-[100px] grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
-                  {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 ? (
-                    <p className="h-full border-l-2 border-orange-500 pl-4 font-semibold">
-                      <span className="mr-1 text-orange-500">{documentStatusCounts[DocumentStatus.MISSING]}</span>
-                      documents manquants
-                    </p>
-                  ) : null}
-                  {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 ? (
-                    <p className="h-full border-l-2 border-blue-500 pl-4 font-semibold">
-                      <span className="mr-1 text-blue-500">{documentStatusCounts[DocumentStatus.PENDING]}</span>
-                      documents en vérification
-                    </p>
-                  ) : null}
-                  {documentStatusCounts[DocumentStatus.REJECTED] &&
-                  documentStatusCounts[DocumentStatus.REJECTED] > 0 ? (
-                    <p className="h-full border-l-2 border-red-500 pl-4 font-semibold">
-                      <span className="mr-1 text-red-500">{documentStatusCounts[DocumentStatus.REJECTED]}</span>
-                      documents rejetés
-                    </p>
-                  ) : null}
-                </div>
-
-                <button
-                  onClick={handleShowMandate}
-                  className="group flex cursor-pointer items-center font-semibold"
-                  disabled={mandateDocumentQuery.isLoading || mandateDocumentQuery.isError}
-                >
-                  <ChevronRightIcon className="mb-1 h-5 w-5 text-pinkDK group-hover:text-pinkDK" />
-                  <p className="border-b-2 border-transparent leading-none text-black group-hover:border-b-2 group-hover:border-black group-hover:text-pinkDK">
-                    {mandateDocumentQuery.isLoading ? "Chargement du mandat..." : "Voir le mandat"}
-                  </p>
-
-                  <Modal showModal={showMandateModal} setShowModal={setShowMandateModal}>
-                    {mandateDocumentQuery.isSuccess ? (
-                      <img
-                        src={mandateDocumentQuery.data.url}
-                        alt={`mandate-${property.property_id}`}
-                        className="h-[97vh] max-h-[97vh] object-contain"
-                      />
-                    ) : (
-                      <div>
-                        <p>Erreur lors du chargement du mandat</p>
-                      </div>
-                    )}
-                  </Modal>
-                </button>
-              </div>
-              <div className="flex flex-col justify-between gap-3 rounded-[8px] p-5 shadow-shadowDK sm:w-[500px]">
-                <div className="flex justify-between gap-2">
-                  <p className="">Informations sur le logement</p>
-                  <InfosStatusBadge infosStatus={infosStatus} />
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {!mandate?.signed ? (
-          <button
-            onClick={handleValidateMandateSignature}
-            className="mb-4 rounded-full border-2 bg-greenDK px-4 py-2 text-lg font-semibold text-white"
-          >
-            Valider la signature du mandat
-          </button>
-        ) : null}
-
-        {!profile.onboarding_completed ? (
-          <div className="mb-5 w-fit space-y-3 border border-orangeDK p-5">
-            <p className="text-xl text-orangeDK">Le propriétaire de ce bien n'a pas accès à son dashboard</p>
-            <button
-              onClick={handleOnboardingValidation}
-              className="rounded-full border-2 border-greenDK px-4 py-2 font-semibold text-greenDK transition hover:bg-greenDK hover:text-white"
-            >
-              Valider son onboarding
-            </button>
+            </Button>
           </div>
-        ) : null}
+        </section>
 
-        <div className="mb-5">
-          <p className="mb-2 text-lg font-semibold">Besoin et informations générales</p>
-          <div className="flex items-center gap-7 overflow-x-scroll py-2">
-            <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(1)}>
-              <div
-                className={cn("rounded-full px-[14px] py-[5px] text-white", step === 1 ? "bg-greenDK" : "bg-grayDK")}
-              >
-                1
+        <section className="rounded-xl border border-slate-200/80 bg-white p-6 shadow-surface">
+          <div className="flex items-center justify-between gap-2 pb-4">
+            <h2 className="text-base font-semibold text-darkBlueDK">Informations sur le logement</h2>
+            <span className="inline-flex items-center rounded-md bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
+              {property?.published ? "Publié" : "En préparation"}
+            </span>
+          </div>
+
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-3 border-t border-slate-100 pt-4 text-sm sm:grid-cols-2">
+            {specs.map((spec) => (
+              <div key={spec.label} className="space-y-0.5">
+                <dt className="text-xs text-slate-500">{spec.label}</dt>
+                <dd className="font-medium text-darkBlueDK tabular-nums">{spec.value}</dd>
               </div>
-              <p>Logement</p>
-            </div>
-            <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(2)}>
-              <div
-                className={cn("rounded-full px-[14px] py-[5px] text-white", step === 2 ? "bg-greenDK" : "bg-grayDK")}
-              >
-                2
-              </div>
-              <p>Contact</p>
-            </div>
-            <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(3)}>
-              <div
-                className={cn("rounded-full px-[14px] py-[5px] text-white", step === 3 ? "bg-greenDK" : "bg-grayDK")}
-              >
-                3
-              </div>
-              <p>Projet</p>
-            </div>
-            <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(4)}>
-              <div
-                className={cn("rounded-full px-[14px] py-[5px] text-white", step === 4 ? "bg-greenDK" : "bg-grayDK")}
-              >
-                4
-              </div>
-              <p>Devis</p>
-            </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+
+      {/* Active Lease Section */}
+      {property?.is_rented && (tenants.length > 0 || guarantors.length > 0) ? (
+        <section className="space-y-4 rounded-xl border border-slate-200/80 bg-white p-6 shadow-surface">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="flex cursor-pointer items-center gap-3 text-lg" onClick={() => setStep(5)}>
-                <div
-                  className={cn("rounded-full px-[14px] py-[5px] text-white", step === 5 ? "bg-greenDK" : "bg-grayDK")}
+              <h2 className="text-base font-semibold text-darkBlueDK">Location en cours</h2>
+              <p className="text-xs text-slate-500">
+                {validatedApplication?.application_rental_start_date
+                  ? `Bail actif depuis le ${formatDate(validatedApplication.application_rental_start_date)}`
+                  : "Bail actif"}
+              </p>
+            </div>
+            {validatedApplication?.tenant_file_id ? (
+              <Button
+                asChild
+                size="sm"
+                variant="outline"
+                className="h-9 rounded-lg border-slate-200 bg-white text-xs font-medium text-darkBlueDK hover:bg-slate-50"
+              >
+                <Link href={`/admin/dashboard/rental-files/${validatedApplication.tenant_file_id}/applicants`}>
+                  <FolderOpen className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                  Voir le dossier locatif
+                </Link>
+              </Button>
+            ) : null}
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            {tenants.length > 0 ? (
+              <div className="space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Locataires</h3>
+                <div className="overflow-x-auto rounded-lg border border-slate-200/80">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-slate-50/70">
+                        <TableHead className="text-xs">Nom</TableHead>
+                        <TableHead className="text-xs">Âge</TableHead>
+                        <TableHead className="text-xs">Revenu</TableHead>
+                        <TableHead className="text-xs">Emploi</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {tenants.map((tenant, idx) => (
+                        <TableRow key={`${tenant.firstname}-${idx}`}>
+                          <TableCell className="text-sm font-medium text-darkBlueDK">
+                            {tenant.firstname} {tenant.lastname || ""}
+                          </TableCell>
+                          <TableCell className="text-sm tabular-nums text-slate-600">
+                            {tenant.date_of_birth ? `${calculateAge(tenant.date_of_birth)}\u00A0ans` : "—"}
+                          </TableCell>
+                          <TableCell className="text-sm tabular-nums text-darkBlueDK">
+                            {tenant.salary ? formatCurrency(tenant.salary) : "—"}
+                          </TableCell>
+                          <TableCell className="text-sm text-slate-600">
+                            {tenant.professional_situation || "—"}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </div>
+            ) : null}
+
+            {guarantors.length > 0 ? (
+              <div className="space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Garants</h3>
+                <div className="overflow-x-auto rounded-lg border border-slate-200/80">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="bg-slate-50/70">
+                        <TableHead className="text-xs">Nom</TableHead>
+                        <TableHead className="text-xs">Âge</TableHead>
+                        <TableHead className="text-xs">Revenu</TableHead>
+                        <TableHead className="text-xs">Situation</TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {guarantors.map((guarantor, idx) => (
+                        <TableRow key={`${guarantor.firstname}-${idx}`}>
+                          <TableCell className="text-sm font-medium text-darkBlueDK">
+                            {guarantor.firstname} {guarantor.lastname || ""}
+                          </TableCell>
+                          <TableCell className="text-sm tabular-nums text-slate-600">
+                            {guarantor.date_of_birth ? `${calculateAge(guarantor.date_of_birth)}\u00A0ans` : "—"}
+                          </TableCell>
+                          <TableCell className="text-sm tabular-nums text-darkBlueDK">
+                            {guarantor.salary ? formatCurrency(guarantor.salary) : "Organisme garant"}
+                          </TableCell>
+                          <TableCell className="text-sm text-slate-600">
+                            {guarantor.professional_situation || "Garantie loyers"}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Detailed dossier tabs */}
+      <section className="rounded-xl border border-slate-200/80 bg-white shadow-surface">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 px-6 py-4">
+          <h2 className="text-base font-semibold text-darkBlueDK">Détails du mandat et du propriétaire</h2>
+          <div
+            role="tablist"
+            aria-label="Sections d'informations générales"
+            className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1"
+          >
+            {TABS.map((tab) => {
+              const active = step === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setStep(tab.id)}
+                  className={cn(
+                    "rounded-md px-3 py-1.5 text-xs font-medium transition-colors",
+                    active ? "bg-white text-darkBlueDK shadow-sm" : "text-slate-600 hover:text-darkBlueDK",
+                  )}
                 >
-                  5
-                </div>
-                <p>Mandat</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-5">
-            {step === 1 && (
-              <>
-                <div className="mt-5 flex flex-col gap-5">
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Adresse</p>
-                    <p>{property?.address}</p>
-                  </div>
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Nombre de pièces</p>
-
-                    <p>{property?.number_of_rooms}</p>
-                  </div>
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Location totale ou partielle</p>
-
-                    <p>{mandate?.entirely_or_partially_rented}</p>
-                  </div>
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Le logement sera-t-il loué meublé ?</p>
-
-                    <p>{property?.furnished}</p>
-                  </div>
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Recherchez-vous un nouveau locataire ?</p>
-
-                    <p>{property?.tenant_search}</p>
-                  </div>
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Surface totale du logement</p>
-
-                    <p>{property?.surface}m2</p>
-                  </div>
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Loyer charges comprises</p>
-
-                    <p>{property?.rent}€</p>
-                  </div>
-                </div>
-              </>
-            )}
-            {step === 2 && (
-              <>
-                <div className="mt-5 flex flex-col gap-5">
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Prénom</p>
-                    <p>{profile?.first_name}</p>
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Nom</p>
-                    <p>{profile?.last_name}</p>
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Numéro de téléphone</p>
-                    <p>{profile?.phone_number}</p>
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Adresse email</p>
-                    <p>{profile?.email}</p>
-                  </div>
-                </div>
-              </>
-            )}
-            {step === 3 && (
-              <>
-                <div className="mt-5 flex flex-col gap-5">
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Disponibilité</p>
-                    <p>{property.availability}</p>
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Besoins particuliers?</p>
-                    <p>{mandate?.special_needs_due_to_situation}</p>
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Facteur déterminant</p>
-                    <p>{mandate?.most_important_factor}</p>
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Information(s) supplémentaire(s)?</p>
-                    <p>{mandate?.housings_infos}</p>
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Code promotionnel?</p>
-                    <p>{mandate?.promotionnal_code ? mandate?.the_promotionnal_code : "Non"}</p>
-                  </div>
-                </div>
-              </>
-            )}
-            {step === 4 && (
-              <>
-                <div className="mt-5 flex flex-col gap-5">
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Recherche de locataire</p>
-                    <p>{mandate.quote_tenant_search_service}</p>
-                    {mandate.quote_tenant_search_service === "STANDARD" ? (
-                      <span className="text-greenDK"> ~ {Math.floor((mandate.total_rent * 75) / 100)} €</span>
-                    ) : mandate.quote_tenant_search_service === "PREMIUM" ? (
-                      <span className="text-greenDK">~ {mandate.total_rent} €</span>
-                    ) : null}
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Gestion locative complète</p>
-                    <p>{mandate.quote_complete_rental_management_service}</p>
-                    {mandate.quote_complete_rental_management_service === "STANDARD" ? (
-                      <span className="text-greenDK"> ~ {Math.floor((mandate.total_rent * 3.9) / 100)} €</span>
-                    ) : mandate.quote_complete_rental_management_service === "PREMIUM" ? (
-                      <span className="text-greenDK"> ~ {Math.floor((mandate.total_rent * 5.9) / 100)} €</span>
-                    ) : null}
-                  </div>
-
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Assurance loyers impayés</p>
-                    <p>{mandate.quote_unpaid_rent_insurance_service}</p>
-                    {mandate.quote_unpaid_rent_insurance_service === "STANDARD" ? (
-                      <span className="text-greenDK"> ~ {Math.floor((mandate.total_rent * 2.5) / 100)} €</span>
-                    ) : null}
-                  </div>
-                </div>
-              </>
-            )}
-            {step === 5 && (
-              <>
-                <div className="mt-5 flex flex-col gap-5">
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Statut du propriétaire</p>
-                    <p>{mandate?.owner_status ? mandate?.owner_status : <p className="italic">Non renseigné</p>}</p>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex flex-col gap-5">
-                  <div className="space-y-3">
-                    <p className="font-semibold sm:leading-none">Signataires</p>
-                    {signatories ? (
-                      signatories?.map((signatory, i) => (
-                        <div className="mt-5 flex flex-col gap-3" key={`signataire-${i}-${signatory?.first_name}`}>
-                          <p className="font-semibold">Signataire {i + 1}</p>
-
-                          <div className="flex items-center gap-2">
-                            <p className="underline">Prénom:</p>
-                            <p>{signatory?.first_name}</p>
-                          </div>
-
-                          <div className="flex items-center gap-2">
-                            <p className="underline">Nom:</p>
-                            <p>{signatory?.last_name}</p>
-                          </div>
-
-                          <div className="flex items-center gap-2">
-                            <p className="underline">Adresse email:</p>
-                            <p>{signatory?.email}</p>
-                          </div>
-
-                          <div className="flex items-center gap-2">
-                            <p className="underline">Adresse postale:</p>
-                            <p>{signatory?.postal_address}</p>
-                          </div>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="italic">Aucun signataire</p>
-                    )}
-                  </div>
-                </div>
-              </>
-            )}
+                  {tab.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* TODO: add this back  */}
-        {/* <div className="mb-5">
-        <h3 className="text-lg font-semibold mb-2">Actions requises</h3>
-
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-6">
-          {!isTransferComplete() && (
-            <Link
-              href={`/user/owner/properties/${propertyId}/transfer`}
-              className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2"
-            >
-              <div className="flex items-center space-x-3">
-                <p className="text-orangeDK text-4xl">1</p>
-                <p>transfert en cours</p>
+        <div className="p-6">
+          {step === 1 && (
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Adresse</dt>
+                <dd className="font-medium text-darkBlueDK">{property?.address || "—"}</dd>
               </div>
-              <div className="flex items-center space-x-2 text-orangeDK">
-                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <p>Compléter les informations</p>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Typologie</dt>
+                <dd className="font-medium text-darkBlueDK">{formatRoomLong(property?.number_of_rooms)}</dd>
               </div>
-            </Link>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Type de location</dt>
+                <dd className="font-medium text-darkBlueDK">
+                  {formatRentalScope(mandate?.entirely_or_partially_rented)}
+                </dd>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Ameublement</dt>
+                <dd className="font-medium text-darkBlueDK">{formatFurnished(property?.furnished)}</dd>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Recherche d&apos;un nouveau locataire</dt>
+                <dd className="font-medium text-darkBlueDK">{formatBooleanLike(property?.tenant_search)}</dd>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Surface totale</dt>
+                <dd className="font-medium text-darkBlueDK tabular-nums">{formatSurface(property?.surface)}</dd>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Loyer charges comprises</dt>
+                <dd className="font-medium text-darkBlueDK tabular-nums">{formatCurrency(rentCC)} / mois</dd>
+              </div>
+            </dl>
           )}
 
-          {!isTransferInfoComplete() && (
-            <div
-              className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 cursor-pointer"
-              onClick={() => setCurrentPropertyTabIndex(0)}
-            >
-              <div className="flex items-center space-x-3">
-                <p className="text-orangeDK text-4xl">1</p>
-                <p>transfert en attente de justificatifs</p>
+          {step === 2 && (
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Prénom</dt>
+                <dd className="font-medium text-darkBlueDK">{profile?.first_name || "—"}</dd>
               </div>
-              <div className="flex items-center space-x-2 text-orangeDK">
-                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <p>Terminer le transfert</p>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Nom</dt>
+                <dd className="font-medium text-darkBlueDK">{profile?.last_name || "—"}</dd>
               </div>
-            </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Téléphone</dt>
+                <dd className="font-medium text-darkBlueDK tabular-nums">{profile?.phone_number || "—"}</dd>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Adresse e-mail</dt>
+                <dd className="font-medium text-darkBlueDK">{profile?.email || "—"}</dd>
+              </div>
+            </dl>
           )}
 
-          {!isPropertyInfoComplete() && (
-            <div
-              className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 cursor-pointer"
-              onClick={() => setCurrentPropertyTabIndex(0)}
-            >
-              <div className="flex items-center space-x-3">
-                <p className="text-orangeDK text-4xl">1</p>
-                <p>lot en attente d'informations</p>
+          {step === 3 && (
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-5 text-sm sm:grid-cols-2">
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Disponibilité</dt>
+                <dd className="font-medium text-darkBlueDK">{formatAvailability(property?.availability)}</dd>
               </div>
-              <div className="flex items-center space-x-2 text-orangeDK">
-                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <p>Remplir les informations</p>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Besoins particuliers</dt>
+                <dd className="font-medium text-darkBlueDK">{mandate?.special_needs_due_to_situation || "Aucun"}</dd>
               </div>
-            </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Critère prioritaire</dt>
+                <dd className="font-medium text-darkBlueDK">{mandate?.most_important_factor || "—"}</dd>
+              </div>
+              <div className="space-y-1">
+                <dt className="text-xs font-medium text-slate-500">Code promotionnel</dt>
+                <dd className="font-medium text-darkBlueDK">
+                  {mandate?.promotionnal_code ? mandate?.the_promotionnal_code : "Non"}
+                </dd>
+              </div>
+              <div className="space-y-1 sm:col-span-2">
+                <dt className="text-xs font-medium text-slate-500">Informations supplémentaires</dt>
+                <dd className="font-medium text-darkBlueDK">{mandate?.housings_infos || "Aucune précision"}</dd>
+              </div>
+            </dl>
           )}
 
-          {!isPropertyDocumentProofComplete() && (
-            <div
-              className="p-5 border-l-[5px] border-orangeDK rounded-[8px] shadow-[0_10px_20px_#0066511a] space-y-2 cursor-pointer"
-              onClick={() => setCurrentPropertyTabIndex(1)}
-            >
-              <div className="flex items-center space-x-3">
-                <p className="text-orangeDK text-4xl">1</p>
-                <p>lot en attente de justificatif</p>
+          {step === 4 && (
+            <dl className="grid grid-cols-1 gap-x-8 gap-y-5 text-sm sm:grid-cols-3">
+              <div className="space-y-1 rounded-lg border border-slate-200/70 bg-slate-50/50 p-4">
+                <dt className="text-xs font-medium text-slate-500">Recherche de locataire</dt>
+                <dd className="font-semibold text-darkBlueDK">
+                  {formatServiceTier(mandate?.quote_tenant_search_service)}
+                </dd>
+                {mandate?.quote_tenant_search_service === "STANDARD" && mandate?.total_rent ? (
+                  <p className="text-xs font-medium text-emerald-700 tabular-nums">
+                    ≈ {formatCurrency(Math.floor((mandate.total_rent * 75) / 100))}
+                  </p>
+                ) : mandate?.quote_tenant_search_service === "PREMIUM" && mandate?.total_rent ? (
+                  <p className="text-xs font-medium text-emerald-700 tabular-nums">
+                    ≈ {formatCurrency(mandate.total_rent)}
+                  </p>
+                ) : null}
               </div>
-              <div className="flex items-center space-x-2 text-orangeDK">
-                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <p>Envoyer les justificatifs</p>
+
+              <div className="space-y-1 rounded-lg border border-slate-200/70 bg-slate-50/50 p-4">
+                <dt className="text-xs font-medium text-slate-500">Gestion locative complète</dt>
+                <dd className="font-semibold text-darkBlueDK">
+                  {formatServiceTier(mandate?.quote_complete_rental_management_service)}
+                </dd>
+                {mandate?.quote_complete_rental_management_service === "STANDARD" && mandate?.total_rent ? (
+                  <p className="text-xs font-medium text-emerald-700 tabular-nums">
+                    ≈ {formatCurrency(Math.floor((mandate.total_rent * 3.9) / 100))} / mois
+                  </p>
+                ) : mandate?.quote_complete_rental_management_service === "PREMIUM" && mandate?.total_rent ? (
+                  <p className="text-xs font-medium text-emerald-700 tabular-nums">
+                    ≈ {formatCurrency(Math.floor((mandate.total_rent * 5.9) / 100))} / mois
+                  </p>
+                ) : null}
+              </div>
+
+              <div className="space-y-1 rounded-lg border border-slate-200/70 bg-slate-50/50 p-4">
+                <dt className="text-xs font-medium text-slate-500">Assurance loyers impayés</dt>
+                <dd className="font-semibold text-darkBlueDK">
+                  {formatServiceTier(mandate?.quote_unpaid_rent_insurance_service)}
+                </dd>
+                {mandate?.quote_unpaid_rent_insurance_service === "STANDARD" && mandate?.total_rent ? (
+                  <p className="text-xs font-medium text-emerald-700 tabular-nums">
+                    ≈ {formatCurrency(Math.floor((mandate.total_rent * 2.5) / 100))} / mois
+                  </p>
+                ) : null}
+              </div>
+            </dl>
+          )}
+
+          {step === 5 && (
+            <div className="space-y-6 text-sm">
+              <div className="space-y-1">
+                <p className="text-xs font-medium text-slate-500">Statut du propriétaire</p>
+                <p className="font-medium text-darkBlueDK">{mandate?.owner_status || "Non renseigné"}</p>
+              </div>
+
+              <div className="space-y-3">
+                <p className="text-xs font-medium text-slate-500">Signataires</p>
+                {Array.isArray(signatories) && signatories.length > 0 ? (
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {signatories.map((signatory, i) => (
+                      <div
+                        key={`signataire-${i}-${signatory?.first_name}`}
+                        className="space-y-2 rounded-lg border border-slate-200/80 bg-slate-50/50 p-4"
+                      >
+                        <p className="text-xs font-semibold text-darkBlueDK">Signataire {i + 1}</p>
+                        <dl className="space-y-1 text-xs">
+                          <div className="flex justify-between gap-2">
+                            <dt className="text-slate-500">Identité</dt>
+                            <dd className="font-medium text-darkBlueDK">
+                              {signatory?.first_name} {signatory?.last_name}
+                            </dd>
+                          </div>
+                          <div className="flex justify-between gap-2">
+                            <dt className="text-slate-500">E-mail</dt>
+                            <dd className="font-medium text-darkBlueDK">{signatory?.email || "—"}</dd>
+                          </div>
+                          <div className="flex justify-between gap-2">
+                            <dt className="text-slate-500">Adresse</dt>
+                            <dd className="text-right font-medium text-darkBlueDK">
+                              {signatory?.postal_address || "—"}
+                            </dd>
+                          </div>
+                        </dl>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-slate-500">Aucun signataire enregistré.</p>
+                )}
               </div>
             </div>
           )}
         </div>
-      </div>
-      <div>
-        <div className="flex items-center mb-2 space-x-2">
-          <h3 className="text-lg font-semibold">Derniers événements</h3>
-          <Link href="#" className="text-greenDK">
-            Voir plus
-          </Link>
-        </div>
-
-        {[1, 2, 3].map((item) => (
-          <Link href="#" key={`notification-${item}`}>
-            <div className="flex flex-wrap items-center justify-between p-2">
-              <div className="flex items-center gap-2">
-                <div className="hidden sm:block border border-greenDK rounded-full p-2">
-                  <HomeModernIcon className="h-5 w-5 shrink-0 text-greenDK" aria-hidden="true" />
-                </div>
-                <p>Informations manquantes pour le transfert de gestion</p>
-              </div>
-              <div className="flex items-center space-x-2 mt-2">
-                <p>Il y a environ un mois</p>
-                <ChevronRightIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
-              </div>
-            </div>
-            <hr />
-          </Link>
-        ))}
-      </div> */}
-      </div>
+      </section>
     </div>
   );
 };
+

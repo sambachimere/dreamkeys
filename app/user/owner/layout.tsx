@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
 import OwnerDashboardLayout from "./owner-dashboard-layout";
@@ -13,6 +14,10 @@ import { usersAdminServiceAdmin } from "@/services/supabase/users-admin/users-ad
 
 import { getDemoRoleForEmail } from "@/lib/demo";
 import { DemoRoleSwitcher } from "@/components/ui/custom/demo/demo-role-switcher";
+
+export const metadata: Metadata = {
+  title: "Espace Propriétaire | DreamKeys",
+};
 
 export default async function Layout({ children }) {
   const user = await getUser();

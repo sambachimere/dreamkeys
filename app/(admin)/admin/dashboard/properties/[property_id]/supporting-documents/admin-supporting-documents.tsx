@@ -1,17 +1,19 @@
 "use client";
 
 import FsLightbox from "fslightbox-react";
-import { useState, useEffect, useRef } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Session } from "@supabase/supabase-js";
-
 import {
-  CheckCircleIcon,
-  ExclamationCircleIcon,
-  ClockIcon,
-  ExclamationTriangleIcon,
-  MagnifyingGlassIcon,
-} from "@heroicons/react/24/outline";
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle2,
+  Clock,
+  Download,
+  Eye,
+  Upload,
+} from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { useToast } from "@/components/ui/use-toast";
 
@@ -32,23 +34,21 @@ import {
   getPropertyDocumentsStatusMap,
   DOCUMENT_FIELD_LABEL_MAP,
 } from "@/lib/properties-documents-utils";
-import { InfosStatus, getPropertyInfosStatus } from "@/lib/properties/properties-utils";
-import { cn } from "@/lib/utils";
-import { isPdf } from "@/lib/utils";
+import { getPropertyInfosStatus } from "@/lib/properties/properties-utils";
+import { cn, isPdf } from "@/lib/utils";
 
 type DocumentInfo = {
-  status?: DocumentStatus;
+  status: DocumentStatus;
   path: string;
-};
-
-type DocumentInfoMap = {
-  [documentInfo: string]: DocumentInfo;
+  optional: boolean;
 };
 
 type GroupedDocumentsStatus = {
   title: string;
-  documents: DocumentInfoMap;
+  documents: Record<string, DocumentInfo>;
 };
+
+const OPTIONAL_DOCUMENTS = new Set(["sci", "kbis", "last_call_for_funds", "rules_of_co_ownership"]);
 
 export type SupportingDocumentsProps = {
   session: Session;
@@ -56,553 +56,185 @@ export type SupportingDocumentsProps = {
   property: PropertiesWithAllRelations;
 };
 
+function resolveDocumentStatus(docRow: any, statusMap: Record<string, DocumentStatus>, key: string): DocumentStatus {
+  if (statusMap[key]) return statusMap[key];
+  const path = docRow?.[`${key}_path`];
+  const statusVal = docRow?.[`${key}_status`];
+  if (!path) return DocumentStatus.MISSING;
+  if (statusVal === true) return DocumentStatus.APPROVED;
+  if (statusVal === false) return DocumentStatus.REJECTED;
+  return DocumentStatus.PENDING;
+}
+
+function StatusIcon({ status }: { status: DocumentStatus }) {
+  switch (status) {
+    case DocumentStatus.APPROVED:
+      return <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />;
+    case DocumentStatus.PENDING:
+      return <Clock className="h-4 w-4 shrink-0 text-amber-500" aria-hidden="true" />;
+    case DocumentStatus.REJECTED:
+      return <AlertTriangle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" />;
+    case DocumentStatus.MISSING:
+    default:
+      return <AlertCircle className="h-4 w-4 shrink-0 text-pinkDK" aria-hidden="true" />;
+  }
+}
+
+function getStatusBadge(status: DocumentStatus, isEmptyOptional: boolean) {
+  if (isEmptyOptional) {
+    return { label: "Optionnel — non fourni", cls: "bg-slate-100 text-slate-600" };
+  }
+  switch (status) {
+    case DocumentStatus.APPROVED:
+      return { label: "Validé", cls: "bg-emerald-50 text-emerald-700" };
+    case DocumentStatus.PENDING:
+      return { label: "En attente de vérification", cls: "bg-amber-50 text-amber-700" };
+    case DocumentStatus.REJECTED:
+      return { label: "Rejeté", cls: "bg-red-50 text-red-700" };
+    case DocumentStatus.MISSING:
+    default:
+      return { label: "Manquant", cls: "bg-red-50 text-red-700" };
+  }
+}
+
 export function AdminSupportingDocuments({ session, propertyId, property }: SupportingDocumentsProps) {
   const [propertyData, setPropertyData] = useState<PropertiesWithAllRelations>(property);
+  const [selectedGroupIndex, setSelectedGroupIndex] = useState<number>(0);
   const { toast } = useToast();
 
-  // const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<GroupedDocumentsStatus[]>([]);
-  const [groupedDocumentsStatus, setGroupedDocumentsStatus] = useState<any>([]);
-  const [selectedGroupedDocumentsIndex, setSelectedGroupedDocumentsIndex] = useState<number>(0);
-  const [propertyInfosStatus, setPropertyInfosStatus] = useState<InfosStatus>({
-    documents: false,
-    medias: false,
-  });
+  const docRow = propertyData?.properties_documents?.[0] ?? null;
 
-  useEffect(() => {
-    console.log("SupportingDocuments", {
-      propertyData,
+  const propertyInfosStatus = useMemo(
+    () => (propertyData ? getPropertyInfosStatus(propertyData) : { documents: false, medias: false }),
+    [propertyData],
+  );
+
+  const groupedDocuments = useMemo<GroupedDocumentsStatus[]>(() => {
+    if (!docRow) return [];
+    const statusMap = getPropertyDocumentsStatusMap(docRow);
+    const make = (key: string): DocumentInfo => ({
+      status: resolveDocumentStatus(docRow, statusMap, key),
+      path: docRow[`${key}_path`] || "",
+      optional: OPTIONAL_DOCUMENTS.has(key),
     });
 
-    if (!propertyData) {
-      return;
-    }
-
-    if (!propertyData.properties_documents?.[0]) {
-      console.warn("No documents found for this property");
-      return;
-    }
-
-    const _infosStatus = getPropertyInfosStatus(propertyData);
-    const _documentsStatusMap = getPropertyDocumentsStatusMap(propertyData.properties_documents[0]);
-    const _groupedDocumentsStatus: GroupedDocumentsStatus[] = [
+    return [
       {
         title: "Identité",
         documents: {
-          owner_identity_card: {
-            status: _documentsStatusMap.owner_identity_card,
-            path: propertyData.properties_documents[0].owner_identity_card_path || "",
-          },
-          owner_identity_card_verso: {
-            status: _documentsStatusMap.owner_identity_card_verso,
-            path: property.properties_documents[0].owner_identity_card_verso_path || "",
-          },
-          owner_rib: {
-            status: _documentsStatusMap.owner_rib,
-            path: propertyData.properties_documents[0].owner_rib_path || "",
-          },
-          sci: {
-            status: _documentsStatusMap.sci,
-            path: propertyData.properties_documents[0].sci_path || "",
-          },
-          kbis: {
-            status: _documentsStatusMap.kbis,
-            path: propertyData.properties_documents[0].kbis_path || "",
-          },
+          owner_identity_card: make("owner_identity_card"),
+          owner_identity_card_verso: make("owner_identity_card_verso"),
+          owner_rib: make("owner_rib"),
+          sci: make("sci"),
+          kbis: make("kbis"),
         },
       },
       {
         title: "Logement",
         documents: {
-          title_deed: {
-            status: _documentsStatusMap.title_deed,
-            path: propertyData.properties_documents[0].title_deed_path || "",
-          },
-          housing_insurance: {
-            status: _documentsStatusMap.housing_insurance,
-            path: propertyData.properties_documents[0].housing_insurance_path || "",
-          },
-          last_statement_of_charges: {
-            status: _documentsStatusMap.last_statement_of_charges,
-            path: propertyData.properties_documents[0].last_statement_of_charges_path || "",
-          },
+          title_deed: make("title_deed"),
+          housing_insurance: make("housing_insurance"),
+          last_statement_of_charges: make("last_statement_of_charges"),
         },
       },
       {
         title: "Diagnostics",
         documents: {
-          energy_diagnostic: {
-            status: _documentsStatusMap.energy_diagnostic,
-            path: propertyData.properties_documents[0].energy_diagnostic_path || "",
-          },
-          state_of_risks_and_pollution: {
-            status: _documentsStatusMap.state_of_risks_and_pollution,
-            path: propertyData.properties_documents[0].state_of_risks_and_pollution_path || "",
-          },
-          certificate_of_actual_living_space: {
-            status: _documentsStatusMap.certificate_of_actual_living_space,
-            path: propertyData.properties_documents[0].certificate_of_actual_living_space_path || "",
-          },
-          asbestos_diagnosis_private_parts: {
-            status: _documentsStatusMap.asbestos_diagnosis_private_parts,
-            path: propertyData.properties_documents[0].asbestos_diagnosis_private_parts_path || "",
-          },
-          lead_exposure_risk_report: {
-            status: _documentsStatusMap.lead_exposure_risk_report,
-            path: propertyData.properties_documents[0].lead_exposure_risk_report_path || "",
-          },
-          condition_of_interior_electrical_installations: {
-            status: _documentsStatusMap.condition_of_interior_electrical_installations,
-            path: propertyData.properties_documents[0].condition_of_interior_electrical_installations_path || "",
-          },
-          state_of_interior_gas_installations: {
-            status: _documentsStatusMap.state_of_interior_gas_installations,
-            path: propertyData.properties_documents[0].state_of_interior_gas_installations_path || "",
-          },
+          energy_diagnostic: make("energy_diagnostic"),
+          state_of_risks_and_pollution: make("state_of_risks_and_pollution"),
+          certificate_of_actual_living_space: make("certificate_of_actual_living_space"),
+          asbestos_diagnosis_private_parts: make("asbestos_diagnosis_private_parts"),
+          lead_exposure_risk_report: make("lead_exposure_risk_report"),
+          condition_of_interior_electrical_installations: make("condition_of_interior_electrical_installations"),
+          state_of_interior_gas_installations: make("state_of_interior_gas_installations"),
         },
       },
       {
         title: "Copropriété",
         documents: {
-          last_call_for_funds: {
-            status: _documentsStatusMap.last_call_for_funds,
-            path: propertyData.properties_documents[0].last_call_for_funds_path || "",
-          },
-          rules_of_co_ownership: {
-            status: _documentsStatusMap.rules_of_co_ownership,
-            path: propertyData.properties_documents[0].rules_of_co_ownership_path || "",
-          },
+          last_call_for_funds: make("last_call_for_funds"),
+          rules_of_co_ownership: make("rules_of_co_ownership"),
         },
       },
       {
         title: "Impôts",
         documents: {
-          last_property_tax: {
-            status: _documentsStatusMap.last_property_tax,
-            path: propertyData.properties_documents[0].last_property_tax_path || "",
-          },
+          last_property_tax: make("last_property_tax"),
         },
       },
     ];
-
-    setPropertyInfosStatus(_infosStatus);
-
-    setGroupedDocumentsStatus(_groupedDocumentsStatus);
-  }, [propertyData]);
+  }, [docRow]);
 
   async function refetch() {
-    if (!session.user.id) {
-      return console.warn("No active user");
-    }
-
-    const property = await getUserPropertiesByIdWithAllRelationsAdmin({ propertyId: Number(propertyId) });
-    setPropertyData(property);
+    if (!session?.user?.id) return;
+    const updated = await getUserPropertiesByIdWithAllRelationsAdmin({ propertyId: Number(propertyId) });
+    setPropertyData(updated);
   }
 
-  // const _IconByDocumentStatus = ({ documentStatus }: { documentStatus: DocumentStatus }) => {
-  const _IconByDocumentStatus = ({ documentStatus }: any) => {
-    switch (documentStatus) {
-      case DocumentStatus.APPROVED:
-        return <CheckCircleIcon className="w-6 text-green-500" />;
-      case DocumentStatus.MISSING:
-        return <ExclamationCircleIcon className="w-6 text-red-500" />;
-      case DocumentStatus.PENDING:
-        return <ClockIcon className="w-6 text-yellow-500" />;
-      case DocumentStatus.REJECTED:
-        return <ExclamationTriangleIcon className="w-6 text-red-500" />;
-    }
+  function getGroupSummaryStatus(group: GroupedDocumentsStatus): DocumentStatus {
+    const statuses = Object.entries(group.documents)
+      .filter(([, info]) => !info.optional || Boolean(info.path))
+      .map(([, info]) => info.status);
 
-    return <></>;
-  };
+    if (statuses.includes(DocumentStatus.REJECTED)) return DocumentStatus.REJECTED;
+    if (statuses.includes(DocumentStatus.MISSING)) return DocumentStatus.MISSING;
+    if (statuses.includes(DocumentStatus.PENDING)) return DocumentStatus.PENDING;
+    return DocumentStatus.APPROVED;
+  }
 
-  const _DocumentsStatuses = () => {
-    // function isCurrentGroupValid(group: (typeof groupedDocumentsStatus)[number]) {
-    //   if (!group) return;
-    //   const _criticities: number[] = Object.values(group.documents).map(
-    //     (document) => DOCUMENT_STATUS_CRITICITY_MAP[document.status]
-    //   );
-    //   const maxCriticity = Math.max(..._criticities);
-    //   return maxCriticity < 2;
-    // }
-
-    const _groupedDocumentsStatus = groupedDocumentsStatus.map((groupedDocumentStatus) => {
-      if (groupedDocumentStatus.title !== "Diagnostics") {
-        return groupedDocumentStatus;
-      }
-
-      let _documentStatus: DocumentStatus = DocumentStatus.APPROVED;
-
-      for (const key in groupedDocumentStatus.documents) {
-        const _documentInfo = groupedDocumentStatus.documents[key];
-
-        if (_documentInfo.status === DocumentStatus.MISSING) {
-          _documentStatus = DocumentStatus.MISSING;
-          break;
-        }
-
-        if (_documentInfo.status === DocumentStatus.PENDING) {
-          _documentStatus = DocumentStatus.PENDING;
-        }
-      }
-
-      const _groupedDocumentsStatus: GroupedDocumentsStatus = {
-        title: "Diagnostics",
-        documents: {
-          energy_diagnostic: {
-            status: _documentStatus,
-            path: "",
-          },
-        },
-      };
-
-      return _groupedDocumentsStatus;
-    });
-
+  if (!docRow || groupedDocuments.length === 0) {
     return (
-      <div className={cn("flex justify-between gap-4 overflow-x-auto")}>
-        {_groupedDocumentsStatus.map((group, index) => (
-          <div key={`grouped-document-status-${group.title}`} className="flex w-full flex-col">
-            <div
-              className={cn(
-                "flex w-full cursor-pointer justify-center rounded-md px-10 py-4",
-                // isCurrentGroupValid(group) ? "bg-greenDK text-white" : "bg-gray-200"
-                selectedGroupedDocumentsIndex === index ? "bg-greenDK text-white" : "bg-gray-200",
-              )}
-              onClick={() => setSelectedGroupedDocumentsIndex(index)}
-            >
-              <h2 className="">{group.title}</h2>
-            </div>
-            <div className="flex flex-col p-2">
-              {Object.entries(group.documents)
-                .filter(
-                  ([documentName]) =>
-                    documentName !== "owner_identity_card_verso" && documentName !== "sci" && documentName !== "kbis",
-                )
-                .map(([documentName, documentInfo]: any) => (
-                  <div key={`document-status-${documentName}`} className="flex items-center gap-2">
-                    <div className="min-w-6">
-                      <_IconByDocumentStatus documentStatus={documentInfo.status} />
-                    </div>
-                    <p className="text-sm">{DOCUMENT_FIELD_LABEL_MAP[documentName].short}</p>
-                  </div>
-                ))}
-            </div>
-          </div>
-        ))}
+      <div className="rounded-xl border border-slate-200/80 bg-white p-8 text-center shadow-surface">
+        <p className="text-base font-semibold text-darkBlueDK">Aucun justificatif initialisé pour ce bien.</p>
       </div>
     );
-  };
+  }
 
-  const _DocumentRow = ({
-    documentName,
-    documentInfo,
-  }: {
-    documentName: string;
-    documentInfo: GroupedDocumentsStatus["documents"][string];
-  }) => {
-    const isDocumentOptional =
-      ["sci", "kbis", "last_call_for_funds", "rules_of_co_ownership"].includes(documentName) && !documentInfo.path;
-
-    // Lightbox Image Viewer controller
-    const [lightboxController, setLightboxController] = useState({
-      toggler: false,
-      slide: 1,
-    });
-
-    function toggleLightboxOnSlide(index: number) {
-      setLightboxController({
-        toggler: !lightboxController.toggler,
-        slide: index + 1,
-      });
-    }
-
-    function getDocumentStatusText(status: DocumentStatus) {
-      // console.log("getDocumentStatusText: ", { status });
-      switch (status) {
-        case DocumentStatus.APPROVED:
-          return "a été approuvé";
-        case DocumentStatus.MISSING:
-          return "est manquant";
-        case DocumentStatus.PENDING:
-          return "est en attente de vérification";
-        case DocumentStatus.REJECTED:
-          return "a été rejeté";
-      }
-    }
-
-    function getStatusTextColor(status: DocumentStatus) {
-      switch (status) {
-        case DocumentStatus.APPROVED:
-          return "text-green-500";
-        case DocumentStatus.MISSING:
-          return "text-red-500";
-        case DocumentStatus.PENDING:
-          return "text-yellow-500";
-        case DocumentStatus.REJECTED:
-          return "text-red-500";
-      }
-    }
-
-    async function handleDocumentUpload(e: React.ChangeEvent<HTMLInputElement>) {
-      if (!session.user.id) {
-        return console.warn("No active user");
-      }
-
-      if (!propertyData || !propertyData.property_id) {
-        return console.warn("No selected property");
-      }
-
-      if (!propertyData.properties_documents) {
-        return console.warn("No property documents");
-      }
-
-      try {
-        if (!e.target.files || e.target.files.length === 0) {
-          throw new Error("You must select an image to upload.");
-        }
-
-        const file: File = e.target.files[0];
-        const fileExtension = file.name.split(".").pop();
-        const _file = new File([file], `${documentName}.${fileExtension}`, { type: file.type });
-
-        const isValid = confirm("(TODO create better modal) file to upload : " + _file.name);
-
-        if (!isValid) {
-          // console.log("file upload canceled");
-          return;
-        }
-
-        const { property_id } = propertyData.properties_documents[0];
-        const uploadedFilePath = await uploadPropertyDocumentMediaFile(String(propertyId), documentName, _file);
-
-        const _updatedPropertyDocument: PropertiesDocuments["Update"] = {
-          ...propertyData.properties_documents[0],
-          [`${documentName}_path`]: uploadedFilePath,
-        };
-
-        await updatePropertyDocuments({
-          userId: session.user.id,
-          propertyDocuments: _updatedPropertyDocument,
-        });
-
-        refetch();
-        toast({ title: "Document envoyé avec succès." });
-      } catch (error) {
-        console.warn(error);
-      }
-    }
-
-    function displayMissingDocumentPlaceholder() {
-      if (!documentInfo.path) return true;
-      return documentInfo.status === DocumentStatus.MISSING;
-    }
-
-    const ref = useRef<HTMLInputElement>(null);
-
-    function handleClick() {
-      ref.current?.click();
-    }
-
-    async function handleValidateDocument() {
-      try {
-        const updatedReasons = {
-          ...(propertyData?.properties_documents[0]?.rejects_reasons as {}),
-          [documentName]: "",
-        };
-        const _updatedPropertyDocuments: PropertiesDocuments["Update"] = {
-          ...propertyData.properties_documents[0],
-          rejects_reasons: updatedReasons,
-          [`${documentName}_status`]: true,
-        };
-        await updatePropertyDocumentsAdmin({
-          propertyDocuments: _updatedPropertyDocuments,
-        });
-        refetch();
-      } catch (error) {
-        console.warn(error);
-      } finally {
-        toast({
-          title: "Document validé !",
-        });
-      }
-    }
-
-    function isDisabled() {
-      if (!documentInfo.path) {
-        return true;
-      }
-      if (isDocumentOptional) {
-        return false;
-      }
-
-      return documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.APPROVED;
-    }
-
-    const fileUrl = documentInfo.path
-      ? getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path })
-      : "";
-    const fileName = documentInfo.path ? documentInfo.path.split("/").pop() || documentInfo.path : "";
-
-    return (
-      <div
-        key={`property-document-${documentName}-${documentInfo.status}`}
-        className="grid items-center gap-6 border-b border-slate-100 p-4 sm:grid-cols-[2fr_4fr_1fr_1fr]"
-      >
-        {/* File preview or upload placeholder */}
-        {displayMissingDocumentPlaceholder() || !fileUrl ? (
-          <button
-            type="button"
-            onClick={handleClick}
-            className="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-slate-300 bg-slate-50 px-4 py-4 text-xs font-medium text-slate-600 transition-colors hover:border-darkBlueDK hover:text-darkBlueDK"
-          >
-            <ExclamationCircleIcon className="h-5 w-5" />
-            <span>{isDocumentOptional ? "Optionnel — non fourni" : "Document manquant"}</span>
-            <input
-              id={`admin-upload-${propertyId}-${documentName}`}
-              type="file"
-              ref={ref}
-              className="hidden"
-              onChange={handleDocumentUpload}
-            />
-          </button>
-        ) : (
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200/80 bg-slate-50/70 p-3">
-            <div className="min-w-0">
-              <p className="truncate text-xs font-medium text-darkBlueDK">{fileName}</p>
-              <div className="mt-1 flex items-center gap-3 text-xs">
-                {isPdf(documentInfo.path) ? (
-                  <Dialog>
-                    <DialogTrigger asChild>
-                      <button
-                        type="button"
-                        className="font-medium text-darkBlueDK underline decoration-slate-300 underline-offset-2 hover:text-pinkDK"
-                      >
-                        Aperçu PDF
-                      </button>
-                    </DialogTrigger>
-                    <DialogContent className="flex max-w-4xl flex-col items-center">
-                      <DialogHeader className="w-full">
-                        <DialogTitle>{DOCUMENT_FIELD_LABEL_MAP[documentName].long}</DialogTitle>
-                      </DialogHeader>
-                      <iframe
-                        src={fileUrl}
-                        title={DOCUMENT_FIELD_LABEL_MAP[documentName].long}
-                        className="mt-2 h-[70vh] w-full rounded-lg border border-slate-200"
-                      />
-                    </DialogContent>
-                  </Dialog>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => toggleLightboxOnSlide(0)}
-                    className="font-medium text-darkBlueDK underline decoration-slate-300 underline-offset-2 hover:text-pinkDK"
-                  >
-                    Voir l&apos;image
-                  </button>
-                )}
-                <a
-                  href={fileUrl}
-                  download={fileName}
-                  className="text-slate-500 transition-colors hover:text-darkBlueDK"
-                >
-                  Télécharger
-                </a>
-              </div>
-            </div>
-
-            {!isPdf(documentInfo.path) && (
-              <FsLightbox toggler={lightboxController.toggler} sources={[fileUrl]} slide={lightboxController.slide} />
-            )}
-          </div>
-        )}
-        {/* File Details */}
-        <div className="flex flex-col gap-1">
-          <h2 className="text-sm font-medium text-darkBlueDK">
-            {DOCUMENT_FIELD_LABEL_MAP[documentName].long}
-            {isDocumentOptional ? <span className="ml-1.5 text-xs font-normal text-slate-500">(optionnel)</span> : null}
-          </h2>
-          {documentInfo.status ? (
-            <div className={cn("flex items-center gap-2", getStatusTextColor(documentInfo.status))}>
-              <div className="min-w-5">
-                <_IconByDocumentStatus documentStatus={documentInfo.status} />
-              </div>
-              <p className="text-xs font-semibold">
-                {DOCUMENT_FIELD_LABEL_MAP[documentName].short} {getDocumentStatusText(documentInfo.status)}
-              </p>
-            </div>
-          ) : null}
-          {documentInfo.status === DocumentStatus.REJECTED && (
-            <p className="text-xs text-red-600">
-              <span className="font-semibold">Motif :</span>{" "}
-              {propertyData?.properties_documents[0]?.rejects_reasons?.[documentName] || "Pièce à renouveler."}
-            </p>
-          )}
-        </div>
-
-        {/* Validate Button */}
-        <div className="hidden items-center justify-center sm:flex">
-          <button
-            type="button"
-            className={cn(
-              "rounded-full border border-emerald-600 px-4 py-1.5 text-xs font-semibold text-emerald-700 transition-colors hover:bg-emerald-600 hover:text-white",
-              isDisabled() ? "cursor-not-allowed opacity-40 hover:bg-transparent hover:text-emerald-700" : "",
-            )}
-            onClick={handleValidateDocument}
-            disabled={isDisabled()}
-            aria-disabled={isDisabled()}
-          >
-            Valider
-          </button>
-        </div>
-
-        <div className="hidden items-center justify-center sm:flex">
-          <RejectReasonDialog
-            documentName={documentName}
-            documentInfo={documentInfo}
-            propertyData={propertyData}
-            refetch={() => refetch()}
-          />
-        </div>
-
-        <div className="flex gap-3 sm:hidden">
-          <button
-            type="button"
-            className={cn(
-              "rounded-full border border-emerald-600 px-4 py-1.5 text-xs font-semibold text-emerald-700",
-              isDisabled() ? "cursor-not-allowed opacity-40" : "",
-            )}
-            onClick={handleValidateDocument}
-            disabled={isDisabled()}
-            aria-disabled={isDisabled()}
-          >
-            Valider
-          </button>
-          <RejectReasonDialog
-            documentName={documentName}
-            documentInfo={documentInfo}
-            propertyData={propertyData}
-            refetch={() => refetch()}
-          />
-        </div>
-      </div>
-    );
-  };
+  const currentGroup = groupedDocuments[selectedGroupIndex] ?? groupedDocuments[0];
 
   return (
-    <div className="mt-5 sm:mx-5">
+    <div className="space-y-6">
       {!propertyInfosStatus.documents && (
-        <div className="mb-6 rounded-xl border border-pinkDK/25 bg-pinkDK/[0.04] px-5 py-4 text-sm text-darkBlueDK">
-          Des justificatifs obligatoires sont encore manquants ou à vérifier avant la mise en location.
+        <div className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-5 py-3.5 text-sm text-darkBlueDK">
+          Des justificatifs obligatoires sont encore manquants ou en attente de vérification avant la mise en location.
         </div>
       )}
 
-      {/* Documents status */}
-      <div className="mb-6">
-        <_DocumentsStatuses />
+      {/* Category tabs */}
+      <div role="tablist" aria-label="Catégories de justificatifs" className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+        {groupedDocuments.map((group, index) => {
+          const isSelected = selectedGroupIndex === index;
+          const summaryStatus = getGroupSummaryStatus(group);
+          const docCount = Object.keys(group.documents).length;
+
+          return (
+            <button
+              key={group.title}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => setSelectedGroupIndex(index)}
+              className={cn(
+                "flex items-center justify-between gap-2 rounded-xl border px-4 py-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+                isSelected
+                  ? "border-darkBlueDK bg-darkBlueDK text-white"
+                  : "border-slate-200/80 bg-white text-darkBlueDK hover:border-slate-300 hover:bg-slate-50",
+              )}
+            >
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold">{group.title}</p>
+                <p className={cn("text-xs tabular-nums", isSelected ? "text-slate-300" : "text-slate-500")}>
+                  {docCount} pièce{docCount > 1 ? "s" : ""}
+                </p>
+              </div>
+              <StatusIcon status={summaryStatus} />
+            </button>
+          );
+        })}
       </div>
 
-      {/* Tips for document uploads */}
-      <p className="mb-6 text-xs text-slate-500">
-        Taille maximale par fichier : 5&nbsp;Mo (PDF, JPG ou PNG). Pour réduire la taille d&apos;un PDF :{" "}
+      <p className="text-xs text-slate-500">
+        Formats acceptés : PDF, JPG ou PNG (5&nbsp;Mo maximum par fichier). Pour compresser un PDF :{" "}
         <a
           rel="noopener noreferrer"
           target="_blank"
@@ -623,96 +255,348 @@ export function AdminSupportingDocuments({ session, propertyId, property }: Supp
         .
       </p>
 
-      <div className="rounded-md shadow-shadowDK">
-        <header className="hidden grid-cols-[2fr_5fr_1fr_1fr] gap-8 border-b bg-gray-100 p-4 sm:grid">
-          <h3>Fichier</h3>
-          <h3>Détails</h3>
-          <h3 className="justify-self-center text-greenDK">Valider</h3>
-          <h3 className="justify-self-center text-red-500">Rejeter</h3>
-        </header>
-        <div className="flex flex-col">
-          {/* Display only selected group of documents */}
-          {groupedDocumentsStatus[selectedGroupedDocumentsIndex] &&
-            Object.entries(groupedDocumentsStatus[selectedGroupedDocumentsIndex].documents).map(
-              ([documentName, documentInfo]: any) => (
-                <_DocumentRow
-                  key={`property-document-${documentName}-${documentInfo.status}`}
-                  documentName={documentName}
-                  documentInfo={documentInfo}
-                />
-              ),
-            )}
+      {/* Documents table */}
+      <div className="overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-surface">
+        <div className="hidden grid-cols-[2fr_3.5fr_auto] items-center gap-6 border-b border-slate-200/80 bg-slate-50/70 px-5 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500 sm:grid">
+          <span>Fichier</span>
+          <span>Pièce justificative</span>
+          <span className="text-right">Décision</span>
+        </div>
+
+        <div className="divide-y divide-slate-100">
+          {Object.entries(currentGroup.documents).map(([documentName, documentInfo]) => (
+            <AdminDocumentRow
+              key={`${documentName}-${documentInfo.status}-${documentInfo.path}`}
+              session={session}
+              propertyId={propertyId}
+              propertyData={propertyData}
+              documentName={documentName}
+              documentInfo={documentInfo}
+              refetch={refetch}
+            />
+          ))}
         </div>
       </div>
     </div>
   );
 }
 
-export function RejectReasonDialog({ documentName, documentInfo, propertyData, refetch }) {
-  const [showRejectPropertyDoumentModal, setShowRejectPropertyDoumentModal] = useState(false);
-  const [reason, setReason] = useState("");
+function AdminDocumentRow({
+  session,
+  propertyId,
+  propertyData,
+  documentName,
+  documentInfo,
+  refetch,
+}: {
+  session: Session;
+  propertyId: number;
+  propertyData: PropertiesWithAllRelations;
+  documentName: string;
+  documentInfo: DocumentInfo;
+  refetch: () => Promise<void>;
+}) {
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [lightboxController, setLightboxController] = useState({ toggler: false, slide: 1 });
 
-  async function handleRejectReason() {
+  const hasFile = Boolean(documentInfo.path);
+  const isEmptyOptional = documentInfo.optional && !hasFile;
+  const statusBadge = getStatusBadge(documentInfo.status, isEmptyOptional);
+  const fileUrl = hasFile ? getPropertyDocumentImageSrc({ propertyDocumentImagePath: documentInfo.path }) : "";
+  const fileName = hasFile ? documentInfo.path.split("/").pop() || documentInfo.path : "";
+  const docLabel = DOCUMENT_FIELD_LABEL_MAP[documentName]?.long || documentName;
+  const rejectReason = (propertyData?.properties_documents?.[0]?.rejects_reasons as Record<string, string> | null)?.[
+    documentName
+  ];
+
+  async function handleDocumentUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    if (!session?.user?.id || !propertyData?.properties_documents?.[0]) return;
+    if (!e.target.files || e.target.files.length === 0) return;
+
+    setBusy(true);
+    try {
+      const file = e.target.files[0];
+      const fileExtension = file.name.split(".").pop() || "pdf";
+      const renamedFile = new File([file], `${documentName}.${fileExtension}`, { type: file.type });
+
+      const uploadedFilePath = await uploadPropertyDocumentMediaFile(String(propertyId), documentName, renamedFile);
+      const updatedDoc: PropertiesDocuments["Update"] = {
+        ...propertyData.properties_documents[0],
+        [`${documentName}_path`]: uploadedFilePath,
+      };
+
+      await updatePropertyDocuments({
+        userId: session.user.id,
+        propertyDocuments: updatedDoc,
+      });
+
+      await refetch();
+      toast({ title: "Document envoyé avec succès." });
+    } catch (error) {
+      console.error(error);
+      toast({ title: "Erreur lors de l'envoi du document.", variant: "destructive" });
+    } finally {
+      setBusy(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  }
+
+  async function handleValidateDocument() {
+    if (!propertyData?.properties_documents?.[0]) return;
+    setBusy(true);
     try {
       const updatedReasons = {
-        ...(propertyData?.properties_documents[0]?.rejects_reasons as {}),
-        [documentName]: reason,
+        ...(propertyData.properties_documents[0].rejects_reasons as Record<string, string> | null),
+        [documentName]: "",
       };
-      const _updatedPropertyDocuments: PropertiesDocuments["Update"] = {
+      const updatedDoc: PropertiesDocuments["Update"] = {
+        ...propertyData.properties_documents[0],
+        rejects_reasons: updatedReasons,
+        [`${documentName}_status`]: true,
+      };
+      await updatePropertyDocumentsAdmin({ propertyDocuments: updatedDoc });
+      await refetch();
+      toast({ title: "Document validé" });
+    } catch (error) {
+      console.error(error);
+      toast({ title: "Erreur lors de la validation.", variant: "destructive" });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const canValidate = hasFile && documentInfo.status !== DocumentStatus.APPROVED && !busy;
+  const canReject = hasFile && documentInfo.status !== DocumentStatus.REJECTED && !busy;
+
+  return (
+    <div className="grid grid-cols-1 items-center gap-4 px-5 py-4 sm:grid-cols-[2fr_3.5fr_auto] sm:gap-6">
+      {/* File preview / upload */}
+      {!hasFile || !fileUrl ? (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => fileInputRef.current?.click()}
+          className="flex items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-slate-50/80 px-4 py-3 text-xs font-medium text-slate-600 transition-colors hover:border-darkBlueDK hover:text-darkBlueDK disabled:opacity-60"
+        >
+          <Upload className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          <span>{busy ? "Envoi…" : isEmptyOptional ? "Ajouter (optionnel)" : "Déposer un fichier"}</span>
+          <input
+            id={`admin-upload-${propertyId}-${documentName}`}
+            type="file"
+            ref={fileInputRef}
+            className="hidden"
+            accept=".pdf,.jpg,.jpeg,.png"
+            onChange={handleDocumentUpload}
+          />
+        </button>
+      ) : (
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5">
+          <div className="min-w-0">
+            <p className="truncate text-xs font-medium text-darkBlueDK">{fileName}</p>
+            <div className="mt-1 flex items-center gap-3 text-xs">
+              {isPdf(documentInfo.path) ? (
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <button
+                      type="button"
+                      className="inline-flex items-center gap-1 font-medium text-darkBlueDK hover:text-pinkDK"
+                    >
+                      <Eye className="h-3 w-3" aria-hidden="true" />
+                      Aperçu PDF
+                    </button>
+                  </DialogTrigger>
+                  <DialogContent className="flex max-w-4xl flex-col">
+                    <DialogHeader>
+                      <DialogTitle className="text-base font-semibold text-darkBlueDK">{docLabel}</DialogTitle>
+                    </DialogHeader>
+                    <iframe
+                      src={fileUrl}
+                      title={docLabel}
+                      className="mt-2 h-[70vh] w-full rounded-lg border border-slate-200 bg-slate-50"
+                    />
+                  </DialogContent>
+                </Dialog>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setLightboxController((prev) => ({ toggler: !prev.toggler, slide: 1 }))}
+                  className="inline-flex items-center gap-1 font-medium text-darkBlueDK hover:text-pinkDK"
+                >
+                  <Eye className="h-3 w-3" aria-hidden="true" />
+                  Voir l&apos;image
+                </button>
+              )}
+              <a
+                href={fileUrl}
+                download={fileName}
+                className="inline-flex items-center gap-1 text-slate-500 transition-colors hover:text-darkBlueDK"
+              >
+                <Download className="h-3 w-3" aria-hidden="true" />
+                Télécharger
+              </a>
+            </div>
+          </div>
+
+          {!isPdf(documentInfo.path) && (
+            <FsLightbox toggler={lightboxController.toggler} sources={[fileUrl]} slide={lightboxController.slide} />
+          )}
+        </div>
+      )}
+
+      {/* Details */}
+      <div className="space-y-1.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-sm font-medium text-darkBlueDK">{docLabel}</h3>
+          {documentInfo.optional && <span className="text-xs text-slate-400">(optionnel)</span>}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className={cn("inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium", statusBadge.cls)}>
+            {statusBadge.label}
+          </span>
+          {documentInfo.status === DocumentStatus.REJECTED && rejectReason ? (
+            <span className="text-xs text-red-600">Motif : {rejectReason}</span>
+          ) : null}
+        </div>
+      </div>
+
+      {/* Review Actions — only shown when a file is present */}
+      <div className="flex items-center gap-2 sm:justify-end">
+        {hasFile ? (
+          <>
+            <button
+              type="button"
+              onClick={handleValidateDocument}
+              disabled={!canValidate}
+              className={cn(
+                "h-8 rounded-lg border px-3 text-xs font-medium transition-colors",
+                canValidate
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-600 hover:text-white"
+                  : "cursor-not-allowed border-slate-200 bg-slate-50 text-slate-400",
+              )}
+            >
+              Valider
+            </button>
+            <RejectReasonDialog
+              documentName={documentName}
+              docLabel={docLabel}
+              disabled={!canReject}
+              propertyData={propertyData}
+              refetch={refetch}
+            />
+          </>
+        ) : (
+          <span className="text-xs text-slate-400">—</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export function RejectReasonDialog({
+  documentName,
+  docLabel,
+  disabled,
+  propertyData,
+  refetch,
+}: {
+  documentName: string;
+  docLabel: string;
+  disabled: boolean;
+  propertyData: PropertiesWithAllRelations;
+  refetch: () => Promise<void>;
+}) {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const { toast } = useToast();
+
+  async function handleRejectReason(e: React.FormEvent) {
+    e.preventDefault();
+    if (!propertyData?.properties_documents?.[0]) return;
+    setSubmitting(true);
+    try {
+      const updatedReasons = {
+        ...(propertyData.properties_documents[0].rejects_reasons as Record<string, string> | null),
+        [documentName]: reason.trim() || "Document non conforme ou illisible.",
+      };
+      const updatedDoc: PropertiesDocuments["Update"] = {
         ...propertyData.properties_documents[0],
         rejects_reasons: updatedReasons,
         [`${documentName}_status`]: false,
       };
-      await updatePropertyDocumentsAdmin({
-        propertyDocuments: _updatedPropertyDocuments,
-      });
-
-      refetch();
+      await updatePropertyDocumentsAdmin({ propertyDocuments: updatedDoc });
+      await refetch();
+      setOpen(false);
+      setReason("");
+      toast({ title: "Document rejeté et motif enregistré." });
     } catch (error) {
-      console.warn(error);
+      console.error(error);
+      toast({ title: "Erreur lors du rejet du document.", variant: "destructive" });
     } finally {
-      setShowRejectPropertyDoumentModal(false);
-      toast({
-        title: "Raison du rejet envoyée",
-      });
+      setSubmitting(false);
     }
   }
 
   return (
-    <Dialog open={showRejectPropertyDoumentModal} onOpenChange={setShowRejectPropertyDoumentModal}>
-      <DialogTrigger
-        className={cn(
-          "border border-red-500 px-4 py-2 text-xl text-red-500",
-          (documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED) &&
-            "cursor-not-allowed opacity-50",
-        )}
-        disabled={documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED}
-        aria-disabled={
-          documentInfo.status === DocumentStatus.MISSING || documentInfo.status === DocumentStatus.REJECTED
-        }
-      >
-        Rejeter
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          disabled={disabled}
+          className={cn(
+            "h-8 rounded-lg border px-3 text-xs font-medium transition-colors",
+            disabled
+              ? "cursor-not-allowed border-slate-200 bg-slate-50 text-slate-400"
+              : "border-red-200 bg-white text-red-700 hover:bg-red-50",
+          )}
+        >
+          Rejeter
+        </button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>Veuillez indiquer la raison du rejet</DialogTitle>
+          <DialogTitle className="text-base font-semibold text-darkBlueDK">Rejeter la pièce</DialogTitle>
         </DialogHeader>
-
-        <div className="w-full space-y-4">
-          <input
-            type="text"
-            name="reject_reason"
-            value={reason}
-            placeholder="Raison du rejet"
-            onChange={(e) => setReason(e.target.value)}
-            className="w-full rounded-full border border-grayDK"
-          />
-          <button onClick={handleRejectReason} className="rounded-full bg-orangeDK px-4 py-2 font-semibold text-white ">
-            Envoyer
-          </button>
-        </div>
+        <form onSubmit={handleRejectReason} className="space-y-4">
+          <p className="text-xs text-slate-500">{docLabel}</p>
+          <div className="space-y-1.5">
+            <label htmlFor={`reject-${documentName}`} className="text-xs font-medium text-slate-600">
+              Motif du rejet (transmis au propriétaire)
+            </label>
+            <input
+              id={`reject-${documentName}`}
+              type="text"
+              name="reject_reason"
+              value={reason}
+              placeholder="Ex. : document illisible, pièce expirée…"
+              onChange={(e) => setReason(e.target.value)}
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-base text-darkBlueDK focus:border-darkBlueDK focus:outline-none focus:ring-1 focus:ring-darkBlueDK md:text-sm"
+            />
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setOpen(false)}
+              className="h-9 rounded-lg border-slate-200"
+            >
+              Annuler
+            </Button>
+            <Button
+              type="submit"
+              size="sm"
+              disabled={submitting}
+              className="h-9 rounded-lg bg-red-600 text-white hover:bg-red-700"
+            >
+              {submitting ? "Envoi…" : "Confirmer le rejet"}
+            </Button>
+          </div>
+        </form>
       </DialogContent>
     </Dialog>
   );
 }
+

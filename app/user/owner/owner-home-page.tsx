@@ -32,23 +32,24 @@ export function OwnerHomePage({
   const userProperties = initialProperties;
 
   return (
-    <div className="space-y-10 p-5 text-darkBlueDK lg:p-10">
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 text-darkBlueDK sm:px-6 lg:px-8 lg:py-8">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-sm text-slate-500">Tableau de bord propriétaire</p>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-darkBlueDK sm:text-4xl">
+          <h1 className="text-2xl font-semibold tracking-tight text-darkBlueDK sm:text-3xl">
             Bonjour {userProfile?.first_name}
           </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Vue d&apos;ensemble de votre patrimoine, de vos loyers et de vos demandes en cours.
+          </p>
         </div>
         <Button
           asChild
-          className="w-fit rounded-full bg-darkBlueDK px-5 font-medium text-white transition-colors hover:bg-darkBlueDK/90"
+          className="h-9 w-fit rounded-lg bg-darkBlueDK px-4 text-sm font-medium text-white transition-colors hover:bg-darkBlueDK/90"
         >
           <Link href="/user/owner/properties">Gérer mes biens</Link>
         </Button>
       </header>
 
-      {/* Restrained 4-column metric bar — no pastel icon squircles */}
       <section
         aria-label="Indicateurs clés"
         className="grid grid-cols-1 divide-y divide-slate-200/80 rounded-xl border border-slate-200/80 bg-white sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x"
@@ -61,7 +62,7 @@ export function OwnerHomePage({
             </p>
             <Link
               href="/user/owner/finances"
-              className="mt-2 inline-block text-xs font-medium text-darkBlueDK underline decoration-slate-300 underline-offset-4 transition-colors hover:text-pinkDK hover:decoration-pinkDK"
+              className="mt-2 inline-block text-xs font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-darkBlueDK"
             >
               Voir le détail
             </Link>
@@ -69,12 +70,12 @@ export function OwnerHomePage({
         </div>
 
         <div className="flex flex-col justify-between gap-3 p-5 sm:border-b sm:border-l sm:border-slate-200/80 lg:border-b-0 lg:border-l-0">
-          <p className="text-xs font-medium text-slate-500">Total en {format(new Date(), "yyyy")}</p>
+          <p className="text-xs font-medium text-slate-500">Revenus nets en {format(new Date(), "yyyy")}</p>
           <div>
-            <p className="text-2xl font-semibold tracking-tight tabular-nums text-darkBlueDK sm:text-3xl">
+            <p className="text-2xl font-semibold tracking-tight tabular-nums text-emerald-700 sm:text-3xl">
               {formatCurrency(currentYearBenefit?.annual_benefit || 0)}
             </p>
-            <p className="mt-2 text-xs text-slate-500">Revenus nets cumulés</p>
+            <p className="mt-2 text-xs text-slate-500">Cumul après frais et charges</p>
           </div>
         </div>
 
@@ -86,7 +87,7 @@ export function OwnerHomePage({
             </p>
             <Link
               href="/user/owner/tenant-search"
-              className="mt-2 inline-block text-xs font-medium text-darkBlueDK underline decoration-slate-300 underline-offset-4 transition-colors hover:text-pinkDK hover:decoration-pinkDK"
+              className="mt-2 inline-block text-xs font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-darkBlueDK"
             >
               Consulter les dossiers
             </Link>
@@ -101,7 +102,7 @@ export function OwnerHomePage({
             </p>
             <Link
               href="/user/owner/interventions"
-              className="mt-2 inline-block text-xs font-medium text-darkBlueDK underline decoration-slate-300 underline-offset-4 transition-colors hover:text-pinkDK hover:decoration-pinkDK"
+              className="mt-2 inline-block text-xs font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-darkBlueDK"
             >
               Suivre les interventions
             </Link>
@@ -112,12 +113,12 @@ export function OwnerHomePage({
       {userProperties.length > 0 ? (
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold tracking-tight text-darkBlueDK">
+            <h2 className="text-base font-semibold tracking-tight text-darkBlueDK">
               Mes logements ({userProperties.length})
             </h2>
             <Link
               href="/user/owner/properties"
-              className="text-sm font-medium text-darkBlueDK underline decoration-slate-300 underline-offset-4 transition-colors hover:text-pinkDK hover:decoration-pinkDK"
+              className="text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 transition-colors hover:text-darkBlueDK"
             >
               Tout voir
             </Link>
@@ -133,12 +134,12 @@ export function OwnerHomePage({
                   {!hasPhotos ? (
                     <Link
                       href={`/user/owner/properties/${property.property_id}`}
-                      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 text-darkBlueDK transition-colors hover:border-slate-300"
+                      className="flex flex-col justify-between rounded-xl border border-slate-200/80 bg-white p-5 text-darkBlueDK transition-colors hover:border-slate-300"
                     >
                       <div className="space-y-1.5">
                         <p className="text-sm font-semibold">Logement en cours de création</p>
                         <p className="text-xs text-slate-600">{property.address}</p>
-                        <p className="text-sm font-semibold tabular-nums text-emerald-700">
+                        <p className="text-sm font-semibold tabular-nums text-darkBlueDK">
                           {property.surface}&nbsp;m² · {formatCurrency(property.rent)}
                         </p>
                       </div>
@@ -160,10 +161,9 @@ export function OwnerHomePage({
         </section>
       ) : null}
 
-      {/* Aligned cleanly inside the same horizontal padding container */}
-      <section aria-label="Accès rapides" className="border-t border-slate-200/80 pt-8">
+      <div className="border-t border-slate-200/80 pt-6">
         <OwnerFooterNavigation />
-      </section>
+      </div>
     </div>
   );
 }

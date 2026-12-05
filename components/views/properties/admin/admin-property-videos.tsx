@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { TrashIcon, Video } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { trimPropertiesRelations } from "@/lib/properties/properties-utils";
 import { AttributesOfProperties, KeyOfProperties, Properties } from "@/services/client/properties-service";
 import { UppyUploader } from "../../uppy-uploader";
@@ -15,6 +15,20 @@ import ReactPlayer from "react-player";
 import { PropertyVideo } from "@/types/database/Properties/property-medias/PropertyVideo";
 import { HandlePropertyVideosGET } from "@/app/api/admin/handle-property-videos/route";
 import { VideoOrigin } from "@/types/database/Properties/property-medias/VideoOrigin";
+
+const ROOM_OPTIONS: Array<{ value: RoomType; label: string }> = [
+  { value: RoomType.LivingRoom, label: "Salon / Séjour" },
+  { value: RoomType.Kitchen, label: "Cuisine" },
+  { value: RoomType.Bedroom, label: "Chambre" },
+  { value: RoomType.Bathroom, label: "Salle de bain" },
+  { value: RoomType.DiningRoom, label: "Salle à manger" },
+  { value: RoomType.Entry, label: "Entrée" },
+  { value: RoomType.Balcon, label: "Balcon / Terrasse" },
+  { value: RoomType.Dressing, label: "Dressing" },
+  { value: RoomType.Garden, label: "Jardin" },
+  { value: RoomType.Window, label: "Vue / Fenêtre" },
+  { value: RoomType.Other, label: "Autre" },
+];
 
 export type AdminPropertyVideoProps = {};
 export function AdminPropertyVideo({}: AdminPropertyVideoProps) {
@@ -32,12 +46,12 @@ export function AdminPropertyVideo({}: AdminPropertyVideoProps) {
   const updatePropertyVideoMutation = useMutation({
     mutationKey: [`updateVideosForPropertyId${selectedProperty.property_id}`],
     mutationFn: (overrides: AttributesOfProperties) => updatePropertyData(overrides),
-    onSuccess(updatedProperty, variables, context) {
+    onSuccess(updatedProperty) {
       setSelectedProperty(updatedProperty);
-      toast.success("[Videos] Property updated", { position: "bottom-right" });
+      toast.success("Vidéos mises à jour", { position: "bottom-right" });
     },
     onError: (error) => {
-      toast.error("[Videos] Error updating property", { position: "bottom-right" });
+      toast.error("Erreur lors de la mise à jour des vidéos", { position: "bottom-right" });
       console.error(error);
     },
     onSettled: () => {
@@ -45,25 +59,16 @@ export function AdminPropertyVideo({}: AdminPropertyVideoProps) {
     },
   });
 
-  // TODO maybe create a computed value automatically recalculated when selectedProperty changes
-  /** Map of videos filepath to description, used to sync storage with DB, must be non-destructive */
   const videosFilepathToDataMap: { [filepath: string]: PropertyVideo } = useMemo(() => {
     if (!selectedProperty.property_videos) {
       return {};
     }
 
     const _videos = selectedProperty.property_videos as PropertyVideo[];
-    const _videosMap = _videos.reduce(
-      (cumul, current) => {
-        return {
-          ...cumul,
-          [current.video_filepath]: current,
-        };
-      },
+    return _videos.reduce(
+      (cumul, current) => ({ ...cumul, [current.video_filepath]: current }),
       {} as { [filepath: string]: PropertyVideo },
     );
-
-    return _videosMap;
   }, [selectedProperty.property_videos]);
 
   useEffect(() => {
@@ -78,18 +83,13 @@ export function AdminPropertyVideo({}: AdminPropertyVideoProps) {
         }),
     ).then((res) => res.json());
 
-    return images as HandlePropertyVideosGET;
+    return (Array.isArray(images) ? images : []) as HandlePropertyVideosGET;
   }
 
-  /** Sync videos storage with DB, storage is the trusted source of truth */
   async function syncVideosStorageWithDB() {
     try {
-      const storageVideo: HandlePropertyVideosGET = await fetch(
-        `/api/admin/handle-property-videos?` +
-          new URLSearchParams({
-            propertyId: selectedProperty.property_id.toString(),
-          }),
-      ).then((res) => res.json());
+      const storageVideo = await fetchPublicPropertyVideosFromStorage();
+      if (!Array.isArray(storageVideo) || storageVideo.length === 0) return storageVideo;
 
       const _mergedVideoMap: { [filepath: string]: PropertyVideo } = {};
 
@@ -111,12 +111,9 @@ export function AdminPropertyVideo({}: AdminPropertyVideoProps) {
         };
       });
 
-      const mergedVideos = Object.values(_mergedVideoMap);
-
-      updatePropertyVideoMutation.mutate({ property_videos: mergedVideos });
+      updatePropertyVideoMutation.mutate({ property_videos: Object.values(_mergedVideoMap) });
       return storageVideo;
     } catch (error) {
-      toast.error("Error syncing videos storage with DB");
       console.error("[syncVideosStorageWithDB] Error", error);
     }
   }
@@ -130,8 +127,7 @@ export function AdminPropertyVideo({}: AdminPropertyVideoProps) {
       type: RoomType.Other,
     }));
 
-    const updatedVideos = [...currentVideos, ...newVideos];
-    updatePropertyVideoMutation.mutate({ property_videos: updatedVideos });
+    updatePropertyVideoMutation.mutate({ property_videos: [...currentVideos, ...newVideos] });
   }
 
   async function updatePropertyData(
@@ -153,21 +149,21 @@ export function AdminPropertyVideo({}: AdminPropertyVideoProps) {
     }
 
     const { updatedProperty } = await response.json();
-
     return updatedProperty as Properties["Row"];
   }
 
   if (!selectedProperty) {
-    return <p className="text-2xl text-gray-500">Loading selected property...</p>;
+    return <p className="text-sm text-slate-500">Chargement du logement…</p>;
   }
 
   async function handleUploadVideoLink(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
     const jsonData = Object.fromEntries(formData.entries()) as PropertyVideo;
 
     if (!jsonData.video_filepath) {
-      toast.error("Missing video filepath");
+      toast.error("Veuillez saisir l'URL de la vidéo.");
       return;
     }
 
@@ -178,66 +174,89 @@ export function AdminPropertyVideo({}: AdminPropertyVideoProps) {
       type: jsonData.type,
     };
 
-    console.log("newPropertyVideo", newPropertyVideo);
-
-    const updatedProperty = {
-      ...selectedProperty,
+    updatePropertyVideoMutation.mutate({
       property_videos: [...(selectedProperty.property_videos || []), newPropertyVideo],
-    };
-
-    console.log("updatedProperty", updatedProperty);
-    updatePropertyVideoMutation.mutate({ property_videos: updatedProperty.property_videos });
+    });
+    form.reset();
   }
 
   return (
-    <section className="admin-property-video">
-      <header className="flex items-center gap-4">
-        <p className="mb-2 text-2xl text-greenDK">Videos de la propriété</p>
-        <span>{updatePropertyVideoMutation.isPending && <p className="text-gray-500">Updating property...</p>}</span>
+    <section className="space-y-5 rounded-xl border border-slate-200/80 bg-white p-6 shadow-surface">
+      <header className="flex items-center justify-between gap-4">
+        <h3 className="text-base font-semibold text-darkBlueDK">Vidéos du logement</h3>
+        {updatePropertyVideoMutation.isPending ? (
+          <span className="text-xs text-slate-500">Mise à jour…</span>
+        ) : null}
       </header>
 
-      <p className="mb-2 text-xl text-greenDK">Storage file uploader</p>
-      <UppyUploader
-        id={`UppyUploader-properties/${selectedProperty.property_id}/videos`}
-        bucketName="properties"
-        folder={`${selectedProperty.property_id}/videos`}
-        onFilesUploaded={handleFilesUpload}
-      />
-      <p className="mb-2 text-xl text-greenDK">External video link form</p>
-      <form className="mb-4" onSubmit={handleUploadVideoLink}>
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="video_filepath">Video URL</label>
-            <input type="text" name="video_filepath" />
-          </div>
-          <div className="flex flex-col gap-2">
-            <label htmlFor="description">Video description</label>
-            <input type="text" name="description" />
-          </div>
+      <div className="space-y-2">
+        <p className="text-xs font-medium text-slate-600">Importer un fichier vidéo</p>
+        <UppyUploader
+          id={`UppyUploader-properties/${selectedProperty.property_id}/videos`}
+          bucketName="properties"
+          folder={`${selectedProperty.property_id}/videos`}
+          onFilesUploaded={handleFilesUpload}
+        />
+      </div>
 
-          <div className="flex flex-col gap-2">
-            <label htmlFor="type">Room type</label>
-            <select className="w-full" name="type" defaultValue={RoomType.Other}>
-              <option value={RoomType.Balcon}>Balcon</option>
-              <option value={RoomType.Bathroom}>Bathroom</option>
-              <option value={RoomType.Bedroom}>Bedroom</option>
-              <option value={RoomType.DiningRoom}>Dining Room</option>
-              <option value={RoomType.Dressing}>Dressing</option>
-              <option value={RoomType.Entry}>Entry</option>
-              <option value={RoomType.Garden}>Garden</option>
-              <option value={RoomType.Kitchen}>Kitchen</option>
-              <option value={RoomType.LivingRoom}>Living room</option>
-              <option value={RoomType.Window}>Window</option>
-              <option value={RoomType.Other}>Other</option>
+      <form
+        className="space-y-4 rounded-lg border border-slate-200/80 bg-slate-50/40 p-4"
+        onSubmit={handleUploadVideoLink}
+      >
+        <p className="text-xs font-semibold text-darkBlueDK">Ajouter un lien vidéo externe (YouTube, Vimeo…)</p>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="space-y-1">
+            <label htmlFor="video_filepath" className="text-xs font-medium text-slate-600">
+              URL de la vidéo
+            </label>
+            <input
+              id="video_filepath"
+              type="url"
+              name="video_filepath"
+              placeholder="https://…"
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-darkBlueDK focus:border-darkBlueDK focus:outline-none"
+            />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="video_description" className="text-xs font-medium text-slate-600">
+              Description
+            </label>
+            <input
+              id="video_description"
+              type="text"
+              name="description"
+              placeholder="Visite du séjour…"
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-darkBlueDK focus:border-darkBlueDK focus:outline-none"
+            />
+          </div>
+          <div className="space-y-1">
+            <label htmlFor="video_room_type" className="text-xs font-medium text-slate-600">
+              Pièce concernée
+            </label>
+            <select
+              id="video_room_type"
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-darkBlueDK focus:border-darkBlueDK focus:outline-none"
+              name="type"
+              defaultValue={RoomType.Other}
+            >
+              {ROOM_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
             </select>
           </div>
+        </div>
 
-          <input type="hidden" name="origin" value={VideoOrigin.EXTERNAL} />
-          <Button type="submit">Submit</Button>
+        <input type="hidden" name="origin" value={VideoOrigin.EXTERNAL} />
+        <div className="flex justify-end">
+          <Button type="submit" size="sm" className="h-9 rounded-lg bg-darkBlueDK px-4 text-xs font-medium text-white hover:bg-darkBlueDK/90">
+            Ajouter la vidéo
+          </Button>
         </div>
       </form>
 
-      <div className="mb-8 flex flex-col gap-4 rounded-md border p-5">
+      <div className="rounded-lg border border-slate-200/80 bg-slate-50/40 p-4">
         <FileImagesForm
           videosFilepathToDataMap={videosFilepathToDataMap}
           fetchPropertyVideosQuery={fetchPropertyVideosQuery}
@@ -268,10 +287,7 @@ export function FileImagesForm({
   }, [videosFilepathToDataMap]);
 
   async function handleMediasDelete(filePath: string) {
-    if (!fetchPropertyVideosQuery.data) {
-      console.warn("No property medias");
-      return;
-    }
+    if (!fetchPropertyVideosQuery.data) return;
 
     try {
       const response = await fetch("/api/admin/delete-property-media-file", {
@@ -284,152 +300,163 @@ export function FileImagesForm({
         throw new Error("Failed to delete media");
       }
 
-      const updatedMedias = selectedProperty.property_videos?.filter((media: PropertyVideo) => media.video_filepath !== filePath);
-      updatePropertyVideoMutation.mutate({ property_videos: updatedMedias });
+      const updatedMedias = selectedProperty.property_videos?.filter(
+        (media: PropertyVideo) => media.video_filepath !== filePath,
+      );
+      updatePropertyVideoMutation?.mutate({ property_videos: updatedMedias });
     } catch (error) {
-      toast.error("Error deleting media");
-      console.error("Error deleting media: ", error);
+      toast.error("Erreur lors de la suppression de la vidéo");
+      console.error("Error deleting media:", error);
     }
   }
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const updatedPropertyVideo: PropertyVideo[] = Object.values(tmpVideosFilepathToDescriptionMap);
-
-    updatePropertyVideoMutation.mutate({ property_videos: updatedPropertyVideo });
+    updatePropertyVideoMutation?.mutate({ property_videos: updatedPropertyVideo });
   }
 
   function handleDeleteVideo(video_filepath: string) {
     const updatedPropertyVideo = selectedProperty.property_videos?.filter(
       (propertyVideo: PropertyVideo) => propertyVideo.video_filepath !== video_filepath,
     );
-
-    updatePropertyVideoMutation.mutate({ property_videos: updatedPropertyVideo });
+    updatePropertyVideoMutation?.mutate({ property_videos: updatedPropertyVideo });
   }
 
   if (fetchPropertyVideosQuery.isLoading) {
-    return <p className="text-2xl text-gray-500">Loading...</p>;
+    return <p className="text-sm text-slate-500">Chargement…</p>;
   }
 
   if (fetchPropertyVideosQuery.isError) {
-    return <p className="text-2xl text-gray-500">Error</p>;
+    return <p className="text-sm text-red-600">Erreur lors du chargement des vidéos.</p>;
   }
 
-  if (fetchPropertyVideosQuery.data?.length === 0 && selectedProperty.property_videos?.length === 0) {
-    return <p className="text-2xl text-gray-500">Aucunes videos</p>;
+  const hasStoredVideos = (fetchPropertyVideosQuery.data?.length ?? 0) > 0;
+  const hasLinkedVideos = (selectedProperty.property_videos?.length ?? 0) > 0;
+
+  if (!hasStoredVideos && !hasLinkedVideos) {
+    return <p className="text-sm text-slate-500">Aucune vidéo enregistrée.</p>;
   }
 
   return (
-    <form id="test-form" className="flex flex-col gap-4" onSubmit={handleSubmit}>
-      <div className="grid gap-2 sm:grid-cols-3">
-        {(selectedProperty.property_videos as PropertyVideo[])?.map((propertyVideo, index: number) => (
-          <div className="flex flex-col justify-between" key={propertyVideo.video_filepath}>
-            <div className="flex flex-col">
-              <p className="overflow-auto">{propertyVideo.video_filepath}</p>
-              <p>{propertyVideo.description}</p>
-              <p>{propertyVideo.origin}</p>
-              <p>{propertyVideo.type}</p>
+    <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+      <div className="grid gap-3 sm:grid-cols-3">
+        {(selectedProperty.property_videos as PropertyVideo[])?.map((propertyVideo) => (
+          <div
+            className="flex flex-col justify-between gap-2 rounded-lg border border-slate-200/80 bg-white p-3"
+            key={propertyVideo.video_filepath}
+          >
+            <div className="space-y-0.5 text-xs">
+              <p className="truncate font-medium text-darkBlueDK">{propertyVideo.description || "Vidéo"}</p>
+              <p className="truncate text-slate-500">{propertyVideo.video_filepath}</p>
             </div>
-            <div className="aspect-video w-full">
+            <div className="aspect-video w-full overflow-hidden rounded-md bg-slate-100">
               <ReactPlayer url={propertyVideo.video_filepath} height={"100%"} width={"100%"} />
             </div>
-            <Button variant="destructive" onClick={() => handleDeleteVideo(propertyVideo.video_filepath)}>
-              Delete
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              className="h-8 rounded-lg border-red-200 text-xs text-red-700 hover:bg-red-50"
+              onClick={() => handleDeleteVideo(propertyVideo.video_filepath)}
+            >
+              <Trash2 className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+              Supprimer
             </Button>
           </div>
         ))}
 
-        {fetchPropertyVideosQuery.data?.map((media, index: number) => (
-          <div key={`property-media-${media.url}`} className="group relative">
-            <div className="relative">
-              <p>{media.filePath}</p>
+        {fetchPropertyVideosQuery.data?.map((media) => (
+          <div key={`property-media-${media.url}`} className="space-y-2 rounded-lg border border-slate-200/80 bg-white p-3">
+            <div className="flex items-center justify-between gap-2">
+              <p className="truncate text-xs font-medium text-darkBlueDK">{media.filePath.split("/").pop()}</p>
+              <button
+                title="Supprimer"
+                type="button"
+                onClick={() => handleMediasDelete(media.filePath)}
+                className="rounded-md p-1 text-red-600 hover:bg-red-50"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
             </div>
-            <div className="relative">
-              <div className="absolute left-0 top-0 flex h-full w-full items-center justify-center gap-4 opacity-0 group-hover:bg-[rgba(0,0,0,0.5)] group-hover:opacity-100">
-                <button title="delete" type="button" onClick={() => handleMediasDelete(media.filePath)}>
-                  <TrashIcon className="w-7 text-white hover:text-greenDK" />
-                </button>
-              </div>
-              <input type="hidden" name="video_filepath" value={media.filePath} />
-              <input
-                className="w-full"
-                type="text"
-                name="description"
-                defaultValue={videosFilepathToDataMap[media.filePath]?.description || ""}
-                value={tmpVideosFilepathToDescriptionMap[media.filePath]?.description || ""}
-                onChange={(e) =>
-                  setTmpVideosFilepathToDescriptionMap((curr) => ({
-                    ...curr,
-                    [media.filePath]: {
-                      ...curr[media.filePath],
-                      description: e.target.value,
-                    },
-                  }))
-                }
-              />
-            </div>
-            <select
-              className="w-full"
-              name="type"
-              defaultValue={videosFilepathToDataMap[media.filePath]?.origin ?? VideoOrigin.EXTERNAL}
-              value={tmpVideosFilepathToDescriptionMap[media.filePath]?.origin ?? VideoOrigin.EXTERNAL}
+            <input type="hidden" name="video_filepath" value={media.filePath} />
+            <input
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-darkBlueDK"
+              type="text"
+              name="description"
+              placeholder="Légende"
+              value={tmpVideosFilepathToDescriptionMap[media.filePath]?.description || ""}
               onChange={(e) =>
                 setTmpVideosFilepathToDescriptionMap((curr) => ({
                   ...curr,
                   [media.filePath]: {
                     ...curr[media.filePath],
+                    video_filepath: media.filePath,
+                    description: e.target.value,
+                  },
+                }))
+              }
+            />
+            <select
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-darkBlueDK"
+              name="origin"
+              value={tmpVideosFilepathToDescriptionMap[media.filePath]?.origin ?? VideoOrigin.STORAGE}
+              onChange={(e) =>
+                setTmpVideosFilepathToDescriptionMap((curr) => ({
+                  ...curr,
+                  [media.filePath]: {
+                    ...curr[media.filePath],
+                    video_filepath: media.filePath,
                     origin: e.target.value as VideoOrigin,
                   },
                 }))
               }
             >
-              <option value={VideoOrigin.EXTERNAL}>External</option>
-              <option value={VideoOrigin.STORAGE}>Storage</option>
+              <option value={VideoOrigin.EXTERNAL}>Lien externe</option>
+              <option value={VideoOrigin.STORAGE}>Stockage DreamKeys</option>
             </select>
             <select
-              className="w-full"
+              className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-darkBlueDK"
               name="type"
-              defaultValue={videosFilepathToDataMap[media.filePath]?.type ?? RoomType.Other}
               value={tmpVideosFilepathToDescriptionMap[media.filePath]?.type ?? RoomType.Other}
               onChange={(e) =>
                 setTmpVideosFilepathToDescriptionMap((curr) => ({
                   ...curr,
                   [media.filePath]: {
                     ...curr[media.filePath],
+                    video_filepath: media.filePath,
                     type: e.target.value as RoomType,
                   },
                 }))
               }
             >
-              <option value={RoomType.Balcon}>Balcon</option>
-              <option value={RoomType.Bathroom}>Bathroom</option>
-              <option value={RoomType.Bedroom}>Bedroom</option>
-              <option value={RoomType.DiningRoom}>Dining Room</option>
-              <option value={RoomType.Dressing}>Dressing</option>
-              <option value={RoomType.Entry}>Entry</option>
-              <option value={RoomType.Garden}>Garden</option>
-              <option value={RoomType.Kitchen}>Kitchen</option>
-              <option value={RoomType.LivingRoom}>Living room</option>
-              <option value={RoomType.Window}>Window</option>
-              <option value={RoomType.Other}>Other</option>
+              {ROOM_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
             </select>
           </div>
         ))}
       </div>
 
-      <footer className="flex justify-end gap-2">
-        <Button
-          type="button"
-          variant="secondary"
-          onClick={() => {
-            console.log("reset", videosFilepathToDataMap);
-            setTmpVideosFilepathToDescriptionMap({ ...videosFilepathToDataMap });
-          }}
-        >
-          Reset
-        </Button>
-        <Button type="submit">Submit</Button>
-      </footer>
+      {hasStoredVideos && (
+        <footer className="flex justify-end gap-2">
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            className="h-9 rounded-lg border-slate-200"
+            onClick={() => setTmpVideosFilepathToDescriptionMap({ ...videosFilepathToDataMap })}
+          >
+            Réinitialiser
+          </Button>
+          <Button type="submit" size="sm" className="h-9 rounded-lg bg-darkBlueDK text-white hover:bg-darkBlueDK/90">
+            Enregistrer
+          </Button>
+        </footer>
+      )}
     </form>
   );
 }
+

@@ -74,7 +74,7 @@ export default {
 
   _PreferedMoveInTimescopes_NOW: "Tout de suite",
   _PreferedMoveInTimescopes_UNDER_A_WEEK: "Moins d'une semaine",
-  _PreferedMoveInTimescopes_ONE_OR_TWO_WEEKS: "Une à deux semaine",
+  _PreferedMoveInTimescopes_ONE_OR_TWO_WEEKS: "Une à deux semaines",
   _PreferedMoveInTimescopes_WITHIN_A_MONTH: "D'ici un mois",
   _PreferedMoveInTimescopes_OVER_ONE_MONTH: "Plus d'un mois",
 

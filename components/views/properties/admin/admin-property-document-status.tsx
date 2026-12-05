@@ -1,10 +1,10 @@
+"use client";
+
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useMemo } from "react";
 
-import { ExclamationCircleIcon, ClockIcon, XCircleIcon } from "@heroicons/react/24/outline";
-
+import { Button } from "@/components/ui/button";
 import { PropertiesWithAllRelations } from "@/services/client/properties-service";
-
 import {
   DocumentStatus,
   getPropertyDocumentsStatusMap,
@@ -16,108 +16,84 @@ import {
 export type PropertyDocumentStatusProps = {
   property: PropertiesWithAllRelations;
 };
-export function AdminPropertyDocumentStatus({ property }: PropertyDocumentStatusProps) {
-  const [highestDocumentStatus, setHighestDocumentStatus] = useState<DocumentStatus>(DocumentStatus.MISSING);
-  // const [documentStatusCounts, setDocumentStatusCounts] = useState<{ [key in DocumentStatus]?: number }>({
-  //   [DocumentStatus.MISSING]: 0,
-  // a  [DocumentStatus.PENDING]: 0,
-  //   [DocumentStatus.APPROVED]: 0,
-  //   [DocumentStatus.REJECTED]: 0,
-  // });
-  const [documentStatusCounts, setDocumentStatusCounts] = useState<any>({
-    [DocumentStatus.MISSING]: 0,
-    [DocumentStatus.PENDING]: 0,
-    [DocumentStatus.APPROVED]: 0,
-    [DocumentStatus.REJECTED]: 0,
-  });
 
-  useEffect(() => {
-    getCurrentPropertyDocumentsStatus(property);
+export function AdminPropertyDocumentStatus({ property }: PropertyDocumentStatusProps) {
+  const { counts, highest } = useMemo(() => {
+    const docRow = property?.properties_documents?.[0];
+    if (!docRow) {
+      return {
+        counts: {
+          [DocumentStatus.MISSING]: 0,
+          [DocumentStatus.PENDING]: 0,
+          [DocumentStatus.APPROVED]: 0,
+          [DocumentStatus.REJECTED]: 0,
+        },
+        highest: DocumentStatus.MISSING,
+      };
+    }
+    const statusMap = getPropertyDocumentsStatusMap(docRow);
+    return {
+      counts: getDocumentStatusCount(statusMap),
+      highest: getPropertyDocumentsHighestStatus(statusMap),
+    };
   }, [property]);
 
-  function getCurrentPropertyDocumentsStatus(property: PropertiesWithAllRelations) {
-    if (!property.properties_documents) {
-      console.warn("No property document found");
-      return;
-    }
+  const missing = counts[DocumentStatus.MISSING] || 0;
+  const pending = counts[DocumentStatus.PENDING] || 0;
+  const rejected = counts[DocumentStatus.REJECTED] || 0;
+  const needsValidation = DOCUMENT_STATUS_CRITICITY_MAP[highest] > 1;
 
-    const propertyDocumentsStatusMap = getPropertyDocumentsStatusMap(property.properties_documents[0]);
-    const _documentStatusCounts = getDocumentStatusCount(propertyDocumentsStatusMap);
-    const _propertyDocumentsHighestStatus = getPropertyDocumentsHighestStatus(propertyDocumentsStatusMap);
-
-    setDocumentStatusCounts(_documentStatusCounts);
-    setHighestDocumentStatus(_propertyDocumentsHighestStatus);
-  }
-
-  const _DocumentStatusBadge = () => {
-    if ((documentStatusCounts[DocumentStatus.MISSING] || 0) > 0) {
-      return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-sm text-red-500">
-          <ExclamationCircleIcon className="h-6" />
-          <p>Incomplet</p>
-        </div>
-      );
-    }
-
-    if ((documentStatusCounts[DocumentStatus.PENDING] || 0) > 0) {
-      return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-yellow-500 px-2 py-2 text-sm text-yellow-500">
-          <ClockIcon className="h-6" />
-          <p>En attente</p>
-        </div>
-      );
-    }
-
-    if ((documentStatusCounts[DocumentStatus.REJECTED] || 0) > 0) {
-      return (
-        <div className="flex h-fit w-fit items-center justify-center gap-1 rounded-full border border-red-500 px-2 py-2 text-sm text-red-500">
-          <XCircleIcon className="h-6" />
-          <p>Rejeté</p>
-        </div>
-      );
-    }
-
-    return null;
-  };
+  const badge =
+    rejected > 0
+      ? { label: "Rejeté", cls: "bg-red-50 text-red-700" }
+      : missing > 0
+        ? { label: "Incomplet", cls: "bg-amber-50 text-amber-700" }
+        : pending > 0
+          ? { label: "En attente", cls: "bg-sky-50 text-sky-700" }
+          : { label: "Complet", cls: "bg-emerald-50 text-emerald-700" };
 
   return (
-    <div className="flex flex-col border-lightGrayDK">
-      <div className="flex flex-col justify-between gap-2">
-        <p className="text-sm font-semibold">Statut du dossier</p>
-        <_DocumentStatusBadge />
+    <div className="flex h-full flex-col justify-between gap-3">
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-xs font-medium text-slate-500">Justificatifs</p>
+          <span className={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${badge.cls}`}>
+            {badge.label}
+          </span>
+        </div>
+
+        <div className="space-y-0.5 text-xs tabular-nums">
+          {missing > 0 ? (
+            <p className="text-amber-700">
+              {missing} document{missing > 1 ? "s" : ""} manquant{missing > 1 ? "s" : ""}
+            </p>
+          ) : null}
+          {pending > 0 ? (
+            <p className="text-sky-700">
+              {pending} document{pending > 1 ? "s" : ""} en vérification
+            </p>
+          ) : null}
+          {rejected > 0 ? (
+            <p className="text-red-600">
+              {rejected} document{rejected > 1 ? "s" : ""} rejeté{rejected > 1 ? "s" : ""}
+            </p>
+          ) : null}
+          {missing === 0 && pending === 0 && rejected === 0 ? (
+            <p className="text-slate-500">Toutes les pièces sont validées</p>
+          ) : null}
+        </div>
       </div>
 
-      <div className="grid min-h-[100px] grid-rows-3 gap-1 py-4 text-sm [&>*]:flex [&>*]:items-center">
-        {documentStatusCounts[DocumentStatus.MISSING] && documentStatusCounts[DocumentStatus.MISSING] > 0 ? (
-          <p className="h-full border-l-2 border-orange-500 pl-4 font-semibold">
-            <span className="mr-1 text-orange-500">{documentStatusCounts[DocumentStatus.MISSING]}</span>
-            documents manquants
-          </p>
-        ) : null}
-        {documentStatusCounts[DocumentStatus.PENDING] && documentStatusCounts[DocumentStatus.PENDING] > 0 ? (
-          <p className="h-full border-l-2 border-blue-500 pl-4 font-semibold">
-            <span className="mr-1 text-blue-500">{documentStatusCounts[DocumentStatus.PENDING]}</span>documents en
-            vérification
-          </p>
-        ) : null}
-        {documentStatusCounts[DocumentStatus.REJECTED] && documentStatusCounts[DocumentStatus.REJECTED] > 0 ? (
-          <p className="h-full border-l-2 border-red-500 pl-4 font-semibold">
-            <span className="mr-1 text-red-500">{documentStatusCounts[DocumentStatus.REJECTED]}</span>documents rejetés
-          </p>
-        ) : null}
-      </div>
-
-      <Link href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`} className="text-sm">
-        {DOCUMENT_STATUS_CRITICITY_MAP[highestDocumentStatus] > 1 ? (
-          // STATUS MISSING OR REJECTED
-          <button className="w-full whitespace-nowrap rounded-full bg-orange-500 px-4 py-2 text-white">
-            Valider les justificatifs
-          </button>
-        ) : (
-          // STATUS APPROVED OR PENDING
-          <button className="w-full rounded-full bg-greenDK px-4 py-2 text-white">Voir les justificatifs</button>
-        )}
-      </Link>
+      <Button
+        asChild
+        size="sm"
+        variant="outline"
+        className="h-9 w-full rounded-lg border-slate-200 bg-white text-xs font-medium text-darkBlueDK hover:bg-slate-50"
+      >
+        <Link href={`/admin/dashboard/properties/${property.property_id}/supporting-documents`}>
+          {needsValidation ? "Vérifier les justificatifs" : "Voir les justificatifs"}
+        </Link>
+      </Button>
     </div>
   );
 }

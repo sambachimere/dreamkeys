@@ -1,8 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import Image from "next/image";
-import DreamKeysMapPinLogo from "@/public/logos/dreamkeys-map-pin.svg";
-import HelpIcon from "@/public/icons/help.png";
-import { Bars3Icon, BellIcon } from "@heroicons/react/24/outline";
+import { Bell, HelpCircle, Menu, Search, ShieldCheck } from "lucide-react";
+
 import { AvatarComp } from "@/components/ui/custom/avatar-comp";
 import { LayoutSlideOverTabs, useLayoutSlideOverStore } from "@/stores/layout-slide-over-store";
 import { cn } from "@/lib/utils";
@@ -29,61 +29,56 @@ export function TenantHeader({
   const { tenantTab } = useLayoutSlideOverStore();
   const { notSeenNotifications } = useNotificationsStore();
 
+  const fullName = [userProfile?.first_name, userProfile?.last_name].filter(Boolean).join(" ").trim();
   const initials =
     userProfile?.first_name?.charAt(0) && userProfile?.last_name?.charAt(0)
       ? `${userProfile.first_name.charAt(0)}${userProfile.last_name.charAt(0)}`
       : "DK";
 
   return (
-    <header className="tenant-header fixed z-50 flex h-[64px] w-full items-center justify-between border-b border-stone-200/80 bg-white/95 px-5 backdrop-blur-md sm:h-[72px]">
-      <button
-        type="button"
-        aria-label="Ouvrir la navigation"
-        className="-m-2.5 flex flex-1 p-2.5 text-darkBlueDK lg:hidden"
-        onClick={setSidebarOpen}
-      >
-        <Bars3Icon className="h-6 w-6" aria-hidden="true" />
-      </button>
-
-      <div className="hidden items-center gap-2 lg:flex lg:flex-1">
-        <Link
-          href="/user/tenant/partners"
-          className="rounded-full bg-darkBlueDK px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-pinkDK"
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur-sm sm:px-6 lg:px-8">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          aria-label="Ouvrir la navigation"
+          className="-ml-1.5 rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 hover:text-darkBlueDK lg:hidden"
+          onClick={setSidebarOpen}
         >
-          Économisez 400&nbsp;€ sur votre loyer
+          <Menu className="h-5 w-5" aria-hidden="true" />
+        </button>
+
+        <Link
+          href="/appartements"
+          className="hidden items-center gap-1.5 rounded-lg bg-darkBlueDK px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-darkBlueDK/90 sm:inline-flex"
+        >
+          <Search className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>Rechercher un logement</span>
         </Link>
 
         {isAdmin ? (
           <Link
             href="/admin/dashboard"
-            className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-darkBlueDK transition-colors hover:border-darkBlueDK hover:bg-[#F7F5F2]"
+            className="hidden items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-darkBlueDK transition-colors hover:bg-slate-50 sm:inline-flex"
           >
-            Back-office agence
+            <ShieldCheck className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+            <span>Back-office agence</span>
           </Link>
         ) : null}
       </div>
 
-      <div className="flex flex-1 items-stretch justify-center">
-        <div className="flex shrink-0 items-center">
-          <Link href="/user/tenant" className="flex h-8 shrink-0 items-center" aria-label="Accueil espace locataire">
-            <Image src={DreamKeysMapPinLogo} alt="Logo DreamKeys" className="w-10 sm:w-12" />
-          </Link>
-        </div>
-      </div>
-
-      <div className="flex flex-1 items-center justify-end gap-2 sm:gap-3">
+      <div className="flex items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           aria-label="Voir les notifications"
           className={cn(
-            "relative flex h-10 w-10 items-center justify-center rounded-full text-darkBlueDK transition-colors hover:bg-[#F7F5F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
-            tenantTab === LayoutSlideOverTabs.NOTIFICATIONS && "bg-[#F7F5F2]",
+            "relative flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-darkBlueDK focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+            tenantTab === LayoutSlideOverTabs.NOTIFICATIONS && "bg-slate-100 text-darkBlueDK",
           )}
           onClick={openNotificationsTab}
         >
-          <BellIcon className="h-6 w-6" aria-hidden="true" />
+          <Bell className="h-4 w-4" aria-hidden="true" />
           {notSeenNotifications.length > 0 ? (
-            <span className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-pinkDK text-[10px] font-bold text-white">
+            <span className="absolute right-1.5 top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-pinkDK px-1 text-[10px] font-semibold text-white tabular-nums">
               {notSeenNotifications.length}
             </span>
           ) : null}
@@ -93,28 +88,31 @@ export function TenantHeader({
           type="button"
           aria-label="Voir le centre d'aide"
           className={cn(
-            "flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-[#F7F5F2] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
-            tenantTab === LayoutSlideOverTabs.HELP && "bg-[#F7F5F2]",
+            "flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-darkBlueDK focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+            tenantTab === LayoutSlideOverTabs.HELP && "bg-slate-100 text-darkBlueDK",
           )}
           onClick={openHelpTab}
         >
-          <Image src={HelpIcon} alt="" aria-hidden="true" className="h-6 w-6 object-contain" />
+          <HelpCircle className="h-4 w-4" aria-hidden="true" />
         </button>
+
+        <div className="mx-1 hidden h-5 w-px bg-slate-200 sm:block" aria-hidden="true" />
 
         <button
           type="button"
           aria-label="Voir le profil"
           className={cn(
-            "rounded-full p-0.5 transition-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
-            tenantTab === LayoutSlideOverTabs.PROFILE && "ring-2 ring-darkBlueDK",
+            "flex items-center gap-2.5 rounded-lg px-2 py-1 text-left transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-darkBlueDK",
+            tenantTab === LayoutSlideOverTabs.PROFILE && "bg-slate-100",
           )}
           onClick={openProfileTab}
         >
           <AvatarComp
-            classnames="text-xs text-white h-9 w-9 font-semibold"
+            classnames="text-xs text-white h-7 w-7 font-semibold"
             avatarFallbackClassnames="bg-darkBlueDK text-white"
             initials={initials}
           />
+          {fullName ? <span className="hidden text-xs font-medium text-darkBlueDK sm:inline">{fullName}</span> : null}
         </button>
       </div>
     </header>

@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/services/server/auth-service";
 import { createClient } from "@/lib/supabase/server";
 import { formatCurrency } from "@/lib/formatters";
+import { getInterventionStatusInfo } from "@/lib/intervention-status";
 import { formatDate } from "@/lib/utils";
 import { NotificationsPage } from "./NotificationsPage";
 
@@ -22,7 +23,9 @@ export default async function Page() {
       .limit(5),
     supabase
       .from("interventions")
-      .select("intervention_id, cause, intervention_status, created_at, properties!inner(address, owner_id)")
+      .select(
+        "intervention_id, cause, review_status, quotation_status, quotation_owner_validation, intervention_datetime, intervention_status, intervention_bill_path, intervention_bill_status, payment_status, created_at, properties!inner(address, owner_id)",
+      )
       .eq("properties.owner_id", session.user.id)
       .order("created_at", { ascending: false })
       .limit(5),
@@ -33,21 +36,18 @@ export default async function Page() {
       .order("created_at", { ascending: false }),
   ]);
 
-  const formatInterventionStatus = (status: boolean | null | undefined) => {
-    if (status === true) return "Terminée";
-    if (status === false) return "Annulée";
-    return "En cours";
-  };
-
   const notifications = [
-    ...(interventions || []).map((item: any) => ({
-      id: `int-${item.intervention_id}`,
-      category: "intervention" as const,
-      title: `Intervention : ${item.cause || "Demande technique"}`,
-      subtitle: `${item.properties?.address || "Votre logement"} · Statut : ${formatInterventionStatus(item.intervention_status)}`,
-      href: `/user/owner/interventions/${item.intervention_id}`,
-      dateLabel: item.created_at ? formatDate(item.created_at) : "",
-    })),
+    ...(interventions || []).map((item: any) => {
+      const statusInfo = getInterventionStatusInfo(item);
+      return {
+        id: `int-${item.intervention_id}`,
+        category: "intervention" as const,
+        title: `Intervention : ${item.cause || "Demande technique"}`,
+        subtitle: `${item.properties?.address || "Votre logement"} · ${statusInfo.label}`,
+        href: `/user/owner/interventions/${item.intervention_id}`,
+        dateLabel: item.created_at ? formatDate(item.created_at) : "",
+      };
+    }),
     ...(payments || []).map((p: any) => ({
       id: `pay-${p.payment_id}`,
       category: "payment" as const,
